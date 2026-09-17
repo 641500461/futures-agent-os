@@ -90,3 +90,32 @@ def test_nonempty_pitr_rejects_post_target_restore() -> None:
             (drill.BEFORE_ID, drill.TARGET_ID, drill.AFTER_ID),
             (drill.AFTER_ID,),
         )
+
+
+def test_owner_files_restore_and_bind_to_database_facts(tmp_path: Path) -> None:
+    hashes = drill._create_owner_files(tmp_path)
+    assert drill.reconcile_owner_files(tmp_path, hashes, drill._payloads()) == {
+        "ORDER_FILE": "PASS",
+        "AUDIT_FILE": "PASS",
+        "ACCOUNT_REPLAY": "PASS",
+        "CROSS_STORE_BINDING": "PASS",
+    }
+
+
+def test_owner_file_restore_rejects_cross_store_drift(tmp_path: Path) -> None:
+    hashes = drill._create_owner_files(tmp_path)
+    payloads = drill._payloads()
+    payloads["LedgerEntry"]["cash_after"] = "998"
+    with pytest.raises(RuntimeError, match="owner accounting replay differs"):
+        drill.reconcile_owner_files(tmp_path, hashes, payloads)
+
+
+def test_owner_file_restore_rejects_post_target_order_command(tmp_path: Path) -> None:
+    hashes = drill._create_owner_files(tmp_path)
+    from futures_agent_os.execution_simulation import DurableOrderCommandProcessor
+    from decimal import Decimal
+
+    processor = DurableOrderCommandProcessor(tmp_path / "orders.json")
+    assert processor.apply_fill("post-target", str(drill._typed("order", drill.ORDER_ID)), Decimal("1")).accepted
+    with pytest.raises(RuntimeError, match="owner file hash mismatch"):
+        drill.reconcile_owner_files(tmp_path, hashes, drill._payloads())

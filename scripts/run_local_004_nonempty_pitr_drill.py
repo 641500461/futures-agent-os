@@ -24,23 +24,120 @@ import sys
 import tempfile
 import time
 from typing import Any, Mapping, Sequence
+from uuid import UUID
 
-from futures_agent_os.shared_kernel import RecordedAt, canonical_sha256
+from futures_agent_os.accounting_settlement import DurableAuditLog, SimulationAccount
+from futures_agent_os.decision import Fill, Order, OrderStatus, TradeDirection
+from futures_agent_os.execution_simulation import DurableOrderCommandProcessor
+from futures_agent_os.shared_kernel import EntityId, RecordedAt, canonical_sha256
 
 
 BEFORE_ID = "10000000-0000-0000-0000-000000000101"
 TARGET_ID = "10000000-0000-0000-0000-000000000102"
 AFTER_ID = "10000000-0000-0000-0000-000000000103"
-ACCOUNT_ID = "20000000-0000-0000-0000-000000000101"
+ACCOUNT_ID = str(EntityId.deterministic("simulation_account", "local-004-account").value)
 CORRELATION_ID = "30000000-0000-0000-0000-000000000101"
-ORDER_ID = "40000000-0000-0000-0000-000000000101"
-FILL_ID = "40000000-0000-0000-0000-000000000102"
-POSITION_ID = "40000000-0000-0000-0000-000000000103"
-PROTECTION_ID = "40000000-0000-0000-0000-000000000104"
-LEDGER_ID = "40000000-0000-0000-0000-000000000105"
-CONNECTOR_ID = "40000000-0000-0000-0000-000000000106"
+ORDER_ID = str(EntityId.deterministic("order", "local-004-order").value)
+FILL_ID = str(EntityId.deterministic("fill", "local-004-fill").value)
+POSITION_ID = str(EntityId.deterministic("position_lot", "local-004-position").value)
+PROTECTION_ID = str(EntityId.deterministic("protection_mandate", "local-004-protection").value)
+LEDGER_ID = str(EntityId.deterministic("ledger_entry", "local-004-ledger").value)
+CONNECTOR_ID = str(EntityId.deterministic("connector_snapshot", "local-004-connector").value)
 
 _TARGET_AT = "2026-09-18 01:00:00+00"
+
+
+def _typed(namespace: str, value: str) -> EntityId:
+    return EntityId(namespace, UUID(value))
+
+
+def _file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _create_owner_files(directory: Path) -> dict[str, str]:
+    """Persist one real V2 order-command stream and accounting audit chain."""
+
+    directory.mkdir(parents=True, exist_ok=True)
+    now = RecordedAt.parse("2026-09-18T01:00:00Z")
+    order = Order(
+        _typed("order", ORDER_ID),
+        EntityId.deterministic("execution_plan", "local-004-execution-plan"),
+        "SHFE.AG.DOMINANT_OI",
+        TradeDirection.LONG,
+        Decimal("2"),
+        OrderStatus.CREATED,
+        created_at=now,
+    )
+    processor = DurableOrderCommandProcessor(directory / "orders.json")
+    processor.register(order)
+    for command_id, status in (("accepted", OrderStatus.ACCEPTED), ("working", OrderStatus.WORKING)):
+        result = processor.transition(command_id, str(order.order_id), status)
+        if not result.accepted:
+            raise RuntimeError(f"owner order transition failed: {command_id}")
+    result = processor.apply_fill("first-fill", str(order.order_id), Decimal("1"))
+    if not result.accepted or result.order is None or result.order.status is not OrderStatus.PARTIALLY_FILLED:
+        raise RuntimeError("owner partial fill failed")
+    fill = Fill(
+        _typed("fill", FILL_ID),
+        _typed("order", ORDER_ID),
+        order.instrument,
+        order.direction,
+        Decimal("1"),
+        Decimal("100"),
+        Decimal("1"),
+        now,
+    )
+    audit = DurableAuditLog(directory / "audit.json")
+    audit.append(
+        "PROTECTION",
+        _typed("position_lot", POSITION_ID),
+        {"position_id": POSITION_ID, "quantity": "1", "stop_price": "95"},
+        now,
+    )
+    audit.append("FILL", _typed("simulation_account", ACCOUNT_ID), fill, now)
+    account = SimulationAccount(Decimal("1000"), account_id=_typed("simulation_account", ACCOUNT_ID))
+    audit.replay(account, account_id=_typed("simulation_account", ACCOUNT_ID))
+    if not audit.verify() or account.state.cash != Decimal("999") or len(account.state.lots) != 1:
+        raise RuntimeError("owner audit replay failed before backup")
+    return {name: _file_hash(directory / name) for name in ("orders.json", "audit.json")}
+
+
+def reconcile_owner_files(
+    directory: Path, expected_hashes: Mapping[str, str], payloads: Mapping[str, Mapping[str, str]]
+) -> dict[str, str]:
+    """Hydrate actual V2 owner files and bind their state to recovered DB facts."""
+
+    if set(expected_hashes) != {"orders.json", "audit.json"}:
+        raise RuntimeError("owner file manifest is incomplete")
+    for name, expected in expected_hashes.items():
+        if _file_hash(directory / name) != expected:
+            raise RuntimeError(f"owner file hash mismatch: {name}")
+    processor = DurableOrderCommandProcessor(directory / "orders.json")
+    order = processor.get(str(_typed("order", ORDER_ID)))
+    if order is None or order.status is not OrderStatus.PARTIALLY_FILLED:
+        raise RuntimeError("owner order did not restore as partially filled")
+    if order.quantity != Decimal(payloads["Order"]["quantity"]) or order.filled_quantity != Decimal(
+        payloads["Order"]["filled_quantity"]
+    ):
+        raise RuntimeError("owner order differs from recovered PostgreSQL")
+    if processor.last_event_sequence != 3:
+        raise RuntimeError("post-target order command leaked into recovery")
+    prior = processor.apply_fill("first-fill", str(order.order_id), Decimal("1"))
+    if not prior.accepted or prior.event_sequence != 3 or processor.last_event_sequence != 3:
+        raise RuntimeError("owner order idempotency was not recovered")
+    audit = DurableAuditLog(directory / "audit.json")
+    account_id = _typed("simulation_account", ACCOUNT_ID)
+    account = SimulationAccount(Decimal("1000"), account_id=account_id)
+    audit.replay(account, account_id=account_id)
+    if not audit.verify() or len(audit.events) != 2 or len(account.state.lots) != 1:
+        raise RuntimeError("owner audit/position did not restore")
+    if account.state.cash != Decimal(payloads["LedgerEntry"]["cash_after"]):
+        raise RuntimeError("owner accounting replay differs from recovered ledger")
+    lot = account.state.lots[0]
+    if lot.quantity != Decimal(payloads["Position"]["quantity"]):
+        raise RuntimeError("owner position differs from recovered PostgreSQL")
+    return {"ORDER_FILE": "PASS", "AUDIT_FILE": "PASS", "ACCOUNT_REPLAY": "PASS", "CROSS_STORE_BINDING": "PASS"}
 
 
 def _run(arguments: list[str], *, environment: dict[str, str] | None = None) -> str:
@@ -272,7 +369,7 @@ def _insert_command(socket_directory: Path, port: int, database: str, command_id
     return xid, recorded_at
 
 
-def _target_sql(payloads: Mapping[str, Mapping[str, str]]) -> str:
+def _target_sql(payloads: Mapping[str, Mapping[str, str]], owner_hashes: Mapping[str, str]) -> str:
     statements = [
         "SELECT txid_current()",
         f"INSERT INTO fao.command_log(command_id,aggregate_type,aggregate_id,actor_ref,idempotency_key,correlation_id,payload,status,completed_at) VALUES ('{TARGET_ID}','RECOVERY_DRILL','{ACCOUNT_ID}','user:local-004','target-state','{CORRELATION_ID}','{{}}'::jsonb,'ACCEPTED',clock_timestamp())",
@@ -286,6 +383,12 @@ def _target_sql(payloads: Mapping[str, Mapping[str, str]]) -> str:
         statements.append(
             f"INSERT INTO fao.domain_event(event_id,aggregate_type,aggregate_id,aggregate_version,event_type,schema_version,correlation_id,idempotency_key,actor_ref,payload,payload_sha256,occurred_at,recorded_at) VALUES ('{event_id}','{aggregate_type}','{aggregate_id}',1,'RECOVERY_SNAPSHOT','local-004.v1','{CORRELATION_ID}','{idempotency_key}','service:local-004','{body}'::jsonb,'{digest}',TIMESTAMPTZ '{_TARGET_AT}',TIMESTAMPTZ '{_TARGET_AT}')"
         )
+    manifest_id = str(EntityId.deterministic("recovery_file_manifest", "local-004-owner-files").value)
+    manifest_body = _quote(json.dumps(owner_hashes, sort_keys=True, separators=(",", ":")))
+    manifest_hash = hashlib.sha256(json.dumps(owner_hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    statements.append(
+        f"INSERT INTO fao.domain_event(event_id,aggregate_type,aggregate_id,aggregate_version,event_type,schema_version,correlation_id,idempotency_key,actor_ref,payload,payload_sha256,occurred_at,recorded_at) VALUES ('{manifest_id}','RecoveryFileManifest','{manifest_id}',1,'RECOVERY_SNAPSHOT','local-004.v1','{CORRELATION_ID}','local-004:owner-file-manifest','service:local-004','{manifest_body}'::jsonb,'{manifest_hash}',TIMESTAMPTZ '{_TARGET_AT}',TIMESTAMPTZ '{_TARGET_AT}')"
+    )
     previous: str | None = None
     for index, (aggregate_type, payload) in enumerate(payloads.items(), start=1):
         aggregate_id = payload[next(key for key in payload if key.endswith("_id"))]
@@ -323,6 +426,7 @@ def run_drill() -> dict[str, Any]:
         root = Path(temporary)
         primary, base_backup, restored = root / "primary", root / "base-backup", root / "restored"
         archive, socket_directory = root / "wal-archive", root / "socket"
+        owner_live, owner_target, owner_restored = root / "owner-live", root / "owner-target", root / "owner-restored"
         archive.mkdir()
         socket_directory.mkdir()
         port, database = _available_port(), "fao_local_004_drill"
@@ -354,10 +458,23 @@ def run_drill() -> dict[str, Any]:
                 ]
             )
             backup_manifest_sha256 = hashlib.sha256((base_backup / "backup_manifest").read_bytes()).hexdigest()
-            target_output = _psql(socket_directory, port, database, _target_sql(payloads))
+            owner_hashes = _create_owner_files(owner_live)
+            shutil.copytree(owner_live, owner_target)
+            target_output = _psql(socket_directory, port, database, _target_sql(payloads, owner_hashes))
             target_xid = target_output.splitlines()[0]
             target_recorded_at = _TARGET_AT
             _insert_command(socket_directory, port, database, AFTER_ID, "after-target")
+            post_target_order = DurableOrderCommandProcessor(owner_live / "orders.json").apply_fill(
+                "after-target-fill", str(_typed("order", ORDER_ID)), Decimal("1")
+            )
+            if not post_target_order.accepted:
+                raise RuntimeError("post-target owner order mutation failed")
+            DurableAuditLog(owner_live / "audit.json").append(
+                "POST_TARGET",
+                _typed("simulation_account", ACCOUNT_ID),
+                {"excluded": True},
+                RecordedAt.parse("2026-09-18T01:01:00Z"),
+            )
             _psql(
                 socket_directory,
                 port,
@@ -374,6 +491,7 @@ def run_drill() -> dict[str, Any]:
             _run(["pg_ctl", "-D", str(primary), "-m", "fast", "-w", "stop"])
             active_data_directory = None
             shutil.copytree(base_backup, restored)
+            shutil.copytree(owner_target, owner_restored)
             _write_recovery_configuration(restored, socket_directory, archive, port, target_xid)
             recovery_started = time.monotonic()
             _run(["pg_ctl", "-D", str(restored), "-l", str(restored / "postgres.log"), "-w", "start"])
@@ -390,9 +508,18 @@ def run_drill() -> dict[str, Any]:
                 socket_directory,
                 port,
                 database,
-                "SELECT aggregate_type,payload::text FROM fao.domain_event WHERE aggregate_type <> 'Settlement' ORDER BY aggregate_type",
+                "SELECT aggregate_type,payload::text FROM fao.domain_event WHERE aggregate_type NOT IN ('Settlement','RecoveryFileManifest') ORDER BY aggregate_type",
             ).splitlines()
             restored_payloads = {line.split("|", 1)[0]: json.loads(line.split("|", 1)[1]) for line in rows}
+            manifest_body = _psql(
+                socket_directory,
+                port,
+                database,
+                "SELECT payload::text FROM fao.domain_event WHERE aggregate_type='RecoveryFileManifest'",
+            )
+            restored_owner_hashes = json.loads(manifest_body)
+            if not isinstance(restored_owner_hashes, dict):
+                raise RuntimeError("recovered owner file manifest is malformed")
             audit_rows = []
             for line in _psql(
                 socket_directory,
@@ -412,6 +539,7 @@ def run_drill() -> dict[str, Any]:
                     }
                 )
             reconciliation = reconcile_non_empty_state(restored_payloads, audit_rows, command_ids, (AFTER_ID,))
+            owner_reconciliation = reconcile_owner_files(owner_restored, restored_owner_hashes, restored_payloads)
             post_target_count = int(
                 _psql(
                     socket_directory,
@@ -457,6 +585,7 @@ def run_drill() -> dict[str, Any]:
                 "rpo_seconds": "0",
                 "recovered_mode": "PROTECT_ONLY",
                 "reconciliation": reconciliation,
+                "owner_reconciliation": owner_reconciliation,
                 "restored_command_ids": command_ids,
                 "excluded_post_target_command_ids": [AFTER_ID],
                 "post_target_settlement_rows": post_target_count,

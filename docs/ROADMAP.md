@@ -13,7 +13,7 @@
 - 代码完成、合并、数据发布、策略晋升和运行启用必须分别记录。
 - donor 资产的可用性记录在 `LEGACY-ASSET-REUSE.md`，不在本文件中作为完成项打勾。
 
-当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。当前下一步是按已批准 SHFE AG/CU 研究范围试运行，不是重做 MVP。`LOCAL-004` 正在收口完整非空业务状态 PITR；跨故障域 HA/DR 与 30 天稳定运行仍保留为后续扩展，不阻塞本地试运行。
+当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。当前下一步是按已批准 SHFE AG/CU 研究范围试运行，不是重做 MVP。`LOCAL-004` 正在收口完整非空业务状态 PITR；跨故障域 HA/DR 不阻塞本地试运行。操作者于 2026-09-18 明确决定不做 30 天稳定运行，不再将其作为待办或验收门槛。
 
 ## LOCAL-004：完整非空业务状态 PITR 收口（2026-09-17）
 
@@ -22,6 +22,7 @@
   Scope：只扩展隔离 PITR 演练、测试、runbook 和 Evidence；不读写现有运行库，不启用 Paper/L5、CZCE、更广 sim-prod 或真实交易。
   Acceptance：(1) 目标事务前的非空业务事实全部恢复，目标事务后的事实全部排除；(2) DATABASE、LEDGER、OPEN_ORDERS、POSITIONS、CONNECTOR 五项恢复对账均为 PASS；(3) Fill 数量与部分成交 Order、Position、Protection、Ledger 和 connector 状态一致，任一漂移都 fail closed；(4) audit hash chain 完整，旧 Receipt/Reservation 不得恢复为新增风险权限；(5) 恢复模式固定为 `PROTECT_ONLY`，同时满足现行 RPO/RTO policy；(6) 定向测试、真实 PostgreSQL 演练与 `make check` 形成可复核 Evidence。
   Partial Evidence（2026-09-18）：[`evidence/local-004/nonempty-pitr-2026-09-18.json`](../evidence/local-004/nonempty-pitr-2026-09-18.json) 证明隔离 PostgreSQL 的合成非空 `domain_event`/`audit_event` 事实已通过真实 backup + WAL + target-XID PITR；Order/Fill/Position/Protection/Ledger/模拟 connector 五项对账和审计链均 PASS，目标后事实排除，RPO=0，RTO=0.179 秒，恢复模式 `PROTECT_ONLY`。定向 9 项通过，`make check` 通过（2 schema、1 unit、20 property、965 contract）。上述为合成事实，不是现有 owner 文件型订单/审计与 PostgreSQL 的联合恢复；未测非空活动 Receipt/Reservation 的 stale/reconcile，因而 Acceptance 未全部满足，不勾选。
+  Joint Recovery Evidence（2026-09-18）：[`evidence/local-004/joint-pitr-2026-09-18.json`](../evidence/local-004/joint-pitr-2026-09-18.json) 在同一目标事务中绑定文件 hash manifest，使用现有 V2 文件型订单处理器和审计/账本回放器恢复部分成交订单、审计链和非空持仓，跨文件/数据库事实对账均 PASS；目标后的文件命令与审计事件未进入恢复。定向 12 项、全量 `make check`（2 schema、1 unit、20 property、968 contract）通过。仍未测真实活动 Receipt/Reservation 在 PITR 后的 stale/release 与重复提交拒绝，故本任务继续未勾选。
 
 ## LOCAL-003：本机运行就绪与生命周期收口（2026-09-17）
 
