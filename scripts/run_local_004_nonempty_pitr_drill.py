@@ -11,7 +11,7 @@ permission to enable Paper, sim-prod, or real trading.
 from __future__ import annotations
 
 import argparse
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 import hashlib
 import json
@@ -24,10 +24,13 @@ import sys
 import tempfile
 import time
 from typing import Any, Mapping, Sequence
-from uuid import UUID
+from uuid import UUID, uuid4
+
+from sqlalchemy import create_engine, text
 
 from futures_agent_os.accounting_settlement import DurableAuditLog, SimulationAccount
 from futures_agent_os.decision import Fill, Order, OrderStatus, TradeDirection
+from futures_agent_os.decision.postgres_repository import PostgresAutonomyRepository
 from futures_agent_os.execution_simulation import DurableOrderCommandProcessor
 from futures_agent_os.shared_kernel import EntityId, RecordedAt, canonical_sha256
 
@@ -101,6 +104,235 @@ def _create_owner_files(directory: Path) -> dict[str, str]:
     if not audit.verify() or account.state.cash != Decimal("999") or len(account.state.lots) != 1:
         raise RuntimeError("owner audit replay failed before backup")
     return {name: _file_hash(directory / name) for name in ("orders.json", "audit.json")}
+
+
+def _create_active_authority(database_url: str) -> dict[str, str]:
+    """Issue a real, unconsumed mandate basis/reservation/receipt in the drill DB."""
+
+    engine = create_engine(database_url)
+    repo = PostgresAutonomyRepository()
+    ids = {
+        name: uuid4() for name in ("account", "mandate", "binding", "plan", "basis", "reservation", "receipt", "nonce")
+    }
+    hashes = {
+        name: character * 64
+        for name, character in {
+            "scope": "c",
+            "mandate": "4",
+            "binding": "3",
+            "runs": "2",
+            "plan": "a",
+            "basis": "d",
+            "constitution": "e",
+            "reservation": "f",
+            "snapshot": "1",
+        }.items()
+    }
+    now = datetime.now(UTC)
+    expires = now + timedelta(minutes=20)
+    scope = {
+        "account_id": str(ids["account"]),
+        "instruments": ["I"],
+        "strategies": ["trend"],
+        "sessions": ["DAY"],
+        "actions": ["OPEN"],
+        "quantity_ceiling": "2",
+    }
+    try:
+        with engine.begin() as connection:
+            connection.execute(
+                text("""INSERT INTO fao.simulation_autonomy_mandate
+                (mandate_id,version,status,simulation_account_id,environment,scope,scope_sha256,
+                 risk_policy_ref,notification_policy_ref,escalation_policy_ref,expires_at,recorded_by,authority_sha256)
+                VALUES (:mandate,1,'ACTIVE',:account,'test',CAST(:scope AS jsonb),:scope_hash,
+                        'risk://v1','notification://v1','escalation://v1',:expires,'user:local-004',:mandate_hash)"""),
+                {
+                    "mandate": ids["mandate"],
+                    "account": ids["account"],
+                    "scope": json.dumps(scope),
+                    "scope_hash": hashes["scope"],
+                    "expires": expires,
+                    "mandate_hash": hashes["mandate"],
+                },
+            )
+            connection.execute(
+                text("""INSERT INTO fao.autonomy_mode_binding
+                (binding_id,version,mode,binding_status,account_id,mandate_id,mandate_version,
+                 run_versions_sha256,binding_sha256,scope_snapshot,scope_sha256,qualified_artifact_ref,expires_at)
+                VALUES (:binding,1,'AUTONOMOUS_SIMULATION','ACTIVE',:account,:mandate,1,
+                        :runs,:binding_hash,CAST(:scope AS jsonb),:scope_hash,'qualification://local-004',:expires)"""),
+                {
+                    "binding": ids["binding"],
+                    "account": ids["account"],
+                    "mandate": ids["mandate"],
+                    "runs": hashes["runs"],
+                    "binding_hash": hashes["binding"],
+                    "scope": json.dumps(scope),
+                    "scope_hash": hashes["scope"],
+                    "expires": expires,
+                },
+            )
+            connection.execute(
+                text("""INSERT INTO fao.risk_budget_authority
+                (account_id,constitution_ref,constitution_version,constitution_sha256,ceiling)
+                VALUES (:account,'risk://v1',1,:hash,100)"""),
+                {"account": ids["account"], "hash": hashes["constitution"]},
+            )
+            connection.execute(
+                text("""INSERT INTO fao.autonomy_health_permit
+                (account_id,environment_policy_ref,permits,valid_until_at)
+                VALUES (:account,'environment://simulation-only',TRUE,:expires)"""),
+                {"account": ids["account"], "expires": expires},
+            )
+        with engine.begin() as connection:
+            connection.execute(text("SET LOCAL ROLE fao_runtime"))
+            basis = repo.issue_mandate_basis(
+                connection,
+                basis_id=ids["basis"],
+                mandate_id=ids["mandate"],
+                mandate_version=1,
+                plan_id=ids["plan"],
+                plan_version=1,
+                plan_sha256=hashes["plan"],
+                account_id=ids["account"],
+                instrument_id="I",
+                strategy_id="trend",
+                session_id="DAY",
+                action="OPEN",
+                quantity=Decimal("1"),
+                mandate_sha256=hashes["mandate"],
+                scope_sha256=hashes["scope"],
+                basis_sha256=hashes["basis"],
+                expires_at=expires - timedelta(minutes=1),
+                now=now,
+                actor="service:local-004",
+            )
+            if basis != ids["basis"]:
+                raise RuntimeError("active authority basis was not issued")
+            if not repo.reserve_risk_budget(
+                connection,
+                reservation_id=ids["reservation"],
+                reservation_sha256=hashes["reservation"],
+                account_id=ids["account"],
+                plan_id=ids["plan"],
+                plan_version=1,
+                plan_sha256=hashes["plan"],
+                instrument_id="I",
+                strategy_id="trend",
+                session_id="DAY",
+                basis_id=ids["basis"],
+                basis_sha256=hashes["basis"],
+                constitution_ref="risk://v1",
+                constitution_version=1,
+                constitution_sha256=hashes["constitution"],
+                risk_dimensions={"instrument": "I"},
+                quantity=Decimal("1"),
+                worst_case_loss=Decimal("10"),
+                margin=Decimal("2"),
+                expires_at=expires - timedelta(minutes=2),
+                now=now,
+            ):
+                raise RuntimeError("active risk reservation was not issued")
+            receipt = repo.issue_receipt(
+                connection,
+                receipt_id=ids["receipt"],
+                nonce=ids["nonce"],
+                basis_id=ids["basis"],
+                basis_sha256=hashes["basis"],
+                reservation_id=ids["reservation"],
+                reservation_sha256=hashes["reservation"],
+                plan_id=ids["plan"],
+                plan_version=1,
+                plan_sha256=hashes["plan"],
+                account_id=ids["account"],
+                instrument_id="I",
+                strategy_id="trend",
+                session_id="DAY",
+                action="OPEN",
+                execution_origin="AUTONOMOUS_AGENT",
+                source_sha256=hashes["mandate"],
+                scope_sha256=hashes["scope"],
+                snapshot_refs={
+                    "market": "snapshot://local-004",
+                    "as_of": now.isoformat(),
+                    "expires_at": expires.isoformat(),
+                },
+                snapshot_sha256=hashes["snapshot"],
+                run_versions_sha256=hashes["runs"],
+                mode_binding_id=ids["binding"],
+                mode_binding_version=1,
+                mode_binding_sha256=hashes["binding"],
+                constitution_ref="risk://v1",
+                constitution_version=1,
+                constitution_sha256=hashes["constitution"],
+                expires_at=expires - timedelta(minutes=3),
+                now=now,
+                actor="service:local-004",
+                manual_actor_ref=None,
+                environment_policy_ref="environment://simulation-only",
+            )
+            if receipt != ids["receipt"]:
+                raise RuntimeError("active gate receipt was not issued")
+        return {name: str(value) for name, value in ids.items()}
+    finally:
+        engine.dispose()
+
+
+def reconcile_recovered_authority(database_url: str, ids: Mapping[str, str]) -> dict[str, str]:
+    """Quarantine recovered live authority through its owner, then reject replay."""
+
+    engine = create_engine(database_url)
+    repo = PostgresAutonomyRepository()
+    try:
+        with engine.begin() as connection:
+            before = connection.execute(
+                text("""SELECT b.basis_status,r.reservation_status,x.receipt_status
+                FROM fao.authorization_basis b JOIN fao.risk_budget_reservation r ON r.basis_id=b.basis_id
+                JOIN fao.autonomy_gate_receipt x ON x.reservation_id=r.reservation_id
+                WHERE x.receipt_id=:receipt"""),
+                {"receipt": UUID(ids["receipt"])},
+            ).one()
+            if before != ("ACTIVE", "HELD", "ISSUED"):
+                raise RuntimeError(f"active authority did not survive PITR: {before}")
+        with engine.begin() as connection:
+            connection.execute(text("SET LOCAL ROLE fao_runtime"))
+            if not repo.pause_autonomy_mode(
+                connection,
+                binding_id=UUID(ids["binding"]),
+                binding_version=1,
+                account_id=UUID(ids["account"]),
+                now=datetime.now(UTC),
+                actor="service:local-004",
+                reason="POLICY_OR_VERSION_QUARANTINE",
+                evidence_ref="evidence://local-004/pitr",
+                new_binding_sha256="9" * 64,
+            ):
+                raise RuntimeError("recovery quarantine did not pause autonomy")
+            if repo.consume_receipt_and_reservation(
+                connection,
+                receipt_id=UUID(ids["receipt"]),
+                reservation_id=UUID(ids["reservation"]),
+                nonce=UUID(ids["nonce"]),
+                now=datetime.now(UTC),
+            ):
+                raise RuntimeError("recovered receipt/reservation permitted duplicate submit")
+        with engine.begin() as connection:
+            after = connection.execute(
+                text("""SELECT b.basis_status,r.reservation_status,x.receipt_status
+                FROM fao.authorization_basis b JOIN fao.risk_budget_reservation r ON r.basis_id=b.basis_id
+                JOIN fao.autonomy_gate_receipt x ON x.reservation_id=r.reservation_id
+                WHERE x.receipt_id=:receipt"""),
+                {"receipt": UUID(ids["receipt"])},
+            ).one()
+            if after != ("STALE", "RELEASED", "STALE"):
+                raise RuntimeError(f"recovery quarantine did not release all authority: {after}")
+        return {
+            "BEFORE_QUARANTINE": "ACTIVE_HELD_ISSUED",
+            "AFTER_QUARANTINE": "STALE_RELEASED_STALE",
+            "DUPLICATE_SUBMIT": "REJECTED",
+        }
+    finally:
+        engine.dispose()
 
 
 def reconcile_owner_files(
@@ -458,6 +690,7 @@ def run_drill() -> dict[str, Any]:
                 ]
             )
             backup_manifest_sha256 = hashlib.sha256((base_backup / "backup_manifest").read_bytes()).hexdigest()
+            authority_ids = _create_active_authority(env["FAO_DATABASE_URL"])
             owner_hashes = _create_owner_files(owner_live)
             shutil.copytree(owner_live, owner_target)
             target_output = _psql(socket_directory, port, database, _target_sql(payloads, owner_hashes))
@@ -551,6 +784,7 @@ def run_drill() -> dict[str, Any]:
             )
             if post_target_count != 0:
                 raise RuntimeError("DATABASE reconciliation failed: post-target Settlement was restored")
+            authority_reconciliation = reconcile_recovered_authority(env["FAO_DATABASE_URL"], authority_ids)
             active_receipts = int(
                 _psql(
                     socket_directory,
@@ -586,6 +820,7 @@ def run_drill() -> dict[str, Any]:
                 "recovered_mode": "PROTECT_ONLY",
                 "reconciliation": reconciliation,
                 "owner_reconciliation": owner_reconciliation,
+                "authority_reconciliation": authority_reconciliation,
                 "restored_command_ids": command_ids,
                 "excluded_post_target_command_ids": [AFTER_ID],
                 "post_target_settlement_rows": post_target_count,
