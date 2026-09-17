@@ -83,6 +83,15 @@ uv run python scripts/run_v5_010_pitr_drill.py \
 
 脚本只创建临时 PostgreSQL 集群，开启真实 WAL archive，执行全量 migration、base backup、目标事务前后写入、PITR 与边界核对；不读取或修改现有数据库。该脚本的交易对账范围明确为 `EMPTY_TRADING_STATE`，会查询并证明无 ledger/order/position/connector 事实或活动 Receipt/Reservation；非空订单、账本和保护状态的崩溃恢复另由 V2 fault/replay 契约测试证明，不能把空状态 PITR 单独外推为非空业务恢复。
 
+LOCAL-004 的补充演练使用同样隔离的 PostgreSQL，把一组合成模拟 Order/Fill/Position/Protection/Ledger/connector snapshot 作为非空的 `domain_event` 与 `audit_event` 事实写入目标事务，然后验证部分成交数量、仓位保护、账本守恒、connector 对账、审计链和目标后事实排除：
+
+```sh
+uv run python scripts/run_local_004_nonempty_pitr_drill.py \
+  --output evidence/local-004/nonempty-pitr-YYYY-MM-DD.json
+```
+
+这是“合成非空事实的真实 PostgreSQL PITR”，并非线上业务快照、外部 Paper 连接器恢复，也没有证明数据库与本地文件型订单/审计快照可以做原子性跨存储恢复。因此完整非空业务状态 PITR 验收仍需真实 owner 持久化事实与文件边界的联合恢复证据；本演练不解锁更广 sim-prod 或 Paper。
+
 ### 3.2 Queue/worker 过载
 
 影响：扫描/研究延迟；若关键保留也耗尽则影响保护、结算或通知。  

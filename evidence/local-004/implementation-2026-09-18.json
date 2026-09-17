@@ -1,0 +1,34 @@
+{
+  "schema": "futures-agent-os.local-004.implementation-evidence.v1",
+  "task": "LOCAL-004",
+  "status": "PARTIAL_IN_PROGRESS",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "planned_route": "gpt-5.6-sol/xhigh",
+  "route_result": "Selected model was at capacity on two attempts; no delegated implementation occurred.",
+  "model_upgrade": "NONE",
+  "reviewer_model": "NOT_APPLICABLE_IN_PROGRESS",
+  "source_commit_before_work": "bdaba9e",
+  "drill_evidence": "evidence/local-004/nonempty-pitr-2026-09-18.json",
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_004_nonempty_pitr.py": "9 passed",
+    "uv run python scripts/run_local_004_nonempty_pitr_drill.py --output evidence/local-004/nonempty-pitr-2026-09-18.json": "PASS",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 965 contract; format/lint/type/secret scan/health passed",
+    "git diff --check": "PASS"
+  },
+  "proven": [
+    "Actual isolated PostgreSQL base backup, WAL archive and target-XID PITR",
+    "Synthetic non-empty simulation facts restored at target and post-target facts excluded",
+    "Partial-fill quantity, position protection, ledger conservation, simulated connector snapshot and audit-chain checks pass",
+    "Recovery reported PROTECT_ONLY with no active Receipt or Reservation"
+  ],
+  "not_proven": [
+    "Joint recovery of existing file-backed owner order/audit facts and PostgreSQL",
+    "Stale/reconcile handling of a non-empty active Receipt or Reservation after PITR",
+    "External Paper connector state recovery",
+    "Cross-failure-domain HA/DR or 30-day stability"
+  ],
+  "acceptance_decision": "KEEP_UNCHECKED"
+}
