@@ -18,7 +18,7 @@
 ## LOCAL-004：完整非空业务状态 PITR 收口（2026-09-17）
 
 - [x] 在隔离的临时 PostgreSQL 集群中，使用真实 base backup + 连续 WAL archive + transaction-target PITR，恢复一组包含 Order、Fill、Position、Protection、Ledger 和 connector snapshot 的非空模拟业务状态。
-  Status: COMPLETE（2026-09-18）；负责人：Codex；工作区：`codex/local-004-nonempty-pitr`；开始日期：2026-09-17；实现路由：交易/状态关键恢复，按 `docs/DEVELOPMENT-MODEL-POLICY.md` 计划使用 `gpt-5.6-sol/xhigh`；该执行身份两次因容量限制未启动，实际实现由当前 Codex 执行，精确 model/effort 未暴露。
+  Status: COMPLETE（2026-09-18）；负责人：Codex；工作区：`codex/local-004-nonempty-pitr`；开始日期：2026-09-17；实现提交：`0a944aa`、`93baee7`、`1555fa9`；实现路由：交易/状态关键恢复，按 `docs/DEVELOPMENT-MODEL-POLICY.md` 计划使用 `gpt-5.6-sol/xhigh`；该执行身份两次因容量限制未启动，实际实现由当前 Codex 执行，精确 model/effort 未暴露。
   Scope：只扩展隔离 PITR 演练、测试、runbook 和 Evidence；不读写现有运行库，不启用 Paper/L5、CZCE、更广 sim-prod 或真实交易。
   Acceptance：(1) 目标事务前的非空业务事实全部恢复，目标事务后的事实全部排除；(2) DATABASE、LEDGER、OPEN_ORDERS、POSITIONS、CONNECTOR 五项恢复对账均为 PASS；(3) Fill 数量与部分成交 Order、Position、Protection、Ledger 和 connector 状态一致，任一漂移都 fail closed；(4) audit hash chain 完整，旧 Receipt/Reservation 不得恢复为新增风险权限；(5) 恢复模式固定为 `PROTECT_ONLY`，同时满足现行 RPO/RTO policy；(6) 定向测试、真实 PostgreSQL 演练与 `make check` 形成可复核 Evidence。
   Partial Evidence（2026-09-18）：[`evidence/local-004/nonempty-pitr-2026-09-18.json`](../evidence/local-004/nonempty-pitr-2026-09-18.json) 证明隔离 PostgreSQL 的合成非空 `domain_event`/`audit_event` 事实已通过真实 backup + WAL + target-XID PITR；Order/Fill/Position/Protection/Ledger/模拟 connector 五项对账和审计链均 PASS，目标后事实排除，RPO=0，RTO=0.179 秒，恢复模式 `PROTECT_ONLY`。定向 9 项通过，`make check` 通过（2 schema、1 unit、20 property、965 contract）。上述为合成事实，不是现有 owner 文件型订单/审计与 PostgreSQL 的联合恢复；未测非空活动 Receipt/Reservation 的 stale/reconcile，因而 Acceptance 未全部满足，不勾选。
