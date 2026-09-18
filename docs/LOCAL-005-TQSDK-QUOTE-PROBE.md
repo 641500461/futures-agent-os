@@ -44,6 +44,8 @@ uv run --extra market-data futures-agent-os market-data contract-probe \
 
 交易时段外若仅诊断静态元数据，可显式添加 `--max-age-seconds 3600`；这不表示行情可用于决策。候选核对最小跳动、乘数、涨跌停、最小限价单量、到期和来源时段，并列出仍缺少的完整保证金、开/平/平今费用、交易日历、交割与限仓等规则。不能据此自动创建完整规则版本。字段含义参考 [TqSdk 官方 Quote 对象文档](https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html)。
 
+`market-data identity-probe` 使用同一组参数，可输出当前实际合约及短期主连绑定的 PIT 身份版本摘要；输出明确 `rules_eligible=false`、`decision_eligible=false`、`execution_authority=false`。它不持久化规则、日历或报价，也不是模拟交易的启动命令。
+
 这个探针只验证 read-only source 边界。真实 Agent 模拟决策前，还必须完成来源使用权、品种和合约规则、交易日历、不可变数据清单、PIT/质量等级和完整模拟闭环的独立验收。AG/CU 既有研究 manifest 不因探针支持其他品种而自动扩权；Paper 和真实订单路由仍关闭。
 
 donor 参考：`futures_workflow` 提交 `4fa37abb7ab6b83f511690ef32391cfab9d52315` 的 `market_data_service.py`、`tqsdk_quote_runner.py`、`futures_universe.json`。新代码是独立重实现，不复制 donor 配置、账号、数据库、订单或 fallback 行为。

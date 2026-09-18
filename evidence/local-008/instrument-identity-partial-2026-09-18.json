@@ -1,0 +1,37 @@
+{
+  "schema": "futures-agent-os.local-008.instrument-identity-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_IDENTITY_ONLY",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_PARTIAL_TASK",
+  "source_candidate_evidence": "evidence/local-007/contract-metadata-2026-09-18.json",
+  "probe_command": "uv run --extra market-data futures-agent-os market-data identity-probe --credentials-file .runtime/tqsdk.toml --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20 --max-age-seconds 3600",
+  "read_only_live_probe": {
+    "contracts": ["SHFE.rb2701", "DCE.i2701", "CZCE.MA610"],
+    "source_max_age_seconds": 3600,
+    "purpose": "After-close static identity diagnostic, not fresh decision market data",
+    "actual_contracts_resolved": 3,
+    "dominant_references_resolved": 3,
+    "release_aliases": 9,
+    "release_content_sha256_present": true,
+    "order_api_called": false
+  },
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_008_source_instrument_registry.py": "8 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1030 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "provider_data_use_and_retention_rights_by_purpose",
+    "complete_pit_contract_rules",
+    "dated_trading_calendar",
+    "immutable_quote_manifest_and_q3_q4_quality",
+    "agent_proposal_through_deterministic_simulation_and_review_for_three_varieties",
+    "fault_recovery_and_live_simulation_evidence"
+  ],
+  "decision_eligible": false,
+  "execution_authority": false,
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

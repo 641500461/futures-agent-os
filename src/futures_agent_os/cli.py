@@ -29,6 +29,7 @@ from futures_agent_os.channel_gateway.runtime import GatewayRuntime
 from futures_agent_os.local_trial import run_local_trial
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, observe_tq_quotes, read_tq_quotes
 from futures_agent_os.adapters.tqsdk_contract_metadata import read_tq_contract_metadata
+from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -66,6 +67,13 @@ def build_parser() -> argparse.ArgumentParser:
     contract_probe.add_argument("--timeout-seconds", type=int, default=15)
     contract_probe.add_argument("--max-age-seconds", type=int, default=120)
     contract_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
+    identity_probe = market_data_subcommands.add_parser(
+        "identity-probe", help="build a PIT instrument-identity diagnostic without rule authority"
+    )
+    identity_probe.add_argument("--symbols", nargs="+", required=True, help="explicit TqSdk main or listed contracts")
+    identity_probe.add_argument("--timeout-seconds", type=int, default=15)
+    identity_probe.add_argument("--max-age-seconds", type=int, default=120)
+    identity_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -395,7 +403,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "market-data":
         try:
             credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
-            if args.market_data_action == "contract-probe":
+            if args.market_data_action in ("contract-probe", "identity-probe"):
                 if len(args.symbols) != len(set(args.symbols)):
                     raise TqQuoteError("metadata probe requires unique symbols")
                 candidates = [
@@ -408,6 +416,25 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
                     for symbol in args.symbols
                 ]
+                if args.market_data_action == "identity-probe":
+                    registry = build_tq_instrument_registry(tuple(candidates))
+                    print(
+                        json.dumps(
+                            {
+                                "status": "PIT_INSTRUMENT_IDENTITY_ONLY",
+                                "registry_id": str(registry.registry_id),
+                                "release_version": registry.release_version,
+                                "content_sha256": registry.expected_content_sha256,
+                                "aliases": [item.alias for item in registry.aliases],
+                                "rules_eligible": False,
+                                "decision_eligible": False,
+                                "execution_authority": False,
+                            },
+                            ensure_ascii=False,
+                            sort_keys=True,
+                        )
+                    )
+                    return 0
                 print(
                     json.dumps(
                         {
