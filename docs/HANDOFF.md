@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第十五段进展：readiness 契约扩展到 6 项，新增 CLI 使用有效 grant JSON 仍无法越过完整规则门禁的反例；证据摘要同步为 6 项定向测试。上一段真实复核和 `make check` 结果不变；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第十四段进展：补充 `docs/LOCAL-008-READINESS.md`，固定 readiness 命令用法、grant JSON 字段和 fail-closed 解释，明确登录凭据不能写入 grant 文件，且 grant 不能替代完整规则、日期化交易日历或 Q3/Q4。该文档只描述已实现的诊断入口，不宣称供应商条款已确认。上一段真实复核和 `make check` 结果不变；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第十三段进展：新增只读 `market-data readiness` 门禁命令和 `tqsdk_readiness` 适配器，按品种分别汇总 `identity_ready`、source-use grant 是否存在/生效、模拟用途是否授权、完整规则、决策资格和执行权限；支持可选的 operator-reviewed grant JSON，但没有 grant 时始终 fail closed。命令默认诊断 SHFE.RB、DCE.I、CZCE.MA，真实只读复核成功解析 `SHFE.rb2701`、`DCE.i2701`、`CZCE.MA610`，并明确 `identity_ready=true`、`source_use_grant_present=false`、`rules_eligible=false`、`decision_eligible=false`、`execution_authority=false`，八类规则缺口逐项列出。Evidence：`evidence/local-008/readiness-command-partial-2026-09-18.json`。新增 readiness 契约 4 项；定向测试、mypy、ruff 和 diff check 通过。该命令不写入行情、不调用订单接口，也不改变真实授权/规则/日历/三品种真实闭环仍未完成的状态；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
