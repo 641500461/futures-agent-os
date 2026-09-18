@@ -11,9 +11,11 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
     TqCertifiedQuoteWindow,
     assemble_tq_market_snapshot,
 )
+from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
+    CATALOG_VERSION,
     AgentTaskEnvelope,
     ArtifactKind,
     ResultStatus,
@@ -341,6 +343,45 @@ def test_certified_q4_quote_window_assembles_only_with_aligned_pit_authorities()
             rule_resolution=frozen.rule_resolution,
             quality_policy=frozen.quality_policy,
         )
+
+
+def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
+    frozen = snapshot()
+    evidence = snapshot_artifact_ref(frozen)
+    correlation = EntityId.new("correlation")
+    task = AgentTaskEnvelope(
+        EntityId.new("agent_task"),
+        EntityId.new("session"),
+        correlation,
+        TraceContext(correlation, EntityId.new("trace")),
+        AgentRoleId.STRATEGY.value,
+        CATALOG_VERSION,
+        "assess certified quote",
+        "produce one bounded strategy candidate",
+        (TriggerSource.MARKET,),
+        (evidence,),
+        (),
+        ("market_snapshot",),
+        definition_for(AgentRoleId.STRATEGY.value).budget,
+        (ArtifactKind.STRATEGY_CANDIDATE,),
+        frozen.as_of,
+        at(15),
+    )
+
+    result = TqQuoteStrategyAgent().propose(task, frozen)
+
+    assert result.candidate is not None
+    assert result.candidate.decision.value == "NO_TRADE"
+    assert result.source_refs == (evidence,)
+    assert not hasattr(result.candidate, "order")
+
+    stronger = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    stronger_evidence = snapshot_artifact_ref(stronger)
+    stronger_task = replace(task, input_artifacts=(stronger_evidence,), as_of=stronger.as_of)
+    stronger_result = TqQuoteStrategyAgent().propose(stronger_task, stronger)
+    assert stronger_result.candidate is not None
+    assert stronger_result.candidate.decision.value == "TRADE"
+    assert stronger_result.candidate.protection_intent is not None
 
 
 def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:

@@ -43,6 +43,7 @@ from .tqsdk_quote_quality import (
     assemble_tq_market_snapshot,
     certify_tq_quote_window,
 )
+from .tqsdk_strategy_agent import TqQuoteStrategyAgent, TqQuoteStrategyPolicy, snapshot_artifact_ref
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -76,6 +77,9 @@ __all__ = [
     "TqQuoteWindowQualityPolicy",
     "assemble_tq_market_snapshot",
     "certify_tq_quote_window",
+    "TqQuoteStrategyAgent",
+    "TqQuoteStrategyPolicy",
+    "snapshot_artifact_ref",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",

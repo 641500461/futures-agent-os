@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第八段进展：新增 `TqQuoteStrategyAgent`，只接受执行用途且已通过 Q4/PIT 门禁的 `MarketSnapshot`，将确定性的双边盘口不平衡转为有界 `StrategyCandidate`（TRADE 或 NO_TRADE），证据绑定 snapshot artifact；Strategy 角色目录显式允许 MarketSnapshot 输入。Agent 输出没有 TradePlan、Order、成交或风控权限，仍须后续 owner 风控。新增提案正反测试；全量 `make check` 通过（2 schema、1 unit、20 property、1053 contract）。Evidence：`evidence/local-008/agent-proposal-partial-2026-09-18.json`。当前仍只有合成 grant/快照，真实授权、RB/I/MA 规则/日历、真实 Q3/Q4、owner 风控/模拟成交/保护/结算/复盘闭环未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第七段进展：Q4 认证窗口现可通过 `assemble_tq_market_snapshot` 进入标准 PIT `MarketSnapshot`，但组装必须同时绑定实际合约 `InstrumentRegistry Resolution`、完整 `ContractRuleRegistry RuleResolution` 和同一 `as_of` 的 `TradingCalendar/TradingDateResolution`；连续合约或时点错配直接拒绝。新增组装成功与权威错配反例测试；全量 `make check` 通过（2 schema、1 unit、20 property、1052 contract）。Evidence：`evidence/local-008/q4-quote-window-partial-2026-09-18.json`。当前证据仍为合成测试 grant/数据，真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种 Agent 闭环未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第六段进展：新增 `certify_tq_quote_window`，把至少三个连续 Q2 报价在 immutable RAW/NORMALIZED_PIT 谱系、同实际合约/来源/规则/grant、单调时间、双边盘口、延迟与新鲜度全部通过后，确定性晋级为 `Q4_EXECUTION` 的本地模拟窗口；输出带策略版本、上游清单和最新观察记录引用。缺样本、重复/乱序、陈旧、延迟超限、授权用途不足或磁盘清单/哈希不一致均在写入新窗口前拒绝。此 Q4 只代表本地模拟数据质量，不替代真实来源授权、完整规则或交易日历。新增 2 项定向契约；全量 `make check` 通过（2 schema、1 unit、20 property、1051 contract）。Evidence：`evidence/local-008/q4-quote-window-partial-2026-09-18.json`。真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种 Agent 闭环仍未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
