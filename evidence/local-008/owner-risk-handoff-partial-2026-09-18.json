@@ -1,0 +1,32 @@
+{
+  "schema": "futures-agent-os.local-008.owner-risk-handoff-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_OWNER_PLAN_AND_RISK",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "validated_path": "Q4 MarketSnapshot -> proposal-only StrategyCandidate -> owner recomputation -> draft TradePlan -> deterministic RiskEngine APPROVE",
+  "owner_recomputed": [
+    "signal direction from current bid/ask sizes",
+    "entry side from current ask/bid",
+    "quantity from ContractRuleVersion minimum_order_quantity",
+    "stop distance from ContractRuleVersion tick_size and owner stop_ticks",
+    "max loss from entry/stop, quantity and ContractRuleVersion multiplier",
+    "price-limit containment and simulation-account identity"
+  ],
+  "agent_authority": "Agent cannot set executable quantity/protection truth and cannot create Order or submit a plan",
+  "risk_result": "Synthetic local test RiskEngine returned APPROVE; risk owner remains separate from Agent adapter",
+  "source_rights": "Synthetic test grant, synthetic Q4 snapshot and synthetic RiskConstitution only",
+  "tests": {
+    "uv run pytest -q tests/contract/test_market_snapshot_contracts.py": "21 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1053 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry and dated TradingCalendar for SHFE.RB, DCE.I and CZCE.MA",
+    "real Q3/Q4 quote evidence",
+    "simulation fill, protection exit, settlement and review Journal for three real varieties"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

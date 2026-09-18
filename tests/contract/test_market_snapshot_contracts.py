@@ -12,6 +12,7 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
     assemble_tq_market_snapshot,
 )
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
+from futures_agent_os.adapters.tqsdk_owner_gate import owner_materialize_trade_plan
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
@@ -89,6 +90,7 @@ from futures_agent_os.shared_kernel import (
     TradingDate,
     canonical_sha256,
 )
+from futures_agent_os.portfolio_risk import RiskConstitution, RiskDecisionOutcome, RiskEngine
 from futures_agent_os.research_experiment import (
     CritiqueStatus,
     DeterministicResearchTools,
@@ -374,6 +376,14 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
     assert result.candidate.decision.value == "NO_TRADE"
     assert result.source_refs == (evidence,)
     assert not hasattr(result.candidate, "order")
+    no_trade_owner = owner_materialize_trade_plan(
+        result,
+        frozen,
+        account_id=EntityId.new("simulation_account"),
+        now=frozen.as_of,
+    )
+    assert no_trade_owner.plan is None
+    assert no_trade_owner.reason == "PROPOSAL_NO_TRADE"
 
     stronger = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
     stronger_evidence = snapshot_artifact_ref(stronger)
@@ -382,6 +392,32 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
     assert stronger_result.candidate is not None
     assert stronger_result.candidate.decision.value == "TRADE"
     assert stronger_result.candidate.protection_intent is not None
+    owner = owner_materialize_trade_plan(
+        stronger_result,
+        stronger,
+        account_id=EntityId.new("simulation_account"),
+        now=stronger.as_of,
+    )
+    assert owner.plan is not None
+    assert owner.plan.instrument == instrument().reference_id
+    assert owner.plan.quantity == Decimal("1")
+    risk = RiskEngine(
+        RiskConstitution(
+            "local-simulation",
+            1,
+            "a" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        )
+    ).decide(
+        owner.plan,
+        decision_id=EntityId.new("risk_decision"),
+        now=stronger.as_of,
+        data_quality=Decimal("1"),
+    )
+    assert risk.outcome is RiskDecisionOutcome.APPROVE
 
 
 def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:
