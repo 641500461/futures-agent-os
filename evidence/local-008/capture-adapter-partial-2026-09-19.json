@@ -1,0 +1,35 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL_PROGRESS",
+  "date": "2026-09-19",
+  "implementation_model": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "capability": "grant-gated-bounded-tqsdk-quote-window-capture",
+  "implemented": [
+    "preflight requires exactly one per-variety grant covering SIMULATION_DECISION, SIMULATION_EXECUTION, and LOCAL_RAW_RETENTION",
+    "preflight runs before TqSdk API construction",
+    "actual contract is fixed on the first source update and rollover is rejected",
+    "source timestamps must be strictly increasing and same-timestamp quote drift is rejected",
+    "all samples are admitted and bound to exact InstrumentRegistry and complete contract rules before the first write",
+    "accepted samples are persisted through existing immutable RAW and NORMALIZED_PIT Q2 stores",
+    "each per-contract window is audited by the existing Q4 quote-quality certifier"
+  ],
+  "explicit_non_claims": [
+    "Q4 quote-window quality does not by itself grant decision eligibility",
+    "dated TradingCalendar and reference gate are still required before MarketSnapshot assembly",
+    "execution_authority remains false and no order API is called",
+    "the test uses synthetic grant/rule data and is not real supplier authorization evidence"
+  ],
+  "tests": {
+    "targeted": "uv run pytest -q tests/contract/test_local_008_tqsdk_pit_dataset.py tests/contract/test_local_008_tqsdk_readiness.py",
+    "targeted_result": "14 passed",
+    "full_check": "make check",
+    "full_check_result": "1077 contract passed; 20 property passed; 2 schema passed; 1 unit passed; ruff, mypy, secret scan, and health passed",
+    "runtime_preflight": "uv run futures-agent-os market-data capture --symbols KQ.m@DCE.i --credentials-file .runtime/tqsdk.toml --grant-file .runtime/missing-grant.json --rule-file .runtime/missing-rules.json",
+    "runtime_preflight_result": "exit 1, FAILED_CLOSED/FileNotFoundError, no TqSdk connection log observed"
+  },
+  "evidence_files": [
+    "src/futures_agent_os/adapters/tqsdk_quote_capture.py",
+    "tests/contract/test_local_008_tqsdk_pit_dataset.py"
+  ]
+}

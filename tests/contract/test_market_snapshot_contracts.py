@@ -13,7 +13,11 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
 )
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
 from futures_agent_os.adapters.tqsdk_owner_gate import owner_materialize_trade_plan
-from futures_agent_os.adapters.tqsdk_simulation import review_simulation_episode, simulate_owner_plan
+from futures_agent_os.adapters.tqsdk_simulation import (
+    review_simulation_episode,
+    run_tq_simulation_cycle,
+    simulate_owner_plan,
+)
 from futures_agent_os.accounting_settlement import SimulationAccount
 from futures_agent_os.execution_simulation import L1Bar
 from futures_agent_os.learning_review import DecisionJournal
@@ -485,6 +489,94 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
     )
     assert rejected.status == "RISK_REJECTED"
     assert rejected.order is None
+
+
+def test_tq_simulation_cycle_wires_agent_owner_simulation_and_review() -> None:
+    stronger = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    cycle = run_tq_simulation_cycle(
+        stronger,
+        account_id=account_id,
+        constitution=RiskConstitution(
+            "local-cycle",
+            1,
+            "c" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        journal=DecisionJournal(EntityId.new("decision_journal")),
+        now=stronger.as_of,
+    )
+    assert cycle.status == "SIMULATION_REVIEWED"
+    assert cycle.proposal.candidate is not None
+    assert cycle.proposal.candidate.decision.value == "TRADE"
+    assert cycle.owner.plan is not None
+    assert cycle.simulation is not None
+    assert cycle.review is not None
+    assert len(cycle.review.journal_entries) == 3
+    assert account.state.lots == ()
+    account.assert_conservation()
+
+
+def test_tq_simulation_cycle_rejects_ineligible_snapshot_before_agent() -> None:
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    with pytest.raises(ValueError, match="not execution eligible"):
+        run_tq_simulation_cycle(
+            snapshot(quality_level=DataQualityLevel.Q2_RESEARCH),
+            account_id=account_id,
+            constitution=RiskConstitution(
+                "local-cycle-q2",
+                1,
+                "d" * 64,
+                Decimal("500"),
+                Decimal("10000"),
+                Decimal("10"),
+                Decimal("0.2"),
+            ),
+            account=account,
+            open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+            exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+            journal=DecisionJournal(EntityId.new("decision_journal")),
+            now=at(14),
+        )
+
+
+def test_tq_simulation_cycle_no_trade_has_no_simulation_or_review_side_effect() -> None:
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    cycle = run_tq_simulation_cycle(
+        snapshot(),
+        account_id=account_id,
+        constitution=RiskConstitution(
+            "local-cycle-no-trade",
+            1,
+            "e" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        journal=DecisionJournal(EntityId.new("decision_journal")),
+        now=at(14),
+    )
+    assert cycle.status == "PROPOSAL_NO_TRADE"
+    assert cycle.proposal.candidate is not None
+    assert cycle.proposal.candidate.decision.value == "NO_TRADE"
+    assert cycle.owner.plan is None
+    assert cycle.simulation is None
+    assert cycle.review is None
+    assert account.state.lots == ()
+    account.assert_conservation()
 
 
 def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:

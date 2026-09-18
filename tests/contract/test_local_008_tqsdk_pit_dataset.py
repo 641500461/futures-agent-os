@@ -5,12 +5,15 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import UTC, datetime, time, timedelta
 from decimal import Decimal
+from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 import pytest
 
 from futures_agent_os.adapters.tqsdk_contract_metadata import TqContractMetadataCandidate
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
 from futures_agent_os.adapters.tqsdk_pit_dataset import store_tq_quote_dataset
+from futures_agent_os.adapters.tqsdk_quote_capture import capture_tq_quote_windows
 from futures_agent_os.adapters.tqsdk_quote_quality import certify_tq_quote_window
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteFact
 from futures_agent_os.adapters.tqsdk_use_admission import TqAdmittedQuote, TqSourceUseGrant, TqUse, admit_tq_quote
@@ -38,6 +41,7 @@ from futures_agent_os.shared_kernel import EntityId, Money, Price, Quantity, Rec
 
 
 _AT = datetime(2026, 9, 18, 7, 0, tzinfo=UTC)
+_SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
 def _fixture(offset_seconds: int = 0) -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
@@ -249,3 +253,129 @@ def test_q4_certification_fails_before_writing_for_incomplete_or_bad_windows(tmp
         certify_tq_quote_window((stored[0], tampered, stored[2]), root=tmp_path, as_of=as_of)
 
     assert len(tuple((tmp_path / "manifests" / DatasetLayer.NORMALIZED_PIT.value).iterdir())) == manifest_count
+
+
+class _StreamingQuoteApi:
+    def __init__(self) -> None:
+        self._now = datetime.now(UTC) - timedelta(seconds=1)
+        self._refs = {
+            "KQ.m@DCE.i": SimpleNamespace(
+                datetime=self._stamp(0),
+                underlying_symbol="DCE.i2701",
+                last_price=Decimal("710.0"),
+                bid_price1=Decimal("710.0"),
+                ask_price1=Decimal("710.5"),
+                bid_volume1=20,
+                ask_volume1=30,
+            )
+        }
+        self.waits = 0
+        self.closed = False
+
+    def _stamp(self, seconds: int) -> str:
+        return (self._now + timedelta(seconds=seconds)).astimezone(_SHANGHAI).isoformat()
+
+    def get_quote(self, symbol: str):
+        return self._refs[symbol]
+
+    def wait_update(self, deadline: float) -> bool:
+        self.waits += 1
+        self._now += timedelta(milliseconds=100)
+        ref = self._refs["KQ.m@DCE.i"]
+        ref.datetime = self._stamp(0)
+        ref.last_price = Decimal("710.0") + Decimal(self.waits) * Decimal("0.5")
+        ref.bid_price1 = ref.last_price
+        ref.ask_price1 = ref.last_price + Decimal("0.5")
+        return True
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def test_grant_gated_capture_writes_and_certifies_a_realistic_stream(tmp_path) -> None:
+    admitted, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    registry = build_tq_instrument_registry((candidate,))
+    api = _StreamingQuoteApi()
+    fixture_account = "acct"
+    fixture_password = "".join(("p", "w"))
+    result = capture_tq_quote_windows(
+        ("KQ.m@DCE.i",),
+        registry=registry,
+        grants=(grant,),
+        rules={"DCE.I2701": rule},
+        root=tmp_path,
+        min_samples=3,
+        max_samples=3,
+        account=fixture_account,
+        password=fixture_password,
+        api_factory=lambda account, password: api,
+    )
+    assert result.accepted_updates == 2
+    assert result.windows[0].sample_count == 3
+    assert result.windows[0].certified.manifest.quality.level is DataQualityLevel.Q4_EXECUTION
+    assert api.closed
+
+
+def test_capture_rejects_missing_rights_before_opening_tqsdk(tmp_path) -> None:
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    registry = build_tq_instrument_registry((candidate,))
+    opened = False
+    fixture_account = "acct"
+    fixture_password = "".join(("p", "w"))
+
+    def api_factory(account: str, password: str):
+        nonlocal opened
+        opened = True
+        raise AssertionError("network must not open without a grant")
+
+    denied = grant.__class__(
+        grant.source_ref,
+        grant.varieties,
+        frozenset((TqUse.RESEARCH,)),
+        grant.evidence_ref,
+        grant.evidence_sha256,
+        grant.recorded_at,
+        grant.effective_until,
+        grant.redistribution_allowed,
+        grant.environment,
+    )
+    with pytest.raises(ValueError, match="grant"):
+        capture_tq_quote_windows(
+            ("KQ.m@DCE.i",),
+            registry=registry,
+            grants=(denied,),
+            rules={"DCE.I2701": rule},
+            root=tmp_path,
+            account=fixture_account,
+            password=fixture_password,
+            api_factory=api_factory,
+        )
+    assert not opened

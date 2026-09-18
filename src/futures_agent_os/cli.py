@@ -28,6 +28,7 @@ from futures_agent_os.channel_gateway.readiness import diagnose_gateway_file
 from futures_agent_os.channel_gateway.runtime import GatewayRuntime
 from futures_agent_os.local_trial import run_local_trial
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, observe_tq_quotes, read_tq_quotes
+from futures_agent_os.adapters.tqsdk_quote_capture import capture_tq_quote_windows
 from futures_agent_os.adapters.tqsdk_contract_metadata import read_tq_contract_metadata
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
 from futures_agent_os.adapters.tqsdk_calendar_release import load_tq_trading_calendar
@@ -110,6 +111,18 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="optional dated tqsdk-trading-calendar-release-v1 JSON",
     )
+    capture = market_data_subcommands.add_parser(
+        "capture", help="capture grant-gated quote windows into local Q2/Q4 simulation data"
+    )
+    capture.add_argument("--symbols", nargs="+", required=True, help="explicit TqSdk main or listed contracts")
+    capture.add_argument("--grant-file", type=Path, required=True, help="operator-reviewed TqSdk source-use grant JSON")
+    capture.add_argument("--rule-file", type=Path, required=True, help="complete tqsdk-contract-rule-release-v1 JSON")
+    capture.add_argument("--root", type=Path, default=Path(".runtime/tq-data"), help="local append-only data root")
+    capture.add_argument("--duration-seconds", type=int, default=30)
+    capture.add_argument("--min-samples", type=int, default=3)
+    capture.add_argument("--max-samples", type=int, default=100)
+    capture.add_argument("--max-age-seconds", type=int, default=120)
+    capture.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -439,6 +452,45 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "market-data":
         try:
             credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
+            if args.market_data_action == "capture":
+                if len(args.symbols) != len(set(args.symbols)):
+                    raise TqQuoteError("capture requires unique symbols")
+                # Load and validate the operator grant before any metadata
+                # probe can construct a TqSdk session.
+                grants = load_tq_source_use_grants(args.grant_file)
+                capture_candidates = tuple(
+                    read_tq_contract_metadata(
+                        symbol,
+                        timeout_seconds=args.duration_seconds if args.duration_seconds >= 1 else 1,
+                        max_age_seconds=args.max_age_seconds,
+                        account=credentials[0],
+                        password=credentials[1],
+                    )
+                    for symbol in args.symbols
+                )
+                registry = build_tq_instrument_registry(capture_candidates)
+                reference_as_of = RecordedAt.from_datetime(datetime.now(UTC))
+                rule_registry = load_tq_contract_rule_registry(
+                    args.rule_file,
+                    instrument_registry=registry,
+                    as_of=reference_as_of,
+                )
+                rules = {rule.instrument.reference_id: rule for rule in rule_registry.rules}
+                captured = capture_tq_quote_windows(
+                    tuple(args.symbols),
+                    registry=registry,
+                    grants=grants,
+                    rules=rules,
+                    root=args.root,
+                    duration_seconds=args.duration_seconds,
+                    min_samples=args.min_samples,
+                    max_samples=args.max_samples,
+                    max_age_seconds=args.max_age_seconds,
+                    account=credentials[0],
+                    password=credentials[1],
+                )
+                print(json.dumps(captured.to_dict(), ensure_ascii=False, sort_keys=True))
+                return 0
             if args.market_data_action == "readiness":
                 if len(args.symbols) != len(set(args.symbols)):
                     raise TqQuoteError("readiness requires unique symbols")

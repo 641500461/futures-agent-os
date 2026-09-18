@@ -48,7 +48,9 @@ from .tqsdk_owner_gate import OwnerPlanPolicy, OwnerPlanResult, owner_materializ
 from .tqsdk_simulation import (
     OwnerSimulationResult,
     SimulationReviewResult,
+    TqSimulationCycleResult,
     review_simulation_episode,
+    run_tq_simulation_cycle,
     simulate_owner_plan,
 )
 from .tqsdk_readiness import (
@@ -64,6 +66,7 @@ from .tqsdk_readiness import (
 from .tqsdk_reference_gate import TqReferenceReleaseCheck, check_tq_reference_release
 from .tqsdk_rule_release import TQ_RULE_RELEASE_SCHEMA, load_tq_contract_rule_registry
 from .tqsdk_calendar_release import TQ_CALENDAR_RELEASE_SCHEMA, load_tq_trading_calendar
+from .tqsdk_quote_capture import CapturedTqQuoteWindow, TqQuoteCaptureResult, capture_tq_quote_windows
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -105,7 +108,9 @@ __all__ = [
     "owner_materialize_trade_plan",
     "OwnerSimulationResult",
     "SimulationReviewResult",
+    "TqSimulationCycleResult",
     "review_simulation_episode",
+    "run_tq_simulation_cycle",
     "simulate_owner_plan",
     "REQUIRED_VARIETIES",
     "TqThreeVarietyReadiness",
@@ -121,6 +126,9 @@ __all__ = [
     "load_tq_contract_rule_registry",
     "TQ_CALENDAR_RELEASE_SCHEMA",
     "load_tq_trading_calendar",
+    "CapturedTqQuoteWindow",
+    "TqQuoteCaptureResult",
+    "capture_tq_quote_windows",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",

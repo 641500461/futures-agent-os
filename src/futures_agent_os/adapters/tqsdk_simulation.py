@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timedelta
 from decimal import Decimal
 
 from futures_agent_os.accounting_settlement import SimulationAccount
@@ -27,8 +28,21 @@ from futures_agent_os.learning_review import (
     TradeEpisode,
     TradeReview,
 )
+from futures_agent_os.agent_orchestration import (
+    AgentRoleId,
+    AgentTaskEnvelope,
+    ArtifactKind,
+    CATALOG_VERSION,
+    StrategyAgentResult,
+    TriggerSource,
+    definition_for,
+)
+from futures_agent_os.reference_market_data import MarketSnapshot, SnapshotPurpose
 from futures_agent_os.portfolio_risk import RiskConstitution, RiskEngine
-from futures_agent_os.shared_kernel import EntityId, RecordedAt, canonical_sha256
+from futures_agent_os.shared_kernel import EntityId, RecordedAt, TraceContext, canonical_sha256
+
+from .tqsdk_owner_gate import OwnerPlanPolicy, OwnerPlanResult, owner_materialize_trade_plan
+from .tqsdk_strategy_agent import TqQuoteStrategyAgent, TqQuoteStrategyPolicy, snapshot_artifact_ref
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,6 +60,99 @@ class SimulationReviewResult:
     review: TradeReview
     reflection: Reflection
     journal_entries: tuple[DecisionJournalEntry, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class TqSimulationCycleResult:
+    """One complete snapshot-to-review cycle with no external order route."""
+
+    task: AgentTaskEnvelope
+    proposal: StrategyAgentResult
+    owner: OwnerPlanResult
+    simulation: OwnerSimulationResult | None
+    review: SimulationReviewResult | None
+    status: str
+
+
+def run_tq_simulation_cycle(
+    snapshot: MarketSnapshot,
+    *,
+    account_id: EntityId,
+    constitution: RiskConstitution,
+    account: SimulationAccount,
+    open_bar: L1Bar,
+    exit_bar: L1Bar,
+    journal: DecisionJournal,
+    now: RecordedAt,
+    strategy_policy: TqQuoteStrategyPolicy = TqQuoteStrategyPolicy(),
+    owner_policy: OwnerPlanPolicy = OwnerPlanPolicy(),
+) -> TqSimulationCycleResult:
+    """Run the deterministic Agent-owner-simulation-review handoff.
+
+    The strategy agent can emit only a bounded proposal. The owner and
+    RiskEngine remain the only path to a local simulated order; no connector
+    or real-money authority is available from this function.
+    """
+
+    if not isinstance(snapshot, MarketSnapshot):
+        raise TypeError("TqSdk simulation cycle requires a MarketSnapshot")
+    if snapshot.intended_purpose is not SnapshotPurpose.EXECUTION:
+        raise ValueError("TqSdk simulation cycle requires an execution-purpose snapshot")
+    eligibility = snapshot.eligible_for(SnapshotPurpose.EXECUTION)
+    if eligibility is not None:
+        raise ValueError(f"TqSdk simulation snapshot is not execution eligible: {eligibility.message}")
+    if not isinstance(account_id, EntityId) or account_id.namespace != "simulation_account":
+        raise ValueError("TqSdk simulation cycle requires a simulation_account identity")
+    if not isinstance(constitution, RiskConstitution) or not isinstance(account, SimulationAccount):
+        raise TypeError("TqSdk simulation cycle requires typed risk and account values")
+    if not isinstance(open_bar, L1Bar) or not isinstance(exit_bar, L1Bar):
+        raise TypeError("TqSdk simulation cycle requires L1 bars")
+    if not isinstance(journal, DecisionJournal) or not isinstance(now, RecordedAt):
+        raise TypeError("TqSdk simulation cycle requires a journal and RecordedAt")
+
+    evidence = snapshot_artifact_ref(snapshot)
+    cycle_key = f"tqsdk-cycle:{snapshot.snapshot_id}:{now.value.isoformat()}"
+    correlation_id = EntityId.deterministic("correlation", cycle_key)
+    task = AgentTaskEnvelope(
+        EntityId.deterministic("agent_task", cycle_key),
+        EntityId.deterministic("session", cycle_key),
+        correlation_id,
+        TraceContext(correlation_id, EntityId.deterministic("trace", cycle_key)),
+        AgentRoleId.STRATEGY.value,
+        CATALOG_VERSION,
+        "assess the certified TqSdk quote snapshot",
+        "produce one bounded strategy candidate",
+        (TriggerSource.MARKET,),
+        (evidence,),
+        (),
+        ("market_snapshot",),
+        definition_for(AgentRoleId.STRATEGY.value).budget,
+        (ArtifactKind.STRATEGY_CANDIDATE,),
+        snapshot.as_of,
+        RecordedAt.from_datetime(snapshot.as_of.value + timedelta(seconds=30)),
+    )
+    proposal = TqQuoteStrategyAgent(strategy_policy).propose(task, snapshot)
+    owner = owner_materialize_trade_plan(
+        proposal,
+        snapshot,
+        account_id=account_id,
+        now=now,
+        policy=owner_policy,
+    )
+    if owner.plan is None:
+        return TqSimulationCycleResult(task, proposal, owner, None, None, owner.reason)
+    simulation = simulate_owner_plan(
+        owner.plan,
+        constitution=constitution,
+        account=account,
+        open_bar=open_bar,
+        exit_bar=exit_bar,
+        now=now,
+    )
+    if simulation.status != "SIMULATION_COMPLETED":
+        return TqSimulationCycleResult(task, proposal, owner, simulation, None, simulation.status)
+    review = review_simulation_episode(simulation, owner.plan, journal=journal, projected_at=now)
+    return TqSimulationCycleResult(task, proposal, owner, simulation, review, "SIMULATION_REVIEWED")
 
 
 def simulate_owner_plan(
@@ -209,4 +316,11 @@ def review_simulation_episode(
     return SimulationReviewResult(episode, review, reflection, entries)
 
 
-__all__ = ["OwnerSimulationResult", "SimulationReviewResult", "simulate_owner_plan", "review_simulation_episode"]
+__all__ = [
+    "OwnerSimulationResult",
+    "SimulationReviewResult",
+    "TqSimulationCycleResult",
+    "run_tq_simulation_cycle",
+    "simulate_owner_plan",
+    "review_simulation_episode",
+]

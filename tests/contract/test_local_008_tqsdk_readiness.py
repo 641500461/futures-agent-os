@@ -145,6 +145,29 @@ def test_readiness_cli_reports_fail_closed_without_grant(
     assert payload["execution_authority"] is False
 
 
+def test_capture_cli_loads_grant_before_any_metadata_session(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
+) -> None:
+    def unexpected_metadata_probe(symbol: str, **_kwargs):
+        raise AssertionError("metadata must not be read before the grant")
+
+    monkeypatch.setattr("futures_agent_os.cli.read_tq_contract_metadata", unexpected_metadata_probe)
+    result = main(
+        [
+            "market-data",
+            "capture",
+            "--symbols",
+            "KQ.m@DCE.i",
+            "--grant-file",
+            str(tmp_path / "missing-grant.json"),
+            "--rule-file",
+            str(tmp_path / "rules.json"),
+        ]
+    )
+    assert result == 1
+    assert json.loads(capsys.readouterr().out) == {"reason": "FileNotFoundError", "status": "FAILED_CLOSED"}
+
+
 def test_grant_file_parser_rejects_non_boolean_policy_and_accepts_typed_record(tmp_path) -> None:
     path = tmp_path / "grants.json"
     path.write_text(
