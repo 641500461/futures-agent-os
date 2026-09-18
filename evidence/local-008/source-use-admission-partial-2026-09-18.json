@@ -1,0 +1,28 @@
+{
+  "schema": "futures-agent-os.local-008.source-use-admission-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_USE_GATE_IMPLEMENTED_NO_REAL_GRANT",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_PARTIAL_TASK",
+  "gate": {
+    "source": "tqsdk:quote:v1",
+    "scope": "exact exchange variety and typed purpose",
+    "purposes": ["DISPLAY", "RESEARCH", "BACKTEST", "SIMULATION_DECISION", "SIMULATION_EXECUTION", "LOCAL_RAW_RETENTION", "REPORT_EXPORT"],
+    "source_rights_evidence_required": true,
+    "pit_visibility_and_expiry_required": true,
+    "overlapping_grants_fail_closed": true,
+    "empty_grants_rejected_before_network": true,
+    "live_provider_grant_registered": false,
+    "market_snapshot_q3_q4_authority": false,
+    "simulation_execution_authority": false
+  },
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_008_tqsdk_use_admission.py": "6 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1043 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": ["verified provider terms and a scoped real grant", "complete PIT contract rules and calendar", "immutable quote manifest and Q3/Q4 quality", "three-variety agent simulation/review cycle"],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

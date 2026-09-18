@@ -48,4 +48,6 @@ uv run --extra market-data futures-agent-os market-data contract-probe \
 
 这个探针只验证 read-only source 边界。真实 Agent 模拟决策前，还必须完成来源使用权、品种和合约规则、交易日历、不可变数据清单、PIT/质量等级和完整模拟闭环的独立验收。AG/CU 既有研究 manifest 不因探针支持其他品种而自动扩权；Paper 和真实订单路由仍关闭。
 
+新的 `read_tq_quotes_for_purpose` 是程序内部的用途准入入口，要求另有逐品种、逐用途、带条款证据摘要和有效期的 `TqSourceUseGrant`。本项目目前没有真实 grant；仅能运行上述只读诊断。授权记录本身也不证明供应商已经授予相应权利，必须先核对并保存适用条款证据。即使准入成功，仍须通过完整规则、日历、Q3/Q4 与模拟闭环验收才能开始 Agent 模拟决策。
+
 donor 参考：`futures_workflow` 提交 `4fa37abb7ab6b83f511690ef32391cfab9d52315` 的 `market_data_service.py`、`tqsdk_quote_runner.py`、`futures_universe.json`。新代码是独立重实现，不复制 donor 配置、账号、数据库、订单或 fallback 行为。
