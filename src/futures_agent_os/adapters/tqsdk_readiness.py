@@ -218,6 +218,29 @@ def apply_tq_reference_release(
     )
 
 
+def apply_tq_reference_releases(
+    report: TqThreeVarietyReadiness,
+    checks: Mapping[str, TqReferenceReleaseCheck],
+) -> TqThreeVarietyReadiness:
+    """Apply exact-contract reference checks to an aggregate readiness report."""
+
+    if not isinstance(report, TqThreeVarietyReadiness) or not isinstance(checks, Mapping):
+        raise TypeError("reference upgrades require a readiness report and mapping")
+    upgraded = tuple(
+        apply_tq_reference_release(item, checks[item.actual_contract.upper()])
+        if item.actual_contract.upper() in checks
+        else item
+        for item in report.varieties
+    )
+    return TqThreeVarietyReadiness(
+        upgraded,
+        report.missing_varieties,
+        report.duplicate_varieties,
+        report.registry_id,
+        report.registry_content_sha256,
+    )
+
+
 def build_tq_three_variety_readiness(
     candidates: tuple[TqContractMetadataCandidate, ...],
     *,
@@ -308,6 +331,7 @@ __all__ = [
     "TqVarietyReadiness",
     "assess_tq_variety_readiness",
     "apply_tq_reference_release",
+    "apply_tq_reference_releases",
     "build_tq_three_variety_readiness",
     "load_tq_source_use_grants",
 ]

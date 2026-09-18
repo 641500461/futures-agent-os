@@ -57,6 +57,7 @@ from .tqsdk_readiness import (
     TqVarietyReadiness,
     assess_tq_variety_readiness,
     apply_tq_reference_release,
+    apply_tq_reference_releases,
     build_tq_three_variety_readiness,
     load_tq_source_use_grants,
 )
@@ -111,6 +112,7 @@ __all__ = [
     "TqVarietyReadiness",
     "assess_tq_variety_readiness",
     "apply_tq_reference_release",
+    "apply_tq_reference_releases",
     "build_tq_three_variety_readiness",
     "load_tq_source_use_grants",
     "TqReferenceReleaseCheck",

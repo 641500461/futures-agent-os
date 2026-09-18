@@ -27,6 +27,8 @@
 
   Calendar release progress：新增 `tqsdk-trading-calendar-release-v1` 装载器，要求 exact variety、日期化 session/phase、revision 和 provenance；不做星期或自然日推导，未列日期保持 Failure。Evidence：[`evidence/local-008/calendar-release-loader-partial-2026-09-18.json`](../evidence/local-008/calendar-release-loader-partial-2026-09-18.json)。
 
+  Readiness wiring progress：`market-data readiness` 现在要求 `--rule-file` 与 `--calendar-file` 成对提供，按同一 `as_of` 绑定 grant、实际合约、完整规则和日期化日历；缺任一文件 fail closed。Evidence：[`evidence/local-008/readiness-reference-inputs-partial-2026-09-18.json`](../evidence/local-008/readiness-reference-inputs-partial-2026-09-18.json)。
+
 ## LOCAL-007：现行合约元数据候选与规则缺口（2026-09-18）
 
 - [x] 只读解析主连绑定的实际合约之来源元数据，形成内容摘要和显式规则缺口，作为建立新项目现行 Instrument/ContractRule/Calendar 版本的候选证据。

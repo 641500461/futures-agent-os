@@ -217,3 +217,19 @@ def test_readiness_cli_accepts_reviewed_grant_metadata_but_keeps_rule_gate(
     assert payload["source_use_grant_present"] is True
     assert payload["rules_eligible"] is False
     assert payload["decision_eligible"] is False
+
+
+def test_readiness_cli_requires_rule_and_calendar_as_a_pair(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
+) -> None:
+    candidates = _candidates()
+    by_symbol = {item.requested_symbol: item for item in candidates}
+    monkeypatch.setattr(
+        "futures_agent_os.cli.read_tq_contract_metadata",
+        lambda symbol, **_kwargs: by_symbol[symbol],
+    )
+    rule_path = tmp_path / "rules.json"
+    rule_path.write_text("{}", encoding="utf-8")
+    result = main(["market-data", "readiness", "--rule-file", str(rule_path)])
+    assert result == 1
+    assert json.loads(capsys.readouterr().out) == {"reason": "TqQuoteError", "status": "FAILED_CLOSED"}

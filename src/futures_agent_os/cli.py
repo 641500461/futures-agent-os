@@ -30,7 +30,15 @@ from futures_agent_os.local_trial import run_local_trial
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, observe_tq_quotes, read_tq_quotes
 from futures_agent_os.adapters.tqsdk_contract_metadata import read_tq_contract_metadata
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
-from futures_agent_os.adapters.tqsdk_readiness import build_tq_three_variety_readiness, load_tq_source_use_grants
+from futures_agent_os.adapters.tqsdk_calendar_release import load_tq_trading_calendar
+from futures_agent_os.adapters.tqsdk_readiness import (
+    apply_tq_reference_releases,
+    build_tq_three_variety_readiness,
+    load_tq_source_use_grants,
+)
+from futures_agent_os.adapters.tqsdk_reference_gate import check_tq_reference_release
+from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry
+from futures_agent_os.shared_kernel import ShanghaiTimestamp
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -91,6 +99,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--grant-file",
         type=Path,
         help="optional operator-reviewed TqSdk source-use grant JSON; absence remains fail-closed",
+    )
+    readiness.add_argument(
+        "--rule-file",
+        type=Path,
+        help="optional complete tqsdk-contract-rule-release-v1 JSON",
+    )
+    readiness.add_argument(
+        "--calendar-file",
+        type=Path,
+        help="optional dated tqsdk-trading-calendar-release-v1 JSON",
     )
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
@@ -443,6 +461,32 @@ def main(argv: Sequence[str] | None = None) -> int:
                     grants=grants,
                     as_of=RecordedAt.from_datetime(datetime.now(UTC)),
                 )
+                if (args.rule_file is None) != (args.calendar_file is None):
+                    raise TqQuoteError("readiness requires both --rule-file and --calendar-file")
+                if args.rule_file is not None and args.calendar_file is not None:
+                    reference_as_of = RecordedAt.from_datetime(datetime.now(UTC))
+                    rule_registry = load_tq_contract_rule_registry(
+                        args.rule_file,
+                        instrument_registry=registry,
+                        as_of=reference_as_of,
+                    )
+                    trading_calendar = load_tq_trading_calendar(
+                        args.calendar_file,
+                        instrument_registry=registry,
+                        as_of=reference_as_of,
+                    )
+                    checks = {
+                        candidate.actual_contract.upper(): check_tq_reference_release(
+                            candidate,
+                            instrument_registry=registry,
+                            rule_registry=rule_registry,
+                            trading_calendar=trading_calendar,
+                            market_time=ShanghaiTimestamp.from_iso(candidate.source_time.isoformat()),
+                            as_of=reference_as_of,
+                        )
+                        for candidate in readiness_candidates
+                    }
+                    report = apply_tq_reference_releases(report, checks)
                 print(json.dumps(report.to_dict(), ensure_ascii=False, sort_keys=True))
                 return 0 if report.ready else 1
             if args.market_data_action in ("contract-probe", "identity-probe"):

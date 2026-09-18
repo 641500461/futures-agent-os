@@ -1,0 +1,29 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T23:00:00+00:00",
+  "scope": "readiness CLI reference-input wiring",
+  "required_input_pair": [
+    "--rule-file",
+    "--calendar-file"
+  ],
+  "behavior": [
+    "only one of the pair returns FAILED_CLOSED",
+    "both files are loaded at one as_of",
+    "each candidate source time is checked against exact Instrument, ContractRule, and TradingCalendar authorities",
+    "the resulting simulation decision gate remains separate from real execution authority"
+  ],
+  "verification": {
+    "targeted_contract": "7 readiness tests passed",
+    "full_make_check": "1074 contract, 20 property, 2 schema, 1 unit passed",
+    "mypy": "188 source files passed",
+    "ruff": "passed",
+    "credential_hygiene_check": "passed",
+    "health": "passed"
+  },
+  "boundary": "No real rule, calendar, grant, quote retention, or order was enabled by this wiring change.",
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}
