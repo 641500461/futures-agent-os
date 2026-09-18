@@ -37,6 +37,11 @@ def _raw(at: datetime, actual: str = "DCE.i2701") -> dict[str, object]:
         "lower_limit": 650.0,
         "upper_limit": 750.0,
         "min_limit_order_volume": 1,
+        "max_limit_order_volume": 100,
+        "position_limit": 5000,
+        "open_limit": 1000,
+        "delivery_year": 2027,
+        "delivery_month": 1,
         "expire_datetime": (at + timedelta(days=120)).timestamp(),
         "trading_time": {
             "day": [["09:00:00", "10:15:00"], ["10:30:00", "11:30:00"]],
@@ -54,6 +59,9 @@ def test_valid_metadata_is_hashed_candidate_with_explicit_rule_gaps() -> None:
     assert payload["actual_contract"] == "DCE.i2701"
     assert payload["price_tick"] == "0.5"
     assert payload["volume_multiple"] == 100
+    assert payload["delivery_year"] == 2027
+    assert payload["position_limit"] == 5000
+    assert payload["open_limit"] == 1000
     assert payload["rules_eligible"] is False
     assert payload["decision_eligible"] is False
     assert payload["execution_authority"] is False
@@ -76,6 +84,11 @@ def test_valid_metadata_is_hashed_candidate_with_explicit_rule_gaps() -> None:
         ("lower_limit", 800),
         ("upper_limit", 750.25),
         ("min_limit_order_volume", 0),
+        ("max_limit_order_volume", 0),
+        ("position_limit", -1),
+        ("open_limit", float("nan")),
+        ("delivery_year", 2026),
+        ("delivery_month", 13),
         ("trading_time", {"day": [["11:30:00", "10:30:00"]], "night": []}),
     ),
 )
@@ -98,6 +111,34 @@ def test_expired_metadata_and_wrong_main_binding_fail_closed() -> None:
         normalize_tq_contract_metadata("KQ.m@DCE.i", "DCE.i2701", raw, acquired_at=at + timedelta(seconds=1))
     with pytest.raises(TqQuoteError, match="differs from requested variety"):
         normalize_tq_contract_metadata("KQ.m@SHFE.rb", "DCE.i2701", _raw(at), acquired_at=at + timedelta(seconds=1))
+
+
+def test_optional_limit_absence_does_not_manufacture_rule_values() -> None:
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    raw = _raw(at)
+    for field in ("position_limit", "open_limit", "max_limit_order_volume", "delivery_year", "delivery_month"):
+        raw.pop(field)
+    candidate = normalize_tq_contract_metadata("KQ.m@DCE.i", "DCE.i2701", raw, acquired_at=at + timedelta(seconds=1))
+    assert candidate.position_limit is None
+    assert candidate.open_limit is None
+    assert candidate.max_limit_order_volume is None
+    assert candidate.delivery_year is None
+    assert candidate.delivery_month is None
+    assert candidate.to_dict()["rules_eligible"] is False
+
+
+def test_czce_delivery_decade_is_checked_against_actual_year() -> None:
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    raw = _raw(at, "CZCE.MA610")
+    raw["exchange_id"] = "CZCE"
+    raw["product_id"] = "MA"
+    raw["delivery_year"] = 2026
+    raw["delivery_month"] = 10
+    candidate = normalize_tq_contract_metadata("KQ.m@CZCE.MA", "CZCE.MA610", raw, acquired_at=at + timedelta(seconds=1))
+    assert candidate.delivery_year == 2026
+    raw["delivery_year"] = 2027
+    with pytest.raises(TqQuoteError, match="delivery year differs"):
+        normalize_tq_contract_metadata("KQ.m@CZCE.MA", "CZCE.MA610", raw, acquired_at=at + timedelta(seconds=1))
 
 
 def test_read_only_metadata_session_closes() -> None:

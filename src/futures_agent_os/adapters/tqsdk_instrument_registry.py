@@ -62,7 +62,7 @@ def build_tq_instrument_registry(
         candidate_hash = candidate.to_dict()["content_sha256"]
         assert isinstance(candidate_hash, str)
         provenance = ReferenceProvenance(
-            source_ref=f"tqsdk:contract-metadata:v1:{candidate.requested_symbol}",
+            source_ref=f"tqsdk:contract-metadata:v2:{candidate.requested_symbol}",
             acquired_at=acquired,
             source_revision=candidate_hash,
         )

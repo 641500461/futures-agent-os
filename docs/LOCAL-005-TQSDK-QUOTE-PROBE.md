@@ -42,7 +42,7 @@ uv run --extra market-data futures-agent-os market-data contract-probe \
   --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA
 ```
 
-交易时段外若仅诊断静态元数据，可显式添加 `--max-age-seconds 3600`；这不表示行情可用于决策。候选核对最小跳动、乘数、涨跌停、最小限价单量、到期和来源时段，并列出仍缺少的完整保证金、开/平/平今费用、交易日历、交割与限仓等规则。不能据此自动创建完整规则版本。字段含义参考 [TqSdk 官方 Quote 对象文档](https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html)。
+交易时段外若仅诊断静态元数据，可显式添加 `--max-age-seconds 3600`；这不表示行情可用于决策。候选核对最小跳动、乘数、涨跌停、限价单量、交割年月、来源持仓/日内开仓限额、到期和来源时段；字段缺失保留为空，不推定为不限量或零限制。仍缺少完整保证金、开/平/平今费用、交易日历、交割限制与完整限额规则，不能据此自动创建完整规则版本。字段含义参考 [TqSdk 官方 Quote 对象文档](https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html)。
 
 `market-data identity-probe` 使用同一组参数，可输出当前实际合约及短期主连绑定的 PIT 身份版本摘要；输出明确 `rules_eligible=false`、`decision_eligible=false`、`execution_authority=false`。它不持久化规则、日历或报价，也不是模拟交易的启动命令。
 

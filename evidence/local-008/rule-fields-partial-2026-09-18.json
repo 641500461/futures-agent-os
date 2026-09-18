@@ -1,0 +1,28 @@
+{
+  "schema": "futures-agent-os.local-008.rule-fields-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_NON_AUTHORITATIVE_RULE_FIELDS",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_PARTIAL_TASK",
+  "official_field_reference": "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html",
+  "probe_command": "uv run --extra market-data futures-agent-os market-data contract-probe --credentials-file .runtime/tqsdk.toml --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20 --max-age-seconds 3600",
+  "probe_context": "Read-only after-close static metadata diagnostic; 3600-second source age is not decision freshness",
+  "source_candidate_version": "tqsdk:contract-metadata:v2",
+  "observed_source_fields": [
+    {"contract": "SHFE.rb2701", "delivery_year": 2027, "delivery_month": 1, "position_limit": 158466, "open_limit": 32000, "max_limit_order_volume": 500},
+    {"contract": "DCE.i2701", "delivery_year": 2027, "delivery_month": 1, "position_limit": 7500, "open_limit": 5000, "max_limit_order_volume": 1000},
+    {"contract": "CZCE.MA610", "delivery_year": 2026, "delivery_month": 10, "position_limit": 3000, "open_limit": 25000, "max_limit_order_volume": 1000}
+  ],
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_007_contract_metadata.py tests/contract/test_local_008_source_instrument_registry.py": "31 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1037 contract; format/lint/type/secret scan/health passed"
+  },
+  "unresolved": ["source_data_use_terms", "full_margin_and_fee_schedule", "dated_calendar", "delivery_restrictions_and_offset_rules", "q3_q4_market_data", "agent_simulation_review_cycle"],
+  "rules_eligible": false,
+  "decision_eligible": false,
+  "execution_authority": false,
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

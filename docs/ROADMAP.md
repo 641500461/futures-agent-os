@@ -21,7 +21,7 @@
   Status: IN_PROGRESS；负责人：Codex；开始日期：2026-09-18；工作区：当前仓库；按 `docs/DEVELOPMENT-MODEL-POLICY.md` 的交易与状态关键路由处理，实际模型/effort 若宿主不暴露则记录 `NOT_EXPOSED`。
   Scope：至少覆盖 SHFE.RB、DCE.I、CZCE.MA 三个非 AG/CU 品种，并提供基于显式证据扩展更多品种的路径；不使用 donor 运行时，不接真实资金或真实订单路由，不恢复 30 天稳定运行要求。TqSdk 登录权不自动等于数据留存/决策授权；不足的来源权利或规则保持 fail closed。
   Acceptance：(1) 每个来源、品种、用途的允许使用/保留/再分发与证据版本明确，未确认用途不得进入决策；(2) 主连只用于研究选约，真实合约通过 PIT 可见的版本化 InstrumentRegistry、完整 ContractRuleRegistry 和显式 TradingCalendar 解析，规则缺失/冲突/过期拒绝新增风险；(3) 原始与规范化行情具有不可变清单、event/available/ingested/as_of 时间和 Q3 决策/Q4 模拟执行质量证据，迟到/陈旧/跨约/源降级不可提权；(4) 至少三品种分别完成真行情触发的 Agent 有界提案 → owner 风控与模拟成交 → 保护退出/结算 → 复盘/Journal 的可复现闭环，Agent 不直接提交 Order；(5) 定向反例、故障/重启及完整 `make check` 与真实只读行情/模拟运行证据通过后再启用本地受控模拟，不启用 Paper 或真实交易。
-  Partial Evidence：`LOCAL-005`～`LOCAL-007` 已证明行情读取、连续观察和现行合约元数据候选。新增三个非 AG/CU 现行合约的短期 PIT 身份版本，仅有身份解析权，非完整规则或模拟准入；见 [`evidence/local-008/instrument-identity-partial-2026-09-18.json`](../evidence/local-008/instrument-identity-partial-2026-09-18.json)。这些不满足本任务的授权、规则、日历、Q3/Q4 或端到端闭环 Acceptance，故保持 IN_PROGRESS。
+  Partial Evidence：`LOCAL-005`～`LOCAL-007` 已证明行情读取、连续观察和现行合约元数据候选。新增三个非 AG/CU 现行合约的短期 PIT 身份版本，仅有身份解析权；又从来源读取并交叉校验交割年月、持仓/日内开仓/最大限价单量候选，仍不构成完整规则。见 [`evidence/local-008/instrument-identity-partial-2026-09-18.json`](../evidence/local-008/instrument-identity-partial-2026-09-18.json) 和 [`evidence/local-008/rule-fields-partial-2026-09-18.json`](../evidence/local-008/rule-fields-partial-2026-09-18.json)。这些不满足本任务的授权、完整规则、日历、Q3/Q4 或端到端闭环 Acceptance，故保持 IN_PROGRESS。
 
 ## LOCAL-007：现行合约元数据候选与规则缺口（2026-09-18）
 

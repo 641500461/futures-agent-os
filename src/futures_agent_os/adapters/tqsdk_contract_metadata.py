@@ -12,6 +12,8 @@ import re
 import time
 from typing import Callable, Mapping
 
+from futures_agent_os.reference_market_data import Exchange
+
 from .tqsdk_quotes import TqQuoteError, _QuoteApi, _identity, _quote_payload, _sdk_api, normalize_tq_quote
 
 
@@ -42,6 +44,11 @@ class TqContractMetadataCandidate:
     min_limit_order_volume: int
     expire_at: datetime
     sessions: tuple[tuple[str, str, str], ...]
+    delivery_year: int | None = None
+    delivery_month: int | None = None
+    position_limit: int | None = None
+    open_limit: int | None = None
+    max_limit_order_volume: int | None = None
 
     def to_dict(self) -> dict[str, object]:
         values: dict[str, object] = {
@@ -57,7 +64,12 @@ class TqContractMetadataCandidate:
             "min_limit_order_volume": self.min_limit_order_volume,
             "expire_at": self.expire_at.isoformat(),
             "sessions": [list(session) for session in self.sessions],
-            "source_ref": "tqsdk:contract-metadata:v1",
+            "delivery_year": self.delivery_year,
+            "delivery_month": self.delivery_month,
+            "position_limit": self.position_limit,
+            "open_limit": self.open_limit,
+            "max_limit_order_volume": self.max_limit_order_volume,
+            "source_ref": "tqsdk:contract-metadata:v2",
             "unresolved_rule_fields": list(_RULE_GAPS),
             "rules_eligible": False,
             "decision_eligible": False,
@@ -85,6 +97,12 @@ def _positive_int(value: object, field: str) -> int:
     if number != number.to_integral_value():
         raise TqQuoteError(f"{field} must be an integer")
     return int(number)
+
+
+def _optional_positive_int(value: object, field: str) -> int | None:
+    if value is None:
+        return None
+    return _positive_int(value, field)
 
 
 def _clock_seconds(value: object, *, night: bool) -> int:
@@ -161,6 +179,24 @@ def normalize_tq_contract_metadata(
     if lower % tick != 0 or upper % tick != 0:
         raise TqQuoteError("contract price limits are not tick aligned")
     minimum = _positive_int(raw.get("min_limit_order_volume"), "min_limit_order_volume")
+    maximum = _optional_positive_int(raw.get("max_limit_order_volume"), "max_limit_order_volume")
+    if maximum is not None and maximum < minimum:
+        raise TqQuoteError("maximum limit-order volume is below minimum")
+    position_limit = _optional_positive_int(raw.get("position_limit"), "position_limit")
+    open_limit = _optional_positive_int(raw.get("open_limit"), "open_limit")
+    delivery_year = _optional_positive_int(raw.get("delivery_year"), "delivery_year")
+    delivery_month = _optional_positive_int(raw.get("delivery_month"), "delivery_month")
+    if (delivery_year is None) != (delivery_month is None):
+        raise TqQuoteError("delivery year and month must be supplied together")
+    if delivery_year is not None and delivery_month is not None:
+        if not 1 <= delivery_month <= 12:
+            raise TqQuoteError("delivery month is invalid")
+        contract_month = actual_contract.rsplit(".", 1)[1][len(actual_variety) :]
+        if int(contract_month[-2:]) != delivery_month:
+            raise TqQuoteError("delivery month differs from contract code")
+        year_digits = 1 if actual_exchange is Exchange.CZCE else 2
+        if delivery_year % (10**year_digits) != int(contract_month[:-2]):
+            raise TqQuoteError("delivery year differs from contract code")
     raw_expiry = raw.get("expire_datetime")
     if isinstance(raw_expiry, bool) or not isinstance(raw_expiry, (int, float)) or not math.isfinite(raw_expiry):
         raise TqQuoteError("contract expiry is unavailable")
@@ -184,6 +220,11 @@ def normalize_tq_contract_metadata(
         minimum,
         expiry,
         sessions,
+        delivery_year,
+        delivery_month,
+        position_limit,
+        open_limit,
+        maximum,
     )
 
 
@@ -241,6 +282,11 @@ def read_tq_contract_metadata(
                     "upper_limit",
                     "min_limit_order_volume",
                     "expire_datetime",
+                    "delivery_year",
+                    "delivery_month",
+                    "position_limit",
+                    "open_limit",
+                    "max_limit_order_volume",
                 )
             }
         )
