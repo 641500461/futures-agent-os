@@ -1,6 +1,6 @@
 # V5 当前状态
 
-2026-09-19 `LOCAL-008` 来源条款复核：只读抓取并记录信易科技公开免责声明（URL、抓取时间和 SHA-256）于 `evidence/local-008/tqsdk-public-disclaimer-2026-09-19.json`。页面仅确认“授权用户在协议约定的服务期限内可以使用本软件及随本软件提供的服务”，没有明确行情原始留存、模拟决策/模拟执行、本机保存或报告再分发权限，因此不能直接生成 source-use grant；任务继续要求操作者提供适用协议或供应商确认。
+2026-09-19 `LOCAL-008` 来源条款复核：只读抓取并记录信易科技公开免责声明和 TqSdk 技术文档（URL、抓取时间和 SHA-256），分别见 `evidence/local-008/tqsdk-public-disclaimer-2026-09-19.json` 与 `evidence/local-008/tqsdk-technical-docs-terms-gap-2026-09-19.json`。免责声明仅确认“授权用户在协议约定的服务期限内可以使用本软件及随本软件提供的服务”，技术文档只描述 API，不明确行情原始留存、模拟决策/模拟执行、本机保存或报告再分发权限，因此不能直接生成 source-use grant；任务继续要求操作者提供适用协议或供应商确认。
 
 2026-09-19 `LOCAL-008` 第二十二段进展：新增 `run_tq_simulation_cycle` 单调用编排，将执行用途且已通过 Q4/reference/calendar 门禁的 `MarketSnapshot` 依次交给 proposal-only `TqQuoteStrategyAgent`、owner TradePlan 重算、RiskEngine、本地模拟成交/保护/结算和 `TradeReview`/`Reflection`/`DecisionJournal`。Agent 仍不能创建 Order，任何风险拒绝或 NO_TRADE 都在下游前收口；没有外部 connector。合成执行快照闭环、Q2/不合格快照前置拒绝和 NO_TRADE 无副作用反例均通过；完整 `make check` 通过（1080 contract、20 property、2 schema、1 unit；mypy 189 source files；secret scan/health 通过）。Evidence：`evidence/local-008/simulation-cycle-partial-2026-09-19.json`。真实 grant、RB/I/MA 完整规则/日历、真实 Q3/Q4 与三品种现场闭环仍未验收，任务继续 IN_PROGRESS；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
