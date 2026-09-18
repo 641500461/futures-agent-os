@@ -40,6 +40,7 @@ from .tqsdk_quote_quality import (
     LOCAL_SIMULATION_Q4_POLICY_V1,
     TqCertifiedQuoteWindow,
     TqQuoteWindowQualityPolicy,
+    assemble_tq_market_snapshot,
     certify_tq_quote_window,
 )
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
@@ -73,6 +74,7 @@ __all__ = [
     "LOCAL_SIMULATION_Q4_POLICY_V1",
     "TqCertifiedQuoteWindow",
     "TqQuoteWindowQualityPolicy",
+    "assemble_tq_market_snapshot",
     "certify_tq_quote_window",
     "IwencaiEvidence",
     "IwencaiHttpResult",

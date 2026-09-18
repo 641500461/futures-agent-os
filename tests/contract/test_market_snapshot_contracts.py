@@ -7,6 +7,10 @@ import json
 
 import pytest
 
+from futures_agent_os.adapters.tqsdk_quote_quality import (
+    TqCertifiedQuoteWindow,
+    assemble_tq_market_snapshot,
+)
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
@@ -299,6 +303,44 @@ def test_snapshot_freezes_complete_pit_refs_and_permits_a_primary_two_sided_quot
     assert frozen.quality.issues == ()
     with pytest.raises(FrozenInstanceError):
         frozen.as_of = at(11)  # type: ignore[misc]
+
+
+def test_certified_q4_quote_window_assembles_only_with_aligned_pit_authorities() -> None:
+    frozen = snapshot()
+    certified = TqCertifiedQuoteWindow(
+        frozen.dataset_manifest,
+        frozen.observations[-1],
+        3,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        "tqsdk-local-simulation-q4-v1",
+    )
+
+    rebuilt = assemble_tq_market_snapshot(
+        certified,
+        trading_date_resolution=frozen.trading_date_resolution,
+        trading_calendar=frozen.trading_calendar,
+        reference_resolution=frozen.reference_resolutions[0],
+        contract_rule_registry=frozen.contract_rule_registry,
+        rule_resolution=frozen.rule_resolution,
+        quality_policy=frozen.quality_policy,
+    )
+
+    assert rebuilt.expected_content_sha256 == frozen.expected_content_sha256
+    assert rebuilt.eligible_for(SnapshotPurpose.EXECUTION) is None
+    continuous = ContinuousSeries(instrument().variety, "C8888", ContinuousAdjustment.UNADJUSTED, "roll://v1")
+    with pytest.raises(ValueError, match="do not bind"):
+        assemble_tq_market_snapshot(
+            certified,
+            trading_date_resolution=frozen.trading_date_resolution,
+            trading_calendar=frozen.trading_calendar,
+            reference_resolution=resolution(continuous),
+            contract_rule_registry=frozen.contract_rule_registry,
+            rule_resolution=frozen.rule_resolution,
+            quality_policy=frozen.quality_policy,
+        )
 
 
 def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:

@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第七段进展：Q4 认证窗口现可通过 `assemble_tq_market_snapshot` 进入标准 PIT `MarketSnapshot`，但组装必须同时绑定实际合约 `InstrumentRegistry Resolution`、完整 `ContractRuleRegistry RuleResolution` 和同一 `as_of` 的 `TradingCalendar/TradingDateResolution`；连续合约或时点错配直接拒绝。新增组装成功与权威错配反例测试；全量 `make check` 通过（2 schema、1 unit、20 property、1052 contract）。Evidence：`evidence/local-008/q4-quote-window-partial-2026-09-18.json`。当前证据仍为合成测试 grant/数据，真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种 Agent 闭环未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第六段进展：新增 `certify_tq_quote_window`，把至少三个连续 Q2 报价在 immutable RAW/NORMALIZED_PIT 谱系、同实际合约/来源/规则/grant、单调时间、双边盘口、延迟与新鲜度全部通过后，确定性晋级为 `Q4_EXECUTION` 的本地模拟窗口；输出带策略版本、上游清单和最新观察记录引用。缺样本、重复/乱序、陈旧、延迟超限、授权用途不足或磁盘清单/哈希不一致均在写入新窗口前拒绝。此 Q4 只代表本地模拟数据质量，不替代真实来源授权、完整规则或交易日历。新增 2 项定向契约；全量 `make check` 通过（2 schema、1 unit、20 property、1051 contract）。Evidence：`evidence/local-008/q4-quote-window-partial-2026-09-18.json`。真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种 Agent 闭环仍未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第五段进展：`MarketSnapshot.eligible_for` 现在同时强制校验 DatasetManifest 的精确用途 token 和最低质量等级；Q2 数据即使被标成执行用途也无法进入模拟执行，未识别的自然语言许可也不能隐式授予执行权。质量检查时间晚于 snapshot `as_of` 的清单在冻结时拒绝；历史内部研究许可仍只允许研究/回放。新增 4 个反例/兼容契约测试；全量 `make check` 通过（2 schema、1 unit、20 property、1049 contract）。Evidence：`evidence/local-008/manifest-purpose-quality-gate-partial-2026-09-18.json`。真实供应商授权、完整 RB/I/MA 规则与日历、Q3/Q4 数据及三品种 Agent 闭环仍未验收；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。

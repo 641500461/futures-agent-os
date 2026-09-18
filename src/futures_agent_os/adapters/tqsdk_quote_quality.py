@@ -15,18 +15,26 @@ from pathlib import Path
 from typing import cast
 
 from futures_agent_os.reference_market_data import (
+    ContractRuleRegistry,
     DataQualityLevel,
     DatasetLayer,
     DatasetManifest,
     DatasetRecordRef,
     LocalFileDataStore,
     MarketObservation,
+    MarketQualityPolicy,
+    MarketSnapshot,
     PointInTimeRecord,
     QualityReport,
     RevisionInfo,
     SourceProvenance,
+    SnapshotPurpose,
     StoredDataset,
     TimeCoverage,
+    TradingCalendar,
+    TradingDateResolution,
+    Resolution,
+    RuleResolution,
     sha256_digest,
 )
 from futures_agent_os.shared_kernel import EntityId, RecordedAt, canonical_json_text, canonical_sha256
@@ -79,6 +87,51 @@ class TqCertifiedQuoteWindow:
     maximum_available_to_ingested_seconds: float
     latest_age_seconds: float
     policy_id: str
+
+
+def assemble_tq_market_snapshot(
+    certified: TqCertifiedQuoteWindow,
+    *,
+    trading_date_resolution: TradingDateResolution,
+    trading_calendar: TradingCalendar,
+    reference_resolution: Resolution,
+    contract_rule_registry: ContractRuleRegistry,
+    rule_resolution: RuleResolution,
+    quality_policy: MarketQualityPolicy,
+    purpose: SnapshotPurpose = SnapshotPurpose.EXECUTION,
+) -> MarketSnapshot:
+    """Bind a certified quote window to all deterministic PIT authorities."""
+
+    if not isinstance(certified, TqCertifiedQuoteWindow):
+        raise TypeError("snapshot assembly requires a certified quote window")
+    if certified.manifest.quality.level is not DataQualityLevel.Q4_EXECUTION:
+        raise ValueError("snapshot assembly requires Q4 execution-quality data")
+    observation = certified.latest_observation
+    if (
+        observation.dataset_record_ref is None
+        or observation.dataset_record_ref.manifest_id != certified.manifest.dataset_id
+    ):
+        raise ValueError("certified observation is not bound to its Q4 manifest")
+    if observation.reference != reference_resolution.target or observation.reference != rule_resolution.rule.instrument:
+        raise ValueError("snapshot authorities do not bind the certified actual contract")
+    if rule_resolution.as_of != certified.manifest.as_of or trading_date_resolution.as_of != certified.manifest.as_of:
+        raise ValueError("snapshot authorities are not point-in-time aligned with the Q4 manifest")
+    if not isinstance(purpose, SnapshotPurpose):
+        raise TypeError("snapshot purpose must be a SnapshotPurpose")
+    return MarketSnapshot.freeze(
+        EntityId.deterministic("market_snapshot", f"tqsdk-q4:{certified.manifest.dataset_id}:{purpose.value}"),
+        certified.manifest.as_of,
+        trading_date_resolution,
+        trading_calendar,
+        (observation,),
+        (reference_resolution,),
+        contract_rule_registry,
+        rule_resolution,
+        certified.manifest,
+        certified.manifest.schema_version,
+        quality_policy,
+        purpose,
+    )
 
 
 def certify_tq_quote_window(

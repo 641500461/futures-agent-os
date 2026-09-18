@@ -6,7 +6,7 @@
   "implementation_executor": "Codex current task",
   "implementation_model": "NOT_EXPOSED",
   "implementation_reasoning_effort": "NOT_EXPOSED",
-  "validated_path": "three synthetic Q2 immutable quote datasets -> storage/hash/lineage verification -> deterministic local-simulation Q4 window manifest -> latest observation reference",
+  "validated_path": "three synthetic Q2 immutable quote datasets -> storage/hash/lineage verification -> deterministic local-simulation Q4 window manifest -> latest observation reference -> aligned PIT MarketSnapshot",
   "policy": {
     "id": "tqsdk-local-simulation-q4-v1",
     "minimum_samples": 3,
@@ -20,12 +20,13 @@
     "all RAW and NORMALIZED_PIT objects reload with immutable manifest and content hashes",
     "strictly increasing source times and monotonic availability/ingestion",
     "two-sided positive whole-lot quote and bounded latency/freshness",
-    "simulation decision, simulation execution and local raw retention uses present"
+    "simulation decision, simulation execution and local raw retention uses present",
+    "snapshot assembly requires aligned actual Instrument Resolution, ContractRule RuleResolution and TradingCalendar resolution"
   ],
   "source_rights": "Synthetic test grant only; no real TqSdk provider grant or real quote bytes persisted",
   "tests": {
-    "uv run pytest -q tests/contract/test_local_008_tqsdk_pit_dataset.py": "4 passed",
-    "make check": "PASS: 2 schema, 1 unit, 20 property, 1051 contract; format/lint/type/secret scan/health passed"
+    "uv run pytest -q tests/contract/test_local_008_tqsdk_pit_dataset.py tests/contract/test_market_snapshot_contracts.py": "24 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1052 contract; format/lint/type/secret scan/health passed"
   },
   "remaining_acceptance": [
     "real provider rights and scoped grant",
