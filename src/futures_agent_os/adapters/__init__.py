@@ -51,6 +51,14 @@ from .tqsdk_simulation import (
     review_simulation_episode,
     simulate_owner_plan,
 )
+from .tqsdk_readiness import (
+    REQUIRED_VARIETIES,
+    TqThreeVarietyReadiness,
+    TqVarietyReadiness,
+    assess_tq_variety_readiness,
+    build_tq_three_variety_readiness,
+    load_tq_source_use_grants,
+)
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -94,6 +102,12 @@ __all__ = [
     "SimulationReviewResult",
     "review_simulation_episode",
     "simulate_owner_plan",
+    "REQUIRED_VARIETIES",
+    "TqThreeVarietyReadiness",
+    "TqVarietyReadiness",
+    "assess_tq_variety_readiness",
+    "build_tq_three_variety_readiness",
+    "load_tq_source_use_grants",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",
