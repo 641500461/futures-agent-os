@@ -43,3 +43,5 @@ uv run futures-agent-os market-data readiness \
 ```
 
 即使 grant 文件有效，readiness 也不会替代完整规则、日期化交易日历、Q3/Q4 数据清单或 owner 风控。任何字段缺失、过期、重复覆盖或类型不正确都会返回 `READINESS_FAIL_CLOSED`；命令返回码为 `1`，且不写入行情、不创建订单、不改变交易权限。
+
+完整规则证据进入代码前，使用 `load_tq_contract_rule_registry` 读取 `tqsdk-contract-rule-release-v1` JSON。每条规则必须绑定现有 `InstrumentRegistry` 的实际合约，并同时提供乘数/物理单位、tick/报价单位、最小报单量、初始与维持保证金、开仓/平仓/平今手续费、涨跌停、交易时段、最后交易日、交割限制、持仓与日内开平限量、offset 规则。该装载器拒绝缺字段、二进制浮点、单位错配、未来不可见 provenance、重复实际合约和跨合约规则；它只发布 `ContractRuleRegistry`，不会自动创建 grant，也不会推导 TradingCalendar。

@@ -61,6 +61,7 @@ from .tqsdk_readiness import (
     load_tq_source_use_grants,
 )
 from .tqsdk_reference_gate import TqReferenceReleaseCheck, check_tq_reference_release
+from .tqsdk_rule_release import TQ_RULE_RELEASE_SCHEMA, load_tq_contract_rule_registry
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -113,6 +114,8 @@ __all__ = [
     "load_tq_source_use_grants",
     "TqReferenceReleaseCheck",
     "check_tq_reference_release",
+    "TQ_RULE_RELEASE_SCHEMA",
+    "load_tq_contract_rule_registry",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",
