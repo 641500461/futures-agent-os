@@ -36,7 +36,7 @@ from .contract_rules import (
     RuleResolution,
     RuleSetRef,
 )
-from .data_lake import DatasetManifest, dataset_manifest_sha256
+from .data_lake import DataQualityLevel, DatasetManifest, dataset_manifest_sha256
 from .instrument_registry import ContinuousSeries, Instrument, ReferenceProvenance, Resolution
 from .trading_calendar import SessionPhase, TradingCalendar, TradingDateResolution
 
@@ -549,6 +549,10 @@ class MarketSnapshot:
             raise TypeError("snapshot purpose must be a SnapshotPurpose")
         if purpose is not self.intended_purpose:
             return Failure(ReasonCode.DATA_PURPOSE_DENIED, "snapshot was frozen for a different purpose")
+        if not _manifest_license_allows(self.dataset_manifest.license.allowed_use, purpose):
+            return Failure(ReasonCode.DATA_PURPOSE_DENIED, "dataset license does not permit requested purpose")
+        if not _manifest_quality_allows(self.dataset_manifest.quality.level, purpose):
+            return Failure(ReasonCode.DATA_INCOMPLETE, "dataset quality level is below requested purpose")
         issues = self.quality
         if issues.has(MarketQualityCode.FUTURE_AVAILABILITY):
             return Failure(ReasonCode.DATA_FUTURE, "snapshot contains observations unavailable at as_of")
@@ -1144,6 +1148,55 @@ def _validate_calendar_resolution(
             raise ValueError("market observation event_time is outside the frozen calendar session phase")
 
 
+_MANIFEST_ALLOWED_USE_TOKENS = frozenset(
+    {
+        "DISPLAY",
+        "RESEARCH",
+        "BACKTEST",
+        "SIMULATION_DECISION",
+        "SIMULATION_EXECUTION",
+        "LOCAL_RAW_RETENTION",
+        "REPORT_EXPORT",
+    }
+)
+_MANIFEST_REQUIRED_USES = {
+    SnapshotPurpose.DISPLAY: frozenset({"DISPLAY"}),
+    SnapshotPurpose.RESEARCH: frozenset({"RESEARCH"}),
+    SnapshotPurpose.BACKTEST: frozenset({"BACKTEST"}),
+    SnapshotPurpose.EXECUTION: frozenset({"SIMULATION_DECISION", "SIMULATION_EXECUTION"}),
+}
+_MANIFEST_QUALITY_RANK = {
+    DataQualityLevel.Q0_INVALID: 0,
+    DataQualityLevel.Q1_DEGRADED: 1,
+    DataQualityLevel.Q2_RESEARCH: 2,
+    DataQualityLevel.Q3_DECISION: 3,
+    DataQualityLevel.Q4_EXECUTION: 4,
+}
+_MANIFEST_MINIMUM_QUALITY = {
+    SnapshotPurpose.DISPLAY: 1,
+    SnapshotPurpose.RESEARCH: 2,
+    SnapshotPurpose.BACKTEST: 2,
+    SnapshotPurpose.EXECUTION: 4,
+}
+
+
+def _manifest_license_allows(allowed_use: str, purpose: SnapshotPurpose) -> bool:
+    """Interpret only exact purpose tokens; prose cannot silently grant execution."""
+
+    if allowed_use == "personal non-commercial internal research and simulation replay only":
+        tokens = frozenset({"RESEARCH", "BACKTEST"})
+    else:
+        parts = tuple(part.strip().upper() for part in allowed_use.split(","))
+        if not parts or any(part not in _MANIFEST_ALLOWED_USE_TOKENS for part in parts):
+            return False
+        tokens = frozenset(parts)
+    return _MANIFEST_REQUIRED_USES[purpose].issubset(tokens)
+
+
+def _manifest_quality_allows(level: DataQualityLevel, purpose: SnapshotPurpose) -> bool:
+    return _MANIFEST_QUALITY_RANK[level] >= _MANIFEST_MINIMUM_QUALITY[purpose]
+
+
 def _validate_dataset_manifest(
     manifest: DatasetManifest, observations: tuple[MarketObservation, ...], as_of: RecordedAt
 ) -> None:
@@ -1151,6 +1204,8 @@ def _validate_dataset_manifest(
         raise TypeError("market snapshot requires an actual DatasetManifest")
     if manifest.ingested_at.value > as_of.value or manifest.as_of.value > as_of.value:
         raise ValueError("market snapshot DatasetManifest cannot be later than snapshot as_of")
+    if manifest.quality.checked_at.value > as_of.value:
+        raise ValueError("market snapshot DatasetManifest quality check cannot be later than snapshot as_of")
     for observation in observations:
         if observation.dataset_record_ref is None or observation.dataset_record_ref.manifest_id != manifest.dataset_id:
             raise ValueError("market observation must bind a DatasetRecordRef from snapshot DatasetManifest")

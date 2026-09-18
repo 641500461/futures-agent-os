@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第五段进展：`MarketSnapshot.eligible_for` 现在同时强制校验 DatasetManifest 的精确用途 token 和最低质量等级；Q2 数据即使被标成执行用途也无法进入模拟执行，未识别的自然语言许可也不能隐式授予执行权。质量检查时间晚于 snapshot `as_of` 的清单在冻结时拒绝；历史内部研究许可仍只允许研究/回放。新增 4 个反例/兼容契约测试；全量 `make check` 通过（2 schema、1 unit、20 property、1049 contract）。Evidence：`evidence/local-008/manifest-purpose-quality-gate-partial-2026-09-18.json`。真实供应商授权、完整 RB/I/MA 规则与日历、Q3/Q4 数据及三品种 Agent 闭环仍未验收；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第四段进展：新增 `store_tq_quote_dataset`，只接受已准入的实际合约报价、相同 grant、有效的本机原始留存权、精确合约规则和 PIT 写入时点；价位 tick/涨跌停、来源/合约/规则身份冲突在写盘前拒绝。测试型 DCE.I2701 报价被分别写入不可变 RAW 与 NORMALIZED_PIT 清单，后者绑定前者，形成带 event/available/ingested 的 `MarketObservation` 和记录引用；独立读取、重复写入同结果，反例不产生对象文件。输出故意只标 Q2，绝不据此宣称 Q3/Q4。定向 2 项、全量 `make check`（2 schema、1 unit、20 property、1045 contract）通过；Evidence：`evidence/local-008/pit-dataset-partial-2026-09-18.json`。`local_trial.py` 的现有闭环仍是固定 AG 合成数据与占位回调，并非真实 Agent 三品种模拟；真实授权、规则/日历、Q3/Q4 和 Agent owner 闭环均未验收。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第三段进展：新增 `read_tq_quotes_for_purpose` 和 `TqSourceUseGrant`，把 TqSdk 登录/只读报价与研究、回测、模拟决策+模拟执行、原始行情留存、报告导出权分开。grant 精确绑定来源、交易所品种、授权用途、证据引用与摘要、记录/失效时点及本机/再分发范围；无 grant 在联网前拒绝，单项或跨品种授权不能提权，重叠 grant 拒绝，批量报价全有或全无。授权成功也只生成非交易的 `TqAdmittedQuote`，尚非 Q3/Q4 `MarketSnapshot`。定向 6 项、全量 `make check`（2 schema、1 unit、20 property、1043 contract）通过；Evidence：`evidence/local-008/source-use-admission-partial-2026-09-18.json`。实际供应商条款尚未由操作者提供/确认，因此没有创建任何真实 grant，也未启用非 AG/CU 模拟。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。

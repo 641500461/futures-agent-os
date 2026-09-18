@@ -220,6 +220,9 @@ def snapshot(
     as_of: RecordedAt = at(14),
     calendar: TradingDateResolution | None = None,
     purpose: SnapshotPurpose = SnapshotPurpose.EXECUTION,
+    allowed_use: str = "RESEARCH,BACKTEST,SIMULATION_DECISION,SIMULATION_EXECUTION,DISPLAY",
+    quality_level: DataQualityLevel = DataQualityLevel.Q4_EXECUTION,
+    quality_checked_at: RecordedAt | None = None,
 ) -> MarketSnapshot:
     contract_rule = rule()
     registry = ContractRuleRegistry(
@@ -240,14 +243,27 @@ def snapshot(
         tuple(resolutions or (resolution(observations[0].reference),)),
         registry,
         rule_outcome,
-        manifest(observations, as_of),
+        manifest(
+            observations,
+            as_of,
+            allowed_use=allowed_use,
+            quality_level=quality_level,
+            quality_checked_at=quality_checked_at,
+        ),
         SchemaVersion(1, 0),
         policy(),
         purpose,
     )
 
 
-def manifest(observations: tuple[MarketObservation, ...], as_of: RecordedAt):
+def manifest(
+    observations: tuple[MarketObservation, ...],
+    as_of: RecordedAt,
+    *,
+    allowed_use: str = "RESEARCH,BACKTEST,SIMULATION_DECISION,SIMULATION_EXECUTION,DISPLAY",
+    quality_level: DataQualityLevel = DataQualityLevel.Q4_EXECUTION,
+    quality_checked_at: RecordedAt | None = None,
+):
     event_times = tuple(item.event_time for item in observations)
     return DatasetManifest(
         _MANIFEST_ID,
@@ -259,10 +275,16 @@ def manifest(observations: tuple[MarketObservation, ...], as_of: RecordedAt):
         TimeCoverage(min(event_times, key=lambda item: item.value), max(event_times, key=lambda item: item.value)),
         tuple(sorted({item.reference_id for item in observations})),
         SourceProvenance("synthetic", "memory://v1-004", at(8), at(8), "v1"),
-        LicenseTerms("test", "research", "none", "none", "local"),
+        LicenseTerms(
+            "test",
+            allowed_use,
+            "none",
+            "none",
+            "local",
+        ),
         as_of,
         as_of,
-        QualityReport(DataQualityLevel.Q2_RESEARCH, "test", as_of),
+        QualityReport(quality_level, "test", quality_checked_at or as_of),
         RevisionInfo(1, "initial", as_of),
     )
 
@@ -277,6 +299,37 @@ def test_snapshot_freezes_complete_pit_refs_and_permits_a_primary_two_sided_quot
     assert frozen.quality.issues == ()
     with pytest.raises(FrozenInstanceError):
         frozen.as_of = at(11)  # type: ignore[misc]
+
+
+def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:
+    frozen = snapshot(quality_level=DataQualityLevel.Q2_RESEARCH)
+
+    assert frozen.eligible_for(SnapshotPurpose.EXECUTION) == Failure(
+        ReasonCode.DATA_INCOMPLETE, "dataset quality level is below requested purpose"
+    )
+
+
+def test_execution_rejects_unrecognized_license_prose() -> None:
+    frozen = snapshot(allowed_use="research and simulation")
+
+    assert frozen.eligible_for(SnapshotPurpose.EXECUTION) == Failure(
+        ReasonCode.DATA_PURPOSE_DENIED, "dataset license does not permit requested purpose"
+    )
+
+
+def test_historical_internal_research_license_remains_research_only() -> None:
+    frozen = snapshot(
+        purpose=SnapshotPurpose.RESEARCH,
+        allowed_use="personal non-commercial internal research and simulation replay only",
+        quality_level=DataQualityLevel.Q2_RESEARCH,
+    )
+
+    assert frozen.eligible_for(SnapshotPurpose.RESEARCH) is None
+
+
+def test_manifest_quality_check_cannot_be_after_snapshot_as_of() -> None:
+    with pytest.raises(ValueError, match="quality check cannot be later than snapshot as_of"):
+        snapshot(quality_checked_at=at(15))
 
 
 def test_future_availability_never_leaks_into_any_snapshot_purpose() -> None:
