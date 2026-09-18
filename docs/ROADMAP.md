@@ -18,7 +18,7 @@
 ## LOCAL-005：独立多品种 TqSdk 行情接入基础（2026-09-18）
 
 - [ ] 为新系统建立只读 TqSdk 报价入口，支持显式配置的多个交易所/品种，并输出可审计、带真实合约和来源时间的非交易行情事实。
-  Status: IN_PROGRESS；负责人：Codex；开始日期：2026-09-18；实现路由：行情/执行资格边界按 `docs/DEVELOPMENT-MODEL-POLICY.md` 的状态关键开发处理；实际模型与 reasoning effort 若宿主不暴露则记录 `NOT_EXPOSED`。
+  Status: IN_PROGRESS；负责人：Codex；开始日期：2026-09-18；部分实现提交：`8d9dddf`；实现路由：行情/执行资格边界按 `docs/DEVELOPMENT-MODEL-POLICY.md` 的状态关键开发处理；实际模型与 reasoning effort 若宿主不暴露则记录 `NOT_EXPOSED`。
   Scope：只重实现 donor `market_data_service.py`/`tqsdk_quote_runner.py` 的只读接入经验；不得 import donor、读取其 `.env`/配置/数据库或复用其订单/账本。此次不开放真实交易、Paper、Agent 自治模拟执行或未经验证的数据授权。
   Acceptance：(1) 非 AG/CU 的 SHFE/DCE/CZCE/INE/CFFEX 主连及实际合约可按源标识解析，主连必须显式绑定同品种真实合约，不能作为可交易对象；(2) 无来源时间、未来/陈旧、NaN、跨品种映射、缺盘口或超时 fail closed，不静默改用问财/AKShare；(3) TqSdk 凭据仅由新项目环境显式提供，探针只读且不输出密钥；(4) 定向测试、Python 3.14 依赖导入、至少两个非 AG/CU 品种的真实只读连通性探针及全量 `make check` 形成 Evidence；(5) 输出仅可进入研究/数据质量流程，进入 Agent 模拟决策仍需独立数据授权、质量、规则和 end-to-end 验收。
   Partial Evidence（2026-09-18）：[`evidence/local-005/implementation-2026-09-18.json`](../evidence/local-005/implementation-2026-09-18.json)；只读适配器、跨五交易所多品种映射、时间/盘口/超时 fail-closed、独立新项目凭据路径及 CLI 已落地，TqSdk 3.10.2 在 Python 3.14 安装/导入通过；缺新项目凭据时 CLI 明确 `FAILED_CLOSED`。尚无真实账号报价连通性与数据授权 Evidence，因此保持 IN_PROGRESS，不能解释为 Agent 多品种模拟交易已启用。
