@@ -1,0 +1,183 @@
+"""Admitted live-source facts become replayable Q2 data, never Q3/Q4 by fiat."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import UTC, datetime, time, timedelta
+from decimal import Decimal
+
+import pytest
+
+from futures_agent_os.adapters.tqsdk_contract_metadata import TqContractMetadataCandidate
+from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
+from futures_agent_os.adapters.tqsdk_pit_dataset import store_tq_quote_dataset
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteFact
+from futures_agent_os.adapters.tqsdk_use_admission import TqAdmittedQuote, TqSourceUseGrant, TqUse, admit_tq_quote
+from futures_agent_os.reference_market_data import (
+    ContractFee,
+    ContractRuleVersion,
+    DataQualityLevel,
+    DatasetLayer,
+    DeliveryRestrictions,
+    FeeBasis,
+    FeeSchedule,
+    LocalFileDataStore,
+    MarginRequirements,
+    OffsetRules,
+    PositionTradingLimits,
+    PriceLimitRange,
+    Rate,
+    ReferenceProvenance,
+    RuleEffectiveInterval,
+    SnapshotPurpose,
+    TradingSession,
+)
+from futures_agent_os.shared_kernel import EntityId, Money, Price, Quantity, RecordedAt, TradingDate
+
+
+_AT = datetime(2026, 9, 18, 7, 0, tzinfo=UTC)
+
+
+def _fixture() -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    registry = build_tq_instrument_registry((candidate,))
+    fact = TqQuoteFact(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        "I",
+        _AT,
+        _AT + timedelta(seconds=1),
+        Decimal("710.5"),
+        Decimal("710"),
+        Decimal("711"),
+        Decimal("20"),
+        Decimal("30"),
+    )
+    grant = TqSourceUseGrant(
+        "tqsdk:quote:v1",
+        frozenset(("DCE.I",)),
+        frozenset((TqUse.SIMULATION_DECISION, TqUse.SIMULATION_EXECUTION, TqUse.LOCAL_RAW_RETENTION)),
+        "evidence://synthetic-test-only/terms",
+        "a" * 64,
+        RecordedAt.from_datetime(_AT),
+        RecordedAt.from_datetime(_AT + timedelta(days=1)),
+        False,
+        "LOCAL_ONLY",
+    )
+    admitted = admit_tq_quote(
+        fact,
+        registry=registry,
+        grant=grant,
+        purpose=SnapshotPurpose.EXECUTION,
+        as_of=RecordedAt.from_datetime(_AT + timedelta(seconds=2)),
+        retain_raw=True,
+    )
+    assert isinstance(admitted, TqAdmittedQuote)
+    rule = ContractRuleVersion(
+        EntityId.deterministic("contract_rule", "synthetic-dce-i2701"),
+        admitted.instrument,
+        RuleEffectiveInterval(TradingDate.parse("2026-09-01"), TradingDate.parse("2027-02-01")),
+        1,
+        ReferenceProvenance("synthetic://test-rule", RecordedAt.from_datetime(_AT)),
+        Quantity("100", "tonne/lot", 0),
+        Price("0.5", "CNY", "CNY/tonne", 1),
+        Quantity("1", "lot", 0),
+        MarginRequirements(Rate("0.20", 2), Rate("0.15", 2)),
+        FeeSchedule(
+            ContractFee(FeeBasis.PER_LOT, Money("10.00", "CNY", 2)),
+            ContractFee(FeeBasis.PER_LOT, Money("10.00", "CNY", 2)),
+            ContractFee(FeeBasis.PER_LOT, Money("10.00", "CNY", 2)),
+        ),
+        PriceLimitRange(Price("650.0", "CNY", "CNY/tonne", 1), Price("750.0", "CNY", "CNY/tonne", 1)),
+        (TradingSession("DAY", time(9), time(15)),),
+        TradingDate.parse("2027-01-14"),
+        DeliveryRestrictions(TradingDate.parse("2027-01-10"), TradingDate.parse("2027-01-14")),
+        PositionTradingLimits(Quantity("100", "lot", 0), Quantity("50", "lot", 0), Quantity("100", "lot", 0)),
+        OffsetRules(True, True, False),
+    )
+    return admitted, grant, rule
+
+
+def test_admitted_quote_is_stored_in_two_immutable_layers_with_pit_lineage(tmp_path) -> None:
+    admitted, grant, rule = _fixture()
+    ingested = RecordedAt.from_datetime(_AT + timedelta(seconds=3))
+    frozen = store_tq_quote_dataset(admitted, grant=grant, rule=rule, root=tmp_path, ingested_at=ingested)
+    assert frozen.raw_manifest.layer is DatasetLayer.RAW
+    assert frozen.normalized_manifest.layer is DatasetLayer.NORMALIZED_PIT
+    assert frozen.normalized_manifest.upstream_manifest_ids == (frozen.raw_manifest.dataset_id,)
+    assert frozen.normalized_manifest.quality.level is DataQualityLevel.Q2_RESEARCH
+    assert frozen.observation.reference.reference_id == "DCE.I2701"
+    assert frozen.observation.event_time == RecordedAt.from_datetime(_AT)
+    assert frozen.observation.available_time == RecordedAt.from_datetime(_AT + timedelta(seconds=1))
+    assert frozen.observation.ingested_at == ingested
+    assert frozen.observation.dataset_record_ref is not None
+    assert frozen.observation.dataset_record_ref.manifest_id == frozen.normalized_manifest.dataset_id
+    assert (
+        LocalFileDataStore(tmp_path, DatasetLayer.RAW).get(frozen.raw_manifest.dataset_id).manifest
+        == frozen.raw_manifest
+    )
+    assert (
+        LocalFileDataStore(tmp_path, DatasetLayer.NORMALIZED_PIT).get(frozen.normalized_manifest.dataset_id).manifest
+        == frozen.normalized_manifest
+    )
+    repeated = store_tq_quote_dataset(admitted, grant=grant, rule=rule, root=tmp_path, ingested_at=ingested)
+    assert repeated == frozen
+
+
+def test_storage_denials_do_not_write_quote_files(tmp_path) -> None:
+    admitted, grant, rule = _fixture()
+    ingested = RecordedAt.from_datetime(_AT + timedelta(seconds=3))
+    without_retention = replace(grant, allowed_uses=grant.allowed_uses - {TqUse.LOCAL_RAW_RETENTION})
+    with pytest.raises(ValueError, match="grant differs"):
+        store_tq_quote_dataset(admitted, grant=without_retention, rule=rule, root=tmp_path, ingested_at=ingested)
+    with pytest.raises(ValueError, match="raw quote retention"):
+        store_tq_quote_dataset(
+            replace(admitted, grant_content_sha256=without_retention.content_sha256),
+            grant=without_retention,
+            rule=rule,
+            root=tmp_path,
+            ingested_at=ingested,
+        )
+    with pytest.raises(ValueError, match="tick or limits"):
+        store_tq_quote_dataset(
+            replace(admitted, fact=replace(admitted.fact, last_price=Decimal("710.3"))),
+            grant=grant,
+            rule=rule,
+            root=tmp_path,
+            ingested_at=ingested,
+        )
+    with pytest.raises(ValueError, match="source or actual contract"):
+        store_tq_quote_dataset(
+            replace(admitted, fact=replace(admitted.fact, source_ref="different-source")),
+            grant=grant,
+            rule=rule,
+            root=tmp_path,
+            ingested_at=ingested,
+        )
+    with pytest.raises(ValueError, match="unavailable"):
+        store_tq_quote_dataset(
+            admitted,
+            grant=grant,
+            rule=replace(
+                rule,
+                provenance=ReferenceProvenance(
+                    "synthetic://late", RecordedAt.from_datetime(_AT + timedelta(seconds=4))
+                ),
+            ),
+            root=tmp_path,
+            ingested_at=ingested,
+        )
+    assert not (tmp_path / "objects").exists()

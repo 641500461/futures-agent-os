@@ -50,4 +50,6 @@ uv run --extra market-data futures-agent-os market-data contract-probe \
 
 新的 `read_tq_quotes_for_purpose` 是程序内部的用途准入入口，要求另有逐品种、逐用途、带条款证据摘要和有效期的 `TqSourceUseGrant`。本项目目前没有真实 grant；仅能运行上述只读诊断。授权记录本身也不证明供应商已经授予相应权利，必须先核对并保存适用条款证据。即使准入成功，仍须通过完整规则、日历、Q3/Q4 与模拟闭环验收才能开始 Agent 模拟决策。
 
+`store_tq_quote_dataset` 是后续的本机 RAW/NORMALIZED_PIT 留存入口，额外要求明确的原始行情留存权和完整精确合约规则。当前仅有合成测试证明不可变清单与时点关系；没有对真实 TqSdk 报价调用它，产物也只标 Q2，不是 Agent 模拟启动命令。
+
 donor 参考：`futures_workflow` 提交 `4fa37abb7ab6b83f511690ef32391cfab9d52315` 的 `market_data_service.py`、`tqsdk_quote_runner.py`、`futures_universe.json`。新代码是独立重实现，不复制 donor 配置、账号、数据库、订单或 fallback 行为。
