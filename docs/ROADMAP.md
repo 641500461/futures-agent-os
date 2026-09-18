@@ -25,6 +25,8 @@
 
   Rule release progress：新增 `tqsdk-contract-rule-release-v1` 完整规则装载器，严格拒绝缺字段、float、单位错配、错误合约、重复合约和未来 provenance；仅提供规则权威，不虚构供应商值或日历。Evidence：[`evidence/local-008/rule-release-loader-partial-2026-09-18.json`](../evidence/local-008/rule-release-loader-partial-2026-09-18.json)。
 
+  Calendar release progress：新增 `tqsdk-trading-calendar-release-v1` 装载器，要求 exact variety、日期化 session/phase、revision 和 provenance；不做星期或自然日推导，未列日期保持 Failure。Evidence：[`evidence/local-008/calendar-release-loader-partial-2026-09-18.json`](../evidence/local-008/calendar-release-loader-partial-2026-09-18.json)。
+
 ## LOCAL-007：现行合约元数据候选与规则缺口（2026-09-18）
 
 - [x] 只读解析主连绑定的实际合约之来源元数据，形成内容摘要和显式规则缺口，作为建立新项目现行 Instrument/ContractRule/Calendar 版本的候选证据。

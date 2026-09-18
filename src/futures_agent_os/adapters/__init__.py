@@ -62,6 +62,7 @@ from .tqsdk_readiness import (
 )
 from .tqsdk_reference_gate import TqReferenceReleaseCheck, check_tq_reference_release
 from .tqsdk_rule_release import TQ_RULE_RELEASE_SCHEMA, load_tq_contract_rule_registry
+from .tqsdk_calendar_release import TQ_CALENDAR_RELEASE_SCHEMA, load_tq_trading_calendar
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -116,6 +117,8 @@ __all__ = [
     "check_tq_reference_release",
     "TQ_RULE_RELEASE_SCHEMA",
     "load_tq_contract_rule_registry",
+    "TQ_CALENDAR_RELEASE_SCHEMA",
+    "load_tq_trading_calendar",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",

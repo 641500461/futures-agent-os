@@ -1,0 +1,34 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T22:40:00+00:00",
+  "scope": "operator-reviewed dated trading-calendar release loader",
+  "schema": "tqsdk-trading-calendar-release-v1",
+  "success_path": {
+    "variety": "DCE.I",
+    "trading_date": "2026-09-18",
+    "explicit_session_phases": true,
+    "point_in_time_provenance": true,
+    "unlisted_day_inference": false
+  },
+  "failure_paths": [
+    "missing phase fields",
+    "unknown or invisible variety",
+    "future provenance",
+    "overlapping phases",
+    "unlisted day resolves to Failure rather than a guessed trading date"
+  ],
+  "boundary": "Synthetic operator evidence only; no official exchange calendar values were fabricated or published as authoritative.",
+  "verification": {
+    "targeted_contract": "6 passed",
+    "full_make_check": "1073 contract, 20 property, 2 schema, 1 unit passed",
+    "mypy": "188 source files passed",
+    "ruff": "passed",
+    "credential_hygiene_check": "passed",
+    "health": "passed"
+  },
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}
