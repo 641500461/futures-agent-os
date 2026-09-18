@@ -13,6 +13,9 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
 )
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
 from futures_agent_os.adapters.tqsdk_owner_gate import owner_materialize_trade_plan
+from futures_agent_os.adapters.tqsdk_simulation import simulate_owner_plan
+from futures_agent_os.accounting_settlement import SimulationAccount
+from futures_agent_os.execution_simulation import L1Bar
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
@@ -418,6 +421,53 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
         data_quality=Decimal("1"),
     )
     assert risk.outcome is RiskDecisionOutcome.APPROVE
+    account = SimulationAccount(
+        Decimal("10000"),
+        contract_multiplier=Decimal("15"),
+        account_id=owner.plan.account_id,
+    )
+    episode = simulate_owner_plan(
+        owner.plan,
+        constitution=RiskConstitution(
+            "local-simulation",
+            1,
+            "a" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        now=stronger.as_of,
+    )
+    assert episode.status == "SIMULATION_COMPLETED"
+    assert episode.report is not None
+    assert episode.report.open_result.fill is not None
+    assert episode.report.exit_fill is not None
+    assert episode.report.settlement is not None
+    assert account.state.lots == ()
+    account.assert_conservation()
+    rejected = simulate_owner_plan(
+        owner.plan,
+        constitution=RiskConstitution(
+            "local-simulation-kill-switch",
+            1,
+            "b" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+            kill_switch=True,
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        now=stronger.as_of,
+    )
+    assert rejected.status == "RISK_REJECTED"
+    assert rejected.order is None
 
 
 def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:

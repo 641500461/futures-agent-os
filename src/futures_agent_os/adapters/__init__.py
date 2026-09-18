@@ -45,6 +45,7 @@ from .tqsdk_quote_quality import (
 )
 from .tqsdk_strategy_agent import TqQuoteStrategyAgent, TqQuoteStrategyPolicy, snapshot_artifact_ref
 from .tqsdk_owner_gate import OwnerPlanPolicy, OwnerPlanResult, owner_materialize_trade_plan
+from .tqsdk_simulation import OwnerSimulationResult, simulate_owner_plan
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -84,6 +85,8 @@ __all__ = [
     "OwnerPlanPolicy",
     "OwnerPlanResult",
     "owner_materialize_trade_plan",
+    "OwnerSimulationResult",
+    "simulate_owner_plan",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",
