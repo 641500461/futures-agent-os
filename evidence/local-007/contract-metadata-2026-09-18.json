@@ -1,0 +1,39 @@
+{
+  "schema": "futures-agent-os.local-007.contract-metadata-evidence.v1",
+  "task": "LOCAL-007",
+  "status": "COMPLETE_NON_AUTHORITATIVE_METADATA_CANDIDATES",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_LOCAL_TASK",
+  "source_commit_before_work": "8abc5e4",
+  "official_field_reference": "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html",
+  "probe_command": "uv run --extra market-data futures-agent-os market-data contract-probe --credentials-file .runtime/tqsdk.toml --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20 --max-age-seconds 3600",
+  "probe_context": "Read-only static metadata diagnostic after day close; 3600-second source-age bound is not decision freshness",
+  "probe_result": {
+    "status": "CONTRACT_METADATA_CANDIDATES",
+    "rules_eligible": false,
+    "execution_authority": false,
+    "candidates": [
+      {"requested_symbol": "KQ.m@SHFE.rb", "actual_contract": "SHFE.rb2701", "source_time_utc": "2026-09-18T06:59:59.500002+00:00", "content_sha256_present": true},
+      {"requested_symbol": "KQ.m@DCE.i", "actual_contract": "DCE.i2701", "source_time_utc": "2026-09-18T06:59:59.999501+00:00", "content_sha256_present": true},
+      {"requested_symbol": "KQ.m@CZCE.MA", "actual_contract": "CZCE.MA610", "source_time_utc": "2026-09-18T06:59:59.000003+00:00", "content_sha256_present": true}
+    ]
+  },
+  "unresolved_rule_fields": [
+    "source_data_use_terms",
+    "physical_underlying_unit",
+    "complete_margin_rates",
+    "open_close_close_today_fee_schedule",
+    "dated_trading_calendar",
+    "last_trading_date_and_delivery_restrictions",
+    "position_and_daily_open_close_limits",
+    "offset_eligibility"
+  ],
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_007_contract_metadata.py": "16 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1022 contract; format/lint/type/secret scan/health passed"
+  },
+  "acceptance_decision": "COMPLETE_CANDIDATE_ONLY"
+}

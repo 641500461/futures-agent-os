@@ -15,6 +15,14 @@
 
 当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。当前下一步是按已批准 SHFE AG/CU 研究范围试运行，不是重做 MVP。`LOCAL-004` 隔离非空业务状态 PITR 演练已完成；跨故障域 HA/DR 不阻塞本地试运行。操作者于 2026-09-18 明确决定不做 30 天稳定运行，不再将其作为待办或验收门槛。
 
+## LOCAL-007：现行合约元数据候选与规则缺口（2026-09-18）
+
+- [x] 只读解析主连绑定的实际合约之来源元数据，形成内容摘要和显式规则缺口，作为建立新项目现行 Instrument/ContractRule/Calendar 版本的候选证据。
+  Status: COMPLETE（2026-09-18）；负责人：Codex；开始日期：2026-09-18；工作区：当前仓库；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`；按行情/规则正确性边界处理。
+  Scope：只读候选诊断，不发布 `InstrumentRegistry` 或 `ContractRuleRegistry`，不推断交易日或费用/保证金规则，不启用 Q3/Q4、Agent 模拟决策、Paper 或真实交易。
+  Acceptance：(1) 主连必须绑定同品种实际合约，实际合约元数据的 `instrument_id`、`product_id`、`exchange_id`、`ins_class` 互相一致；(2) 最小跳动、乘数、涨跌停、最小限价单量、到期时间和交易时间格式逐项验证，缺失/过期/NaN/矛盾 fail closed；(3) 候选输出带来源时间、内容 hash、未满足完整规则的字段清单及 `rules_eligible=false`，无原始价格或密钥；(4) 定向正反测试、至少两个非 AG/CU 现行合约的真实探针和全量 `make check` 形成 Evidence。
+  Evidence：[`evidence/local-007/contract-metadata-2026-09-18.json`](../evidence/local-007/contract-metadata-2026-09-18.json)。SHFE.rb2701、DCE.i2701、CZCE.MA610 三个实际合约的真实只读元数据候选及内容 hash 已验证；定向 16 项、全量 `make check`（2 schema、1 unit、20 property、1022 contract）通过。各候选仍缺数据使用条款、完整费率/保证金、交易日历、交割及限仓/offset 等，明确 `rules_eligible=false`。
+
 ## LOCAL-006：多品种连续行情观察与质量证据（2026-09-18）
 
 - [x] 在同一个只读 TqSdk 会话内观察显式指定的多个品种一段有限时间，生成不含凭据、不持久化原始报价的质量摘要，作为后续数据准入与模拟决策验收的输入。
