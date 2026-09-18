@@ -56,9 +56,11 @@ from .tqsdk_readiness import (
     TqThreeVarietyReadiness,
     TqVarietyReadiness,
     assess_tq_variety_readiness,
+    apply_tq_reference_release,
     build_tq_three_variety_readiness,
     load_tq_source_use_grants,
 )
+from .tqsdk_reference_gate import TqReferenceReleaseCheck, check_tq_reference_release
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -106,8 +108,11 @@ __all__ = [
     "TqThreeVarietyReadiness",
     "TqVarietyReadiness",
     "assess_tq_variety_readiness",
+    "apply_tq_reference_release",
     "build_tq_three_variety_readiness",
     "load_tq_source_use_grants",
+    "TqReferenceReleaseCheck",
+    "check_tq_reference_release",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",

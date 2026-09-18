@@ -7,7 +7,7 @@ therefore never become decision or execution authority by accident.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 import json
 from pathlib import Path
@@ -17,6 +17,7 @@ from futures_agent_os.shared_kernel import RecordedAt
 
 from .tqsdk_contract_metadata import TqContractMetadataCandidate, _RULE_GAPS
 from .tqsdk_quotes import _identity
+from .tqsdk_reference_gate import TqReferenceReleaseCheck
 from .tqsdk_use_admission import TqSourceUseGrant, TqUse
 
 
@@ -93,8 +94,12 @@ class TqThreeVarietyReadiness:
         return False
 
     @property
+    def simulation_ready(self) -> bool:
+        return self.decision_eligible
+
+    @property
     def ready(self) -> bool:
-        return self.decision_eligible and self.execution_authority
+        return self.simulation_ready
 
     def to_dict(self) -> dict[str, object]:
         blockers = list(self.missing_varieties)
@@ -109,6 +114,7 @@ class TqThreeVarietyReadiness:
             "source_use_grant_present": self.source_use_grant_present,
             "rules_eligible": self.rules_eligible,
             "decision_eligible": self.decision_eligible,
+            "simulation_ready": self.simulation_ready,
             "execution_authority": self.execution_authority,
             "missing_varieties": list(self.missing_varieties),
             "duplicate_varieties": list(self.duplicate_varieties),
@@ -171,6 +177,44 @@ def assess_tq_variety_readiness(
         unresolved,
         tuple(dict.fromkeys(blockers)),
         grant.content_sha256 if grant is not None else None,
+    )
+
+
+def apply_tq_reference_release(
+    readiness: TqVarietyReadiness,
+    reference: TqReferenceReleaseCheck,
+) -> TqVarietyReadiness:
+    """Upgrade only the rule/calendar layer after exact authority resolution."""
+
+    if not isinstance(readiness, TqVarietyReadiness) or not isinstance(reference, TqReferenceReleaseCheck):
+        raise TypeError("readiness reference upgrade requires typed inputs")
+    if readiness.actual_contract.upper() != reference.actual_contract.upper():
+        raise ValueError("reference release applies to a different actual contract")
+    blockers = [
+        blocker
+        for blocker in readiness.blockers
+        if blocker not in {"complete_contract_rules_missing", "decision_not_eligible"}
+    ]
+    blockers.extend(f"reference:{blocker}" for blocker in reference.blockers)
+    if not reference.ready:
+        blockers.append("complete_contract_rules_missing")
+    source_ready = (
+        readiness.source_use_grant_present and readiness.source_use_grant_effective and readiness.simulation_use_granted
+    )
+    decision_eligible = source_ready and reference.ready
+    if not decision_eligible:
+        blockers.append("decision_not_eligible")
+    unresolved = () if reference.ready else readiness.unresolved_rule_fields
+    if not source_ready and "source_data_use_terms" not in unresolved:
+        unresolved = ("source_data_use_terms", *unresolved)
+    if source_ready:
+        unresolved = tuple(field for field in unresolved if field != "source_data_use_terms")
+    return replace(
+        readiness,
+        rules_eligible=reference.ready,
+        decision_eligible=decision_eligible,
+        unresolved_rule_fields=unresolved,
+        blockers=tuple(dict.fromkeys(blockers)),
     )
 
 
@@ -263,6 +307,7 @@ __all__ = [
     "TqThreeVarietyReadiness",
     "TqVarietyReadiness",
     "assess_tq_variety_readiness",
+    "apply_tq_reference_release",
     "build_tq_three_variety_readiness",
     "load_tq_source_use_grants",
 ]

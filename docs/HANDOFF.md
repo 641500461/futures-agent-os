@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第十六段进展：新增 `tqsdk_reference_gate`，将一个 TqSdk 实际合约绑定到同一 `as_of` 的 exact `InstrumentRegistry`、完整 `ContractRuleRegistry` 和日期化 `TradingCalendar`；任一规则缺失、日历缺失/闭市、时点未来或身份不一致均返回稳定失败，不能由主连或字段拼接替代。新增分层升级函数，只有参考权威和来源 grant 同时通过时才把 `rules_eligible`/`decision_eligible` 升级；`execution_authority` 仍保持真实订单永久关闭。合成 DCE.I2701 成功/失败路径契约 8 项通过。Evidence：`evidence/local-008/reference-release-gate-partial-2026-09-18.json`。这只是权威绑定路径，不是供应商真实规则、日历或真实三品种闭环证据；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第十五段进展：readiness 契约扩展到 6 项，新增 CLI 使用有效 grant JSON 仍无法越过完整规则门禁的反例；证据摘要同步为 6 项定向测试。上一段真实复核和 `make check` 结果不变；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第十四段进展：补充 `docs/LOCAL-008-READINESS.md`，固定 readiness 命令用法、grant JSON 字段和 fail-closed 解释，明确登录凭据不能写入 grant 文件，且 grant 不能替代完整规则、日期化交易日历或 Q3/Q4。该文档只描述已实现的诊断入口，不宣称供应商条款已确认。上一段真实复核和 `make check` 结果不变；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
