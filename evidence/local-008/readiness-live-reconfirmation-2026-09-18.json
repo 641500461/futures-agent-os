@@ -1,0 +1,37 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T23:32:51+00:00",
+  "command": "uv run futures-agent-os market-data readiness --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 30 --max-age-seconds 3600 --credentials-file .runtime/tqsdk.toml",
+  "exit_code": 1,
+  "actual_contracts": [
+    "SHFE.rb2701",
+    "DCE.i2701",
+    "CZCE.MA610"
+  ],
+  "identity_ready": true,
+  "source_use_grant_present": false,
+  "rules_eligible": false,
+  "decision_eligible": false,
+  "simulation_ready": false,
+  "execution_authority": false,
+  "unresolved_rule_fields": [
+    "source_data_use_terms",
+    "physical_underlying_unit",
+    "complete_margin_rates",
+    "open_close_close_today_fee_schedule",
+    "dated_trading_calendar",
+    "last_trading_date_and_delivery_restrictions",
+    "position_and_daily_open_close_limits",
+    "offset_eligibility"
+  ],
+  "boundary": "Read-only TqSdk metadata only; no grant, rule file, calendar file, raw quote retention, simulation order, or real order route was created.",
+  "verification": {
+    "full_make_check_before_live_reconfirmation": "1074 contract, 20 property, 2 schema, 1 unit passed",
+    "health": "passed"
+  },
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}

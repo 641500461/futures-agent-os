@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第二十段进展：真实只读 readiness 回归再次解析 `SHFE.rb2701`、`DCE.i2701`、`CZCE.MA610`，输出 `identity_ready=true`、`simulation_ready=false`、`decision_eligible=false`、`execution_authority=false`；未提供 grant/rule/calendar 文件，因此预期返回码为 1，未写入报价或订单。Evidence：`evidence/local-008/readiness-live-reconfirmation-2026-09-18.json`。任务继续 IN_PROGRESS。
+
 2026-09-18 `LOCAL-008` 第十九段进展：readiness CLI 已接入 `--rule-file` + `--calendar-file` 成对输入；缺任一文件直接 fail closed，两个文件会在同一 `as_of` 下与 grant、实际 Instrument 和来源时点绑定。新增“只给一个文件”反例；全量 `make check` 通过（1074 contract、20 property、2 schema、1 unit；mypy 188 source files）。Evidence：`evidence/local-008/readiness-reference-inputs-partial-2026-09-18.json`。目前没有把任何真实规则/日历/条款文件放入 `.runtime`，因此真实三品种仍未放行；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第十八段进展：新增严格 `tqsdk-trading-calendar-release-v1` 装载器 `load_tq_trading_calendar`，要求 exact variety、日期化 schedule、session phase、revision/provenance；不按星期或自然日推导，未列日期保持 Failure。规则装载器、日历装载器和 `tqsdk_reference_gate` 现在可在外部证据补齐后按同一实际合约/`as_of` 组合验证。合成 DCE.I 日历成功/失败契约 6 项通过；全量 `make check` 通过（1073 contract、20 property、2 schema、1 unit；mypy 188 source files）。Evidence：`evidence/local-008/calendar-release-loader-partial-2026-09-18.json`。真实供应商规则、日历和用途条款仍未确认，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
