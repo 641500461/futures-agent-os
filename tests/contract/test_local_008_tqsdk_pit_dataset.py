@@ -11,6 +11,7 @@ import pytest
 from futures_agent_os.adapters.tqsdk_contract_metadata import TqContractMetadataCandidate
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
 from futures_agent_os.adapters.tqsdk_pit_dataset import store_tq_quote_dataset
+from futures_agent_os.adapters.tqsdk_quote_quality import certify_tq_quote_window
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteFact
 from futures_agent_os.adapters.tqsdk_use_admission import TqAdmittedQuote, TqSourceUseGrant, TqUse, admit_tq_quote
 from futures_agent_os.reference_market_data import (
@@ -26,6 +27,7 @@ from futures_agent_os.reference_market_data import (
     OffsetRules,
     PositionTradingLimits,
     PriceLimitRange,
+    QualityReport,
     Rate,
     ReferenceProvenance,
     RuleEffectiveInterval,
@@ -38,7 +40,8 @@ from futures_agent_os.shared_kernel import EntityId, Money, Price, Quantity, Rec
 _AT = datetime(2026, 9, 18, 7, 0, tzinfo=UTC)
 
 
-def _fixture() -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
+def _fixture(offset_seconds: int = 0) -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
+    source_time = _AT + timedelta(seconds=offset_seconds)
     candidate = TqContractMetadataCandidate(
         "KQ.m@DCE.i",
         "DCE.i2701",
@@ -58,8 +61,8 @@ def _fixture() -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
         "KQ.m@DCE.i",
         "DCE.i2701",
         "I",
-        _AT,
-        _AT + timedelta(seconds=1),
+        source_time,
+        source_time + timedelta(seconds=1),
         Decimal("710.5"),
         Decimal("710"),
         Decimal("711"),
@@ -82,7 +85,7 @@ def _fixture() -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
         registry=registry,
         grant=grant,
         purpose=SnapshotPurpose.EXECUTION,
-        as_of=RecordedAt.from_datetime(_AT + timedelta(seconds=2)),
+        as_of=RecordedAt.from_datetime(source_time + timedelta(seconds=2)),
         retain_raw=True,
     )
     assert isinstance(admitted, TqAdmittedQuote)
@@ -109,6 +112,22 @@ def _fixture() -> tuple[TqAdmittedQuote, TqSourceUseGrant, ContractRuleVersion]:
         OffsetRules(True, True, False),
     )
     return admitted, grant, rule
+
+
+def _stored_window(root, offsets: tuple[int, ...] = (0, 1, 2)):
+    stored = []
+    for offset in offsets:
+        admitted, grant, rule = _fixture(offset)
+        stored.append(
+            store_tq_quote_dataset(
+                admitted,
+                grant=grant,
+                rule=rule,
+                root=root,
+                ingested_at=RecordedAt.from_datetime(_AT + timedelta(seconds=offset + 3)),
+            )
+        )
+    return tuple(stored)
 
 
 def test_admitted_quote_is_stored_in_two_immutable_layers_with_pit_lineage(tmp_path) -> None:
@@ -181,3 +200,52 @@ def test_storage_denials_do_not_write_quote_files(tmp_path) -> None:
             ingested_at=ingested,
         )
     assert not (tmp_path / "objects").exists()
+
+
+def test_immutable_quote_window_is_certified_for_local_simulation_q4(tmp_path) -> None:
+    stored = _stored_window(tmp_path)
+    as_of = RecordedAt.from_datetime(_AT + timedelta(seconds=6))
+
+    certified = certify_tq_quote_window(stored, root=tmp_path, as_of=as_of)
+
+    assert certified.manifest.quality.level is DataQualityLevel.Q4_EXECUTION
+    assert certified.manifest.upstream_manifest_ids == tuple(item.normalized_manifest.dataset_id for item in stored)
+    assert certified.latest_observation.event_time == RecordedAt.from_datetime(_AT + timedelta(seconds=2))
+    assert certified.latest_observation.dataset_record_ref is not None
+    assert certified.latest_observation.dataset_record_ref.manifest_id == certified.manifest.dataset_id
+    assert certified.sample_count == 3
+    assert certified.maximum_source_gap_seconds == 1
+    assert certified.maximum_source_to_available_seconds == 1
+    assert certified.maximum_available_to_ingested_seconds == 2
+    assert certified.latest_age_seconds == 4
+    assert LocalFileDataStore(tmp_path, DatasetLayer.NORMALIZED_PIT).get(certified.manifest.dataset_id).manifest == (
+        certified.manifest
+    )
+
+
+def test_q4_certification_fails_before_writing_for_incomplete_or_bad_windows(tmp_path) -> None:
+    stored = _stored_window(tmp_path)
+    manifest_count = len(tuple((tmp_path / "manifests" / DatasetLayer.NORMALIZED_PIT.value).iterdir()))
+    as_of = RecordedAt.from_datetime(_AT + timedelta(seconds=6))
+
+    with pytest.raises(ValueError, match="too few samples"):
+        certify_tq_quote_window(stored[:2], root=tmp_path, as_of=as_of)
+    with pytest.raises(ValueError, match="strictly increasing"):
+        certify_tq_quote_window((stored[0], stored[0], stored[1]), root=tmp_path, as_of=as_of)
+    with pytest.raises(ValueError, match="freshness"):
+        certify_tq_quote_window(
+            stored,
+            root=tmp_path,
+            as_of=RecordedAt.from_datetime(_AT + timedelta(seconds=8)),
+        )
+    tampered = replace(
+        stored[1],
+        normalized_manifest=replace(
+            stored[1].normalized_manifest,
+            quality=QualityReport(DataQualityLevel.Q3_DECISION, "tampered", as_of),
+        ),
+    )
+    with pytest.raises(ValueError, match="storage differs"):
+        certify_tq_quote_window((stored[0], tampered, stored[2]), root=tmp_path, as_of=as_of)
+
+    assert len(tuple((tmp_path / "manifests" / DatasetLayer.NORMALIZED_PIT.value).iterdir())) == manifest_count

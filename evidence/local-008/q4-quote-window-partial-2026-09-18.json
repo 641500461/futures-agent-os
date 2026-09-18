@@ -1,0 +1,37 @@
+{
+  "schema": "futures-agent-os.local-008.q4-quote-window-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_Q4_PIPELINE",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "validated_path": "three synthetic Q2 immutable quote datasets -> storage/hash/lineage verification -> deterministic local-simulation Q4 window manifest -> latest observation reference",
+  "policy": {
+    "id": "tqsdk-local-simulation-q4-v1",
+    "minimum_samples": 3,
+    "maximum_source_gap_seconds": 5,
+    "maximum_source_to_available_seconds": 5,
+    "maximum_available_to_ingested_seconds": 5,
+    "maximum_latest_age_seconds": 5
+  },
+  "checks": [
+    "same actual instrument, source provenance, rule identity and grant content identity",
+    "all RAW and NORMALIZED_PIT objects reload with immutable manifest and content hashes",
+    "strictly increasing source times and monotonic availability/ingestion",
+    "two-sided positive whole-lot quote and bounded latency/freshness",
+    "simulation decision, simulation execution and local raw retention uses present"
+  ],
+  "source_rights": "Synthetic test grant only; no real TqSdk provider grant or real quote bytes persisted",
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_008_tqsdk_pit_dataset.py": "4 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1051 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry and dated TradingCalendar for SHFE.RB, DCE.I and CZCE.MA",
+    "real Q3/Q4 quote evidence",
+    "three-variety Agent proposal, owner risk, simulation fill, protection, settlement and review Journal"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

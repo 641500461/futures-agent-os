@@ -36,6 +36,12 @@ from .official_daily_dataset import (
     OfficialDailyDatasetBundle,
     materialize_official_daily_datasets,
 )
+from .tqsdk_quote_quality import (
+    LOCAL_SIMULATION_Q4_POLICY_V1,
+    TqCertifiedQuoteWindow,
+    TqQuoteWindowQualityPolicy,
+    certify_tq_quote_window,
+)
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -64,6 +70,10 @@ __all__ = [
     "OFFICIAL_DAILY_NORMALIZER",
     "OfficialDailyDatasetBundle",
     "materialize_official_daily_datasets",
+    "LOCAL_SIMULATION_Q4_POLICY_V1",
+    "TqCertifiedQuoteWindow",
+    "TqQuoteWindowQualityPolicy",
+    "certify_tq_quote_window",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",
