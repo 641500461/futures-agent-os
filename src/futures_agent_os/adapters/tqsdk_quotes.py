@@ -14,7 +14,10 @@ import contextlib
 import io
 import os
 import re
+import stat
 import time
+import tomllib
+from pathlib import Path
 from typing import Callable, Mapping, Protocol
 from zoneinfo import ZoneInfo
 
@@ -29,6 +32,27 @@ _DELIVERY_LENGTH = {Exchange.CZCE: 3, Exchange.SHFE: 4, Exchange.DCE: 4, Exchang
 
 class TqQuoteError(ValueError):
     """A source fact cannot be safely admitted even for a read-only probe."""
+
+
+def load_tq_credentials(path: Path) -> tuple[str, str]:
+    """Read an explicitly selected, private new-project credential file."""
+
+    try:
+        if path.is_symlink():
+            raise RuntimeError("TqSdk credential file must not be a symlink")
+        mode = path.stat().st_mode
+        if not stat.S_ISREG(mode) or stat.S_IMODE(mode) & 0o077:
+            raise RuntimeError("TqSdk credential file must be private (mode 0600)")
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        section = data.get("tqsdk")
+        if not isinstance(section, dict):
+            raise RuntimeError("TqSdk credential section is missing")
+        account, password = section.get("account"), section.get("password")
+        if not isinstance(account, str) or not account.strip() or not isinstance(password, str) or not password.strip():
+            raise RuntimeError("TqSdk credentials are missing")
+        return account, password
+    except OSError, UnicodeError, tomllib.TOMLDecodeError:
+        raise RuntimeError("TqSdk credential file is unavailable or invalid") from None
 
 
 @dataclass(frozen=True, slots=True)

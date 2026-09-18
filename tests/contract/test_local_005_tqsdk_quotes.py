@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
 
-from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, normalize_tq_quote, read_tq_quotes
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, normalize_tq_quote, read_tq_quotes
 from futures_agent_os.cli import main
 
 
@@ -154,3 +155,32 @@ def test_probe_cli_without_new_credentials_fails_without_exposing_values(
     monkeypatch.delenv("FAO_TQSDK_PASSWORD", raising=False)
     assert main(["market-data", "probe", "--symbols", "KQ.m@DCE.i"]) == 1
     assert json.loads(capsys.readouterr().out) == {"reason": "RuntimeError", "status": "FAILED_CLOSED"}
+
+
+def test_private_new_project_credential_file(tmp_path: Path) -> None:
+    path = tmp_path / "tqsdk.toml"
+    path.write_text('[tqsdk]\naccount = "x"\npassword = "x"\n')
+    path.chmod(0o600)
+    assert load_tq_credentials(path) == ("x", "x")
+
+
+def test_credential_file_rejects_broad_permissions_and_symlink(tmp_path: Path) -> None:
+    path = tmp_path / "tqsdk.toml"
+    path.write_text('[tqsdk]\naccount = "x"\npassword = "x"\n')
+    path.chmod(0o644)
+    with pytest.raises(RuntimeError, match="private"):
+        load_tq_credentials(path)
+    path.chmod(0o600)
+    alias = tmp_path / "alias.toml"
+    alias.symlink_to(path)
+    with pytest.raises(RuntimeError, match="symlink"):
+        load_tq_credentials(alias)
+
+
+def test_invalid_credential_file_does_not_expose_content(tmp_path: Path) -> None:
+    path = tmp_path / "tqsdk.toml"
+    path.write_text('sensitive-unparseable-text = "')
+    path.chmod(0o600)
+    with pytest.raises(RuntimeError) as captured:
+        load_tq_credentials(path)
+    assert "sensitive-unparseable-text" not in str(captured.value)

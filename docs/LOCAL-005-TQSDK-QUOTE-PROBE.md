@@ -2,11 +2,22 @@
 
 状态：接入基础已实现；尚无新项目账号的真实行情连通性 Evidence。此探针不产生 `MarketObservation` 的决策资格、模拟成交、订单或持仓。
 
+凭据可由本机操作者放进被 Git 忽略的 `.runtime/tqsdk.toml`，权限必须为 `0600`，内容格式如下（自行在本机编辑，勿通过聊天或命令行参数传输真实值）：
+
+```toml
+[tqsdk]
+account = "你的账号"
+password = "你的密码"
+```
+
+在终端执行 `chmod 600 .runtime/tqsdk.toml`，确认路径位于**本项目**，不是 donor 仓库。探针不打印账号或密码。
+
 ```sh
 uv sync --extra market-data --locked
-# 在当前 shell 或受信凭据管理器中设置 FAO_TQSDK_ACCOUNT / FAO_TQSDK_PASSWORD。
-# 不要把密钥写入仓库，也不要让新系统读取 futures_workflow/.env。
+# 二选一：设置 FAO_TQSDK_ACCOUNT / FAO_TQSDK_PASSWORD 环境变量，
+# 或使用本项目 .runtime/tqsdk.toml；不要让新系统读取 donor 配置。
 uv run --extra market-data futures-agent-os market-data probe \
+  --credentials-file .runtime/tqsdk.toml \
   --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA
 ```
 

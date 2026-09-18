@@ -27,7 +27,7 @@ from futures_agent_os.channel_gateway.config import GatewayConfig
 from futures_agent_os.channel_gateway.readiness import diagnose_gateway_file
 from futures_agent_os.channel_gateway.runtime import GatewayRuntime
 from futures_agent_os.local_trial import run_local_trial
-from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, read_tq_quotes
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, read_tq_quotes
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,6 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     quote_probe.add_argument("--symbols", nargs="+", required=True, help="explicit TqSdk main or listed contracts")
     quote_probe.add_argument("--timeout-seconds", type=int, default=10)
     quote_probe.add_argument("--max-age-seconds", type=int, default=120)
+    quote_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -379,8 +380,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         return subprocess.run(command, check=False).returncode
     if args.command == "market-data":
         try:
+            credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
             quotes = read_tq_quotes(
-                tuple(args.symbols), timeout_seconds=args.timeout_seconds, max_age_seconds=args.max_age_seconds
+                tuple(args.symbols),
+                timeout_seconds=args.timeout_seconds,
+                max_age_seconds=args.max_age_seconds,
+                account=credentials[0],
+                password=credentials[1],
             )
         except (TqQuoteError, RuntimeError) as error:
             print(json.dumps({"status": "FAILED_CLOSED", "reason": type(error).__name__}, sort_keys=True))
