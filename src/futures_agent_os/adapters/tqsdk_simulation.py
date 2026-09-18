@@ -16,8 +16,19 @@ from futures_agent_os.decision import (
 )
 from futures_agent_os.execution_simulation import EngineResult, L1Bar, SimulationEngine
 from futures_agent_os.execution_simulation.manual_shadow import ManualShadowReport, run_manual_shadow_episode
+from futures_agent_os.learning_review import (
+    DecisionJournal,
+    DecisionJournalEntry,
+    JournalPhase,
+    PostTradeReviewer,
+    Reflection,
+    ReviewQuality,
+    SourceEvent,
+    TradeEpisode,
+    TradeReview,
+)
 from futures_agent_os.portfolio_risk import RiskConstitution, RiskEngine
-from futures_agent_os.shared_kernel import EntityId, RecordedAt
+from futures_agent_os.shared_kernel import EntityId, RecordedAt, canonical_sha256
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +38,14 @@ class OwnerSimulationResult:
     risk: RiskDecision
     order: Order | None
     report: ManualShadowReport | None
+
+
+@dataclass(frozen=True, slots=True)
+class SimulationReviewResult:
+    episode: TradeEpisode
+    review: TradeReview
+    reflection: Reflection
+    journal_entries: tuple[DecisionJournalEntry, ...]
 
 
 def simulate_owner_plan(
@@ -97,4 +116,97 @@ def simulate_owner_plan(
     return OwnerSimulationResult("SIMULATION_COMPLETED", report.status, risk, order, report)
 
 
-__all__ = ["OwnerSimulationResult", "simulate_owner_plan"]
+def review_simulation_episode(
+    simulation: OwnerSimulationResult,
+    plan: TradePlan,
+    *,
+    journal: DecisionJournal,
+    projected_at: RecordedAt,
+) -> SimulationReviewResult:
+    """Publish exact decision/execution/accounting facts into review and Journal."""
+
+    if not isinstance(simulation, OwnerSimulationResult) or not isinstance(plan, TradePlan):
+        raise TypeError("simulation review requires an OwnerSimulationResult and TradePlan")
+    if not isinstance(journal, DecisionJournal) or not isinstance(projected_at, RecordedAt):
+        raise TypeError("simulation review requires DecisionJournal and RecordedAt")
+    report = simulation.report
+    if simulation.status != "SIMULATION_COMPLETED" or report is None:
+        raise ValueError("simulation review requires a completed episode")
+    if report.open_result.fill is None or report.exit_fill is None or report.settlement is None:
+        raise ValueError("simulation review requires entry, exit and settlement facts")
+    correlation_id = EntityId.deterministic("correlation", f"simulation-review:{plan.plan_id}")
+    sources = (
+        SourceEvent(
+            EntityId.deterministic("source_event", f"decision:{plan.plan_id}"),
+            "local_simulation",
+            1,
+            "decision",
+            plan.created_at,
+            plan.created_at,
+            plan.plan_hash,
+            correlation_id,
+        ),
+        SourceEvent(
+            EntityId.deterministic("source_event", f"execution:{report.open_result.fill.fill_id}"),
+            "local_simulation",
+            1,
+            "execution",
+            report.open_result.fill.filled_at,
+            report.open_result.fill.filled_at,
+            canonical_sha256(
+                {
+                    "fill_id": str(report.open_result.fill.fill_id),
+                    "order_id": str(report.open_result.fill.order_id),
+                    "price": str(report.open_result.fill.price),
+                    "quantity": str(report.open_result.fill.quantity),
+                }
+            ),
+            correlation_id,
+        ),
+        SourceEvent(
+            EntityId.deterministic("source_event", f"accounting:{report.settlement.settlement_id}"),
+            "local_simulation",
+            1,
+            "accounting",
+            report.settlement.recorded_at,
+            report.settlement.recorded_at,
+            canonical_sha256(
+                {
+                    "settlement_id": str(report.settlement.settlement_id),
+                    "cash_delta": str(report.settlement.cash_delta),
+                    "realized_pnl": str(report.settlement.realized_pnl),
+                }
+            ),
+            correlation_id,
+        ),
+    )
+    episode = TradeEpisode.rebuild(
+        EntityId.deterministic("trade_episode", f"simulation:{plan.plan_id}"),
+        EntityId.deterministic("decision_episode", f"simulation:{plan.plan_id}"),
+        sources,
+    )
+    reviewer = PostTradeReviewer()
+    review = reviewer.review_trade_episode(
+        episode=episode,
+        sources=sources,
+        closed=True,
+        process_quality=ReviewQuality.GOOD,
+        outcome_quality=ReviewQuality.GOOD if report.settlement.realized_pnl >= 0 else ReviewQuality.MIXED,
+        execution_quality=ReviewQuality.GOOD,
+        findings=(
+            "owner recomputation and risk gate were applied",
+            "protective exit and settlement completed with a flat account",
+        ),
+        market_path_quality=ReviewQuality.UNKNOWN,
+    )
+    reflection = reviewer.reflect(
+        review=review,
+        observation="synthetic local simulation completed through protection and settlement",
+    )
+    entries = tuple(
+        journal.append(source, JournalPhase.POST_HOC, projected_at, episode_id=episode.episode_id) for source in sources
+    )
+    return SimulationReviewResult(episode, review, reflection, entries)
+
+
+__all__ = ["OwnerSimulationResult", "SimulationReviewResult", "simulate_owner_plan", "review_simulation_episode"]

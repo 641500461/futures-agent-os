@@ -1,0 +1,29 @@
+{
+  "schema": "futures-agent-os.local-008.review-journal-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_REVIEW_AND_JOURNAL",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "validated_path": "completed local simulation -> decision/execution/accounting SourceEvent facts -> TradeEpisode rebuild -> PostTradeReviewer TradeReview -> Reflection -> idempotent DecisionJournal POST_HOC entries",
+  "source_event_set": ["decision", "execution", "accounting"],
+  "review_invariants": [
+    "review requires closed episode",
+    "review source IDs exactly match TradeEpisode projection",
+    "reflection reuses review evidence refs",
+    "repeated journal append returns the same projected entries"
+  ],
+  "source_rights": "Synthetic test grant, snapshot, rule, calendar, bars and account only",
+  "tests": {
+    "uv run pytest -q tests/contract/test_market_snapshot_contracts.py": "21 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1053 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry and dated TradingCalendar for SHFE.RB, DCE.I and CZCE.MA",
+    "real Q3/Q4 quote evidence",
+    "same review and Journal path for three real varieties"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

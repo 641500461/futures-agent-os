@@ -13,9 +13,10 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
 )
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
 from futures_agent_os.adapters.tqsdk_owner_gate import owner_materialize_trade_plan
-from futures_agent_os.adapters.tqsdk_simulation import simulate_owner_plan
+from futures_agent_os.adapters.tqsdk_simulation import review_simulation_episode, simulate_owner_plan
 from futures_agent_os.accounting_settlement import SimulationAccount
 from futures_agent_os.execution_simulation import L1Bar
+from futures_agent_os.learning_review import DecisionJournal
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
@@ -449,6 +450,22 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
     assert episode.report.settlement is not None
     assert account.state.lots == ()
     account.assert_conservation()
+    journal = DecisionJournal(EntityId.new("decision_journal"))
+    review = review_simulation_episode(episode, owner.plan, journal=journal, projected_at=stronger.as_of)
+    assert len(review.episode.source_event_ids) == 3
+    assert {ref.split(":", 1)[0] for ref in review.review.evidence_refs} == {
+        "decision",
+        "execution",
+        "accounting",
+    }
+    assert all(
+        ref.split(":", 1)[1] in {str(item.value) for item in review.episode.source_event_ids}
+        for ref in review.review.evidence_refs
+    )
+    assert review.reflection.episode_id == review.review.episode_id
+    assert len(review.journal_entries) == 3
+    repeated = review_simulation_episode(episode, owner.plan, journal=journal, projected_at=stronger.as_of)
+    assert repeated.journal_entries == review.journal_entries
     rejected = simulate_owner_plan(
         owner.plan,
         constitution=RiskConstitution(

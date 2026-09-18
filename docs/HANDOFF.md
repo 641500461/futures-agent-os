@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第十一段进展：模拟闭环现在会发布精确的 decision/execution/accounting `SourceEvent`，重建 `TradeEpisode`，由 `PostTradeReviewer` 生成 `TradeReview` 与 `Reflection`，并以 `POST_HOC` 幂等投影到 `DecisionJournal`；缺任一源事件或重复写入冲突均拒绝。合成复盘测试通过，未写入策略或交易真值。全量 `make check` 通过（2 schema、1 unit、20 property、1053 contract）。Evidence：`evidence/local-008/review-journal-partial-2026-09-18.json`。真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种真实 Agent 闭环仍未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第十段进展：新增 `simulate_owner_plan`，在本地内存中把 owner 重算的 TradePlan 再经 `RiskEngine` 复验后送入确定性 `SimulationEngine`；合成路径已完成入场 Fill、保护触发、退出 Fill、Settlement、持仓归零和现金守恒。风险拒绝或风控改量不会创建 Order；kill switch 反例在 Order 前收口。该 Order 无 connector 路由，Paper/真实交易仍关闭。全量 `make check` 通过（2 schema、1 unit、20 property、1053 contract）。Evidence：`evidence/local-008/simulation-episode-partial-2026-09-18.json`。尚缺真实授权/规则/日历/行情、PostTradeReview/Journal 及 RB/I/MA 三品种真实闭环，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-18 `LOCAL-008` 第九段进展：新增 owner handoff `owner_materialize_trade_plan`。它只接受已合格的执行快照和带 snapshot 证据的 StrategyCandidate；owner 重新计算方向、盘口入场价、规则最小手数、tick 保护价、乘数后的最大损失和涨跌停边界，再生成无执行权限的 draft `TradePlan`。NO_TRADE 不生成计划；Agent 的数量/保护文本不成为风险真值。合成测试随后把该计划交给现有 `RiskEngine`，获得 APPROVE；没有 Order/成交副作用。全量 `make check` 通过（2 schema、1 unit、20 property、1053 contract）。Evidence：`evidence/local-008/owner-risk-handoff-partial-2026-09-18.json`。真实授权、RB/I/MA 规则/日历、真实 Q3/Q4、模拟成交/保护/结算/复盘仍未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
