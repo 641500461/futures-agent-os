@@ -1,0 +1,44 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T21:46:08+00:00",
+  "command": "uv run futures-agent-os market-data readiness --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 30 --max-age-seconds 3600 --credentials-file .runtime/tqsdk.toml",
+  "exit_code": 1,
+  "source": "tqsdk:quote:v1",
+  "actual_contracts": [
+    "SHFE.rb2701",
+    "DCE.i2701",
+    "CZCE.MA610"
+  ],
+  "identity_ready": true,
+  "source_use_grant_present": false,
+  "rules_eligible": false,
+  "decision_eligible": false,
+  "execution_authority": false,
+  "unresolved_rule_fields": [
+    "source_data_use_terms",
+    "physical_underlying_unit",
+    "complete_margin_rates",
+    "open_close_close_today_fee_schedule",
+    "dated_trading_calendar",
+    "last_trading_date_and_delivery_restrictions",
+    "position_and_daily_open_close_limits",
+    "offset_eligibility"
+  ],
+  "probe_notes": [
+    "All three current actual-contract identities were read successfully in the recorded run.",
+    "No source-use grant file was supplied; login does not imply simulation decision or retention rights.",
+    "The readiness command intentionally returns non-zero while any grant or complete rule gate is absent.",
+    "Output contains no raw quote payload and no credential value."
+  ],
+  "verification": {
+    "targeted_contract": "4 passed",
+    "mypy": "185 source files passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}

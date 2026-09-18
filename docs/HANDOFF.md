@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-18 `LOCAL-008` 第十三段进展：新增只读 `market-data readiness` 门禁命令和 `tqsdk_readiness` 适配器，按品种分别汇总 `identity_ready`、source-use grant 是否存在/生效、模拟用途是否授权、完整规则、决策资格和执行权限；支持可选的 operator-reviewed grant JSON，但没有 grant 时始终 fail closed。命令默认诊断 SHFE.RB、DCE.I、CZCE.MA，真实只读复核成功解析 `SHFE.rb2701`、`DCE.i2701`、`CZCE.MA610`，并明确 `identity_ready=true`、`source_use_grant_present=false`、`rules_eligible=false`、`decision_eligible=false`、`execution_authority=false`，八类规则缺口逐项列出。Evidence：`evidence/local-008/readiness-command-partial-2026-09-18.json`。新增 readiness 契约 4 项；定向测试、mypy、ruff 和 diff check 通过。该命令不写入行情、不调用订单接口，也不改变真实授权/规则/日历/三品种真实闭环仍未完成的状态；任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-18 `LOCAL-008` 第十二段进展：重新执行真实只读 `contract-probe` 与 `identity-probe`，SHFE.RB→`SHFE.rb2701`、DCE.I→`DCE.i2701`、CZCE.MA→`CZCE.MA610` 均成功解析并取得来源时间、tick、乘数、限仓/开仓限额候选；三者仍明确 `rules_eligible=false`、`decision_eligible=false`、`execution_authority=false`。未调用订单接口、未写入真实报价字节、未创建 grant。八类完整规则/数据权利缺口仍全部存在。Evidence：`evidence/local-008/live-readonly-reconfirmation-2026-09-18.json`。任务继续 IN_PROGRESS。
 
 2026-09-18 `LOCAL-008` 第十一段进展：模拟闭环现在会发布精确的 decision/execution/accounting `SourceEvent`，重建 `TradeEpisode`，由 `PostTradeReviewer` 生成 `TradeReview` 与 `Reflection`，并以 `POST_HOC` 幂等投影到 `DecisionJournal`；缺任一源事件或重复写入冲突均拒绝。合成复盘测试通过，未写入策略或交易真值。全量 `make check` 通过（2 schema、1 unit、20 property、1053 contract）。Evidence：`evidence/local-008/review-journal-partial-2026-09-18.json`。真实授权、RB/I/MA 规则/日历、真实 Q3/Q4 和三品种真实 Agent 闭环仍未验收，任务继续 IN_PROGRESS。实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。

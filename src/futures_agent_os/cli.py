@@ -30,6 +30,7 @@ from futures_agent_os.local_trial import run_local_trial
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, observe_tq_quotes, read_tq_quotes
 from futures_agent_os.adapters.tqsdk_contract_metadata import read_tq_contract_metadata
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
+from futures_agent_os.adapters.tqsdk_readiness import build_tq_three_variety_readiness, load_tq_source_use_grants
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -74,6 +75,23 @@ def build_parser() -> argparse.ArgumentParser:
     identity_probe.add_argument("--timeout-seconds", type=int, default=15)
     identity_probe.add_argument("--max-age-seconds", type=int, default=120)
     identity_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
+    readiness = market_data_subcommands.add_parser(
+        "readiness", help="report layered RB/I/MA source, rule, decision, and simulation readiness"
+    )
+    readiness.add_argument(
+        "--symbols",
+        nargs="+",
+        default=("KQ.m@SHFE.rb", "KQ.m@DCE.i", "KQ.m@CZCE.MA"),
+        help="explicit TqSdk main or listed contracts (defaults to SHFE.RB, DCE.I, CZCE.MA)",
+    )
+    readiness.add_argument("--timeout-seconds", type=int, default=15)
+    readiness.add_argument("--max-age-seconds", type=int, default=120)
+    readiness.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
+    readiness.add_argument(
+        "--grant-file",
+        type=Path,
+        help="optional operator-reviewed TqSdk source-use grant JSON; absence remains fail-closed",
+    )
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -403,6 +421,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "market-data":
         try:
             credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
+            if args.market_data_action == "readiness":
+                if len(args.symbols) != len(set(args.symbols)):
+                    raise TqQuoteError("readiness requires unique symbols")
+                readiness_candidates = tuple(
+                    read_tq_contract_metadata(
+                        symbol,
+                        timeout_seconds=args.timeout_seconds,
+                        max_age_seconds=args.max_age_seconds,
+                        account=credentials[0],
+                        password=credentials[1],
+                    )
+                    for symbol in args.symbols
+                )
+                registry = build_tq_instrument_registry(readiness_candidates)
+                grants = load_tq_source_use_grants(args.grant_file) if args.grant_file else ()
+                report = build_tq_three_variety_readiness(
+                    readiness_candidates,
+                    registry_id=str(registry.registry_id),
+                    registry_content_sha256=registry.expected_content_sha256,
+                    grants=grants,
+                    as_of=RecordedAt.from_datetime(datetime.now(UTC)),
+                )
+                print(json.dumps(report.to_dict(), ensure_ascii=False, sort_keys=True))
+                return 0 if report.ready else 1
             if args.market_data_action in ("contract-probe", "identity-probe"):
                 if len(args.symbols) != len(set(args.symbols)):
                     raise TqQuoteError("metadata probe requires unique symbols")
@@ -466,7 +508,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 account=credentials[0],
                 password=credentials[1],
             )
-        except (TqQuoteError, RuntimeError) as error:
+        except (TqQuoteError, RuntimeError, ValueError, OSError) as error:
             print(json.dumps({"status": "FAILED_CLOSED", "reason": type(error).__name__}, sort_keys=True))
             return 1
         print(
