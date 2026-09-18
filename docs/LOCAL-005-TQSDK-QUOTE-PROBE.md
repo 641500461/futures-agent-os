@@ -1,6 +1,6 @@
 # LOCAL-005：TqSdk 多品种只读行情探针
 
-状态：接入基础已实现；尚无新项目账号的真实行情连通性 Evidence。此探针不产生 `MarketObservation` 的决策资格、模拟成交、订单或持仓。
+状态：接入基础和 SHFE.rb/DCE.i/CZCE.MA 真实只读连通性已验证，证据见 [`live-probe-2026-09-18.json`](../evidence/local-005/live-probe-2026-09-18.json)。此探针不产生 `MarketObservation` 的决策资格、模拟成交、订单或持仓。
 
 凭据可由本机操作者放进被 Git 忽略的 `.runtime/tqsdk.toml`，权限必须为 `0600`，内容格式如下（自行在本机编辑，勿通过聊天或命令行参数传输真实值）：
 
