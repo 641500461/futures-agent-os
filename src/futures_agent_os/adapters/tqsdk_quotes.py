@@ -85,6 +85,43 @@ class TqQuoteFact:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class TqObservedSymbol:
+    requested_symbol: str
+    actual_contract: str
+    sample_count: int
+    first_source_time: datetime
+    last_source_time: datetime
+    source_ref: str = "tqsdk:quote:v1"
+
+    def to_dict(self) -> dict[str, str | int]:
+        return {
+            "requested_symbol": self.requested_symbol,
+            "actual_contract": self.actual_contract,
+            "sample_count": self.sample_count,
+            "first_source_time": self.first_source_time.isoformat(),
+            "last_source_time": self.last_source_time.isoformat(),
+            "source_ref": self.source_ref,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class TqObservationResult:
+    symbols: tuple[TqObservedSymbol, ...]
+    accepted_updates: int
+    quality_status: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "status": "READ_ONLY_OBSERVATION_COMPLETED",
+            "quality_status": self.quality_status,
+            "execution_authority": False,
+            "decision_eligible": False,
+            "accepted_updates": self.accepted_updates,
+            "symbols": [item.to_dict() for item in self.symbols],
+        }
+
+
 def _identity(symbol: str) -> tuple[Exchange, str, bool]:
     if not isinstance(symbol, str) or symbol != symbol.strip():
         raise TqQuoteError("symbol must be exact source text")
@@ -186,6 +223,26 @@ def _sdk_api(account: str, password: str) -> _QuoteApi:
         raise RuntimeError("TqSdk optional dependency is not installed") from error
 
 
+def _quote_payload(ref: _QuoteRef) -> dict[str, object]:
+    return {
+        "datetime": ref.datetime,
+        "underlying_symbol": ref.underlying_symbol,
+        "last_price": ref.last_price,
+        "bid_price1": ref.bid_price1,
+        "ask_price1": ref.ask_price1,
+        "bid_volume1": ref.bid_volume1,
+        "ask_volume1": ref.ask_volume1,
+    }
+
+
+def _credentials(account: str | None, password: str | None) -> tuple[str, str]:
+    resolved_account = account or os.getenv("FAO_TQSDK_ACCOUNT")
+    resolved_password = password or os.getenv("FAO_TQSDK_PASSWORD")
+    if not resolved_account or not resolved_account.strip() or not resolved_password or not resolved_password.strip():
+        raise RuntimeError("FAO_TQSDK_ACCOUNT and FAO_TQSDK_PASSWORD are required")
+    return resolved_account, resolved_password
+
+
 def read_tq_quotes(
     symbols: tuple[str, ...],
     *,
@@ -201,10 +258,7 @@ def read_tq_quotes(
         raise TqQuoteError("probe requires unique symbols and a positive timeout")
     for symbol in symbols:
         _identity(symbol)
-    account = account or os.getenv("FAO_TQSDK_ACCOUNT")
-    password = password or os.getenv("FAO_TQSDK_PASSWORD")
-    if not account or not account.strip() or not password or not password.strip():
-        raise RuntimeError("FAO_TQSDK_ACCOUNT and FAO_TQSDK_PASSWORD are required")
+    account, password = _credentials(account, password)
     try:
         api = api_factory(account, password)
     except Exception:
@@ -222,15 +276,7 @@ def read_tq_quotes(
         return tuple(
             normalize_tq_quote(
                 symbol,
-                {
-                    "datetime": ref.datetime,
-                    "underlying_symbol": ref.underlying_symbol,
-                    "last_price": ref.last_price,
-                    "bid_price1": ref.bid_price1,
-                    "ask_price1": ref.ask_price1,
-                    "bid_volume1": ref.bid_volume1,
-                    "ask_volume1": ref.ask_volume1,
-                },
+                _quote_payload(ref),
                 acquired_at=acquired_at,
                 max_age_seconds=max_age_seconds,
             )
@@ -245,3 +291,99 @@ def read_tq_quotes(
             api.close()
         except Exception:
             raise TqQuoteError("TqSdk close failed") from None
+
+
+def observe_tq_quotes(
+    symbols: tuple[str, ...],
+    *,
+    duration_seconds: int = 5,
+    max_updates: int = 100,
+    max_age_seconds: int = 120,
+    account: str | None = None,
+    password: str | None = None,
+    api_factory: Callable[[str, str], _QuoteApi] = _sdk_api,
+) -> TqObservationResult:
+    """Bounded source-only observation; never persists ticks or grants decision use."""
+
+    if (
+        not symbols
+        or len(symbols) != len(set(symbols))
+        or not 1 <= duration_seconds <= 300
+        or not 1 <= max_updates <= 10000
+        or max_age_seconds < 1
+    ):
+        raise TqQuoteError("observation requires unique symbols and bounded limits")
+    for symbol in symbols:
+        _identity(symbol)
+    account, password = _credentials(account, password)
+    try:
+        api = api_factory(account, password)
+    except Exception:
+        raise TqQuoteError("TqSdk initialization failed") from None
+    try:
+        references = {symbol: api.get_quote(symbol) for symbol in symbols}
+        deadline = time.monotonic() + duration_seconds
+        first: dict[str, TqQuoteFact] = {}
+        latest: dict[str, TqQuoteFact] = {}
+        counts = {symbol: 0 for symbol in symbols}
+        accepted_updates = 0
+        while True:
+            acquired_at = datetime.now(UTC)
+            for symbol, ref in references.items():
+                if not ref.datetime or (_MAIN.fullmatch(symbol) and not ref.underlying_symbol):
+                    continue
+                fact = normalize_tq_quote(
+                    symbol, _quote_payload(ref), acquired_at=acquired_at, max_age_seconds=max_age_seconds
+                )
+                previous = latest.get(symbol)
+                if previous is not None:
+                    if fact.actual_contract != previous.actual_contract:
+                        raise TqQuoteError("actual contract changed during observation")
+                    if fact.source_time < previous.source_time:
+                        raise TqQuoteError("source timestamp moved backward")
+                    if fact.source_time == previous.source_time:
+                        if _quote_values(fact) != _quote_values(previous):
+                            raise TqQuoteError("quote changed without a new source timestamp")
+                        continue
+                    accepted_updates += 1
+                else:
+                    first[symbol] = fact
+                latest[symbol] = fact
+                counts[symbol] += 1
+            if len(latest) == len(symbols) and (accepted_updates >= max_updates or time.monotonic() >= deadline):
+                break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not api.wait_update(deadline=time.time() + remaining):
+                if len(latest) != len(symbols):
+                    raise TqQuoteError("TqSdk quote subscription timed out")
+                break
+        checked_at = datetime.now(UTC)
+        for symbol, ref in references.items():
+            normalize_tq_quote(symbol, _quote_payload(ref), acquired_at=checked_at, max_age_seconds=max_age_seconds)
+        return TqObservationResult(
+            tuple(
+                TqObservedSymbol(
+                    symbol,
+                    latest[symbol].actual_contract,
+                    counts[symbol],
+                    first[symbol].source_time,
+                    latest[symbol].source_time,
+                )
+                for symbol in symbols
+            ),
+            accepted_updates,
+            "SOURCE_UPDATES_OBSERVED" if all(counts[symbol] > 1 for symbol in symbols) else "SOURCE_UPDATES_PARTIAL",
+        )
+    except TqQuoteError:
+        raise
+    except Exception:
+        raise TqQuoteError("TqSdk transport failed") from None
+    finally:
+        try:
+            api.close()
+        except Exception:
+            raise TqQuoteError("TqSdk close failed") from None
+
+
+def _quote_values(fact: TqQuoteFact) -> tuple[Decimal, ...]:
+    return fact.last_price, fact.bid_price, fact.ask_price, fact.bid_size, fact.ask_size

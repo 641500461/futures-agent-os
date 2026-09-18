@@ -15,6 +15,14 @@
 
 当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。当前下一步是按已批准 SHFE AG/CU 研究范围试运行，不是重做 MVP。`LOCAL-004` 隔离非空业务状态 PITR 演练已完成；跨故障域 HA/DR 不阻塞本地试运行。操作者于 2026-09-18 明确决定不做 30 天稳定运行，不再将其作为待办或验收门槛。
 
+## LOCAL-006：多品种连续行情观察与质量证据（2026-09-18）
+
+- [x] 在同一个只读 TqSdk 会话内观察显式指定的多个品种一段有限时间，生成不含凭据、不持久化原始报价的质量摘要，作为后续数据准入与模拟决策验收的输入。
+  Status: COMPLETE（2026-09-18）；负责人：Codex；开始日期：2026-09-18；工作区：当前仓库；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`；按行情正确性边界采用 `docs/DEVELOPMENT-MODEL-POLICY.md` 状态关键路由。
+  Scope：只读观察、来源时间/实际合约/盘口校验和有界更新统计；不得调用订单接口、自动宣称 Q3/Q4、写入 Agent 决策或覆盖既有 AG/CU 研究 manifest。无 30 天稳定运行要求。
+  Acceptance：(1) 单会话多品种连续更新，固定时长/更新上限，超时可安全退出；(2) 各品种源时间单调，重复更新不重复计数，主连实际合约漂移与报价异常 fail closed；(3) 摘要包含来源、真实合约、样本数、首末来源时间和质量状态，明确 `execution_authority=false` 且不含原始报价或密钥；(4) 定向故障/边界测试、两个以上非 AG/CU 品种真实观察与全量 `make check` 形成 Evidence；(5) 输出仅限诊断，数据授权、规则/日历和 Q3/Q4 决策资格仍须后续独立验收。
+  Evidence：[`evidence/local-006/observation-2026-09-18.json`](../evidence/local-006/observation-2026-09-18.json)。SHFE.rb、DCE.i、CZCE.MA 单会话 5 秒观察通过，源时间递增，样本数分别为 11/8/11，27 次去重后的更新；定向 12 项、全量 `make check`（2 schema、1 unit、20 property、1006 contract）通过。仅证明来源观察质量，不使行情获得决策/执行资格。
+
 ## LOCAL-005：独立多品种 TqSdk 行情接入基础（2026-09-18）
 
 - [x] 为新系统建立只读 TqSdk 报价入口，支持显式配置的多个交易所/品种，并输出可审计、带真实合约和来源时间的非交易行情事实。

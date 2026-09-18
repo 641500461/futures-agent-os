@@ -27,7 +27,7 @@ from futures_agent_os.channel_gateway.config import GatewayConfig
 from futures_agent_os.channel_gateway.readiness import diagnose_gateway_file
 from futures_agent_os.channel_gateway.runtime import GatewayRuntime
 from futures_agent_os.local_trial import run_local_trial
-from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, read_tq_quotes
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, load_tq_credentials, observe_tq_quotes, read_tq_quotes
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -52,6 +52,12 @@ def build_parser() -> argparse.ArgumentParser:
     quote_probe.add_argument("--timeout-seconds", type=int, default=10)
     quote_probe.add_argument("--max-age-seconds", type=int, default=120)
     quote_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
+    quote_observe = market_data_subcommands.add_parser("observe", help="bounded, read-only quote quality observation")
+    quote_observe.add_argument("--symbols", nargs="+", required=True, help="explicit TqSdk main or listed contracts")
+    quote_observe.add_argument("--duration-seconds", type=int, default=5)
+    quote_observe.add_argument("--max-updates", type=int, default=100)
+    quote_observe.add_argument("--max-age-seconds", type=int, default=120)
+    quote_observe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -381,6 +387,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "market-data":
         try:
             credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
+            if args.market_data_action == "observe":
+                observed = observe_tq_quotes(
+                    tuple(args.symbols),
+                    duration_seconds=args.duration_seconds,
+                    max_updates=args.max_updates,
+                    max_age_seconds=args.max_age_seconds,
+                    account=credentials[0],
+                    password=credentials[1],
+                )
+                print(json.dumps(observed.to_dict(), ensure_ascii=False, sort_keys=True))
+                return 0
             quotes = read_tq_quotes(
                 tuple(args.symbols),
                 timeout_seconds=args.timeout_seconds,

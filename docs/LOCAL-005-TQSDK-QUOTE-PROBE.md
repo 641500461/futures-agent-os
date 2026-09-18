@@ -23,6 +23,17 @@ uv run --extra market-data futures-agent-os market-data probe \
 
 输出只包含显式请求的 TqSdk 行情、真实合约、来源时间和取得时间，并固定 `execution_authority=false`。缺凭据、订阅超时、未来或陈旧时间、NaN、盘口缺失、跨品种/交易所主连映射均返回 `FAILED_CLOSED`；不会转用问财或 AKShare。受当前 `InstrumentRegistry` 限制，GFEX 暂不可用。
 
+需要观察一小段连续更新时，使用 `market-data observe`；同一连接内对每个品种按来源时间去重和校验，摘要不含原始报价。最长 300 秒；这里示例为 5 秒：
+
+```sh
+uv run --extra market-data futures-agent-os market-data observe \
+  --credentials-file .runtime/tqsdk.toml \
+  --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA \
+  --duration-seconds 5 --max-updates 30
+```
+
+`SOURCE_UPDATES_PARTIAL` 表示至少一个品种在窗口内没有新的来源时间，不应解释为持续更新；主连换约、逆序、同一来源时间内容冲突或异常盘口会 `FAILED_CLOSED`。该摘要只有来源诊断意义，`decision_eligible=false`、`execution_authority=false`。
+
 这个探针只验证 read-only source 边界。真实 Agent 模拟决策前，还必须完成来源使用权、品种和合约规则、交易日历、不可变数据清单、PIT/质量等级和完整模拟闭环的独立验收。AG/CU 既有研究 manifest 不因探针支持其他品种而自动扩权；Paper 和真实订单路由仍关闭。
 
 donor 参考：`futures_workflow` 提交 `4fa37abb7ab6b83f511690ef32391cfab9d52315` 的 `market_data_service.py`、`tqsdk_quote_runner.py`、`futures_universe.json`。新代码是独立重实现，不复制 donor 配置、账号、数据库、订单或 fallback 行为。
