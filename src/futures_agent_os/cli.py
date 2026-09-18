@@ -27,6 +27,7 @@ from futures_agent_os.channel_gateway.config import GatewayConfig
 from futures_agent_os.channel_gateway.readiness import diagnose_gateway_file
 from futures_agent_os.channel_gateway.runtime import GatewayRuntime
 from futures_agent_os.local_trial import run_local_trial
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, read_tq_quotes
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -44,6 +45,12 @@ def build_parser() -> argparse.ArgumentParser:
     research.add_argument("--effort", choices=("medium", "high", "xhigh"), default="high")
     research.add_argument("--provider", default="custom")
     research.add_argument("--timeout-seconds", type=int, default=300)
+    market_data = subcommands.add_parser("market-data", help="read-only futures market-data diagnostics")
+    market_data_subcommands = market_data.add_subparsers(dest="market_data_action", required=True)
+    quote_probe = market_data_subcommands.add_parser("probe", help="validate TqSdk quotes without trading")
+    quote_probe.add_argument("--symbols", nargs="+", required=True, help="explicit TqSdk main or listed contracts")
+    quote_probe.add_argument("--timeout-seconds", type=int, default=10)
+    quote_probe.add_argument("--max-age-seconds", type=int, default=120)
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -370,6 +377,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.execute:
             command.append("--execute")
         return subprocess.run(command, check=False).returncode
+    if args.command == "market-data":
+        try:
+            quotes = read_tq_quotes(
+                tuple(args.symbols), timeout_seconds=args.timeout_seconds, max_age_seconds=args.max_age_seconds
+            )
+        except (TqQuoteError, RuntimeError) as error:
+            print(json.dumps({"status": "FAILED_CLOSED", "reason": type(error).__name__}, sort_keys=True))
+            return 1
+        print(
+            json.dumps(
+                {
+                    "status": "READ_ONLY_QUOTES_VALIDATED",
+                    "execution_authority": False,
+                    "quotes": [quote.to_dict() for quote in quotes],
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+        )
+        return 0
     if args.command == "gateway":
         if args.gateway_action == "doctor":
             payload = diagnose_gateway_file(args.config)

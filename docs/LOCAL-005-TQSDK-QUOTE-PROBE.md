@@ -1,0 +1,17 @@
+# LOCAL-005：TqSdk 多品种只读行情探针
+
+状态：接入基础已实现；尚无新项目账号的真实行情连通性 Evidence。此探针不产生 `MarketObservation` 的决策资格、模拟成交、订单或持仓。
+
+```sh
+uv sync --extra market-data --locked
+# 在当前 shell 或受信凭据管理器中设置 FAO_TQSDK_ACCOUNT / FAO_TQSDK_PASSWORD。
+# 不要把密钥写入仓库，也不要让新系统读取 futures_workflow/.env。
+uv run --extra market-data futures-agent-os market-data probe \
+  --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA
+```
+
+输出只包含显式请求的 TqSdk 行情、真实合约、来源时间和取得时间，并固定 `execution_authority=false`。缺凭据、订阅超时、未来或陈旧时间、NaN、盘口缺失、跨品种/交易所主连映射均返回 `FAILED_CLOSED`；不会转用问财或 AKShare。受当前 `InstrumentRegistry` 限制，GFEX 暂不可用。
+
+这个探针只验证 read-only source 边界。真实 Agent 模拟决策前，还必须完成来源使用权、品种和合约规则、交易日历、不可变数据清单、PIT/质量等级和完整模拟闭环的独立验收。AG/CU 既有研究 manifest 不因探针支持其他品种而自动扩权；Paper 和真实订单路由仍关闭。
+
+donor 参考：`futures_workflow` 提交 `4fa37abb7ab6b83f511690ef32391cfab9d52315` 的 `market_data_service.py`、`tqsdk_quote_runner.py`、`futures_universe.json`。新代码是独立重实现，不复制 donor 配置、账号、数据库、订单或 fallback 行为。
