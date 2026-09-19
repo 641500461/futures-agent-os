@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-19 `LOCAL-008` 第二十三段进展：新增离线 `market-data grant-check`。命令只读取 operator-reviewed grant JSON，不读取 TqSdk 凭据、不建立网络连接、不写行情；缺失或不完整 grant 返回 `TQSDK_GRANT_FAIL_CLOSED` 和返回码 1，并检查 SHFE.RB、DCE.I、CZCE.MA 各自恰好一个有效 grant 及 `SIMULATION_DECISION`、`SIMULATION_EXECUTION`、`LOCAL_RAW_RETENTION` 三项用途。完整 `make check` 通过（1081 contract、20 property、2 schema、1 unit；ruff、mypy、secret scan、health 通过）。Evidence：`evidence/local-008/grant-check-partial-2026-09-19.json`。`.runtime` 仍没有真实 grant/rule/calendar 文件，因此不改变三品种未放行状态，任务继续 IN_PROGRESS；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
+
 2026-09-19 `LOCAL-008` 来源条款复核：只读抓取并记录信易科技公开免责声明和 TqSdk 技术文档（URL、抓取时间和 SHA-256），分别见 `evidence/local-008/tqsdk-public-disclaimer-2026-09-19.json` 与 `evidence/local-008/tqsdk-technical-docs-terms-gap-2026-09-19.json`。免责声明仅确认“授权用户在协议约定的服务期限内可以使用本软件及随本软件提供的服务”，技术文档只描述 API，不明确行情原始留存、模拟决策/模拟执行、本机保存或报告再分发权限，因此不能直接生成 source-use grant；任务继续要求操作者提供适用协议或供应商确认。
 
 2026-09-19 `LOCAL-008` 第二十二段进展：新增 `run_tq_simulation_cycle` 单调用编排，将执行用途且已通过 Q4/reference/calendar 门禁的 `MarketSnapshot` 依次交给 proposal-only `TqQuoteStrategyAgent`、owner TradePlan 重算、RiskEngine、本地模拟成交/保护/结算和 `TradeReview`/`Reflection`/`DecisionJournal`。Agent 仍不能创建 Order，任何风险拒绝或 NO_TRADE 都在下游前收口；没有外部 connector。合成执行快照闭环、Q2/不合格快照前置拒绝和 NO_TRADE 无副作用反例均通过；完整 `make check` 通过（1080 contract、20 property、2 schema、1 unit；mypy 189 source files；secret scan/health 通过）。Evidence：`evidence/local-008/simulation-cycle-partial-2026-09-19.json`。真实 grant、RB/I/MA 完整规则/日历、真实 Q3/Q4 与三品种现场闭环仍未验收，任务继续 IN_PROGRESS；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。

@@ -274,12 +274,25 @@ def load_tq_source_use_grants(path: Path) -> tuple[TqSourceUseGrant, ...]:
     if not isinstance(path, Path):
         raise TypeError("grant path must be a Path")
     payload = json.loads(path.read_text(encoding="utf-8"))
-    raw_grants: object = payload.get("grants") if isinstance(payload, Mapping) else payload
-    if not isinstance(raw_grants, list):
-        raise ValueError("grant file must contain a grants list")
+    if not isinstance(payload, Mapping) or set(payload) != {"grants"}:
+        raise ValueError("grant file must contain only a grants list")
+    raw_grants: object = payload["grants"]
+    if not isinstance(raw_grants, list) or not raw_grants:
+        raise ValueError("grant file must contain a non-empty grants list")
     parsed: list[TqSourceUseGrant] = []
+    required_fields = {
+        "source_ref",
+        "varieties",
+        "allowed_uses",
+        "evidence_ref",
+        "evidence_sha256",
+        "recorded_at",
+        "effective_until",
+        "redistribution_allowed",
+        "environment",
+    }
     for raw in raw_grants:
-        if not isinstance(raw, Mapping):
+        if not isinstance(raw, Mapping) or set(raw) != required_fields:
             raise ValueError("grant entries must be objects")
         try:
             uses = raw["allowed_uses"]

@@ -39,6 +39,7 @@ from futures_agent_os.adapters.tqsdk_readiness import (
 )
 from futures_agent_os.adapters.tqsdk_reference_gate import check_tq_reference_release
 from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry
+from futures_agent_os.adapters.tqsdk_use_admission import TqUse
 from futures_agent_os.shared_kernel import ShanghaiTimestamp
 
 
@@ -123,6 +124,17 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--max-samples", type=int, default=100)
     capture.add_argument("--max-age-seconds", type=int, default=120)
     capture.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
+    grant_check = market_data_subcommands.add_parser(
+        "grant-check", help="validate a TqSdk source-use grant offline without connecting to TqSdk"
+    )
+    grant_check.add_argument("--grant-file", type=Path, required=True, help="operator-reviewed source-use grant JSON")
+    grant_check.add_argument(
+        "--required-varieties",
+        nargs="+",
+        default=("SHFE.RB", "DCE.I", "CZCE.MA"),
+        help="canonical exchange varieties required for capture readiness",
+    )
+    grant_check.add_argument("--at", help="optional UTC ISO-8601 PIT check time")
     gateway = subcommands.add_parser("gateway", help="run the channel gateway")
     gateway_subcommands = gateway.add_subparsers(dest="gateway_action", required=True)
     gateway_run = gateway_subcommands.add_parser("run", help="run the Feishu long-connection gateway")
@@ -451,6 +463,57 @@ def main(argv: Sequence[str] | None = None) -> int:
         return subprocess.run(command, check=False).returncode
     if args.command == "market-data":
         try:
+            if args.market_data_action == "grant-check":
+                grants = load_tq_source_use_grants(args.grant_file)
+                checked_at = RecordedAt.parse(args.at) if args.at else RecordedAt.from_datetime(datetime.now(UTC))
+                required_uses = {
+                    TqUse.SIMULATION_DECISION,
+                    TqUse.SIMULATION_EXECUTION,
+                    TqUse.LOCAL_RAW_RETENTION,
+                }
+                if len(args.required_varieties) != len(set(args.required_varieties)):
+                    raise TqQuoteError("grant-check requires unique varieties")
+                blockers: list[str] = []
+                for variety in args.required_varieties:
+                    matching = tuple(
+                        grant
+                        for grant in grants
+                        if variety in grant.varieties
+                        and grant.recorded_at.value <= checked_at.value < grant.effective_until.value
+                        and required_uses.issubset(grant.allowed_uses)
+                    )
+                    if len(matching) != 1:
+                        blockers.append(f"{variety}:requires_exactly_one_effective_capture_grant")
+                print(
+                    json.dumps(
+                        {
+                            "status": "TQSDK_GRANT_READY_OFFLINE" if not blockers else "TQSDK_GRANT_FAIL_CLOSED",
+                            "network_access": False,
+                            "execution_authority": False,
+                            "checked_at": checked_at.to_dict(),
+                            "required_varieties": list(args.required_varieties),
+                            "capture_ready": not blockers,
+                            "blockers": blockers,
+                            "grants": [
+                                {
+                                    "source_ref": grant.source_ref,
+                                    "varieties": sorted(grant.varieties),
+                                    "allowed_uses": sorted(item.value for item in grant.allowed_uses),
+                                    "evidence_ref": grant.evidence_ref,
+                                    "evidence_sha256": grant.evidence_sha256,
+                                    "recorded_at": grant.recorded_at.to_dict(),
+                                    "effective_until": grant.effective_until.to_dict(),
+                                    "redistribution_allowed": grant.redistribution_allowed,
+                                    "environment": grant.environment,
+                                }
+                                for grant in grants
+                            ],
+                        },
+                        ensure_ascii=False,
+                        sort_keys=True,
+                    )
+                )
+                return 0 if not blockers else 1
             credentials = load_tq_credentials(args.credentials_file) if args.credentials_file else (None, None)
             if args.market_data_action == "capture":
                 if len(args.symbols) != len(set(args.symbols)):

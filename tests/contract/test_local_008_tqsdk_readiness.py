@@ -203,6 +203,88 @@ def test_grant_file_parser_rejects_non_boolean_policy_and_accepts_typed_record(t
     with pytest.raises(ValueError, match="invalid TqSdk source-use grant file"):
         load_tq_source_use_grants(path)
 
+    path.write_text('{"grants": []}', encoding="utf-8")
+    with pytest.raises(ValueError, match="non-empty"):
+        load_tq_source_use_grants(path)
+
+    path.write_text(
+        json.dumps(
+            {
+                "grants": [
+                    {
+                        "source_ref": "tqsdk:quote:v1",
+                        "varieties": ["DCE.I"],
+                        "allowed_uses": ["RESEARCH"],
+                        "evidence_ref": "evidence://terms/v1",
+                        "evidence_sha256": "a" * 64,
+                        "recorded_at": "2026-09-18T06:59:00Z",
+                        "effective_until": "2026-09-19T00:00:00Z",
+                        "redistribution_allowed": False,
+                        "environment": "LOCAL_ONLY",
+                        "unexpected_field": "must-not-appear-here",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="grant entries"):
+        load_tq_source_use_grants(path)
+
+
+def test_grant_check_is_offline_and_reports_three_variety_capture_readiness(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
+) -> None:
+    grant_path = tmp_path / "grant.json"
+    grant_path.write_text(
+        json.dumps(
+            {
+                "grants": [
+                    {
+                        "source_ref": "tqsdk:quote:v1",
+                        "varieties": ["SHFE.RB", "DCE.I", "CZCE.MA"],
+                        "allowed_uses": [
+                            "SIMULATION_DECISION",
+                            "SIMULATION_EXECUTION",
+                            "LOCAL_RAW_RETENTION",
+                        ],
+                        "evidence_ref": "evidence://terms/v1",
+                        "evidence_sha256": "b" * 64,
+                        "recorded_at": "2026-09-18T06:59:00Z",
+                        "effective_until": "2026-09-19T00:00:00Z",
+                        "redistribution_allowed": False,
+                        "environment": "LOCAL_ONLY",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "futures_agent_os.cli.load_tq_credentials",
+        lambda _path: (_ for _ in ()).throw(AssertionError("offline check must not read credentials")),
+    )
+    monkeypatch.setattr(
+        "futures_agent_os.cli.read_tq_contract_metadata",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("offline check must not connect")),
+    )
+    result = main(
+        [
+            "market-data",
+            "grant-check",
+            "--grant-file",
+            str(grant_path),
+            "--at",
+            "2026-09-18T07:00:00Z",
+        ]
+    )
+    assert result == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "TQSDK_GRANT_READY_OFFLINE"
+    assert payload["network_access"] is False
+    assert payload["capture_ready"] is True
+    assert payload["execution_authority"] is False
+
 
 def test_readiness_cli_accepts_reviewed_grant_metadata_but_keeps_rule_gate(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
