@@ -49,6 +49,11 @@ def build_parser() -> argparse.ArgumentParser:
     subcommands.add_parser("health", help="print the local health contract")
     trial = subcommands.add_parser("trial", help="run a complete local simulation-only trial")
     trial.add_argument("--at", default=None, help="UTC ISO-8601 timestamp for a repeatable run")
+    trial.add_argument(
+        "--instrument",
+        default="SHFE_RB_2701",
+        help="explicit synthetic instrument id (for example SHFE_RB_2701, DCE_I_2701, CZCE_MA_610)",
+    )
     trial.add_argument("--output", default=None, help="optional JSON output path")
     research = subcommands.add_parser("research", help="run the authorized SHFE AG/CU research lane")
     research.add_argument("--episode", default=None, help="frozen SHFE episode id")
@@ -429,7 +434,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.command == "trial":
         trial_at = RecordedAt.parse(args.at).value if args.at else None
-        payload = run_local_trial(trial_at).as_dict()
+        payload = run_local_trial(trial_at, instrument=args.instrument).as_dict()
         encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2)
         if args.output:
             output = Path(args.output)

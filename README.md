@@ -11,7 +11,7 @@
 ```bash
 uv sync --locked
 uv run futures-agent-os health
-uv run futures-agent-os trial --at 2026-09-14T01:00:00Z
+uv run futures-agent-os trial --instrument SHFE_RB_2701 --at 2026-09-14T01:00:00Z
 uv run futures-agent-os research --limit 1
 uv run pytest
 ```
@@ -27,10 +27,12 @@ make check
 要验证系统已经可用，直接执行：
 
 ```bash
-uv run futures-agent-os trial --at 2026-09-20T12:00:00Z
+uv run futures-agent-os trial --instrument SHFE_RB_2701 --at 2026-09-20T12:00:00Z
 ```
 
 成功时会返回 `LOCAL_TRIAL_COMPLETED`、`SIMULATED_EXECUTION`、`POST_TRADE_REVIEW` 和 9 条去重 Journal 记录。该命令就是当前本地培养 Agent、跑模拟交易和复盘的最短入口。
+
+`--instrument` 可切换到 `SHFE_RB_2701`、`DCE_I_2701` 或 `CZCE_MA_610` 等显式本地模拟合约；这条入口使用确定性合成行情，真实 TqSdk 行情仍由 `market-data readiness` 和 `market-data capture` 门禁管理。
 
 `research` 默认生成绑定当前 manifest 的研究运行计划；增加 `--execute` 才调用配置的研究模型。该入口不产生 Order、Fill、Position 或账本副作用。
 

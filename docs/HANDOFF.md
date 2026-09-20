@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-20 `LOCAL-008` 第二十五段进展：修复本地 `trial` 入口的 AG/CU 硬编码，新增显式 `--instrument` 参数，默认 `SHFE_RB_2701`，并用 `SHFE_RB_2701`、`DCE_I_2701`、`CZCE_MA_610` 三个品种分别完成完整模拟成交、保护、结算、复盘和 9 条 Decision Journal。定向测试 2 项和三品种 CLI 回归通过；完整 `make check` 通过（ruff、mypy、secret scan、health 等均通过）。这使本地合成 Agent 培养/模拟/复盘不再限制在 AG/CU；真实 TqSdk 行情仍按 grant、规则、日历和质量门禁单独放行。任务仍在进行，真实三品种行情驱动闭环证据尚未满足。
+
 2026-09-20 `LOCAL-008` 第二十四段进展：离线 `market-data grant-check` 新增部分授权 fail-closed 契约；仅有 DCE.I 授权而请求 DCE.I + SHFE.RB 时，命令在读取凭据和建立 TqSdk 会话前返回 `TQSDK_GRANT_FAIL_CLOSED`、返回码 1，并明确 `SHFE.RB:requires_exactly_one_effective_capture_grant`，不会写入行情。定向 readiness 测试 10 项通过；完整 `make check` 通过（1081 contract、20 property、2 schema、1 unit；ruff、mypy、secret scan、health 通过）。Evidence：`evidence/local-008/grant-check-partial-2026-09-20.json`。`.runtime` 仍没有真实 grant/rule/calendar 文件，因此 SHFE.RB、DCE.I、CZCE.MA 的真实行情驱动模拟仍未放行；这不限制系统未来扩展到更多品种。任务继续 IN_PROGRESS；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。
 
 2026-09-19 `LOCAL-008` 第二十三段进展：新增离线 `market-data grant-check`。命令只读取 operator-reviewed grant JSON，不读取 TqSdk 凭据、不建立网络连接、不写行情；缺失或不完整 grant 返回 `TQSDK_GRANT_FAIL_CLOSED` 和返回码 1，并检查 SHFE.RB、DCE.I、CZCE.MA 各自恰好一个有效 grant 及 `SIMULATION_DECISION`、`SIMULATION_EXECUTION`、`LOCAL_RAW_RETENTION` 三项用途。完整 `make check` 通过（1081 contract、20 property、2 schema、1 unit；ruff、mypy、secret scan、health 通过）。Evidence：`evidence/local-008/grant-check-partial-2026-09-19.json`。`.runtime` 仍没有真实 grant/rule/calendar 文件，因此不改变三品种未放行状态，任务继续 IN_PROGRESS；实现模型/effort 宿主未暴露，记为 `NOT_EXPOSED`。

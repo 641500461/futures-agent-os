@@ -29,6 +29,8 @@
 
   Grant-check progress：新增离线 `market-data grant-check`，在不读取凭据、不连接 TqSdk、不写行情的前提下，严格校验三品种的有效 source-use grant 与三项采集用途；缺失 grant fail closed。Evidence：[`evidence/local-008/grant-check-partial-2026-09-19.json`](../evidence/local-008/grant-check-partial-2026-09-19.json)。这只是授权文件的离线诊断，不构成真实授权、完整规则/日历或三品种真实闭环验收。
 
+  Local trial progress：本地完整模拟入口新增显式 `--instrument`，默认 `SHFE_RB_2701`，不再硬编码 AG/CU；`SHFE_RB_2701`、`DCE_I_2701`、`CZCE_MA_610` 三个品种分别通过成交、保护、结算、复盘和 9 条 Journal 的可重复回归。该入口使用确定性合成行情，真实 TqSdk 行情仍需独立 grant、完整规则、日期化日历和 Q3/Q4 质量门禁。当前使用说明见 [`README.md`](../README.md)。
+
   Rule release progress：新增 `tqsdk-contract-rule-release-v1` 完整规则装载器，严格拒绝缺字段、float、单位错配、错误合约、重复合约和未来 provenance；仅提供规则权威，不虚构供应商值或日历。Evidence：[`evidence/local-008/rule-release-loader-partial-2026-09-18.json`](../evidence/local-008/rule-release-loader-partial-2026-09-18.json)。
 
   Calendar release progress：新增 `tqsdk-trading-calendar-release-v1` 装载器，要求 exact variety、日期化 session/phase、revision 和 provenance；不做星期或自然日推导，未列日期保持 Failure。Evidence：[`evidence/local-008/calendar-release-loader-partial-2026-09-18.json`](../evidence/local-008/calendar-release-loader-partial-2026-09-18.json)。
