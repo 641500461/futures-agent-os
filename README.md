@@ -30,7 +30,7 @@ make check
 uv run futures-agent-os trial --instrument SHFE_RB_2701 --at 2026-09-20T12:00:00Z
 ```
 
-成功时会返回 `LOCAL_TRIAL_COMPLETED`、`SIMULATED_EXECUTION`、`POST_TRADE_REVIEW` 和 9 条去重 Journal 记录。该命令就是当前本地培养 Agent、跑模拟交易和复盘的最短入口。
+成功时会返回 `LOCAL_TRIAL_COMPLETED`、`SIMULATED_EXECUTION`、`POST_TRADE_REVIEW` 和 9 条去重 Journal 记录。该命令用于验证 Agent 提案到 owner 风控、模拟成交和复盘的本地链路；它本身使用确定性合成行情，不代表真实行情驱动 Agent 已放行。
 
 `--instrument` 可切换到 `SHFE_RB_2701`、`DCE_I_2701` 或 `CZCE_MA_610` 等显式本地模拟合约；这条入口使用确定性合成行情，真实 TqSdk 行情仍由 `market-data readiness` 和 `market-data capture` 门禁管理。
 
