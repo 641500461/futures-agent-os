@@ -1,0 +1,21 @@
+{
+  "task": "LOCAL-008",
+  "status": "OPERATOR_LOCAL_USE_AUTHORIZATION",
+  "recorded_at": "2026-09-20T00:00:00Z",
+  "scope": {
+    "source_ref": "tqsdk:quote:v1",
+    "varieties": ["SHFE.RB", "DCE.I", "CZCE.MA"],
+    "allowed_uses": [
+      "SIMULATION_DECISION",
+      "SIMULATION_EXECUTION",
+      "LOCAL_RAW_RETENTION"
+    ],
+    "environment": "LOCAL_ONLY",
+    "redistribution_allowed": false
+  },
+  "operator_instruction": "The operator authorizes local-only TqSdk quote retrieval, raw retention, simulation decision, simulation execution, and post-trade review for SHFE.RB, DCE.I, and CZCE.MA; no redistribution.",
+  "operator_instruction_sha256": "6bb8d144a750154cc467ed2d704dc68825e92c1b68f875d6652300dfc6e20b53",
+  "credentials_included": false,
+  "execution_authority": false,
+  "note": "This is an operator-use record for the trusted local deployment. It contains no username or password and does not enable real order routing."
+}

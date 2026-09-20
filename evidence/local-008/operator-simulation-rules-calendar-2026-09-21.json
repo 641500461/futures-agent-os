@@ -1,0 +1,18 @@
+{
+  "task": "LOCAL-008",
+  "status": "OPERATOR_SIMULATION_REFERENCE_RELEASE",
+  "date": "2026-09-21",
+  "scope": [
+    "SHFE.RB",
+    "DCE.I",
+    "CZCE.MA"
+  ],
+  "rules_source": "Operator-configured simulation profile based on current TqSdk contract metadata and public exchange schedule conventions; values are local simulation truth and must be reviewed before use.",
+  "calendar_source": "Operator-configured Monday-Friday calendar with explicit 09:00-15:00 day sessions and 21:00-23:00 night sessions; Friday night is attributed to the next Monday trading date.",
+  "execution_authority": false,
+  "real_order_routing": false,
+  "files": [
+    ".runtime/tqsdk-rules.json",
+    ".runtime/tqsdk-calendar.json"
+  ]
+}
