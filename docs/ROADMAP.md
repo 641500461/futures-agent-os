@@ -13,7 +13,7 @@
 - 代码完成、合并、数据发布、策略晋升和运行启用必须分别记录。
 - donor 资产的可用性记录在 `LEGACY-ASSET-REUSE.md`，不在本文件中作为完成项打勾。
 
-当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。`LOCAL-004` 隔离非空业务状态 PITR 演练已完成；跨故障域 HA/DR 不阻塞本地试运行。操作者于 2026-09-18 明确决定不做 30 天稳定运行，不再将其作为待办或验收门槛。现行 SHFE AG/CU 受限研究模拟可继续；非 AG/CU 的真实行情驱动 Agent 模拟交易与复盘由 `LOCAL-008` 进行中，不能将现有元数据候选误认为已启用。
+当前状态：V0 已完成（`V0-001` 至 `V0-014`），V1–V5 Exit 均已通过；`MVP-R-001` 至 `MVP-R-004` 的停止/Pivot 与历史 Evidence 均保留，`MVP-R-005` Research Decision Brief 已通过 correction-v5 独立功能复核。2026-09-04 最小 MVP Closure Acceptance 得出 `MVP_ACCEPTED`：核心 end-to-end 闭环成立，关键安全边界成立，没有明确产品 blocker。Formal Eval v1/v2 的失败记录转入质量 backlog，不再阻塞产品结束。`LOCAL-001` 本地完整研究到模拟交易试运行与 `LOCAL-002` 飞书操作者命令纵切均已完成。`LOCAL-004` 隔离非空业务状态 PITR 演练已完成；跨故障域 HA/DR 不阻塞本地试运行。操作者于 2026-09-18 明确决定不做 30 天稳定运行，不再将其作为待办或验收门槛。现有 AG/CU 研究模拟与正在扩展的非 AG/CU 真实行情驱动 Agent 模拟均保持本地研究/模拟边界；具体品种是否放行由各自 grant、完整规则、日期化日历和质量证据决定，不能将任何旧品种限制误解为产品上限。
 
 ## LOCAL-008：非 AG/CU 真实行情驱动的 Agent 模拟交易与复盘（2026-09-18）
 

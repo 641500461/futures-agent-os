@@ -286,6 +286,58 @@ def test_grant_check_is_offline_and_reports_three_variety_capture_readiness(
     assert payload["execution_authority"] is False
 
 
+def test_grant_check_fail_closes_partial_variety_scope_without_network(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
+) -> None:
+    grant_path = tmp_path / "grant.json"
+    grant_path.write_text(
+        json.dumps(
+            {
+                "grants": [
+                    {
+                        "source_ref": "tqsdk:quote:v1",
+                        "varieties": ["DCE.I"],
+                        "allowed_uses": [
+                            "SIMULATION_DECISION",
+                            "SIMULATION_EXECUTION",
+                            "LOCAL_RAW_RETENTION",
+                        ],
+                        "evidence_ref": "evidence://terms/v1",
+                        "evidence_sha256": "c" * 64,
+                        "recorded_at": "2026-09-18T06:59:00Z",
+                        "effective_until": "2026-09-19T00:00:00Z",
+                        "redistribution_allowed": False,
+                        "environment": "LOCAL_ONLY",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "futures_agent_os.cli.load_tq_credentials",
+        lambda _path: (_ for _ in ()).throw(AssertionError("offline check must not read credentials")),
+    )
+    result = main(
+        [
+            "market-data",
+            "grant-check",
+            "--grant-file",
+            str(grant_path),
+            "--required-varieties",
+            "DCE.I",
+            "SHFE.RB",
+            "--at",
+            "2026-09-18T07:00:00Z",
+        ]
+    )
+    assert result == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "TQSDK_GRANT_FAIL_CLOSED"
+    assert payload["capture_ready"] is False
+    assert payload["blockers"] == ["SHFE.RB:requires_exactly_one_effective_capture_grant"]
+
+
 def test_readiness_cli_accepts_reviewed_grant_metadata_but_keeps_rule_gate(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path
 ) -> None:
