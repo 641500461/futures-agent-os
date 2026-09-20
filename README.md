@@ -2,7 +2,7 @@
 
 一个完全独立的期货智能研究与模拟交易绿地项目。系统目标是让受约束的 Agent 自主发现机会、研究、模拟交易、盯盘与复盘；交易真值和风险许可始终由确定性内核掌握。
 
-当前阶段：V5 受限研究模拟；V0–V5 Exit 均已通过，MVP Closure 为 `MVP_ACCEPTED`。当前允许 SHFE AG/CU 研究范围的本地模拟运行，CZCE、Q3/Q4 决策数据、Paper/L5 和真实交易仍关闭。
+当前阶段：本地研究与模拟交易系统；V0–V5 Exit 均已通过，MVP Closure 为 `MVP_ACCEPTED`。本地合成模拟和复盘可以立即运行，非 AG/CU 的真实行情驱动模拟按品种经过授权、规则、日历和 Q3/Q4 质量门禁后启用。Paper/L5 和真实交易不在系统范围内。
 
 ## 本地开始
 
@@ -24,7 +24,15 @@ make check
 
 `trial` 会在内存中运行一次完整的研究到模拟交易周期，输出确定性成交、保护、结算、复盘和 Decision Journal 结果。它不连接交易所、不发送真实订单，也不需要外部凭据；省略 `--at` 时使用当前 UTC 时间，传入固定时间可重复结果。
 
-`research` 默认只生成绑定当前 manifest 的 SHFE AG/CU 研究运行计划；增加 `--execute` 才调用配置的研究模型。该入口不读取 CZCE 数据，不产生 Order、Fill、Position 或账本副作用。
+要验证系统已经可用，直接执行：
+
+```bash
+uv run futures-agent-os trial --at 2026-09-20T12:00:00Z
+```
+
+成功时会返回 `LOCAL_TRIAL_COMPLETED`、`SIMULATED_EXECUTION`、`POST_TRADE_REVIEW` 和 9 条去重 Journal 记录。该命令就是当前本地培养 Agent、跑模拟交易和复盘的最短入口。
+
+`research` 默认生成绑定当前 manifest 的研究运行计划；增加 `--execute` 才调用配置的研究模型。该入口不产生 Order、Fill、Position 或账本副作用。
 
 飞书长连接以 `uv run futures-agent-os gateway run` 启动。正式入口会处理“状态”“运行模拟”“复盘”三个有界文本命令，并将最近一次合成模拟 artifact 保存在 `.runtime/operator/` 供重启后复盘；暂停、撤销和 Kill Switch 不能通过自由文本触发，只能使用系统预签发的一次性控制卡片。
 
