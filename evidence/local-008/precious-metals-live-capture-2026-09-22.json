@@ -1,0 +1,36 @@
+{
+  "task": "LOCAL-008",
+  "status": "LIVE_Q4_CAPTURED",
+  "date": "2026-09-22",
+  "source": "tqsdk:quote:v1",
+  "varieties": ["SHFE.AG", "SHFE.AU"],
+  "actual_contracts": ["SHFE.ag2610", "SHFE.au2610"],
+  "capture": {
+    "duration_seconds": 15,
+    "accepted_updates": 4,
+    "windows": [
+      {
+        "actual_contract": "SHFE.AG2610",
+        "sample_count": 3,
+        "quality": "Q4_EXECUTION",
+        "manifest_id": "dataset_00000000-0000-7a6f-a5f5-55ac0821826a",
+        "manifest_sha256": "sha256:5b54c4610d7c4f8aeea2106243264739320770f415ccf3bfac47065930449e08"
+      },
+      {
+        "actual_contract": "SHFE.AU2610",
+        "sample_count": 3,
+        "quality": "Q4_EXECUTION",
+        "manifest_id": "dataset_00000000-0000-77d0-97a7-718f387055f7",
+        "manifest_sha256": "sha256:c878a1102abb410825bcb10da9be068b1e2c36f824e24d7851345a8e60ee0507"
+      }
+    ],
+    "data_root": ".runtime/tq-data",
+    "persisted_size": "112K"
+  },
+  "boundaries": {
+    "execution_authority": false,
+    "real_order_routing": false,
+    "simulation_ready": false,
+    "reason": "Capture proves immutable Q2/Q4 market-data windows; calendar/reference snapshot assembly and the Agent simulation cycle remain separate steps."
+  }
+}

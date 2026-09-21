@@ -31,6 +31,8 @@
 
   Operator readiness progress：已配置 `.runtime/tqsdk-grant.json`、`.runtime/tqsdk-rules.json`、`.runtime/tqsdk-calendar.json`，并用真实 TqSdk 元数据复核三品种 readiness：`READINESS_READY`、`decision_eligible=true`、`simulation_ready=true`、`execution_authority=false`。规则和日历是显式 operator simulation profiles；首次 8 秒 capture 因无新鲜行情窗口 fail closed，尚未生成 Q2/Q4。Evidence：[`evidence/local-008/operator-readiness-ready-2026-09-21.json`](../evidence/local-008/operator-readiness-ready-2026-09-21.json)。
 
+  Live capture progress：利用 02:30 前仍在交易的 SHFE.AG/AU 完成真实 TqSdk 窗口采集；`SHFE.ag2610`、`SHFE.au2610` 各取得 3 个连续样本并通过 `Q4_EXECUTION`，RAW/NORMALIZED_PIT 清单和对象已写入 `.runtime/tq-data`。Evidence：[`evidence/local-008/precious-metals-live-capture-2026-09-22.json`](../evidence/local-008/precious-metals-live-capture-2026-09-22.json)。这证明采集和 Q4 认证可用，尚需 calendar/reference snapshot 组装和真实窗口驱动的完整 Agent 模拟周期。
+
   Local trial progress：本地完整模拟入口新增显式 `--instrument`，默认 `SHFE_RB_2701`，不再硬编码 AG/CU；`SHFE_RB_2701`、`DCE_I_2701`、`CZCE_MA_610` 三个品种分别通过成交、保护、结算、复盘和 9 条 Journal 的可重复回归。该入口使用确定性合成行情，真实 TqSdk 行情仍需独立 grant、完整规则、日期化日历和 Q3/Q4 质量门禁。当前使用说明见 [`README.md`](../README.md)。
 
   Rule release progress：新增 `tqsdk-contract-rule-release-v1` 完整规则装载器，严格拒绝缺字段、float、单位错配、错误合约、重复合约和未来 provenance；仅提供规则权威，不虚构供应商值或日历。Evidence：[`evidence/local-008/rule-release-loader-partial-2026-09-18.json`](../evidence/local-008/rule-release-loader-partial-2026-09-18.json)。

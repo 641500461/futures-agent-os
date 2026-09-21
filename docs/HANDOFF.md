@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-09-22 `LOCAL-008` 第二十七段进展：操作者要求不再等待 RB/I/MA 下一开市窗口，改用仍在 02:30 前夜盘交易的 SHFE.AG/AU 做真实采集验证。TqSdk 实时解析 `SHFE.ag2610`、`SHFE.au2610`；新增本机用途授权和 operator simulation rule release 后，15 秒 capture 接受 4 次更新，两个合约各形成 3 样本 `Q4_EXECUTION` 窗口并实际写入 `.runtime/tq-data`（112K）。Evidence：`evidence/local-008/precious-metals-live-capture-2026-09-22.json`。这已证明真实行情采集、不可变 RAW/NORMALIZED_PIT 留存和 Q4 质量认证链路可用；后续还需把窗口与 calendar/reference resolution 组装成 MarketSnapshot，再运行 Agent→owner→模拟成交→保护→结算→复盘。
+
 2026-09-21 `LOCAL-008` 第二十六段进展：根据操作者明确的本机自用模拟授权，新增 `.runtime/tqsdk-grant.json`（不含凭据）及对应 Evidence；新增 RB/I/MA 的 operator simulation rule release 和周一至周五、21:00–23:00 夜盘归属下一交易日的 dated calendar release。真实 TqSdk 只读元数据再次解析 `SHFE.rb2701`、`DCE.i2701`、`CZCE.MA610`；带 grant/rule/calendar 的 `market-data readiness` 已返回 `READINESS_READY`，三品种均为 `decision_eligible=true`、`simulation_ready=true`、`execution_authority=false`。随后执行 8 秒 bounded capture，但当前没有新鲜行情窗口，命令 fail closed，未晋级 Q2/Q4、未创建订单。Evidence：`evidence/local-008/operator-readiness-ready-2026-09-21.json`。下一步只需在开市时段重新执行 capture，取得连续窗口后再运行真实行情驱动模拟周期；系统配置与门禁本身已连通。
 
 2026-09-20 `LOCAL-008` 第二十五段进展：修复本地 `trial` 入口的 AG/CU 硬编码，新增显式 `--instrument` 参数，默认 `SHFE_RB_2701`，并用 `SHFE_RB_2701`、`DCE_I_2701`、`CZCE_MA_610` 三个品种分别完成完整模拟成交、保护、结算、复盘和 9 条 Decision Journal。定向测试 2 项和三品种 CLI 回归通过；完整 `make check` 通过（ruff、mypy、secret scan、health 等均通过）。这只证明确定性合成链路可按品种运行，不证明真实行情驱动 Agent 已放行；真实 TqSdk 行情仍按 grant、规则、日历和质量门禁单独放行。任务仍在进行，真实三品种行情驱动闭环证据尚未满足。
