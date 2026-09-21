@@ -1,0 +1,41 @@
+{
+  "task": "LOCAL-008",
+  "status": "LIVE_TQSDK_SIMULATION_CYCLES_COMPLETED",
+  "date": "2026-09-22",
+  "command": "uv run python scripts/run_live_tq_simulation.py --symbols KQ.m@SHFE.ag KQ.m@SHFE.au --credentials-file .runtime/tqsdk.toml --grant-file .runtime/tqsdk-grant.json --rule-file .runtime/tqsdk-rules-precious-metals.json --calendar-file .runtime/tqsdk-calendar-precious-metals.json --root .runtime/tq-data --duration-seconds 20 --min-samples 3",
+  "execution_authority": false,
+  "results": [
+    {
+      "actual_contract": "SHFE.AG2610",
+      "proposal": "TRADE",
+      "status": "SIMULATION_REVIEWED",
+      "simulation_status": "SIMULATION_COMPLETED",
+      "reviewed": true,
+      "journal_entries": 3,
+      "open_lots": 0,
+      "ending_cash": "9999970",
+      "snapshot_id": "market_snapshot_00000000-0000-7e93-aa77-1a905b1b7c8d",
+      "snapshot_sha256": "54a1d43d63dd1ac9922ca268bae64661d488ccf077fdc935e0d80f17caa12def"
+    },
+    {
+      "actual_contract": "SHFE.AU2610",
+      "proposal": "TRADE",
+      "status": "SIMULATION_REVIEWED",
+      "simulation_status": "SIMULATION_COMPLETED",
+      "reviewed": true,
+      "journal_entries": 3,
+      "open_lots": 0,
+      "ending_cash": "9999960.00",
+      "snapshot_id": "market_snapshot_00000000-0000-73fc-b51c-b3bf9a2018c3",
+      "snapshot_sha256": "47921c5928a33e004520f5d21d34c1bec3ef1bf3ad48fdd607647cc22ec7f1af"
+    }
+  ],
+  "invariants": [
+    "Agent emitted proposals only",
+    "owner recomputed the TradePlan",
+    "RiskEngine approved before local simulated orders",
+    "protective exits and settlements completed",
+    "both accounts ended flat",
+    "no connector or real order route was used"
+  ]
+}

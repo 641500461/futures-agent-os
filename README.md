@@ -34,6 +34,20 @@ uv run futures-agent-os trial --instrument SHFE_RB_2701 --at 2026-09-20T12:00:00
 
 `--instrument` 可切换到 `SHFE_RB_2701`、`DCE_I_2701` 或 `CZCE_MA_610` 等显式本地模拟合约；这条入口使用确定性合成行情，真实 TqSdk 行情仍由 `market-data readiness` 和 `market-data capture` 门禁管理。
 
+在已配置本机 grant、规则和日期化日历后，可用一条命令完成真实行情采集到本地模拟复盘。以下示例使用夜盘至 02:30 的沪银和沪金：
+
+```bash
+uv run python scripts/run_live_tq_simulation.py \
+  --symbols KQ.m@SHFE.ag KQ.m@SHFE.au \
+  --credentials-file .runtime/tqsdk.toml \
+  --grant-file .runtime/tqsdk-grant.json \
+  --rule-file .runtime/tqsdk-rules-precious-metals.json \
+  --calendar-file .runtime/tqsdk-calendar-precious-metals.json \
+  --root .runtime/tq-data
+```
+
+该命令依次执行真实行情 Q2/Q4 留存、MarketSnapshot 组装、Agent 提案、owner 风控、本地模拟成交、保护退出、结算和复盘；输出始终为 `execution_authority=false`。
+
 `research` 默认生成绑定当前 manifest 的研究运行计划；增加 `--execute` 才调用配置的研究模型。该入口不产生 Order、Fill、Position 或账本副作用。
 
 飞书长连接以 `uv run futures-agent-os gateway run` 启动。正式入口会处理“状态”“运行模拟”“复盘”三个有界文本命令，并将最近一次合成模拟 artifact 保存在 `.runtime/operator/` 供重启后复盘；暂停、撤销和 Kill Switch 不能通过自由文本触发，只能使用系统预签发的一次性控制卡片。
