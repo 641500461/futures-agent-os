@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-10-04 生产只读快照的迁移预演已完成：一次性克隆保留原 PostgreSQL 对象所有权后，`0022→0026` 四步迁移通过；现金 100 万、已实现盈亏/费用 0、订单/成交/持仓/账本 0、历史决策 1 与命令 113 均与快照一致，旧决策新谱系列为空，暂停控制行的 stop fence 列为空。首次克隆省略所有者导致权限失败，重建克隆后解决；克隆和转储均已删除。生产数据库与服务未改动，当前静态规则仍阻止开仓；详见 `evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json`。
+
 2026-10-04 离线交付基线已固定在分支 `codex/grok-offline-closure` 的代码提交 `1fac187e49b270d33c4f6dee52d736bafeabfab6`：包含此前未跟踪的 GROK 迁移 `0012`–`0026`、代码、测试和运行文档；`.runtime` 凭据及数据仍被 Git 忽略。生产只读复核保持 `0022`、暂停、现金 100 万、空仓、无挂单。当前静态规则 v4 的 AG2612/AU2612 均只可平仓，最后适用区间止于 10 月 1 日；启用新仓前还缺当前合约经济参数、每日限价来源政策和日历覆盖的操作者审阅。配置指纹与检查结果见 `evidence/grok-007/offline-release-baseline-2026-10-04.json`。此基线只证明离线可复现，生产部署及现场验收仍待开市。
 
 2026-10-04 `GROK-007` 停服务并发窗口离线修复获 GPT-6 Sol/high 独立复核 `ACCEPT`：`0026` 持久 stop fence 与 `resume`/`OPEN` 共用控制行锁，owner 处理在途命令、撤销未完成开仓单后确认，CLI 才卸载并核实 launchd；失败或状态不明均保留 fence，确认重新启动后才解除，账户仍保持暂停。双连接竞态、36 项定向测试、迁移往返和 `make check` 通过；复核侧 21 项测试及迁移往返通过。运行手册已改为 `operator service stop`，避免直接 `launchctl bootout` 绕过握手。生产仍为旧 owner/`0022`，未迁移或重启；开市现场验收仍缺，`GROK-007` 保持 `IN_PROGRESS`。Evidence：`evidence/grok-007/p6-stop-fence-offline-2026-10-04.json`。

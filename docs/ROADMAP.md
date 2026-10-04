@@ -4,6 +4,8 @@
 最后更新：2026-09-24
 任务状态唯一来源：本文件
 
+2026-10-04 `GROK-006` 生产只读快照升级预演：保留原角色所有权的一次性克隆从 `0022` 迁移至 `0026`，账户与业务事实数量不变，历史归因及 stop fence 新列为空；临时库和转储已删除，生产未变。首次省略所有权的克隆权限失败已纠正，详见 [`evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json`](../evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json)。生产部署和真实行情现场验收仍缺，任务保持 `IN_PROGRESS`。
+
 2026-10-04 交付基线：分支 `codex/grok-offline-closure` 代码提交 `1fac187e49b270d33c4f6dee52d736bafeabfab6` 固定此前未提交的 GROK 迁移 `0012`–`0026`、实现、测试和文档；配置指纹及生产只读状态见 [`evidence/grok-007/offline-release-baseline-2026-10-04.json`](../evidence/grok-007/offline-release-baseline-2026-10-04.json)。生产未升级，`GROK-006`/`GROK-007` 保持 `IN_PROGRESS`。
 
 2026-10-04 `GROK-007` 停服务并发窗口离线切片：`0026` 在控制行锁下持久化 stop fence，owner 确认撤销未完成开仓风险后才允许卸载；启动确认运行后才解除 fence，暂停状态仍保留。GPT-6 Sol/xhigh 实现、Sol/high 独立复核 `ACCEPT`；双连接竞态、36 项定向测试、迁移往返与 `make check` 通过，复核侧 21 项通过。详见 [`evidence/grok-007/p6-stop-fence-offline-2026-10-04.json`](../evidence/grok-007/p6-stop-fence-offline-2026-10-04.json)。生产旧 owner/`0022` 未变，现场例程与真实交易验收待开市，`GROK-007` 保持 `IN_PROGRESS`。
