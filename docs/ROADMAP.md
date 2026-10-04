@@ -4,6 +4,8 @@
 最后更新：2026-09-24
 任务状态唯一来源：本文件
 
+2026-10-04 `GROK-006` 官方来源复核：上期所确认 10 月 8 日恢复交易，假期 AG2612/黄金保证金与节后条件调整已逐项记录；10 月参数表的 10 月 12/16 日行不能提前当作 10 月 8 日规则。仍缺经过审阅的当日完整经济 release 和首条真实 Q4 日限价来源，未改变生产只可降险状态。Evidence：[`evidence/grok-006/p5-october-authority-review-2026-10-04.json`](../evidence/grok-006/p5-october-authority-review-2026-10-04.json)。
+
 2026-10-04 `GROK-006` 生产只读快照升级预演：保留原角色所有权的一次性克隆从 `0022` 迁移至 `0026`，账户与业务事实数量不变，历史归因及 stop fence 新列为空；临时库和转储已删除，生产未变。首次省略所有权的克隆权限失败已纠正，详见 [`evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json`](../evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json)。生产部署和真实行情现场验收仍缺，任务保持 `IN_PROGRESS`。
 
 2026-10-04 交付基线：分支 `codex/grok-offline-closure` 代码提交 `1fac187e49b270d33c4f6dee52d736bafeabfab6` 固定此前未提交的 GROK 迁移 `0012`–`0026`、实现、测试和文档；配置指纹及生产只读状态见 [`evidence/grok-007/offline-release-baseline-2026-10-04.json`](../evidence/grok-007/offline-release-baseline-2026-10-04.json)。生产未升级，`GROK-006`/`GROK-007` 保持 `IN_PROGRESS`。
