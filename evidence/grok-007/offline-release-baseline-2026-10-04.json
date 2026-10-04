@@ -20,6 +20,7 @@
     "working_or_partially_filled_order_count": 0,
     "service_or_database_changed": false
   },
+  "production_open_admission": "The local precious-metals rule file is static release v4 with four AG2612/AU2612 rows. All four are close-only and their latest effective interval ends 2026-10-01. There is no reviewed current-session dynamic daily-limit/economic release in that configured file. A code and schema rollout alone must not authorize OPEN; current contract economics, daily-limit source policy and calendar coverage need operator review before live admission.",
   "verification": "After commit 1fac187, make check passed: uv lock, Ruff format/lint, mypy on 199 source files, secret scan, 2 schema, 1 unit, 20 property and 1145 contract tests, and project health. A fresh disposable PostgreSQL database migrated from empty to 0026 and all 90 GROK integration tests passed; the database was removed. An initial suite run in another disposable database stopped at four fixture setup errors because that fixture requires the database name to contain fao_grok006_dynamic_test_; the correctly named rerun passed, and that database was also removed. Independent slice reviews are recorded separately. Production rollout and live acceptance remain pending; recheck all production state and local config hashes immediately before rollout.",
   "remaining": "Apply 0023 through 0026 to the dedicated production database only after the documented old-owner paused/flat/no-order stop sequence, then verify new owner against fresh Q4 and complete GROK-006/007 field acceptance."
 }
