@@ -16,6 +16,7 @@ from typing import cast
 
 from futures_agent_os.reference_market_data import (
     ContractRuleRegistry,
+    DynamicPriceLimitContext,
     DataQualityLevel,
     DatasetLayer,
     DatasetManifest,
@@ -99,6 +100,7 @@ def assemble_tq_market_snapshot(
     rule_resolution: RuleResolution,
     quality_policy: MarketQualityPolicy,
     purpose: SnapshotPurpose = SnapshotPurpose.EXECUTION,
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None,
 ) -> MarketSnapshot:
     """Bind a certified quote window to all deterministic PIT authorities."""
 
@@ -131,6 +133,7 @@ def assemble_tq_market_snapshot(
         certified.manifest.schema_version,
         quality_policy,
         purpose,
+        dynamic_price_limit_context,
     )
 
 

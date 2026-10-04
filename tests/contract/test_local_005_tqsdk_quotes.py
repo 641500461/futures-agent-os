@@ -51,6 +51,15 @@ def test_listed_contract_quote_does_not_depend_on_main_alias() -> None:
     assert fact.actual_contract == "DCE.i2609"
 
 
+def test_v1_ignores_partial_provider_limit_metadata_but_dynamic_opt_in_rejects_it() -> None:
+    now = datetime(2026, 9, 18, 1, 0, tzinfo=UTC)
+    raw = _raw(now, "DCE.i2609")
+    raw["lower_limit"] = 3000
+    assert normalize_tq_quote("DCE.i2609", raw, acquired_at=now).lower_limit is None
+    with pytest.raises(TqQuoteError, match="incomplete"):
+        normalize_tq_quote("DCE.i2609", raw, acquired_at=now, require_daily_limits=True)
+
+
 @pytest.mark.parametrize(
     ("requested", "underlying"),
     (

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from threading import RLock
 from dataclasses import replace
+from typing import Mapping
 
 from futures_agent_os.decision import Fill, PositionLot, Settlement, TradeDirection
 from futures_agent_os.shared_kernel import EntityId, RecordedAt
@@ -42,11 +43,19 @@ class SimulationAccountSnapshot:
     applied_settlements: tuple[EntityId, ...]
     settlement_dates: tuple[str, ...]
     settlement_cash_adjustment: Decimal
+    instrument_multipliers: tuple[tuple[str, Decimal], ...] = ()
+    strict_instrument_multipliers: bool = False
 
 
 class SimulationAccount:
     def __init__(
-        self, initial_cash: Decimal, contract_multiplier: Decimal = Decimal("1"), account_id: EntityId | None = None
+        self,
+        initial_cash: Decimal,
+        contract_multiplier: Decimal = Decimal("1"),
+        account_id: EntityId | None = None,
+        *,
+        instrument_multipliers: Mapping[str, Decimal] | None = None,
+        strict_instrument_multipliers: bool = False,
     ) -> None:
         if not isinstance(initial_cash, Decimal) or not initial_cash.is_finite() or initial_cash < 0:
             raise ValueError("initial cash must be non-negative")
@@ -57,6 +66,11 @@ class SimulationAccount:
         ):
             raise ValueError("contract multiplier must be positive")
         self._multiplier = contract_multiplier
+        self._strict_multipliers = strict_instrument_multipliers
+        self._lock = RLock()
+        self._instrument_multipliers: dict[str, Decimal] = {}
+        for instrument, multiplier in (instrument_multipliers or {}).items():
+            self.bind_instrument(instrument, multiplier)
         self._account_id = account_id
         self._initial_cash = initial_cash
         self._state = AccountState(initial_cash)
@@ -67,7 +81,6 @@ class SimulationAccount:
         # realized_pnl (for example fees or exchange adjustments).  Track that
         # component so conservation remains checkable after replay.
         self._settlement_cash_adjustment = Decimal("0")
-        self._lock = RLock()
 
     @property
     def state(self) -> AccountState:
@@ -81,15 +94,40 @@ class SimulationAccount:
     def equity(self) -> Decimal:
         return self._state.equity
 
-    def unrealized_pnl(self, mark_price: Decimal) -> Decimal:
-        if not isinstance(mark_price, Decimal) or not mark_price.is_finite() or mark_price <= 0:
+    def unrealized_pnl(self, mark_price: Decimal | Mapping[str, Decimal]) -> Decimal:
+        prices = {"*": mark_price} if isinstance(mark_price, Decimal) else mark_price
+        if not isinstance(prices, Mapping) or any(
+            not isinstance(value, Decimal) or not value.is_finite() or value <= 0 for value in prices.values()
+        ):
             raise ValueError("mark price must be positive")
         with self._lock:
+            if "*" in prices and len({lot.instrument for lot in self._state.lots}) > 1:
+                raise ValueError("multiple instruments require per-instrument mark prices")
             total = Decimal("0")
             for lot in self._state.lots:
+                if lot.instrument not in prices and "*" not in prices:
+                    raise ValueError(f"missing mark price for {lot.instrument}")
+                price = prices.get(lot.instrument, prices.get("*"))
+                assert isinstance(price, Decimal)
                 sign = Decimal("1") if lot.direction is TradeDirection.LONG else Decimal("-1")
-                total += (mark_price - lot.average_price) * lot.quantity * sign * self._multiplier
+                total += (price - lot.average_price) * lot.quantity * sign * self.multiplier_for(lot.instrument)
             return total
+
+    def multiplier_for(self, instrument: str) -> Decimal:
+        if self._strict_multipliers and instrument not in self._instrument_multipliers:
+            raise ValueError(f"missing multiplier for actual instrument {instrument}")
+        return self._instrument_multipliers.get(instrument, self._multiplier)
+
+    def bind_instrument(self, instrument: str, multiplier: Decimal) -> None:
+        if not isinstance(instrument, str) or not instrument or any(c.isspace() for c in instrument):
+            raise ValueError("instrument must be canonical text")
+        if not isinstance(multiplier, Decimal) or not multiplier.is_finite() or multiplier <= 0:
+            raise ValueError("instrument multiplier must be positive")
+        with self._lock:
+            old = self._instrument_multipliers.get(instrument)
+            if old is not None and old != multiplier:
+                raise ValueError("instrument multiplier cannot change for an existing account binding")
+            self._instrument_multipliers[instrument] = multiplier
 
     def reserve_margin(self, amount: Decimal) -> AccountState:
         with self._lock:
@@ -129,10 +167,14 @@ class SimulationAccount:
         if not isinstance(now, RecordedAt):
             raise TypeError("mark-to-market requires a RecordedAt")
         with self._lock:
+            if len({lot.instrument for lot in self._state.lots}) > 1:
+                raise ValueError("mixed-instrument settlement requires separate contract settlements")
             pnl = Decimal("0")
             for lot in self._state.lots:
                 sign = Decimal("1") if lot.direction is TradeDirection.LONG else Decimal("-1")
-                pnl += (settlement_price - lot.average_price) * lot.quantity * sign * self._multiplier
+                pnl += (
+                    (settlement_price - lot.average_price) * lot.quantity * sign * self.multiplier_for(lot.instrument)
+                )
             return Settlement(
                 settlement_id,
                 self._account_id or EntityId.deterministic("simulation_account", "anonymous"),
@@ -158,6 +200,7 @@ class SimulationAccount:
                 raise ValueError("fill lot must be a position_lot id")
             if any(lot.lot_id == lot_id for lot in self._state.lots):
                 raise ValueError("lot id already exists")
+            self.multiplier_for(fill.instrument)
             cash = self._state.cash - fill.fee
             lot = PositionLot(
                 lot_id,
@@ -231,6 +274,8 @@ class SimulationAccount:
             and (not close_today or lot.opened_at.value.date() == fill.filled_at.value.date())
         ]
         available = sum((lot.quantity for lot in candidates), Decimal("0"))
+        for lot in candidates:
+            self.multiplier_for(lot.instrument)
         if fill.quantity > available:
             raise ValueError("close quantity exceeds position")
         remaining = fill.quantity
@@ -242,7 +287,9 @@ class SimulationAccount:
                 continue
             matched = min(lot.quantity, remaining)
             direction_sign = Decimal("1") if lot.direction is TradeDirection.LONG else Decimal("-1")
-            realized += (fill.price - lot.average_price) * matched * direction_sign * self._multiplier
+            realized += (
+                (fill.price - lot.average_price) * matched * direction_sign * self.multiplier_for(lot.instrument)
+            )
             remaining -= matched
             if lot.quantity > matched:
                 lots.append(
@@ -302,13 +349,21 @@ class SimulationAccount:
                 tuple(sorted(self._applied_settlements, key=str)),
                 tuple(sorted(self._settlement_dates)),
                 self._settlement_cash_adjustment,
+                tuple(sorted(self._instrument_multipliers.items())),
+                self._strict_multipliers,
             )
 
     @classmethod
     def restore(cls, snapshot: SimulationAccountSnapshot) -> SimulationAccount:
         if not isinstance(snapshot, SimulationAccountSnapshot):
             raise TypeError("snapshot must be a SimulationAccountSnapshot")
-        account = cls(snapshot.initial_cash, snapshot.contract_multiplier, snapshot.account_id)
+        account = cls(
+            snapshot.initial_cash,
+            snapshot.contract_multiplier,
+            snapshot.account_id,
+            instrument_multipliers=dict(snapshot.instrument_multipliers),
+            strict_instrument_multipliers=snapshot.strict_instrument_multipliers,
+        )
         with account._lock:
             if not isinstance(snapshot.state, AccountState):
                 raise TypeError("snapshot state must be AccountState")
@@ -338,6 +393,8 @@ class SimulationAccount:
                 for lot in snapshot.state.lots
             ):
                 raise ValueError("snapshot contains invalid or duplicate lots")
+            for lot in snapshot.state.lots:
+                account.multiplier_for(lot.instrument)
             account._state = snapshot.state
             account._applied_fills = set(snapshot.applied_fills)
             account._applied_settlements = set(snapshot.applied_settlements)

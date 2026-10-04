@@ -1,0 +1,196 @@
+{
+  "task_id": "GROK-007",
+  "date": "2026-09-25",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OFFLINE_DEVELOPMENT_NOT_FIELD_ACCEPTANCE",
+  "authorization": "User authorized on 2026-09-25 a change of implementation order: while SHFE is closed for the Mid-Autumn/National Day holiday, develop the GROK-007 parts that do not need an open market; GROK-006 production field acceptance waits for the market to reopen. Neither task is marked COMPLETE. Only the dedicated 'futures-agent-os 模拟' Bot and this repository are in scope. Tests use disposable databases only; no production order, exit quote, Bot judgment or review was created; the running service was not restarted during the closure.",
+  "code_version": {
+    "head_short_sha": "51741fc",
+    "working_tree": "dirty; GROK-001 to GROK-007 files remain uncommitted; no commit is claimed",
+    "changed_for_this_step": [
+      "migrations/versions/0020_grok_007_operations.py (new)",
+      "src/futures_agent_os/adapters/grok_operations.py (new)",
+      "src/futures_agent_os/adapters/grok_service_control.py (new)",
+      "src/futures_agent_os/adapters/grok_operator.py",
+      "src/futures_agent_os/adapters/grok_simulation_runtime.py",
+      "src/futures_agent_os/cli.py",
+      "schemas/grok-operator-v1.json",
+      "tests/integration/test_grok_007_operations_postgresql.py (new)",
+      "tests/contract/test_grok_007_operations_contract.py (new)",
+      "docs/GROK-OPERATOR.md, docs/GROK-SIMULATION-SERVICE.md, docs/GROK-BOT-SETUP.md, skills/futures-agent-os-simulation/SKILL.md, docs/ROADMAP.md, docs/HANDOFF.md"
+    ]
+  },
+  "models": {
+    "implementation": "Cursor agent, Claude Opus 5.5; reasoning effort NOT_EXPOSED",
+    "policy_note": "The request asks for GPT-6 Sol/xhigh implementation and GPT-6 Sol high/xhigh review. This host offers no GPT-6 model; the user instructed earlier that this agent completes the work without insisting on model choice. GPT-5.6 was not used. This is a recorded deviation from DEVELOPMENT-MODEL-POLICY.",
+    "independent_review": "See independent_review below"
+  },
+  "offline_features_completed": {
+    "routine_cycle": "operator routine next returns one next_action (SERVICE_ATTENTION, CLAIM_TRADE_REVIEW, CLAIM_DAILY_REPORT, CLAIM_RESEARCH_CONTEXT, IDLE), queue head, backlog counts, a state_digest over service/pause/position/non-research backlog, notify_recommended when the digest changed, and cadence statistics (field_verified=false). operator routine checkin {state_digest, notified} is a durable, idempotent command; the owner records interval_seconds from submission times.",
+    "stale_judgment_skip": "Every claim marks expired RESEARCH_CONTEXT work EXPIRED and returns skipped_expired; research is always ordered after review and report work.",
+    "backlog_order": "Claimable order: TRADE_REVIEW and DAILY_REPORT by due time, review first at equal time, research last. A DAILY_REPORT is not claimable while a review due at or before it is PENDING or CLAIMED (blocked_by=EARLIER_TRADE_REVIEW). Row locking uses FOR UPDATE OF w SKIP LOCKED.",
+    "daily_report": "The service freezes one report per weekday with window (previous end, 15:30 Asia/Shanghai]; only when CONSUMED qualified quotes exist in the window, so weekends, closures and outages fold into the next report without consulting the calendar template. Cash must reconcile to initial_cash + sum(ledger) or nothing is frozen. Realized PnL, fees, entry/protective-exit fills, unrealized PnL at the latest exit-side quote not later than cutoff, FILLS_AFTER_CUTOFF / MARK_UNAVAILABLE_AT_CUTOFF, decisions, closed episodes, research outcomes, outages. Report digest stored; DAILY_REPORT work acknowledged only with the matching report_sha256 (else REPORT_DIGEST_MISMATCH). Scheduling runs in a nested transaction after each service loop, throttled to 30 s; failure logs one stderr line and retries.",
+    "operations_manual": "docs/GROK-SIMULATION-SERVICE.md 运行手册: daily checks, pause/resume, stop/start, safe restart after market open including migration to 0020 and the new calendar template, Bot routine.",
+    "start_pause_entry_points": "operator service status|start|stop|restart controls only launchd label com.qiu.futures-agent-os.simulation. All actions require the plist FAO_DATABASE_URL to match the caller's host/database/user (else SERVICE_DATABASE_MISMATCH, launchd untouched). stop requires pause, no lots, no working orders. restart requires RUNNING, fresh heartbeat, qualified quote within 120 s. launchctl runs after the database transaction closes. pause/resume remain the proposal entry block.",
+    "weekly_strategy_comparison": "Frozen every Saturday 10:00 Asia/Shanghai. Contiguous windows; first starts just before account creation; at most 8 missed Saturdays per pass. Report lists week simulation aggregates (same cash/ledger reconciliation), closed episodes with frozen review qualities, experiments/tool metrics, validations, upgrade suggestions, lesson-candidate counts, and registered research baselines. Live proposals have no baseline ref so baseline_attribution=UNAVAILABLE_LIVE_PROPOSALS_CARRY_NO_BASELINE_REF. activation_allowed and execution_authority stay false. STRATEGY_COMPARISON work waits for earlier ready TRADE_REVIEW. Bot acknowledges with report_sha256. operator report weekly [--week-ending Saturday]; a weekday fails INVALID_WEEK_ENDING."
+  },
+  "weekly_comparison_verification": {
+    "authorized": "User authorized on 2026-09-25 implementing the remaining offline weekly strategy comparison",
+    "isolation_database": "fao_grok007_weekly2_20260925 (created for this run, dropped afterwards)",
+    "commands": [
+      "createdb -h /tmp -U qiu fao_grok007_weekly2_20260925",
+      "FAO_DATABASE_URL=<url> uv run alembic upgrade head (through 0021)",
+      "uv run pytest -q tests/contract/test_grok_007_operations_contract.py",
+      "for f in tests/integration/test_grok_00*_postgresql.py; do FAO_DATABASE_URL=<url> uv run pytest -q $f; done",
+      "FAO_DATABASE_URL=<url> uv run alembic downgrade 0020_grok_007_operations && uv run alembic upgrade head",
+      "dropdb -h /tmp -U qiu fao_grok007_weekly2_20260925",
+      "make check"
+    ],
+    "results": {
+      "grok_007_integration": "7 passed",
+      "grok_integration_total": "61 passed (002 16, 003 7, 004 operator 11, 004 runtime 10, 006 experiment 2, 006 learning 8, 007 7)",
+      "migration_round_trip": "0021 -> 0020 -> 0021 succeeded; alembic current 0021_grok_007_weekly_comparison (head)",
+      "make_check": "exit 0; ruff clean, mypy 197 source files, secret scan passed, schema 2, unit 1, property 20, contract 1125, health ok"
+    },
+    "independent_review": "Codex GPT-6 Sol execution identity, reasoning effort NOT_EXPOSED: REQUEST_CHANGES on three P2 defects; all corrected and independently retested. See post_review_corrections.",
+    "cursor_subagent_review": "Cursor subagent ce283dcf-19e7-4d2c-bdaa-b279a98930ac did not finish: its connection repeatedly failed; it produced no review verdict or tests. Verified read-only in the Cursor task UI on 2026-09-25. Codex review and post-fix verification are recorded separately."
+  },
+  "verification": {
+    "isolation_database": "fao_grok007_it_20260925 (created for this run, dropped afterwards)",
+    "commands": [
+      "createdb -h /tmp -U qiu fao_grok007_it_20260925",
+      "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_grok007_it_20260925?host=/tmp' uv run alembic upgrade head",
+      "FAO_DATABASE_URL=<same> uv run pytest -q -p no:cacheprovider tests/integration/test_grok_007_operations_postgresql.py",
+      "for f in tests/integration/test_grok_00*_postgresql.py; do FAO_DATABASE_URL=<same> uv run pytest -q -p no:cacheprovider $f; done",
+      "FAO_DATABASE_URL=<same> uv run alembic downgrade 0019_grok_006_research_baseline && uv run alembic upgrade head && uv run alembic current",
+      "dropdb -h /tmp -U qiu fao_grok007_it_20260925",
+      "uv run pytest -q tests/contract/test_grok_007_operations_contract.py tests/contract/test_grok_004_operator_schema.py",
+      "make check"
+    ],
+    "results": {
+      "grok_007_integration": "5 passed",
+      "grok_integration_per_file": {
+        "test_grok_002_simulation_postgresql.py": "16 passed",
+        "test_grok_003_runtime_postgresql.py": "7 passed",
+        "test_grok_004_operator_postgresql.py": "11 passed",
+        "test_grok_004_runtime_postgresql.py": "10 passed",
+        "test_grok_006_experiment_postgresql.py": "2 passed",
+        "test_grok_006_learning_postgresql.py": "8 passed",
+        "test_grok_007_operations_postgresql.py": "5 passed",
+        "total": "59 passed"
+      },
+      "migration_round_trip": "0020 -> 0019 -> 0020 succeeded; alembic current 0020_grok_007_operations (head)",
+      "grok_007_contract": "8 passed (with GROK-004 operator schema file)",
+      "make_check": "exit 0: ruff format/check clean, mypy no issues in 196 source files, secret scan passed, schema 2 passed, unit 1 passed, property 20 passed, contract 1124 passed, health ok"
+    },
+    "fix_during_verification": [
+      "First daily window made inclusive of account creation (facts stamped at the creation instant were excluded by the (start, end] window).",
+      "Test ordering: two completions submitted at the same instant are processed by request ID; the wrong-digest check now runs before the correct one."
+    ]
+  },
+  "production_migration": {
+    "authorized": "User approved on 2026-09-25 02:56 CST migrating production to 0020 before market open without restarting the service",
+    "commands": [
+      "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp' uv run alembic upgrade head",
+      "FAO_DATABASE_URL=<same> uv run alembic current",
+      "read-only psql counts; launchctl print; operator service status; operator routine next"
+    ],
+    "before": "0019_grok_006_research_baseline; 1 account cash 1000000; 0 orders, 0 fills, 0 ledger; 68 work rows; service RECOVERING PID 42636, last quote 2026-09-24 15:00 CST",
+    "after": "0020_grok_007_operations (head); same account, cash, order/fill/ledger/work counts; 0 daily reports, 0 routine runs; PID 42636 unchanged and heartbeat advanced (02:56:26 -> 02:57:28 CST); service status bound_to_this_database=true; routine next IDLE with 47 stale research items to skip",
+    "note": "The running process still has pre-GROK-007 code and the old calendar template, so it does not freeze daily reports yet. After the guarded restart at market open, the first scheduling pass backfills reports for weekdays with consumed quotes since account creation."
+  },
+  "production_untouched": {
+    "database": "Tests never used fao_grok_simulation; the only production change is the user-approved 0020 migration recorded in production_migration",
+    "service": "launchd service not restarted during the closure; it still runs the old calendar template",
+    "bot": "No Bot routine was created or changed; no Bot judgment, review or production order was produced"
+  },
+  "independent_review": {
+    "reviewer": "Separate Cursor subagent that did not implement the change (agent 3d42adec); reported model Claude Opus 5.5, reasoning effort NOT_EXPOSED. Not GPT-6 Sol as the policy requests; recorded deviation.",
+    "scope": "Read-only review of migration 0020, grok_operations, grok_service_control, operator/runtime/CLI changes, schema, tests and docs; no production or rehearsal database, no launchctl. It ran GROK-007 tests on its own disposable database fao_grok007_review_* (10 passed, dropped). One CLI service stop on that database read the real plist and was refused with SERVICE_DATABASE_MISMATCH before any launchctl call.",
+    "blocking": [],
+    "important_findings_and_fixes": [
+      {
+        "finding": "A TRADE_REVIEW whose lease expired stayed CLAIMED; routine next only listed PENDING and returned IDLE while the report stayed blocked (reproduced).",
+        "fix": "claimable_order_sql treats CLAIMED with lease_until<=now as claimable; routine next now returns CLAIM_TRADE_REVIEW.",
+        "test": "test_expired_review_lease_resurfaces_and_unready_review_does_not_hold_reports"
+      },
+      {
+        "finding": "A review work created with episode_ready=false (partial exit, missing source facts) can never be submitted yet blocked every later daily report; Skill did not tell the Bot to fail it.",
+        "fix": "Report blocking counts only reviews with payload episode_ready=true (shared EARLIER_READY_REVIEW_SQL in claim, routine and blocked_by); Skill instructs tasks fail with the missing reasons.",
+        "test": "same test: unready review does not block, is failed, report becomes claimable"
+      },
+      {
+        "finding": "database_identity ignored the port and accepted missing database/user.",
+        "fix": "Identity is (host, port default 5432, database, user); missing host/database/user or a non-integer port is SERVICE_DATABASE_MISMATCH.",
+        "test": "tests/contract/test_grok_007_operations_contract.py::test_database_binding_compares_host_database_and_user_not_driver_spelling"
+      }
+    ],
+    "minor_findings_addressed": [
+      "Paused: routine next no longer suggests research (IDLE).",
+      "Service loop: report scheduling savepoint now catches any Exception with a fixed stderr line.",
+      "Mark overwrite: documented MARK_UNAVAILABLE_AT_CUTOFF semantics; each mark carries age_seconds_at_cutoff.",
+      "Daily report acknowledgement enforces a 1-4000 character summary (INVALID_INPUT); docs state the digest proves binding, not reading.",
+      "launchctl timeout or missing binary raises SERVICE_CONTROL_FAILED (JSON result); state/pid regex anchored to the single-tab top level after checking real launchctl print output (nested sections repeat state = active at two tabs).",
+      "Runbook: bootout does not remove the plist (reloads at login); guard-to-launchctl time gap noted.",
+      "Docs: pending orders read from account status pending_orders (WORKING/PARTIALLY_FILLED), scheduling happens whenever the inbox is processed, status only reports binding.",
+      "Routine day window extended to 15:50 so the 15:30 report gets several cycles."
+    ],
+    "post_fix_verification": {
+      "database": "fao_grok007_fix_20260925 then fao_grok007_fix2_20260925 (both created for this run and dropped)",
+      "grok_integration_per_file": "002 16, 003 7, 004 operator 11, 004 runtime 10, 006 experiment 2, 006 learning 8, 007 6; total 60 passed; after the mark-age change 004 operator 11, 004 runtime 10, 007 6 passed again",
+      "migration_round_trip": "0020 -> 0019 -> 0020 succeeded",
+      "make_check": "exit 0; contract 1124, property 20, schema 2, unit 1; mypy 196 files clean",
+      "re_review": "Fixes were not re-reviewed by a second independent agent"
+    }
+  },
+  "remaining_field_acceptance": [
+    "GROK-006: real Bot OPEN accepted on fresh production Q4, later real quotes produce entry fill and protective exit, production trade review submitted and read back, one hypothesis-complete experiment validated",
+    "GROK-007: guarded restart with the new calendar template after market open (production already at 0020); SERVICE_RESTART_GAP closed and cash unchanged",
+    "GROK-007: create the single 5-minute routine for the dedicated Bot only; measure the actual shortest stable interval from routine cadence; unattended claims across at least one session",
+    "GROK-007: first frozen production daily report claimed and acknowledged by the Bot with the matching report_sha256",
+    "GROK-007: user completes start/status/pause/resume through the Bot",
+    "GROK-007: first frozen production weekly comparison claimed and acknowledged after a Saturday 10:00 cutoff (offline freeze/claim path tested; not field-verified)",
+    "GROK-007: production migration from 0020 to 0021 awaits user confirmation; do not restart service during the closure"
+  ],
+  "schema_code_skew_risk": "Production is at 0020 and the existing PID 42636 still runs the pre-GROK-007 code and old calendar template. A spontaneous KeepAlive restart before 0021 would load newer code whose routine and weekly paths require fao.grok_operator_weekly_report; apply 0021 only after user confirmation, without restarting during the closure.",
+  "next_market_open_steps": [
+    "Done 2026-09-25 02:57 CST: production migrated to 0020_grok_007_operations without restart",
+    "After open, wait for operator service status RUNNING, fresh heartbeat, qualified quote within 120 s",
+    "Record PID, last_quote_at and cash; confirm no working orders",
+    "operator service restart; confirm new PID, SERVICE_RESTART_GAP closed, rolling calendar contains holiday closures, cash unchanged, routine next responds",
+    "Configure the dedicated Bot routine per docs/GROK-BOT-SETUP.md and record cadence and Bot claims in a new Evidence file"
+  ],
+  "post_review_corrections": {
+    "initial_review": {
+      "reviewer_route": "GPT-6 Sol",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "verdict": "REQUEST_CHANGES",
+      "findings": [
+        "More than eight missed Saturdays skipped weekly reports/work and merged old facts into a later week.",
+        "More than 31 missed days skipped eligible daily reports and merged old facts into a later day.",
+        "Weekly lists silently truncated at 100; frozen review quality counted only displayed episodes."
+      ],
+      "read_only_test": "6 GROK-007 contract tests passed; no production read or write beyond existing state observations"
+    },
+    "implementation": {
+      "route": "GPT-6 Sol/xhigh",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "files": [
+        "src/futures_agent_os/adapters/grok_operations.py",
+        "src/futures_agent_os/adapters/grok_weekly_comparison.py",
+        "tests/integration/test_grok_007_operations_postgresql.py"
+      ],
+      "behavior": "Oldest-first bounded backfill; empty quote dates advance; five weekly sections carry total/displayed/truncated and frozen/live review quality covers all linked reviews.",
+      "isolated_database": "fao_grok007_reviewer_fix_20260925; created, migrated to 0021, tested, deleted",
+      "test": "GROK-007 integration 10 passed; make check PASS: 2 schema, 1 unit, 20 property, 1125 contract, ruff, mypy, secret scan, health"
+    },
+    "independent_post_fix_review": {
+      "reviewer": "Codex task execution identity, not the correction implementer",
+      "actual_model_and_effort": "NOT_EXPOSED",
+      "verdict": "ACCEPT",
+      "review": "Reviewed corrected scheduling, section metadata and full review quality paths; no remaining P0-P2 finding in this scope.",
+      "isolated_database": "fao_grok007_codex_review_20260925; created, migrated to 0021, tested, downgraded to 0020, upgraded to 0021, deleted",
+      "tests": "GROK-007 integration 10 passed; combined GROK integration 64 passed; 0021->0020->0021 migration round trip passed"
+    }
+  }
+}

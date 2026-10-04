@@ -76,6 +76,20 @@ class ValidatedLesson:
 
 
 class LessonValidationService:
+    def assess(
+        self,
+        candidate: LessonCandidate,
+        validation_id: str,
+        evidence_refs: tuple[str, ...],
+        passed: bool,
+        notes: str,
+        now: datetime,
+    ) -> LessonValidation:
+        """Record a validation verdict without publishing or activating a lesson."""
+        if type(candidate) is not LessonCandidate or now.tzinfo is None:
+            raise TypeError("typed candidate and timezone-aware time required")
+        return LessonValidation(validation_id, candidate.content_sha256, evidence_refs, passed, notes)
+
     def validate(
         self,
         candidate: LessonCandidate,
@@ -85,9 +99,7 @@ class LessonValidationService:
         notes: str,
         now: datetime,
     ) -> ValidatedLesson:
-        if type(candidate) is not LessonCandidate or now.tzinfo is None:
-            raise TypeError("typed candidate and timezone-aware time required")
-        v = LessonValidation(validation_id, candidate.content_sha256, evidence_refs, passed, notes)
+        v = self.assess(candidate, validation_id, evidence_refs, passed, notes, now)
         if not passed:
             raise ValueError("failed validation cannot create validated lesson")
         expiry = datetime.fromtimestamp(now.timestamp() + 30 * 86400, tz=UTC)

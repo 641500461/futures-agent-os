@@ -8,7 +8,8 @@ import pytest
 
 from futures_agent_os.adapters.tqsdk_contract_metadata import TqContractMetadataCandidate
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
-from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry
+from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry, single_rule_capture_map
+from futures_agent_os.adapters.tqsdk_dynamic_rule_release import load_tq_dynamic_rule_release
 from futures_agent_os.shared_kernel import RecordedAt
 
 
@@ -103,6 +104,7 @@ def test_complete_rule_release_loads_and_binds_exact_contract(tmp_path) -> None:
     assert len(registry.rules) == 1
     assert registry.rules[0].instrument.reference_id == "DCE.I2701"
     assert registry.rules[0].multiplier.unit == "tonne/lot"
+    assert single_rule_capture_map(registry) == {"DCE.I2701": registry.rules[0]}
 
 
 @pytest.mark.parametrize(
@@ -132,7 +134,12 @@ def test_rule_release_rejects_duplicate_contracts_and_future_provenance(tmp_path
     payload["rules"].append(json.loads(json.dumps(payload["rules"][0])))
     path = tmp_path / "duplicate.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
-    with pytest.raises(ValueError, match="duplicate actual contracts"):
+    with pytest.raises(ValueError, match="repeats an immutable rule identity"):
+        load_tq_contract_rule_registry(path, instrument_registry=instruments, as_of=_AS_OF)
+
+    payload["rules"][1]["version"] = 2
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="overlapping exact-contract dates"):
         load_tq_contract_rule_registry(path, instrument_registry=instruments, as_of=_AS_OF)
 
     future = _payload()
@@ -140,3 +147,53 @@ def test_rule_release_rejects_duplicate_contracts_and_future_provenance(tmp_path
     path.write_text(json.dumps(future), encoding="utf-8")
     with pytest.raises(ValueError, match="not visible"):
         load_tq_contract_rule_registry(path, instrument_registry=instruments, as_of=_AS_OF)
+
+
+def test_same_exact_contract_accepts_distinct_reviewed_trading_date_rules(tmp_path) -> None:
+    instruments = build_tq_instrument_registry((_candidate(),))
+    payload = _payload()
+    earlier = payload["rules"][0]
+    earlier["effective"] = {"from": "2026-09-18", "until": "2026-09-19"}
+    later = json.loads(json.dumps(earlier))
+    later["version"] = 2
+    later["effective"] = {"from": "2026-09-19", "until": "2026-09-20"}
+    later["provenance"]["source_revision"] = "rules-v2"
+    later["price_limits"]["upper"]["amount"] = "760.0"
+    payload["rules"].append(later)
+    path = tmp_path / "dated-rules.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    registry = load_tq_contract_rule_registry(path, instrument_registry=instruments, as_of=_AS_OF)
+    assert len(registry.rules) == 2
+    assert registry.rules[0].price_limits.upper_limit.amount == Decimal("750.0")
+    assert registry.rules[1].price_limits.upper_limit.amount == Decimal("760.0")
+    with pytest.raises(ValueError, match="one dated rule per exact contract"):
+        single_rule_capture_map(registry)
+
+
+def test_dynamic_release_separates_reviewed_economics_from_same_day_quote_bounds(tmp_path) -> None:
+    instruments = build_tq_instrument_registry((_candidate(),))
+    v1 = _payload()
+    economic = v1["rules"][0]
+    economic.pop("price_limits")
+    payload = {
+        "schema_version": "tqsdk-economic-daily-limit-release-v1",
+        "release_version": 1,
+        "policy": {
+            "policy_id": "reviewed-tq-daily-limits",
+            "version": 1,
+            "effective": {"from": "2026-09-01", "until": "2027-02-01"},
+            "protection_until": "2027-01-14",
+            "provenance": economic["provenance"],
+            "source_ref": "tqsdk:quote:v1",
+        },
+        "economic_rules": [economic],
+    }
+    path = tmp_path / "dynamic.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    release = load_tq_dynamic_rule_release(path, instrument_registry=instruments, as_of=_AS_OF)
+    assert release.rule_for(release.rules[0].instrument, release.rules[0].last_trading_date, _AS_OF)
+    assert not hasattr(release.rules[0], "price_limits")
+    payload["policy"]["source_ref"] = "unreviewed:other-feed"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="reviewed Tq quote source"):
+        load_tq_dynamic_rule_release(path, instrument_registry=instruments, as_of=_AS_OF)

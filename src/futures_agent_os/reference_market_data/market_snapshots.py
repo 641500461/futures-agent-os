@@ -36,6 +36,7 @@ from .contract_rules import (
     RuleResolution,
     RuleSetRef,
 )
+from .dynamic_price_limits import DynamicPriceLimitContext
 from .data_lake import DataQualityLevel, DatasetManifest, dataset_manifest_sha256
 from .instrument_registry import ContinuousSeries, Instrument, ReferenceProvenance, Resolution
 from .trading_calendar import SessionPhase, TradingCalendar, TradingDateResolution
@@ -420,6 +421,7 @@ class MarketSnapshot:
     quality_policy: MarketQualityPolicy
     intended_purpose: SnapshotPurpose
     expected_content_sha256: str
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None
     active_observations: tuple[MarketObservation, ...] = field(init=False)
     quality: MarketDataQuality = field(init=False)
 
@@ -457,6 +459,16 @@ class MarketSnapshot:
             self.trading_date_resolution.trading_date,
             self.as_of,
         )
+        if self.dynamic_price_limit_context is not None:
+            context = self.dynamic_price_limit_context
+            if (
+                not isinstance(context, DynamicPriceLimitContext)
+                or context.derived_registry() != self.contract_rule_registry
+                or context.fact.trading_date != self.trading_date_resolution.trading_date
+                or context.fact.acquired_at.value > self.as_of.value
+            ):
+                raise ValueError("dynamic daily-limit authority differs from the exact dated snapshot")
+            context.validate_quote_window(self.dataset_manifest)
         _validate_calendar_resolution(
             self.trading_date_resolution, self.trading_calendar, observations, self.rule_resolution.rule.instrument
         )
@@ -479,6 +491,7 @@ class MarketSnapshot:
             self.schema_version,
             self.quality_policy,
             self.intended_purpose,
+            self.dynamic_price_limit_context,
         )
         if self.expected_content_sha256 != actual:
             raise ValueError("market snapshot expected_content_sha256 does not match immutable content")
@@ -512,6 +525,7 @@ class MarketSnapshot:
         schema_version: SchemaVersion,
         quality_policy: MarketQualityPolicy,
         intended_purpose: SnapshotPurpose,
+        dynamic_price_limit_context: DynamicPriceLimitContext | None = None,
     ) -> MarketSnapshot:
         """Create a snapshot only after calculating its complete content hash."""
         content_sha256 = market_snapshot_content_sha256(
@@ -526,6 +540,7 @@ class MarketSnapshot:
             schema_version,
             quality_policy,
             intended_purpose,
+            dynamic_price_limit_context,
         )
         return cls(
             snapshot_id,
@@ -541,6 +556,7 @@ class MarketSnapshot:
             quality_policy,
             intended_purpose,
             content_sha256,
+            dynamic_price_limit_context,
         )
 
     def eligible_for(self, purpose: SnapshotPurpose) -> None | Failure:
@@ -823,6 +839,7 @@ def market_snapshot_content_sha256(
     schema_version: SchemaVersion,
     quality_policy: MarketQualityPolicy,
     intended_purpose: SnapshotPurpose,
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None,
 ) -> str:
     """Canonical release digest; arrival order is represented by immutable evidence."""
     payload = {
@@ -849,6 +866,12 @@ def market_snapshot_content_sha256(
         "quality_policy": quality_policy.to_dict(),
         "intended_purpose": intended_purpose.value,
     }
+    if dynamic_price_limit_context is not None:
+        payload["dynamic_price_limit"] = {
+            "fact": dynamic_price_limit_context.fact.to_dict(),
+            "policy_sha256": dynamic_price_limit_context.policy.content_sha256,
+            "economic_sha256": dynamic_price_limit_context.economic_rule.content_sha256,
+        }
     return canonical_sha256(cast("JsonValue", payload))
 
 

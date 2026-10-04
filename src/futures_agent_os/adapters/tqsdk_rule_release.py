@@ -79,8 +79,17 @@ def load_tq_contract_rule_registry(
     if not isinstance(raw_rules, list) or not raw_rules:
         raise ValueError("TqSdk rule release requires a non-empty rules list")
     rules = tuple(_rule(item, instrument_registry=instrument_registry, as_of=as_of) for item in raw_rules)
-    if len({rule.instrument.reference_id for rule in rules}) != len(rules):
-        raise ValueError("TqSdk rule release contains duplicate actual contracts")
+    if len({rule.rule_id for rule in rules}) != len(rules):
+        raise ValueError("TqSdk rule release repeats an immutable rule identity")
+    by_instrument: dict[str, list[ContractRuleVersion]] = {}
+    for rule in rules:
+        by_instrument.setdefault(rule.instrument.reference_id, []).append(rule)
+    for versions in by_instrument.values():
+        ordered = sorted(versions, key=lambda rule: rule.effective.effective_from.value)
+        for earlier, later in zip(ordered, ordered[1:]):
+            end = earlier.effective.effective_until
+            if end is None or end.value > later.effective.effective_from.value:
+                raise ValueError("TqSdk rule release contains overlapping exact-contract dates")
     digest = contract_rule_registry_content_sha256(rules)
     return ContractRuleRegistry(
         EntityId.deterministic("contract_rule_registry", f"tqsdk:{release_version}:{digest}"),
@@ -88,6 +97,17 @@ def load_tq_contract_rule_registry(
         rules,
         digest,
     )
+
+
+def single_rule_capture_map(registry: ContractRuleRegistry) -> dict[str, ContractRuleVersion]:
+    """Legacy capture paths cannot collapse dated versions into one rule."""
+
+    if not isinstance(registry, ContractRuleRegistry):
+        raise TypeError("capture rule mapping requires ContractRuleRegistry")
+    rules = {rule.instrument.reference_id: rule for rule in registry.rules}
+    if len(rules) != len(registry.rules):
+        raise ValueError("legacy capture requires one dated rule per exact contract")
+    return rules
 
 
 def _rule(

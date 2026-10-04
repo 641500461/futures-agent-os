@@ -1,0 +1,42 @@
+{
+  "task_id": "GROK-004",
+  "date": "2026-09-23",
+  "status": "COMPLETE",
+  "code_version": {
+    "base_commit": "51741fc",
+    "working_tree": "uncommitted P0-P3 changes",
+    "candidate_files": "src/futures_agent_os/adapters/grok_operator.py, src/futures_agent_os/cli.py, migrations/versions/0014_grok_004_operator.py, migrations/versions/0015_grok_004_work_items.py, schemas/grok-operator-v1.json",
+    "commit": "pending repository commit after Evidence and documentation updates"
+  },
+  "implementation_model": "gpt-5.6-sol/xhigh (initial delegated implementation); coordinator model/effort NOT_EXPOSED for subsequent fixes",
+  "independent_reviewer": "gpt-6-sol/high (delegation metadata; reviewer runtime exposed only GPT-6, exact variant/effort NOT_EXPOSED)",
+  "model_upgrade": {
+    "occurred": true,
+    "reason": "The initial Sol reviewer exhausted its quota; a distinct GPT-6 Sol/high execution identity reviewed the work queue and state boundary."
+  },
+  "scope": [
+    "Versioned JSON operator CLI and schema; file/stdin input, stable errors, JSON parse errors, and no business-state writes by the CLI",
+    "PostgreSQL command inbox, task results, outbox, idempotency conflict, and service-owner processing",
+    "Fixed account/status/positions, market and proposal context, bounded OPEN or NO_TRADE proposals, pause/resume",
+    "Durable research/review work with leases, claim fencing, context expiry and feed recovery",
+    "Durable review judgment separate from simulation fill and ledger facts"
+  ],
+  "verification": {
+    "fresh_migration_and_roundtrip": "PASS: isolated fao_grok004_runtime_test upgrade to 0015, downgrade to 0014, re-upgrade to 0015",
+    "combined_postgresql_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_grok004_runtime_test?host=/tmp' uv run pytest tests/integration/test_grok_002_simulation_postgresql.py tests/integration/test_grok_003_runtime_postgresql.py tests/integration/test_grok_004_operator_postgresql.py tests/integration/test_grok_004_runtime_postgresql.py -q --tb=short",
+    "combined_postgresql_result": "38 passed",
+    "independent_reviewer": "21 focused operator/runtime/schema tests passed in fao_grok004_queue_subreview_20260923; stale context, quote-gap recovery and stale review claimant reproduced and rechecked",
+    "make_check": "PASS: uv lock, Ruff, mypy 193 source files, secret scan, 2 schema, 1 unit, 20 property, 1095 contract, health",
+    "live_service_after_restart": "launchd service RUNNING at 2026-09-23T02:14:31Z; fresh heartbeat and quote, fixed account present, execution_authority=false"
+  },
+  "review": {
+    "decision": "ACCEPT_GROK_004_P3",
+    "resolved_findings": [
+      "Refresh pending research payload within a five-minute bucket and reject expired context",
+      "Reactivate expired research work on a fresh qualified quote in the same bucket",
+      "Require a durable same-fill review before generic review-work completion and fence review submission by active claim",
+      "Return versioned JSON for malformed operator arguments and point setup to migration 0015"
+    ]
+  },
+  "limits": "The dedicated Grok Bot, Bot-submitted judgment and review, learning workflow, daily routine, and live subsequent-market fill remain GROK-005 through GROK-007 acceptance items."
+}

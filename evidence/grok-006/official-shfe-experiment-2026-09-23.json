@@ -1,0 +1,491 @@
+{
+  "acquired_at": "2026-08-28T04:01:01.279125Z",
+  "content_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+  "dataset_manifest_sha256": "7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7",
+  "hypothesis": {
+    "content_sha256": "ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+    "control": "inverted signal direction",
+    "cost_assumption_ref": "cost://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+    "expected_observable": "registered direction beats the inverted-direction control out of sample",
+    "falsification_condition": "reject if walk-forward, stress, or counterfactual evidence removes the advantage",
+    "family": "MOMENTUM_CONTINUATION",
+    "hypothesis_id": "r003-ag-uptrend-template",
+    "market_condition": "UP_TREND",
+    "parameters": [
+      [
+        "direction",
+        "FOLLOW"
+      ],
+      [
+        "threshold",
+        "0.00010000"
+      ]
+    ],
+    "parent_hypothesis_ref": null,
+    "primary_metric": "accuracy",
+    "schema_version": "mvp-r-003.hypothesis-spec.v1",
+    "signal_operator": "PRIOR_CLOSE_RETURN_THRESHOLD",
+    "strongest_counter_evidence_refs": [
+      "market-snapshot://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+    ],
+    "supporting_evidence_refs": [
+      "feature://890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4"
+    ],
+    "tradable": false,
+    "unknowns": [
+      "future regime persistence",
+      "intraday execution unavailable"
+    ],
+    "version": 1
+  },
+  "instrument": "SHFE.AG.DOMINANT_OI",
+  "market_cutoff": "2026-04-21T07:00:00Z",
+  "mode": "RETROSPECTIVE_SEALED_REPLAY",
+  "plan": {
+    "code_ref": "source-sha256:dce305193ef00540d3549c6e3cddf5bc1dbf6002312d45683a4e028394faff94",
+    "config_ref": "validation-config://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+    "content_sha256": "1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db",
+    "control": "inverted signal direction",
+    "dataset_ref": "dataset://7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7",
+    "embargo_bars": 1,
+    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+    "plan_id": "mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0",
+    "primary_metric": "accuracy",
+    "schema_version": "mvp-r-003.executable-experiment-plan.v1",
+    "step_bars": 5,
+    "stop_rule": "stop after 2 consecutive OOS folds below minimum_signal_accuracy; folds are authentic walk-forward test windows, not equal-length partitions of full-window signals",
+    "test_bars": 5,
+    "tool_requests": [
+      "l0_signal_test",
+      "l1_bar_backtest",
+      "walk_forward_test",
+      "cost_slippage_stress",
+      "counterfactual_test"
+    ],
+    "tradable": false,
+    "train_bars": 20,
+    "window": "all PIT-visible final daily bars through market_cutoff"
+  },
+  "promotion_allowed": false,
+  "record_count": 40,
+  "recorded_at": "2026-09-24T03:26:33.419132+00:00",
+  "research_episode_id": "r003-ag-uptrend",
+  "result": {
+    "complete": true,
+    "content_sha256": "c6022ebc4c98421c8ccfb35526383e82c31b8e708eabd8c06ce1240199e26ca7",
+    "evaluator_future_data_present": false,
+    "limitations": [
+      "L0 direction sanity check is not a trading claim",
+      "L1 uses daily-bar directional approximation without fill semantics",
+      "component rolls are unadjusted when present",
+      "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+      "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+      "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+      "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+    ],
+    "packet_id": "mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26",
+    "plan_ref": "experiment-plan://mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0/1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db",
+    "schema_version": "mvp-r-003.experiment-result-packet.v1",
+    "tool_runs": [
+      {
+        "metrics": [
+          [
+            "counterfactual_signal_accuracy",
+            "0.55263158"
+          ],
+          [
+            "counterfactual_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "full_window_signal_count",
+            "38"
+          ],
+          [
+            "full_window_signal_count_unit",
+            "signals"
+          ],
+          [
+            "signal_accuracy",
+            "0.44736842"
+          ],
+          [
+            "signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "signal_count",
+            "38"
+          ],
+          [
+            "signal_count_unit",
+            "signals"
+          ]
+        ],
+        "source_refs": [
+          "research-tool-result://f3efe7df76a23e68d7c4b482b1594037a5f5828e51218050ad6fd25d4e235515",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ],
+        "status": "SUCCESS",
+        "tool": "l0_signal_test",
+        "warnings": [
+          "unadjusted component roll exists"
+        ]
+      },
+      {
+        "metrics": [
+          [
+            "counterfactual_net_return",
+            "-0.10034585"
+          ],
+          [
+            "counterfactual_net_return_unit",
+            "ratio"
+          ],
+          [
+            "counterfactual_positive_fold_ratio",
+            "0.66666667"
+          ],
+          [
+            "counterfactual_positive_fold_ratio_unit",
+            "ratio"
+          ],
+          [
+            "counterfactual_stressed_net_return",
+            "-0.11174585"
+          ],
+          [
+            "counterfactual_stressed_net_return_unit",
+            "ratio"
+          ],
+          [
+            "positive_fold_ratio",
+            "0.33333333"
+          ],
+          [
+            "positive_fold_ratio_unit",
+            "ratio"
+          ],
+          [
+            "proxy_net_return",
+            "0.07754585"
+          ],
+          [
+            "proxy_net_return_unit",
+            "ratio"
+          ],
+          [
+            "signal_count",
+            "38"
+          ],
+          [
+            "signal_count_unit",
+            "signals"
+          ],
+          [
+            "stressed_net_return",
+            "0.06614585"
+          ],
+          [
+            "stressed_net_return_unit",
+            "ratio"
+          ]
+        ],
+        "source_refs": [
+          "research-tool-result://c742e87d50140a6768e3661f1cd2a53db6d9747736746b3db0bf1304c54a94e2",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ],
+        "status": "SUCCESS",
+        "tool": "l1_bar_backtest",
+        "warnings": [
+          "unadjusted component roll exists"
+        ]
+      },
+      {
+        "metrics": [
+          [
+            "config_sha256",
+            "37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96"
+          ],
+          [
+            "counterfactual_positive_fold_ratio",
+            "0.66666667"
+          ],
+          [
+            "counterfactual_positive_fold_ratio_unit",
+            "ratio"
+          ],
+          [
+            "embargo_bars",
+            "1"
+          ],
+          [
+            "embargo_bars_unit",
+            "bars"
+          ],
+          [
+            "fold_1_counterfactual_net_return",
+            "-0.01179005"
+          ],
+          [
+            "fold_1_counterfactual_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_1_counterfactual_signal_accuracy",
+            "0.40000000"
+          ],
+          [
+            "fold_1_counterfactual_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_1_proxy_net_return",
+            "0.00879005"
+          ],
+          [
+            "fold_1_proxy_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_1_signal_accuracy",
+            "0.60000000"
+          ],
+          [
+            "fold_1_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_1_signal_count",
+            "5"
+          ],
+          [
+            "fold_1_signal_count_unit",
+            "signals"
+          ],
+          [
+            "fold_2_counterfactual_net_return",
+            "0.00697410"
+          ],
+          [
+            "fold_2_counterfactual_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_2_counterfactual_signal_accuracy",
+            "0.60000000"
+          ],
+          [
+            "fold_2_counterfactual_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_2_proxy_net_return",
+            "-0.00997410"
+          ],
+          [
+            "fold_2_proxy_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_2_signal_accuracy",
+            "0.40000000"
+          ],
+          [
+            "fold_2_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_2_signal_count",
+            "5"
+          ],
+          [
+            "fold_2_signal_count_unit",
+            "signals"
+          ],
+          [
+            "fold_3_counterfactual_net_return",
+            "0.03010258"
+          ],
+          [
+            "fold_3_counterfactual_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_3_counterfactual_signal_accuracy",
+            "0.60000000"
+          ],
+          [
+            "fold_3_counterfactual_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_3_proxy_net_return",
+            "-0.03310258"
+          ],
+          [
+            "fold_3_proxy_net_return_unit",
+            "ratio"
+          ],
+          [
+            "fold_3_signal_accuracy",
+            "0.40000000"
+          ],
+          [
+            "fold_3_signal_accuracy_unit",
+            "ratio"
+          ],
+          [
+            "fold_3_signal_count",
+            "5"
+          ],
+          [
+            "fold_3_signal_count_unit",
+            "signals"
+          ],
+          [
+            "fold_count",
+            "3"
+          ],
+          [
+            "fold_count_unit",
+            "folds"
+          ],
+          [
+            "fold_manifest",
+            "[{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":21,\"embargo_start_index\":20,\"fold_index\":1,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-02T07:00:00Z\",\"test_end_index\":26,\"test_start\":\"2026-03-26T07:00:00Z\",\"test_start_index\":21,\"train_end\":\"2026-03-25T07:00:00Z\",\"train_end_index\":20,\"train_start\":\"2026-02-25T07:00:00Z\",\"train_start_index\":0},{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":26,\"embargo_start_index\":25,\"fold_index\":2,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-10T07:00:00Z\",\"test_end_index\":31,\"test_start\":\"2026-04-02T07:00:00Z\",\"test_start_index\":26,\"train_end\":\"2026-04-01T07:00:00Z\",\"train_end_index\":25,\"train_start\":\"2026-03-04T07:00:00Z\",\"train_start_index\":5},{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":31,\"embargo_start_index\":30,\"fold_index\":3,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-17T07:00:00Z\",\"test_end_index\":36,\"test_start\":\"2026-04-10T07:00:00Z\",\"test_start_index\":31,\"train_end\":\"2026-04-09T07:00:00Z\",\"train_end_index\":30,\"train_start\":\"2026-03-11T07:00:00Z\",\"train_start_index\":10}]"
+          ],
+          [
+            "fold_signal_accuracy_source",
+            "walk_forward_oos_test_window.v1"
+          ],
+          [
+            "full_window_signal_count",
+            "38"
+          ],
+          [
+            "full_window_signal_count_unit",
+            "signals"
+          ],
+          [
+            "oos_daily_close_proxy_max_drawdown_method",
+            "additive_oos_daily_close_net_return.v1"
+          ],
+          [
+            "oos_daily_close_proxy_max_drawdown_ratio",
+            "0.12072496"
+          ],
+          [
+            "oos_daily_close_proxy_max_drawdown_ratio_unit",
+            "ratio"
+          ],
+          [
+            "oos_signal_count",
+            "15"
+          ],
+          [
+            "oos_signal_count_unit",
+            "signals"
+          ],
+          [
+            "planned_fold_count",
+            "3"
+          ],
+          [
+            "planned_fold_count_unit",
+            "folds"
+          ],
+          [
+            "positive_fold_ratio",
+            "0.33333333"
+          ],
+          [
+            "positive_fold_ratio_unit",
+            "ratio"
+          ],
+          [
+            "stopped_early",
+            "false"
+          ],
+          [
+            "test_bars",
+            "5"
+          ],
+          [
+            "test_bars_unit",
+            "bars"
+          ]
+        ],
+        "source_refs": [
+          "research-tool-result://a50c9386f8411cc0da2089b0a8d1e03dacd0f25a33acf2c044968c248bf53c33",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ],
+        "status": "SUCCESS",
+        "tool": "walk_forward_test",
+        "warnings": [
+          "unadjusted component roll exists"
+        ]
+      },
+      {
+        "metrics": [
+          [
+            "stressed_net_return",
+            "0.06614585"
+          ],
+          [
+            "stressed_net_return_unit",
+            "ratio"
+          ]
+        ],
+        "source_refs": [
+          "research-tool-result://367039f7d0e634efaa62fd4b9315c1f5e3dcd679918d82ab45b3241b51d3e48a",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ],
+        "status": "SUCCESS",
+        "tool": "cost_slippage_stress",
+        "warnings": [
+          "unadjusted component roll exists"
+        ]
+      },
+      {
+        "metrics": [
+          [
+            "counterfactual_net_return",
+            "-0.10034585"
+          ],
+          [
+            "counterfactual_net_return_unit",
+            "ratio"
+          ]
+        ],
+        "source_refs": [
+          "research-tool-result://4a731dad1aa4ae073a2bd1f66ff0285f0e3cb6a9517905912f0b0680dd58172b",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ],
+        "status": "SUCCESS",
+        "tool": "counterfactual_test",
+        "warnings": [
+          "unadjusted component roll exists"
+        ]
+      }
+    ]
+  },
+  "schema": "grok-learning-experiment.v1",
+  "source": "SHFE official daily futures archive",
+  "source_code_ref": "source-sha256:dce305193ef00540d3549c6e3cddf5bc1dbf6002312d45683a4e028394faff94",
+  "tradable": false,
+  "verdict": {
+    "auto_execute_modified": false,
+    "content_sha256": "9f6009957bb286a7a1b843c86fc79c1a509b6d47f32811cbb3b2d9564ffe89be",
+    "falsification_condition": "reject if walk-forward, stress, or counterfactual evidence removes the advantage",
+    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+    "modified_hypothesis": null,
+    "rationale": "A registered comparison failed.",
+    "result_refs": [
+      "experiment-result://mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26/c6022ebc4c98421c8ccfb35526383e82c31b8e708eabd8c06ce1240199e26ca7"
+    ],
+    "schema_version": "mvp-r-003.research-final-verdict.v1",
+    "verdict": "REJECT",
+    "verdict_id": "mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26-template-verdict"
+  }
+}

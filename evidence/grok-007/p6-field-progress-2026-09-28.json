@@ -1,0 +1,147 @@
+{
+  "task_id": "GROK-007",
+  "date": "2026-09-28",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "PRODUCTION_FIELD_PROGRESS_NOT_FINAL_ACCEPTANCE",
+  "code_version": {
+    "head_short_sha": "51741fc1",
+    "working_tree": "dirty; GROK-001 through GROK-007 remain uncommitted"
+  },
+  "models": {
+    "coordination": "Codex host model and reasoning effort NOT_EXPOSED",
+    "rule_review": "GPT-6 Sol; reasoning effort NOT_EXPOSED",
+    "owner_gate_fix": "GPT-6 Sol; reasoning effort NOT_EXPOSED",
+    "bot_runtime": "Grok Bot model and reasoning effort NOT_EXPOSED"
+  },
+  "production_schema": {
+    "before": "0020_grok_007_operations",
+    "after": "0021_grok_007_weekly_comparison",
+    "command": "FAO_DATABASE_URL=<fao_grok_simulation local socket> uv run alembic upgrade head",
+    "account_cash_before_after": "1000000",
+    "orders_fills_ledger_before_after": "0/0/0",
+    "old_process_unchanged_by_migration": 42636
+  },
+  "service_recovery": {
+    "first_probe": "2026-09-28 10:56 Asia/Shanghai: live Tq quotes for AG2610 and AU2612; old service heartbeat fresh but quote stale since 2026-09-24",
+    "controlled_stop": "operator pause ops-recover-pause-20260928-1 completed; zero lots/orders; operator service stop",
+    "initial_start_failure": "new process rejected stale AU2610 actual-contract rule after main contract rolled to AU2612; no trade facts created",
+    "local_rule_release": "operator-simulation 2026-09-28 v2 binds AG2610 and AU2612; AU2612 marked close-only; old reviewed simulation fee values retained pending recheck",
+    "new_pid": 40848,
+    "running_with_real_quotes_at": "2026-09-28 11:03 Asia/Shanghai",
+    "service_restart_gap_closed_at": "2026-09-28 11:03:05 Asia/Shanghai",
+    "calendar_release": 3,
+    "calendar_holiday_closures": 10,
+    "consumed_quote_check": "2026-09-28 11:06 Asia/Shanghai: 99 CONSUMED events each for SHFE.AG2610 and SHFE.AU2612; subsequent counts grow",
+    "resume_task": "operator_task_00000000-0000-7f60-a41e-9b629faeaa3c COMPLETED",
+    "risk_pause": "Independent review found close-only rule not enforced in owner OPEN path; ops-au-close-only-pause-20260928-1 COMPLETED at 11:07:23 Asia/Shanghai. Service keeps consuming quotes and maintaining protection; new OPEN remains paused until reviewed fix is deployed."
+  },
+  "dedicated_bot": {
+    "name": "futures-agent-os 模拟",
+    "first_production_daily_report": {
+      "trading_date": "2026-09-23",
+      "claim_request_id": "claim-daily-20260928-1105-1",
+      "complete_request_id": "complete-daily-20260928-1105-1",
+      "complete_task_id": "operator_task_00000000-0000-7371-a1cf-8854b4760fc9",
+      "complete_task_status": "COMPLETED, independently read back through operator tasks status",
+      "report_sha256_prefix": "a19cfa4e",
+      "checkin_request_id": "routine-20260928-1106",
+      "checkin_task_status": "COMPLETED",
+      "cash": "1000000",
+      "fills": 0
+    },
+    "routine": {
+      "name": "futures-agent-os 模拟例行",
+      "folder_id": "futures-agent-os",
+      "enabled": true,
+      "initial_schedule": "Asia/Shanghai 5-minute cron group in weekday day/night windows plus Saturday 10:00/10:05/10:10; product automation_status never run at 11:24 despite expected 11:15/11:20 ticks, so this configuration is not accepted as a stable cadence",
+      "revised_schedule": "At 11:24 Bot updated the same enabled routine to product @every 5m with Asia/Shanghai trading-window self-check in the instruction; UI verified Every 5 minutes; autonomous execution still pending observation",
+      "ui_verified": true,
+      "autonomous_cadence_field_verified": false,
+      "first_unattended_run": "2026-09-28 about 11:25-11:27 Asia/Shanghai; Bot autonomously claimed and acknowledged 2026-09-24 daily report; production operator receipt and routine checkin verified",
+      "first_unattended_report_complete_request_id": "complete-daily-20260924-1125",
+      "first_unattended_report_complete_task_id": "operator_task_00000000-0000-797d-a9d6-7e1ba32c72f3",
+      "first_unattended_checkin_request_id": "routine-20260928-1125",
+      "first_unattended_checkin_task_id": "operator_task_00000000-0000-797c-9d50-87175f1c15f4",
+      "first_unattended_report_sha256_prefix": "8b317221",
+      "observed_interval_seconds": 1190,
+      "interval_note": "The 1190-second interval spans one manual and one automatic checkin across the failed initial cron group; it does not verify stable 300-second cadence.",
+      "bot_connection_outage": "Bot reported the Mac unavailable from about 11:31 and paused its own routine around 14:04 after repeated failed attempts; the production simulation service continued running and consuming real quotes. At 14:41 the Bot reconnected read-only to qius-mac.local, read the dedicated repository and operator service status with fresh PID 53225, then resumed only its own routine.",
+      "resumed_unattended_weekly_run": "2026-09-28 14:47:54-14:49:50 Asia/Shanghai: product automation_status running then completed; Bot claimed and confirmed 2026-09-26 STRATEGY_COMPARISON; production routine-20260928-1449 checkin recorded 14:49:30",
+      "weekly_complete_request_id": "complete-strategy-20260928-1448",
+      "weekly_complete_task_id": "operator_task_00000000-0000-73d7-aa9f-8a5836e523bc",
+      "weekly_report_sha256_prefix": "3e282ac4",
+      "weekly_activation_allowed": false,
+      "weekly_baseline_attribution": "live proposals have no baseline reference; registered research baseline was rejected and remains REGISTERED_RESEARCH_ONLY",
+      "weekly_task_status": "COMPLETED, independently read back through operator tasks status",
+      "next_unattended_research_run": "2026-09-28 14:54-14:57 Asia/Shanghai: claim-research-20260928-1455 returned AG2610 work near expiry; Bot found it stale and the global latest proposal context had switched to close-only AU2612, so it completed fail-research-20260928-1455 and routine-20260928-1454 without submitting a proposal; no order or fill created.",
+      "stable_300_second_cadence": "NOT_PROVEN; automatic checkins at 11:27, 14:49, 14:56, interrupted by Mac disconnection and variable execution time",
+      "open_blocked_in_instruction_while_owner_fix_pending": true,
+      "instruction_restored_after_owner_fix": "11:15 Asia/Shanghai; Bot saved edit allowing independent fresh-Q4 judgment, forbidding forced trades and AU2612 OPEN"
+    }
+  },
+  "review_and_fix": {
+    "initial_rule_review": "REQUEST_CHANGES: owner ignored offset open_allowed and delivery restriction dates, so AU close-only local config did not block OPEN",
+    "implementation": "owner now checks open_allowed, last trading date, close_only_from, new_open_forbidden_from before inserting OPEN order",
+    "isolated_test": "new disposable PostgreSQL database migrated to 0021; GROK-002 19 passed; dropped afterwards",
+    "make_check": "fix implementer and coordinator both ran PASS: ruff, mypy 197 source files, secret scan, schema 2, unit 1, property 20, contract 1125, health",
+    "post_fix_independent_review": "ACCEPT by separate GPT-6 Sol identity, effort NOT_EXPOSED; owner gate precedes order/decision insert, exchange trading date and inclusive boundaries verified; operator savepoint preserves atomic rejection; CLOSE protection untouched",
+    "guarded_deployment": "11:14 Asia/Shanghai operator service restart allowed on RUNNING, fresh heartbeat and quote; PID 40848 -> 53225; restart gap closed 11:14:16; paused throughout restart, then ops-au-close-only-resume-20260928-1 COMPLETED at 11:14:48; account cash 1000000, empty positions, no orders/fills/ledger",
+    "post_deployment_consumption": "11:17 Asia/Shanghai: 428 CONSUMED real quote events each for AG2610 and AU2612, latest 11:17:40/41"
+  },
+  "official_source": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+  "remaining": [
+    "Further uninterrupted Bot routine runs and cadence measurement on revised @every 5m schedule; daily and weekly report backlog has been confirmed by the real Bot",
+    "Per-instrument fresh proposal context interface for multi-instrument research; current global singleton can switch from claimed AG to AU",
+    "Real Bot production OPEN accepted from fresh Q4, subsequent real quote entry and exit, production Bot review and hypothesis validation",
+    "User through dedicated Bot checks status and exercises pause/resume and service start path when safe"
+  ],
+  "acceptance_boundary": "Synthetic rehearsal remains separate. No production order, fill, ledger row, Bot review or fabricated quote was created for this field step; GROK-006 and GROK-007 remain IN_PROGRESS.",
+  "night_20260928": {
+    "schema": "0022_grok_006_instrument_context",
+    "service_pid": 51138,
+    "service_state": "RUNNING with fresh Q4 AG2612/AU2612 at 23:31 CST; pause active and both rules close-only",
+    "restart_gap": "closed at 23:15:36 CST",
+    "fixed_account": "cash 1000000; orders/fills/ledger 0/0/0",
+    "remaining": "stable Bot routine cadence, Bot user service control, real OPEN/fill/close/review/experiment field acceptance",
+    "model": "GPT-6 Sol implementation; independent review model/effort NOT_EXPOSED; coordination NOT_EXPOSED"
+  },
+  "real_bot_daily_20260928": {
+    "status": "COMPLETED",
+    "observed_in": "Grok Bot desktop, dedicated futures-agent-os 模拟 conversation at 2026-09-28 22:43:50 CST; production readback 2026-09-29 11:19 CST",
+    "claim_request_id": "claim-daily-20260928-2242",
+    "complete_request_id": "complete-daily-20260928-2242",
+    "checkin_request_id": "routine-20260928-2242",
+    "work_id": "agent_work_task_00000000-0000-7708-89f1-e42e220e8179",
+    "report_sha256_prefix": "c9676d3a",
+    "frozen_report": "2026-09-28; cash 1000000, fill count 0, qualified events 2978, ledger reconciled",
+    "limitation": "This is a real Bot report acknowledgment, not a trade or review acceptance."
+  },
+  "routine_cadence_20260929": {
+    "as_of": "2026-09-29 11:17 CST",
+    "observed_checkins": 18,
+    "field_verified": false,
+    "target_seconds": 300,
+    "median_seconds": 635.081656,
+    "note": "Dedicated Bot remains paused for research; several automatic checkins observed, but gaps prevent stable five-minute acceptance."
+  },
+  "real_bot_daily_20260929": {
+    "status": "COMPLETED",
+    "observed_in": "Dedicated futures-agent-os 模拟 Grok Bot desktop conversation at 2026-09-29 20:55 CST; read back independently from production grok_operator_work",
+    "claim_request_id": "claim-daily-20260929-2052",
+    "complete_request_id": "complete-daily-20260929-2052",
+    "checkin_request_id": "routine-20260929-2052",
+    "work_id": "agent_work_task_00000000-0000-7ed9-a017-76104f6dd7ab",
+    "report_sha256_prefix": "f9123546",
+    "frozen_report": "2026-09-29; cash 1000000, fill count 0, qualified events 7912, ledger reconciled",
+    "limitation": "This is a real Bot report acknowledgment, not a trade or review acceptance."
+  },
+  "routine_cadence_20260929_night": {
+    "as_of": "2026-09-29 21:17 CST",
+    "observed_checkins": 21,
+    "field_verified": false,
+    "target_seconds": 300,
+    "median_seconds": 495.051178,
+    "latest_real_bot_checkin": "routine-20260929-2104; production submitted 21:05:19 CST",
+    "note": "Live Bot continues automatic night-window checkins, but several long gaps keep five-minute stable cadence unproven."
+  }
+}

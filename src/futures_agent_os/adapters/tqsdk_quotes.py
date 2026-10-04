@@ -68,9 +68,12 @@ class TqQuoteFact:
     bid_size: Decimal
     ask_size: Decimal
     source_ref: str = "tqsdk:quote:v1"
+    lower_limit: Decimal | None = None
+    upper_limit: Decimal | None = None
+    price_tick: Decimal | None = None
 
     def to_dict(self) -> dict[str, str]:
-        return {
+        payload = {
             "requested_symbol": self.requested_symbol,
             "actual_contract": self.actual_contract,
             "variety": self.variety,
@@ -83,6 +86,11 @@ class TqQuoteFact:
             "ask_size": str(self.ask_size),
             "source_ref": self.source_ref,
         }
+        if self.lower_limit is not None or self.upper_limit is not None or self.price_tick is not None:
+            payload.update(
+                lower_limit=str(self.lower_limit), upper_limit=str(self.upper_limit), price_tick=str(self.price_tick)
+            )
+        return payload
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,6 +167,7 @@ def normalize_tq_quote(
     *,
     acquired_at: datetime,
     max_age_seconds: int = 120,
+    require_daily_limits: bool = False,
 ) -> TqQuoteFact:
     """Bind one source quote to an actual contract and explicit Shanghai time."""
 
@@ -194,7 +203,34 @@ def normalize_tq_quote(
     ask_size = _decimal(raw.get("ask_volume1"), "ask_volume1", positive=True)
     if bid > ask:
         raise TqQuoteError("quote has a crossed top of book")
-    return TqQuoteFact(requested_symbol, actual, variety, source_time, acquired, last, bid, ask, bid_size, ask_size)
+    bounds = (raw.get("lower_limit"), raw.get("upper_limit"), raw.get("price_tick"))
+    parsed_bounds: tuple[Decimal | None, Decimal | None, Decimal | None] = (None, None, None)
+    if require_daily_limits:
+        if any(value is None for value in bounds):
+            raise TqQuoteError("same-batch quote limit metadata is incomplete")
+        lower, upper, tick = (
+            _decimal(bounds[0], "lower_limit", positive=True),
+            _decimal(bounds[1], "upper_limit", positive=True),
+            _decimal(bounds[2], "price_tick", positive=True),
+        )
+        if lower >= upper or lower % tick != 0 or upper % tick != 0:
+            raise TqQuoteError("same-batch quote limits conflict with tick")
+        parsed_bounds = lower, upper, tick
+    return TqQuoteFact(
+        requested_symbol,
+        actual,
+        variety,
+        source_time,
+        acquired,
+        last,
+        bid,
+        ask,
+        bid_size,
+        ask_size,
+        lower_limit=parsed_bounds[0],
+        upper_limit=parsed_bounds[1],
+        price_tick=parsed_bounds[2],
+    )
 
 
 class _QuoteRef(Protocol):
@@ -205,6 +241,9 @@ class _QuoteRef(Protocol):
     ask_price1: object
     bid_volume1: object
     ask_volume1: object
+    lower_limit: object
+    upper_limit: object
+    price_tick: object
 
 
 class _QuoteApi(Protocol):
@@ -223,8 +262,8 @@ def _sdk_api(account: str, password: str) -> _QuoteApi:
         raise RuntimeError("TqSdk optional dependency is not installed") from error
 
 
-def _quote_payload(ref: _QuoteRef) -> dict[str, object]:
-    return {
+def _quote_payload(ref: _QuoteRef, *, include_daily_limits: bool = False) -> dict[str, object]:
+    payload = {
         "datetime": ref.datetime,
         "underlying_symbol": ref.underlying_symbol,
         "last_price": ref.last_price,
@@ -233,6 +272,13 @@ def _quote_payload(ref: _QuoteRef) -> dict[str, object]:
         "bid_volume1": ref.bid_volume1,
         "ask_volume1": ref.ask_volume1,
     }
+    if include_daily_limits:
+        payload.update(
+            lower_limit=getattr(ref, "lower_limit", None),
+            upper_limit=getattr(ref, "upper_limit", None),
+            price_tick=getattr(ref, "price_tick", None),
+        )
+    return payload
 
 
 def _credentials(account: str | None, password: str | None) -> tuple[str, str]:
@@ -386,4 +432,11 @@ def observe_tq_quotes(
 
 
 def _quote_values(fact: TqQuoteFact) -> tuple[Decimal, ...]:
-    return fact.last_price, fact.bid_price, fact.ask_price, fact.bid_size, fact.ask_size
+    return (
+        fact.last_price,
+        fact.bid_price,
+        fact.ask_price,
+        fact.bid_size,
+        fact.ask_size,
+        *(value for value in (fact.lower_limit, fact.upper_limit, fact.price_tick) if value is not None),
+    )

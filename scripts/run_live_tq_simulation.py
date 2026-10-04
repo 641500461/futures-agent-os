@@ -18,7 +18,7 @@ from futures_agent_os.adapters.tqsdk_quote_capture import capture_tq_quote_windo
 from futures_agent_os.adapters.tqsdk_quote_quality import assemble_tq_market_snapshot
 from futures_agent_os.adapters.tqsdk_quotes import load_tq_credentials
 from futures_agent_os.adapters.tqsdk_readiness import load_tq_source_use_grants
-from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry
+from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry, single_rule_capture_map
 from futures_agent_os.adapters.tqsdk_simulation import run_tq_simulation_cycle
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyPolicy
 from futures_agent_os.execution_simulation import L1Bar
@@ -70,7 +70,7 @@ def main() -> int:
         tuple(args.symbols),
         registry=registry,
         grants=grants,
-        rules={rule.instrument.reference_id: rule for rule in rule_registry.rules},
+        rules=single_rule_capture_map(rule_registry),
         root=args.root,
         duration_seconds=args.duration_seconds,
         min_samples=args.min_samples,

@@ -252,13 +252,25 @@ def read_tq_contract_metadata(
     try:
         deadline = time.time() + timeout_seconds
         main_ref = api.get_quote(requested_symbol)
-        while not main_ref.datetime or (is_main and not main_ref.underlying_symbol):
+        while True:
+            if main_ref.datetime and (not is_main or main_ref.underlying_symbol):
+                try:
+                    main_fact = normalize_tq_quote(
+                        requested_symbol,
+                        _quote_payload(main_ref),
+                        acquired_at=datetime.now(UTC),
+                        max_age_seconds=max_age_seconds,
+                    )
+                    break
+                except TqQuoteError as error:
+                    if str(error) != "quote is future-dated or stale":
+                        raise
             if not api.wait_update(deadline=deadline):
                 raise TqQuoteError("TqSdk main metadata subscription timed out")
-        main_fact = normalize_tq_quote(
-            requested_symbol, _quote_payload(main_ref), acquired_at=datetime.now(UTC), max_age_seconds=max_age_seconds
-        )
         actual_ref = api.get_quote(main_fact.actual_contract)
+        # A newly resolved actual contract needs its own bounded subscription
+        # window; the main-contract feed may have consumed the first one.
+        deadline = time.time() + timeout_seconds
         while not actual_ref.datetime or not getattr(actual_ref, "instrument_id", None):
             if not api.wait_update(deadline=deadline):
                 raise TqQuoteError("TqSdk actual contract metadata timed out")
@@ -294,13 +306,21 @@ def read_tq_contract_metadata(
             "day": getattr(trading_time, "day", None),
             "night": getattr(trading_time, "night", None),
         }
-        return normalize_tq_contract_metadata(
-            requested_symbol,
-            main_fact.actual_contract,
-            raw,
-            acquired_at=datetime.now(UTC),
-            max_age_seconds=max_age_seconds,
-        )
+        while True:
+            try:
+                return normalize_tq_contract_metadata(
+                    requested_symbol,
+                    main_fact.actual_contract,
+                    raw,
+                    acquired_at=datetime.now(UTC),
+                    max_age_seconds=max_age_seconds,
+                )
+            except TqQuoteError as error:
+                if str(error) != "quote is future-dated or stale":
+                    raise
+                if not api.wait_update(deadline=deadline):
+                    raise TqQuoteError("TqSdk actual contract metadata timed out") from None
+                raw.update(_quote_payload(actual_ref))
     except TqQuoteError:
         raise
     except Exception:

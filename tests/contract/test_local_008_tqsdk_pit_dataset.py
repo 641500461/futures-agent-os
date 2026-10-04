@@ -15,7 +15,7 @@ from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrum
 from futures_agent_os.adapters.tqsdk_pit_dataset import store_tq_quote_dataset
 from futures_agent_os.adapters.tqsdk_quote_capture import capture_tq_quote_windows
 from futures_agent_os.adapters.tqsdk_quote_quality import certify_tq_quote_window
-from futures_agent_os.adapters.tqsdk_quotes import TqQuoteFact
+from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, TqQuoteFact
 from futures_agent_os.adapters.tqsdk_use_admission import TqAdmittedQuote, TqSourceUseGrant, TqUse, admit_tq_quote
 from futures_agent_os.reference_market_data import (
     ContractFee,
@@ -257,7 +257,7 @@ def test_q4_certification_fails_before_writing_for_incomplete_or_bad_windows(tmp
 
 class _StreamingQuoteApi:
     def __init__(self) -> None:
-        self._now = datetime.now(UTC) - timedelta(seconds=1)
+        self._now = _AT - timedelta(seconds=1)
         self._refs = {
             "KQ.m@DCE.i": SimpleNamespace(
                 datetime=self._stamp(0),
@@ -292,7 +292,140 @@ class _StreamingQuoteApi:
         self.closed = True
 
 
-def test_grant_gated_capture_writes_and_certifies_a_realistic_stream(tmp_path) -> None:
+class _ExactDailyLimitApi(_StreamingQuoteApi):
+    def __init__(self, *, wrong_identity: bool = False, missing_bounds: bool = False) -> None:
+        super().__init__()
+        alias = self._refs["KQ.m@DCE.i"]
+        alias.last_price = Decimal("9999.0")
+        alias.lower_limit = Decimal("1.0")
+        alias.upper_limit = Decimal("10000.0")
+        alias.price_tick = Decimal("0.5")
+        self._refs["DCE.i2701"] = SimpleNamespace(
+            datetime=alias.datetime,
+            instrument_id="SHFE.ag2610" if wrong_identity else "DCE.i2701",
+            underlying_symbol="",
+            last_price=Decimal("710.0"),
+            bid_price1=Decimal("710.0"),
+            ask_price1=Decimal("710.5"),
+            bid_volume1=20,
+            ask_volume1=30,
+            lower_limit=None if missing_bounds else Decimal("700.0"),
+            upper_limit=Decimal("720.0"),
+            price_tick=Decimal("0.5"),
+        )
+        self.requested: list[str] = []
+
+    def get_quote(self, symbol: str):
+        self.requested.append(symbol)
+        return super().get_quote(symbol)
+
+    def wait_update(self, deadline: float) -> bool:
+        self.waits += 1
+        self._now += timedelta(milliseconds=100)
+        exact = self._refs["DCE.i2701"]
+        exact.datetime = self._stamp(0)
+        exact.last_price += Decimal("0.5")
+        exact.bid_price1 = exact.last_price
+        exact.ask_price1 = exact.last_price + Decimal("0.5")
+        self._refs["KQ.m@DCE.i"].datetime = exact.datetime
+        return True
+
+
+def test_dynamic_capture_reads_actual_subscription_bounds_not_main_alias(tmp_path, monkeypatch) -> None:
+    class _FrozenCaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(seconds=1)).astimezone(tz or UTC)
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _FrozenCaptureDatetime)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    api = _ExactDailyLimitApi()
+    result = capture_tq_quote_windows(
+        ("KQ.m@DCE.i",),
+        registry=build_tq_instrument_registry((candidate,)),
+        grants=(grant,),
+        rules={"DCE.I2701": rule},
+        root=tmp_path,
+        min_samples=3,
+        max_samples=3,
+        account="acct",
+        password="".join(("p", "w")),
+        api_factory=lambda _account, _password: api,
+        require_exact_quote_limits=True,
+    )
+    assert api.requested == ["KQ.m@DCE.i", "DCE.i2701"]
+    assert result.windows[0].actual_contract == "DCE.I2701"
+    assert result.windows[0].datasets[0].observation.last_price.amount == Decimal("710.0")
+    raw = LocalFileDataStore(tmp_path, DatasetLayer.RAW).get(result.windows[0].datasets[0].raw_manifest.dataset_id)
+    assert b'"lower_limit":"700.0"' in raw.content
+    assert b'"upper_limit":"720.0"' in raw.content
+
+
+@pytest.mark.parametrize("wrong_identity,missing_bounds", ((True, False), (False, True)))
+def test_dynamic_capture_rejects_wrong_exact_identity_or_missing_bounds_before_q2(
+    tmp_path, monkeypatch, wrong_identity, missing_bounds
+) -> None:
+    class _FrozenCaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(seconds=1)).astimezone(tz or UTC)
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _FrozenCaptureDatetime)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    with pytest.raises(TqQuoteError):
+        capture_tq_quote_windows(
+            ("KQ.m@DCE.i",),
+            registry=build_tq_instrument_registry((candidate,)),
+            grants=(grant,),
+            rules={"DCE.I2701": rule},
+            root=tmp_path,
+            min_samples=3,
+            max_samples=3,
+            account="acct",
+            password="".join(("p", "w")),
+            api_factory=lambda _account, _password: _ExactDailyLimitApi(
+                wrong_identity=wrong_identity, missing_bounds=missing_bounds
+            ),
+            require_exact_quote_limits=True,
+        )
+    assert not (tmp_path / "manifests").exists()
+
+
+def test_grant_gated_capture_writes_and_certifies_a_realistic_stream(tmp_path, monkeypatch) -> None:
+    class _FrozenCaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(seconds=1)).astimezone(tz or UTC)
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _FrozenCaptureDatetime)
     admitted, grant, rule = _fixture()
     candidate = TqContractMetadataCandidate(
         "KQ.m@DCE.i",
@@ -312,6 +445,12 @@ def test_grant_gated_capture_writes_and_certifies_a_realistic_stream(tmp_path) -
     api = _StreamingQuoteApi()
     fixture_account = "acct"
     fixture_password = "".join(("p", "w"))
+    polls: list[int] = []
+
+    def poll() -> None:
+        polls.append(api.waits)
+        assert not (tmp_path / "manifests").exists()
+
     result = capture_tq_quote_windows(
         ("KQ.m@DCE.i",),
         registry=registry,
@@ -323,11 +462,284 @@ def test_grant_gated_capture_writes_and_certifies_a_realistic_stream(tmp_path) -
         account=fixture_account,
         password=fixture_password,
         api_factory=lambda account, password: api,
+        on_poll=poll,
     )
     assert result.accepted_updates == 2
     assert result.windows[0].sample_count == 3
     assert result.windows[0].certified.manifest.quality.level is DataQualityLevel.Q4_EXECUTION
     assert api.closed
+    assert polls == [0, 1, 2]
+
+
+def test_capture_uses_dated_reviewed_bounds_before_any_q2_write(tmp_path, monkeypatch) -> None:
+    class _FrozenCaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(seconds=1)).astimezone(tz or UTC)
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _FrozenCaptureDatetime)
+    _, grant, rule = _fixture()
+    previous = replace(
+        rule,
+        price_limits=replace(
+            rule.price_limits,
+            upper_limit=replace(rule.price_limits.upper_limit, amount=Decimal("700.0")),
+        ),
+    )
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    registry = build_tq_instrument_registry((candidate,))
+    options = dict(
+        registry=registry,
+        grants=(grant,),
+        rules={"DCE.I2701": previous},
+        root=tmp_path,
+        min_samples=3,
+        max_samples=3,
+        account="acct",
+        password="".join(("p", "w")),
+    )
+    with pytest.raises(TqQuoteError):
+        capture_tq_quote_windows(
+            ("KQ.m@DCE.i",),
+            **options,
+            api_factory=lambda _account, _password: _StreamingQuoteApi(),
+        )
+    assert not (tmp_path / "manifests").exists()
+    selected = []
+    result = capture_tq_quote_windows(
+        ("KQ.m@DCE.i",),
+        **options,
+        api_factory=lambda _account, _password: _StreamingQuoteApi(),
+        rule_resolver=lambda fact: selected.append(fact.source_time) or rule,
+    )
+    assert len(selected) == 3
+    assert result.windows[0].certified.manifest.quality.level is DataQualityLevel.Q4_EXECUTION
+
+
+def test_capture_waits_for_fresh_update_after_stale_cached_subscription(tmp_path, monkeypatch) -> None:
+    class _FrozenCaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(seconds=1)).astimezone(tz or UTC)
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _FrozenCaptureDatetime)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    api = _StreamingQuoteApi()
+    api._refs["KQ.m@DCE.i"].datetime = (_AT - timedelta(seconds=300)).astimezone(_SHANGHAI).isoformat()
+    result = capture_tq_quote_windows(
+        ("KQ.m@DCE.i",),
+        registry=build_tq_instrument_registry((candidate,)),
+        grants=(grant,),
+        rules={"DCE.I2701": rule},
+        root=tmp_path,
+        min_samples=3,
+        max_samples=3,
+        account="acct",
+        password="".join(("p", "w")),
+        api_factory=lambda _account, _password: api,
+    )
+    assert result.windows[0].sample_count == 3
+    assert api.waits >= 3
+
+
+def test_capture_waits_for_subsecond_future_source_time_without_backdating(tmp_path, monkeypatch) -> None:
+    clock_now = _AT + timedelta(milliseconds=100)
+    sleeps: list[float] = []
+
+    class _CaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock_now.astimezone(tz or UTC)
+
+    def advance(seconds: float) -> None:
+        nonlocal clock_now
+        sleeps.append(seconds)
+        clock_now += timedelta(seconds=seconds)
+
+    class _FutureTickApi(_StreamingQuoteApi):
+        def __init__(self) -> None:
+            super().__init__()
+            self._now = _AT
+            self._refs["KQ.m@DCE.i"].datetime = self._now.astimezone(_SHANGHAI).replace(tzinfo=None).isoformat(sep=" ")
+
+        def wait_update(self, deadline: float) -> bool:
+            self.waits += 1
+            ref = self._refs["KQ.m@DCE.i"]
+            ref.datetime = (
+                (self._now + timedelta(milliseconds=500 * self.waits))
+                .astimezone(_SHANGHAI)
+                .replace(tzinfo=None)
+                .isoformat(sep=" ")
+            )
+            ref.last_price += Decimal("0.5")
+            ref.bid_price1 = ref.last_price
+            ref.ask_price1 = ref.last_price + Decimal("0.5")
+            return True
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _CaptureDatetime)
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.time.sleep", advance)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    api = _FutureTickApi()
+    result = capture_tq_quote_windows(
+        ("KQ.m@DCE.i",),
+        registry=build_tq_instrument_registry((candidate,)),
+        grants=(grant,),
+        rules={"DCE.I2701": rule},
+        root=tmp_path,
+        account="acct",
+        password="".join(("p", "w")),
+        api_factory=lambda _account, _password: api,
+    )
+    observations = tuple(item.observation for item in result.windows[0].datasets)
+    assert len(observations) == 3
+    assert len(sleeps) == 2
+    assert all(item.available_time.value >= item.event_time.value for item in observations)
+    assert result.windows[0].certified.manifest.quality.level is DataQualityLevel.Q4_EXECUTION
+    assert api.closed
+
+
+def test_capture_rejects_large_future_timestamp_after_first_sample(tmp_path, monkeypatch) -> None:
+    class _CaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return (_AT + timedelta(milliseconds=100)).astimezone(tz or UTC)
+
+    class _LargeFutureApi(_StreamingQuoteApi):
+        def __init__(self) -> None:
+            super().__init__()
+            self._now = _AT
+            self._refs["KQ.m@DCE.i"].datetime = self._stamp(0)
+
+        def wait_update(self, deadline: float) -> bool:
+            self.waits += 1
+            self._refs["KQ.m@DCE.i"].datetime = self._stamp(2)
+            return True
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _CaptureDatetime)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    api = _LargeFutureApi()
+    with pytest.raises(TqQuoteError, match="future-dated or stale"):
+        capture_tq_quote_windows(
+            ("KQ.m@DCE.i",),
+            registry=build_tq_instrument_registry((candidate,)),
+            grants=(grant,),
+            rules={"DCE.I2701": rule},
+            root=tmp_path,
+            account="acct",
+            password="".join(("p", "w")),
+            api_factory=lambda _account, _password: api,
+        )
+    assert api.closed
+    assert not (tmp_path / "manifests").exists()
+
+
+def test_capture_never_admits_initial_large_future_quote_after_clock_catches_up(tmp_path, monkeypatch) -> None:
+    clock_now = _AT
+
+    class _CaptureDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock_now.astimezone(tz or UTC)
+
+    class _CachedFutureApi(_StreamingQuoteApi):
+        def __init__(self) -> None:
+            super().__init__()
+            self._refs["KQ.m@DCE.i"].datetime = (
+                (_AT + timedelta(seconds=2)).astimezone(_SHANGHAI).replace(tzinfo=None).isoformat(sep=" ")
+            )
+
+        def wait_update(self, deadline: float) -> bool:
+            nonlocal clock_now
+            self.waits += 1
+            clock_now = _AT + timedelta(seconds=2, milliseconds=10)
+            return self.waits == 1
+
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_quote_capture.datetime", _CaptureDatetime)
+    _, grant, rule = _fixture()
+    candidate = TqContractMetadataCandidate(
+        "KQ.m@DCE.i",
+        "DCE.i2701",
+        _AT - timedelta(milliseconds=100),
+        _AT,
+        Decimal("0.5"),
+        1,
+        100,
+        Decimal("650"),
+        Decimal("750"),
+        1,
+        _AT + timedelta(days=120),
+        (("day", "09:00:00", "15:00:00"),),
+    )
+    api = _CachedFutureApi()
+    with pytest.raises(TqQuoteError, match="timed out before minimum samples"):
+        capture_tq_quote_windows(
+            ("KQ.m@DCE.i",),
+            registry=build_tq_instrument_registry((candidate,)),
+            grants=(grant,),
+            rules={"DCE.I2701": rule},
+            root=tmp_path,
+            account="acct",
+            password="".join(("p", "w")),
+            api_factory=lambda _account, _password: api,
+        )
+    assert api.waits == 2
+    assert api.closed
+    assert not (tmp_path / "manifests").exists()
 
 
 def test_capture_rejects_missing_rights_before_opening_tqsdk(tmp_path) -> None:

@@ -10,17 +10,21 @@ execution authority.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 import time
 from collections.abc import Callable, Mapping
+from zoneinfo import ZoneInfo
 
 from futures_agent_os.reference_market_data import (
     ContractRuleVersion,
+    DynamicPriceLimitContext,
     InstrumentRegistry,
     SnapshotPurpose,
 )
-from futures_agent_os.shared_kernel import Failure, RecordedAt
+from futures_agent_os.reference_market_data.dynamic_price_limits import DailyQuoteLineage
+from futures_agent_os.shared_kernel import Failure, RecordedAt, canonical_json_text
 
 from .tqsdk_pit_dataset import TqQuoteDataset, store_tq_quote_dataset
 from .tqsdk_quote_quality import TqCertifiedQuoteWindow, certify_tq_quote_window
@@ -29,6 +33,7 @@ from .tqsdk_quotes import (
     TqQuoteFact,
     _MAIN,
     _QuoteApi,
+    _QuoteRef,
     _credentials,
     _identity,
     _quote_payload,
@@ -40,6 +45,10 @@ from .tqsdk_quotes import (
 from .tqsdk_use_admission import TqAdmittedQuote, TqSourceUseGrant, TqUse, admit_tq_quote
 
 
+_SHANGHAI = ZoneInfo("Asia/Shanghai")
+_MAX_FUTURE_SOURCE_SKEW_SECONDS = 1.0
+
+
 @dataclass(frozen=True, slots=True)
 class CapturedTqQuoteWindow:
     """One immutable, actual-contract-bound window per requested symbol."""
@@ -48,6 +57,7 @@ class CapturedTqQuoteWindow:
     actual_contract: str
     datasets: tuple[TqQuoteDataset, ...]
     certified: TqCertifiedQuoteWindow
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None
 
     @property
     def sample_count(self) -> int:
@@ -62,6 +72,12 @@ class CapturedTqQuoteWindow:
             "manifest_id": str(self.certified.manifest.dataset_id),
             "manifest_sha256": self.certified.manifest.content_hash,
         }
+
+
+@dataclass(frozen=True, slots=True)
+class DatedRuleSelection:
+    rule: ContractRuleVersion
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +113,9 @@ def capture_tq_quote_windows(
     account: str | None = None,
     password: str | None = None,
     api_factory: Callable[[str, str], _QuoteApi] = _sdk_api,
+    on_poll: Callable[[], None] | None = None,
+    rule_resolver: Callable[[TqQuoteFact], ContractRuleVersion | DatedRuleSelection] | None = None,
+    require_exact_quote_limits: bool = False,
 ) -> TqQuoteCaptureResult:
     """Capture bounded windows, write Q2 lineage, and certify their Q4 quality.
 
@@ -146,21 +165,83 @@ def capture_tq_quote_windows(
 
     try:
         references = {symbol: api.get_quote(symbol) for symbol in symbols}
+        exact_references: dict[str, tuple[str, _QuoteRef]] = {}
         deadline = time.monotonic() + duration_seconds
         samples: dict[str, list[TqQuoteFact]] = {symbol: [] for symbol in symbols}
         latest: dict[str, TqQuoteFact] = {}
+        rejected_future_source_times: dict[str, datetime] = {}
         accepted_updates = 0
         while True:
             acquired_at = datetime.now(UTC)
             for symbol, reference in references.items():
                 if not reference.datetime or (_MAIN.fullmatch(symbol) and not reference.underlying_symbol):
                     continue
-                fact = normalize_tq_quote(
-                    symbol,
-                    _quote_payload(reference),
-                    acquired_at=acquired_at,
-                    max_age_seconds=max_age_seconds,
-                )
+                quote_reference = reference
+                if require_exact_quote_limits:
+                    actual_contract = reference.underlying_symbol if _MAIN.fullmatch(symbol) else symbol
+                    if not actual_contract:
+                        continue
+                    previous_exact = exact_references.get(symbol)
+                    if previous_exact is not None and previous_exact[0] != actual_contract:
+                        raise TqQuoteError("actual contract changed during exact-limit capture")
+                    if previous_exact is None:
+                        previous_exact = (actual_contract, api.get_quote(actual_contract))
+                        exact_references[symbol] = previous_exact
+                    quote_reference = previous_exact[1]
+                    if not quote_reference.datetime:
+                        continue
+                    direct_identity = getattr(quote_reference, "instrument_id", None)
+                    if direct_identity is not None and direct_identity != actual_contract:
+                        raise TqQuoteError("exact quote identity differs from subscribed actual contract")
+                payload = _quote_payload(quote_reference, include_daily_limits=require_exact_quote_limits)
+                if require_exact_quote_limits:
+                    payload["underlying_symbol"] = actual_contract
+                try:
+                    fact = normalize_tq_quote(
+                        symbol,
+                        payload,
+                        acquired_at=acquired_at,
+                        max_age_seconds=max_age_seconds,
+                        require_daily_limits=require_exact_quote_limits,
+                    )
+                except TqQuoteError as error:
+                    if str(error) == "quote is future-dated or stale":
+                        source_time = datetime.fromisoformat(str(payload["datetime"]))
+                        if source_time.tzinfo is None:
+                            source_time = source_time.replace(tzinfo=_SHANGHAI)
+                        source_time = source_time.astimezone(UTC)
+                        future_seconds = (source_time - acquired_at).total_seconds()
+                        rejected_at = rejected_future_source_times.get(symbol)
+                        if rejected_at is not None and source_time <= rejected_at:
+                            continue
+                        if 0 < future_seconds <= _MAX_FUTURE_SOURCE_SKEW_SECONDS:
+                            # TqSdk may publish a half-second exchange timestamp
+                            # before the local clock reaches it. Keep the received
+                            # payload, but admit it only after wall time catches up.
+                            wait_seconds = future_seconds + 0.01
+                            if time.monotonic() + wait_seconds >= deadline:
+                                raise TqQuoteError("TqSdk quote capture timed out before minimum samples") from None
+                            time.sleep(wait_seconds)
+                            fact = normalize_tq_quote(
+                                symbol,
+                                payload,
+                                acquired_at=datetime.now(UTC),
+                                max_age_seconds=max_age_seconds,
+                                require_daily_limits=require_exact_quote_limits,
+                            )
+                        elif not samples[symbol]:
+                            if future_seconds > _MAX_FUTURE_SOURCE_SKEW_SECONDS:
+                                # Never admit this already-received future quote
+                                # merely because wall time catches up later.
+                                rejected_future_source_times[symbol] = source_time
+                            continue
+                        else:
+                            raise
+                    else:
+                        raise
+                rejected_at = rejected_future_source_times.get(symbol)
+                if rejected_at is not None and fact.source_time <= rejected_at:
+                    continue
                 previous = latest.get(symbol)
                 if previous is not None:
                     if fact.actual_contract != previous.actual_contract:
@@ -176,13 +257,20 @@ def capture_tq_quote_windows(
                 if len(samples[symbol]) < max_samples:
                     samples[symbol].append(fact)
             if all(len(items) >= min_samples for items in samples.values()):
+                if on_poll is not None:
+                    on_poll()
                 break
             remaining = deadline - time.monotonic()
-            if remaining <= 0 or not api.wait_update(deadline=time.time() + remaining):
+            if remaining <= 0:
                 raise TqQuoteError("TqSdk quote capture timed out before minimum samples")
+            if on_poll is not None:
+                on_poll()
+            if not api.wait_update(deadline=time.time() + min(remaining, 1.0 if on_poll is not None else remaining)):
+                if on_poll is None or time.monotonic() >= deadline:
+                    raise TqQuoteError("TqSdk quote capture timed out before minimum samples")
         # Validate/admit every fact before the first write, so a bad late sample
         # cannot create a partially accepted quote window.
-        admitted_by_symbol: dict[str, list[tuple[TqAdmittedQuote, ContractRuleVersion]]] = {
+        admitted_by_symbol: dict[str, list[tuple[TqAdmittedQuote, DatedRuleSelection]]] = {
             symbol: [] for symbol in symbols
         }
         for symbol in symbols:
@@ -208,12 +296,20 @@ def capture_tq_quote_windows(
                 )
                 if isinstance(admitted, Failure):
                     raise TqQuoteError(f"quote admission failed: {admitted.message or admitted.reason_code.value}")
-                rule = rules.get(fact.actual_contract.upper())
-                if rule is None:
+                selected = rule_resolver(fact) if rule_resolver is not None else rules.get(fact.actual_contract.upper())
+                if selected is None:
                     raise TqQuoteError("capture requires a complete rule for every actual contract")
+                selection = selected if isinstance(selected, DatedRuleSelection) else DatedRuleSelection(selected)
+                rule = selection.rule
                 if rule.instrument != admitted.instrument:
                     raise TqQuoteError("quote rule does not bind the admitted actual contract")
-                admitted_by_symbol[symbol].append((admitted, rule))
+                if require_exact_quote_limits and (
+                    fact.lower_limit is None or fact.upper_limit is None or fact.price_tick is None
+                ):
+                    raise TqQuoteError("exact-contract quote lacks same-batch daily limits")
+                if admitted_by_symbol[symbol] and admitted_by_symbol[symbol][-1][1] != selection:
+                    raise TqQuoteError("contract rule changed during capture")
+                admitted_by_symbol[symbol].append((admitted, selection))
         captured: list[CapturedTqQuoteWindow] = []
         for symbol in symbols:
             datasets = tuple(
@@ -226,15 +322,34 @@ def capture_tq_quote_windows(
                         in item.varieties
                         and TqUse.LOCAL_RAW_RETENTION in item.allowed_uses
                     ),
-                    rule=rule,
+                    rule=selection.rule,
                     root=root,
                     ingested_at=RecordedAt.from_datetime(admitted.fact.acquired_at),
                 )
-                for admitted, rule in admitted_by_symbol[symbol]
+                for admitted, selection in admitted_by_symbol[symbol]
             )
             as_of = RecordedAt.from_datetime(datasets[-1].observation.ingested_at.value)
             certified = certify_tq_quote_window(datasets, root=root, as_of=as_of)
-            captured.append(CapturedTqQuoteWindow(symbol, datasets[-1].observation.reference_id, datasets, certified))
+            context = admitted_by_symbol[symbol][-1][1].dynamic_price_limit_context
+            if context is not None:
+                context = replace(
+                    context,
+                    quote_lineage=DailyQuoteLineage(
+                        datasets[0].raw_manifest,
+                        datasets[0].normalized_manifest,
+                        canonical_json_text(admitted_by_symbol[symbol][0][0].fact.to_dict()),
+                        datasets[0].observation.reference_id,
+                    ),
+                )
+            captured.append(
+                CapturedTqQuoteWindow(
+                    symbol,
+                    datasets[-1].observation.reference_id,
+                    datasets,
+                    certified,
+                    context,
+                )
+            )
         return TqQuoteCaptureResult(tuple(captured), accepted_updates)
     except TqQuoteError:
         raise

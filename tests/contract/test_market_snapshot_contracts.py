@@ -12,7 +12,16 @@ from futures_agent_os.adapters.tqsdk_quote_quality import (
     assemble_tq_market_snapshot,
 )
 from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
-from futures_agent_os.adapters.tqsdk_owner_gate import owner_materialize_trade_plan
+from futures_agent_os.adapters.tqsdk_owner_gate import (
+    GROK_SIM_STRATEGY_VERSION,
+    OwnerPlanPolicy,
+    owner_materialize_trade_plan,
+)
+from futures_agent_os.agent_orchestration.strategy_agent import (
+    ProtectionIntent as AgentProtectionIntent,
+    StrategyAgentResult,
+    TradePlanDraft,
+)
 from futures_agent_os.adapters.tqsdk_simulation import (
     review_simulation_episode,
     run_tq_simulation_cycle,
@@ -489,6 +498,45 @@ def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
     )
     assert rejected.status == "RISK_REJECTED"
     assert rejected.order is None
+
+
+def test_bot_direction_draft_requires_approved_owner_policy() -> None:
+    market = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    evidence = snapshot_artifact_ref(market)
+    draft = TradePlanDraft(
+        instrument=market.rule_resolution.rule.instrument.reference_id,
+        direction="SHORT",
+        thesis="Bot short thesis",
+        invalidation="Thesis invalidated",
+        evidence=(str(evidence.artifact_id),),
+        target_risk="100",
+        entry_intent="Open at owner-computed side quote",
+        exit_intent="Protected exit",
+        protection_intent=AgentProtectionIntent("Owner stop", "100"),
+        target_exposure=Decimal("1"),
+    )
+    result = StrategyAgentResult(None, draft, (evidence,), market.as_of, at(15))
+    account = EntityId.new("simulation_account")
+    with pytest.raises(ValueError, match="code-approved simulation strategy version"):
+        owner_materialize_trade_plan(result, market, account_id=account, now=market.as_of)
+    with pytest.raises(ValueError, match="code-approved simulation strategy version"):
+        owner_materialize_trade_plan(
+            result,
+            market,
+            account_id=account,
+            now=market.as_of,
+            policy=OwnerPlanPolicy(strategy_ref="unreviewed-v2"),
+        )
+    owner = owner_materialize_trade_plan(
+        result,
+        market,
+        account_id=account,
+        now=market.as_of,
+        policy=OwnerPlanPolicy(strategy_ref=GROK_SIM_STRATEGY_VERSION),
+    )
+    assert owner.plan is not None
+    assert owner.plan.direction.value == "SHORT"
+    assert owner.plan.strategy_ref == GROK_SIM_STRATEGY_VERSION
 
 
 def test_tq_simulation_cycle_wires_agent_owner_simulation_and_review() -> None:

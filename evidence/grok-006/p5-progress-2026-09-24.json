@@ -1,0 +1,97 @@
+{
+  "task_id": "GROK-006",
+  "date": "2026-09-24",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "PARTIAL_PROGRESS_NOT_ACCEPTANCE",
+  "code_version": {
+    "head_short_sha": "51741fc1",
+    "working_tree": "dirty; P5 files include untracked migrations, scripts, domain modules and tests",
+    "commit_claim": "HEAD does not contain the untracked or modified P5 work; no P5 commit is claimed",
+    "read_commands": ["git rev-parse HEAD", "git status --short", "git diff --check"]
+  },
+  "models": {
+    "early_p5_work": "GPT-5.6 series before the user's 2026-09-23 model override; exact profile and effort not recorded here",
+    "integrity_and_positive_path_implementation": "GPT-6 Sol/xhigh",
+    "independent_review": "GPT-6 Sol/high, reported by coordinator; exact reviewer command not recorded",
+    "subsequent_development_policy": "GPT-6 Sol or GPT-6 Luna only",
+    "capture_worker_variant_and_effort": "NOT_EXPOSED"
+  },
+  "implemented_scope": [
+    "TradeEpisode and system/Bot/user source facts remain separately attributed; incomplete source chains cannot become complete reviews",
+    "LessonCandidate and historical experiment links remain research-only and cannot activate lessons or strategies",
+    "Persisted and assessed experiment artifacts verify outer digest, all four typed MVP-R-003 contracts, exact unique five-tool suite, metric units and ratio domains",
+    "Deterministic replay emits an explicitly named OOS daily-close proxy drawdown metric from chronological sealed test bars and configured signal cost; PASS currently supports FOLLOW direction only",
+    "Migration 0019 registers an experiment-bound research baseline with REGISTERED_RESEARCH_ONLY state and activation_allowed=false; PROPOSE_VERSION requires a reproducible PASS tied to that exact registered baseline"
+  ],
+  "verification": {
+    "make_check": {
+      "command": "make check",
+      "result": "PASS",
+      "details": "uv lock, Ruff format/lint, mypy 194 source files, secret scan, schema 2, unit 1, property 20, contract 1119, health ok"
+    },
+    "earlier_integrity_fix": {
+      "result": "14 targeted contract tests passed before the positive-path extension",
+      "source": "GPT-6 Sol/xhigh implementation report"
+    },
+    "independent_p5_review": {
+      "model": "GPT-6 Sol/high",
+      "result": "ACCEPTED; 27 tests passed on fresh isolated PostgreSQL",
+      "command": "NOT_RECORDED",
+      "source": "coordinator report of independent reviewer"
+    },
+    "independent_capture_review": {
+      "result": "32 tests passed on fresh isolated PostgreSQL",
+      "command": "NOT_RECORDED",
+      "source": "coordinator report of capture reviewer",
+      "worker_variant_and_effort": "NOT_EXPOSED"
+    }
+  },
+  "offline_research": {
+    "artifact": "evidence/grok-006/official-shfe-experiment-2026-09-23.json",
+    "content_sha256_prefix": "10da7cce",
+    "recorded_at": "2026-09-24T03:26:33.419132+00:00",
+    "instrument": "SHFE.AG.DOMINANT_OI",
+    "five_tool_statuses": "all SUCCESS",
+    "oos_daily_close_proxy_max_drawdown_ratio": "0.12072496",
+    "verdict": "REJECT",
+    "baseline_state": "REGISTERED_RESEARCH_ONLY",
+    "activation_allowed": false,
+    "field_acceptance": false
+  },
+  "isolated_market_probe": {
+    "observed_at": "2026-09-24 about 11:17 CST",
+    "instrument": "SHFE.AG",
+    "quality": "Q4_EXECUTION",
+    "consecutive_samples": 3,
+    "scope": "EPHEMERAL_PROBE_ONLY",
+    "durable_capture_log": "NONE; temporary directory automatically deleted",
+    "source": "coordinator report",
+    "production_field_acceptance": false
+  },
+  "production_read_only": {
+    "observed_at": "2026-09-24 about 11:33 CST",
+    "database": "fao_grok_simulation on local PostgreSQL socket",
+    "commands": [
+      "FAO_DATABASE_URL=<local simulation URL> uv run futures-agent-os operator status",
+      "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -t -c 'SELECT version_num FROM alembic_version; SELECT count(*) FROM fao.grok_simulation_account; SELECT count(*) FROM fao.grok_simulation_order; SELECT count(*) FROM fao.grok_simulation_fill;'",
+      "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -t -c 'SELECT experiment_sha256, state, activation_allowed FROM fao.grok_learning_strategy_baseline ORDER BY registered_at DESC LIMIT 3;'"
+    ],
+    "alembic_revision": "0019_grok_006_research_baseline",
+    "accounts": 1,
+    "orders": 0,
+    "fills": 0,
+    "service_status": "RECOVERING",
+    "service_heartbeat_stale": false,
+    "last_quote_at": "2026-09-23T13:04:30.604089+00:00",
+    "fresh_snapshot_after_restart": false,
+    "baseline_experiment_sha256_prefix": "10da7cce",
+    "baseline_state": "REGISTERED_RESEARCH_ONLY",
+    "baseline_activation_allowed": false
+  },
+  "acceptance_outstanding": [
+    "Real Grok Bot submits a review of a simulated trade closed by genuine later production market data",
+    "Production service obtains and processes a fresh Q4 snapshot after restart",
+    "Final GROK-006 P5 acceptance is proven by reproducible field Evidence"
+  ],
+  "next_task": "Continue GROK-006 P5; GROK-007 P6 remains NOT_STARTED"
+}

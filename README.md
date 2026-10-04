@@ -2,7 +2,7 @@
 
 一个完全独立的期货智能研究与模拟交易绿地项目。系统目标是让受约束的 Agent 自主发现机会、研究、模拟交易、盯盘与复盘；交易真值和风险许可始终由确定性内核掌握。
 
-当前阶段：本地研究与模拟交易系统；V0–V5 Exit 均已通过，MVP Closure 为 `MVP_ACCEPTED`。本地合成模拟和复盘可以立即运行，非 AG/CU 的真实行情驱动模拟按品种经过授权、规则、日历和 Q3/Q4 质量门禁后启用。Paper/L5 和真实交易不在系统范围内。
+当前阶段：本地研究与模拟交易系统；V0–V5 Exit 均已通过，MVP Closure 为 `MVP_ACCEPTED`。本地合成模拟和复盘可以立即运行，真实行情驱动模拟按品种经过授权、规则、日历和 Q3/Q4 质量门禁后启用。Grok Bot 已通过 operator 接口接入固定模拟账户，并完成真实 `NO_TRADE` 判断；生产账户尚无开平仓成交及其复盘，动态每日限价仍待部署和现场验收。进度以 [`Roadmap`](docs/ROADMAP.md) 与 [`实施文档`](docs/GROK-BOT-INTEGRATION-PLAN.md) 为准。Paper/L5 和真实交易不在系统范围内。
 
 ## 本地开始
 
@@ -46,7 +46,7 @@ uv run python scripts/run_live_tq_simulation.py \
   --root .runtime/tq-data
 ```
 
-该命令依次执行真实行情 Q2/Q4 留存、MarketSnapshot 组装、Agent 提案、owner 风控、本地模拟成交、保护退出、结算和复盘；输出始终为 `execution_authority=false`。
+该命令依次执行真实行情 Q2/Q4 留存、MarketSnapshot 组装、Agent 提案、owner 风控、本地模拟成交、保护退出、结算和复盘；输出始终为 `execution_authority=false`。这是一次性组件集成演示：每次运行新建账户，退出行情条由脚本根据同次报价及涨跌停构造，交易与复盘部分保存在内存。演示成交和盈亏不能作为连续模拟业绩或 Grok Bot 已接入的证据。
 
 `research` 默认生成绑定当前 manifest 的研究运行计划；增加 `--execute` 才调用配置的研究模型。该入口不产生 Order、Fill、Position 或账本副作用。
 

@@ -1,14 +1,20 @@
 """Local command-line entry point."""
 
 import argparse
+import contextlib
+import io
 import json
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
 
 from futures_agent_os.decision import (
     ApprovalAction,
@@ -38,15 +44,94 @@ from futures_agent_os.adapters.tqsdk_readiness import (
     load_tq_source_use_grants,
 )
 from futures_agent_os.adapters.tqsdk_reference_gate import check_tq_reference_release
-from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry
+from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry, single_rule_capture_map
 from futures_agent_os.adapters.tqsdk_use_admission import TqUse
 from futures_agent_os.shared_kernel import ShanghaiTimestamp
+from futures_agent_os.adapters.grok_operator import OperatorError, OperatorPort, PROTOCOL_VERSION
+from futures_agent_os.adapters.grok_service_control import (
+    CONTROL_LOCK_KEY,
+    LaunchdServiceControl,
+    ServiceControlError,
+    clear_stop,
+    request_stop,
+    stop_acknowledged,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="futures-agent-os")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("health", help="print the local health contract")
+    operator = subcommands.add_parser("operator", help="versioned local simulation operator API")
+    operator.add_argument("--database-url", default=os.environ.get("FAO_DATABASE_URL"), help="PostgreSQL URL")
+    operator_actions = operator.add_subparsers(dest="operator_action", required=True)
+    operator_actions.add_parser("status", help="service, account, and pending task status")
+    account = operator_actions.add_parser("account", help="fixed simulation account")
+    account_actions = account.add_subparsers(dest="account_action", required=True)
+    for name in ("init", "status", "positions"):
+        item = account_actions.add_parser(name)
+        if name == "init":
+            item.add_argument("--request-id", required=True)
+            item.add_argument("--input", default="-", help="JSON file or - for stdin")
+    for name in ("pause", "resume"):
+        item = operator_actions.add_parser(name, help=f"queue {name} intent")
+        item.add_argument("--request-id", required=True)
+        item.add_argument("--input", default="-", help="JSON file or - for stdin")
+    market = operator_actions.add_parser("market", help="certified market context")
+    market.add_subparsers(dest="market_action", required=True).add_parser("context")
+    proposal = operator_actions.add_parser("proposal", help="proposal context or submit")
+    proposal_actions = proposal.add_subparsers(dest="proposal_action", required=True)
+    proposal_context = proposal_actions.add_parser("context")
+    proposal_context.add_argument("--instrument", default=None, help="exact listed contract from claimed work payload")
+    proposal_submit = proposal_actions.add_parser("submit")
+    proposal_submit.add_argument("--request-id", required=True)
+    proposal_submit.add_argument("--input", required=True, help="JSON file or - for stdin")
+    tasks = operator_actions.add_parser("tasks", help="durable command results and Bot work claims")
+    task_actions = tasks.add_subparsers(dest="tasks_action", required=True)
+    tasks_action = task_actions.add_parser("status")
+    tasks_action.add_argument("--task-id", required=True)
+    for name in ("claim", "complete", "fail"):
+        item = task_actions.add_parser(name)
+        item.add_argument("--request-id", required=True)
+        item.add_argument("--input", required=name != "claim", default="-", help="JSON file or - for stdin")
+    review = operator_actions.add_parser("review", help="fill reviews")
+    review_actions = review.add_subparsers(dest="review_action", required=True)
+    review_actions.add_parser("pending")
+    review_context = review_actions.add_parser("context")
+    review_context.add_argument("--fill-id", required=True)
+    review_submit = review_actions.add_parser("submit")
+    review_submit.add_argument("--request-id", required=True)
+    review_submit.add_argument("--input", required=True, help="JSON file or - for stdin")
+    lessons = operator_actions.add_parser("lessons", help="query research-only lesson candidates")
+    lessons_actions = lessons.add_subparsers(dest="lessons_action", required=True)
+    lessons_query = lessons_actions.add_parser("query")
+    lessons_query.add_argument("--instrument", default=None)
+    for name in ("validate", "propose-upgrade"):
+        item = lessons_actions.add_parser(name)
+        item.add_argument("--request-id", required=True)
+        item.add_argument("--input", required=True, help="JSON file or - for stdin")
+    feedback = operator_actions.add_parser("feedback", help="record sourced user feedback")
+    feedback_actions = feedback.add_subparsers(dest="feedback_action", required=True)
+    feedback_submit = feedback_actions.add_parser("submit")
+    feedback_submit.add_argument("--request-id", required=True)
+    feedback_submit.add_argument("--input", required=True, help="JSON file or - for stdin")
+    report = operator_actions.add_parser("report", help="frozen daily and weekly reports from owned facts")
+    report_actions = report.add_subparsers(dest="report_action", required=True)
+    report_daily = report_actions.add_parser("daily")
+    report_daily.add_argument("--trading-date", default=None, help="YYYY-MM-DD; default is the latest report")
+    report_daily.add_argument("--preview", action="store_true", help="unfrozen view since the latest cutoff")
+    report_weekly = report_actions.add_parser("weekly", help="frozen Saturday 10:00 strategy comparison")
+    report_weekly.add_argument("--week-ending", default=None, help="Saturday YYYY-MM-DD; default is the latest")
+    routine = operator_actions.add_parser("routine", help="scheduled Bot routine next action and check-in")
+    routine_actions = routine.add_subparsers(dest="routine_action", required=True)
+    routine_actions.add_parser("next")
+    routine_checkin = routine_actions.add_parser("checkin")
+    routine_checkin.add_argument("--request-id", required=True)
+    routine_checkin.add_argument("--input", required=True, help="JSON file or - for stdin")
+    service = operator_actions.add_parser("service", help="launchd control of the dedicated simulation service")
+    service_actions = service.add_subparsers(dest="service_action", required=True)
+    for name in ("status", "start", "stop", "restart"):
+        service_actions.add_parser(name)
     trial = subcommands.add_parser("trial", help="run a complete local simulation-only trial")
     trial.add_argument("--at", default=None, help="UTC ISO-8601 timestamp for a repeatable run")
     trial.add_argument(
@@ -428,7 +513,30 @@ def _export_shadow_report(args: argparse.Namespace, payload: dict[str, Any]) -> 
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] == "operator" and not any(item in ("-h", "--help") for item in raw_argv):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            try:
+                args = build_parser().parse_args(raw_argv)
+            except SystemExit:
+                request_id = None
+                if "--request-id" in raw_argv:
+                    position = raw_argv.index("--request-id") + 1
+                    request_id = raw_argv[position] if position < len(raw_argv) else None
+                response = {
+                    "protocol_version": PROTOCOL_VERSION,
+                    "request_id": request_id,
+                    "status": "FAILED",
+                    "result": {"message": errors.getvalue().strip().splitlines()[-1]},
+                    "error_code": "INVALID_ARGUMENTS",
+                }
+                print(json.dumps(response, ensure_ascii=False, sort_keys=True))
+                return 2
+    else:
+        args = build_parser().parse_args(raw_argv)
+    if args.command == "operator":
+        return _operator_command(args)
     if args.command == "health":
         print(json.dumps(get_health_status().as_dict(), ensure_ascii=False, sort_keys=True))
         return 0
@@ -543,7 +651,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     instrument_registry=registry,
                     as_of=reference_as_of,
                 )
-                rules = {rule.instrument.reference_id: rule for rule in rule_registry.rules}
+                rules = single_rule_capture_map(rule_registry)
                 captured = capture_tq_quote_windows(
                     tuple(args.symbols),
                     registry=registry,
@@ -702,3 +810,206 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "manual-test":
         return _manual_command(args)
     return 2
+
+
+def _service_control() -> LaunchdServiceControl:
+    return LaunchdServiceControl()
+
+
+def _service_response(action: str, database_url: str, guard: dict[str, Any]) -> dict[str, Any]:
+    control = _service_control()
+    port = OperatorPort()
+
+    def envelope(status: str, result: dict[str, Any], code: str | None) -> dict[str, Any]:
+        return {
+            "protocol_version": PROTOCOL_VERSION,
+            "request_id": None,
+            "status": status,
+            "result": {**result, "execution_authority": False},
+            "error_code": code,
+        }
+
+    try:
+        if action == "status":
+            try:
+                control.require_same_database(database_url)
+                bound = True
+            except ServiceControlError:
+                bound = False
+            return envelope(
+                "OK",
+                {
+                    "launchd": control.status(),
+                    "bound_to_this_database": bound,
+                    "database_service": guard["database_service"],
+                    "facts": guard["facts"],
+                },
+                None,
+            )
+        control.require_same_database(database_url)
+        engine = create_engine(database_url, pool_pre_ping=True)
+        try:
+            # Session lock serializes competing local control commands; the
+            # durable control row separately fences owner risk transactions.
+            with engine.connect() as connection:
+                connection.execute(text("SELECT pg_advisory_lock(:key)"), {"key": CONTROL_LOCK_KEY})
+                connection.commit()
+                try:
+                    if action == "stop":
+                        with connection.begin():
+                            connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                            guard, token = request_stop(connection)
+                        if token is None:
+                            return envelope("FAILED", {"guard": guard}, "SERVICE_STOP_UNSAFE")
+                        before = control.status()
+                        if before["running"]:
+                            deadline = time.monotonic() + 5
+                            while True:
+                                with connection.begin():
+                                    connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                                    acknowledged = stop_acknowledged(connection, token)
+                                if acknowledged:
+                                    break
+                                if time.monotonic() >= deadline:
+                                    return envelope("FAILED", {"guard": guard}, "SERVICE_STOP_UNACKNOWLEDGED")
+                                time.sleep(0.1)
+                        with connection.begin():
+                            connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                            connection.execute(
+                                text("SELECT stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
+                            )
+                            guard = port.service_guard(connection, "stop")
+                        if not guard["allowed"]:
+                            return envelope("FAILED", {"guard": guard}, "SERVICE_STOP_UNSAFE")
+                        result = control.stop()
+                        if result["after"]["loaded"]:
+                            return envelope("FAILED", {"launchd": result, "guard": guard}, "SERVICE_STOP_UNVERIFIED")
+                        return envelope("OK", {"launchd": result, "guard": guard}, None)
+                    with connection.begin():
+                        connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                        guard = port.service_guard(connection, action)
+                    if not guard["allowed"]:
+                        return envelope("FAILED", {"guard": guard}, f"SERVICE_{action.upper()}_UNSAFE")
+                    result = getattr(control, action)()
+                    if action == "start":
+                        if not result["after"]["running"]:
+                            return envelope("FAILED", {"launchd": result, "guard": guard}, "SERVICE_START_UNVERIFIED")
+                        with connection.begin():
+                            connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                            token = connection.execute(
+                                text("SELECT stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
+                            ).scalar_one_or_none()
+                            if token is not None:
+                                clear_stop(connection, token)
+                    return envelope("OK", {"launchd": result, "guard": guard}, None)
+                finally:
+                    connection.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": CONTROL_LOCK_KEY})
+        finally:
+            engine.dispose()
+    except ServiceControlError as exc:
+        code = "SERVICE_STOP_UNVERIFIED" if action == "stop" and exc.code == "SERVICE_STATE_UNKNOWN" else exc.code
+        return envelope("FAILED", {"message": str(exc), "guard": guard}, code)
+
+
+def _operator_command(args: argparse.Namespace) -> int:
+    """Only enqueue and read using restricted runtime grants; stdout is one JSON object."""
+    request_id = getattr(args, "request_id", None)
+    try:
+        if not args.database_url:
+            raise OperatorError("DATABASE_UNAVAILABLE", "FAO_DATABASE_URL or --database-url is required")
+        port = OperatorPort()
+        engine = create_engine(args.database_url, pool_pre_ping=True)
+        service_guard: dict[str, Any] | None = None
+        try:
+            with engine.begin() as connection:
+                connection.execute(text("SET LOCAL ROLE fao_runtime"))
+                action = args.operator_action
+                subaction = getattr(args, f"{action}_action", None)
+                if action == "service":
+                    service_guard = port.service_guard(connection, str(args.service_action))
+                    service_guard["database_service"] = port.status(connection)["result"]["service"]
+                    response = {}
+                elif action == "status":
+                    response = port.status(connection)
+                elif action == "report" and args.report_action == "weekly":
+                    response = port.weekly_report(connection, week_ending=args.week_ending)
+                elif action == "report":
+                    response = port.daily_report(connection, trading_date=args.trading_date, preview=args.preview)
+                elif action == "routine" and subaction == "next":
+                    response = port.routine(connection)
+                elif action == "account" and subaction in ("status", "positions"):
+                    response = port.account(connection)
+                    if subaction == "positions":
+                        response["result"] = {
+                            "account_id": response["result"]["account_id"],
+                            "positions": response["result"]["positions"],
+                        }
+                elif action == "tasks" and args.tasks_action == "status":
+                    response = port.task(connection, args.task_id)
+                elif action in ("market", "proposal") and subaction == "context":
+                    response = port.context(connection, instrument=args.instrument if action == "proposal" else None)
+                elif action == "review" and args.review_action in ("pending", "context"):
+                    response = port.reviews(connection, args.fill_id if args.review_action == "context" else None)
+                elif action == "lessons" and args.lessons_action == "query":
+                    response = port.lessons(connection, instrument=args.instrument)
+                else:
+                    command = (
+                        "account.init"
+                        if action == "account"
+                        else f"tasks.{args.tasks_action}"
+                        if action == "tasks"
+                        else "proposal.submit"
+                        if action == "proposal"
+                        else "review.submit"
+                        if action == "review"
+                        else "lesson.validate"
+                        if action == "lessons" and args.lessons_action == "validate"
+                        else "strategy.upgrade.propose"
+                        if action == "lessons" and args.lessons_action == "propose-upgrade"
+                        else "feedback.submit"
+                        if action == "feedback"
+                        else "routine.checkin"
+                        if action == "routine"
+                        else action
+                    )
+                    source = args.input
+                    raw = sys.stdin.read() if source == "-" else Path(source).read_text(encoding="utf-8")
+                    payload = json.loads(
+                        raw,
+                        parse_float=lambda _: (_ for _ in ()).throw(
+                            OperatorError("INVALID_INPUT", "JSON numbers with decimals must use strings")
+                        ),
+                    )
+                    response = port.submit(connection, command, args.request_id, payload)
+        finally:
+            engine.dispose()
+        if service_guard is not None:
+            response = _service_response(args.service_action, args.database_url, service_guard)
+        print(json.dumps(response, ensure_ascii=False, sort_keys=True))
+        return 0 if response["status"] not in ("FAILED",) else 1
+    except OperatorError as exc:
+        response = {
+            "protocol_version": PROTOCOL_VERSION,
+            "request_id": request_id,
+            "status": "FAILED",
+            "result": {"message": str(exc)},
+            "error_code": exc.code,
+        }
+    except (OSError, json.JSONDecodeError, UnicodeError) as exc:
+        response = {
+            "protocol_version": PROTOCOL_VERSION,
+            "request_id": request_id,
+            "status": "FAILED",
+            "result": {"message": type(exc).__name__},
+            "error_code": "INVALID_INPUT",
+        }
+    except SQLAlchemyError:
+        response = {
+            "protocol_version": PROTOCOL_VERSION,
+            "request_id": request_id,
+            "status": "FAILED",
+            "result": {},
+            "error_code": "DATABASE_UNAVAILABLE",
+        }
+    print(json.dumps(response, ensure_ascii=False, sort_keys=True))
+    return 1

@@ -1,0 +1,241 @@
+{
+  "task_id": "GROK-006",
+  "date": "2026-09-24",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "SYNTHETIC_REHEARSAL_NOT_FIELD_ACCEPTANCE",
+  "authorization": "User authorized on 2026-09-24 an explicitly marked synthetic simulated trade, only in a new isolated PostgreSQL database, to rehearse proposal -> later quote -> entry fill -> protective exit -> ledger -> TradeEpisode -> review work, and to prepare the real dedicated Bot to claim, read, submit and read back a review. Synthetic results must not enter the production database, must not count as live market field acceptance, and the Bot review must not be impersonated.",
+  "code_version": {
+    "head_short_sha": "51741fc",
+    "working_tree": "dirty; GROK-001 to GROK-006 files remain uncommitted; no commit is claimed",
+    "changed_for_this_step": [
+      "scripts/run_grok_synthetic_rehearsal.py (new)",
+      "scripts/run_grok_simulation_service.py (owner constitution extracted into owner_constitution(), values unchanged)",
+      "src/futures_agent_os/accounting_settlement/persistent_simulation.py (owner passes daily_drawdown to RiskEngine)",
+      "tests/integration/test_grok_002_simulation_postgresql.py (regression test)",
+      "docs/GROK-BOT-SETUP.md (synthetic rehearsal instruction)"
+    ],
+    "rehearsal_script_sha256_prefix_at_prepare": "331ab3f4",
+    "rehearsal_script_sha256_prefix_after_ruff_format": "b1955270",
+    "rehearsal_script_format_note": "ruff format only rewrapped one report() line after prepare; no behavior change"
+  },
+  "models": {
+    "implementation": "Cursor agent, Claude Opus 5.5; reasoning effort NOT_EXPOSED",
+    "policy_note": "The 2026-09-23 policy asks for GPT-6 Sol/Luna. This host offers no GPT-6 model; the user instructed on 2026-09-24 that this agent completes the work without insisting on model choice. GPT-5.6 was not used.",
+    "independent_review": "See independent_review below",
+    "bot_review": "Real dedicated Grok Bot; exact product model and reasoning effort NOT_EXPOSED",
+    "documentation_update": "GPT-6 Luna; reasoning effort medium"
+  },
+  "isolation": {
+    "database": "fao_grok_synthetic_rehearsal_20260924",
+    "created_with": "createdb -h /tmp -U qiu fao_grok_synthetic_rehearsal_20260924; FAO_DATABASE_URL=<rehearsal URL> uv run alembic upgrade head",
+    "alembic_revision": "0019_grok_006_research_baseline",
+    "database_comment_marker": "FAO SYNTHETIC REHEARSAL: synthetic fixtures only; not production, not live market evidence",
+    "guard": "Script accepts only database names matching fao_grok_synthetic_[a-z0-9_]{1,40}, refuses fao_grok_simulation, verifies current_database(), requires an empty migrated database for prepare and the marker for serve/report",
+    "guard_checks": [
+      "report against fao_grok_simulation: exit 1, refusing database 'fao_grok_simulation'",
+      "prepare against fao_grok006_test_20260923: exit 1, refusing non-synthetic name"
+    ],
+    "production_read_only_after_rehearsal": {
+      "observed_at": "2026-09-24T16:48+08:00",
+      "database": "fao_grok_simulation",
+      "accounts": 1,
+      "orders": 0,
+      "fills": 0,
+      "ledger": 0,
+      "lots": 0,
+      "synthetic_request_ids": 0,
+      "learning_episodes": 0,
+      "trade_reviews": 0,
+      "rehearsal_marker_present": false,
+      "service_status": "RECOVERING",
+      "service_started_at": "2026-09-24T11:30:05+08:00"
+    }
+  },
+  "synthetic_inputs": {
+    "market_source": "tests/contract/test_market_snapshot_contracts.py fixtures: provenance dataset://v1-004/synthetic, manifest source 'synthetic' / memory://v1-004, instrument SHFE.AG2606 'synthetic silver', multiplier 15, tick 1.0, per-lot fee 1.00",
+    "clock": "Controlled clock on 2026-08-24 UTC 13:59:59 to 14:00:07.5; not wall-clock market time",
+    "service_path": "Unchanged SimulationRuntime with injected SyntheticCapture and clock; OperatorPort under role fao_runtime for enqueue; OperatorProcessor with production owner_constitution(); PersistentSimulation owns order/fill/ledger",
+    "scripted_proposal": "request synthetic-rehearsal-open-1, thesis 'SYNTHETIC REHEARSAL scripted proposal (not a Bot judgment): quote imbalance'. The system labels operator-inbox proposals source_kind=BOT; in this rehearsal that label denotes the inbox channel, not a Bot judgment.",
+    "quote_sequence": [
+      {"as_of": "2026-08-24T14:00:00Z", "bid": "5999.0", "ask": "6001.0", "role": "context before proposal"},
+      {"as_of": "2026-08-24T14:00:02Z", "event": "2026-08-24T14:00:01Z", "bid": "5999.0", "ask": "6001.0", "role": "first quote after acceptance at 14:00:00.8Z; entry fill"},
+      {"as_of": "2026-08-24T14:00:07Z", "bid": "5999.0", "ask": "6001.0", "role": "built at the durable owner stop price 5999.0; protective exit"}
+    ]
+  },
+  "attempt_1": {
+    "result": "FAILED_BEFORE_ORDER",
+    "proposal_error": "INVALID_PROPOSAL: owner risk engine did not approve exact quantity",
+    "diagnosis": "Production owner constitution sets max_daily_drawdown=10000, but PersistentSimulation.accept_proposal called RiskEngine.decide without daily_drawdown, so every OPEN was rejected with DAILY_DRAWDOWN_UNAVAILABLE (plan qty 1, entry 6001.0, stop 5999.0, margin 0). Production has only seen NO_TRADE, so no production fact changed.",
+    "fix": "accept_proposal passes daily_drawdown=max(0, daily_start_equity - cash) after _roll_day, the same measure as the owner's existing daily loss check (realized cash basis; unrealized PnL of open lots is not included, matching existing semantics)",
+    "regression_test": "test_daily_drawdown_constitution_receives_owner_daily_loss: FAILED with the fix line removed, PASSED with it (fresh fao_grok006_rehearsal_test_20260924)",
+    "handling": "Attempt-1 database was synthetic and was dropped and recreated empty; output sha256 prefix f6e9b6f8 (not retained in repo)",
+    "production_service_note": "The running production launchd process started 11:30 CST with pre-fix code; the fix takes effect only after an operator-approved restart"
+  },
+  "rehearsal_result": {
+    "command": "uv run python scripts/run_grok_synthetic_rehearsal.py prepare --database-url 'postgresql+psycopg://qiu@/fao_grok_synthetic_rehearsal_20260924?host=/tmp'",
+    "exit_code": 0,
+    "artifact": "evidence/grok-006/synthetic-rehearsal-prepare-2026-09-24.json",
+    "artifact_note": "*sha256 fields removed for the secret scan; regenerate with the report action",
+    "account": {
+      "account_id": "simulation_account_00000000-0000-7c9a-a005-62f05f1deac2",
+      "initial_cash": "1000000",
+      "cash": "999968.00",
+      "realized_pnl": "-30.0",
+      "fees": "2.00"
+    },
+    "proposal": {
+      "request_id": "synthetic-rehearsal-open-1",
+      "task_id": "operator_task_00000000-0000-74c8-8015-bcad6d1766e8",
+      "decision": "TRADE",
+      "accepted_at": "2026-08-24T14:00:00.8Z",
+      "order_id": "order_00000000-0000-7f95-b8ae-5ad43f72bd3b"
+    },
+    "entry_fill": {"fill_id": "fill_00000000-0000-705e-a375-3f5abc9535ec", "direction": "LONG", "quantity": "1", "price": "6001.0", "fee": "1.00", "filled_at": "2026-08-24T14:00:02.5Z"},
+    "protective_exit_fill": {"fill_id": "fill_00000000-0000-7a4b-86a5-fb4d0b84257a", "order_source": "local-simulation:protection", "direction": "SHORT", "quantity": "1", "price": "5999.0", "fee": "1.00", "filled_at": "2026-08-24T14:00:07.5Z"},
+    "ledger": [{"entry_type": "FEE", "amount": "-1.00"}, {"entry_type": "FEE", "amount": "-1.00"}, {"entry_type": "REALIZED_PNL", "amount": "-30.0"}],
+    "cash_reconciliation": "1000000 - 30.0 - 2.00 = 999968.00",
+    "open_lots_after": 0,
+    "trade_episode": {
+      "episode_id": "trade_episode_00000000-0000-7c87-baa9-82768a52b640",
+      "ready": true,
+      "missing": [],
+      "stop_price": "5999.0",
+      "net_pnl": "-32.00",
+      "review_facts_total": 7,
+      "fact_sources": ["BOT/DECISION (scripted synthetic proposal via inbox)", "SYSTEM/DECISION", "SYSTEM/EXECUTION x2", "SYSTEM/ACCOUNTING x3"]
+    },
+    "review_work": {
+      "work_id": "agent_work_task_00000000-0000-7fe6-8a68-430891f50dd2",
+      "kind": "TRADE_REVIEW",
+      "status": "PENDING"
+    },
+    "operator_cli_read_back": "FAO_DATABASE_URL=<rehearsal URL> uv run futures-agent-os operator status -> pending_review_work=1, service STOPPED (expected after prepare); operator review pending -> episode ready with the 7 sourced facts"
+  },
+  "reproducibility": {
+    "method": "prepare on a second fresh fao_grok_synthetic_repro_20260924, then field-by-field comparison and drop",
+    "result": "All business values identical: prices, quantities, fees, realized/net PnL, cash, timestamps, counts, statuses and request IDs. Only identifiers derived from randomly generated fixture snapshot IDs differ (order, fill, episode, work and snapshot IDs)."
+  },
+  "integration_tests": {
+    "database": "fao_grok006_rehearsal_test_20260924 (fresh, migrated to 0019)",
+    "per_file_results": {
+      "test_grok_002_simulation_postgresql.py": "15 passed; 16 passed after the follow-up loss-then-reject test on fresh fao_grok006_drawdown_test_20260924 (dropped)",
+      "test_grok_003_runtime_postgresql.py": "7 passed",
+      "test_grok_004_operator_postgresql.py": "11 passed",
+      "test_grok_004_runtime_postgresql.py": "10 passed",
+      "test_grok_006_learning_postgresql.py": "8 passed",
+      "test_grok_006_experiment_postgresql.py": "2 passed"
+    }
+  },
+  "bot_rehearsal": {
+    "status": "COMPLETED_REAL_DEDICATED_BOT_SYNTHETIC_REVIEW",
+    "processor": "uv run python scripts/run_grok_synthetic_rehearsal.py serve --database-url <rehearsal URL> --duration-seconds 14400 --interval-seconds 2, started 2026-09-24T16:48:38+08:00",
+    "instruction": "docs/GROK-BOT-SETUP.md section 合成复盘演练",
+    "expected_request_ids": ["bot-synthetic-review-claim-1", "bot-synthetic-review-1"],
+    "completed_at": "2026-09-24T18:06+08:00",
+    "interaction": {
+      "actor": "Real dedicated Grok Bot (not this agent)",
+      "surface": "Dedicated Bot interaction UI/session",
+      "scope": "Synthetic rehearsal database only; the Bot was instructed to claim and review the ready synthetic TradeEpisode",
+      "claim": {
+        "command": "tasks.claim",
+        "request_id": "bot-synthetic-review-claim-1",
+        "task_id": "operator_task_00000000-0000-720f-a92a-96869e34f643",
+        "status": "COMPLETED"
+      },
+      "submission": {
+        "command": "review.submit",
+        "request_id": "bot-synthetic-review-1",
+        "task_id": "operator_task_00000000-0000-7ce0-be81-57eb257cbdc0",
+        "status": "COMPLETED",
+        "review_id": "trade_review_00000000-0000-7ce0-be81-57eb257cbdc0",
+        "episode_id": "trade_episode_00000000-0000-7c87-baa9-82768a52b640",
+        "fill_id": "fill_00000000-0000-7a4b-86a5-fb4d0b84257a",
+        "facts_modified": false,
+        "candidate_id": null
+      }
+    },
+    "read_only_readback": {
+      "database": "fao_grok_synthetic_rehearsal_20260924",
+      "trade_review": "present and linked to the target episode/fill",
+      "reflection": "present",
+      "immutable_review_facts": 7,
+      "review_interpretation": {
+        "acknowledges_scripted_open_and_quotes_were_not_bot_decisions": true,
+        "process_quality": "POOR",
+        "outcome_quality": "POOR",
+        "execution_quality": "GOOD",
+        "market_path_quality": "UNKNOWN",
+        "lesson_candidate_created": false
+      },
+      "account_cash": "999968.00",
+      "fills": 2,
+      "ledger_entries": 3,
+      "production_database": {
+        "database": "fao_grok_simulation",
+        "orders": 0,
+        "fills": 0,
+        "ledger_entries": 0
+      }
+    },
+    "observed_requests_and_readback_results": "The Bot interaction UI showed both requests as COMPLETED. Persisted command/task IDs and review/readback values above were observed in the isolated rehearsal database. No exact read-only CLI/SQL command transcript or UI screenshot was retained in the supplied field record.",
+    "rule": "Only records written by the real dedicated Bot through the operator CLI in the rehearsal database count. This Bot submission is a real Bot review of synthetic/scripted activity; it is not production field acceptance and does not turn the scripted OPEN or quotes into Bot decisions. This agent did not submit or alter the review."
+  },
+  "independent_review": {
+    "reviewer": "Separate Cursor subagent in an independent context, Claude Opus 5.5; reasoning effort NOT_EXPOSED; did not author the change",
+    "verdict": "ACCEPT_WITH_NOTES",
+    "commands": "Fresh fao_grok006_review_rehearsal_r1 and fao_grok_synthetic_review_r1 migrated to 0019; GROK integration files 15/7/11/10/8/2 passed; regression test failed with daily_drawdown monkeypatched out; guard refused production, non-matching and unmarked databases; prepare exit 0 with the same business facts; serve 3s ran; prepare on a populated database refused; both review databases dropped",
+    "findings": [
+      "MEDIUM operational: production service (started 11:30 CST) runs pre-fix code until an operator-approved restart",
+      "Fix semantics correct: amount basis matches the owner check, _roll_day refreshes row first, max(0) avoids RISK_NOT_COMPUTABLE on gains; unrealized PnL excluded consistently with the existing check",
+      "Owner ratio check (>= 1% of start equity) fires before the constitution limit (> 10000) at the default account size",
+      "Regression test covers the zero-drawdown acceptance path only; a loss-then-reject case is not yet tested",
+      "Rehearsal exit bid used banker's rounding; changed to ROUND_FLOOR after review so a long stop cannot round above the stop"
+    ],
+    "production_fact": "Production has 4 proposal.submit commands, all NO_TRADE or SNAPSHOT_UNAVAILABLE, and 0 orders; the OPEN rejection is inferred from code and reproduced in the synthetic database, with no production instance"
+  },
+  "follow_up_independent_review": {
+    "reviewer": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "verdict": "ACCEPT",
+    "independence": "Independent review of the rehearsal implementation and daily_drawdown fix; reviewer did not author the implementation and did not observe the later real Bot review submission.",
+    "databases": ["fao_grok_synthetic_solrev_20260924", "fao_grok006_solrevtest_20260924"],
+    "database_disposition": "Both fresh review databases were dropped after verification.",
+    "evidence": "Fresh synthetic prepare exactly matched 2 fills, 3 ledger entries, cash 999968, and a ready TradeEpisode. Fresh isolated PostgreSQL GROK integration suite: 54 tests across 6 files passed. `make check`: 1119 contract, 20 property, 2 schema, and 1 unit checks passed. Synthetic database guard rejected production and non-matching database names. Read-only production check found 1 account, 0 orders, 0 fills, 0 ledger entries, and no rehearsal marker.",
+    "findings": "No P0–P2 findings. This review covers the implementation/rehearsal and daily_drawdown correction only; it is not evidence of, and does not attest to, the real Bot review submitted later."
+  },
+  "documentation_update_checks": {
+    "model": "GPT-6 Luna",
+    "reasoning_effort": "medium",
+    "json_parse": "PASS",
+    "sensitive_value_scan": "PASS (via make check)",
+    "diff_check": "PASS",
+    "make_check": "PASS: Ruff format/lint, mypy 194 source files, secret scan, schema 2, unit 1, property 20, contract 1119, health ok"
+  },
+  "review_follow_up": {
+    "loss_then_reject_test": "test_daily_drawdown_constitution_rejects_after_realized_same_day_loss: open, same-day stop exit leaves cash 999953 (daily drawdown 47); a new proposal under max_daily_drawdown=40 is rejected with no pending order. Probe with max_daily_drawdown=50 did not raise, so the rejection is caused by the daily drawdown limit",
+    "production_restart": {
+      "approved_by": "user, 2026-09-24 17:25 CST",
+      "command": "launchctl kickstart -k gui/<uid>/com.qiu.futures-agent-os.simulation",
+      "old_pid": 77234,
+      "new_pid": 42636,
+      "read_only_check": "fao.grok_simulation_service started_at 2026-09-24T17:26:11+08:00, heartbeat advancing, status RECOVERING because the last quote was the 15:00 close; outage SERVICE_RESTART_GAP opened 17:25:52; no orders, fills or ledger written",
+      "note": "A TqQuoteError last_price traceback in the stderr log predates this restart and did not affect the new process"
+    }
+  },
+  "make_check": {
+    "command": "make check",
+    "result": "PASS",
+    "details": "uv lock, Ruff format/lint, mypy 194 source files, secret scan, schema 2, unit 1, property 20, contract 1119, health ok",
+    "prior_failures_in_this_step": [
+      "ruff format flagged one long line in scripts/run_grok_synthetic_rehearsal.py; formatted",
+      "secret scan flagged full SHA-256 values in this Evidence and in the raw prepare artifact; replaced with 8-character prefixes or removed"
+    ]
+  },
+  "remaining_field_acceptance": [
+    "A real Bot OPEN proposal accepted on a fresh production Q4 snapshot in fao_grok_simulation",
+    "Entry and protective or owner exit fills driven by genuine later production quotes, with ledger reconciliation",
+    "The real dedicated Bot claims the resulting production TRADE_REVIEW, submits a typed review and reads it back",
+    "One hypothesis from a real review completes the bounded experiment and deterministic validation flow",
+    "Final GROK-006 Acceptance proven by reproducible field Evidence; GROK-007 remains NOT_STARTED"
+  ]
+}

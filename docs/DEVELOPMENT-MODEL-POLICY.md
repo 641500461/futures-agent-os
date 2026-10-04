@@ -3,6 +3,8 @@
 状态：active  
 生效日期：2026-08-18
 
+2026-09-23 用户覆盖：从 `GROK-006` 后续开发开始，执行与独立复核仅使用 GPT-6 Sol 或 GPT-6 Luna；不再分派 GPT-5.6 系列。交易与状态关键工作由 GPT-6 Sol/xhigh 执行，独立复核由未主导实现的 GPT-6 Sol/high 或 xhigh 执行；机械任务可用 GPT-6 Luna/medium。此项用户要求优先于下方旧版默认矩阵，实际执行模型仍按任务 Evidence 记录。
+
 本策略规定项目开发任务的默认模型、升级条件和独立验收方式。GPT-6 Astra/medium 统筹对话负责复杂任务分析、边界判断和最终整合；明确的常规任务默认由 GPT-5.6 Sol 执行。模型负责产生候选实现，Roadmap Acceptance、自动化测试和可复核 Evidence 才决定任务是否完成。
 
 本文件不规定产品运行时 Agent 的模型。V1–V5 产品 workload、Model Profile、fallback、升级和运行 Evidence 见 [`LLM-SCENARIO-AND-MODEL-ROUTING.md`](./LLM-SCENARIO-AND-MODEL-ROUTING.md)。

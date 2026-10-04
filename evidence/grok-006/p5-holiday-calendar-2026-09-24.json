@@ -1,0 +1,31 @@
+{
+  "task": "GROK-006",
+  "status": "IN_PROGRESS",
+  "observed_at_local": "2026-09-24T22:30:18+08:00",
+  "source": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+  "source_finding": "SHFE confirmed no night session on 2026-09-24; closed 2026-09-25 through 2026-09-27; normal day trading resumes 2026-09-28. It also confirmed no night session on 2026-09-30 and closure 2026-10-01 through 2026-10-07.",
+  "production_observation": {
+    "service_heartbeat": "current at 2026-09-24 22:22 CST",
+    "last_qualified_quote": "2026-09-24 15:00 CST",
+    "night_market_events": 0,
+    "read_only_provider_probe": "At 22:23 CST AG/AU main and actual contracts remained at 14:59:59 CST",
+    "interpretation": "No later exchange quote existed; no trade or Bot proposal was produced for the closed session."
+  },
+  "calendar_configuration": {
+    "finding": "The local simulation template had no closures and generated a false 2026-09-24 night and 2026-09-25 day session.",
+    "change": "Added SHFE closures for 2026-09-25 through 2026-09-27 and 2026-10-01 through 2026-10-07 to the ignored local operator template; release_version 2.",
+    "verification": "In-memory roll generated no 2026-09-25 or 2026-10-01 schedules; 2026-09-28 and 2026-10-08 contain DAY only for AG/AU.",
+    "activation": "Running service loaded the earlier template at process start. Do not restart during the closed session because provider metadata may be unavailable; activate the reviewed template on the next safe restart with live quotes."
+  },
+  "validation": {
+    "focused_tests": "6 passed (calendar, capture, subscription)",
+    "make_check": "PASS: 2 schema, 1 unit, 20 property, 1119 contract; ruff, mypy, secret scan, health PASS"
+  },
+  "code_version": "51741fc",
+  "model": {
+    "investigation_route": "GPT-6 Sol/xhigh",
+    "investigation_actual_model_and_effort": "NOT_EXPOSED",
+    "configuration_editor_actual_model_and_effort": "NOT_EXPOSED"
+  },
+  "acceptance_limit": "This explains absent night quotes and corrects future local calendar configuration. It is not real Bot OPEN, market-driven fill, real trade review, or GROK-006 acceptance."
+}

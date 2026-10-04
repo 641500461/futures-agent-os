@@ -1,0 +1,54 @@
+{
+  "task_id": "GROK-006",
+  "date": "2026-09-28",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "LIVE_QUOTE_AND_OWNER_GATE_PROGRESS_NOT_TRADE_ACCEPTANCE",
+  "code_version": {
+    "head_short_sha": "51741fc1",
+    "working_tree": "dirty and uncommitted; no new commit claimed"
+  },
+  "production_facts": {
+    "schema": "0022_grok_006_instrument_context",
+    "service_pid_after_guarded_fix_restart": 53225,
+    "live_quotes": "2026-09-28 11:17 Asia/Shanghai: 428 CONSUMED Q4-qualified subsequent events each for SHFE.AG2610 and SHFE.AU2612; service RUNNING with fresh heartbeat",
+    "fixed_account": "initial cash 1000000, current cash 1000000",
+    "orders_fills_ledger": "0/0/0",
+    "live_bot_open": "NOT_OBSERVED",
+    "live_bot_review": "NOT_OBSERVED",
+    "real_bot_stale_research_skip": "14:54-14:57 Asia/Shanghai automated routine claimed SHFE.AG2610 research, but claimed snapshot expired before judgment and unfiltered proposal context had switched to close-only SHFE.AU2612. Bot submitted tasks.fail (request fail-research-20260928-1455, COMPLETED), no trade proposal; checkin routine-20260928-1454 COMPLETED. This is a legitimate skip, not OPEN acceptance.",
+    "new_interface_gap": "RESOLVED_OFFLINE_AND_DEPLOYED: exact-contract proposal context live after 23:15 CST restart; no real Bot OPEN/review observed."
+  },
+  "owner_gate_defect_and_resolution": {
+    "initial_independent_review": "REQUEST_CHANGES: local AU2612 rule configured close-only but owner OPEN acceptance ignored offset open_allowed and delivery restriction dates",
+    "safety_action": "operator pause ops-au-close-only-pause-20260928-1 COMPLETED; quotes and existing protection remained running",
+    "fix": "accept_proposal rejects OPEN before order/decision insert when open_allowed=false, exchange trading_date exceeds last trading date, or trading_date reaches either close_only_from or new_open_forbidden_from",
+    "isolated_postgresql_test": "new disposable database migrated to 0021; 19 GROK-002 integration tests passed, including 3 new boundary cases; database deleted",
+    "independent_post_fix_review": "ACCEPT by separate GPT-6 Sol identity, effort NOT_EXPOSED; atomic rejection and CLOSE protection checked read-only",
+    "full_gate": "make check PASS twice after implementation and documentation: mypy 197 sources; 2 schema, 1 unit, 20 property, 1125 contract; ruff, secret scan, health",
+    "deployment": "guarded operator service restart on fresh real quotes at 11:14 Asia/Shanghai: PID 40848 -> 53225; new gap closed at 11:14:16; resume request ops-au-close-only-resume-20260928-1 COMPLETED at 11:14:48",
+    "implementation_model": "GPT-6 Sol",
+    "implementation_effort": "NOT_EXPOSED",
+    "reviewer_model": "GPT-6 Sol",
+    "reviewer_effort": "NOT_EXPOSED"
+  },
+  "rule_provenance_limit": "AG2610 and AU2612 live Tq candidate contract metadata matched tick, multiplier, price bounds and expiry in local release v2 on 2026-09-28. AG margin 22% and AU 18% are conservative against the cited SHFE holiday notice. Fee values remain previously reviewed simulation assumptions, not freshly exchange-verified. Recheck date-specific price limits after settlement.",
+  "official_exchange_notice": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+  "remaining_acceptance": [
+    "Obtain contract-specific approved fees and delivery constraints before reopening a real Bot OPEN on AG2612; no forced trade",
+    "Dedicated real Bot accepts an OPEN only when its own fresh Q4 judgment supports it and deterministic owner approves it",
+    "Real later qualified quote enters the accepted order; real later qualified quote closes it under protection, with account and ledger reconciliation",
+    "Dedicated real Bot claims and submits the resulting production TradeReview, then reads it back",
+    "One hypothesis from a real production review completes the bounded experiment and deterministic validation path"
+  ],
+  "synthetic_separation": "The 2026-09-24 isolated synthetic rehearsal remains separate and does not satisfy these production conditions. No quote, order, exit or review was fabricated in production.",
+  "instrument_context_and_night_roll": {
+    "implementation": "0022 per-actual-contract latest Q4 context, legacy unfiltered context preserved; request rejects stale/future/outage; owner independently verifies snapshot identity and hash",
+    "implementation_model": "GPT-6 Sol; effort NOT_EXPOSED",
+    "independent_review": "ACCEPT after adding AG/AU alternating, AG outage/reconnect test; review model/effort NOT_EXPOSED",
+    "isolated_tests": "new disposable PostgreSQL database: 13 operator integration passed, 0022->0021->0022 migration, SELECT-only runtime ACL; database deleted; make check 1125 contract PASS",
+    "production_migration": "2026-09-28 night: 0021->0022 additive migration, old service continued until controlled stop/start",
+    "contract_roll": "direct Tq metadata at 22:03 CST: main contracts AG2612 and AU2612; release v3 binds both as close-only for trading date 2026-09-29, price bounds AG 12142–18213 and AU 784.36–1039.74; AG margin 22%; old fee assumptions explicitly unverified",
+    "recovery": "pause accepted; confirmed no positions or working orders; guarded operator service stop/start PID 53225->51138; service RUNNING 23:15 CST, restart gap closed; 23:31 CST 24/25 CONSUMED Q4 events for AG2612/AU2612 after restart, both per-instrument contexts populated",
+    "account": "cash 1000000, orders/fills/ledger 0/0/0; still paused and close-only, no fabricated trade"
+  }
+}

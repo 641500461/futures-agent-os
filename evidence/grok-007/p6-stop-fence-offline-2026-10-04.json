@@ -1,0 +1,29 @@
+{
+  "task_id": "GROK-007",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OFFLINE_DURABLE_SERVICE_STOP_FENCE",
+  "as_of": "2026-10-04 Asia/Shanghai",
+  "implementation": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "xhigh",
+    "schema": "0026_grok_007_stop_fence",
+    "scope": "operator service stop serializes against resume and OPEN risk admission on the operator control row, persists a stop fence before launchctl bootout, waits for the owner to process pending commands and cancel unfinished opening orders before acknowledging, then verifies unload. Failed or uncertain unload retains the fence. A verified service start clears the fence while keeping the account paused."
+  },
+  "independent_review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "verdict": "ACCEPT_FOR_OFFLINE_GROK_007_STOP_SLICE_ONLY",
+    "verification": "Fresh isolated PostgreSQL: 21 GROK-007 integration and contract tests passed; 0026 to 0025 to 0026 migration round trip passed. Reviewer found no blocking lock-order or retry defect. Reviewer requested a runbook correction to remove direct launchctl bootout as the normal stop instruction; this was applied."
+  },
+  "verification": {
+    "implementation": "36 focused tests passed, including a two-connection control-row race. Disposable PostgreSQL 0026 migration downgrade, upgrade and current passed. make check passed: 2 schema, 1 unit, 20 property, 1145 contract, mypy 199 sources, Ruff, secret scan and health. git diff --check passed. Disposable database removed.",
+    "negative_cases": "Competing stop waits for an in-flight owner risk transaction, then sees WORKING_ORDERS and refuses to fence or bootout; unsafe positions or orders refuse stop; absent owner acknowledgement, bootout failure and uncertain launchctl state do not claim stopped or clear the fence.",
+    "field_scope": "No production migration, service stop/restart, live quote, Bot routine or field acceptance is claimed."
+  },
+  "production_state": "Last read-only check: schema 0022_grok_006_instrument_context, operator paused, account cash 1000000, zero open lots and zero pending orders. Recheck before rollout.",
+  "remaining": [
+    "During a safe live quote window, stop the old owner under the documented paused/flat/no-order guard, migrate production through 0026 and start the new owner after checking grants, rules and calendar.",
+    "Verify fresh Q4, stop/start recovery, dedicated Bot routine cadence, real quote-driven simulation trade/review and the GROK-006 hypothesis experiment before marking field acceptance complete."
+  ],
+  "git_state": "Uncommitted on codex/grok-offline-closure at evidence creation; final code-version checkpoint is pending."
+}
