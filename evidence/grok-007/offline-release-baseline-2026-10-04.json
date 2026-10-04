@@ -1,0 +1,25 @@
+{
+  "evidence_kind": "OFFLINE_REPRODUCIBLE_CODE_BASELINE",
+  "as_of": "2026-10-04 Asia/Shanghai",
+  "branch": "codex/grok-offline-closure",
+  "code_commit": "1fac187e49b270d33c4f6dee52d736bafeabfab6",
+  "migration_head_in_code": "0026_grok_007_stop_fence",
+  "tracked_scope": "The commit freezes the previously untracked GROK migrations 0012 through 0026, persistent simulation and operator code, Bot contract, tests, Roadmap, Handoff, runbook and offline Evidence. Its working tree was clean immediately after commit.",
+  "local_operator_configuration_sha256": {
+    "tqsdk_grant_json": "0a1067387c458bdfa88a72b9658fbffc271054576aa85dc9923e99dcf9175bd0",
+    "precious_metals_rule_json": "663c2acc7ec429f9cc131ba6709a2d7dd6efa0b3c99397d8cfaf88bcd413411f",
+    "precious_metals_calendar_template_json": "989a87714e415525514f5571cec0e1fe17ca8d8132e060ee2cb605799303d3ee"
+  },
+  "credential_handling": "Credential file and runtime data remain git-ignored; no credential value or hash is recorded here. The three operator configuration files are local and their hashes document the state seen at this checkpoint, not approval to trade.",
+  "production_read_only_state": {
+    "schema": "0022_grok_006_instrument_context",
+    "paused": true,
+    "account_count": 1,
+    "cash": "1000000",
+    "open_lot_count": 0,
+    "working_or_partially_filled_order_count": 0,
+    "service_or_database_changed": false
+  },
+  "verification": "After commit 1fac187, make check passed: uv lock, Ruff format/lint, mypy on 199 source files, secret scan, 2 schema, 1 unit, 20 property and 1145 contract tests, and project health. A fresh disposable PostgreSQL database migrated from empty to 0026 and all 90 GROK integration tests passed; the database was removed. An initial suite run in another disposable database stopped at four fixture setup errors because that fixture requires the database name to contain fao_grok006_dynamic_test_; the correctly named rerun passed, and that database was also removed. Independent slice reviews are recorded separately. Production rollout and live acceptance remain pending; recheck all production state and local config hashes immediately before rollout.",
+  "remaining": "Apply 0023 through 0026 to the dedicated production database only after the documented old-owner paused/flat/no-order stop sequence, then verify new owner against fresh Q4 and complete GROK-006/007 field acceptance."
+}

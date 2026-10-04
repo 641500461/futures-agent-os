@@ -1,5 +1,7 @@
 # V5 当前状态
 
+2026-10-04 离线交付基线已固定在分支 `codex/grok-offline-closure` 的代码提交 `1fac187e49b270d33c4f6dee52d736bafeabfab6`：包含此前未跟踪的 GROK 迁移 `0012`–`0026`、代码、测试和运行文档；`.runtime` 凭据及数据仍被 Git 忽略。生产只读复核保持 `0022`、暂停、现金 100 万、空仓、无挂单，配置文件指纹见 `evidence/grok-007/offline-release-baseline-2026-10-04.json`。此基线只证明离线可复现，生产部署及现场验收仍待开市。
+
 2026-10-04 `GROK-007` 停服务并发窗口离线修复获 GPT-6 Sol/high 独立复核 `ACCEPT`：`0026` 持久 stop fence 与 `resume`/`OPEN` 共用控制行锁，owner 处理在途命令、撤销未完成开仓单后确认，CLI 才卸载并核实 launchd；失败或状态不明均保留 fence，确认重新启动后才解除，账户仍保持暂停。双连接竞态、36 项定向测试、迁移往返和 `make check` 通过；复核侧 21 项测试及迁移往返通过。运行手册已改为 `operator service stop`，避免直接 `launchctl bootout` 绕过握手。生产仍为旧 owner/`0022`，未迁移或重启；开市现场验收仍缺，`GROK-007` 保持 `IN_PROGRESS`。Evidence：`evidence/grok-007/p6-stop-fence-offline-2026-10-04.json`。
 
 2026-10-04 `GROK-006` Bot 策略意图与归因离线切片独立 GPT-6 Sol/high 复核 `ACCEPT`：`0025` 要求 `OPEN` 提交明确多空方向和受代码约束的 `grok-bot-discretionary-v1` 提案版本，owner 独立重算交易与风控；可选研究基线须在快照时点前登记、同实际合约、仅供研究归因。决策方向/版本/基线贯穿订单成交、复盘上下文与周报；旧记录保留空归因。首轮复核发现直接调用 owner 可提交无版本方向草案，已在 owner 两层入口封堵，并补无副作用反例；复核者在新隔离库重跑 61 项集成和 0025 往返迁移后接受。实现侧 71 项定向集成、合成已平仓演练及 `make check`（1145 contract、mypy 199）通过。生产未迁移/重启，真实 Bot 开平仓、复盘与实验现场验收仍缺，`GROK-006`/`GROK-007` 均 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-strategy-lineage-offline-2026-10-04.json`。

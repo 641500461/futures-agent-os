@@ -4,6 +4,8 @@
 最后更新：2026-09-24
 任务状态唯一来源：本文件
 
+2026-10-04 交付基线：分支 `codex/grok-offline-closure` 代码提交 `1fac187e49b270d33c4f6dee52d736bafeabfab6` 固定此前未提交的 GROK 迁移 `0012`–`0026`、实现、测试和文档；配置指纹及生产只读状态见 [`evidence/grok-007/offline-release-baseline-2026-10-04.json`](../evidence/grok-007/offline-release-baseline-2026-10-04.json)。生产未升级，`GROK-006`/`GROK-007` 保持 `IN_PROGRESS`。
+
 2026-10-04 `GROK-007` 停服务并发窗口离线切片：`0026` 在控制行锁下持久化 stop fence，owner 确认撤销未完成开仓风险后才允许卸载；启动确认运行后才解除 fence，暂停状态仍保留。GPT-6 Sol/xhigh 实现、Sol/high 独立复核 `ACCEPT`；双连接竞态、36 项定向测试、迁移往返与 `make check` 通过，复核侧 21 项通过。详见 [`evidence/grok-007/p6-stop-fence-offline-2026-10-04.json`](../evidence/grok-007/p6-stop-fence-offline-2026-10-04.json)。生产旧 owner/`0022` 未变，现场例程与真实交易验收待开市，`GROK-007` 保持 `IN_PROGRESS`。
 
 2026-10-04 `GROK-006` 策略意图与归因离线切片：`0025` 使 Bot `OPEN` 明确提交方向及受治理的提案版本，可选研究基线仅用于同合约、已登记的归因；owner 仍决定价格、数量、止损与风险。首轮独立复核发现并促成修复无版本方向草案的 owner 绕过，最终 GPT-6 Sol/high `ACCEPT`；实现侧 71 项定向集成、`make check`（1145 contract）通过，复核侧 61 项集成及迁移往返通过。详见 [`evidence/grok-006/p5-strategy-lineage-offline-2026-10-04.json`](../evidence/grok-006/p5-strategy-lineage-offline-2026-10-04.json)。生产仍在 `0022`，交易/复盘/实验现场验收待开市，`GROK-006`/`GROK-007` 继续 `IN_PROGRESS`。
