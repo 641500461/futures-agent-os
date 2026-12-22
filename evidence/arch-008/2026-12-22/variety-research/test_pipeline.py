@@ -125,3 +125,13 @@ def test_market_gaps_use_previous_contract_for_overnight_decision():
     stats = coverage({"DCE.m": r})
     assert stats["counts"] == dict(unresolved=4, direction_matches=2, unfilled=1, budget=1, priced=2)
     assert stats["gaps"][0] == ["DCE.m2505", "2025-05-05", "2025-05-06", "ON", True, 1]
+
+
+def test_fee_table_uses_current_cost_proxy_and_both_historical_tick_changes():
+    from audit_report import fee_table
+
+    rows = fee_table()[-1]
+    assert len(rows.splitlines()) == 12 and rows.count("→") == 2
+    assert "50.00 → 20.00|20.00 元|0.00 元|20.00 元|20.00 元" in rows
+    assert "20.00 → 10.00|2.50 元" in rows
+    assert "万分之0.5|万分之1|万分之1|万分之0.5" in rows

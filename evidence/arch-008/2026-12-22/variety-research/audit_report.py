@@ -231,6 +231,47 @@ def annual_tables():
     ]
 
 
+def fee_table():
+    from datetime import date
+    from intervals import economics, tick
+    from sources import COSTS
+
+    def price(rule):
+        basis, value = rule
+        if basis == "CNY_PER_LOT":
+            return f"{money(value)} 元"
+        return f"万分之{value / 10:g}"
+
+    rows = []
+    for p in PRODUCTS:
+        spec = economics(p)
+        require(spec.today[0] == spec.old[0], "CLOSE_FEE_BASIS")
+        entry, last = [tick(p, d) * spec.mult for d in (date(2019, 1, 2), date(2026, 12, 21))]
+        ticks = money(last) if entry == last else f"{money(entry)} → {money(last)}"
+        rows.append(
+            [
+                NAMES[p],
+                COSTS[p.upper()]["name"],
+                spec.mult,
+                ticks,
+                price(spec.start),
+                price(spec.today),
+                price(max(spec.today, spec.old)),
+                price(spec.old),
+            ]
+        )
+    return [
+        "## 一手手续费与价格变动成本",
+        "下表从[项目快照](../bar-review/costs.json)读取。示例月份仅标识费率来源。各日使用当时对应的交割月计算价差。"
+        "固定费用以每手每边计，按比例收费的使用含滑点的成交价乘合约乘数，手续费向上取整到分。"
+        "滑点列是单边一跳的金额。箭头表示按[生效交易日](METHOD.md)更改跳值。"
+        "跨日持有只在实际开平时扣费，平仓按是否跨交易日归类。"
+        "例如，黄金按后期跳值开平一手，主情景扣手续费 40 元和滑点 40 元，成本加压扣 80 元和 80 元。"
+        "费率仅用作情景假设，未还原每日经纪账单。",
+        table(["品种", "费率来源合约", "乘数", "一跳金额（元）", "开仓", "原平今", "主平今", "平昨"], rows),
+    ]
+
+
 def details():
     rc = read(HERE / "cash-audit.json")
     bench = json.loads(gzip.decompress(DETAILS.read_bytes()))
@@ -326,6 +367,7 @@ def details():
         "## 若按当前单手预算限制原选择",
         "按 998.66 元预算对原策略的每次开仓或续持进行额外测算。拦截区间可能导致提前退出或另一次重新入场，费用重新计算。此诊断使用 3 分钟延迟，不重新选规则。实际亏损超限统计按完整持仓而非每日净额。即使测算通过，也不意味着业务风险服务会允许下单。",
         table(["品种", "原笔数", "原净额", "拦截区间", "重算笔数", "重算净额", "重算加压净额", "亏损超限笔数"], limits),
+        *fee_table(),
         *unpriced(stats),
         "## 价格与账本交叉检查",
         f"主研究的第二套账本按方向和持有区间先拼成完整交易，再计算手续费、滑点及每日现金变化。{all_fills:,} 条完整情景路径与原计算一致，另有 {unclosed} 条中断路径按中断处理。重复使用同一份市场资料的自查无法替代独立模型复核。",
