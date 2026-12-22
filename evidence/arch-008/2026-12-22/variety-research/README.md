@@ -2,7 +2,9 @@
 
 面向当前项目十个品种的本机历史试验。输入为已完成的多周期 K 线，输出为确定性方向、拟合记录、历史现金变动和校验结果。没有模型调用或订单端口。未改变在用模拟服务、账户、数据授权、开仓规则或休眠设置。
 
-[逐品种结论](report.md) · [成本与曲线](report.html) · [信号与成交](opportunities.md) · [共用趋势对照和风险预算](audit.md) · [全部候选](comparisons.csv) · [逐笔现金流](trades.csv) · [工作区及分支清点](workspace.md)
+**十个品种均未通过完整稳定性检验。** 先读[本轮结论与后续观察](findings.md)。
+
+[逐品种结果](report.md) · [成本与曲线](report.html) · [信号与成交](opportunities.md) · [共用趋势与预算](audit.md) · [择时对照](timing.md) · [全部候选](comparisons.csv) · [逐笔现金流](trades.csv) · [分支清点](workspace.md)
 
 ## 如何读结果
 
