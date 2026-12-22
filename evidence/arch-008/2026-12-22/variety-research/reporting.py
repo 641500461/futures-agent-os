@@ -506,7 +506,7 @@ def files():
             comparisons(stocks, hist),
         ),
         "trades.csv": csv_text(
-            "品种 规则 阶段 情景 合约 入场交易日 退出交易日 方向 毛利元 手续费元 滑点元 净额元 最差浮动估计元 止损 跳空 薄量".split(),
+            "品种 规则代码 阶段 情景 合约 入场交易日 退出交易日 方向 毛利元 手续费元 滑点元 净额元 最差浮动估计元 止损 跳空 薄量".split(),
             trades(data),
         ),
     }

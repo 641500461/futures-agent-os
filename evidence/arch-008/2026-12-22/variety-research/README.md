@@ -27,6 +27,7 @@ nice -n 15 .venv/bin/python -B "$R/verify.py"
 - [screening.py](screening.py) 对照 [protocol.json](protocol.json) 复算四阶段的资格、排序、对照、滚动检验和重采样。各阶段的 `*.freeze.json` 保存选择与时间，`*.metrics.json.gz` 保存各情景与各期指标，`*.derived.json.gz` 包含按日方向、时段可用性、持有区间的现金投影及数据覆盖记录。
 - [control.py](control.py) 使用 [control-plan.json](control-plan.json) 和 `*.control.json.gz` 的方向票与补充跨日区间，核对共用对照、额外的 20 项统计下界及预算检查。
 - [reconcile.py](reconcile.py) 另行将持有区间拼回完整交易，再与逐日核算比较。结果见 [cash-audit.json](cash-audit.json)。[audit_report.py](audit_report.py) 复核抽样与[负荷记录](resources.json)。[reporting.py](reporting.py) 对照每一项导出结果。[check-report.mjs](check-report.mjs) 检查两个窗口、六种情景、十个品种的切换，以及不同图宽下的读数。
+- [verify.py](verify.py) 从两份 CSV 重新读取以元计的金额，逐笔核对手续费、滑点与净额，以及各情景的笔数和盈利笔数。导出表按“品种、阶段、情景、规则代码”关联。不同情景重用了同一批市场资料，不能把各情景的交易笔数或损益相加当成一套策略的结果。
 - 离线复算起点是已计算的信号与现金变化。原始 K 线只在当次进程内存中使用。若要重新核对原始信号，必须有有效的历史资料授权和相同口径的供应商数据。历史合约表及数据可能事后修订。不能用模拟行情替代缺失的真实资料。
 
 ## 历史采集与分段顺序

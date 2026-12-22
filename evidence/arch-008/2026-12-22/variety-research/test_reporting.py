@@ -94,3 +94,25 @@ def test_no_cash_inference_after_interruption():
     with pytest.raises(ValueError, match="REPORT_DISAGREEMENT"):
         rec = dict(signals=["trend"], records=[["2026-05-01", "DCE.m2609", 1, 0, "0", {}]])
         rep.series("DCE.m", rec, "trend", {"base": {}})
+
+
+def test_csv_totals_count_losses_and_reject_partial_books():
+    from io import StringIO
+    from verify import exported_cash
+
+    head = "品种,阶段,情景,规则代码,毛利元,手续费元,滑点元,净额元,"
+    a = head + "最终选择,路径完整,笔数,盈利笔数\n"
+    b = head + "入场交易日,退出交易日\n"
+    b += "甲,留出期,主,xyz,0.82,0.05,0.17,0.60,2026-03-02,2026-03-03\n"
+    b += "甲,留出期,主,xyz,-1.50,0.05,0.17,-1.72,2026-03-03,2026-03-04\n"
+    a += "甲,留出期,主,xyz,-0.68,0.10,0.34,-1.12,1,1,2,1\n"
+    a += "甲,近期观察,主,xyz,,,,,1,0,0,0\n"
+    a += "乙,近期观察,主,xxx,0,0,0,0,1,1,0,0\n"
+    assert exported_cash(StringIO(a), StringIO(b)) == dict(deals=2, records=3, paths=3)
+    for wrong, code in [
+        (b.replace("-1.72", "-1.71"), "CSV_NET"),
+        (b.replace("-1.72", "-1.71").replace("-1.50", "-1.49"), "CSV_BOOK"),
+        (b.replace("03-03,2026-03-04", "03-02,2026-03-04"), "CSV_OVERLAP"),
+    ]:
+        with pytest.raises(ValueError, match=code):
+            exported_cash(StringIO(a), StringIO(wrong))
