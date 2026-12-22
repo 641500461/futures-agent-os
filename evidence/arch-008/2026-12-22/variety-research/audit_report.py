@@ -1,0 +1,242 @@
+"""Generate readable audit tables without rereading source-market data."""
+
+from __future__ import annotations
+from collections import Counter
+import argparse
+import gzip
+import json
+from math import isclose
+
+from control import CONTROL_PLAN, DETAILS
+from pack import read_package
+from reporting import money, table, NAMES, TITLES
+from screening import PLAN, STAGES, report_path, read, metrics
+from sources import HERE, OUT, PRODUCTS, require
+from spotcheck import SAMPLE
+
+
+def audit_path():
+    return HERE / "source-recheck.json"
+
+
+def aggregate():
+    checks = []
+    for k, targets in SAMPLE.items():
+        for d in targets:
+            r = read(OUT / "audit" / f"{d}.json")
+            require(r["stage"] == k and r["day"] == d and set(r["checks"]) == set(targets[d]), "SAMPLE_CHANGED")
+            checks.append(r)
+    return json.dumps(checks, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+
+
+def summarize(studies):
+    totals = Counter()
+    rows = []
+    for item in studies:
+        counters = Counter()
+        phase, stamp = item["stage"], item["day"]
+        require(set(item["checks"]) == set(SAMPLE[phase][stamp]), "INCOMPLETE_SAMPLE")
+        for portion in item["checks"].values():
+            require(portion["minutes"] == portion["m5_count"] * 5 == portion["m15_count"] * 15, "NATIVE_COUNT")
+            counters.update(portion)
+        totals.update(counters)
+        mismatch = sum(
+            v
+            for k, v in counters.items()
+            if k.endswith(("_mismatch", "_prices", "_oi", "_volume")) and k != "availability_mismatch"
+        )
+        rows.append(
+            [
+                TITLES[phase],
+                stamp,
+                len(item["checks"]),
+                counters["minutes"],
+                counters["m5_count"],
+                counters["m15_count"],
+                counters["intervals"],
+                mismatch,
+            ]
+        )
+    require(
+        [(z["stage"], z["day"]) for z in studies] == [(s, d) for s, days in SAMPLE.items() for d in days],
+        "SAMPLE_ORDER",
+    )
+    return totals, rows
+
+
+def resources():
+    rows = []
+    raw = {}
+    for phase in STAGES:
+        report = read_package(phase)
+        meta = report["collection"]
+        z = meta["runs"]
+        wall = sum(r["wall"] for r in z)
+        cpu = sum(r["cpu"] for r in z)
+        qa = {k: v["quality"] for k, v in report["receipts"].items()}
+        for name in ("minutes", "days"):
+            require(sum(r[name] for r in z) == sum(q[name] for q in qa.values()), "COUNT_ERROR")
+        raw[phase] = dict(
+            days=sum(q["days"] for q in qa.values()),
+            minutes=sum(q["minutes"] for q in qa.values()),
+            cpu=round(cpu, 3),
+            wall=round(wall, 3),
+            cpu_share=round(cpu / wall, 4),
+            n=len(z),
+            maximum_mib=round(max(r["max_rss"] for r in z) / 1048576, 1),
+            first=z[0]["first"],
+            last=z[-1]["last"],
+            contracts=meta["contract_count"],
+        )
+        r = raw[phase]
+        require(isclose(r["cpu_share"], cpu / wall, abs_tol=0.0001), "RATIO")
+        rows.append(
+            [
+                TITLES[phase],
+                r["n"],
+                r["contracts"],
+                f"{r['days']:,}",
+                f"{r['minutes']:,}",
+                f"{wall / 60:,.1f}",
+                r["cpu_share"],
+                r["maximum_mib"],
+            ]
+        )
+    return raw, rows
+
+
+def shown(flag):
+    return "通过" if flag else "未过"
+
+
+def fmt(v):
+    return money(v, 2, True)
+
+
+def details():
+    rc = read(HERE / "cash-audit.json")
+    bench = json.loads(gzip.decompress(DETAILS.read_bytes()))
+    main = metrics("test")
+    test = read(report_path("test"))["items"]
+    selected = read(report_path("check"))["items"]
+    joint, limits, by_year = [], [], []
+    count = Counter()
+    for p in PRODUCTS:
+        mark = bench["test"][p]
+        regular = main[p][selected[p]["choice"]]["base"]
+        common = mark["stats"]["base"]
+        require(mark["selected"] == selected[p]["choice"] == test[p]["choice"], "UNREGISTERED_CONTROL")
+        require(mark["primary_joint"] <= test[p]["passed"], "INCONSISTENT_JOINT")
+        eligible = bench["fit"][p]["passed"] and bench["check"][p]["passed"]
+
+        def floor_lower(key):
+            return min((b["low"] for b in mark[key]), default=None)
+
+        joint.append(
+            [
+                NAMES[p],
+                regular["trades"],
+                fmt(regular["net"]),
+                fmt(floor_lower("primary_bounds")),
+                shown(mark["primary_joint"]),
+                common["trades"],
+                fmt(common["net"]),
+                fmt(floor_lower("bounds")),
+                shown(eligible),
+                shown(mark["passed"]),
+            ]
+        )
+        count["primary"] += int(mark["primary_joint"])
+        count["control"] += int(mark["passed"])
+        count["control_eligible"] += int(eligible)
+        count["compared"] += int(regular["valid"] and common["valid"])
+        count["more"] += int(regular["valid"] and common["valid"] and regular["net"] > common["net"])
+        b = mark["budget"]
+        limits.append(
+            [
+                NAMES[p],
+                regular["trades"],
+                fmt(regular["net"]),
+                b["vetoed_intervals"],
+                b["trades"],
+                fmt(b["net"]),
+                fmt(b["stress"]),
+                b["losses_above"],
+            ]
+        )
+        by_year.append(
+            [
+                NAMES[p],
+                *[fmt(bench[s][p]["stats"]["base"]["net"]) for s in STAGES],
+                fmt(mark["stats"]["stress"]["net"]),
+                fmt(mark["stats"]["combined"]["net"]),
+                shown(bench["seen"][p]["passed"]),
+            ]
+        )
+    totals, sample = summarize(read(audit_path()))
+    stats, batches = resources()
+    stamp = [["方案登记", read(PLAN)["registered"]], ["共用对照登记", read(CONTROL_PLAN)["at"]]]
+    for k in STAGES:
+        stamp.append([TITLES[k] + "冻结", read(report_path(k))["at"]])
+    all_fills = sum(v["reconciled"] for v in rc.values())
+    unclosed = sum(v["interrupted"] for v in rc.values())
+    lines = [
+        "# 稳定性、预算与复核明细",
+        "[主结果](report.md) · [共用对照约定](CONTROL.md) · [主方案](METHOD.md) · [验证命令](README.md)",
+        "## 逐品种选择与共用趋势规则",
+        f"在 {count['compared']} 个路径都完整的品种中，主选择的留出净额有 {count['more']} 个高于共用规则。按同一组 20 项检查，主选择通过 {count['primary']} 个，共用趋势通过 {count['control']} 个。共用趋势有 {count['control_eligible']} 个品种通过开发与筛选。结果不改变原始选择。",
+        "两列下界都使用 20 项校正，取 10 日和 20 日区块重采样总净额第 0.25 百分位中的较小值。损益均为一手人民币，前置栏只检查共用规则的开发和筛选资格。这里比较的是固定规则各自的净额，没有检验二者差额的统计显著性。",
+        table(
+            [
+                "品种",
+                "主笔数",
+                "主净额",
+                "主下界",
+                "主判定",
+                "共用笔数",
+                "共用净额",
+                "共用下界",
+                "共用前置",
+                "共用判定",
+            ],
+            joint,
+        ),
+        "## 共用规则各段结果",
+        "所有品种用相同五票方向与续持条件，属于对照研究。加压两列均为留出期。近期观察单列，不能改变此前的结果。",
+        table(["品种", "开发期", "2024 年", "留出期", "近期观察", "成本加压", "联合加压", "近期判定"], by_year),
+        "## 若按当前单手预算限制原选择",
+        "按 998.66 元预算对原策略的每次开仓或续持进行额外测算。拦截区间可能导致提前退出或另一次重新入场，费用重新计算。此诊断使用 3 分钟延迟，不重新选规则。实际亏损超限统计按完整持仓而非每日净额。即使测算通过，也不意味着业务风险服务会允许下单。",
+        table(["品种", "原笔数", "原净额", "拦截区间", "重算笔数", "重算净额", "重算加压净额", "亏损超限笔数"], limits),
+        "## 价格与账本交叉检查",
+        f"主研究的第二套账本按方向和持有区间先拼成完整交易，再计算手续费、滑点及每日现金变化。{all_fills:,} 条完整情景路径与原计算一致，另有 {unclosed} 条中断路径按中断处理。重复使用同一份市场资料的自查无法替代独立模型复核。",
+        f"抽样共 {totals['repeated_days']} 个品种交易日，含 {totals['rolls']} 次换月。重新读取 {totals['minutes']:,} 根分钟线，复算 {totals['m5_count']:,} 根 5 分钟线、{totals['m15_count']:,} 根 15 分钟线，逐根核对开高低收、成交量与期末持仓量。对 {totals['intervals']:,} 条区间另用逐分钟条件和十进制费用计算。差异列合计 {sum(r[-1] for r in sample)}，包括原生聚合差异、重读不一致和标量计算不一致。",
+        table(["阶段", "交易日", "品种数", "1 分钟", "5 分钟", "15 分钟", "交易区间", "差异项"], sample),
+        "## 采集负荷",
+        "主回放串行。下表从成功窗口内的计时合计，包含连接和主动限速，不含外层启动、失败重试、后续抽样与离线计算。逻辑核用量为进程 CPU 秒除以经过秒数，峰值内存为单个回放子进程的最大常驻内存。跨阶段合约会重复，不能直接相加。",
+        table(["阶段", "批次", "合约数", "品种日", "1 分钟线", "耗时（分）", "平均逻辑核", "峰值 MiB"], batches),
+        f"主回放共 {sum(v['minutes'] for v in stats.values()):,} 根分钟线，{sum(v['days'] for v in stats.values()):,} 个品种交易日。",
+        "## 版本顺序",
+        "下表采用 UTC。每个后续窗口的首次采集必须晚于前一阶段候选冻结。完整性由离线命令复算。",
+        table(["步骤", "时间"], stamp),
+    ]
+    return "\n\n".join(lines) + "\n", stats
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if not args.check:
+        audit_path().write_text(aggregate())
+    text, stats = details()
+    for name, body in [("audit.md", text), ("resources.json", json.dumps(stats, indent=2, sort_keys=True) + "\n")]:
+        dest = HERE / name
+        if args.check:
+            require(dest.read_text() == body, "AUDIT_CHANGED")
+        else:
+            dest.write_text(body)
+    print("audit report ok")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,90 @@
+"""Stage and audit integration using deliberately artificial interval outcomes only."""
+
+from datetime import UTC, datetime, date, timedelta
+
+import pytest
+
+from audit_report import summarize
+from collect import chunks
+from intervals import Leg
+from pack import KEYS, PHASES
+from screening import compute, pool
+from signals import BOOK
+from sources import PRODUCTS, SPLITS
+from spotcheck import SAMPLE
+
+
+def fixture(stage, earlier, time):
+    codes = pool(stage, earlier)
+    receipts = {}
+    start, end = map(date.fromisoformat, SPLITS[stage])
+    length = 32
+    dates = [(start + timedelta(days=(end - start).days * i // (length - 1))).isoformat() for i in range(length)]
+    req = Leg(800, 101, 101, 201, 201, 101, 201, 100, 100, 0, 0, 0, 0, -100, 3000, 0)
+    for p in PRODUCTS:
+        sym = p + ("605" if p == "CZCE.CF" else "2605")
+        rows = []
+        for d in dates:
+            bucket = {h: [req] * 4 for h in PHASES}
+            rows.append([d, sym, 1, (1 << len(KEYS)) - 1, "+" * len(codes[p]), bucket])
+        receipts[p] = dict(
+            signals=codes[p],
+            records=rows,
+            quality=dict(days=length, full_days=length, daily_context=length, broken_links=0, irregular_nights=0),
+        )
+    return dict(
+        receipts=receipts,
+        collection={"runs": [dict(first=dates[0], last=dates[-1], wall=1, finished=time.isoformat())]},
+    )
+
+
+def test_chronological_selection_all_products():
+    earlier = None
+    frozen = None
+    for index, stage in enumerate(SPLITS):
+        moment = datetime(2026, 12, 22, 8, 0, 0, tzinfo=UTC) + timedelta(seconds=index * 60)
+        data = fixture(stage, earlier, moment)
+        result, details = compute(stage, data, earlier)
+        assert list(result) == list(PRODUCTS)
+        if stage == "fit":
+            assert sum(v["compared"] for v in result.values()) == 330
+            assert all(len(v["leaders"]) == 3 for v in result.values())
+        elif stage == "check":
+            assert sum(len(c) for c in details.values()) == 30
+            frozen = {p: v["choice"] for p, v in result.items()}
+        else:
+            assert {p: v["choice"] for p, v in result.items()} == frozen
+            assert all(len(v) == 1 for v in details.values())
+            for p, v in result.items():
+                assert len(v["bounds"]) == (2 if stage == "test" else 0)
+                if stage == "test":
+                    # The deliberately symmetric long and short projections are identical.
+                    assert not v["passed"] and "opposite" in v["failed"]
+            data["receipts"][PRODUCTS[0]]["signals"].append("extra")
+            with pytest.raises(ValueError, match="UNREGISTERED"):
+                compute(stage, data, earlier)
+        earlier = dict(items=result, stage=stage, at=(moment + timedelta(seconds=1)).isoformat())
+    assert all(c in BOOK for c in frozen.values())
+
+
+def test_chunks_include_last_date_and_no_backfill():
+    rows = [(date(2023, 12, 29) + timedelta(days=i), None, None) for i in range(375)]
+    groups = chunks(rows, "check")
+    assert rows[groups[0][0]][0] == date(2024, 1, 1)
+    assert rows[groups[-1][1]][0] == date(2025, 1, 1)
+    assert sum(hi - lo for lo, hi in groups) == 366 and all(hi - lo <= 17 for lo, hi in groups)
+
+
+def test_all_audit_dates_and_counts_are_required():
+    inputs = [
+        dict(stage=k, day=d, checks={p: dict(minutes=30, m5_count=6, m15_count=2, intervals=4) for p in names})
+        for k, dates in SAMPLE.items()
+        for d, names in dates.items()
+    ]
+    totals, rows = summarize(inputs)
+    assert totals["minutes"] == sum(r[3] for r in rows)
+    with pytest.raises(ValueError, match="SAMPLE_ORDER"):
+        summarize(inputs[:-1])
+    inputs[0]["checks"]["SHFE.au"]["m5_count"] -= 1
+    with pytest.raises(ValueError, match="NATIVE_COUNT"):
+        summarize(inputs)
