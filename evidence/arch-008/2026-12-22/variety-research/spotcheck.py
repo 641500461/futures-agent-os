@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal, ROUND_CEILING
 from fractions import Fraction
 from math import ceil
@@ -65,6 +65,46 @@ def compare_bars(a, native, length):
         volume=int((expected[:, 4] != native[:, 6]).sum()),
         oi=int((expected[:, 5] != native[:, 7]).sum()),
     )
+
+
+def compare_daily(d, minutes, days):
+    """A complete trading date can include the evening before a weekend."""
+    actual = days[days[:, 0] == minute_id(d)]
+    traded = minutes[minutes[:, 6] > 0]
+    if len(actual) != 1 or not len(traded):
+        return dict(day_count=0, day_missing_mismatch=1)
+    ohlc = [traded[0, 2], max(traded[:, 3]), min(traded[:, 4]), traded[-1, 5]]
+    return dict(
+        day_count=1,
+        day_prices=int(list(actual[0, 2:6]) != ohlc),
+        day_volume=int(sum(traded[:, 6]) != actual[0, 6]),
+        day_oi=int(minutes[-1, 7] != actual[0, 7]),
+    )
+
+
+def prior_changes(d, days):
+    """Reconstruct the signed higher-timeframe evidence with ISO weeks and scalar ranges."""
+    history = []
+    by_week = {}
+    for row in days:
+        day = date(1970, 1, 1) + timedelta(days=int(row[0]) // 1440)
+        if day >= d:
+            continue
+        history.append(row)
+        week = day.isocalendar()[:2]
+        if week != d.isocalendar()[:2]:
+            by_week.setdefault(week, []).append(row)
+    require(len(history) >= 21 and by_week, "SHORT_PRIOR")
+    week = by_week[max(by_week)]
+    atr = float(atr14(days, d))
+    require(atr > 0, "SAMPLE_RANGE")
+    result = {
+        f"d{k}": round((int(history[-1][5]) - int(history[-1 - k][5])) / atr, 4)
+        for k in (1, 3, 5, 10, 20, 60)
+        if len(history) > k
+    }
+    result["week"] = round((int(week[-1][5]) - int(week[0][2])) / atr, 4)
+    return result
 
 
 def atr14(ds, asof):
@@ -211,6 +251,14 @@ def spot(stage, stamp):
             stat = Counter(repeated_days=1, main_mismatch=int(canonical(generated) != canonical(expect)))
             field = span(minutes, minute_id(prev, 21), minute_id(d, 15))
             stat["minutes"] = len(field)
+            stat.update(compare_daily(d, field, daily))
+            closed = prior_changes(d, daily)
+            stat["prior_checks"] = len(closed) - 1
+            stat["weekly_checks"] = 1
+            for key, value in closed.items():
+                stat["weekly_mismatch" if key == "week" else "prior_mismatch"] += int(
+                    value != expect.get("higher", {}).get(key)
+                )
             for duration in (5, 15):
                 raw = api.get_kline_serial(s, duration * 60, data_length=200)
                 native = bars(raw, minute_id(prev, 21), minute_id(d, 15), duration * 60)

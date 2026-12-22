@@ -39,6 +39,12 @@ def summarize(studies):
         require(set(item["checks"]) == set(SAMPLE[phase][stamp]), "INCOMPLETE_SAMPLE")
         for portion in item["checks"].values():
             require(portion["minutes"] == portion["m5_count"] * 5 == portion["m15_count"] * 15, "NATIVE_COUNT")
+            require(
+                portion.get("day_count", 0) + portion.get("day_missing_mismatch", 0) == 1
+                and portion.get("prior_checks") in (5, 6)
+                and portion.get("weekly_checks") == 1,
+                "DAILY_WEEKLY_COUNT",
+            )
             counters.update(portion)
         totals.update(counters)
         mismatch = sum(
@@ -429,7 +435,8 @@ def details():
         *unpriced(stats),
         "## 价格与账本交叉检查",
         f"主研究的第二套账本按方向和持有区间先拼成完整交易，再计算手续费、滑点及每日现金变化。{all_fills:,} 条完整情景路径与原计算一致，另有 {unclosed} 条中断路径按中断处理。重复使用同一份市场资料的自查无法替代独立模型复核。",
-        f"抽样共 {totals['repeated_days']} 个品种交易日，含 {totals['rolls']} 次换月。重新读取 {totals['minutes']:,} 根分钟线，复算 {totals['m5_count']:,} 根 5 分钟线、{totals['m15_count']:,} 根 15 分钟线，逐根核对开高低收、成交量与期末持仓量。对 {totals['intervals']:,} 条区间另用逐分钟条件和十进制费用计算。差异列合计 {sum(r[-1] for r in sample)}，包括原生聚合差异、重读不一致和标量计算不一致。",
+        f"抽样共 {totals['repeated_days']} 个品种交易日，含 {totals['rolls']} 次换月。重新读取 {totals['minutes']:,} 根分钟线，复算 {totals['m5_count']:,} 根 5 分钟线、{totals['m15_count']:,} 根 15 分钟线和 {totals['day_count']} 根日线，逐根核对开高低收、成交量与期末持仓量。另以完整日线核对 {totals['prior_checks']} 个前期变化值，按 ISO 周重组 {totals['weekly_checks']} 组上一完整交易周的方向与幅度。周线没有独立供应商对照。",
+        f"对 {totals['intervals']:,} 条区间另用逐分钟条件、精确分数止损距离和十进制费用计算。差异列合计 {sum(r[-1] for r in sample)}，包括原生聚合差异、前序日周变化、重读不一致和标量计算不一致。",
         table(["阶段", "交易日", "品种数", "1 分钟", "5 分钟", "15 分钟", "交易区间", "差异项"], sample),
         "## 采集负荷",
         "主回放串行。下表从成功窗口内的计时合计，包含连接和主动限速，不含外层启动、失败重试、后续抽样与离线计算。逻辑核用量为进程 CPU 秒除以经过秒数，峰值内存为单个回放子进程的最大常驻内存。跨阶段合约会重复，不能直接相加。",

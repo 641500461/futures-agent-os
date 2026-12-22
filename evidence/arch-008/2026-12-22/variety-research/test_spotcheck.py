@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 import random
 
@@ -7,7 +7,41 @@ import pytest
 
 from intervals import minute_path, economics, tick
 from sources import minute_id, PRODUCTS
-from spotcheck import compare_bars, reference_leg, atr14
+from spotcheck import compare_bars, reference_leg, atr14, compare_daily, prior_changes
+
+
+def test_rebuild_daily_with_an_inactive_minute_and_different_night_date():
+    d = date(2025, 6, 16)
+    data = np.array(
+        [
+            [minute_id(d - timedelta(days=3), 21), 1, 88, 88, 88, 88, 0, 33],
+            [minute_id(d - timedelta(days=3), 21, 1), 2, 100, 115, 98, 105, 5, 35],
+            [minute_id(d, 14, 59), 3, 110, 112, 95, 98, 11, 36],
+        ]
+    )
+    daily = np.array([[minute_id(d), 7, 100, 115, 95, 98, 16, 36]])
+    assert compare_daily(d, data, daily) == {"day_count": 1, "day_prices": 0, "day_volume": 0, "day_oi": 0}
+    daily[0, 5:] += 1
+    assert compare_daily(d, data, daily) == {"day_count": 1, "day_prices": 1, "day_volume": 1, "day_oi": 1}
+    assert compare_daily(d, data, daily[:0])["day_missing_mismatch"] == 1
+
+
+def test_week_check_excludes_current_week_and_uses_last_week_with_data():
+    d = date(2025, 1, 8)
+    history = [
+        d - timedelta(days=k) for k in range(120, 0, -1) if (d - timedelta(days=k)).weekday() < 5 and not (3 <= k <= 9)
+    ]
+    series = np.array(
+        [[minute_id(x), i, 100 + i, 105 + i, 96 + i, 102 + i, 10, 10] for i, x in enumerate(history + [d])]
+    )
+    result = prior_changes(d, series)
+    assert result["d60"] == round(60 / 9, 4) and result["week"] == round(6 / 9, 4)
+    series[-1, 2:6] += 50
+    assert result == prior_changes(d, series)
+    series[-2, 2:6] += 1
+    more = prior_changes(d, series)
+    assert result["d1"] != more["d1"] and result["week"] == more["week"]
+    assert "d60" not in prior_changes(d, series[-28:])
 
 
 def test_nine_tick_stop_does_not_round_up_due_to_repeating_atr():

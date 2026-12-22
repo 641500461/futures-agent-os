@@ -77,7 +77,14 @@ def test_chunks_include_last_date_and_no_backfill():
 
 def test_all_audit_dates_and_counts_are_required():
     inputs = [
-        dict(stage=k, day=d, checks={p: dict(minutes=30, m5_count=6, m15_count=2, intervals=4) for p in names})
+        dict(
+            stage=k,
+            day=d,
+            checks={
+                p: dict(minutes=30, m5_count=6, m15_count=2, day_count=1, prior_checks=6, weekly_checks=1, intervals=4)
+                for p in names
+            },
+        )
         for k, dates in SAMPLE.items()
         for d, names in dates.items()
     ]
@@ -85,6 +92,10 @@ def test_all_audit_dates_and_counts_are_required():
     assert totals["minutes"] == sum(r[3] for r in rows)
     with pytest.raises(ValueError, match="SAMPLE_ORDER"):
         summarize(inputs[:-1])
+    inputs[0]["checks"]["SHFE.au"]["weekly_checks"] = 0
+    with pytest.raises(ValueError, match="DAILY_WEEKLY_COUNT"):
+        summarize(inputs)
+    inputs[0]["checks"]["SHFE.au"]["weekly_checks"] = 1
     inputs[0]["checks"]["SHFE.au"]["m5_count"] -= 1
     with pytest.raises(ValueError, match="NATIVE_COUNT"):
         summarize(inputs)
