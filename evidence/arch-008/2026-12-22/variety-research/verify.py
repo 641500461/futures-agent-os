@@ -75,6 +75,7 @@ def main():
         ["reconcile.py", "--check"],
         ["audit_report.py", "--check"],
         ["reporting.py", "--check"],
+        ["timing.py", "--check"],
     ]
     for filename, *options in tasks:
         subprocess.run([sys.executable, "-B", str(HERE / filename), *options], check=True)
