@@ -135,3 +135,22 @@ def test_fee_table_uses_current_cost_proxy_and_both_historical_tick_changes():
     assert "50.00 → 20.00|20.00 元|0.00 元|20.00 元|20.00 元" in rows
     assert "20.00 → 10.00|2.50 元" in rows
     assert "万分之0.5|万分之1|万分之1|万分之0.5" in rows
+
+
+def test_group_report_requires_previous_qualification(monkeypatch):
+    import audit_report as report
+
+    codes = ("opening", "on_drive", "trend")
+    leads = {BOOK[c].group: {"code": c} for c in codes}
+    data = dict(valid=True, gross=600, fees=100, net=300)
+    proposal = {c: dict(base=data, stress=data) for c in codes}
+    fit = dict(source_ok=True, leaders=leads, screen={c: {"pass_screen": c != "trend"} for c in codes})
+    check = dict(source_ok=True, screen={c: {"pass_screen": True} for c in codes}, choice="opening", qualified=True)
+    monkeypatch.setattr(report, "PRODUCTS", ("DCE.c",))
+    monkeypatch.setattr(report, "metrics", lambda s: {"DCE.c": proposal})
+    monkeypatch.setattr(
+        report, "read", lambda path: {"items": {"DCE.c": fit if path.name.startswith("fit") else check}}
+    )
+    rows = report.group_screens()
+    assert "|筛选期|跨日|1|1|1|1|1|1|0|" in rows[2]
+    assert "|日内|玉米|玉米|" in rows[-1] and "|隔夜|玉米|无|" in rows[-1] and "|跨日|无|无|" in rows[-1]

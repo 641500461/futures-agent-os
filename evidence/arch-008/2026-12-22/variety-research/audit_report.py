@@ -9,7 +9,7 @@ from math import isclose
 
 from control import CONTROL_PLAN, DETAILS
 from pack import read_package
-from reporting import money, table, NAMES, TITLES
+from reporting import money, table, NAMES, TITLES, FAMILIES
 from screening import PLAN, STAGES, report_path, read, metrics
 from sources import HERE, OUT, PRODUCTS, require
 from spotcheck import SAMPLE
@@ -272,6 +272,63 @@ def fee_table():
     ]
 
 
+def group_screens():
+    """Follow only the three original representatives, without testing rejected alternatives again."""
+    fit = read(report_path("fit"))["items"]
+    check = read(report_path("check"))["items"]
+    stages = {k: metrics(k) for k in ("fit", "check")}
+    rows = []
+    records = []
+    for g, label in FAMILIES.items():
+        kept = []
+        for stage, data in stages.items():
+            scores = []
+            for p in PRODUCTS:
+                candidate = fit[p]["leaders"][g]["code"]
+                for c, record in data[p].items():
+                    if BOOK[c].group != g:
+                        continue
+                    require(stage == "fit" or candidate == c, "UNPLANNED_PATH")
+                    passed = fit[p]["screen"][c]["pass_screen"] and fit[p]["source_ok"]
+                    if stage == "check":
+                        passed = passed and check[p]["source_ok"] and check[p]["screen"][c]["pass_screen"]
+                        if passed:
+                            kept.append(NAMES[p])
+                    scores.append((record, passed))
+            base = [x["base"] for x, _ in scores if x["base"]["valid"]]
+            rows.append(
+                [
+                    TITLES[stage],
+                    label,
+                    len(scores),
+                    len(base),
+                    sum(a["gross"] > 0 for a in base),
+                    sum(a["gross"] > a["fees"] for a in base),
+                    sum(a["net"] > 0 for a in base),
+                    sum(a["stress"]["valid"] and a["stress"]["net"] > 0 for a, _ in scores),
+                    sum(allowed for _, allowed in scores),
+                ]
+            )
+        records.append(
+            [
+                label,
+                "、".join(kept) or "无",
+                "、".join(NAMES[p] for p in PRODUCTS if check[p]["qualified"] and BOOK[check[p]["choice"]].group == g)
+                or "无",
+            ]
+        )
+    return [
+        "## 哪类持仓能进入下一阶段",
+        "开发期比较全部候选，筛选期只看每个品种事先选出的三条代表。表中盈利列分别按当段结果统计，"
+        "最后一列要求截至当时的所有资格同时满足。费用加压只作压力观察，不单独决定前两阶段的资格。",
+        table(
+            ["阶段", "类别", "组合", "完整", "毛利正", "扣手续费后正", "再扣滑点后正", "成本加压正", "资格通过"], rows
+        ),
+        "同一品种可有多个类别通过前两段，但最多只有一个合格对象进入留出检验，其他规则不再用后面的数据比较。",
+        table(["类别", "代表通过前两段的品种", "按既定排序入选且有资格的品种"], records),
+    ]
+
+
 def details():
     rc = read(HERE / "cash-audit.json")
     bench = json.loads(gzip.decompress(DETAILS.read_bytes()))
@@ -343,6 +400,7 @@ def details():
         "# 稳定性、预算与复核明细",
         "[主结果](report.md) · [共用对照约定](CONTROL.md) · [主方案](METHOD.md) · [验证命令](README.md)",
         *annual_tables(),
+        *group_screens(),
         "## 逐品种选择与共用趋势规则",
         f"在 {count['compared']} 个路径都完整的品种中，主选择的留出净额有 {count['more']} 个高于共用规则。按同一组 20 项检查，主选择通过 {count['primary']} 个，共用趋势通过 {count['control']} 个。共用趋势有 {count['control_eligible']} 个品种通过开发与筛选。结果不改变原始选择。",
         "两列下界都使用 20 项校正，取 10 日和 20 日区块重采样总净额第 0.25 百分位中的较小值。损益均为一手人民币，前置栏只检查共用规则的开发和筛选资格。这里比较的是固定规则各自的净额，没有检验二者差额的统计显著性。",
