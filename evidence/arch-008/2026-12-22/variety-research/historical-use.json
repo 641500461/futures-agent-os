@@ -1,0 +1,44 @@
+{
+  "task": "ARCH-008",
+  "operator_request": "2026-12-22. Historical multi-timeframe research on each existing variety net of fees and slippage. Local only. No change to current simulations.",
+  "record_time": "2026-12-22T08:01:29+00:00",
+  "expires": "2027-01-01T00:00:00+08:00",
+  "sdk": "3.10.2",
+  "provider": "Private local project account via existing loader, TqApi, TqSim and TqBacktest. Trading calendar, historical main-contract map, contract specifications and native K lines only.",
+  "products": [
+    "DCE.lh",
+    "DCE.i",
+    "CZCE.CF",
+    "DCE.c",
+    "DCE.m",
+    "DCE.pp",
+    "DCE.y",
+    "SHFE.au",
+    "SHFE.cu",
+    "SHFE.fu"
+  ],
+  "eligibility": "Dated delivery contracts in the historical main-contract map of these ten products. For each trading date look up the contract as of the previous exchange trading date. No continuous price series, no trading scope expansion.",
+  "history": [
+    "2015-01-01",
+    "2026-12-21"
+  ],
+  "duration_seconds": [
+    60,
+    300,
+    900,
+    86400
+  ],
+  "allowed_uses": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "redistribution_allowed": false,
+  "execution_authority": false,
+  "scope_basis": "Operator requested project-local historical validation for existing varieties, within the current account permissions only. No license changes. Provider terms and paid tiers not independently established. Stop on provider denial.",
+  "persistence": "Raw market data in memory only, no SDK output or credentials. Local derived diagnostics and simulation aggregates. No order, model, publication or service port.",
+  "costs_sha256": "5fd792aa16176f0e289c5082d0d465aebb3a4fb78b3fd459cde4651a2abe04d9",
+  "provider_reference": [
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.backtest.html",
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.api.html"
+  ]
+}
