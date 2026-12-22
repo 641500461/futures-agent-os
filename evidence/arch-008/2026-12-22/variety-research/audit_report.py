@@ -65,6 +65,28 @@ def summarize(studies):
     return totals, rows
 
 
+def coverage(receipts):
+    from intervals import CROSS
+
+    counts = Counter()
+    failed = Counter()
+    for item in receipts.values():
+        data = item["records"]
+        horizons = [BOOK[c].horizon for c in item["signals"]]
+        for i, row in enumerate(data):
+            for h, projections in row[5].items():
+                context = data[i - int(h in CROSS)]
+                for j, outcome in enumerate(projections):
+                    counts[outcome if isinstance(outcome, str) else "priced"] += 1
+                    if outcome != "unresolved":
+                        continue
+                    sign = "-" if j % 2 else "+"
+                    same = any(x == h and s == sign for x, s in zip(horizons, context[4], strict=True))
+                    counts["direction_matches"] += int(same)
+                    failed[(context[1], context[0], row[0], h, same)] += 1
+    return dict(counts=counts, gaps=[[*k, v] for k, v in failed.items()])
+
+
 def resources():
     rows = []
     raw = {}
@@ -78,6 +100,7 @@ def resources():
         for name in ("minutes", "days"):
             require(sum(r[name] for r in z) == sum(q[name] for q in qa.values()), "COUNT_ERROR")
         raw[phase] = dict(
+            coverage=coverage(report["receipts"]),
             days=sum(q["days"] for q in qa.values()),
             minutes=sum(q["minutes"] for q in qa.values()),
             cpu=round(cpu, 3),
@@ -104,6 +127,30 @@ def resources():
             ]
         )
     return raw, rows
+
+
+def unpriced(stats):
+    rows = []
+    gaps = []
+    for stage, values in stats.items():
+        lookup = values["coverage"]
+        w = lookup["counts"]
+        rows.append(
+            [
+                TITLES[stage],
+                *[f"{w.get(k, 0):,}" for k in ("priced", "unfilled", "budget", "unresolved", "direction_matches")],
+            ]
+        )
+        for sym, start, end, h, match, count in lookup["gaps"]:
+            gaps.append([TITLES[stage], sym, start, end, h, "有" if match else "无", count])
+    return [
+        "## 无法成交的区间",
+        "每阶段只统计主方案当时保留的时段。每个时段按多空和两种延迟各测一次，即使没有出现信号也可以有价格投影。以下计数不代表成交笔数。缺退出价且有同向提案时，还须检查对应规则是否实际开仓。未能平仓的路径中断。",
+        table(["阶段", "可计价", "无入场价", "预算不足", "无退出价", "无退出价且有同向提案"], rows),
+        table(["阶段", "月份合约", "信号交易日", "退出交易日", "时段", "同向提案", "路径数"], gaps)
+        if gaps
+        else "所有开仓投影都有可用的退出价格。",
+    ]
 
 
 def shown(flag):
@@ -279,6 +326,7 @@ def details():
         "## 若按当前单手预算限制原选择",
         "按 998.66 元预算对原策略的每次开仓或续持进行额外测算。拦截区间可能导致提前退出或另一次重新入场，费用重新计算。此诊断使用 3 分钟延迟，不重新选规则。实际亏损超限统计按完整持仓而非每日净额。即使测算通过，也不意味着业务风险服务会允许下单。",
         table(["品种", "原笔数", "原净额", "拦截区间", "重算笔数", "重算净额", "重算加压净额", "亏损超限笔数"], limits),
+        *unpriced(stats),
         "## 价格与账本交叉检查",
         f"主研究的第二套账本按方向和持有区间先拼成完整交易，再计算手续费、滑点及每日现金变化。{all_fills:,} 条完整情景路径与原计算一致，另有 {unclosed} 条中断路径按中断处理。重复使用同一份市场资料的自查无法替代独立模型复核。",
         f"抽样共 {totals['repeated_days']} 个品种交易日，含 {totals['rolls']} 次换月。重新读取 {totals['minutes']:,} 根分钟线，复算 {totals['m5_count']:,} 根 5 分钟线、{totals['m15_count']:,} 根 15 分钟线，逐根核对开高低收、成交量与期末持仓量。对 {totals['intervals']:,} 条区间另用逐分钟条件和十进制费用计算。差异列合计 {sum(r[-1] for r in sample)}，包括原生聚合差异、重读不一致和标量计算不一致。",

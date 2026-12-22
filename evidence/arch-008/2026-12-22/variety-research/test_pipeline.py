@@ -103,3 +103,25 @@ def test_yearly_views_do_not_merge_seen_history(monkeypatch):
     headings = report.annual_tables()
     assert "|—|—|+1.00|—|—|+2.00|+3.00|+4.00|+5.00|" in headings[5]
     assert "10|10|10|10|10|10|10|" in headings[2]
+
+
+def test_market_gaps_use_previous_contract_for_overnight_decision():
+    from audit_report import coverage
+
+    r = {
+        "signals": ["on_week", "opening"],
+        "records": [
+            ["2025-05-05", "DCE.m2505", 1, 31, "+0", {}],
+            [
+                "2025-05-06",
+                "DCE.m2509",
+                1,
+                31,
+                "0-",
+                {"ON": ["unresolved", "unresolved", "unfilled", "budget"], "A": ["unresolved", "unresolved", [], []]},
+            ],
+        ],
+    }
+    stats = coverage({"DCE.m": r})
+    assert stats["counts"] == dict(unresolved=4, direction_matches=2, unfilled=1, budget=1, priced=2)
+    assert stats["gaps"][0] == ["DCE.m2505", "2025-05-05", "2025-05-06", "ON", True, 1]
