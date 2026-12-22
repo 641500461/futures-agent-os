@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 from datetime import date
 from decimal import Decimal, ROUND_CEILING
+from fractions import Fraction
 from math import ceil
 
 import numpy as np
@@ -74,7 +75,8 @@ def atr14(ds, asof):
     for prev, v in zip(recent, recent[1:]):
         high, low, close = [int(a) for a in (v[3], v[4], prev[5])]
         values.append(max(high - low, abs(high - close), abs(low - close)))
-    return Decimal(sum(values)) / 14
+    # Preserve exact integer tick boundaries through the stop multiplier.
+    return Fraction(sum(values), 14)
 
 
 def reference_leg(p, d, prev, mins, origin, end, side, lag, mode, atr):
@@ -99,7 +101,7 @@ def reference_leg(p, d, prev, mins, origin, end, side, lag, mode, atr):
     entry = prices[begin][0]
     step = tick(p, prev if cross else d)
     multiple = {"ON": ".9", "SW": "1.4"}.get(mode, ".6")
-    ticks = ceil(atr * Decimal(multiple) / step)
+    ticks = ceil(Fraction(atr) * Fraction(multiple) / step)
     if cross:
         ticks = max(ticks, 3)
     else:

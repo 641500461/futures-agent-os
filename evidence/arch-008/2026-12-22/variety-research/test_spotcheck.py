@@ -7,7 +7,32 @@ import pytest
 
 from intervals import minute_path, economics, tick
 from sources import minute_id, PRODUCTS
-from spotcheck import compare_bars, reference_leg
+from spotcheck import compare_bars, reference_leg, atr14
+
+
+def test_nine_tick_stop_does_not_round_up_due_to_repeating_atr():
+    # 90 ticks of total range / 14 * 1.4 is exactly 9 ticks. Rounding the ATR
+    # before multiplying can push this to 9.000...001 and hide a real stop.
+    prev, d = date(2025, 6, 16), date(2025, 6, 17)
+    history = np.array(
+        [
+            [minute_id(prev) - i * 1440, i, 250000, 250000 + (1200 if i == 1 else 600), 250000, 250000, 10, 2]
+            for i in range(15, 0, -1)
+        ]
+    )
+    start, end = minute_id(prev, 14, 45), minute_id(d, 14, 45)
+    prices = np.array(
+        [
+            [start + 3, 1, 250000, 250000, 249100, 249100, 12, 9],
+            [end + 3, 2, 250000, 250000, 250000, 250000, 15, 9],
+        ]
+    )
+    leg = reference_leg("DCE.c", d, prev, prices, start, end, 1, 3, "SW", atr14(history, prev))
+    assert leg.stopped and leg.gross == -9000 and leg.early
+    actual = minute_path(
+        prices, start + 3, end + 3, 1, economics("DCE.c"), 100, 100, 9000 / 14, "SW", minute_id(prev, 20, 50)
+    )
+    assert actual == leg
 
 
 def test_native_aggregate_price_volume_oi_and_clock():
