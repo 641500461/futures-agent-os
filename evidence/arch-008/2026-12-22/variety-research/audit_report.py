@@ -343,13 +343,19 @@ def details():
 
 
 def main():
+    from opportunities import document
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if not args.check:
         audit_path().write_text(aggregate())
     text, stats = details()
-    for name, body in [("audit.md", text), ("resources.json", json.dumps(stats, indent=2, sort_keys=True) + "\n")]:
+    for name, body in [
+        ("audit.md", text),
+        ("opportunities.md", document()),
+        ("resources.json", json.dumps(stats, indent=2, sort_keys=True) + "\n"),
+    ]:
         dest = HERE / name
         if args.check:
             require(dest.read_text() == body, "AUDIT_CHANGED")
