@@ -13,6 +13,7 @@ from reporting import money, table, NAMES, TITLES
 from screening import PLAN, STAGES, report_path, read, metrics
 from sources import HERE, OUT, PRODUCTS, require
 from spotcheck import SAMPLE
+from signals import BOOK
 
 
 def audit_path():
@@ -113,6 +114,76 @@ def fmt(v):
     return money(v, 2, True)
 
 
+def annual_tables():
+    cash = {name: metrics(name) for name in STAGES}
+    choices = read(report_path("check"))["items"]
+    dev = read(report_path("fit"))["items"]
+    years, stages, rolls = [], [], []
+    for p in PRODUCTS:
+        selected = choices[p]["choice"]
+        annual = []
+        for phase in STAGES:
+            m = cash[phase][p][selected]["base"]
+            labels = (
+                ("2019", "2020", "2021", "2022", "2023")
+                if phase == "fit"
+                else ("2024",)
+                if phase == "check"
+                else ("2025", "2026")
+                if phase == "test"
+                else ("2026",)
+            )
+            for y in labels:
+                annual.append(fmt(m["annual"][y]) if m["valid"] and y in m["annual"] else "—" if m["valid"] else "中断")
+        years.append([NAMES[p], BOOK[selected].title, *annual])
+    for y in (2021, 2022, 2023):
+        for p in PRODUCTS:
+            for item in dev[p]["walk"]:
+                if item["year"] == y:
+                    rolls.append(
+                        [
+                            y,
+                            NAMES[p],
+                            BOOK[item["code"]].title,
+                            shown(item["qualified"]),
+                            item["trades"],
+                            fmt(item["net"]),
+                            fmt(item["stress"]),
+                        ]
+                    )
+    for stage in STAGES:
+        records = [entry for p in PRODUCTS for entry in cash[stage][p].values()]
+        base = [a["base"] for a in records if a["base"]["valid"]]
+        stages.append(
+            [
+                TITLES[stage],
+                len(records),
+                len(base),
+                sum(item["gross"] > 0 for item in base),
+                sum(item["gross"] > item["fees"] for item in base),
+                sum(item["net"] > 0 for item in base),
+                sum(r["stress"]["valid"] and r["stress"]["net"] > 0 for r in records),
+                sum(r["combined"]["valid"] and r["combined"]["net"] > 0 for r in records),
+            ]
+        )
+    return [
+        "## 手续费与滑点筛掉了多少组合",
+        "各列以完整路径计数，正收益要求严格大于零。开发期为全部组合，筛选期每品种三个代表，后续每品种一个固定对象。压力与联合加压独立核算，延迟会改变成交路径。",
+        table(
+            ["阶段", "比较数", "主路径完整", "毛利正", "扣手续费后正", "再扣滑点后正", "加压后正", "联合加压后正"],
+            stages,
+        ),
+        "## 同一条规则的逐年表现",
+        "以 2024 年结束时确定的规则回看各年，每格为主情景净额。2019 至 2023 年参与开发，2024 年参与筛选。2025 年和 2026 年上半年为留出期，末列截至 12 月 21 日。空白横线代表当时没有样本。跨年按每日重估归属。",
+        table(
+            ["品种", "选定规则", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026 上", "2026 下"], years
+        ),
+        "## 当时只看过去会怎样",
+        "另用开发期逐年向前走。每个年初只看此前至少 400 个交易日，在该品种全部规则中选一条，再以空仓开始检验当年。每年可以不同，与最终固定对象分开列示。未达到此前门槛的对象只作诊断。生猪到 2023 年才有足够前序日期。",
+        table(["回放年", "品种", "年初选定规则", "此前门槛", "当年笔数", "当年净额", "当年加压净额"], rolls),
+    ]
+
+
 def details():
     rc = read(HERE / "cash-audit.json")
     bench = json.loads(gzip.decompress(DETAILS.read_bytes()))
@@ -183,6 +254,7 @@ def details():
     lines = [
         "# 稳定性、预算与复核明细",
         "[主结果](report.md) · [共用对照约定](CONTROL.md) · [主方案](METHOD.md) · [验证命令](README.md)",
+        *annual_tables(),
         "## 逐品种选择与共用趋势规则",
         f"在 {count['compared']} 个路径都完整的品种中，主选择的留出净额有 {count['more']} 个高于共用规则。按同一组 20 项检查，主选择通过 {count['primary']} 个，共用趋势通过 {count['control']} 个。共用趋势有 {count['control_eligible']} 个品种通过开发与筛选。结果不改变原始选择。",
         "两列下界都使用 20 项校正，取 10 日和 20 日区块重采样总净额第 0.25 百分位中的较小值。损益均为一手人民币，前置栏只检查共用规则的开发和筛选资格。这里比较的是固定规则各自的净额，没有检验二者差额的统计显著性。",

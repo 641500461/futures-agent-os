@@ -88,3 +88,18 @@ def test_all_audit_dates_and_counts_are_required():
     inputs[0]["checks"]["SHFE.au"]["m5_count"] -= 1
     with pytest.raises(ValueError, match="NATIVE_COUNT"):
         summarize(inputs)
+
+
+def test_yearly_views_do_not_merge_seen_history(monkeypatch):
+    import audit_report as report
+
+    def records(stage):
+        yy = {"fit": {"2021": 100}, "check": {"2024": 200}, "test": {"2025": 300, "2026": 400}, "seen": {"2026": 500}}
+        x = dict(valid=True, annual=yy[stage], gross=500, fees=200, net=150)
+        return {p: {"trend": {"base": x, "stress": x, "combined": x}} for p in PRODUCTS}
+
+    monkeypatch.setattr(report, "metrics", records)
+    monkeypatch.setattr(report, "read", lambda _: {"items": {p: {"choice": "trend", "walk": []} for p in PRODUCTS}})
+    headings = report.annual_tables()
+    assert "|—|—|+1.00|—|—|+2.00|+3.00|+4.00|+5.00|" in headings[5]
+    assert "10|10|10|10|10|10|10|" in headings[2]
