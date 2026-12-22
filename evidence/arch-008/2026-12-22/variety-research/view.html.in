@@ -52,10 +52,10 @@ button.gridrow[aria-pressed=true]{background:var(--selected);box-shadow:inset 4p
 button.gridrow[aria-pressed=true] .first strong:after{content:" ✓";color:var(--green)}
 button.gridrow:focus-visible{outline-offset:-3px}
 .first strong{font-weight:610}.first small{margin-left:6px}.first .caption{display:block;font-size:12px;font-weight:400;color:var(--soft);line-height:1.35}
-.track{display:block;height:18px;position:relative}
-.track:before{position:absolute;left:50%;top:-2px;height:22px;content:"";border-left:1px solid var(--border)}
-.track i{position:absolute;top:3px;height:12px;background:var(--gfill);border-radius:2px}
-.track i.loss{background:var(--rfill)}
+.track{display:flex;justify-content:center;gap:3px;min-width:0}
+.qcell{flex:1;max-width:37px;min-width:0;text-align:center;background:var(--track);font-size:14px;line-height:23px;font-weight:600;border-radius:3px}
+.qcell.pos{background:color-mix(in srgb,var(--gfill) 17%,var(--paper))}
+.qcell.neg{background:color-mix(in srgb,var(--rfill) 20%,var(--paper))}
 .center{text-align:center}
 .num{font-weight:600}.pos{color:var(--green)}.neg{color:var(--red)}
 .ruling{font-size:12px;color:var(--soft)}.ruling.yes{color:var(--green);font-weight:600}
@@ -102,13 +102,14 @@ footer{padding:5px 2px}
  #ranks{--columns:1.35fr .9fr 1.3fr 52px}
  .hideXs{display:none}.gridrow{padding-inline:12px;gap:7px;font-size:12px}
  .first strong{font-size:14px}.first small{margin-left:4px;font-size:11px}.first .caption{font-size:11px}
- .colheads{font-size:11px}.track i{height:9px;top:4px}
+ .colheads{font-size:11px}.track{gap:2px}.qcell{font-size:11px}
  #totals{grid-template-columns:1fr 1fr}.total b{font-size:17px}
  #selection{margin-top:12px}section{border-radius:10px}
  #equity{height:248px}#day{min-height:42px}#headline{font-size:14px}
  .ruling{font-size:11px}h2{font-size:17px}th,td{padding:7px 6px}
 }
-@media(max-width:395px){#ranks{--columns:1fr minmax(80px,1fr) 55px}.track,.axis{display:none}.gridrow{font-size:13px}}
+@media(max-width:490px){#ranks{--columns:1fr minmax(94px,1fr) 55px}.axis{display:none}.gridrow{font-size:13px}
+ .track{grid-column:1/-1;grid-row:2}.qcell{max-width:none;line-height:17px;font-size:12px}}
 @media print{main{padding:0}section{border:0;margin:6px 0}.pad,.padhead{padding:8px}.controls,#day,footer a{display:none}
  .gridrow{min-height:0!important;padding:4px 10px}.pair,figure{break-inside:avoid}}
 </style>
@@ -135,7 +136,7 @@ footer{padding:5px 2px}
 <p id="cost"></p>
 </div>
 <div class="gridrow colheads" aria-hidden="true">
-<span class="first">品种与规则</span><span class="center axis">亏损　│　盈利</span><span>净额（元）</span>
+<span class="first">品种与规则</span><span class="center axis">季度盈亏</span><span>净额（元）</span>
 <span class="hideXs">笔数</span><span class="hideSm">最大回撤</span><span class="hideMd" id="blocks">半年为正</span><span>留出判定</span>
 </div>
 <div id="rows" role="group" aria-label="品种和规则明细"></div>
@@ -181,7 +182,7 @@ footer{padding:5px 2px}
 <h3>读数口径</h3>
 <p>每个品种各自按一手评估，未合并为账户收益。日线和上一完整周提供背景，1 分钟线生成 5 分钟与 15 分钟信号。按上一交易日的实际主力合约选月，换月先用原合约结算。跨日和隔夜的止损预算与日内不同，风险不能按一手净额直接比较。</p>
 <p>手续费依据项目快照与压力假设，无法还原逐日经纪商账单。分钟首笔价无法验证排队或涨跌停时能否成交。留出期为 2025 年 1 月至 2026 年 6 月。2026 年下半年的日期曾用于先前研究，只作跟踪。切换窗口和成本只改变查看方式，不会更换选定策略或留出判定。</p>
-<p><a href="METHOD.md">完整规则与门槛</a>　<a href="comparisons.csv">全部候选数据</a>　<a href="trades.csv">逐笔明细</a>　<a href="README.md">离线复算</a></p>
+<p><a href="findings.md">分品种解读</a>　<a href="opportunities.md">信号与成交</a>　<a href="timing.md">择时对照</a>　<a href="audit.md">年度与预算</a>　<a href="METHOD.md">完整规则</a>　<a href="comparisons.csv">全部候选</a>　<a href="trades.csv">逐笔明细</a>　<a href="README.md">离线复算</a></p>
 </footer>
 </main>
 <script type="application/json" id="payload">@@REPORT@@</script>
@@ -207,18 +208,19 @@ get("scenario").value="base";
 function tableRows(){
  const values=opts.map(r=>grid(r).m);
  const main=stage()==="test", dates=stages[stage()];
- const bound=Math.max(1,...values.map(v=>Math.abs(v.net||0)));
  get("title").textContent=(main?"留出检验":"近期观察")+" · "+dates[0].slice(0,7).replace("-",".")+" – "+dates.at(-1).slice(0,7).replace("-",".");
- get("cost").textContent=box.hints[sc()]+" · "+dates.length+" 个交易日 · "+values.filter(v=>v.net>0).length+" 个净额为正";
+ get("cost").textContent=box.hints[sc()]+" · "+dates.length+" 个交易日 · "+values.filter(v=>v.net>0).length+" 个净额为正。季度从左到右排列，＋ 盈利，− 亏损，0 持平。";
  get("blocks").textContent=main?"半年为正":"季度为正";
  get("rows").innerHTML=opts.map((r,i)=>{
-   const a=values[i], v=a.net||0, ratio=Math.abs(v)/bound*50;
+   const a=values[i];
    const blocks=Object.values(main?a.half:a.quarter);
-   const style="width:"+ratio+"%;left:"+(v<0?50-ratio:50)+"%";
+   const strip=a.valid?Object.entries(a.quarter).map(([q,v])=>
+     '<span class="qcell '+ink(v)+'" aria-label="'+q+' 净额 '+n(v,true)+' 元">'+(v>0?'＋':v<0?'−':'0')+'</span>'
+   ).join(""):'—';
    const count=blocks.filter(x=>x>0).length;
    return '<button type="button" class="gridrow" data-row="'+i+'" aria-pressed="'+(i===index)+'" aria-controls="selection">'+
    '<span class="first"><strong>'+r.label+'</strong><small>'+r.slug+'</small><span class="caption">'+r.policy+'</span></span>'+
-   '<span class="track" aria-hidden="true"><i class="'+(v<0?'loss':'')+'" style="'+style+'"></i></span>'+
+   '<span class="track">'+strip+'</span>'+
    '<span class="num '+ink(a.net)+'">'+n(a.net,true)+'</span><span class="hideXs">'+(a.valid?a.trades:"—")+'</span>'+
    '<span class="hideSm">'+num(a.drawdown,a.valid)+'</span><span class="hideMd">'+(a.valid?count+' / '+blocks.length:"—")+'</span>'+
    '<span class="ruling '+(r.pass_test?'yes':'')+'">'+(r.pass_test?'通过':r.qualified?'未通过':'仅诊断')+'</span></button>';
@@ -250,8 +252,10 @@ function focusDetail(){
  get("lower").textContent="留出期主情景的重采样下界　"+(r.evidence.length?r.evidence.map(b=>b.block+" 日区块 "+n(b.low,true)+" 元").join("，")+"。按十个品种校正，取第 0.5 百分位。":"无完整估计。");
  get("risk").textContent=a.valid&&a.trades?
    "胜率 "+(a.win/a.trades*100).toFixed(1)+"%　多头 "+a.long+" 笔，空头 "+(a.trades-a.long)+" 笔　止损 "+a.stops+" 笔，其中跳空 "+a.gaps+" 笔　最差单笔 "+n(a.worst,true)+" 元　去最佳三天 "+n(a.trimmed,true)+" 元　低成交量交易不计盈利 "+n(a.thin_adjusted,true)+" 元。":a.valid?"当前情景无交易。":stopText;
- const t=side.stability;
- get("resilience").textContent=t&&t.windows?"主情景滚动 60 日有 "+t.positive+" / "+t.windows+" 个窗口盈利，最差窗口 "+n(t.worst_window,true)+" 元。每边保本滑点约 "+(t.break_even===null?"—":t.break_even.toFixed(2))+" 跳。以 998.66 元为参照，入场预算超限 "+t.risk_above+" 次，实际单笔亏损超限 "+t.loss_above+" 次。":"";
+ const t=side.stability,b=side.budget;
+ const slipNote=!t||t.break_even===null?"":t.break_even<0?"即使滑点为零，扣手续费后仍亏损。":"每边保本滑点约 "+t.break_even.toFixed(2)+" 跳。";
+ get("resilience").textContent=t&&t.windows?"主情景滚动 60 日有 "+t.positive+" / "+t.windows+" 个窗口盈利，最差窗口 "+n(t.worst_window,true)+" 元。"+slipNote+"以 998.66 元为参照，入场预算超限 "+t.risk_above+" 次，实际单笔亏损超限 "+t.loss_above+" 次。":"";
+ if(b)get("resilience").textContent+="按预算重新回放主情景，"+(b.net===null?stopText:b.trades?b.trades+" 笔完整交易，净额 "+n(b.net,true)+" 元。":"没有可开仓的样本。");
  get("reason").textContent="开发期比较 "+r.train_n+" 条规则，"+r.train_ok+" 条达到开发门槛。各类固定一个代表再做 2024 年筛选。下表列主情景净额（元）。";
  get("pool").innerHTML=r.shortlist.map(x=>'<tr class="'+(x.code===r.code?'emphasis':'')+'"><td>'+x.group+' · '+x.name+(x.code===r.code?' ✓':'')+'</td><td>'+colored(x.fit)+'</td><td>'+colored(x.check)+'</td><td>'+(x.train_ok&&x.check_ok?'通过':'未通过')+'</td></tr>').join("");
  get("walk").textContent="开发期滚动对照，每年只用此前数据选一条。"+r.walk.map(x=>x.year+" 年 "+n(x.net,true)+" 元"+(x.qualified?"":"（诊断）")).join(" · ");

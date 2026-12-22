@@ -8,6 +8,7 @@ from io import StringIO
 import json
 
 from pack import read_package, unpack, evaluate
+from control import veto
 from replay import by_period
 from reconcile import recalc, limits, stability
 from screening import read, report_path, metrics
@@ -185,6 +186,7 @@ def series(p, receipt, code, details):
         controls={k: vals[k].metrics["net"] for k in ("long", "short", "opposite")},
         dates=dates,
         stability=stability(independent, path, limits()) if independent is not None else None,
+        budget=veto(p, data, code) if independent is not None else None,
     )
 
 
@@ -230,7 +232,11 @@ def build():
                 horizon=rule.horizon,
                 group=FAMILIES[rule.group],
                 time=PERIODS[rule.horizon],
-                idea=rule.rationale,
+                idea=(
+                    "昨收位于最近二十日高低区间的顶部或底部两成，近五日方向一致，尾盘未明显转向。"
+                    if code == "channel"
+                    else rule.rationale
+                ),
                 train_n=train["compared"],
                 train_ok=train["qualified"],
                 qualified=select["qualified"],
@@ -371,7 +377,7 @@ def markdown(data, hist, stocks):
         "# 十个期货品种的多周期净收益回测",
         f"**{stats['passed']}/10 通过留出期全部条件，{stats['recent']}/10 同时通过近期观察。** 先在开发期逐品种对比 330 个组合，在 2024 年从每品种三个候选中选定一条。{stats['fit']} 条通过前两阶段。没有通过的品种仍保留一个诊断对象，后续盈利不能改变其资格。",
         f"留出期为 2025 年 1 月至 2026 年 6 月，共 {len(data['calendar']['test'])} 个交易日。以一手计算，{stats['positive']} 个主情景净额为正，{stats['stable']} 个连续三个半年为正，{stats['stress']} 个在成本加压下为正，{stats['combined']} 个在联合加压下为正。这些数均含诊断对象。每个品种单独测算，没有合并为账户收益。",
-        "[按品种查看成本、曲线与交易](report.html) · [逐年、共用策略及预算复核](audit.md) · [筛选与成本口径](METHOD.md) · [全部候选](comparisons.csv) · [留出期与近期逐笔](trades.csv) · [复算与限制](README.md)",
+        "[解读](findings.md) · [按品种查看成本、曲线与交易](report.html) · [逐年与预算复核](audit.md) · [信号与开仓](opportunities.md) · [日期移位对照](timing.md) · [筛选与成本口径](METHOD.md) · [全部候选](comparisons.csv) · [留出期与近期逐笔](trades.csv) · [复算与限制](README.md)",
         "## 一手人民币净额",
         "主情景等待 3 分钟，每边 1 跳，平今至少按平昨收费。成本加压为每边 2 跳，手续费两倍，铁矿石四倍。联合加压再将等待延长到 5 分钟。金额包含开平费用和滑点，回撤列为按日累计净额的峰谷差。",
         table(
@@ -482,7 +488,7 @@ def risk_row(r):
         f"{a['positive']} / {a['windows']}",
         money(a["worst_window"]),
         " 至 ".join(a["low_range"]),
-        "—" if a["break_even"] is None else f"{a['break_even']:.2f}",
+        "—" if a["break_even"] is None else "零滑点仍亏" if a["break_even"] < 0 else f"{a['break_even']:.2f}",
         a["risk_above"],
         a["loss_above"],
     ]

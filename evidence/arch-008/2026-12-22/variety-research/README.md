@@ -39,7 +39,7 @@ nice -n 15 .venv/bin/python -B "$R/verify.py"
 2. [collect.py](collect.py) 分批串行回放，使用同目录 [intervals.py](intervals.py) 投影事前固定的时间区间、止损和费用。开发期先验证可用性与回放，再登记主方案和共用对照。后续按 `fit → check → test → seen` 顺序处理。
 3. 每阶段采集结束后先运行 `screening.py freeze 阶段名`，再运行 `control.py prepare 阶段名`。前一阶段选择、代码版本和采集时间不符合要求时，不接受下一阶段结果。不同阶段从空仓开始。
 4. [spotcheck.py](spotcheck.py) 只在对应阶段冻结后按预选日期开启另一段窗口，对照完整分钟摘要、5 分钟、15 分钟和交易日原生 K 线。用完整日线按 ISO 周重建上个交易周，另外复算前序日线变化，再用逐分钟标量算法复算止损与成本。[抽样记录](source-recheck.json) 仅保存核对数量和差异，不保存原始价格。
-5. 全部完成后运行 `control.py report`、`reconcile.py`、`audit_report.py` 和 `reporting.py` 生成报告。分析代码不写业务表或 Agent 检查点。
+5. 全部完成后依次运行 `control.py report`、`reconcile.py`、`audit_report.py`、`reporting.py` 和 `timing.py` 生成报告。分析代码不写业务表或 Agent 检查点。
 
 ## 代码和记录
 

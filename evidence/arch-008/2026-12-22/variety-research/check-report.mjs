@@ -51,11 +51,23 @@ for(const stage of ["test","seen"]){
   assert(get("cost").textContent.includes(report.hints[k]));
   assert.equal(get("rows").innerHTML.split("data-row=").length-1,10);
   assert.equal(get("rows").innerHTML.split('aria-pressed="true"').length-1,1);
+  const strips=get("rows").innerHTML.split('class="track">').slice(1);
+  assert.equal(strips.length,10);
   for(const [i,item] of report.instruments.entries()){
    get("rows").events.click({target:buttons[i]});
    assert.equal(buttons.filter(b=>b.selected).length,1);
    assert(buttons[i].selected);
    const v=item[stage].options[k],a=v.m;
+   const cellText=strips[i].split('</button>')[0];
+   const signs=[...cellText.matchAll(/class="qcell [^"]*" aria-label="[^"]+">([^<]+)</g)].map(m=>m[1]);
+   assert.deepEqual(signs,a.valid?Object.values(a.quarter).map(v=>v>0?"＋":v<0?"−":"0"):[]);
+   const b=item[stage].budget;
+   if(b&&b.net!==null){
+    const result=get("resilience").textContent;
+    assert(result.includes("按预算重新回放主情景"));
+    if(b.trades)assert(result.includes(n(b.net)));
+    else assert(result.includes("没有可开仓的样本"));
+   }
    assert(get("productTitle").textContent.includes(item.label));
    assert(get("productTitle").textContent.includes(item.policy));
    assert(get("costs").innerHTML.includes(title));
