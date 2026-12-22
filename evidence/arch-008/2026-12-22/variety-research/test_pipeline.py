@@ -165,3 +165,28 @@ def test_group_report_requires_previous_qualification(monkeypatch):
     rows = report.group_screens()
     assert "|筛选期|跨日|1|1|1|1|1|1|0|" in rows[2]
     assert "|日内|玉米|玉米|" in rows[-1] and "|隔夜|玉米|无|" in rows[-1] and "|跨日|无|无|" in rows[-1]
+
+
+def test_budget_follow_up_never_promotes_diagnostics(monkeypatch):
+    import audit_report as report
+    from control import veto
+    from pack import unpack, evaluate
+
+    p = "DCE.c"
+    leg = Leg(7000, 300, 300, 500, 500, 300, 300, 200, 200, 0, 0, 0, 0, -200, 150000, 0)
+    src = dict(
+        signals=["trend"],
+        records=[[d, "DCE.c2505", 1, 31, "+", {"SW": [leg] * 4}] for d in ("2025-03-05", "2025-03-06")],
+    )
+    data = unpack(p, src)
+    choices = {p: dict(qualified=True, choice="trend"), "DCE.pp": dict(qualified=False, choice="trend")}
+    results = evaluate(p, data, "trend")[1]["base"].metrics
+    after = veto(p, data, "trend")
+    monkeypatch.setattr(report, "PRODUCTS", tuple(choices))
+    monkeypatch.setattr(report, "read_package", lambda s: {"receipts": {p: src}})
+    monkeypatch.setattr(report, "metrics", lambda s: {p: {"trend": {"base": results}}})
+    lines = report.other_budget(choices, {"seen": {p: {"budget": after}}})
+    assert lines[-1].count("|玉米|1|") == 2 and "聚丙烯" not in lines[-1]
+    assert after["trades"] == 0 and after["net"] == 0
+    with pytest.raises(ValueError, match="BUDGET_REPLAY"):
+        report.other_budget(choices, {"seen": {p: {"budget": {}}}})

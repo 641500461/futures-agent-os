@@ -335,6 +335,42 @@ def group_screens():
     ]
 
 
+def other_budget(selected, bench):
+    """Same rules and nominal risk budget as the test, no new qualification decisions."""
+    from control import veto
+    from pack import unpack
+
+    summaries = []
+    for stage in ("check", "seen"):
+        data = read_package(stage)["receipts"]
+        measures = metrics(stage)
+        for p in PRODUCTS:
+            if not selected[p]["qualified"]:
+                continue
+            code = selected[p]["choice"]
+            original = measures[p][code]["base"]
+            limited = veto(p, unpack(p, data[p]), code)
+            if stage == "seen":
+                require(bench[stage][p]["budget"] == limited, "BUDGET_REPLAY")
+            summaries.append(
+                [
+                    TITLES[stage],
+                    NAMES[p],
+                    original["trades"],
+                    fmt(original["net"]),
+                    limited["vetoed_intervals"],
+                    limited["trades"],
+                    fmt(limited["net"]),
+                    fmt(limited["stress"]),
+                ]
+            )
+    return [
+        "### 筛选期与近期观察的预算对照",
+        "仅展示前两阶段都通过的品种。筛选期沿用原来选出的规则。零笔时净额为零，表示预算内没有成交样本。",
+        table(["阶段", "品种", "原笔数", "原净额", "拦截区间", "重算笔数", "重算净额", "重算加压净额"], summaries),
+    ]
+
+
 def details():
     rc = read(HERE / "cash-audit.json")
     bench = json.loads(gzip.decompress(DETAILS.read_bytes()))
@@ -429,8 +465,9 @@ def details():
         "所有品种用相同五票方向与续持条件，属于对照研究。加压两列均为留出期。近期观察单列，不能改变此前的结果。",
         table(["品种", "开发期", "2024 年", "留出期", "近期观察", "成本加压", "联合加压", "近期判定"], by_year),
         "## 若按当前单手预算限制原选择",
-        "按 998.66 元预算对原策略的每次开仓或续持进行额外测算。拦截区间可能导致提前退出或另一次重新入场，费用重新计算。此诊断使用 3 分钟延迟，不重新选规则。实际亏损超限统计按完整持仓而非每日净额。即使测算通过，也不意味着业务风险服务会允许下单。",
+        "下表覆盖留出期。按 998.66 元预算对原策略的每次开仓或续持进行额外测算。拦截区间可能导致提前退出或另一次重新入场，费用重新计算。此诊断使用 3 分钟延迟，不重新选规则。实际亏损超限以完整持仓统计。即使测算通过，也不意味着业务风险服务会允许下单。",
         table(["品种", "原笔数", "原净额", "拦截区间", "重算笔数", "重算净额", "重算加压净额", "亏损超限笔数"], limits),
+        *other_budget(selected, bench),
         *fee_table(),
         *unpriced(stats),
         "## 价格与账本交叉检查",
