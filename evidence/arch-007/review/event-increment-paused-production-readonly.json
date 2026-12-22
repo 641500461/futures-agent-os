@@ -1,0 +1,86 @@
+{
+  "read_only": "on",
+  "checked_at": "2026-10-30 13:22:19.160269+08:00",
+  "producer": [
+    {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "decision_scope": "prod-ag2612-simulation",
+      "producer_id": "internal-main",
+      "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+      "generation": 4,
+      "state": "SHADOW",
+      "evidence_ref": "evidence:arch007-20261030",
+      "updated_at": "2026-10-30 12:39:54.307018+08:00"
+    }
+  ],
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "service": {
+    "singleton": true,
+    "status": "RECOVERING",
+    "started_at": "2026-10-30 13:20:43.852917+08:00",
+    "heartbeat_at": "2026-10-30 13:22:18.923470+08:00",
+    "last_quote_at": "2026-10-22 00:26:55.505654+08:00",
+    "last_snapshot_id": "00000000-0000-748f-9481-1a1127d869f4",
+    "updated_at": "2026-10-30 13:22:18.923470+08:00"
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89"
+  },
+  "counts": {
+    "lot": 0,
+    "order": 2,
+    "fill": 2,
+    "ledger": 3
+  },
+  "working_orders": 0,
+  "health": [
+    {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "environment_policy_ref": "environment://simulation-only",
+      "permits": false,
+      "valid_until_at": "2026-12-01 00:00:00+08:00",
+      "state_version": 1,
+      "recorded_at": "2026-10-30 11:57:45.028636+08:00"
+    }
+  ],
+  "preserved_legacy_work": {
+    "records": 10,
+    "mismatches": []
+  },
+  "economic_baseline_match": true,
+  "model_receipt_counts": [],
+  "stage": "SOURCE_EVENT_INCREMENT_PAUSED_DEPLOYED",
+  "processes": {
+    "main": {
+      "pid": 87798,
+      "running": true,
+      "expected_script": true,
+      "exact_internal_config": true
+    },
+    "learning": {
+      "pid": 89636,
+      "running": true,
+      "expected_script": true
+    },
+    "delivery": {
+      "pid": 15977,
+      "running": true,
+      "expected_script": true
+    }
+  },
+  "all_31_source_hashes_match": true,
+  "final_runtime_sha": "e2e37910fd9f44774c63e8ab29f1b41374f9f8b7a7aa775e8a47f94af663be8c",
+  "source_mtimes": {
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "2026-10-30T05:16:32.260650+00:00",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "2026-10-30T05:01:11.847377+00:00"
+  },
+  "source_files_saved_before_service_started": true,
+  "resume_permission": false,
+  "task_complete": false
+}

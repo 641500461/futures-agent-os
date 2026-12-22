@@ -130,8 +130,14 @@ class RiskEngine:
     def __init__(self, constitution: RiskConstitution) -> None:
         self.constitution = constitution
 
-    def size(self, plan: TradePlan) -> Decimal:
-        distance = abs(plan.entry_price - plan.protection.stop_price)
+    def size(self, plan: TradePlan, *, contract_multiplier: Decimal = Decimal("1")) -> Decimal:
+        if (
+            not isinstance(contract_multiplier, Decimal)
+            or not contract_multiplier.is_finite()
+            or contract_multiplier <= 0
+        ):
+            raise ValueError("contract multiplier must be positive")
+        distance = abs(plan.entry_price - plan.protection.stop_price) * contract_multiplier
         if distance <= 0:
             raise ValueError("risk is not computable")
         quantity = min(plan.quantity, self.constitution.max_single_loss / distance)
@@ -158,6 +164,8 @@ class RiskEngine:
         instrument_exposure: Decimal | None = None,
         direction_exposure: Decimal | None = None,
         portfolio_exposure: Decimal | None = None,
+        contract_multiplier: Decimal = Decimal("1"),
+        contract_margin_ratio: Decimal | None = None,
     ) -> RiskDecision:
         # These aliases make the boundary explicit for callers that expose
         # account facts as ``*_used``/``*_exposure`` while retaining the
@@ -259,7 +267,7 @@ class RiskEngine:
         ):
             return self._reject(plan, decision_id, now, RiskRuleCode.DELIVERY_TOO_NEAR)
         try:
-            quantity = self.size(plan)
+            quantity = self.size(plan, contract_multiplier=contract_multiplier)
         except ValueError:
             return RiskDecision(
                 decision_id,
@@ -276,8 +284,19 @@ class RiskEngine:
                 risk_constitution_version=self.constitution.version,
                 risk_constitution_hash=self.constitution.content_hash,
             )
-        loss = abs(plan.entry_price - plan.protection.stop_price) * quantity
-        margin = plan.entry_price * quantity * self.constitution.margin_rate
+        loss = abs(plan.entry_price - plan.protection.stop_price) * quantity * contract_multiplier
+        if contract_margin_ratio is not None and (
+            not isinstance(contract_margin_ratio, Decimal)
+            or not contract_margin_ratio.is_finite()
+            or contract_margin_ratio <= 0
+        ):
+            return self._reject(plan, decision_id, now, RiskRuleCode.RISK_NOT_COMPUTABLE)
+        margin = (
+            plan.entry_price
+            * quantity
+            * (contract_margin_ratio if contract_margin_ratio is not None else self.constitution.margin_rate)
+            * contract_multiplier
+        )
         if loss > self.constitution.max_single_loss:
             return RiskDecision(
                 decision_id,

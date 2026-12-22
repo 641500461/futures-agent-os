@@ -1,0 +1,39 @@
+{
+  "task": "ARCH-007",
+  "assessment": "EXISTING_SOURCE_EVENT_ADAPTER_CONNECTION_REQUIRED_AS_RUNTIME_ASSEMBLY_FIX",
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "medium",
+  "actual_runtime_identity": "NOT_EXPOSED",
+  "method": "Read-only source/design assessment; no implementation or production changes",
+  "references": [
+    "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md:7",
+    "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md:37",
+    "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md:120",
+    "docs/ROADMAP.md:28",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py:InternalScheduler.tick",
+    "src/futures_agent_os/agent_orchestration/arch_shadow_events.py:SourceEventReader",
+    "scripts/run_arch_shadow_service.py:existing event-monitoring assembly",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py:ShadowStore.enqueue_source_event"
+  ],
+  "finding": "Installed InternalScheduler only emits due_calendar_events and omits already completed ARCH002 source-event ingress; calendar DEFER can leave next fresh qualified source unobserved until next calendar tick. Genuine installed runtime should retain completed calendar plus source event entrypoints.",
+  "minimal_scope": [
+    "Reuse SourceEventReader.recent MARKET/ACCOUNT/SYSTEM and source payload contracts",
+    "Reuse atomic enqueue_source_event and existing per-origin/account/scope/instrument/calendar/timebucket cooldown fencing",
+    "Keep exact installed account and AG instrument, current phase/source time/hash checks, simulation owner producer/workflow fences",
+    "Use independent cognition thread, no owner/capture lock during models, no Bot/timer/newstrategy changes"
+  ],
+  "time_warning": "Avoid running slow calendar model first and then scanning source events with stale tick now. Bound event admission before slow calls or refresh actual current time for scan/eligibility; exact-source replay still retains original event reference/time.",
+  "necessary_checks": [
+    "Actual persisted source rows produce scheduler workflow/checkpoint source refs for existing origins",
+    "Duplicate/restart source reuses same run and cooldown suppresses alternate same-bucket sources",
+    "Wrongscope/future/outphase sources excluded; heartbeat-only tick invokes no model",
+    "Lease/generation changes during long cognition remain unable to authorize orders",
+    "Fresh consumed Q4 can trigger even when calendar run already terminalDEFER in same period"
+  ],
+  "not_added_to_007": [
+    "No mandatory complete tradingday or every origin live model field call",
+    "No forced natural trade or ARCH008 trade-to-learning field proof",
+    "No new cadence, broad portfolio watcher, user authorization expansion or real routing"
+  ],
+  "current_stage": "g4SHADOW/controlpaused remains safe; not a permission to ACTIVE/resume"
+}

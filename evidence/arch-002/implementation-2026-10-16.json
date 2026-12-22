@@ -1,0 +1,54 @@
+{
+  "schema_version": "arch-002-implementation-v1",
+  "task": "ARCH-002",
+  "recorded_on_client_date": "2026-10-16",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "checkout_state": "uncommitted shared working tree; unrelated pre-existing GROK and documentation changes preserved",
+  "implementation": {
+    "model": "gpt-6-sol",
+    "reasoning_effort": "xhigh",
+    "identity_source": "task delegation under docs/DEVELOPMENT-MODEL-POLICY.md",
+    "scope": [
+      "ARCH-002 calendar, source event, profile binding, recovery, lease, artifact and outbox implementation",
+      "bounded official Codex App Server transport from process startup through terminal notification",
+      "exact Main receipt validation, including tool and model policy, explicit item record and consistent token usage",
+      "ARCH-002 isolated service runbook and related contract and integration tests"
+    ],
+    "review_model": null,
+    "review_reasoning_effort": null,
+    "model_escalation": false
+  },
+  "checks": [
+    {
+      "command": "uv run pytest -q tests/contract/test_arch_002_shadow.py tests/contract/test_mvp_r_002_capability_probe_contracts.py tests/contract/test_v3_002_autonomy_workflow.py tests/contract/test_mvp_r_validation_contracts.py tests/contract/test_arch_001_interface_contract.py",
+      "result": "PASS; 95 contract tests after the startup deadline case was added"
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg:///fao_arch002_review_20261016_impl uv run pytest -q tests/integration/test_arch_002_shadow_postgresql.py tests/integration/test_v3_002_autonomy_workflow_postgresql.py",
+      "result": "PASS; 22 isolated integration tests, including repeated source-event test execution"
+    },
+    {
+      "command": "uv run mypy src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_shadow.py src/futures_agent_os/agent_orchestration/arch_shadow_events.py scripts/run_arch_shadow_service.py",
+      "result": "PASS; no issues in 4 source files"
+    },
+    {
+      "command": "uv run ruff check src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_shadow.py src/futures_agent_os/agent_orchestration/arch_shadow_events.py scripts/run_arch_shadow_service.py tests/contract/test_arch_002_shadow.py tests/contract/test_mvp_r_002_capability_probe_contracts.py tests/integration/test_arch_002_shadow_postgresql.py",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run ruff format --check src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_shadow.py src/futures_agent_os/agent_orchestration/arch_shadow_events.py scripts/run_arch_shadow_service.py tests/contract/test_arch_002_shadow.py tests/integration/test_arch_002_shadow_postgresql.py",
+      "result": "PASS; 6 files formatted; v3_durable.py was formatted after the coordinator's global format check identified a remaining style difference"
+    }
+  ],
+  "isolated_database": {
+    "name": "fao_arch002_review_20261016_impl",
+    "source": "clone of pre-existing ARCH-002 review DB at migration 0027; upgraded only this disposable clone to 0028_arch_002_shadow_events",
+    "field_database_touched": false,
+    "production_database_touched": false
+  },
+  "remaining_acceptance": [
+    "independent final review of this implementation diff",
+    "coordinator's full repository check and final Roadmap/Handoff status update"
+  ],
+  "field_run_note": "Historical October 13 field Main calls and outbox records are documented separately in field-verification-2026-10-16.json; no new provider call or field activation was made in this implementation pass."
+}

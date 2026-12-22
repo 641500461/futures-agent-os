@@ -1,0 +1,209 @@
+{
+  "task": "ARCH-008 bounded proposal rule/cost/protection input repair",
+  "status": "DEPLOYED_AND_CONTROL_RESTORED_PENDING_NATURAL_INPUT_OBSERVATION",
+  "recorded_at": "2026-11-17T07:16:42.570222+00:00",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "authorization": [
+    "User requested repair of repeated missing proposal rule/cost/protection inputs",
+    "User explicitly authorized website lookups, DB persistence and reuse of old values without age expiry"
+  ],
+  "scope": {
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "decision_scope": "main-lh-i-simulation",
+    "simulation_only": true
+  },
+  "result": [
+    "Exact two website references persisted in schema0037, no TTL, idempotent imports",
+    "Actual governed simulator cost basis projected from same final RAM snapshot separately from reusable vendor baseline",
+    "Decimal side/offset-aware fees, tick risk, margin and spread estimates; unknown slippage and illustrative additional tick sensitivity explicit",
+    "Existing price-stop/profit/time exit capability described without invented thesis or stop",
+    "Original14 profiles/prompts/schemas/toolsets/models, g7/Mode4/config/bundle/mandate/quantity/risk/cutoff and ownerJIT unchanged"
+  ],
+  "implementation": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/worker/implementation.json",
+    "sha256": "44916b1dc9a720633b74dfce60600824a5612c8d5375328fc72e360dd7a34a55"
+  },
+  "orchestration": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/orchestration.json",
+    "sha256": "0b2ddc2977b16226cd9116bd2309651561352f63ce3e3e73a0d33bf9027326ee"
+  },
+  "source_review": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/source-review.json",
+    "sha256": "2cf73a721439a3dcbb31e5e872a540d7be3731a5495ec873c845968801b231cb"
+  },
+  "release_review": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/release-review.json",
+    "sha256": "9a7c144dc7ec7344be4084f80ae744271d6110b768b57dbd40f9832f628d3396"
+  },
+  "closed_control_review": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/closed-review.json",
+    "sha256": "4962bdc02a4fa5d964a9e600f74a01b03b4042678fe68925f15742dfa79dde35"
+  },
+  "production_review": {
+    "path": "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/production-review.json",
+    "sha256": "a73748060a273f250ba9e8d19943f8515d8b7cab02c481d089688247c65e94d5"
+  },
+  "actual_deployment": {
+    "command": {
+      "request_id": "arch008-reference-20261117-resume",
+      "command": "resume",
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-17 15:13:25.024871+08:00",
+      "processed_at": "2026-11-17 15:13:25.029440+08:00"
+    },
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-reference-20261117-resume"
+    },
+    "installation": {
+      "pid": 79824,
+      "started_after": "2026-11-17T15:11:12.790318+08:00",
+      "offset": 5667878,
+      "paused": true,
+      "fenced": false,
+      "config": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119"
+    }
+  },
+  "production_economics_and_service": {
+    "at": "2026-11-17T07:14:31.385655+00:00",
+    "read_only": true,
+    "economics_unchanged": true,
+    "economics": {
+      "account": {
+        "n": 1,
+        "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+      },
+      "order": {
+        "n": 12,
+        "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+      },
+      "fill": {
+        "n": 12,
+        "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+      },
+      "ledger": {
+        "n": 18,
+        "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+      },
+      "lot": {
+        "n": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "reference_rows": [
+      {
+        "reference_sha256": "ec8335aafa09d08a02f618eff22dcbc110e19631dea05ce436927653b58042bc",
+        "instrument": "DCE.I2701",
+        "acquired_at": "2026-11-17 14:23:26.841975+08:00",
+        "recorded_at": "2026-11-17 15:11:03.959478+08:00",
+        "source_url": "https://www.iweiai.com/qihuo/tiekuangshi",
+        "source_updated_text": "2026-11-13 20:33:24",
+        "parameters": {
+          "fees": {
+            "open": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_today": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_yesterday": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            }
+          },
+          "tick_size": "0.5",
+          "multiplier": "100",
+          "margin_long_rate": "0.08",
+          "margin_short_rate": "0.08"
+        }
+      },
+      {
+        "reference_sha256": "aa71d69a38e1ab3bfed5220d31951790e9be168870a0463df87995930f4974a4",
+        "instrument": "DCE.LH2701",
+        "acquired_at": "2026-11-17 14:23:26.643127+08:00",
+        "recorded_at": "2026-11-17 15:11:03.958513+08:00",
+        "source_url": "https://www.iweiai.com/qihuo/shengzhu",
+        "source_updated_text": "2026-11-13 20:33:24",
+        "parameters": {
+          "fees": {
+            "open": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_today": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0002"
+            },
+            "close_yesterday": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            }
+          },
+          "tick_size": "5",
+          "multiplier": "16",
+          "margin_long_rate": "0.10",
+          "margin_short_rate": "0.10"
+        }
+      }
+    ],
+    "schema": [
+      {
+        "version_num": "0037_arch_008_contract_reference"
+      }
+    ],
+    "service": [
+      {
+        "status": "RECOVERING",
+        "started_at": "2026-11-17 15:11:26.571154+08:00",
+        "heartbeat_at": "2026-11-17 15:11:26.571154+08:00",
+        "last_quote_at": "2026-11-17 14:59:59.923782+08:00"
+      }
+    ],
+    "open_outages": [
+      {
+        "started_at": "2026-11-17 14:59:59.923782+08:00",
+        "reason": "SERVICE_RESTART_GAP"
+      }
+    ],
+    "control": [
+      {
+        "paused": false,
+        "fenced": false,
+        "request_id": "arch008-reference-20261117-resume"
+      }
+    ]
+  },
+  "postinstall_natural_input_status": "PENDING_NEW_APPLICABLE_NATURAL_INPUTS",
+  "tests": {
+    "full_unit_property_contract": "1794 passed,2 existing skipped",
+    "actual_installed_contract": "45 passed",
+    "worker_actual_postgresql": "4 passed",
+    "passive_original_provider_receipts": "14 replayed;0 new calls",
+    "release_lifecycle": "5 boundary cases + corrected full realSQL/fake-launchd/realIPC lifecycle1 pass; earlier failures preserved",
+    "closed_control_lifecycle": "6 passed, plus3 actualCLI dispatch tests and15 independent boundary tests"
+  },
+  "limits": [
+    "New process poststart/postresume ordinary calls0; actual Main/Strategy consumption pending next applicable natural session",
+    "Closed service RECOVERING and restart gap retained; execution NOT_CERTIFIED, zero certified instruments",
+    "No natural candidate/trade/performance guarantee, no new model call or external message, no new watcher/automation",
+    "ARCH008 full trading/learning/full-day acceptance not claimed"
+  ],
+  "reproduce": [
+    "env -u FAO_DATABASE_URL .venv/bin/python -m pytest tests/unit tests/property tests/contract",
+    ".venv/bin/python -m pytest tests/contract/test_arch_008_proposal_reference.py",
+    "sh evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/db_check.sh",
+    "sh evidence/arch-008/2026-11-17/reference-cost-inputs/release/check.sh -v",
+    "sh evidence/arch-008/2026-11-17/reference-cost-inputs/release-closed/check.sh -v"
+  ],
+  "documentation": [
+    "docs/HANDOFF.md",
+    "docs/ROADMAP.md"
+  ],
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86 (existing dirty checkout; no commit created)"
+}

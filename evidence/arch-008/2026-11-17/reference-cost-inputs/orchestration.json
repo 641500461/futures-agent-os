@@ -1,0 +1,51 @@
+{
+  "task": "ARCH-008",
+  "at": "2026-11-17T06:37:50.991577+00:00",
+  "user_authorization": [
+    "Fix proposal-stage cost/rule/protection inputs",
+    "Persist user-provided website reference values and reuse without age expiry"
+  ],
+  "coordinator": {
+    "identity": "/root",
+    "actual_model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "implementation": {
+    "identity": "/root/reference_cost_inputs",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "release_preparation": {
+    "identity": "/root/reference_release_prep",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "independent_reviewer": {
+    "identity": "/root/reference_independent_review",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "not_implementation_author": true
+  },
+  "escalation": {
+    "policy": "docs/DEVELOPMENT-MODEL-POLICY.md rule7",
+    "trigger": "Isolated complete lifecycle acceptance failed first canonical pause control-id readback, after rework failed installed tests; no production attempt",
+    "identity": "/root/reference_release_recovery",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "scope": "release helper and isolated lifecycle only"
+  },
+  "root_verification": {
+    "baseline_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+    "command": "env -u FAO_DATABASE_URL .venv/bin/python -m pytest tests/unit tests/property tests/contract --junitxml=evidence/arch-008/2026-11-17/reference-cost-inputs/full-tests.xml",
+    "result": "1794 passed, 2 existing skipped in 55.54s",
+    "source_freeze": "worker/implementation.json"
+  },
+  "boundaries": [
+    "No real money routing",
+    "No forced proposal/trade or new economic strategy",
+    "Original14 profiles/receipts/prompts/schemas/toolsets/models unchanged",
+    "Owner execution JIT/current market/rules/risk checks remain authoritative",
+    "Reference age is informational, not a blocking threshold"
+  ],
+  "usage_metadata": "NOT_EXPOSED; no explicit token budget requested"
+}

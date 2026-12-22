@@ -1,0 +1,84 @@
+{
+  "stage": "JIT_SEMANTICS_PAUSED_DEPLOYED_MAIN_PENDING",
+  "observed_at": "2026-10-30 14:29:13.824762+08:00",
+  "checks": {
+    "all35_current_hashes": true,
+    "new_pid75231_config": true,
+    "source_saved_before_start": true,
+    "RUNNINGfresh": true,
+    "g7active_accountpaused": true,
+    "economics_unchanged": true,
+    "all_10_work_original_fields": true,
+    "business_counts_unchanged": true,
+    "new_snapshot_nested_semantics": true,
+    "raw_false_original_row_preserved": true
+  },
+  "service": {
+    "singleton": true,
+    "status": "RUNNING",
+    "started_at": "2026-10-30 14:26:44.072198+08:00",
+    "heartbeat_at": "2026-10-30 14:29:12.581564+08:00",
+    "last_quote_at": "2026-10-30 14:29:12.505915+08:00",
+    "last_snapshot_id": "00000000-0000-7aae-aefd-08e7bf8f8392",
+    "updated_at": "2026-10-30 14:29:12.581564+08:00"
+  },
+  "producer": {
+    "generation": 7,
+    "state": "ACTIVE",
+    "producer_id": "internal-main",
+    "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28"
+  },
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89"
+  },
+  "health_rows": [
+    {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "environment_policy_ref": "environment://simulation-only",
+      "permits": false,
+      "valid_until_at": "2026-12-01 00:00:00+08:00",
+      "state_version": 1,
+      "recorded_at": "2026-10-30 11:57:45.028636+08:00"
+    }
+  ],
+  "new_snapshots": [
+    {
+      "run_id": "eb84c161-0d07-50e2-b88f-080fbe5e4ed4",
+      "recorded_at": "2026-10-30 14:26:49.526915+08:00",
+      "snapshot_at": "2026-10-30T06:26:49.356964+00:00",
+      "owner_facts_status": "AVAILABLE",
+      "bare_health_absent": true,
+      "last_admission_evaluation": {
+        "semantics": "Historical admission state only. Research may propose a complete intent without inferring current execution permission from this stored row. Canonical owner must reevaluate current inputs and may reject.",
+        "record_type": "LAST_ADMISSION_EVALUATION",
+        "evaluation_mode": "JIT_ON_COMPLETE_INTENT",
+        "stored_health_permit": {
+          "permits": false,
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+          "state_version": 1,
+          "valid_until_at": "2026-12-01 00:00:00+08:00",
+          "environment_policy_ref": "environment://simulation-only"
+        },
+        "current_intent_health": "NOT_EVALUATED"
+      }
+    }
+  ],
+  "business_counts": {
+    "lot": 0,
+    "order": 2,
+    "fill": 2,
+    "ledger": 3
+  },
+  "provider_proof": "PENDING_NATURAL_CURRENT_NEW_VERSION_MAIN; old23a/c614 not counted",
+  "resume_permission": false,
+  "task_complete": false,
+  "reviewer_production_writes": false
+}

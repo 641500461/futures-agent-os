@@ -1,0 +1,57 @@
+{
+  "status": "ACCEPT_CONTROLLED_LUNCH_POLICY_RELEASE",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-08T04:02:17.283224+00:00",
+  "reviewed_helper_sha256": {
+    ".runtime/lh-dual-entry-release-20261208/controller/controller.py": "20d306caea36f745ae86c4c6432ceb6d9f61f885f216ccb63a8c4dedc4d04c44",
+    ".runtime/lh-dual-entry-release-20261208/controller/resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    ".runtime/lh-dual-entry-release-20261208/controller/check_candidate.py": "ef490d4ea0cb3dd481907ffb7e24bafabff43ef506e27acb4dd09d9cfd707b72",
+    ".runtime/lh-dual-entry-release-20261208/controller/source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    ".runtime/lh-dual-entry-release-20261208/controller/closed_session.py": "a930fb7d3fd1bf15778b5ab2ac9fa8c3d0f60720799fc9efff0bce2039f434a6",
+    ".runtime/lh-dual-entry-release-20261208/controller/execute.py": "37534f75d12555abd4abdba2ad43c8acdadb08539c41c09c67e8f7aee6548759",
+    ".runtime/lh-dual-entry-release-20261208/controller/prepare_manifest.py": "8825a0c2aef85e260fce2603e56978bcfee06b9c49c4a035c07779bb4a78ec3b",
+    ".runtime/lh-dual-entry-release-20261208/controller/test_policy_release_sql.py": "d2083a9eafb621de307a43c3bb87275fc0bf5313bba64d38bbf33700cdb1eb69",
+    ".runtime/lh-dual-entry-release-20261208/controller/test_startup_checks.py": "3f15d1293a20da2dad2dfe1761f087384323ace388191af7ca229441c950c798"
+  },
+  "reviewed_pending_manifest_sha256": "e2668cadfce0ff542018265fd768759a267e78e8873fce28a4ae632937e0622f",
+  "source_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-08/lh-dual-entry/independent-review.json",
+    "sha256": "13805c40b851a690e80054066ad47fc12cac8ffdbe92bf130c633ab8ae8fda80"
+  },
+  "lunch_attestation_sha256": "e8b1c07f0e77ec8a0b46f8376e6dc27ae584e7748d18bf22a4c6b75d2bec7b41",
+  "independent_validation": {
+    "command": "LH_ENTRY_RELEASE_TEST_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_lh_entry_release_20261208?host=/tmp' PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -q .runtime/lh-dual-entry-release-20261208/controller/test_policy_release_sql.py .runtime/lh-dual-entry-release-20261208/controller/test_startup_checks.py",
+    "passed": 14,
+    "seconds": 214.73,
+    "sql_lifecycle_cases": 8,
+    "startup_unit_cases": 6,
+    "historical_strategy_replays": 0,
+    "new_provider_calls": 0,
+    "production_mutations": 0
+  },
+  "acceptance_confirmed": [
+    "Exact LH-only policy addition and strategy_version/hypothesis binding; original qualified model profiles and I contract retained.",
+    "Typed mode13→14 and producer25→26 PAUSED_NEW_OPEN→27 ACTIVE with same mandate/scope/cutoff/economics; atomic fences reject prior generation.",
+    "Canonical pause/stop and exact-owned stop token; current flat/no-working-order/command/workflow checks before transitions.",
+    "Real PostgreSQL lifecycle including new policy/source installation, activation and durable canonical resume exercised in dedicated disposable database.",
+    "Actual closed_control route validates paired SQL morning SNAPSHOT+producer claims and current process health before and after fence clear and resume.",
+    "Lunch metadata proves closed 11:30–13:30 interval only; no Q4 execution certification.",
+    "Pre-authority verification failure/explicit rollback restores actual disk preimages while retaining pause and own fence; after-authority startup failure retains paused/fenced state.",
+    "Startup waits outside business transaction, requires new STARTED log and exact healthy schedulers, bounds waiting360s and preserves token on failure; driver420s allows this."
+  ],
+  "release_constraints": [
+    "Production manifest may only add frozen independent review references, evidence references and current read-only preflight facts; any changed helper/source/policy bytes require review.",
+    "Before sealing, refresh and check current PID/control/generation/economics and retain exact source/policy hashes; no opening before canonical lifecycle succeeds.",
+    "Control-only lunch resume must complete before 2026-12-08T13:30:00+08:00 or fail closed; do not reuse lunch attestation for an open-session resume.",
+    "Natural current Q4, trigger/model-review/order/fill/ledger/learning evidence remains pending and ARCH-008 remains IN_PROGRESS.",
+    "Actual source preimages already contain workspace candidate code; rollback means actual recorded disk preimages plus old policy, not the former process in-memory code."
+  ],
+  "profitability_qualification": false,
+  "real_routing_enabled": false,
+  "model_upgrade": false
+}

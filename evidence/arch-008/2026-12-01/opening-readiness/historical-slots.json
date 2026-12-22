@@ -1,0 +1,170 @@
+{
+  "start_inclusive": "2026-11-13T00:00:00+08:00",
+  "end_exclusive": "2026-12-01T15:00:00+08:00",
+  "cohort": "earliest ordinary calendar record for each recorded exact-contract schedule slot",
+  "read_only": true,
+  "duplicate_attempts_excluded": 2,
+  "totals": {
+    "opening": {
+      "slots": 55,
+      "assessments": {
+        "BLOCKED": 39,
+        "DATA_SUFFICIENT": 3,
+        "NO_ASSESSMENT": 13
+      },
+      "only_gap_was_quotes_with_under_two_samples": 39,
+      "thin_quote_snapshots_before_second_minute": 34,
+      "candidates": 0
+    },
+    "later": {
+      "slots": 394,
+      "assessments": {
+        "DATA_SUFFICIENT": 258,
+        "BLOCKED": 28,
+        "NO_ASSESSMENT": 108
+      },
+      "only_gap_was_quotes_with_under_two_samples": 1,
+      "thin_quote_snapshots_before_second_minute": 0,
+      "candidates": 0
+    }
+  },
+  "details": [
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "09:00",
+      "slots": 8,
+      "assessments": {
+        "BLOCKED": 4,
+        "DATA_SUFFICIENT": 1,
+        "NO_ASSESSMENT": 3
+      },
+      "only_gap_was_quotes_with_under_two_samples": 4,
+      "thin_quote_snapshots_before_second_minute": 3,
+      "median_enqueue_delay_seconds": 5.03,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": [
+        86.01
+      ]
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "10:30",
+      "slots": 7,
+      "assessments": {
+        "BLOCKED": 6,
+        "NO_ASSESSMENT": 1
+      },
+      "only_gap_was_quotes_with_under_two_samples": 6,
+      "thin_quote_snapshots_before_second_minute": 4,
+      "median_enqueue_delay_seconds": 19.02,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "13:30",
+      "slots": 9,
+      "assessments": {
+        "BLOCKED": 8,
+        "NO_ASSESSMENT": 1
+      },
+      "only_gap_was_quotes_with_under_two_samples": 8,
+      "thin_quote_snapshots_before_second_minute": 8,
+      "median_enqueue_delay_seconds": 11.44,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "21:00",
+      "slots": 7,
+      "assessments": {
+        "BLOCKED": 3,
+        "NO_ASSESSMENT": 3,
+        "DATA_SUFFICIENT": 1
+      },
+      "only_gap_was_quotes_with_under_two_samples": 3,
+      "thin_quote_snapshots_before_second_minute": 2,
+      "median_enqueue_delay_seconds": 5.94,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": [
+        189.86
+      ]
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "later_in_phase",
+      "slots": 237,
+      "assessments": {
+        "DATA_SUFFICIENT": 143,
+        "BLOCKED": 13,
+        "NO_ASSESSMENT": 81
+      },
+      "only_gap_was_quotes_with_under_two_samples": 0,
+      "thin_quote_snapshots_before_second_minute": 0,
+      "median_enqueue_delay_seconds": 3.25,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "09:00",
+      "slots": 8,
+      "assessments": {
+        "BLOCKED": 4,
+        "DATA_SUFFICIENT": 1,
+        "NO_ASSESSMENT": 3
+      },
+      "only_gap_was_quotes_with_under_two_samples": 4,
+      "thin_quote_snapshots_before_second_minute": 3,
+      "median_enqueue_delay_seconds": 3.91,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": [
+        87.94
+      ]
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "10:30",
+      "slots": 7,
+      "assessments": {
+        "BLOCKED": 6,
+        "NO_ASSESSMENT": 1
+      },
+      "only_gap_was_quotes_with_under_two_samples": 6,
+      "thin_quote_snapshots_before_second_minute": 6,
+      "median_enqueue_delay_seconds": 4.74,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "13:30",
+      "slots": 9,
+      "assessments": {
+        "BLOCKED": 8,
+        "NO_ASSESSMENT": 1
+      },
+      "only_gap_was_quotes_with_under_two_samples": 8,
+      "thin_quote_snapshots_before_second_minute": 8,
+      "median_enqueue_delay_seconds": 6.16,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "later_in_phase",
+      "slots": 157,
+      "assessments": {
+        "DATA_SUFFICIENT": 115,
+        "BLOCKED": 15,
+        "NO_ASSESSMENT": 27
+      },
+      "only_gap_was_quotes_with_under_two_samples": 1,
+      "thin_quote_snapshots_before_second_minute": 0,
+      "median_enqueue_delay_seconds": 3.5,
+      "candidates": 0,
+      "data_sufficient_snapshot_delay_seconds": []
+    }
+  ]
+}

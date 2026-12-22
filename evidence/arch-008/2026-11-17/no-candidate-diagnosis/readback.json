@@ -1,0 +1,367 @@
+{
+  "task": "ARCH-008",
+  "status": "READ_ONLY_DIAGNOSIS_COMPLETE_REPAIR_NOT_IMPLEMENTED",
+  "meta": {
+    "cutoff": "2026-11-17 14:17:38.566143+08:00",
+    "database": "fao_maint003_pilot",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+      "generation": 7,
+      "state": "ACTIVE"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false
+    }
+  ],
+  "observed_calls": 38,
+  "call_counts": [
+    {
+      "instrument": "DCE.I2701",
+      "decision": "DEFER",
+      "status": "COMPLETED",
+      "count": 11
+    },
+    {
+      "instrument": "DCE.I2701",
+      "decision": "NO_TRADE",
+      "status": "COMPLETED",
+      "count": 9
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "decision": "DEFER",
+      "status": "COMPLETED",
+      "count": 11
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "decision": "NO_TRADE",
+      "status": "COMPLETED",
+      "count": 7
+    }
+  ],
+  "latest_strategy_calls": {
+    "DCE.I2701": {
+      "run_id": "fe944400-2049-5643-abdd-a56098bf0847",
+      "created_at": "2026-11-17 14:10:02.503561+08:00",
+      "trigger_origin": "SCHEDULE",
+      "recorded_at": "2026-11-17 14:11:02.527636+08:00",
+      "content_sha256": "d7efab9f61fed8de63b5467c41691b09603cd43f6fb4afd3a3e19736499e946b",
+      "input_sha256": "1648771f13664b48c55cbdabdb3a12cbc275b1982efd97566e05c24dcac3aebe",
+      "snapshot_keys": [
+        "account_id",
+        "calendar_assumption",
+        "calendar_sha256",
+        "calendar_source_ref",
+        "calendar_version",
+        "decision_scope",
+        "execution_authority",
+        "expired",
+        "has_volume_or_open_interest",
+        "instrument",
+        "is_trade_bar",
+        "learning_input_selection",
+        "learning_inputs",
+        "max_quote_age_seconds",
+        "owner_facts_missing",
+        "owner_facts_status",
+        "phase_end",
+        "phase_start",
+        "portfolio_facts",
+        "purpose",
+        "quality_level",
+        "quote_flags_scope",
+        "quote_records",
+        "research_quote_window",
+        "risk_facts",
+        "scheduled_for",
+        "session",
+        "snapshot_at",
+        "source",
+        "source_read_snapshot",
+        "trade_review_inputs",
+        "trading_date"
+      ],
+      "parameter_paths_excluding_historical_trade_reviews": [
+        ".snapshot.portfolio_facts.fees"
+      ],
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "quote_window_status": "PARTIAL_SAMPLED_WINDOW",
+      "quote_window_samples": 16,
+      "profile_config": {
+        "role": "strategy",
+        "model": "gpt-6.1-sol",
+        "effort": "low",
+        "revision": 7,
+        "max_tokens": 32000,
+        "profile_id": "arch003-strategy",
+        "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "timeout_seconds": 60
+      },
+      "tool_calls": [],
+      "output": {
+        "roles": [
+          "strategy"
+        ],
+        "claims": [
+          {
+            "scope": "DCE.I2701 current quote analysis",
+            "value": "Sampled bid/ask declined from 642.5/643.0 to 641.5/642.0, while current displayed bid size 897 exceeds ask size 354. These conflicting observations do not establish a cost-aware directional entry.",
+            "subject": "Directional evidence"
+          },
+          {
+            "scope": "Selected strategy contract",
+            "value": "The exact selected binding is registered and DATA_SUFFICIENT with no assessed gaps; this is data eligibility, not evidence of strategy profitability.",
+            "subject": "Data eligibility"
+          }
+        ],
+        "summary": "Defer: the binding is eligible, but conflicting directional evidence and unsupported cost-aware exit and protection parameters prevent a complete protected proposal. Missing downstream reviews are not the reason.",
+        "decision": "DEFER",
+        "severity": "LOW",
+        "unknowns": [
+          "A supported entry trigger and expected executable exit sufficient to overcome spread, fees and slippage.",
+          "Current applicable fee/rule parameters and a justified protective stop, holding limit and loss budget.",
+          "Whether displayed depth persists; minute samples cannot establish intervening opportunities or executable exit paths."
+        ],
+        "warnings": [
+          "Quotes are sampled observations, not OHLCV, trade bars, volume, open interest or a complete tick replay.",
+          "The separate frozen persistence experiment remains NEED_MORE_DATA; it neither validates nor independently blocks this selected current-quote contract.",
+          "Independent Critic, Portfolio and Risk reviews remain mandatory after a usable proposal; full-plan reviews and canonical owner JIT checks remain mandatory before any simulated order.",
+          "Research inference only; no execution authority or live trading."
+        ],
+        "confidence": "0.75",
+        "evidence_refs": [
+          "artifact_00000000-0000-76aa-9f30-22572ac2605a"
+        ],
+        "strategy_intent": {
+          "thesis": "No supported directional proposal: declining sampled prices conflict with bid-heavy displayed depth.",
+          "max_loss": "No candidate loss budget established. The supplied single-request ceiling of CNY 998.664087 is a capacity constraint, not a guaranteed maximum realized loss.",
+          "exit_intent": "No cost-aware profit exit or holding limit is sufficiently supported.",
+          "target_risk": "No new exposure proposed; available research risk capacity is not a recommended risk allocation.",
+          "invalidation": "Neither continuation nor reversal has a supplied, justified falsification threshold.",
+          "stop_condition": "No defensible price-based protective threshold is established; no position is proposed."
+        },
+        "research_binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "counter_evidence_refs": [
+          "artifact_00000000-0000-76aa-9f30-22572ac2605a"
+        ]
+      }
+    },
+    "DCE.LH2701": {
+      "run_id": "f688e546-3771-5da2-be83-70763e8e1c69",
+      "created_at": "2026-11-17 14:10:04.138754+08:00",
+      "trigger_origin": "SCHEDULE",
+      "recorded_at": "2026-11-17 14:11:07.287237+08:00",
+      "content_sha256": "78d68602bf78fc952b089cf09ca2e7cbb6d8819c1d9cc019b52a25023cebffa9",
+      "input_sha256": "22cfe7775b9b066581cf62cc865f093365d100de1fd225f2abe26f4ff9122fb9",
+      "snapshot_keys": [
+        "account_id",
+        "calendar_assumption",
+        "calendar_sha256",
+        "calendar_source_ref",
+        "calendar_version",
+        "decision_scope",
+        "execution_authority",
+        "expired",
+        "has_volume_or_open_interest",
+        "instrument",
+        "is_trade_bar",
+        "learning_input_selection",
+        "learning_inputs",
+        "max_quote_age_seconds",
+        "owner_facts_missing",
+        "owner_facts_status",
+        "phase_end",
+        "phase_start",
+        "portfolio_facts",
+        "purpose",
+        "quality_level",
+        "quote_flags_scope",
+        "quote_records",
+        "research_quote_window",
+        "risk_facts",
+        "scheduled_for",
+        "session",
+        "snapshot_at",
+        "source",
+        "source_read_snapshot",
+        "trade_review_inputs",
+        "trading_date"
+      ],
+      "parameter_paths_excluding_historical_trade_reviews": [
+        ".snapshot.portfolio_facts.fees"
+      ],
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "quote_window_status": "PARTIAL_SAMPLED_WINDOW",
+      "quote_window_samples": 16,
+      "profile_config": {
+        "role": "strategy",
+        "model": "gpt-6.1-sol",
+        "effort": "low",
+        "revision": 7,
+        "max_tokens": 32000,
+        "profile_id": "arch003-strategy",
+        "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "timeout_seconds": 60
+      },
+      "tool_calls": [],
+      "output": {
+        "roles": [
+          "strategy"
+        ],
+        "claims": [
+          {
+            "scope": "selected binding",
+            "value": "Exact registered binding has DATA_SUFFICIENT status and no assessed data gaps; this establishes proposal-analysis eligibility, not strategy performance.",
+            "subject": "data eligibility"
+          },
+          {
+            "scope": "current quote analysis",
+            "value": "Latest bid/ask is 9735/9740, a 5-point spread. Sampled quotes declined from 9760/9765 at 06:01 to 9730/9735 at 06:08, then rebounded. This does not establish a cost-aware continuation or reversal edge",
+            "subject": "directional evidence"
+          }
+        ],
+        "summary": "No protected candidate proposed: directional entry, cost-aware exit and defensible protection parameters remain unsupported despite sufficient contract data.",
+        "decision": "DEFER",
+        "severity": "LOW",
+        "unknowns": [
+          "Whether continuation or reversal offers sufficient expected movement after executable spread, current fees and slippage.",
+          "Supported entry trigger, invalidation distance, profit/time exit and loss allowance for this discretionary binding.",
+          "Current contract-rule and protection feasibility needed to translate price risk into bounded monetary loss."
+        ],
+        "warnings": [
+          "Minute samples are quotes, not OHLCV, traded volume, open interest or a complete opportunity/exit path.",
+          "Background frozen persistence research remains NEED_MORE_DATA; it neither validates nor independently blocks this distinct binding.",
+          "Absent downstream reviews are expected at proposal stage and are not the reason for deferral.",
+          "Any subsequent proposal still requires independent Critic, Portfolio and Risk review; full-plan reviews and canonical owner JIT checks remain mandatory before any simulated order. No execution authority is granted."
+        ],
+        "confidence": "0.75",
+        "evidence_refs": [
+          "artifact_00000000-0000-76b1-ad90-8fa0a1990f41"
+        ],
+        "strategy_intent": {
+          "thesis": "Recent sampled quote weakness suggests a continuation hypothesis, but the rebound and lack of supported net reward prevent selecting a directional entry.",
+          "max_loss": "Not established for a candidate; no exposure proposed. A stop price alone would not guarantee a monetary loss cap.",
+          "exit_intent": "No supported cost-aware profit or time exit established.",
+          "target_risk": "No risk allocation proposed; available research capacity of CNY 998.664087 is a ceiling, not a strategy risk target.",
+          "invalidation": "No validated directional thesis or defensible price invalidation threshold is established.",
+          "stop_condition": "No defensible falsifiable protective threshold established; do not initiate exposure."
+        },
+        "research_binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "counter_evidence_refs": [
+          "artifact_00000000-0000-76b1-ad90-8fa0a1990f41"
+        ]
+      }
+    }
+  },
+  "historical_account_economics": [
+    {
+      "kind": "orders",
+      "n": 12
+    },
+    {
+      "kind": "fills",
+      "n": 12
+    },
+    {
+      "kind": "lots",
+      "n": 0
+    }
+  ],
+  "findings": [
+    "The quote-only DATA_SUFFICIENT assessment does not certify complete rule/cost inputs or strategy edge.",
+    "Latest actual Strategy requests lack current fee schedules, tick size, multiplier and slippage parameters; cumulative paid fees and historical trade reviews are not current applicable fee parameters.",
+    "The selected profile has an empty tool environment and no tool calls; absent request facts cannot be fetched by Strategy.",
+    "Latest Strategy outputs also cite conflicting directional observations and unsupported stop/exit thresholds. Missing rule/cost inputs are not proven to be the sole cause of zero candidates.",
+    "Existing simulation execution loads contract rules, but its proposal-analysis input does not project those current parameters. Fix proposal input provenance/coverage before interpreting repeated deferrals as only lack of market opportunity."
+  ],
+  "next_repair": "Project exact-contract PIT rule/cost/protection-capability facts into proposal analysis, preserve explicit unknown slippage, test monetary conversions and missing/stale/mismatched inputs, independently review and qualify before controlled deployment. Owner retains execution-time revalidation. No forced candidate or new economic strategy.",
+  "limits": [
+    "Initial diagnostic query incorrectly expected account_id on fill; its read-only transaction rolled back. Corrected query joins fill to its canonical order for account scope.",
+    "Only persisted current-config/generation Strategy traces on the stated civil date as of cutoff; not a full trading-day or continuous quote observation.",
+    "Historical orders/fills belong to the exact account/instruments; not attributed to this Main generation's natural performance.",
+    "No production mutation, new model call, external message, simulated order or background watcher.",
+    "No behavioral implementation/test or independent review claimed; overall ARCH-008 remains IN_PROGRESS/PENDING."
+  ],
+  "execution": {
+    "diagnostic_executor": "Codex root",
+    "actual_model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED",
+    "independent_reviewer": null,
+    "model_escalation": false
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "arch008-bar-source-use-evidence/1",
+  "recorded_at": "2026-11-04T15:25:50.308904+00:00",
+  "scope": "USER_AUTHORIZED_READ_ONLY_CAPABILITY_AUDIT",
+  "implementation_identity": "/root/arch008_prepare",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "operator_statement": {
+    "reference": "current-chat:user-factual-account-rights-response-2026-11-04",
+    "verbatim": "账户是有权限的，具体可以看futures_workflow，用的好好的",
+    "interpretation": "Operator confirms existing account data permission and reports working usage in prior project; context is requested exact-contract research and local simulation data access. This is operator-attested source-use evidence, not a vendor contract."
+  },
+  "same_account_comparison": {
+    "result": true,
+    "method": "Compared account identifiers in memory from explicitly authorized donor local env and this-project private credential file; output boolean only",
+    "credential_values_stored": false,
+    "donor_credential_import_or_copy": false,
+    "this_project_credential_loader": "futures_agent_os.adapters.tqsdk_quotes.load_tq_credentials"
+  },
+  "readonly_source_observations": [
+    {
+      "file": "/Users/qiu/futures_workflow/market_data_service.py",
+      "sha256_prefix7": "7b1e7db",
+      "lines": [
+        186,
+        523,
+        525,
+        532
+      ],
+      "fact": "Prior project calls native get_kline_serial for daily and intraday intervals; directly maps open/high/low/close/volume."
+    },
+    {
+      "file": "/Users/qiu/futures_workflow/tqsdk_quote_runner.py",
+      "sha256_prefix7": "a2f6bf7",
+      "lines": [
+        107,
+        108
+      ],
+      "fact": "Prior project native quote reader exposes quote.open_interest and quote.volume."
+    },
+    {
+      "file": "/Users/qiu/futures_workflow/market_data_service.py",
+      "lines": [
+        196,
+        533
+      ],
+      "limitation": "Prior Kline converter looks for open_interest column; SDK native bars expose open_oi/close_oi. This is not evidence that donor Kline OI conversion worked correctly."
+    },
+    {
+      "file": "/Users/qiu/futures_workflow/tqsdk_env.py",
+      "sha256_prefix7": "6ee79e5",
+      "lines": [
+        27,
+        39,
+        41
+      ],
+      "fact": "Prior project loads selected TQSDK env keys; no donor module was imported or executed."
+    }
+  ],
+  "runtime_success_evidence": {
+    "operator_reports_working": true,
+    "independent_live_probe_performed": false,
+    "prior_saved_success_log_found": false,
+    "sqlite_metadata_only": {
+      "path": "/Users/qiu/futures_workflow/data/market-data.db",
+      "mode": "mode=ro&immutable=1; ignores WAL; no sidecar writes",
+      "relevant_table_counts": {
+        "market_data_snapshots": 0,
+        "market_data_series": 0,
+        "market_data_bars": 0
+      },
+      "rows_or_datasets_copied": false
+    }
+  },
+  "provider_technical_references": [
+    "https://doc.shinnytech.com/tqsdk/latest/usage/mddatas.html",
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.objs.html"
+  ],
+  "vendor_contract_obtained": false,
+  "api_access_is_not_vendor_contract": true,
+  "boundary": {
+    "donor_code_imported": false,
+    "donor_dataset_copied": false,
+    "donor_writes": false,
+    "donor_runtime_dependency_added": false,
+    "this_project_runtime_changes": false,
+    "production_db_writes": false,
+    "bot_messages": false
+  },
+  "next_gate": "Independent connector code review before a bounded exact SHFE.ag2612 source probe; source evidence and actual account access must remain separately identified.",
+  "application_source_use_scope": {
+    "source_ref": "tqsdk:kline:v1",
+    "instrument": "SHFE.AG2612",
+    "allowed_uses": [
+      "RESEARCH",
+      "LOCAL_RAW_RETENTION",
+      "SIMULATION_DECISION"
+    ],
+    "redistribution_allowed": false,
+    "simulation_execution_use_granted": false,
+    "expires_at": "2026-12-01T00:00:00+08:00",
+    "expiry_semantics": "Application source-use cutoff bounded by original quote grant and current simulation mandate; not a claim of provider account subscription expiry.",
+    "vendor_contract_status": "NOT_VERIFIED",
+    "retention_policy_hours": 168,
+    "retention_note": "Initial bounded study objects only; preserve needed evidence before TTL; no new cleanup daemon."
+  }
+}

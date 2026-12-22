@@ -1,0 +1,17 @@
+{
+  "task": "ARCH-007",
+  "production_writes": false,
+  "checks": {
+    "original_manifest_hash_exact": true,
+    "original1499_IDs_retained": true,
+    "original1489_research_revoked_and_original10_pending_exact": true,
+    "original10_receipts_exact": true,
+    "all134receipt_payloads_exact_SENT": true
+  },
+  "observed_at": "2026-11-03 00:20:17.079051+08:00",
+  "work_mismatches": [],
+  "receipt_mismatches": [],
+  "receipt_count": 134,
+  "all_pass": true,
+  "delivery_semantics": "SENT only. Newer pending notifications persist; no all-delivered, providerACK or USERREAD assertion."
+}

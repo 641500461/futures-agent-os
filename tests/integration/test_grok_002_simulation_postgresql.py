@@ -99,7 +99,16 @@ def _proposal(market):
 
 
 def _market(
-    event, available, *, bid="5999.0", ask="6001.0", bid_size="2", ask_size="1", same_rule_as=None, close_today_fee=None
+    event,
+    available,
+    *,
+    bid="5999.0",
+    ask="6001.0",
+    bid_size="2",
+    ask_size="1",
+    same_rule_as=None,
+    close_today_fee=None,
+    reviewed_gap=True,
 ):
     observation = replace(
         quote(event=event, available=available, ingested=available),
@@ -109,6 +118,48 @@ def _market(
         ask_size=Quantity(ask_size, "lot", 1 if Decimal(ask_size) % 1 else 0),
     )
     market = snapshot(observations=(observation,), as_of=available, calendar=calendar_resolution(available))
+    if reviewed_gap:
+        # This synthetic calendar jumps from Aug 25 to Aug 28. Prove both
+        # intervening weekdays closed rather than treating sparse fixtures as holidays.
+        base = market.trading_calendar
+        gap_closures = tuple(
+            CalendarClosure(
+                market.rule_resolution.rule.instrument.variety.exchange,
+                date(2026, 8, day),
+                ClosureKind.HOLIDAY,
+                ShanghaiTimestamp.from_iso("2026-08-24T10:00:00+08:00"),
+                1,
+                provenance(),
+                EntityId.new("trading_calendar_revision"),
+            )
+            for day in (26, 27)
+        )
+        closures = base.closures + gap_closures
+        calendar = TradingCalendar(
+            EntityId.new("trading_calendar"),
+            base.release_version + 1,
+            base.schedules,
+            closures,
+            base.reference_events,
+            trading_calendar_content_sha256(base.schedules, closures, base.reference_events),
+        )
+        resolved = TradingDateService(calendar).resolve(
+            market.rule_resolution.rule.instrument.variety, market.trading_date_resolution.market_time, available
+        )
+        market = MarketSnapshot.freeze(
+            market.snapshot_id,
+            available,
+            resolved,
+            calendar,
+            market.observations,
+            market.reference_resolutions,
+            market.contract_rule_registry,
+            market.rule_resolution,
+            market.dataset_manifest,
+            market.schema_version,
+            market.quality_policy,
+            market.intended_purpose,
+        )
     if same_rule_as is None:
         return market
     registry = same_rule_as.contract_rule_registry
@@ -146,7 +197,7 @@ def _market(
     )
 
 
-def _next_day_market(prior, target_date="2026-08-26", bid="5998.0", ask="6000.0"):
+def _next_day_market(prior, target_date="2026-08-26", bid="5998.0", ask="6000.0", unreviewed_gap=False):
     base = prior.trading_calendar
     existing = prior.trading_date_resolution.schedule
     phase = SessionPhaseOccurrence(
@@ -165,13 +216,27 @@ def _next_day_market(prior, target_date="2026-08-26", bid="5998.0", ask="6000.0"
         EntityId.new("trading_calendar_revision"),
     )
     schedules = base.schedules + (next_schedule,)
+    closures = tuple(
+        closure
+        for closure in base.closures
+        if not (
+            closure.exchange == existing.exchange
+            and (
+                closure.calendar_date == TradingDate.parse(target_date).value
+                or (
+                    unreviewed_gap
+                    and existing.trading_date.value < closure.calendar_date < TradingDate.parse(target_date).value
+                )
+            )
+        )
+    )
     calendar = TradingCalendar(
         EntityId.new("trading_calendar"),
         2,
         schedules,
-        base.closures,
+        closures,
         base.reference_events,
-        trading_calendar_content_sha256(schedules, base.closures, base.reference_events),
+        trading_calendar_content_sha256(schedules, closures, base.reference_events),
     )
     event = RecordedAt(datetime.fromisoformat(f"{target_date}T06:00:01+00:00"))
     available = RecordedAt(datetime.fromisoformat(f"{target_date}T06:00:02+00:00"))
@@ -627,7 +692,7 @@ def test_skipped_unproven_trading_day_cannot_reuse_old_equity_as_baseline(db):
             )
             == 1
         )
-    gap = _next_day_market(strong, "2026-08-27", bid="6000.0", ask="6002.0")
+    gap = _next_day_market(strong, "2026-08-27", bid="6000.0", ask="6002.0", unreviewed_gap=True)
     with db.begin() as connection:
         connection.execute(text("SET LOCAL ROLE fao_business_owner"))
         assert service.consume_snapshot(connection, gap, gap.as_of) == ()
@@ -1045,6 +1110,118 @@ def test_owner_rejects_friday_open_when_next_session_is_absent_after_holiday(db,
         assert connection.execute(text("SELECT count(*) FROM fao.grok_simulation_order")).scalar_one() == 0
         assert connection.execute(text("SELECT count(*) FROM fao.grok_simulation_decision")).scalar_one() == 0
         assert service.state(connection).cash == Decimal("1000000")
+
+
+def test_friday_to_tuesday_open_requires_explicit_monday_holiday(db):
+    base = snapshot()
+    friday_event = RecordedAt(datetime(2026, 8, 28, 6, 0, 1, tzinfo=UTC))
+    friday_as_of = RecordedAt(datetime(2026, 8, 28, 6, 0, 2, tzinfo=UTC))
+    observation = replace(
+        quote(event=friday_event, available=friday_as_of, ingested=friday_as_of),
+        bid_size=Quantity("2", "lot", 0),
+    )
+    existing = base.trading_date_resolution.schedule
+    tuesday = TradingDaySchedule(
+        existing.exchange,
+        existing.variety,
+        TradingDate.parse("2026-09-01"),
+        (
+            TradingSessionOccurrence(
+                "DAY",
+                (
+                    SessionPhaseOccurrence(
+                        SessionPhase.CONTINUOUS,
+                        ShanghaiTimestamp.from_iso("2026-09-01T13:30:00+08:00"),
+                        ShanghaiTimestamp.from_iso("2026-09-01T15:00:00+08:00"),
+                    ),
+                ),
+            ),
+        ),
+        ShanghaiTimestamp.from_iso("2026-08-27T08:00:00+08:00"),
+        1,
+        provenance(),
+        EntityId.new("trading_calendar_revision"),
+    )
+    schedules = base.trading_calendar.schedules + (tuesday,)
+    monday_holiday = CalendarClosure(
+        existing.exchange,
+        date(2026, 8, 31),
+        ClosureKind.HOLIDAY,
+        ShanghaiTimestamp.from_iso("2026-08-27T08:00:00+08:00"),
+        1,
+        provenance(),
+        EntityId.new("trading_calendar_revision"),
+    )
+    rule = replace(
+        base.rule_resolution.rule,
+        rule_id=EntityId.new("contract_rule"),
+        version=2,
+        effective=RuleEffectiveInterval(TradingDate.parse("2026-08-01"), TradingDate.parse("2026-09-02")),
+        last_trading_date=TradingDate.parse("2026-09-15"),
+        delivery_restrictions=DeliveryRestrictions(TradingDate.parse("2026-09-10"), TradingDate.parse("2026-09-14")),
+    )
+    registry = ContractRuleRegistry(
+        EntityId.new("contract_rule_registry"), 2, (rule,), contract_rule_registry_content_sha256((rule,))
+    )
+
+    def market(holiday: bool):
+        closures = base.trading_calendar.closures + ((monday_holiday,) if holiday else ())
+        calendar = TradingCalendar(
+            EntityId.new("trading_calendar"),
+            base.trading_calendar.release_version + 1,
+            schedules,
+            closures,
+            base.trading_calendar.reference_events,
+            trading_calendar_content_sha256(schedules, closures, base.trading_calendar.reference_events),
+        )
+        dated = TradingDateService(calendar).resolve(
+            rule.instrument.variety, ShanghaiTimestamp.from_iso("2026-08-28T14:00:01+08:00"), friday_as_of
+        )
+        resolved = ContractRuleResolver(registry).resolve(rule.instrument, dated.trading_date, friday_as_of)
+        return MarketSnapshot.freeze(
+            EntityId.new("market_snapshot"),
+            friday_as_of,
+            dated,
+            calendar,
+            (observation,),
+            (resolution(observation.reference),),
+            registry,
+            resolved,
+            manifest((observation,), friday_as_of),
+            base.schema_version,
+            policy(),
+            base.intended_purpose,
+        )
+
+    missing = market(False)
+    approved = market(True)
+    constitution = RiskConstitution(
+        "grok-test", 1, "a" * 64, Decimal("500"), Decimal("10000"), Decimal("10"), Decimal("0.2")
+    )
+    service = PersistentSimulation()
+    with db.begin() as connection:
+        connection.execute(text("SET LOCAL ROLE fao_business_owner"))
+        service.initialize(connection, EntityId.new("simulation_account"), friday_as_of)
+        with pytest.raises(ValueError, match="unproven calendar gap"):
+            service.accept_proposal(
+                connection,
+                request_key="friday-without-holiday-review",
+                proposal=_proposal(missing),
+                snapshot=missing,
+                constitution=constitution,
+                now=friday_as_of,
+            )
+        assert (
+            service.accept_proposal(
+                connection,
+                request_key="friday-reviewed-monday-holiday",
+                proposal=_proposal(approved),
+                snapshot=approved,
+                constitution=constitution,
+                now=friday_as_of,
+            )
+            is not None
+        )
 
 
 def test_daily_drawdown_constitution_rejects_after_realized_same_day_loss(db):

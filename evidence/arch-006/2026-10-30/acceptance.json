@@ -1,0 +1,43 @@
+{
+  "task": "ARCH-006",
+  "status": "COMPLETE",
+  "date": "2026-10-30",
+  "development_configured_model": "gpt-6.1-sol",
+  "development_reasoning_effort": "medium",
+  "review_configured_model": "gpt-6.1-sol",
+  "review_reasoning_effort": "medium",
+  "correct_bot": {
+    "name": "futures-agent-os",
+    "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f"
+  },
+  "excluded_misdirected_diagnostic": "Initial bro read-only connectivity test excluded after user correction; no business/service/routine mutations.",
+  "verification": {
+    "make_check_exit_code": 0,
+    "contract_tests_passed": 1264,
+    "implementation_postgresql_tests_passed": 11,
+    "independent_combined_suite": "17 passed (original10+7 independent); new hard-stop-failure test independently1 passed separately",
+    "legacy_regression": "57 passed/1 explicit governed experiment skipped",
+    "migration_roundtrip": "PASS",
+    "actual_correct_bot_receipts": 8,
+    "actual_owner_controls": "Isolated PAUSE completed true, RESUME completed false; stop-fence rejection proven separately in deterministic tests",
+    "report_and_why": "Correct Bot actual display + exact database source references"
+  },
+  "delivery_semantics": {
+    "max_level": "SENT",
+    "meaning": "Bot explicitly read and acknowledged exact message content/attempt",
+    "provider_ack": false,
+    "user_read": false,
+    "mode": "Manual pull/ack; no autonomous push or permanent polling activated"
+  },
+  "independent_review": "evidence/arch-006/independent-review-2026-10-30.json",
+  "boundaries": [
+    "Only disposable channel test database and synthetic canonical owner records.",
+    "Production service/account/proposal route and both paused Bot routines unchanged.",
+    "No new credentials, APIs purchased, model or strategy activation, real order routing.",
+    "ARCH-007 production cutover and ARCH-008 trading-day field evidence remain separate."
+  ],
+  "public_hash_scan_audit": {
+    "audited_new_findings": 76,
+    "method": "Explicit public content/source/commit/binding hashes matched detector fingerprints; source hashes and HEAD checked. No new scan exclusion."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "DESCRIPTIVE_FIXED_REFERENCE_SENSITIVITY",
+  "proposals": 32,
+  "population": "Original invalid proposals with six or more valid observations and matching terminal quote",
+  "limits": [
+    "Prior favorable displayed extreme excludes current sample. It is not an executable quote, required threshold, economic target, return distribution or evidence of persistence.",
+    "Aligned marks retain the common translation between sides. Fixed marks compare a single reference within the favorable extreme for every possible translation.",
+    "Coverage is a strict sign test of price distance minus opening and same-day closing charges under all ten translations, with extra one-tick adverse marks per side under stress.",
+    "No strategy inference, calibration, live role input, raw data export, hold period, or future sample."
+  ],
+  "groups": {
+    "all": {
+      "n": 28,
+      "nonpositive_distance": 18,
+      "aligned_covers": 10,
+      "fixed_covers": 4,
+      "aligned_stress": 8,
+      "fixed_stress": 3
+    },
+    "single_point": {
+      "n": 14,
+      "nonpositive_distance": 7,
+      "aligned_covers": 7,
+      "fixed_covers": 2,
+      "aligned_stress": 5,
+      "fixed_stress": 1
+    },
+    "sequence": {
+      "n": 14,
+      "nonpositive_distance": 11,
+      "aligned_covers": 3,
+      "fixed_covers": 2,
+      "aligned_stress": 3,
+      "fixed_stress": 2
+    }
+  }
+}

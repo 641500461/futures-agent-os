@@ -1,0 +1,232 @@
+{
+  "schema_version": "arch-003-implementation-evidence-v1",
+  "task": "ARCH-003",
+  "recorded_at": "2026-10-25T14:47:51.761879+00:00",
+  "status": "SOURCE_FROZEN_TASK_ACCEPTANCE_PENDING_EXTERNAL_PROVIDER",
+  "implementation": {
+    "identity": "/root/arch003_develop",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "configuration_source": "explicit parent delegation under 2026-10-25 user override",
+    "provider_observed_development_model": "NOT_EXPOSED",
+    "model_upgrade": false
+  },
+  "product_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "silent_fallback": false,
+    "global_config_changed": false
+  },
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree_uncommitted": true,
+  "source_manifest": "evidence/arch-003/independent-review-2026-10-25.json:source_sha256 (reviewer to refresh final CLI hash)",
+  "implementation_files": [
+    "src/futures_agent_os/agent_orchestration/arch_experts.py",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py",
+    "scripts/manage_arch_experts.py",
+    "scripts/run_arch_shadow_service.py",
+    "migrations/versions/0029_arch_003_expert_trace.py",
+    "docs/ARCH-003-EXPERT-SHADOW.md",
+    "tests/contract/test_arch_003_experts.py",
+    "tests/integration/test_arch_003_shadow_postgresql.py"
+  ],
+  "checks": [
+    {
+      "command": "FAO_DATABASE_URL=<dedicated fao_arch003_shadow_20261025_impl URL> uv run alembic upgrade head",
+      "result": "PASS",
+      "migration_head": "0029_arch_003_expert_trace",
+      "database_created_disposable": true
+    },
+    {
+      "command": "FAO_DATABASE_URL=<dedicated fao_arch003_shadow_20261025_impl URL> uv run pytest tests/contract/test_arch_003_experts.py tests/contract/test_arch_002_shadow.py tests/contract/test_v3_008_structured_parallel.py tests/integration/test_arch_003_shadow_postgresql.py -q",
+      "result": "PASS",
+      "passed": 69,
+      "log": "evidence/arch-003/targeted-regression-2026-10-25.log"
+    },
+    {
+      "command": "uv run mypy src/futures_agent_os/agent_orchestration/arch_experts.py src/futures_agent_os/agent_orchestration/arch_shadow.py",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run ruff check <implementation, tests and probe scripts>",
+      "result": "PASS"
+    },
+    {
+      "command": "make check",
+      "result": "PENDING_FINAL_1239_CONTRACT_RECHECK_AFTER_BUDGET_FIX",
+      "log": "evidence/arch-003/final-check-2026-10-25.log",
+      "completed_before_scan": [
+        "lock",
+        "format 489 files",
+        "lint",
+        "mypy 204 sources"
+      ],
+      "note": "Previous complete run passed1234contract; five new budget contracts added after that. Final full recheck pending public-hash audit if needed."
+    }
+  ],
+  "isolated_database": {
+    "name": "fao_arch003_shadow_20261025_impl",
+    "counts": {
+      "fao.grok_simulation_order": 0,
+      "fao.grok_simulation_fill": 0,
+      "agent_shadow.expert_trace": 129
+    },
+    "business_source_database_used_read_only": "fao_arch002_shadow_field_20261013_0210",
+    "source_as_of": "2026-10-12T18:14:06.412271+00:00",
+    "production_mutated": false,
+    "account_resumed": false,
+    "bot_changed": false
+  },
+  "real_provider_qualification": {
+    "successful_profiles": 6,
+    "total_profiles": 9,
+    "profiles": {
+      "execution_advisor": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-execution_advisor",
+        "provider_model": null,
+        "provider_effort": null
+      },
+      "main_select": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 15,
+        "profile_id": "arch003-main_select",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      },
+      "main_synthesize": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-main_synthesize",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      },
+      "market_regime": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 15,
+        "profile_id": "arch003-market_regime",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      },
+      "portfolio": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-portfolio",
+        "provider_model": null,
+        "provider_effort": null
+      },
+      "pre_trade_critic": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-pre_trade_critic",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      },
+      "research": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-research",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      },
+      "risk_analyst": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-risk_analyst",
+        "provider_model": null,
+        "provider_effort": null
+      },
+      "strategy": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "qualification_timeout_seconds": 60,
+        "profile_id": "arch003-strategy",
+        "provider_model": "gpt-6.1-sol",
+        "provider_effort": "low"
+      }
+    },
+    "receipt_file": "evidence/arch-003/provider-qualification-2026-10-25.json",
+    "first_pass_file": "evidence/arch-003/provider-first-pass-2026-10-25.json",
+    "frozen_context": "evidence/arch-003/frozen-research-context-2026-10-25.json",
+    "qualification_is_not_runtime_sla": true,
+    "budget_semantics": "Every profile keeps its exact qualification timeout in its identity/hash (15 or60 seconds). Runtime narrows that same profile to the remaining overall/fan-in deadline; no silent profile mutation. The earlier artificial20s cap was removed. Qualification is capability evidence, not a runtime SLA."
+  },
+  "protocol_diagnostics": {
+    "main_synthesize": {
+      "status": "COMPLETED",
+      "latency_ms": 18078,
+      "actual_model": "gpt-6.1-sol",
+      "actual_effort": "low",
+      "agent_message_observed": true,
+      "usage_observed": true,
+      "turn_completed_observed": true,
+      "artifact": "evidence/arch-003/protocol-diagnostic-2026-10-25.json"
+    },
+    "portfolio": {
+      "status": "DEFERRED",
+      "deadline_seconds": 60,
+      "observed": "start/initialize/thread_start/turn_start succeeded; turn queue registered; only userMessage completed; no agentMessage/tokenUsage/turn-completed/error notification before deadline close",
+      "artifact": "evidence/arch-003/protocol-diagnostic-portfolio-2026-10-25.json"
+    },
+    "unsupported_inference": "There is no evidence establishing quota/rate limiting, schema rejection or lost SDK completion notification as the cause."
+  },
+  "real_graph_probe": {
+    "artifact": "evidence/arch-003/provider-graph-probe-2026-10-25.json",
+    "active_registry": "evidence/arch-003/provider-research-active-2026-10-25.json",
+    "active_roles": [
+      "main_select",
+      "main_synthesize",
+      "market_regime",
+      "research",
+      "strategy",
+      "pre_trade_critic"
+    ],
+    "mode": "SHADOW",
+    "historical_research_only": true,
+    "not_current_service_cycle": true,
+    "observed": "After cap correction, one explicitly authorized repeat still hit the unchanged qualified MainSelect profile15s deadline before experts. One failed trace committed and graph DEFERRED. This is that profile configured budget, not proof of general provider unavailability.",
+    "first_pass_artifact": "evidence/arch-003/provider-graph-probe-first-pass-2026-10-25.json"
+  },
+  "mechanisms_proven_by_fixture_pg_only": [
+    "Actual ShadowOwner optional entry -> Main select -> bounded role DAG -> Main synthesis -> fenced durable artifact/outbox",
+    "Mandatory role missing/NO_TRADE/DEFER/HIGH, Critic REVISE/REJECT and claim conflict cannot be overridden",
+    "OHLCV/volume/OI absent or metadata-only owner facts cause DEFER",
+    "Across lease/fence recovery all eight saved model turns reused without repeat; stale fence write rejected",
+    "Malformed usage retains raw failed receipt and replays without crash; completion runner failure becomes PROFILE_CHANGED/DEFER"
+  ],
+  "boundaries": {
+    "research_and_simulation_only": true,
+    "execution_authority": false,
+    "no_runtime_dependency_on_old_project": true,
+    "agent_checkpoint_separate_business_truth": true,
+    "research_critic_nonblocking_path_preserved": true,
+    "tradeplan_owner_integration_deferred_to": "ARCH-004",
+    "execution_policy_scope": "Operator-declared research shadow skip only; no executable governance activation or owner authority"
+  },
+  "acceptance_remaining": [
+    "Portfolio, Risk Analyst and Execution Advisor do not have successful current qualification receipts.",
+    "No successful real provider Main+necessary-expert+synthesis graph demonstrated under configured profile and total runtime budget; the unchanged MainSelect15s budget currently expires.",
+    "Final1239contract full makecheck and reviewer deadline-fix addendum pending."
+  ],
+  "review": "Source acceptance in evidence/arch-003/independent-review-2026-10-25.json; latest provider facts need final reviewer addendum. No task COMPLETE claimed.",
+  "runtime_budget_correction": {
+    "cause": "An artificial 20s turn/task cap could reject genuine successful Research (20.963s) or Main synthesis (27.413s) calls. This was an implementation budget restriction, not evidence of provider outage.",
+    "resolution": "Provider timeout is now the smaller of exact qualified profile budget, remaining 115-second model window (5-second finalization reserve), and remaining 65-second specialist fan-in window. Specialist task timer is 65s; whole graph120s and workflow lease180s unchanged.",
+    "tests": [
+      "profile60/remaining45 sends45",
+      "remaining1 sends1",
+      "remaining<1 rejects without provider",
+      "profile15/remaining45 sends15",
+      "long-qualified Research reaches transport beyond20s, within fan-in65s"
+    ]
+  }
+}

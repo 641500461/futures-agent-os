@@ -1,0 +1,71 @@
+[
+  {
+    "symbol": "DCE.lh2701",
+    "status": "FAILED_CLOSED",
+    "error_type": "TqQuoteError",
+    "reason": "TqSdk main metadata subscription timed out",
+    "elapsed_seconds": 12.514,
+    "observed_at": "2026-11-12T01:25:16.361710+08:00"
+  },
+  {
+    "symbol": "DCE.i2701",
+    "status": "METADATA_CANDIDATE_READY_NOT_EXECUTION_QUOTE",
+    "candidate": {
+      "requested_symbol": "DCE.i2701",
+      "actual_contract": "DCE.i2701",
+      "source_time": "2026-11-11T14:59:59.526002+00:00",
+      "acquired_at": "2026-11-11T17:25:17.151767+00:00",
+      "price_tick": "0.5",
+      "price_decs": 1,
+      "volume_multiple": 100,
+      "lower_limit": "641.5",
+      "upper_limit": "722.5",
+      "min_limit_order_volume": 1,
+      "expire_at": "2027-01-14T07:00:00+00:00",
+      "sessions": [
+        [
+          "day",
+          "09:00:00",
+          "10:15:00"
+        ],
+        [
+          "day",
+          "10:30:00",
+          "11:30:00"
+        ],
+        [
+          "day",
+          "13:30:00",
+          "15:00:00"
+        ],
+        [
+          "night",
+          "21:00:00",
+          "23:00:00"
+        ]
+      ],
+      "delivery_year": 2027,
+      "delivery_month": 1,
+      "position_limit": 7500,
+      "open_limit": 5000,
+      "max_limit_order_volume": 1000,
+      "source_ref": "tqsdk:contract-metadata:v2",
+      "unresolved_rule_fields": [
+        "source_data_use_terms",
+        "physical_underlying_unit",
+        "complete_margin_rates",
+        "open_close_close_today_fee_schedule",
+        "dated_trading_calendar",
+        "last_trading_date_and_delivery_restrictions",
+        "position_and_daily_open_close_limits",
+        "offset_eligibility"
+      ],
+      "rules_eligible": false,
+      "decision_eligible": false,
+      "execution_authority": false,
+      "content_sha256": "4f484faceffa386333d38bdb44b7b2d6cada58d898623643a2124c22648238ba"
+    },
+    "elapsed_seconds": 0.806,
+    "observed_at": "2026-11-12T01:25:17.168139+08:00"
+  }
+]

@@ -350,7 +350,15 @@ class DatasetEvidenceRef:
         _digest(self.manifest_sha256)
         _digest(self.license_sha256)
         parts = urlsplit(self.source_uri)
-        if parts.scheme not in {"https", "s3", "gs", "oss"} or not parts.netloc:
+        from futures_agent_os.adapters.tqsdk_instrument_config import sdk_symbol
+
+        tq_source = False
+        if len(self.instrument_universe) == 1:
+            try:
+                tq_source = self.source_uri == "tqsdk://kline/" + sdk_symbol(self.instrument_universe[0])
+            except ValueError:
+                pass
+        if not tq_source and (parts.scheme not in {"https", "s3", "gs", "oss"} or not parts.netloc):
             raise ValueError("MVP-R dataset evidence requires a non-synthetic external source URI")
         if not self.source_revision.strip() or not self.instrument_universe:
             raise ValueError("dataset evidence requires source revision and universe")
@@ -895,6 +903,67 @@ class AgentEpisodeView:
             raise ValueError("agent episode view requires acquisition as_of, market cutoff, and PIT evidence")
         for digest in self.input_artifact_sha256s:
             _digest(digest)
+
+
+class ResearchWindowEpisodeIssuer:
+    """Single-instrument, non-evaluation retrospective research only.
+
+    This does not fabricate an EvaluationSuite, market roster, future reveal or
+    promotion evidence. It reuses authorized PIT artifacts and the exact sealed
+    window required by the deterministic research tools.
+    """
+
+    def issue(
+        self,
+        *,
+        authority: DatasetAuthorizationAuthority,
+        dataset_ref: DatasetEvidenceRef,
+        instrument_id: str,
+        as_of: RecordedAt,
+        artifacts: tuple[PitArtifactRecord, ...],
+        config_sha256: str,
+    ) -> tuple[AgentEpisodeView, RetrospectiveMarketWindow]:
+        authority.verify(dataset_ref)
+        _digest(config_sha256)
+        if dataset_ref.instrument_universe != (instrument_id,) or len(artifacts) != 40:
+            raise ValueError("EXACT_CONTRACT_FORTY_BAR_RESEARCH_WINDOW_REQUIRED")
+        from futures_agent_os.adapters.tqsdk_instrument_config import sdk_symbol
+
+        if dataset_ref.source_uri != "tqsdk://kline/" + sdk_symbol(instrument_id) or any(
+            item.record.values.get("instrument_id") != instrument_id
+            or item.record.values.get("duration_seconds") != 86400
+            for item in artifacts
+        ):
+            raise ValueError("EXACT_NATIVE_CONTRACT_DAILY_SOURCE_REQUIRED")
+        if any(item.dataset_manifest_sha256 != dataset_ref.manifest_sha256 for item in artifacts):
+            raise PermissionError("research window contains a different dataset")
+        # Reissue each record through the exact authority; proof objects alone
+        # cannot substitute a record absent from the authorized canonical bytes.
+        checked = tuple(authority.issue_artifact(dataset_ref, instrument_id, item.record) for item in artifacts)
+        cutoff = checked[-1].record.event_time
+        window = RetrospectiveWindowIssuer().issue(
+            instrument_id=instrument_id, acquisition_as_of=as_of, market_cutoff=cutoff, artifacts=checked
+        )
+        contract = canonical_sha256(
+            {
+                "kind": "NON_EVALUATION_RETROSPECTIVE_RESEARCH_ONLY",
+                "dataset": dataset_ref.manifest_sha256,
+                "window": window.content_sha256,
+                "config": config_sha256,
+            }
+        )
+        view = AgentEpisodeView(
+            EntityId.deterministic("evaluation_episode", contract),
+            contract,
+            EpisodePhase.DIAGNOSTIC,
+            EpisodeMode.RETROSPECTIVE_SEALED_REPLAY,
+            instrument_id,
+            as_of,
+            cutoff,
+            (window.content_sha256,),
+            _EPISODE_PROOF,
+        )
+        return view, window
 
 
 @dataclass(frozen=True, slots=True)

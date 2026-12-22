@@ -137,7 +137,7 @@ def test_readiness_cli_reports_fail_closed_without_grant(
         "futures_agent_os.cli.read_tq_contract_metadata",
         lambda symbol, **_kwargs: by_symbol[symbol],
     )
-    result = main(["market-data", "readiness"])
+    result = main(["market-data", "readiness", "--symbols", *by_symbol])
     assert result == 1
     payload = json.loads(capsys.readouterr().out)
     assert payload["status"] == "READINESS_FAIL_CLOSED"
@@ -274,6 +274,8 @@ def test_grant_check_is_offline_and_reports_three_variety_capture_readiness(
             "grant-check",
             "--grant-file",
             str(grant_path),
+            "--required-varieties",
+            *REQUIRED_VARIETIES,
             "--at",
             "2026-09-18T07:00:00Z",
         ]
@@ -368,7 +370,16 @@ def test_readiness_cli_accepts_reviewed_grant_metadata_but_keeps_rule_gate(
         ),
         encoding="utf-8",
     )
-    result = main(["market-data", "readiness", "--grant-file", str(grant_path)])
+    result = main(
+        [
+            "market-data",
+            "readiness",
+            "--symbols",
+            *(c.requested_symbol for c in _candidates()),
+            "--grant-file",
+            str(grant_path),
+        ]
+    )
     assert result == 1
     payload = json.loads(capsys.readouterr().out)
     assert payload["source_use_grant_present"] is True
@@ -387,6 +398,15 @@ def test_readiness_cli_requires_rule_and_calendar_as_a_pair(
     )
     rule_path = tmp_path / "rules.json"
     rule_path.write_text("{}", encoding="utf-8")
-    result = main(["market-data", "readiness", "--rule-file", str(rule_path)])
+    result = main(
+        [
+            "market-data",
+            "readiness",
+            "--symbols",
+            *(c.requested_symbol for c in _candidates()),
+            "--rule-file",
+            str(rule_path),
+        ]
+    )
     assert result == 1
     assert json.loads(capsys.readouterr().out) == {"reason": "TqQuoteError", "status": "FAILED_CLOSED"}

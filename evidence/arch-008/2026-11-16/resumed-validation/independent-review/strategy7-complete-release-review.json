@@ -1,0 +1,129 @@
+{
+  "status": "ACCEPT_COMPLETE_STRATEGY7_CONTROLLED_RELEASE_FOR_EXACT_MANIFEST_ONLY",
+  "reviewed_at": "2026-11-16T06:39:35.988454+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "helper_pins": {
+    "controller.py": "2ec75d53c64ab673260ace593895105f68eb60cb7eda6b59d87e35a632a13b3e",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "check_candidate.py": "791baf10717000aa5a43f3aa220936bb7614c24805fe4e51399c72ae3c532649"
+  },
+  "reviewed_manifest_candidate": {
+    "path": "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/manifest.candidate.json",
+    "sha256": "9ae400f178825a8f310e72b314e45dda199be0fa97a518ae44acf28e15bebb93",
+    "semantic_sha256_excluding_only_final_review_fields": "8affd7de6ee46f97ce0333618b01f9af76747515aa9c08ec4923789aeb86d533",
+    "state": "PREPARED_ONLY_REVIEW_AND_SQL_PENDING_REFUSES_PRODUCTION"
+  },
+  "allowed_final_manifest_changes_only": {
+    "state": "REVIEWED_READY",
+    "independent_complete_release_review": "Absolute path and actualSHA of this exact review JSON",
+    "isolated_sql_full_lifecycle_evidence": {
+      "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/sql-lifecycle-evidence.json",
+      "sha256": "692f66b13ec7fdd6cc55980fdeae14f1691ee9fda83b7767d86d9b171c9b169a"
+    }
+  },
+  "manifest_finalization_rule": "ROOT/releaseagent may write a separate reviewed manifest changing only these3fields; every other field/target/hash/identity/phase/cutoff identical to reviewed9ae400candidate. Confirm semanticSHA equality before running. Do not edit controller/source/test/registry/profile inputs after acceptance.",
+  "exact_transition": {
+    "account": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "scope": "main-lh-i-simulation",
+    "old_pid": 59918,
+    "old_generation": 5,
+    "old_binding": 3,
+    "old_control_request": "arch008-deadline-20261116-resume",
+    "new_config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+    "new_config_complete_digest": "d1a0b0d5f0e7f341725328b1140e19e123173cb8131a8b7ff46b2d084efd537e",
+    "new_config_file_sha256": "008a38b061aa94d5077a42a142af0b621180790e1a7732e1f694c662d51d3a47",
+    "new_binding": 4,
+    "new_bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+    "producer_sequence": "g5ACTIVE -> g6PAUSED_NEW_OPEN -> g7ACTIVE, still accountpaused/ownfenced until explicitclear/resume",
+    "authority_preserved": "Same bindingID/account/originalMandateID+version/scopehash/scope_snapshot/mode/status/scan/universe/quantity/risk/expiry; appendMode4only, no rewritehistorical rows/Mandate. Activeuntiloriginal2026-12-10T16:00Z."
+  },
+  "frozen_install_targets": {
+    ".runtime/maint004/experts.json": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-release/experts.candidate.json",
+      "sha256": "c104c1d2f9f547a99dd634f068218c3b65319c78205a09c086e2983f7d4c8fb7",
+      "old_sha256": "f48e35cbffe352e36d56e4ba0da8ff3f8644903eef0c800a0115532c6f15da77"
+    },
+    ".runtime/maint004/full.json": {
+      "source": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/candidate-artifacts/full.candidate.json",
+      "sha256": "60574d27abe24d2aec50cdbd4d3bc32283535261003afbe097517c5bbaecaac0",
+      "old_sha256": "6a88d48dfb3888fbf2507dbc53440356369439977a1ed6b4a82fb7c7342b12b6"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate/src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "sha256": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+      "old_sha256": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36"
+    },
+    "tests/contract/test_arch008_strategy_phase_semantics.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate/tests/contract/test_arch008_strategy_phase_semantics.py",
+      "sha256": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+      "old_sha256": null
+    },
+    "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate/tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json",
+      "sha256": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+      "old_sha256": null
+    },
+    "tests/fixtures/arch008-phase-before-14-profiles.json": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate/tests/fixtures/arch008-phase-before-14-profiles.json",
+      "sha256": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5",
+      "old_sha256": null
+    }
+  },
+  "critical_review_findings_resolved": [
+    "PAUSED_NEW_OPEN canonicaldomaintransition changes control.request_id to arch007:pause-new-open. Controller now expects this exact known sentinel afterg6, while checking originalexactpausecommandCOMPLETED and in-memory own token everyphase. No controlrow overwritten to fakeoriginalrequest.",
+    "bootout asynchronous: commitownfence then hold canonicalcontrol/account locks through boundedpoll of actualunloaded+oldpidabsence; no install on immediateunverifiedstatus.",
+    "Expected source readiness refusals now keep cleared stage/token-freepaused same session and do not advancephase. Dedicatedcheck-sources isRRREADONLY/no consume; source/freshness/service missing codes only. Laterpause/unknownfence/permissions/consumer/invariant errors not swallowed as waiting.",
+    "Each directresume attempt has unique before-write/finalrawproof and eligible/rollback markers; previouswait/refusal evidence not overwritten. Prewriteproof is not commit; only outercommittedresume journal plusDBreadback establishes resumedstate.",
+    "Updatedstatic14beforeprofile fixture/test packages install66c1+47b35e, no dynamicalready-r7compatibility failure. Source dbfc and realreceipt89f7 unchanged.",
+    "Source/registry/config/plist bytes and exactg5/g6/g7 roleidentity repeatedly checked; currentrulesv2/deadline/sourcecalendar/policy unchanged."
+  ],
+  "actual_SQL_and_isolated_rehearsal": {
+    "worker_full_suite": "9passed/0skip; actual migrated testDB/rolequeries/typedMode3->4/producertransitions/activation; sql-lifecycle.xml/log/evidence reviewed",
+    "independent_new_database": "2critical complete lifecycle tests passed,160.65s; fresh fao_arch004_shadow_strategy_phase_review_* created/migrated0036/dropped by trap; strategy7-release-sql.xml/log and check_strategy7_release_sql.sh",
+    "independent_paths": [
+      "Completepause/ownfence/delayedbootout/install/14passivereplay/typedMode4/g6/newconfig/continuousactivation/g7/newSTARTED/same-token clear/fresh actualschema pair/canonicalresume commit",
+      "RepeatedmissingLH/missingI/stalequote/staleheartbeat/openoutage: readonlycheck + resume refusal roll back, stagecleared/originalpaused/no resumecommand; then same-sessionfresh pair commits without replaying any install/authority phase"
+    ],
+    "worker_negative_evidence": [
+      "Unknownfence/unrelatedpending refused; exactpauseconsume exception wholetransactionrollback",
+      "TypedModeinsert+producertransition one transaction; injectedfailure rolls bothback",
+      "Newbundle cannot activate underoldMode3; missingnewqualification rejected",
+      "SQLauthoritycommit before configpersistencefailure leavesg6/Mode4/stopped/paused/ownfenced/oldconfig for explicitrecovery, no blindrestart"
+    ],
+    "role_truth": "Runtime enqueue; businessowner control/account/commandconsumer/typedbinding/producermutations; only existingagent_worker fixed checkpointSELECT then owner restored; noGRANT/permission migration.",
+    "synthetic_limits": [
+      "Fake launchd and syntheticmarket rows only; no realprocess mutation by tests",
+      "SQLfixtureexplicitlyrebounds historicalreceipt tosyntheticr7 for mechanism only; not actualnewqualification or semantic proof",
+      "Installed pytest subprocess in SQLfixture is smallsmoketest; actualproductiontargetedtest gate must run after realcopy. Separate1773/2projectsuite,13updatedmodule and real89f7semantic/14replay reviews provide productpackage evidence."
+    ]
+  },
+  "qualification_prerequisites_met": "Source/updatedfixture review and actualfreshStrategy7receipt89f707... semanticacceptance + exact14passivereplay/newbundle58743 already independentlyaccepted. Candidateproductionconstructor additionally compares entireStrategyqualificationobject to reviewedrealreceipt. No oldr6receipt reuse.",
+  "controlled_execution_conditions": [
+    "Only finalizedmanifest underabove3field rule, exact2ec75controller/8eb9guard/791bchecker, persistentstdin session, reviewed rootdirectory and explicitpilot target. ROOTalone productionwrites.",
+    "Inspect each phase before sending next. Do notpre-sendallphases. Actualcanonicalpause/readback, flat/0working, ownfence, oldexit, installedtests/replay, Mode4/g6commit/config,14activation, g7, newPID/STARTED and ownclear each separatelymust pass.",
+    "Check-sources is allowed onlyclearedstage and isREADONLY. Missing/staleactualpairedsources keep paused, no sourceclockthreshold relaxation. Resume onlypairednewgeneration ordinaryproductSNAPSHOT, activeNov16afternoonphase/currentQ4/≤30s all true source times and currentservice readiness; queuecreatedAt onlynewprocess/nonfuture/cutofforder.",
+    "After outerresumeCOMPLETED confirm actualDBprocessed_at/unpaused/nofence/currentg7config/binding4/newbundle/PID/economics. Do not treatprewriteproof or intentexpectedtags as a commit.",
+    "Any partialinstall/authority/activation/start/PID/invariant failure exits retaining pause/fence; no unknown-token clear, ACKfabrication, repeatingpartiallycommittedstage or ad-hocDBwrites. Exactincidentrecovery requires freshinspection/review.",
+    "Newrevisionnaturalobservations need explicitnewbaseline/output and actualpostresumeordinarycreated filter; oldg5observer stopped14:28separateclosure. R6narrow2+2 cannotbe relabelledR7."
+  ],
+  "nonblocking_evidence_limitation": "Knownpreflightjournal emit.paused=true is a derivedexpectedstage label, not actualcontrolreadback; ROOTexplicitlyacknowledged and willannotate. Only canonicalcommandCOMPLETED/domainDBreadback provepause/resume. No actualguardreduced to accommodate this display limitation.",
+  "local_preparation": "Reviewercreatedonlyexactempty manifestoutputdirectory release/execution, which was missing and otherwisepreflightlogwritewouldfail. No product/SQL/service action.",
+  "scope_limits": [
+    "No productiondeployment or freshmarketreadiness certified bythisreview; actualexecution remains to bereadback.",
+    "No providerstability/performance/naturaltrade/wholeARCH008completion; r7semanticfieldreview pending.",
+    "Do not forceCANDIDATE/reviewerPASS/order. Original research/simulation-only boundary and originalauthoritycutoff remain."
+  ],
+  "reviewer_actions": {
+    "production_writes": 0,
+    "real_launchd_mutations": 0,
+    "real_provider_calls": 0,
+    "isolated_SQL_filesystem_rehearsal": true
+  },
+  "overall_ARCH008": "IN_PROGRESS/PENDING"
+}

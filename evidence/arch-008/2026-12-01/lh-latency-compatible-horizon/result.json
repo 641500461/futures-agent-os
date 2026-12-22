@@ -1,0 +1,320 @@
+{
+  "protocol_sha256": "109e6749d42b9d9dc312d07cc26052a45b66477b2a74b0551dde785c0fffd478",
+  "activation_allowed": false,
+  "contenders_for_L1": [],
+  "L1_validation_status": "NOT_REACHED_NO_MINUTE_CONTENDER",
+  "requested_route": "GPT-6.1 Sol/medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "input_sha256": {
+    ".runtime/pork-imbalance-20261201/lh2701-earlier-minutes.csv": "6cc12ea3f3504073e9e868c81cf2cf2d734cdf73ed99dcda435c2c30b7b1e866",
+    ".runtime/pork-imbalance-20261201/lh2701-serial-1m.csv": "f90daf1eaf6c4c6503680f45fb9a1e3f54de7674bb7bf2f8feee65f9e70bf409",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-01/lh-walk-forward-discovery/replay.py": "f4be863c72cdaea7a6dafe0f342904250d3fae295728d573184a559fb4617fa2",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-01/lh-friction-check/replay.py": "63d8c2446e84f5dcaffcccd653705035add2fc4aa9554757d3bb1d05cb1b0f67"
+  },
+  "training_days": 81,
+  "evaluation_days": 44,
+  "training_slots": 648,
+  "evaluation_slots": 352,
+  "periods": {
+    "first": [
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "later": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "common_training_universe_sha256": "53bd9874c16afd0e9306ecfd2f0647f3b2a2351a27c57a9a8594581914974c7b",
+  "common_evaluation_universe_sha256": "3cee9540d658f3c4097c0036b3756f824daa5e6467ef0e4ca793bfb0eb59ea89",
+  "models": {
+    "10": {
+      "mean": [
+        0.038580246913580245,
+        -0.3533950617283951,
+        4.8580246913580245,
+        8.82716049382716,
+        -0.041859912679308,
+        -0.08336109474094013
+      ],
+      "std": [
+        3.124484029953901,
+        5.45973936242883,
+        2.384666252370091,
+        4.282580632688231,
+        0.578370696773142,
+        0.38566249364389166
+      ],
+      "intercept": [
+        -173.7592098765432,
+        -173.38600000000014
+      ],
+      "slopes": [
+        [
+          -13.227154280325669,
+          -0.6826750715655864
+        ],
+        [
+          2.0526718283974867,
+          0.7949123946772266
+        ],
+        [
+          3.8982401916602147,
+          1.9243711916616286
+        ],
+        [
+          -3.4149351969081736,
+          14.034395212243892
+        ],
+        [
+          -7.282038222719585,
+          13.941441581399337
+        ],
+        [
+          -5.210968882986697,
+          -2.939653058514042
+        ]
+      ]
+    },
+    "30": {
+      "mean": [
+        0.038580246913580245,
+        -0.3533950617283951,
+        4.8580246913580245,
+        8.82716049382716,
+        -0.041859912679308,
+        -0.08336109474094013
+      ],
+      "std": [
+        3.124484029953901,
+        5.45973936242883,
+        2.384666252370091,
+        4.282580632688231,
+        0.578370696773142,
+        0.38566249364389166
+      ],
+      "intercept": [
+        -189.31165432098754,
+        -168.57022222222233
+      ],
+      "slopes": [
+        [
+          -5.791541418364782,
+          4.249631933198362
+        ],
+        [
+          -0.25364403412068437,
+          1.7037011121151788
+        ],
+        [
+          2.4302172041326964,
+          3.0983315099133946
+        ],
+        [
+          -4.32533641087111,
+          13.082068860219573
+        ],
+        [
+          -11.751272702095955,
+          8.232144068138558
+        ],
+        [
+          -0.35330990737760576,
+          -1.067993714464417
+        ]
+      ]
+    }
+  },
+  "tick_periods": null,
+  "tick_coverage": null,
+  "limits": [
+    "Sameuniverse andpre-entrystopvoid forbothhorizons;notisolatedhorizonablationagainstolderdifferentuniverse result.",
+    "Posthocnewresearchonpreviouslyinspectedarchive;noactivationorblindOOSclaim.",
+    "Finalminuteavailability,constantcurrentfee,assumedcrossingandinitial1000risknotexecutiontruth.",
+    "ConditionalL1notrunifnomodelpassesprespecifiedgate;notzeroPnLvalidation."
+  ],
+  "training_sha256": {
+    "10": "372b00a1a6894d77a5904657430ae8c6a686b282440a2302f162058d8815021d",
+    "30": "7d271bac5e07557f71ff2e61d4d2c08b78584decad4ebde64bc44f0ec551cece"
+  },
+  "minute": {
+    "10/first/0": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "0cab2440fe673421fa92974a3212446ae5ddd3571be894df845e372a06d7f047"
+    },
+    "10/first/1": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "0cab2440fe673421fa92974a3212446ae5ddd3571be894df845e372a06d7f047"
+    },
+    "10/later/0": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "4636f37b5efcbfeee98e767e91f06f0a79500b4fc7d3ebbe50228a9272b6cb22"
+    },
+    "10/later/1": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "4636f37b5efcbfeee98e767e91f06f0a79500b4fc7d3ebbe50228a9272b6cb22"
+    },
+    "30/first/0": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "15ba8ab4125dacdaee89389875b776e783e8df97a48c2692d88e643b8da98d5e"
+    },
+    "30/first/1": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "15ba8ab4125dacdaee89389875b776e783e8df97a48c2692d88e643b8da98d5e"
+    },
+    "30/later/0": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "dedf7e4c9a96881f438cb8bbbaba99ec95131916bcfaa8516be1795009b5ca37"
+    },
+    "30/later/1": {
+      "summary": {
+        "slots": 176,
+        "status_counts": {
+          "PREDICTED_NONPOSITIVE": 176
+        },
+        "closed": 0,
+        "net_cny": "0",
+        "realized_drawdown_cny": "0",
+        "wins": 0,
+        "gross_closed_before_fees_cny": "0",
+        "fees_cny": "0"
+      },
+      "row_count": 176,
+      "outcome_path_sha256": "dedf7e4c9a96881f438cb8bbbaba99ec95131916bcfaa8516be1795009b5ca37"
+    }
+  },
+  "tick": {},
+  "local_only_full_result": {
+    "path": ".runtime/pork-imbalance-20261201/lh-horizon-full-result.json",
+    "sha256": "2adbc56a02cec12dc7e48b36a53b869c09e61b49a1b77b09a9869219356c211f"
+  },
+  "reproduction": [
+    ".venv/bin/python evidence/arch-008/2026-12-01/lh-latency-compatible-horizon/replay.py",
+    ".venv/bin/python -m pytest -q evidence/arch-008/2026-12-01/lh-latency-compatible-horizon/test_replay.py"
+  ]
+}

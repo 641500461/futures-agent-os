@@ -1,0 +1,109 @@
+{
+  "state": "REVIEWED_READY",
+  "schema": "arch008-synth50-controller/1",
+  "repository": "/Users/qiu/work/futures-agent-os",
+  "output_directory": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/execution",
+  "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.event-quote-pilot.plist",
+  "plist_sha256": "6ef074b0324aca4b279a41e3f6af8c65bc2d8841ec180f8511ffc24f32c9eeb8",
+  "program_arguments": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "-u",
+    "/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py",
+    "--main-config",
+    "/Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+  ],
+  "expected_old_pid": 79824,
+  "generation": 7,
+  "binding_version": 4,
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "scope": "main-lh-i-simulation",
+  "old_control_request": "arch008-reference-20261117-resume",
+  "pause_request": "arch008-synth50-20261118-pause",
+  "resume_request": "arch008-synth50-20261118-resume",
+  "active_until": "2026-12-10T16:00:00+00:00",
+  "bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+  "new_config_digest": "6875595c94bf9099658cd23e135b69aad731428ea3e0c610d07b71675a1a2835",
+  "old_installed_sha256": "008a38b061aa94d5077a42a142af0b621180790e1a7732e1f694c662d51d3a47",
+  "files": {
+    ".runtime/maint004/experts.json": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/qualification/experts.json",
+      "sha256": "1d65ad8a806a5a20e0a94998a7081adeed699c98504d3d9b3dac847040398231",
+      "old_sha256": "9e092fc5c9c00120c51b5af0c887c790136666d2b296d34191683850531ea58e"
+    },
+    ".runtime/maint004/full.json": {
+      "source": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/candidate-artifacts/full.json",
+      "sha256": "60574d27abe24d2aec50cdbd4d3bc32283535261003afbe097517c5bbaecaac0",
+      "old_sha256": "0b03fe34c599cf42d06432319686ef1b94e014d08634c6605836b235590e651c"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "sha256": "cee91fb7c942234c61f9f9af8a9c41a3f4c8908ce0b11eebd6b7a012375079c3",
+      "old_sha256": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_model_budget.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/src/futures_agent_os/agent_orchestration/arch_model_budget.py",
+      "sha256": "d7e627ac8b3d102dcac0512ab94a106ac3e3ec06969a620e4b976949fae29eaf",
+      "old_sha256": "df952c9f0ffc338b3b56a172953edeeb892ae47a43daa281addaceaf15b77ea6"
+    },
+    "tests/contract/test_arch008_synthesis_budget.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/tests/contract/test_arch008_synthesis_budget.py",
+      "sha256": "250ac175cd4be817d2769d41fa7acd8c636f786bcb8e55a4bb0c61cdb840f172",
+      "old_sha256": null
+    }
+  },
+  "unchanged_files": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    "scripts/run_live_event_pilot.py": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py": "67886d57fddf9381f49c1410871d140939651f7228abce6b0530867d6803babf",
+    ".runtime/arch007-calendar-pinned.json": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf",
+    "tests/contract/test_arch008_strategy_phase_semantics.py": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+    "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+    "tests/fixtures/arch008-phase-before-14-profiles.json": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5"
+  },
+  "helper_hashes": {
+    "controller.py": "e94a04169d14afc12c05a61fd66049a7c95a6264e5c71dfe18b8aa524fa2bc41",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "check_candidate.py": "a21c486adf8b4e0605800528944456abdbcf3ea7df3762f36dd7510ef5848136",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a"
+  },
+  "candidate_source_root": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/src",
+  "independent_source_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/independent-review/source-review.json",
+    "sha256": "b24055cc6665bd71fcabc4ae8a7f5f0099ca5a8b7f7d1ca179f37ccc7b9bb631"
+  },
+  "independent_qualification_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/independent-review/source-review.json",
+    "sha256": "b24055cc6665bd71fcabc4ae8a7f5f0099ca5a8b7f7d1ca179f37ccc7b9bb631"
+  },
+  "independent_complete_release_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/independent-review/release-review.json",
+    "sha256": "9e39da0a648088d385690e7759df25bf0095a27fd2c5785b93916c22f9ec6365"
+  },
+  "isolated_sql_full_lifecycle_evidence": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/rehearsal-evidence.json",
+    "sha256": "3a004fac14756f9f1ff52b0e0ed526b5a1a8158050836a97b4037cfa45dc5b5a"
+  },
+  "qualified_ref": "qualification://arch008/2026-11-18/synth50-real-reviewed",
+  "evidence_ref": "evidence://arch-008/2026-11-18/synth50",
+  "installed_tests": [
+    "tests/contract/test_arch_003_experts.py",
+    "tests/contract/test_arch008_synthesis_budget.py"
+  ],
+  "resume": {
+    "phase_start": "2026-11-18T02:30:00+00:00",
+    "phase_end": "2026-11-18T03:30:00+00:00"
+  },
+  "real_synthesis_qualification_artifact": {
+    "path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-synth50-candidate/qualification/qualification.json",
+    "sha256": "8bf026d438be8c96dbd50caf9a965f7b9adb1f73ba35082b513652417a35f236"
+  },
+  "reviewed_candidate_source_sha256": "cee91fb7c942234c61f9f9af8a9c41a3f4c8908ce0b11eebd6b7a012375079c3",
+  "lh_rule_sha256": "212a7c46395bd96a695b2b5200c2a097f1c1655f585d75ab5cfe4c19979c2a69"
+}

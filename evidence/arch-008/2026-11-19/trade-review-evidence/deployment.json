@@ -1,0 +1,71 @@
+{
+  "status": "TRADE_REVIEW_SOURCE_VALIDATION_REPAIR_DEPLOYED_NIGHT_PENDING",
+  "recorded_at": "2026-11-19T17:25:57.212624+08:00",
+  "production": {
+    "producer_generation": 15,
+    "mode_binding_version": 8,
+    "main_pid": 27442,
+    "feishu_pid": 72186,
+    "qualified_bundle": "5831a9f3b26e8e05f5ba73421cc02354a0ea62e3fff2ef2ad6a7b764d32dc94d",
+    "resume_at": "2026-11-19T09:24:05.128360+00:00",
+    "simulation_only": true,
+    "paused": false,
+    "stop_fence": false,
+    "open_lots": 0,
+    "closed_session_control": "Read-only actual source g11 history match; wrong generation/config rejected; NOT_CERTIFIED for current execution.",
+    "schema_change": false
+  },
+  "diagnosis": "Losslessly interned later_research fields were passed as references into owner source_sha256 validation. Expansion now precedes existing hash, exact scope, PIT and citation validation.",
+  "actual_archived_receipt_compatibility": {
+    "count": 8,
+    "original_status": "DEFERRED",
+    "replayed_status": "COMPLETED",
+    "decision_counts": {
+      "DEFER": 7,
+      "NO_TRADE": 1
+    },
+    "real_fresh_model_calls": 0,
+    "writes_to_source_database": 0,
+    "independent_recheck": "All eight actual receipts restore three owner reviews per call with original digests."
+  },
+  "qualification": "Same prompt, wire, runner/policy and 14 profile qualifications. All passed passive revalidation.",
+  "checks": {
+    "isolated_general": "2059 passed, 2 skipped",
+    "decoder_focus": "65 passed, 2 skipped",
+    "installed_repair": "149 passed, 2 skipped",
+    "isolated_postgresql_release_lifecycle": "2 passed",
+    "night_activity_push_focused": "31 passed before live pin, including local clock and dedup",
+    "night_independent_source_review": "Accepted along with 17 tests and actual quote fixture; terminal-only seen fix."
+  },
+  "development_models": {
+    "implementation_and_independent_review_requested": "gpt-6.1-sol/medium",
+    "actual_metadata": "NOT_EXPOSED"
+  },
+  "night_observation": {
+    "schema_version": "feishu-main-night-observation/1",
+    "observation_id": "arch008-first-iron-ore-night-20261119",
+    "instrument": "DCE.I2701",
+    "starts_at": "2026-11-19T21:00:00+08:00",
+    "ends_at": "2026-11-19T23:00:00+08:00",
+    "config_version": "36449e91d2b30495e16e30b6e55e8808f41537a0f0d96f1b98bae4f547578d09",
+    "generation": 15,
+    "status": "ARMED_NOT_YET_OBSERVED",
+    "test_messages_sent": 0,
+    "trigger_owner": "natural market or schedule only"
+  },
+  "code_sha256": {
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "5051828d04f2fd8fac2b0cfd7351ed9cc3d8414e0f74e4ae7aacfabbfbaf78f1",
+    "tests/contract/test_arch008_review_evidence_decode.py": "2f6a5e657993d4ab2bc6a0ee9b8bafdbbf583daba780abdef100f560d3456b80",
+    "src/futures_agent_os/channel_gateway/feishu_main_night.py": "3f4b9e65be432570032382f2737f80bc04b585668e6a0470b3d93ccafdea0a70",
+    "scripts/run_feishu_main_channel.py": "d789076de4cb997803fc691536e9449ab5d7d4b6dc870f95744516f3ea790cfb",
+    "tests/unit/test_feishu_main_night.py": "f1551334cb411c91222cec213d5b8d34559b7240c70b9a6bc4b625935a6261cf",
+    "tests/integration/test_feishu_main_night_postgresql.py": "d541b75ff23745d665a521d8fc05528546b5790ef7f3d5dea5d6492a6e75d948"
+  },
+  "local_proof_sha256": {
+    "closed-history-rehearsal.json": "bb35821b5a0901960dc7e0d6320ce9b9b132a2432542386c3569c979df48620a",
+    "manifest.ready.json": "2ac924aa6e6e7d00c609668cc8ced895337b62002e14d1488518b299b19f4ca6",
+    "execution/execution.jsonl": "f613b3d27f5a9f4cdd82eaaa645b1297da24f5dd9c7189623d6d474bbf69c685",
+    "execution/installed-tests.log": "1156c25dedf7fcce5395a39852113466e4c44216d2fcdad0ee8372ec6caf7429",
+    "night-pin.json": "53aea23b04e21a4788d1e5664d6f5629fe1c62730e401f5ab6ad494d28c20d77"
+  }
+}

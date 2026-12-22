@@ -1,0 +1,163 @@
+{
+  "task": "ARCH-008",
+  "status": "LOCAL_WATCH_LIVE_EIGHT_SOURCE_READBACK",
+  "observed_at": "2026-12-09 06:32:36.570233+00:00",
+  "watch": {
+    "label": "com.qiu.futures-agent-os.research-market-monitor",
+    "loaded": true,
+    "running": true,
+    "pid": 31226
+  },
+  "launchd_plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.research-market-monitor.plist",
+  "launchd_plist_sha256": "c54de5e338827ee5b571f9e6ced9fff672ededf410b8bd1b90f0a33df6545fb4",
+  "configuration": "/Users/qiu/work/futures-agent-os/.runtime/arch008-ten-scope-20261209/watch-allocations.json",
+  "independent_review_sha256": "a1517b2453922714257df61cc584ea66dc2cb8adecd0ce39d2702deeebd8c6b3",
+  "scope": "8 additional exact contracts, local top-of-book derived observations",
+  "clock": "Mon–Fri 09:00–23:00 Asia/Shanghai",
+  "source_grant_local_review_cutoff": "2027-01-01T00:00:00+08:00",
+  "monitored_markets": {
+    "DCE.C2701": {
+      "accepted_updates": 79,
+      "acquired_at": "2026-12-09T06:32:35.884858+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.5998823183289202706678434834",
+        "observed_at": "2026-12-09T06:31:56.870936+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:32:35.853000+00:00"
+    },
+    "DCE.M2701": {
+      "accepted_updates": 80,
+      "acquired_at": "2026-12-09T06:32:36.395225+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.5182567726737338044758539458",
+        "observed_at": "2026-12-09T06:31:56.869299+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:32:36.353000+00:00"
+    },
+    "SHFE.AG2702": {
+      "accepted_updates": 79,
+      "acquired_at": "2026-12-09T06:32:36.234761+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.4",
+        "observed_at": "2026-12-09T06:31:56.857724+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    },
+    "SHFE.AL2701": {
+      "accepted_updates": 73,
+      "acquired_at": "2026-12-09T06:32:36.235948+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.4700854700854700854700854701",
+        "observed_at": "2026-12-09T06:31:56.865427+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    },
+    "SHFE.AU2702": {
+      "accepted_updates": 77,
+      "acquired_at": "2026-12-09T06:32:36.235348+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.3333333333333333333333333333",
+        "observed_at": "2026-12-09T06:31:56.863358+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    },
+    "SHFE.CU2701": {
+      "accepted_updates": 63,
+      "acquired_at": "2026-12-09T06:32:36.234031+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.4",
+        "observed_at": "2026-12-09T06:31:56.854102+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    },
+    "SHFE.RB2705": {
+      "accepted_updates": 79,
+      "acquired_at": "2026-12-09T06:32:36.233034+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.09924937447873227689741451209",
+        "observed_at": "2026-12-09T06:31:56.850487+00:00",
+        "outcome": "NO_TRADE",
+        "proposed_direction": null,
+        "reason": "INSUFFICIENT_QUOTE_IMBALANCE"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    },
+    "SHFE.ZN2701": {
+      "accepted_updates": 79,
+      "acquired_at": "2026-12-09T06:32:36.236474+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.8095238095238095238095238095",
+        "observed_at": "2026-12-09T06:31:56.867577+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:32:36+00:00"
+    }
+  },
+  "consumption": {
+    "raw_quotes_persisted": false,
+    "execution_authority": false,
+    "real_routing_enabled": false,
+    "model_calls": 0,
+    "simulation_orders": 0
+  },
+  "lh_i_main": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": true,
+    "running": true,
+    "pid": 99689
+  },
+  "lh_i_simulation_control": {
+    "generation": 27,
+    "state": "ACTIVE",
+    "config_version": "b4b37aa74b0357d7e65b75007e20d681f697f3ba2424f65d67f0de8ddae07b65",
+    "paused": false,
+    "fenced": false,
+    "orders_in_scope": 0
+  },
+  "raw_source_export": false,
+  "tests": {
+    "monitor_stream_retention": 37,
+    "independent": 20,
+    "live_smoke": "all eight, 25–27 accepted updates per market"
+  },
+  "requested_developer_model": "GPT-6.1 Sol / medium",
+  "actual_developer_metadata": "NOT_EXPOSED",
+  "coordinator_model": "gpt-6.2-sol",
+  "coordinator_effort": "NOT_EXPOSED"
+}

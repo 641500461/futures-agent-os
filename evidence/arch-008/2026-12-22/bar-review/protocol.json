@@ -1,0 +1,37 @@
+{
+  "version": "arch008-multiframe-bars/1",
+  "frozen_at_utc": "2026-12-22T06:49:04.417317+00:00",
+  "costs_sha256": "5fd792aa16176f0e289c5082d0d465aebb3a4fb78b3fd459cde4651a2abe04d9",
+  "source_sha256": "dbe85f7013be1691f439ed859c321395c7a2d85de7834e9959a91b09316a6579",
+  "sample": [
+    "2026-07-01",
+    "2026-12-21"
+  ],
+  "train_end": "2026-09-30",
+  "first_test_end": "2026-11-13",
+  "purpose": "New historical research screen after user switched to 1m, 5m, 15m, daily and weekly bars for local resource use. Earlier quote diagnostics on six contracts overlap these dates. No clean blind test or order access.",
+  "source": "Exact existing contracts, native historical 1m and trading-day bars via TqBacktest only. Prior daily serial for warm-up. A later row must witness closure. No tick subscriptions, synthetic bid/ask, continuous symbols, future quotes, current daily values or exports of raw rows.",
+  "clock": "Shanghai trading calendar. Same daytime phases 09:00-10:15, 10:30-11:30, 13:30-15:00. Night for non-LH only 21-23 on preceding normal session, Friday to Monday. Reset intraday bars each phase. Observe every 10 minutes from +30 with more than 15min left. Only the latest 30 completed consecutive 1m bars. Simulated research assumes publication by the observation. The installed adapter must check actual availability, publication and use permissions.",
+  "frames": "Use latest three completed 5m bars and latest completed aligned 15m bar aggregated from phase-aligned 1m. Latest completed native trading day and prior full traded Monday-Sunday week aggregated over calendar trading days (skip whole market holidays). Require complete prior week with earlier day witness, consecutive source IDs, date successor and positive volume in each used frame. Intraday volumes must be positive for the last 1m, three 5m and last 15m.",
+  "arms": [
+    "PULLBACK_RESUME",
+    "RANGE_BREAKOUT"
+  ],
+  "decision": "One direction needs >=2 of previous trading day, preceding complete week and last completed 15m close-minus-open votes. Dojis abstain. Require last minute close beyond prior minute close in that direction. For long breakout close at least one tick above highs of both preceding 5m bars. For long pullback latest 5m low at least one tick below preceding close and close above preceding close. Mirror for short.",
+  "economics": "Reference last 1m close. Symmetric band halfwidth ceil(last 15m range ticks/8) clipped 1..4 ticks. Stop beyond last 5m extreme by a tick with distance >= bandwidth+2 ticks. Target twice stop distance. Worst edge, stressed target positive and stop loss in (0,998.664087] CNY incl open/close_today fees and 1 adverse tick per leg. Fixed project snapshot costs (2026-12-22). One lot. TTL 5min and deadline 15min from observation boundary.",
+  "latencies_seconds": [
+    180,
+    60,
+    240
+  ],
+  "stress_ticks_each_leg": [
+    1,
+    0,
+    2
+  ],
+  "entry": "Bar open 3 full minutes after signal boundary, compare 1 and 4. No same-close fills or chasing. Reject missing pre-entry bars, pre-entry touch by high/low or opening gap through either barrier, untraded entry minute or open outside band. Prior touch of both counted as stop. One opening per exact contract, rule, delay and trading day. Costs applied to open/exit for PnL only: 1 adverse tick each leg estimates spread plus slippage, 0 optimistic, 2 stress. No bid/ask or queue assumption.",
+  "exit": "Check every trading minute including entry bar. Opening gap through a stop exits at open, favorable gap capped at target. Otherwise stop before target if both touched. Exit at first executable opening at signal +15 min (same phase, strict deadline). Missing minutes during holding flag a gap, unresolved exit halts that path for subsequent dates. Matched control at same time and opening with mirrored distances. Minute labels bound timing only.",
+  "selection": "Choose highest development 180s 1-tick total among arms with >=12 closed dates and no unclosed exits. Tie priority protocol order. When neither eligible report highest only for diagnosis. Development must be positive. Preserve alternative arm without switching. Freeze per contract before reading its test outcomes.",
+  "screen": "Each of three segments >=90% trading dates observed with all screened phases, usable timeframe history and no missing or reversed source IDs. No unresolved or halted paths. Test segments each >=10 closed, positive at primary costs. Combined test beats all matched opposite controls, positive two-tick and 240s scenarios, no held gaps or observed losses over cap at primary settings. 0.5 percentile of 10000 circular block bootstrap daily means (5 trading days, zero when no position, Python Random seed 20261222, lower order) positive. Pass is only research eligibility, always require independent review.",
+  "diagnostics": "Record ambiguous stop/target minutes, data coverage, rejection, direction and delay changes. Shortest and primary delay same-signal diagnostics only. Reread one day (2026-12-17) via an independent K line subscription. Inspect original program records, never impute missing bars as decisions. Do not retune after holdout."
+}

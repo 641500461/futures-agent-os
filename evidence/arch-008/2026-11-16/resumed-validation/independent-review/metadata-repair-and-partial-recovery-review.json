@@ -1,0 +1,112 @@
+{
+  "status": "ACCEPT_EXACT_VERSIONED_METADATA_REPAIR_AND_PARTIAL_INSTALL_INCIDENT_CONTINUATION_ONLY",
+  "reviewed_at": "2026-11-16T04:14:13.860599+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_escalated_implementation": true
+  },
+  "implementation": "Astra/medium policy7 escalation; preparer read bounded source metadata only, ROOT retains production authority.",
+  "frozen_files": {
+    "installation.json": "fe1740d7fe2df809bb6a552c0793d3bdec0fd539ec8b1af96fb0d4d7a11c623b",
+    "install_identity.py": "160a94ce492bd67d8ee4b5523aefa1d7ba7614dcbfd4dfe712c9296ecfd30922",
+    "test_identity_install.py": "570c0722a9cefe1519b017b19e6e8a619c25dd8df7e5cd5cb8c3a798ff6f5eb2",
+    "verify_identity.py": "176a6121e219837e0afa40645a0d932f1c57805a0d55f09b65514e0da48dbf76",
+    "check.sh": "4dff8ca25d58cbf8bd8f1cbf7c5789d4af29ee41543ae61e397b83dccdc8ed5a",
+    "candidate/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "candidate/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    "candidate/test_arch008_pilot_startup_registry.py": "18b612a57dd310dd96e909e2cbb6ffc9e4face14fd33f0bdd6940ed8eb40e105",
+    "sources.json": "0eb06de12ba70e2509fbb8a1f6c559979ca2e26f222aefa92811413f861ab509",
+    "source-current.json": "04a787dc46963ab22281c36659dbd01defa5d5771a237dc5bad832a1dc4e8702",
+    "source-corroboration.json": "43a658acc3b21085bb6ed0676b41d84fe2321c7e4f96c5ba227a38940df3b0bc"
+  },
+  "actual_problem": "Deadline four-file installation succeeded,120 tests passed. Actual startup PID53414 then exited on static catalog expiry mismatch; NEW_PID_CHANGED correctly refused fence clear. ROOT stopped failed KeepAlive job under existing lock/flat guard; original pause/fence retained.",
+  "metadata_diagnosis": {
+    "LH2701": "Current catalog expiry2027-01-26 matches original governed rule; no change.",
+    "I2701": "Actual static catalog expiry2027-01-15T15:00+08 differs from governed v1Jan14; corroborating quote static expiry and provider trading calendar supportJan15. Both quote timestamps remain11:29:59 historical, never current execution readiness.",
+    "independent_reproduction": "Two frozen current-row tests reproduce LH pass/I strict expiry failure against archivedv1."
+  },
+  "versioned_correction": {
+    "release": 2,
+    "LH_rule": 1,
+    "I_rule": 2,
+    "I_effective": "2026-11-16 through original exclusive2026-12-11",
+    "changed_I_fields": [
+      "version",
+      "effective.from",
+      "provenance",
+      "last_trading_dateJan14->Jan15"
+    ],
+    "unchanged": [
+      "all LH rule bytes",
+      "I effective.untilDec11",
+      "multiplier/tick/minimum quantity/margins/fees/limits/sessions/delivery restrictions",
+      "Mandate/Mode/producer/config/14profile qualification/model/prompt/schema/tool/policy/budget"
+    ],
+    "publication_time": "Unknown remains null; actual acquisition provenance and exact evidence reference retained.",
+    "old_release": "Originalv1 bytes archived; historical rule resolution replay preserved.",
+    "loader": "Only _approved_rule AST changes: accepts exact raw hash of reviewed release2 alongside originalrelease1; unsupported versions/changed v2 bytes refuse. Static expiry/economic equality/future visibility and24hcache gate unchanged."
+  },
+  "independent_validation": {
+    "catalog_candidate": {
+      "passed": 4,
+      "xml": "catalog-revision.xml",
+      "coverage": [
+        "Actual current catalog→new strict identity→complete RuleRegistry release2/Irule2",
+        "Acquired-at future visibility rejection",
+        "Wrong rule bytes refused by pin",
+        "Wrong actual expiry still rejected"
+      ]
+    },
+    "entire_three_incident_sequence": {
+      "passed": 1,
+      "xml": "metadata-full-phases-preserved.xml",
+      "phases": "Original delayed bootout failure→exact-fence continuation→four-file copy and120 actual installed tests→expiry mismatch startup/NEW_PID_CHANGED refusal→failed target stop with same fence→new metadata three-file copy→165 actual installed tests→distinct PID/new STARTED→own clear while still paused. Real disposable SQL, real isolated filesystem/tests, fake launchd only.",
+      "nested_logs": [
+        "metadata-independent-prior-installed-tests.log",
+        "metadata-independent-installed-tests.log"
+      ],
+      "journal": "metadata-independent-phases.jsonl",
+      "import_origin": "Both nested tests use isolated installed ROOT/src, explicitly checked.",
+      "repeat_reason": "Initial fullpositive already passed; repeated same frozen bytes with dedicated basetemp solely to preserve complete nested logs after normal pytest retention cleaned first temp tree."
+    },
+    "incident_refusals": {
+      "passed": 4,
+      "xml": "metadata-recovery-refusals-verified.xml",
+      "coverage": [
+        "Different original stop timestamp",
+        "Fence token changed between recover/install",
+        "Failed-start PID still exists",
+        "Prior failure record bytes changed"
+      ],
+      "guard_fixture": "Nested120 skipped only in these four guard-only tests; complete positive independently runs both real120 and165 suites."
+    },
+    "worker_full_suite_independently_inspected": "1760 passed,2 existing skips, zero errors/failures; full-tests.xml reviewed",
+    "quality": "Candidate source/test ruff check passed. No full make-check/type-check green claim.",
+    "harness_corrections_retained": "Independent negative probes initially omitted imported setup fixture; later two exact-code refusals raised the duplicated imported Gate class rather than monkeypatched module class. Fixed fixture import and assert exact fixed codes across exception identities; product/controller unchanged; prior logs retained."
+  },
+  "partial_install_recovery_review": [
+    "New installer accepts only current already-installed deadline four-file hashes via priorstaticidentity(True), plus exact prior recovery journal and failed-start stop record. Old uninstalled entry cannot be used.",
+    "Exact same original task request/processed_at/stop_requested_at, paused/noACK/noPending, g5/config/account/scope and all five economic fingerprints rechecked under session control lock and domain control→account locks.",
+    "Both oldPID10725 and failed-startPID53414 must be absent and precise pilot target actually unloaded before token acquisition/install.",
+    "Token is acquired solely under exact incident checks, stays only in process memory; no generic adoption/unknown clear/ACK fabrication.",
+    "Installs exactly rulesrelease2+startup loader+test frozen bytes, backs up before bytes, validates actual installed rule/identity/PIT and165 tests before launch.",
+    "Requires distinct new runningPID, fresh first-launch count1 and new matching STARTED after prestartlog inode/size; missing newSTARTED keeps phase/token for same-sessionretry. Clear only own fence and remain paused.",
+    "No resume phase or authority extension. Failure preserves fence/paused state; changed incident needs fresh review."
+  ],
+  "execution_conditions": [
+    "Only frozen install_identity.py160a94ce... with installation.jsonfe1740d7... and --continue-after-53414, one persistent stdin session from repository.",
+    "Inspect recover/install/verify-installed/start/clear-stop results before advancing; any mismatch stop and preserve state.",
+    "ROOT independently verifies new actual PID/MainSTARTED, source/ruleversion, current registry/config/authority/economics after install.",
+    "Only after actual fresh exact sources for both LH/I in applicable session and existing canonical guards may ROOT separately resume. Restored metadata is not Q4 freshness."
+  ],
+  "qualification_reason": "Model/profile/prompt/schema/tool/policy unchanged; normal versioned reference data correction does not require new provider qualification. Existing14 exact qualification identities must remain preserved/read back.",
+  "scope_limits": [
+    "No production action, launchctl or real model call performed by reviewer.",
+    "These proofs are ISOLATED_SQL_FILESYSTEM_AND_FAKE_LAUNCHD; not new actual startup success or provider stability.",
+    "Post-install ordinary natural run validation remains required; neither previous pre-install runs nor maintenance ACCOUNT/SYSTEM can substitute.",
+    "ARCH-008 remains PENDING; no long-term strategy research promotion or real-money routing."
+  ]
+}

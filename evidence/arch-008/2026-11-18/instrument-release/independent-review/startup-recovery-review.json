@@ -1,0 +1,64 @@
+{
+  "task": "ARCH-008",
+  "decision": "REVIEWED_READY_KNOWN_OWN_FENCE_STARTUP_CONTINUATION_ONLY",
+  "reviewer_identity": "/root/review",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "reviewed_at": "2026-11-18T12:43:55.626498+00:00",
+  "findings": [],
+  "recovery_controller_sha256": "16f8cd43ad0b360d1ee0a0487e9662217b80cae9fe7a3e5e43fd88d31a1f9700",
+  "reviewed_draft_manifest_sha256": "e075a5bb54ebeb8f05682cc7860cc073f79fe2842a31e83b29c71b81074959b7",
+  "original_reviewed_manifest_sha256": "25fe634b794b2646dd7c2c0949cb058f045354a4c17596d63e3c2b6b5195e256",
+  "ownership_attestation_sha256": "96341f04b3cb1ab9b0a188a5de110468a617ec889aa3ee8931c2f895cc44241c",
+  "startup_source_review_sha256": "1a9c0ce29980a22af779bb611a362499b4d876340b01cb449cf3db02ef485d06",
+  "reviewed_patch": {
+    "target": "src/futures_agent_os/adapters/pilot_startup_registry.py",
+    "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/pilot_startup_registry.py",
+    "sha256": "fed1731875e8e2582998c2a792549e1709a9a1799fa5710e0480b9b92602f3db",
+    "old_sha256": "52969a9d5de6d1f79b02c827a5cbf90f563a2cdadd73d507c03551e164aa46b2"
+  },
+  "reviewed_tests": [
+    {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch008_pilot_startup_registry.py",
+      "sha256": "821c1bb1c13df0aa94955c8d99bfe0ff8952e1ba7d05ae2b213477d8d9feacf9"
+    }
+  ],
+  "checks": [
+    "Exact final helper16f8cd43, original reviewed manifest25fe634b, own-fence attestation96341f04, all original5 helper hashes and original execution hash independently checked. Original release helper remains frozen/unmodified.",
+    "Original own fence proven by attestation of sole original controller85062/backend85912/same CONTROL_LOCK_KEY, original canonical pause content/time, stop token SHA+request time, committed-fence event and unchanged g11/Mode6/config/bundle/economy. No raw token logged or public evidence stored.",
+    "New process must find old controller OS gone, acquire exact same exclusive advisorylock, prove itself sole owner, prove pilot unloaded and failedPID44163 absent, all66 installed originalpostimages/config/economics/control/pause/authority exact before privately accepting only matching known token. It cannot create a new fence or adopt unrelated one.",
+    "Blocking lock-order defect corrected: CONTROL advisory→account transactionlock→operator FORUPDATE; facts explicitly locksaccount first. Before final resume/check-sources exact patched source images checked, restoring original per-phase invariant.",
+    "Patch is atomic replacement of only startup identity module52969→fed173 with exact reviewed source/hash and backup; all other installed images,14 roles, risk/quantity/expiry/scope, g11/Mode6 activation remain.61 reviewed tests execute against installed root source before guarded start. No Mode/producer transition/activation method invoked by recovery.",
+    "Guarded first new launch must differ from failedPID; real appended MainSTARTED marker and new service started_at, H-only currentPID/config/account/scope and both Main threads alive/noerror required before same-session own-token clear. Missing marker retains own fence/phase; firstlaunch/oldPID checks preserved.",
+    "Repeated check-sources and only preexisting ordinary readiness-code retry retained; no guard loosened. Canonical original resume request runs original account-locked pre/post metadata/source/service/H proof; late failure rolls back. No live quote certification or new execution authority.",
+    "Strict original dated closed-control bound remains today15:00≤time<20:55 CST. Stale quote/restart gap remains explicit NOT_CERTIFIED. No recovery cutoff extension, restart of AG main, automatic source promotion or trade request.",
+    "Final focused real isolated SQL2 tests passed: second session excluded until old lock release; wrong fencehash refused before token acceptance; exact known-token handoff and clear accepted; postclear injected failure rolls back; changed original pause refused. Service/image/PID seams are mocked; original complete closed lifecycle separately tested. Reviewer performs no SQL writes/network/providers/process control."
+  ],
+  "resolved_findings": [
+    "Initial facts control-row lock preceded account lock; fixed before frozen16f8cd43.",
+    "Initial recovery skipped final installed-image check before resume; now checked immediately.",
+    "Initial readiness/STARTED would terminate continuation unnecessarily; exact existing readiness retry and pending STARTED phase now preserve same-session flow."
+  ],
+  "evidence": {
+    "handoff_rehearsal_sha256": "ccfc2dfb70d73cda2fb8217d287df6dd74672511e9e366ed2c425692a0b7d0dd",
+    "handoff_SQL_log_sha256": "99db33d5c94c6f7da021687c7391181685cc33299c5435b1c861e2db3be3ec87",
+    "handoff_test_source_sha256": "eb78908a9cd510b8bf818bf4c098439b336cb3417ac1cf30a6484ed4b3eccc14",
+    "original_closed_release_review_sha256": "318d155ae9ea29f247635e529373f57866eb1a552a77fd43bf91713a5d052ed2"
+  },
+  "root_actions_required": [
+    "Freeze helper/source/attestation. Populate only state/review pointers in final REVIEWED_READY recovery manifest, attaching this artifact plus startup source review; do not alter reviewed core.",
+    "Record clean original controller exit/release before starting continuation; same exclusive-lock and OS/preimage guards must pass. Never run original and continuation controllers concurrently or clear a mismatched fence.",
+    "Advance take-owned-fence→patch→verify→start; wait actual MainSTARTED/H health, then same-session clear-stop→check-sources→canonicalresume before20:55. Preserve pause/fence on any failed precondition; no authority rewrite, token substitution or deadline extension.",
+    "Record production newPID/installedpostimages/actual ownership transfer+clear+canonicalresume and bothDB/economic/control readback. Isolated evidence is not actual recovery outcome."
+  ],
+  "limits": [
+    "Narrow startup continuation only; no deployed/recovered/natural-input success claimed. Original owned-fence attestation applies only to this exact release episode.",
+    "If closed interval expires, leave paused and use separately reviewed next applicable source readiness path.",
+    "Original minute-bar/AG worker operation steps remain separately governed; no new business-state authority. OverallARCH008 remains IN_PROGRESS/PENDING."
+  ],
+  "production_writes": 0,
+  "new_provider_calls": 0,
+  "network_access": 0,
+  "process_control": 0
+}

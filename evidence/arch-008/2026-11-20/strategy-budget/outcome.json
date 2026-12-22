@@ -1,0 +1,202 @@
+{
+  "status": "DEPLOYED_CONTROL_RESTORED",
+  "recorded_at": "2026-11-20T15:04:00.691826+08:00",
+  "roadmap_task": "ARCH-008",
+  "roadmap_status": "IN_PROGRESS",
+  "base_commit": "ed076e5",
+  "worktree_install": true,
+  "development_models": {
+    "implementation_designated": "gpt-6.1-sol/medium",
+    "independent_review_designated": "gpt-6.1-sol/medium",
+    "actual_precise_model_and_effort": "NOT_EXPOSED",
+    "upgrade": false
+  },
+  "diagnosis": {
+    "source_ref": "main-call:89823c13-ccd3-5320-8910-276c43b461e9:strategy",
+    "instrument": "DCE.I2701",
+    "recorded_at": "2026-11-20T14:21:05.613530+08:00",
+    "provider_status": "completed",
+    "input_tokens": 31201,
+    "output_tokens": 818,
+    "total_tokens": 32019,
+    "old_local_cap": 32000,
+    "observed_local_failure": "OBSERVED_TOTAL_EXCEEDS_LOCAL_CAP",
+    "stored_call_status": "DEFERRED",
+    "replayed_strategy_decision": "NO_TRADE",
+    "contributing_input_growth": "Published minute-bar rows grew during the afternoon."
+  },
+  "repair": {
+    "qualified_strategy_cap": 50000,
+    "qualified_roles_changed": [
+      "strategy"
+    ],
+    "other_qualified_roles_exact": 13,
+    "specialist_aggregate_with_qualified_strategy": 242000,
+    "model_provider_tool_wall_limits_preserved": true,
+    "real_qualification": {
+      "source_run_id": "3f44232e-0892-5b98-8e75-e2aacc0417b5",
+      "product_model": "gpt-6.1-sol",
+      "product_reasoning_effort": "low",
+      "status": "COMPLETED",
+      "total_tokens": 32482,
+      "decision": "NO_TRADE"
+    }
+  },
+  "historical_compatibility": [
+    {
+      "run_id": "e765899c-55a5-5e00-8511-94d8f3719ee0",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-20T14:11:03.059647+08:00",
+      "total_tokens": 32086,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "1cade989-0e26-5d49-80ba-fc8c7e1a0557",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-20T14:21:01.997539+08:00",
+      "total_tokens": 32328,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "89823c13-ccd3-5320-8910-276c43b461e9",
+      "instrument": "DCE.I2701",
+      "recorded_at": "2026-11-20T14:21:05.613530+08:00",
+      "total_tokens": 32019,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "9417ef25-011c-5e32-8ff3-b2643c9df9ff",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-20T14:31:03.901283+08:00",
+      "total_tokens": 32507,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "9bd30228-d0b6-50db-864f-3c322aa77856",
+      "instrument": "DCE.I2701",
+      "recorded_at": "2026-11-20T14:31:06.510837+08:00",
+      "total_tokens": 32326,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "3f44232e-0892-5b98-8e75-e2aacc0417b5",
+      "instrument": "DCE.I2701",
+      "recorded_at": "2026-11-20T14:40:59.700146+08:00",
+      "total_tokens": 32508,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "1b14589f-00e9-562b-8df7-489e358f7603",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-20T14:41:04.461193+08:00",
+      "total_tokens": 32535,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "2fdac033-7aab-580f-9599-ea2d81512ac6",
+      "instrument": "DCE.I2701",
+      "recorded_at": "2026-11-20T14:50:53.738297+08:00",
+      "total_tokens": 32632,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_id": "0bcb50e4-0c8c-53bc-8ba9-33eb1ad03806",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-20T14:50:55.995128+08:00",
+      "total_tokens": 32903,
+      "before": "DEFERRED",
+      "after": "COMPLETED",
+      "decision": "NO_TRADE"
+    }
+  ],
+  "checks": {
+    "broad": "2116 passed, 2 skipped",
+    "independent_focused": "198 passed",
+    "implementation_focused": "220 passed",
+    "installed": "198 passed in 9.06s",
+    "isolated_postgresql_lifecycle": "2 passed",
+    "ruff_and_targeted_mypy": "PASS",
+    "installed_qualification_receipts": "14 passive replays passed"
+  },
+  "independent_release_review": "ACCEPT_RELEASE_PREPARATION",
+  "production": {
+    "account_scope_and_authority_expiry_preserved": true,
+    "resume_at": "2026-11-20T15:03:13.408762+08:00",
+    "generation": 17,
+    "producer_state": "ACTIVE",
+    "binding_version": 9,
+    "main_pid": 66302,
+    "main_schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    },
+    "real_routing_enabled": false,
+    "economic_fingerprints_preserved_in_release": true,
+    "schema_change": false,
+    "positions_and_orders": {
+      "open_lots": 0,
+      "working_orders": 0,
+      "orders": 12,
+      "fills": 12,
+      "ledger": 18
+    },
+    "paused": false,
+    "stop_fence_present": false,
+    "closed_session_execution_readiness": "NOT_CERTIFIED",
+    "closed_session_day_source_runs": [
+      "9bd30228-d0b6-50db-864f-3c322aa77856",
+      "9417ef25-011c-5e32-8ff3-b2643c9df9ff"
+    ],
+    "real_receipt_replayed_on_installed_binding": {
+      "status": "COMPLETED",
+      "total_tokens": 32482,
+      "decision": "NO_TRADE"
+    },
+    "post_install_natural_strategy_traces": [],
+    "feishu": {
+      "pid": 98036,
+      "status": "FEISHU_RELOADED",
+      "prior_observation_delivered_at": "2026-11-19 21:01:39.446848+08:00",
+      "prior_observation_provider_receipt_preserved": true,
+      "direct_messages_sent_by_repair": 0
+    }
+  },
+  "reproduction": {
+    "source_table": "agent_shadow.expert_trace",
+    "keys": {
+      "run_id": "89823c13-ccd3-5320-8910-276c43b461e9",
+      "task_key": "strategy"
+    },
+    "evidence_fields": [
+      "content.status",
+      "content.token_usage_validation",
+      "content.provider_receipt.status",
+      "content.provider_receipt.usage"
+    ],
+    "replay_command": "PYTHONPATH=src .venv/bin/python .runtime/arch008-strategy-budget/qualify.py --replay-only",
+    "targeted_regression_command": ".venv/bin/pytest tests/contract/test_arch008_strategy_budget.py tests/contract/test_arch008_synthesis_budget.py tests/contract/test_arch008_main_select_uncapped.py tests/contract/test_arch_008_model_budget.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py",
+    "local_private_release_readback": ".runtime/arch008-strategy-budget/release/production-readback.json"
+  }
+}

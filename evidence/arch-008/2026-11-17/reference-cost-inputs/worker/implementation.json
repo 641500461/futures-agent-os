@@ -1,0 +1,73 @@
+{
+  "task": "ARCH-008 proposal reference costs and protection inputs",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "model_upgrade": false,
+  "status": "SOURCE_CANDIDATE_TESTED_NOT_DEPLOYED",
+  "scope": {
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "decision_scope": "main-lh-i-simulation",
+    "research_and_simulation_only": true
+  },
+  "source_files_sha256": {
+    "src/futures_agent_os/reference_market_data/proposal_reference.py": "01c6e772ece3b00429758a9a468346ec4aafca58d8f2f8142286052c6e21a55b",
+    "src/futures_agent_os/adapters/internal_deployment.py": "b4c376bbe03586cfde45c0906afa24db7d999283cb1662834c5914f1f953b192",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "426d70b5b67105552e1b0b404bddc5eb085c97350d606685a373fe86531f83d6",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "4b10dedbcc8f33b8b653834497fea39635e9f94f0c8eb21c24a41033d18c1633",
+    "migrations/versions/0037_arch_008_contract_reference.py": "d2446588596a9f87f7aadce09d07797dbbf31bc8a4644195adf421de5572b944",
+    "tests/contract/test_arch_008_proposal_reference.py": "0599dbf7cf8ca6aefc6d1dfa228d8fb719f909aa5cc4e83dd6971f8779f68080",
+    "tests/integration/test_arch_008_proposal_reference_postgresql.py": "1ada0a758e1cb89730e22ac515d82de0077edc95461d66e65f30e1dabd06ada2"
+  },
+  "design": [
+    "Independent persisted third-party proposal reference table, never overwrites execution rules",
+    "No reference TTL or latest-exchange prerequisite; missing nullable publication and fields explicit",
+    "Installed callback enabled for exact scope independently of research_proposals flag",
+    "Quote arithmetic materialized after final merged RAM market projection",
+    "Exact same RAM snapshot governed simulator rules projected separately and selected as primary costs; vendor estimates distinct",
+    "Decimal side-aware one-lot fee, margin, tick, spread and break-even conversions; no source-page price execution use",
+    "Per-leg illustrative additional slippage ticks explicitly unknown, never stop or target recommendations",
+    "Reusable protection contract capability and gap/limit/liquidity loss caveats; no fabricated market thesis",
+    "Owner JIT, authorization, risk and full-plan reviews unchanged; no new global proposal gate"
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/pytest tests/contract/test_arch_008_proposal_reference.py tests/contract/test_arch_008_model_view_callsites.py tests/contract/test_arch_008_research_model_view.py tests/contract/test_arch008_strategy_phase_semantics.py tests/contract/test_maint004_main_ingress.py",
+      "result": "55 passed, 2 existing skipped"
+    },
+    {
+      "command": "FAO_REFERENCE_TEST_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch008_reference_worker_20261117?host=/tmp' .venv/bin/pytest tests/integration/test_arch_008_proposal_reference_postgresql.py",
+      "result": "4 passed; actual migration upgrade/downgrade/upgrade, runtime+worker SELECT, commit/retry/PIT/MVCC and final RAM override"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/reference_market_data/proposal_reference.py src/futures_agent_os/adapters/internal_deployment.py src/futures_agent_os/adapters/main_market_ingress.py src/futures_agent_os/agent_orchestration/arch_shadow.py",
+      "result": "Success: no issues found in 4 source files"
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/reference_market_data/proposal_reference.py src/futures_agent_os/adapters/internal_deployment.py src/futures_agent_os/adapters/main_market_ingress.py src/futures_agent_os/agent_orchestration/arch_shadow.py tests/contract/test_arch_008_proposal_reference.py tests/integration/test_arch_008_proposal_reference_postgresql.py",
+      "result": "All checks passed"
+    }
+  ],
+  "corrected_test_attempts": [
+    "First integration-only invocation imported contract helper without PYTHONPATH; fixed by making integration fixtures self-contained. No DB operation occurred on collection failure.",
+    "One contract assertion still expected pre-nesting output during governed/vendor refactor; corrected assertion to vendor_baseline.",
+    "Initial mypy rejected typed rule payload digest type; explicit Any cast for known JSON rule serialization; rerun passed."
+  ],
+  "release_assessment": {
+    "migration_required": "0037_arch_008_contract_reference",
+    "seed": "publish_reference(connection,payload) for records.json array inside caller engine.begin; atomic transaction and idempotent retry, no extra CLI required",
+    "profiles_unchanged": true,
+    "prompts_tools_models_schemas_unchanged": true,
+    "real_model_qualification_run_by_worker": false,
+    "review_and_release": "Root owns independent review, release, full suite and actual runtime evidence. No full-day/candidate/trade claim."
+  },
+  "limitations": [
+    "No production DB/control/process/profile mutation by worker",
+    "No guarantee that models propose a candidate after receiving better facts",
+    "Bound simulator cost inputs are snapshot facts; owner still re-reads JIT",
+    "Unknown slippage and absent structural market thesis remain explicit",
+    "Full natural trading day and ARCH-008 overall remain pending"
+  ]
+}

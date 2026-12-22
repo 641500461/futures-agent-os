@@ -1,0 +1,177 @@
+{
+  "fao.grok_channel_receipt": [
+    {
+      "outbox_id": "0a165942-80ac-4f61-9124-9f28b881f804",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "8cfb6599d39719a4553370f72321bc2e380e172e9641496ce0d2f69570694d6e",
+      "receipt_ref": "grok-bot-read:arch006-20261030-1",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 10:48:38.270524+08:00"
+    },
+    {
+      "outbox_id": "93bf79a4-f90e-41cf-8f67-10dcc539e7e7",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "e89b2bb6cf2c86e087365627cfb23fce528f0be744dc5a78e10824f51e877927",
+      "receipt_ref": "grok-bot-read:arch006-20261030-why-1",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 10:56:42.292942+08:00"
+    },
+    {
+      "outbox_id": "dc5b9841-c59e-445b-87e0-1cd86b3afcf1",
+      "attempt_number": 2,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "f48d7c2b3d966b4dc24c4ca30bda296024caaca06745adb6d547a29ae2d1c119",
+      "receipt_ref": "grok-bot-read:arch006-20261030-why-2",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 10:58:31.553745+08:00"
+    },
+    {
+      "outbox_id": "150767d0-752a-4ba2-8578-c6102a22765f",
+      "attempt_number": 2,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "f3eb286d8532da3fbdb95137c7a09b9555deed27beb5479f23953be2a8ba710f",
+      "receipt_ref": "grok-bot-read:arch006-20261030-why-3",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 10:58:39.151039+08:00"
+    },
+    {
+      "outbox_id": "174c3899-c1d9-414c-a41e-272606d1de87",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "4e1f3ebcee75a4d08a21a161532cff11d54d6d79144c41ae7d43a0885e7f012f",
+      "receipt_ref": "grok-bot-read:arch006-controls-1",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 11:04:04.726217+08:00"
+    },
+    {
+      "outbox_id": "007448dc-4c19-47a4-b23e-363976afb8f0",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "8b8ab816b04ab4c2e6690787f2208b7419f932cd21666b3a936af25afab91ff5",
+      "receipt_ref": "grok-bot-read:arch006-controls-2",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 11:04:17.025934+08:00"
+    },
+    {
+      "outbox_id": "6ecef489-b169-41a0-add1-168b818ba935",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "1acf7d4ddec230565e752e0eefafbd09ca19cc1732aff8c557175d00c2a0499c",
+      "receipt_ref": "grok-bot-read:arch006-controls-3",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 11:04:29.804001+08:00"
+    },
+    {
+      "outbox_id": "6919470a-7b02-4155-8c00-6d09090e5d28",
+      "attempt_number": 1,
+      "worker_id": "grok-fao-acceptance",
+      "content_sha256": "f34e78861cfc16d29b6d64e22c1f4b8b102b6ef21998377131a6ff0b1ae027d6",
+      "receipt_ref": "grok-bot-read:arch006-controls-4",
+      "delivery_level": "SENT",
+      "acknowledged_at": "2026-10-30 11:04:40.792586+08:00"
+    }
+  ],
+  "fao.grok_operator_command": [
+    {
+      "request_id": "arch006:a324fbf5a66ffccbfb4e:b28f99198a88237ea8dd00406a61dab3",
+      "command": "pause",
+      "payload": {},
+      "content_sha256": "b901bf2290726ddc53a54604ce50d1710d2509185e020729d0875b9cec0fc40d",
+      "status": "COMPLETED",
+      "submitted_at": "2026-10-30 11:01:23.149650+08:00",
+      "processed_at": "2026-10-30 11:01:43.624017+08:00",
+      "error_code": null,
+      "result": {
+        "paused": true,
+        "effective_at": "2026-10-30T03:01:43.624017+00:00"
+      }
+    },
+    {
+      "request_id": "arch006:a324fbf5a66ffccbfb4e:934102c80c7a27064c956c0a40f9f340",
+      "command": "resume",
+      "payload": {},
+      "content_sha256": "d7515f27986cc3b2ed8089b60187b7f91986a1885029d0c86c38046436ab15fb",
+      "status": "COMPLETED",
+      "submitted_at": "2026-10-30 11:02:53.198485+08:00",
+      "processed_at": "2026-10-30 11:03:06.693861+08:00",
+      "error_code": null,
+      "result": {
+        "paused": false,
+        "effective_at": "2026-10-30T03:03:06.693861+00:00"
+      }
+    }
+  ],
+  "fao.grok_operator_control": [
+    {
+      "singleton": true,
+      "paused": false,
+      "updated_at": "2026-10-30 11:03:06.693861+08:00",
+      "request_id": "arch006:a324fbf5a66ffccbfb4e:934102c80c7a27064c956c0a40f9f340",
+      "stop_token": null,
+      "stop_requested_at": null,
+      "stop_ack_token": null,
+      "stop_ack_at": null
+    }
+  ],
+  "outbox": [
+    {
+      "outbox_id": "0a165942-80ac-4f61-9124-9f28b881f804",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "8cfb6599d39719a4553370f72321bc2e380e172e9641496ce0d2f69570694d6e",
+      "delivered_at": "2026-10-30 10:48:38.306765+08:00"
+    },
+    {
+      "outbox_id": "93bf79a4-f90e-41cf-8f67-10dcc539e7e7",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "e89b2bb6cf2c86e087365627cfb23fce528f0be744dc5a78e10824f51e877927",
+      "delivered_at": "2026-10-30 10:56:42.295430+08:00"
+    },
+    {
+      "outbox_id": "dc5b9841-c59e-445b-87e0-1cd86b3afcf1",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 2,
+      "payload_sha256": "f48d7c2b3d966b4dc24c4ca30bda296024caaca06745adb6d547a29ae2d1c119",
+      "delivered_at": "2026-10-30 10:58:31.555374+08:00"
+    },
+    {
+      "outbox_id": "150767d0-752a-4ba2-8578-c6102a22765f",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 2,
+      "payload_sha256": "f3eb286d8532da3fbdb95137c7a09b9555deed27beb5479f23953be2a8ba710f",
+      "delivered_at": "2026-10-30 10:58:39.153617+08:00"
+    },
+    {
+      "outbox_id": "174c3899-c1d9-414c-a41e-272606d1de87",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "4e1f3ebcee75a4d08a21a161532cff11d54d6d79144c41ae7d43a0885e7f012f",
+      "delivered_at": "2026-10-30 11:04:04.736536+08:00"
+    },
+    {
+      "outbox_id": "007448dc-4c19-47a4-b23e-363976afb8f0",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "8b8ab816b04ab4c2e6690787f2208b7419f932cd21666b3a936af25afab91ff5",
+      "delivered_at": "2026-10-30 11:04:17.031283+08:00"
+    },
+    {
+      "outbox_id": "6ecef489-b169-41a0-add1-168b818ba935",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "1acf7d4ddec230565e752e0eefafbd09ca19cc1732aff8c557175d00c2a0499c",
+      "delivered_at": "2026-10-30 11:04:30.036415+08:00"
+    },
+    {
+      "outbox_id": "6919470a-7b02-4155-8c00-6d09090e5d28",
+      "delivery_state": "DELIVERED",
+      "delivery_attempts": 1,
+      "payload_sha256": "f34e78861cfc16d29b6d64e22c1f4b8b102b6ef21998377131a6ff0b1ae027d6",
+      "delivered_at": "2026-10-30 11:04:40.805404+08:00"
+    }
+  ],
+  "scope": "Correct project Bot, isolated actual pull/ACK + owner controls; not production, no provider/user read receipt"
+}

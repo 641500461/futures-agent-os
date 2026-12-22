@@ -1,0 +1,51 @@
+{
+  "status": "PASS_EXACT_FROZEN_FULL_SQL_SUITE",
+  "recorded_at": "2026-11-18T03:02:38.038340+00:00",
+  "count": 10,
+  "exit_status": 0,
+  "command": "ARCH008_PHASE_SQL_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_synth50_pair_20261118?host=/tmp' PYTHONPATH=.runtime/arch008-synth50-candidate/src:tests/contract .venv/bin/python -m pytest evidence/arch-008/2026-11-18/synth50/release/test_release_sql.py --basetemp=/tmp/faos50-final -q",
+  "helper_hashes": {
+    "controller.py": "e94a04169d14afc12c05a61fd66049a7c95a6264e5c71dfe18b8aa524fa2bc41",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a",
+    "check_candidate.py": "a21c486adf8b4e0605800528944456abdbcf3ea7df3762f36dd7510ef5848136",
+    "prepare_manifest.py": "bc6f29c4cd6146f3b781f729a9185ee0bd8254f876408a883700a3b217af3159",
+    "sql_fixture.py": "5314ec028c816a1c15287c4eb79d0fb7d12bc558efa68b2f09198dcf877b79eb",
+    "test_release_sql.py": "ef18cf2d8583751dd71bbbcdf6c27c85d20a74cb0d597f2d575d825cd046f361",
+    "test_source_guard.py": "ad9d639ffe3b62fd3021cb615af32197956a070c150393db78052a4b721303e1"
+  },
+  "log": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/logs/sql-final-frozen.log",
+  "log_sha256": "7040371af15613c02e821ec0eecc1d1330f691ace4cef93a41bfa358822c4103",
+  "proof_directory": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/final-fullsuite-lifecycle",
+  "final_isolated_SQL_facts": {
+    "producer": [
+      {
+        "generation": 9,
+        "state": "ACTIVE",
+        "config_version": "bb44e74b42b0658d8d5a7f3e2d00de794d8da6fd4a4702a2aaaf3958abda1157"
+      }
+    ],
+    "mode_binding_versions": [
+      4,
+      5
+    ],
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "request_id": "test-only-phase-resume"
+    },
+    "economy_counts": {
+      "account": 1,
+      "order": 0,
+      "fill": 0,
+      "ledger": 0,
+      "lot": 0
+    }
+  },
+  "scope": "Real migrated disposable SQL and fake launchd. Includes actual Unix S IPC request generating pair after initial DB clock, exact10:30\u201311:30 geometry, final canonical resume commit. No production writes or service actions.",
+  "frozen_combined_ready_evidence_unchanged": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/rehearsal-evidence.json",
+    "sha256": "3a004fac14756f9f1ff52b0e0ed526b5a1a8158050836a97b4037cfa45dc5b5a"
+  },
+  "cleanup": "Dedicated databases cleanup recorded separately."
+}

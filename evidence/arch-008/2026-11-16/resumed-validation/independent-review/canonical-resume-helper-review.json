@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPT_FROZEN_CANONICAL_RESUME_HELPER_ONLY_PENDING_ACTUAL_FRESH_PRODUCT_SOURCES",
+  "reviewed_at": "2026-11-16T04:43:34.082277+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "frozen_files": {
+    "canonical_resume.py": "f60e486e86d720144d873bc01321b095926be7ddc4a15d879595af5511d33744",
+    "resume-manifest.json": "f4942ecbe0fb7646c185eb08f178c9647f1918479546976d4fb0beeb61723521",
+    "test_canonical_resume.py": "24fc17dce770f83c4f2e1747cf2c46619e411c8b4d780e6d0205375158b0490e"
+  },
+  "static_review": [
+    "Default/check path forces RR READONLY, verifies settings, only SELECT queries, statement10s/lock5s timeouts; no model/market-data probe or service mutation.",
+    "Execute independently pins actualPID59918/plist/args/config/14registries/policy/rule/source files, exactaccount/scope/g5/mode3/bundle, current typed authority_cutoff, flat/noWorking and exact original pause/noFence.",
+    "Owner holds control->account locks before source read; fixed checkpoint/artifact/trace SELECT only temporarily uses existing agent_worker then restores owner on same transaction. Query filters exact product producer and ranks latest matching ordinary SNAPSHOT per contract, no older passing-source fallback.",
+    "Both exact contract SNAPSHOTs must be from new process interval, ordinarySCHEDULE/MARKET, actual dated Nov16afternoon phase/source calendar, current qualifiedRAMQ4 and explicit materialization/quote lineage. Every required timestamp is nonfuture and<=30s. Maintenance/manual/probe/morning/old-process/wrong-scope rows refuse.",
+    "SourceFrames are only resume readiness observations, not DATA_SUFFICIENT or final trade authorization. Every future order still independently passes owner JIT facts/risk/qualification/authority.",
+    "Exact sole request enqueue under runtime, consumption under owner, source proofs saved before mutation and clocks revalidated after blocking work and before commit. Unrelatedpending/laterpause/unknownFence reject.",
+    "Exact completed replay only while control remains unpaused under same resume request, with no new enqueue/consume; later controls refuse.",
+    "Exception paths roll back transaction and stop; arbitrary SQL params/exception chains are not emitted, no stop token values queried. No role GRANT, profile/model/prompt/schema/tool/policy/risk/scope/expiry changes."
+  ],
+  "independent_validation": {
+    "offline": {
+      "passed": 44,
+      "xml": "resume-offline-tests.xml",
+      "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-16/resumed-validation/deployment/test_canonical_resume.py --junitxml=evidence/arch-008/2026-11-16/resumed-validation/independent-review/resume-offline-tests.xml"
+    },
+    "actual_postgresql": {
+      "passed": 5,
+      "xml": "resume-real-sql.xml",
+      "log": "resume-real-sql.log",
+      "command": "sh evidence/arch-008/2026-11-16/resumed-validation/independent-review/resume-sql/check.sh",
+      "database": "New fao_arch004_shadow_resume_review_* local disposable DB, migrated0036; trap removed after run",
+      "source_rows": "Explicit synthetic SourceFrame times/content seeded into actual migrated workflow/artifact/expert_trace tables; no real model call or production source freshness claim",
+      "proven_roles": [
+        "Real owner checkpointSELECT denied42501; owner lock->agentworker fixed sourceSELECT succeeds actualschema with2rows/parserPASS->current_user owner",
+        "Second SQLconnection cannot acquire control across role switch, gets locktimeout55P03; canonical lock remains held",
+        "Actual resume chain asserts current_user runtime on Port.enqueue and owner on Processor.consume; commit unpaused/exactresume/fencefalse",
+        "Exact completed replay has no count changes/no secondenqueueconsume; laterpause and unrelatedpending reject without effects",
+        "Injected exception after actual consume rolls back control/command/task/outbox; check-onlyRRRO sourceSELECT leaves counts unchanged"
+      ]
+    }
+  },
+  "limitations": [
+    "Helper main--check/--execute was not invoked against production by reviewer or preparer. No live readiness or resume has been certified by these tests.",
+    "Actual SQL tests prove fixed source query/roles/control locking/enqueue/consume/rollback/replay, not fabricated positive production authority or sources. Existing full typed authority guard is preserved and statically reviewed.",
+    "Successful check is point-in-time only; execute rechecks actual fresh sources/current clock. An expired source or changedPID/control must refuse."
+  ],
+  "root_execution_conditions": [
+    "Use only frozen f60e486e helper and f4942ecb manifest from repo. First --check after actual afternoon source arrival; only CHECK_PASSED_NO_MUTATION may precede reviewed execute.",
+    "Inspect both saved raw ordinary productSNAPSHOT proofs, exact scope/source/time/calendar/claim and actualPID. No external probe or morning/maintenance source substitute.",
+    "Explicit --execute-reviewed-resume rechecks allfacts under locks and must return COMPLETED plus committed readback unpaused/unfenced exact request. Any refusal preserves/rolls back control; inspect without bypass or forced mutation.",
+    "Then final natural-run validation requires created_at>=actual resume and originSCHEDULE/MARKET, two distinct matured chains perLH/I; do not count pre-resume maintenance or earlier morning successes."
+  ],
+  "scope": "Resume original local simulation authority only, no trade instruction/order/qualification expansion. ARCH-008 remains PENDING.",
+  "reviewer_actions": {
+    "production_connections": 0,
+    "production_writes": 0,
+    "actual_launchd_calls": 0,
+    "real_model_calls": 0,
+    "disposable_SQL_tests": true
+  }
+}

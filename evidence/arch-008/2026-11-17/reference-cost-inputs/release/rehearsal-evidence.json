@@ -1,0 +1,44 @@
+{
+  "task": "ARCH-008 proposal reference deployment rehearsal",
+  "assignee": "/root/reference_release_recovery",
+  "actual_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "routing": "DEVELOPMENT-MODEL-POLICY rule 7 takeover after repeated lifecycle acceptance failure",
+  "scope": "Isolated PostgreSQL and local release evidence; production actions 0",
+  "earlier_implementation": "gpt-6.1-sol/medium",
+  "attempts": {
+    "initial": "PAUSE_READBACK_FAILED, operator uses canonical request_id",
+    "second": "INSTALLED_TESTS_FAILED in inherited historical fixture; nested log not retained, source-record fixture mismatch identified",
+    "third": "Previous worker interrupted at handoff; aborted artifacts retained",
+    "fourth": "Exact seven-file installation/production installed suite exposed another inherited fixture mismatch",
+    "fifth": "Nested stderr records missing tests/contract/test_pilot_current_q4.py, historical fixture deliberately rewound prior release",
+    "sixth": "Reconstructed previous release and actual same seven pre/postimages; 45 installed tests passed. Version read by business role denied. Version SELECT now uses migration connection; business role/import and coordination retained.",
+    "seventh": "Five boundary cases plus happy path in same six-case invocation; happy path stopped after clear because Darwin AF_UNIX fixture path exceeded sockaddr limit. No production code change for path. See rehearsal-seventh.log for actual results.",
+    "eighth": "Complete happy path re-run through private short fixture symlink, exact same controller and plan. See rehearsal-eighth-happy.log."
+  },
+  "plan_sha256": "27439b828905c8ad1031956365dff95258d9b6efc3bf1473322776e5f87436c4",
+  "helper_dependencies": {
+    "controller.py": "c91932d0dc72d1a40fefeab7778059c651fe8cd84ad8657cdf5869fdf1fa8f99",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a",
+    "../../../2026-11-16/resumed-validation/strategy-phase/release/controller.py": "2ec75d53c64ab673260ace593895105f68eb60cb7eda6b59d87e35a632a13b3e",
+    "../../../2026-11-16/resumed-validation/strategy-phase/release/resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407"
+  },
+  "state": "SIX_DISTINCT_SCENARIOS_PASSED_ACROSS_TWO_INVOCATIONS",
+  "results": {
+    "seventh": "1 failed (long socket fixture path), 5 passed in 502.87s",
+    "eighth": "1 passed, 5 deselected in 112.38s; same helper, private short socket fixture alias",
+    "happy": "Installed 7 exact files, all 45 installed tests, actual 0036->0037, two imported rows, synthetic launch/start, real paired S/H AF_UNIX, stale precommit guard rollback, successful canonical resume, replay idempotency, same 5 economic fingerprints"
+  },
+  "commands": [
+    "sh check.sh -v -s",
+    "sh check.sh -v -s -k test_full_source_reference_lifecycle"
+  ],
+  "evidence_sha256": {
+    "check.sh": "aff2d5b1435d520ad60c9e2c587eb4ffe5ba977c1ca0356282ec0ee569800c4e",
+    "test_release.py": "3084103b89c7a6943ff20edfe63c7cfacceb492d1f8c15539f8915d093ed261b",
+    "prepare_manifest.py": "f1c6049ce3a837f21889122ad70385ba874d548c9eb8a6bd7967dfdf0317b669",
+    "OPERATOR.md": "4bed8c538f1a42288a46101b5d41e2db23d3a1bda5d2db2c7fffadbf977eada6",
+    "rehearsal-seventh.log": "885b990fb523b7aca45acc4aa41a6195131eee43dc169f6992d34fa173299e50",
+    "rehearsal-eighth-happy.log": "177b3de5f34f19c45a4efc3406a96334686a3a3c1d8350f60a16d891af6e5481"
+  }
+}

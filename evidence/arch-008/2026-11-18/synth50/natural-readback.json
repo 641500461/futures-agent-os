@@ -1,0 +1,62 @@
+{
+  "from": "2026-11-18T11:04:45.158697+08:00",
+  "control": {
+    "cutoff": "2026-11-18 11:11:53.785503+08:00",
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-synth50-20261118-resume"
+  },
+  "producer": {
+    "generation": 9,
+    "state": "ACTIVE",
+    "producer_id": "internal-main",
+    "config_version": "2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9"
+  },
+  "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+  "installed_total_caps": {
+    "research.execution_advisor": 32000,
+    "research.main_select": 32000,
+    "research.main_synthesize": 50000,
+    "research.market_regime": 32000,
+    "research.portfolio": 32000,
+    "research.pre_trade_critic": 32000,
+    "research.research": 32000,
+    "research.risk_analyst": 32000,
+    "research.strategy": 32000,
+    "full_plan.main_plan": 32000,
+    "full_plan.portfolio": 32000,
+    "full_plan.pre_trade_critic": 32000,
+    "full_plan.risk": 32000,
+    "full_plan.strategy_plan": 32000
+  },
+  "natural_synthesis_calls": [
+    {
+      "run_id": "aeaf792b-1f96-5ef2-9234-ae4e35583b9c",
+      "created_at": "2026-11-18 11:10:01.671069+08:00",
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.LH2701",
+      "recorded_at": "2026-11-18 11:11:20.892580+08:00",
+      "content_sha256": "22f1a2631ffb988ab3af936f2662f6befcc3b4aeff0f929de6d5ae1aa6b9897c",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "cap": 50000,
+      "total_tokens": 31212,
+      "decision": "DEFER"
+    },
+    {
+      "run_id": "f1ea0df9-95af-5355-87b2-0178c855bafa",
+      "created_at": "2026-11-18 11:10:02.469708+08:00",
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.I2701",
+      "recorded_at": "2026-11-18 11:11:23.350064+08:00",
+      "content_sha256": "44cd6a4e04675b7160567e0f693531141e6016cfb5e6ae3a7bf419b3f4769e5c",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "cap": 50000,
+      "total_tokens": 31051,
+      "decision": "DEFER"
+    }
+  ]
+}

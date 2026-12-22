@@ -1,0 +1,191 @@
+{
+  "schema": "maint002-independent-deployment-review/1",
+  "at_utc": "2026-11-10T05:33:50.158341+00:00",
+  "decision": "ACCEPT_MAINT002_BOUNDED_SOURCE_AND_FIELD",
+  "reviewer": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/storage_review",
+    "independent_of_implementation_and_deployment": true,
+    "model_escalation": false
+  },
+  "scope": "MAINT-002 compressed physical quote storage, immutable legacy migration, retention and actual existing gold/silver runtime switch. Research and simulation only. ARCH-008 overall remains PENDING; no all-market subscription or real routing.",
+  "prior_source_reviews": [
+    "independent-review.json",
+    "independent-readonly-compatibility-review.json"
+  ],
+  "source_hash_review": "All9current source/test SHA256 recomputed and equal final readonly compatibility source review; no additional source edits by reviewer.",
+  "independent_observation": {
+    "overview_cutoff": "2026-11-10 13:32:28.000522+08:00",
+    "read_only_overview": {
+      "cutoff": "2026-11-10 13:32:28.000522+08:00",
+      "isolation": "repeatable read",
+      "read_only": "on"
+    },
+    "producer": [
+      {
+        "config_version": "cabb18f5b164e828ebb92ee945d0516cd98cb589d887723561916b618305a8bc",
+        "generation": 20,
+        "producer_id": "internal-main",
+        "state": "ACTIVE",
+        "updated_at": "2026-11-07 00:20:18.526575+08:00"
+      }
+    ],
+    "market": {
+      "control": [
+        {
+          "paused": false,
+          "request_id": "maint002-resume-20261110",
+          "stop_fence_present": false,
+          "updated_at": "2026-11-10 13:30:51.911151+08:00"
+        }
+      ],
+      "exact_consumed_quote": [
+        {
+          "available_time": "2026-11-10 13:32:25.040595+08:00",
+          "consumed_age_seconds": "0.704011",
+          "event_age_seconds": "3.500522",
+          "event_time": "2026-11-10 13:32:24.500000+08:00",
+          "instrument": "SHFE.AG2612",
+          "processed_at": "2026-11-10 13:32:27.296511+08:00",
+          "snapshot_id": "00000000-0000-7f77-b61a-23671969ec47",
+          "snapshot_sha256": "7dbb2e404e226b4efd16149429e0e0775093137bdf10254772a6f9a250586428",
+          "source_ref": "tqsdk:quote:v1",
+          "status": "CONSUMED"
+        }
+      ],
+      "execution_finalgate": "NOT_EVALUATED；真实提交时由owner重取事实及既有门禁",
+      "open_outages_recent": [],
+      "service": [
+        {
+          "heartbeat_at": "2026-11-10 13:32:27.342745+08:00",
+          "last_quote_at": "2026-11-10 13:32:27.253525+08:00",
+          "started_at": "2026-11-10 13:21:20.198650+08:00",
+          "status": "RUNNING"
+        }
+      ],
+      "解释": "已列出确约已消费行情年龄；不据全局心跳或此摘要宣称通过执行新鲜度及最终门禁。"
+    },
+    "business_counts": {
+      "historical_and_new_fills": {
+        "historical_total": 2,
+        "since_current_generation": 0,
+        "since_resume": null
+      },
+      "lots_total": 0,
+      "working_order_total": 0
+    },
+    "matched_current_live_gold_silver": {
+      "SHFE.AG2612": {
+        "event": {
+          "snapshot_id": "00000000-0000-7f77-b61a-23671969ec47",
+          "instrument": "SHFE.AG2612",
+          "event_time": "2026-11-10 13:32:24.500000+08:00",
+          "processed_at": "2026-11-10 13:32:27.296511+08:00"
+        },
+        "manifest_id": "dataset_00000000-0000-72d2-8e10-81e99a23d265",
+        "as_of": "2026-11-10 05:32:25.040595+00:00",
+        "normal_get_full_ancestry_count": 6
+      },
+      "SHFE.AU2612": {
+        "event": {
+          "snapshot_id": "00000000-0000-7899-a371-b20ab158a9d2",
+          "instrument": "SHFE.AU2612",
+          "event_time": "2026-11-10 13:32:27+08:00",
+          "processed_at": "2026-11-10 13:32:27.342745+08:00"
+        },
+        "manifest_id": "dataset_00000000-0000-75fe-886f-87dd18d51298",
+        "as_of": "2026-11-10 05:32:27.253525+00:00",
+        "normal_get_full_ancestry_count": 6
+      }
+    },
+    "normal_get_records_checked": 1233,
+    "source_hash_matches_final_review": true,
+    "legacy_manifests_now": 0,
+    "legacy_objects_now": 0,
+    "recent_provider_failure_preserved": [
+      {
+        "content_sha256": "070e6e44c79ff11a35b34f9b4f6334c71fce3ac9b6c57b071ac7994e94b8baec",
+        "failure_code": "ValueError",
+        "recorded_at": "2026-11-10 13:31:45.434629+08:00",
+        "run_id": "3a32459c-d61a-5e09-b644-e948fe0393d6",
+        "task_key": "main_synthesize",
+        "timeout_classification": "PROVIDER_ERROR"
+      }
+    ]
+  },
+  "canonical_service_status": {
+    "command": ".venv/bin/futures-agent-os operator --database-url 'postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp' service status",
+    "observed_local": "2026-11-10T13:32:45+08:00",
+    "status": "OK",
+    "bound_to_this_database": true,
+    "pid": 59254,
+    "RUNNING": true,
+    "paused": false,
+    "stop_requested": false,
+    "open_lots": 0,
+    "working_orders": 0
+  },
+  "production_actions_by_reviewer": "READ_ONLY: overviewRR, market eventsRR, SQLitero record keys, normalget with content hash verification, filesystem counts and source hashes, canonical service status. No DB/lifecycle/migration mutations.",
+  "migration_evidence_review": {
+    "path": "migration.json",
+    "verified_before_source_unlink": 1167597,
+    "selected": 1167597,
+    "manifests_removed": 1167597,
+    "exit_code": 0,
+    "integrity": "ok",
+    "foreign_key_violations": [],
+    "source_allocated_bytes_removed": 9564954624,
+    "packed_allocated_bytes": 537096192,
+    "net_allocated_saving_bytes": 9027858432,
+    "review_limit": "Source deletion prevents reviewer repeating all original-byte comparisons after migration. Reviewer inspected verify-before-unlink implementation, independent failure/shared-object probes and final1,167,597per-record exact readback report; own current readback verifies1,233records including actual live gold/silver complete ancestry."
+  },
+  "retention_evidence_review": {
+    "path": "full-retention-clone.json",
+    "live_prune": false,
+    "full_clone_scanned": 1167597,
+    "expired_deleted": 134783,
+    "survivors": 1032814,
+    "expected_survivors": 1032814,
+    "integrity": "ok",
+    "normal_get_survivor_sample": 100,
+    "original_untouched": true,
+    "independent_prior_tests": "Both ancestry directions, partial batch reclamation and repeated apply independently rerun PASS."
+  },
+  "lifecycle_review": {
+    "canonical_pause_stop_start": true,
+    "final_pid": 59254,
+    "final_started_at_local": "2026-11-10T13:21:20.198650+08:00",
+    "resume_request": "maint002-resume-20261110",
+    "resume": "COMPLETED",
+    "resume_effective_local": "2026-11-10T13:30:51.911151+08:00",
+    "earlier_failures_preserved": [
+      "SERVICE_STOP_UNACKNOWLEDGED",
+      "SERVICE_STOP_UNVERIFIED",
+      "SERVICE_START_UNVERIFIED"
+    ],
+    "final_no_fence_verified": true,
+    "producer": "internal-main/g20/ACTIVE unchanged",
+    "qualification": "Original exact runtime bundle retained; storage-only change did not require new LLM qualification calls."
+  },
+  "validation": {
+    "independently_run_targeted_pytest": 103,
+    "independently_reexecuted_probes": 5,
+    "independent_ruff": "PASS",
+    "independent_mypy": "4storage modules PASS",
+    "root_full_suite_log_reviewed": ".runtime/maint002/final-test-suite.log",
+    "full_suite_result": "1550passed2skipped48.38s",
+    "aggregate_makecheck": "NOT_CLAIMED_PASS: existing ARCH007/008 hash scanner findings blocked aggregate. scoped-secret-audit.json records28MAINT002 hash falsepositives,0actualsecrets,0unknown."
+  },
+  "updated_root_evidence_review": {
+    "installation_state": "INSTALLED_MIGRATED_LIVE_READBACK_RESUMED_AWAITING_INDEPENDENT_FINAL",
+    "migration_live_verification": "PASS live-packed-verification.json, final-runtime.json"
+  },
+  "limits": [
+    "Acceptance covers this bounded source/field task, not multi-day stability, full-market capacity measurement or ARCH-008 trading/learning/feedback completion.",
+    "13:31:45MainSynthValueError remains visible in independent observation; storage causality and model/provider reliability are not inferred.",
+    "Retention/migration exclusive root lock can temporarily block capture. Actual bulk migration ran during lunch with account paused.",
+    "Initial stream-only5.1GB extrapolation is superseded by actual backend capacity;15–20GB50-contract planning range remains assumption-based."
+  ],
+  "scratch_cleanup": "Pilot and retention-check isolated copies can be removed after retaining reports/scripts/logs; original production data and committed Evidence must remain."
+}

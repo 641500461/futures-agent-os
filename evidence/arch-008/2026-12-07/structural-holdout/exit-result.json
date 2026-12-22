@@ -1,0 +1,1455 @@
+{
+  "schema": "arch008.fixed-exit-diagnostic/1",
+  "path_coverage_assumption": "STRICT_FULL_PATH_MAX_5_SECONDS",
+  "summary": {
+    "workflow_finished": {
+      "NO_ENTRY": 25,
+      "UNRESOLVED": 14
+    },
+    "snapshot_plus_180_seconds": {
+      "NO_ENTRY": 27,
+      "UNRESOLVED": 12
+    }
+  },
+  "rows": [
+    {
+      "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T01:32:54.631977+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T01:33:01.991853+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T01:42:14.579614+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T01:43:03.415359+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T01:42:14.579614+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T01:43:03.415359+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T01:52:11.593306+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T01:53:00.783811+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T01:52:11.593306+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T01:53:00.783811+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T02:02:51.316953+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T02:03:04.727648+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T02:02:51.316953+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T02:03:04.727648+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T02:12:45.181159+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T02:13:04.566423+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T02:12:45.181159+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T02:13:04.566423+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:03:50.892872+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:03:01.819262+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:13:15.518387+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:13:05.680376+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:23:25.644142+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:23:00.323313+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:32:19.488958+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:33:01.784223+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:41:15.057818+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:43:01.467064+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:41:15.057818+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:43:01.467064+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:53:10.440683+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:53:01.079560+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-02T06:53:10.440683+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-02T06:53:01.079560+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T01:31:22.136002+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T01:33:01.058843+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T01:40:35.146282+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T01:43:04.818922+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T01:40:35.146282+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T01:43:04.818922+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T01:50:33.688536+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T01:53:03.066554+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T01:50:33.688536+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T01:53:03.066554+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T02:10:27.511321+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER"
+    },
+    {
+      "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T02:13:01.504006+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T02:10:27.511321+00:00",
+      "entry_at": "2026-12-03T02:11:01.464999+00:00",
+      "displayed_entry": "9785.0",
+      "stressed_initial_loss_cny": "782.736000",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T02:13:01.504006+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T03:10:31.714751+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T03:13:04.346632+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T03:20:30.714006+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T03:23:04.403995+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T06:01:38.617945+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T06:03:00.389510+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T06:10:37.801778+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T06:13:04.156502+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T06:30:37.781654+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T06:33:03.564348+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T06:40:38.378366+00:00",
+      "entry_at": "2026-12-03T06:41:10.620000+00:00",
+      "displayed_entry": "9765.0",
+      "stressed_initial_loss_cny": "542.432000",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "QUOTE_GAP_OVER_FIVE_SECONDS"
+      ]
+    },
+    {
+      "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T06:43:03.554170+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-03T06:51:38.278610+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-03T06:53:03.425923+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-04T06:20:55.152656+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-04T06:23:04.275227+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-04T06:41:33.551890+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-04T06:43:02.732216+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-04T06:51:39.638509+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-04T06:53:01.757895+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-04T06:51:39.638509+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-04T06:53:01.757895+00:00",
+      "status": "NO_ENTRY",
+      "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+    },
+    {
+      "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-07T01:30:29.502862+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-07T01:33:00.628490+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+      "direction": "LONG",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-07T01:40:32.238729+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+      "direction": "LONG",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-07T01:43:02.132594+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-07T01:40:32.238729+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-07T01:43:02.132594+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+      "direction": "SHORT",
+      "arm": "workflow_finished",
+      "latency_at": "2026-12-07T01:50:38.014425+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    },
+    {
+      "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+      "direction": "SHORT",
+      "arm": "snapshot_plus_180_seconds",
+      "latency_at": "2026-12-07T01:53:03.196416+00:00",
+      "status": "UNRESOLVED",
+      "reasons": [
+        "NO_SOURCE_HANDLE",
+        "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+      ]
+    }
+  ],
+  "source_metadata": [
+    {
+      "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+      "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+      "rows": 50599,
+      "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+      "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+      "invalid_rows": 3,
+      "id_discontinuities": 0
+    },
+    {
+      "path": ".runtime/main-postrelease-20261207/lh-open-source-quotes.csv",
+      "sha256": "ce2f82f70c7ee011d0d8b5db400e79c5cb85352ab9c7363b82f4dba25700afe9",
+      "rows": 2737,
+      "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+      "last_event_at": "2026-12-07T01:25:59.799000+00:00",
+      "invalid_rows": 0,
+      "id_discontinuities": 0
+    }
+  ],
+  "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+  "provider_calls": 0,
+  "model_calls": 0,
+  "production_writes": 0,
+  "execution_authority": false,
+  "candidate_ready": false,
+  "gap_sensitivity": {
+    "schema": "arch008.fixed-exit-diagnostic/1",
+    "path_coverage_assumption": "SPARSE_CONTIGUOUS_ID_SENSITIVITY_WITH_LOCAL_TRIGGER_TRIPLE_NOT_Q4",
+    "summary": {
+      "workflow_finished": {
+        "NO_ENTRY": 32,
+        "RESOLVED_HISTORICAL_PATH": 2,
+        "RESOLVED_RETROSPECTIVE_CLOSE_MARK": 1,
+        "UNRESOLVED": 4
+      },
+      "snapshot_plus_180_seconds": {
+        "NO_ENTRY": 34,
+        "RESOLVED_HISTORICAL_PATH": 1,
+        "UNRESOLVED": 4
+      }
+    },
+    "rows": [
+      {
+        "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T01:32:54.631977+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T01:33:01.991853+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T01:42:14.579614+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T01:43:03.415359+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T01:42:14.579614+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T01:43:03.415359+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T01:52:11.593306+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T01:53:00.783811+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T01:52:11.593306+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T01:53:00.783811+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T02:02:51.316953+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T02:03:04.727648+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T02:02:51.316953+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T02:03:04.727648+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T02:12:45.181159+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T02:13:04.566423+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T02:12:45.181159+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T02:13:04.566423+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:03:50.892872+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:03:01.819262+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:13:15.518387+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:13:05.680376+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:23:25.644142+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:23:00.323313+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:32:19.488958+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:33:01.784223+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:41:15.057818+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:43:01.467064+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:41:15.057818+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:43:01.467064+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:53:10.440683+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:53:01.079560+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-02T06:53:10.440683+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-02T06:53:01.079560+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T01:31:22.136002+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T01:33:01.058843+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T01:40:35.146282+00:00",
+        "entry_at": "2026-12-03T01:44:05.942000+00:00",
+        "displayed_entry": "9850.0",
+        "stressed_initial_loss_cny": "702.944000",
+        "status": "RESOLVED_HISTORICAL_PATH",
+        "exit_kind": "STOP",
+        "exit_at": "2026-12-03T01:45:43.441999+00:00",
+        "displayed_exit": "9820.0",
+        "stressed_net_cny": "-702.944000"
+      },
+      {
+        "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T01:43:04.818922+00:00",
+        "entry_at": "2026-12-03T01:44:05.942000+00:00",
+        "displayed_entry": "9850.0",
+        "stressed_initial_loss_cny": "702.944000",
+        "status": "RESOLVED_HISTORICAL_PATH",
+        "exit_kind": "STOP",
+        "exit_at": "2026-12-03T01:45:43.441999+00:00",
+        "displayed_exit": "9820.0",
+        "stressed_net_cny": "-702.944000"
+      },
+      {
+        "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T01:40:35.146282+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER"
+      },
+      {
+        "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T01:43:04.818922+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T01:50:33.688536+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING"
+      },
+      {
+        "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T01:53:03.066554+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T01:50:33.688536+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T01:53:03.066554+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T02:10:27.511321+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER"
+      },
+      {
+        "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T02:13:01.504006+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T02:10:27.511321+00:00",
+        "entry_at": "2026-12-03T02:11:01.464999+00:00",
+        "displayed_entry": "9785.0",
+        "stressed_initial_loss_cny": "782.736000",
+        "status": "RESOLVED_RETROSPECTIVE_CLOSE_MARK",
+        "exit_kind": "SESSION_CLOSE_RETROSPECTIVE_MARK",
+        "exit_at": "2026-12-03T02:14:59.974000+00:00",
+        "displayed_exit": "9775.0",
+        "stressed_net_cny": "-62.592000"
+      },
+      {
+        "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T02:13:01.504006+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T03:10:31.714751+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER"
+      },
+      {
+        "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T03:13:04.346632+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T03:20:30.714006+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T03:23:04.403995+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T06:01:38.617945+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T06:03:00.389510+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T06:10:37.801778+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING"
+      },
+      {
+        "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T06:13:04.156502+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T06:30:37.781654+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T06:33:03.564348+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T06:40:38.378366+00:00",
+        "entry_at": "2026-12-03T06:41:10.620000+00:00",
+        "displayed_entry": "9765.0",
+        "stressed_initial_loss_cny": "542.432000",
+        "status": "RESOLVED_HISTORICAL_PATH",
+        "exit_kind": "STOP",
+        "exit_at": "2026-12-03T06:44:53.620000+00:00",
+        "displayed_exit": "9745.0",
+        "stressed_net_cny": "-542.432000"
+      },
+      {
+        "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T06:43:03.554170+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-03T06:51:38.278610+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-03T06:53:03.425923+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-04T06:20:55.152656+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-04T06:23:04.275227+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-04T06:41:33.551890+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-04T06:43:02.732216+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-04T06:51:39.638509+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-04T06:53:01.757895+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-04T06:51:39.638509+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-04T06:53:01.757895+00:00",
+        "status": "NO_ENTRY",
+        "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY"
+      },
+      {
+        "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-07T01:30:29.502862+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-07T01:33:00.628490+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+        "direction": "LONG",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-07T01:40:32.238729+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+        "direction": "LONG",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-07T01:43:02.132594+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-07T01:40:32.238729+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-07T01:43:02.132594+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+        "direction": "SHORT",
+        "arm": "workflow_finished",
+        "latency_at": "2026-12-07T01:50:38.014425+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      },
+      {
+        "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+        "direction": "SHORT",
+        "arm": "snapshot_plus_180_seconds",
+        "latency_at": "2026-12-07T01:53:03.196416+00:00",
+        "status": "UNRESOLVED",
+        "reasons": [
+          "NO_SOURCE_HANDLE",
+          "NO_SOURCE_HANDLE_COVERING_SNAPSHOT"
+        ]
+      }
+    ],
+    "source_metadata": [
+      {
+        "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+        "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+        "rows": 50599,
+        "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+        "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+        "invalid_rows": 3,
+        "id_discontinuities": 0
+      },
+      {
+        "path": ".runtime/main-postrelease-20261207/lh-open-source-quotes.csv",
+        "sha256": "ce2f82f70c7ee011d0d8b5db400e79c5cb85352ab9c7363b82f4dba25700afe9",
+        "rows": 2737,
+        "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+        "last_event_at": "2026-12-07T01:25:59.799000+00:00",
+        "invalid_rows": 0,
+        "id_discontinuities": 0
+      }
+    ],
+    "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+    "provider_calls": 0,
+    "model_calls": 0,
+    "production_writes": 0,
+    "execution_authority": false,
+    "candidate_ready": false
+  },
+  "protocol_sha256": "522b77e8773fbdf676ae3a9b0f90ea1b5bb6b4d4d7f968bdab951200b3cd4b68",
+  "input": {
+    "path": "/Users/qiu/work/futures-agent-os/.runtime/structural-holdout-20261207/input.json",
+    "sha256": "9ea0ddc61c288be3d0b3f2368ec17e933550d30545224d76d08c86f4703d0685"
+  },
+  "code_sha256": "8d4471bcd6ade4cf8f152318eed02c73f1993294de59226f2a542ec596fcb7b9"
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "arch008-independent-paused-install-observation/1",
+  "reviewed_at": "2026-11-06T04:20:53.683925+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_OBSERVED_SOURCE_ONLY_INSTALL_AND_UNKNOWN_SEAL_NOT_READY_FOR_RESUME",
+  "task_status": "IN_PROGRESS_PENDING",
+  "before_ref": ".runtime/arch008-research-inputs/pre-research-20261106-readback.json",
+  "after_ref": ".runtime/arch008-research-inputs/paused-start-readback-20261106-readback.json",
+  "after_observed_at": "2026-11-06 12:19:23.634300+08:00",
+  "facts": {
+    "schema": "0036_arch_008_research_refresh",
+    "sole_producer": "internal-main",
+    "generation": 14,
+    "state": "PAUSED_NEW_OPEN",
+    "config_prefix7": "0e78c53",
+    "account_paused": true,
+    "stop_fence_at_snapshot": true,
+    "source_publications": 1,
+    "proposal_entries": 0,
+    "research_experiments": 0,
+    "research_jobs": 1,
+    "current_job_state": "UNKNOWN",
+    "current_job_reserved": true,
+    "preserved_attempts": 2,
+    "all4_installed_file_hashes_match": true
+  },
+  "source_publication": {
+    "verified_manifest_prefix7": "0c8b0e8",
+    "acquired_at": "2026-11-06 11:16:51.215255+08:00",
+    "ingested_at": "2026-11-06 11:16:51.232852+08:00",
+    "actual_production_published_at": "2026-11-06 12:17:01.965207+08:00",
+    "purpose": "RESEARCH",
+    "isolated_stage_time_not_reused": true
+  },
+  "preservation": {
+    "exact_unchanged_tables": [
+      "grok_simulation_account",
+      "grok_simulation_order",
+      "grok_simulation_fill",
+      "grok_simulation_lot",
+      "grok_simulation_ledger",
+      "grok_operator_daily_report",
+      "grok_operator_weekly_report",
+      "grok_operator_work",
+      "grok_channel_receipt",
+      "arch_learning_episode",
+      "arch_learning_freeze",
+      "arch_learning_result"
+    ],
+    "same_mandate_and_mode_rows": true,
+    "old_transfer_rows_exact_preserved": 1504,
+    "total_transfer_rows_now": 1505,
+    "new_transfer": "g14 PRESERVED_DELIVERY_PENDING existing Nov5 daily report; not a change to old transfer rows",
+    "current_manual_checkpoint": "Original checkpoint fields exact plus explicit manual_import_provenance; input_sha256 matches full imported checkpoint"
+  },
+  "limits": [
+    "Snapshot observes lunch RECOVERING, morning lastquote and main start still in progress; no fresh Q4/RUNNING/stop-fence-clear claim.",
+    "Learning/delivery/research jobs were absent in this particular snapshot; later four-service runtime proof remains pending.",
+    "No eligible current hypothesis/experiment/strategy qualification/natural trade-learning proof.",
+    "Independent later paused readiness required before g15 ACTIVE and canonical resume."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

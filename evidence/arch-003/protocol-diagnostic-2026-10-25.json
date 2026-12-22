@@ -1,0 +1,3806 @@
+{
+  "purpose": "single failed main_synthesize protocol diagnostic",
+  "events": [
+    {
+      "elapsed_seconds": 0.017458,
+      "probe_started_at": "2026-10-25T14:36:46.384700+00:00",
+      "profile": {
+        "config": {
+          "role": "main_synthesize",
+          "profile_id": "arch003-main_synthesize-diagnostic",
+          "revision": 1,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "timeout_seconds": 60,
+          "max_tokens": 20000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-003.expert-shadow.v1.main_synthesize",
+        "prompt_sha256": "2dfcf08f8a5271184decca28f71be0563f31e7df3345bfd276a8163e586d77a8",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty",
+        "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "runner_version": "codex-cli 0.163.0-alpha.11.2"
+      },
+      "input_bytes": 2990
+    },
+    {
+      "elapsed_seconds": 0.031523,
+      "operation": "start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.033546,
+      "operation": "start",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 0.03369,
+      "operation": "initialize",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.186868,
+      "notification": "configWarning",
+      "payload_keys": [
+        "details",
+        "path",
+        "range",
+        "summary"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ConfigWarningNotification"
+    },
+    {
+      "elapsed_seconds": 0.186985,
+      "operation": "initialize",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 0.187118,
+      "operation": "thread_start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.187268,
+      "notification": "remoteControl/status/changed",
+      "payload_keys": [
+        "environmentId",
+        "installationId",
+        "serverName",
+        "status"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "RemoteControlStatusChangedNotification"
+    },
+    {
+      "elapsed_seconds": 0.314389,
+      "notification": "thread/started",
+      "payload_keys": [
+        "thread"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ThreadStartedNotification"
+    },
+    {
+      "elapsed_seconds": 0.314601,
+      "operation": "thread_start",
+      "phase": "end",
+      "model": "gpt-6.1-sol",
+      "model_provider": "openai",
+      "reasoning_effort": "low"
+    },
+    {
+      "elapsed_seconds": 0.314733,
+      "notification": "warning",
+      "payload_keys": [
+        "message",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "WarningNotification"
+    },
+    {
+      "elapsed_seconds": 0.314912,
+      "operation": "turn_start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.314988,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.315241,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.315326,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.315422,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.318552,
+      "operation": "turn_start",
+      "phase": "end",
+      "status": "inProgress",
+      "reasoning_effort": null
+    },
+    {
+      "elapsed_seconds": 0.318659,
+      "notification": "thread/status/changed",
+      "payload_keys": [
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ThreadStatusChangedNotification"
+    },
+    {
+      "elapsed_seconds": 0.318797,
+      "notification": "turn/started",
+      "payload_keys": [
+        "threadId",
+        "turn"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "TurnStartedNotification"
+    },
+    {
+      "elapsed_seconds": 0.438664,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.561862,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 1.545907,
+      "notification": "account/updated",
+      "payload_keys": [
+        "authMode",
+        "planType"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "AccountUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.179378,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.255997,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.256206,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.256307,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 7.82667,
+      "notification": "item/started",
+      "payload_keys": [
+        "item",
+        "startedAtMs",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemStartedNotification"
+    },
+    {
+      "elapsed_seconds": 7.827987,
+      "notification": "item/completed",
+      "payload_keys": [
+        "completedAtMs",
+        "item",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemCompletedNotification",
+      "item_type": "userMessage",
+      "text_length": 0
+    },
+    {
+      "elapsed_seconds": 10.781405,
+      "notification": "item/started",
+      "payload_keys": [
+        "item",
+        "startedAtMs",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemStartedNotification"
+    },
+    {
+      "elapsed_seconds": 10.78269,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.056895,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.057828,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.199819,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.200959,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.201522,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.20182,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.392852,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.394438,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.395163,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.3957,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.396434,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.397163,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.397579,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.397978,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.398678,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.399134,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.399516,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.403534,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.40421,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.534376,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.535683,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.536176,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.536572,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.712013,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.713497,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.714158,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.714546,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.714914,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.715521,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.715868,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.716192,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.863938,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.865364,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.866331,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.867041,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.867572,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.868119,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.868515,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.868885,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.869268,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.869644,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.870032,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 11.870379,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.025826,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.027012,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.02759,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.028006,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.028401,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.190585,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.191885,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.192752,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.193477,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.193937,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.347758,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.496107,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.682065,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.683426,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.684347,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.684844,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.685312,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.685748,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.686287,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.686845,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.862071,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.862349,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.862518,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.862667,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 12.862813,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.035435,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.035734,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.035929,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.037528,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.037765,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.037933,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038091,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038241,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038388,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038531,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038672,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.038819,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.290941,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.29223,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.292909,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.293378,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.293913,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.294465,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.29493,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.295361,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.296411,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.297131,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.297937,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.298647,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.299276,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.299791,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.300245,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.300689,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.5182,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.520049,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.520704,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.521218,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.521647,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.522185,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.522674,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.523136,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.523628,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.524102,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.5247,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.525451,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.526409,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.527166,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.527741,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.52836,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.616913,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.618394,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.619285,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.620018,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.620661,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.621276,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.62204,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.623221,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.624323,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.625328,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.62611,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.62675,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.62746,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.628283,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.628869,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 13.629362,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.111181,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.112436,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.113331,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.114186,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.115232,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.11608,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.116831,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.117452,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.117991,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.11852,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.119316,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.119964,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.120497,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.121075,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.121594,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.617031,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.61911,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.620156,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.620933,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.62163,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.622235,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.622807,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.623436,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.862357,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.864539,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.865801,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.866669,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.867365,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.867935,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.868422,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.868892,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.869356,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.86985,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.870356,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.870828,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 14.871298,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.131485,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.133226,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.134155,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.13486,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.135505,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.136139,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.136778,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.645766,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.647328,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.648743,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.649516,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.650237,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.650939,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.651574,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.654883,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.655737,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.656569,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.657799,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.658876,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.659646,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.660219,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.660752,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.661304,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.661827,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.662345,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.662885,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.66341,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.915216,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 15.91716,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.271682,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.273348,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.274452,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.275546,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.698316,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.699808,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.700844,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.701709,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.702506,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.703232,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.704087,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.704837,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.705915,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.70728,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.708699,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.710015,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.711047,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.712182,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.713154,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.71456,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.715242,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 16.720333,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.274606,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.276442,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.277557,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.278808,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.279679,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.280872,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.281799,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.282761,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.283555,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.284363,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 17.285287,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.074121,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.076215,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.077928,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.079536,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.081076,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.082322,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.083526,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.084609,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.085747,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.087279,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.088574,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.089953,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.090859,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.091838,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.092813,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.093632,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.097668,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.098675,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.099341,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.099921,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.100486,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.10104,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.10165,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.102212,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.102752,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.103293,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.103829,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.10437,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.104857,
+      "notification": "item/agentMessage/delta",
+      "payload_keys": [
+        "delta",
+        "itemId",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "AgentMessageDeltaNotification"
+    },
+    {
+      "elapsed_seconds": 18.106276,
+      "notification": "turn/moderationMetadata",
+      "payload_keys": [
+        "metadata",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "TurnModerationMetadataNotification"
+    },
+    {
+      "elapsed_seconds": 18.106967,
+      "notification": "item/completed",
+      "payload_keys": [
+        "completedAtMs",
+        "item",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemCompletedNotification",
+      "item_type": "agentMessage",
+      "text_length": 1282
+    },
+    {
+      "elapsed_seconds": 18.107505,
+      "notification": "thread/tokenUsage/updated",
+      "payload_keys": [
+        "threadId",
+        "tokenUsage",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ThreadTokenUsageUpdatedNotification",
+      "usage": {
+        "last": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 14408,
+          "outputTokens": 266,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 14674
+        },
+        "modelContextWindow": 475000,
+        "total": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 14408,
+          "outputTokens": 266,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 14674
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 18.108171,
+      "notification": "account/rateLimits/updated",
+      "payload_keys": [
+        "rateLimits"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "AccountRateLimitsUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 18.108774,
+      "notification": "thread/status/changed",
+      "payload_keys": [
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ThreadStatusChangedNotification"
+    },
+    {
+      "elapsed_seconds": 18.109358,
+      "notification": "turn/completed",
+      "payload_keys": [
+        "threadId",
+        "turn"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "TurnCompletedNotification",
+      "status": "completed",
+      "reasoning_effort": null,
+      "has_error": false
+    },
+    {
+      "elapsed_seconds": 18.110103,
+      "operation": "close",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 18.147281,
+      "operation": "close",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 18.148259,
+      "result_status": "COMPLETED",
+      "failure_code": null,
+      "deadline_exceeded": null,
+      "provider_receipt": {
+        "response_id": "01a1737e-1aec-7342-a8b9-907a67d036a0",
+        "model": "gpt-6.1-sol",
+        "model_provider": "openai",
+        "status": "completed",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 14408,
+          "outputTokens": 266,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 14674
+        },
+        "final_texts": [
+          "{\"claims\":[{\"scope\":\"input_quality\",\"subject\":\"SHFE.AG2612\",\"value\":\"The supplied frozen snapshot contains three sampled bid/ask observations, not trade bars, OHLCV, volume or open interest.\"},{\"scope\":\"research_decision\",\"subject\":\"candidate_eligibility\",\"value\":\"No upstream specialist artifacts, Critic PASS or complete protected StrategyCandidate were supplied; candidate eligibility cannot be established.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[],\"decision\":\"DEFER\",\"evidence_refs\":[\"artifact_00000000-0000-7742-984c-2848cc89f7fd\"],\"roles\":[],\"severity\":\"HIGH\",\"summary\":\"Research-only DEFER: sampled quotes alone cannot establish a falsifiable protected strategy, and required specialist reviews are absent.\",\"unknowns\":[\"Market regime and directional thesis.\",\"Strategy invalidation, target risk, exit intent, stop condition and maximum loss.\",\"Portfolio constraints, risk assessment and execution feasibility.\",\"Specialist decisions and pre-trade Critic verdict.\"],\"warnings\":[\"Historical evidence only; not a current opportunity or trading authorization.\",\"Q4_EXECUTION labeling does not make sampled quotes trade bars or establish executable liquidity.\",\"Session timing relies on a supplied simulation calendar assumption.\",\"No live trading or owner/order writes.\"]}"
+        ],
+        "dynamic_calls": [],
+        "server_requests": [],
+        "item_types": [
+          "userMessage",
+          "agentMessage"
+        ],
+        "reroutes": [],
+        "timed_out": false,
+        "latencyMs": 18078,
+        "provider_turn_started": true,
+        "provider_response_observed": true,
+        "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+        "cost_available": false,
+        "cost_amount": null,
+        "reasoning_effort": "low"
+      }
+    }
+  ]
+}

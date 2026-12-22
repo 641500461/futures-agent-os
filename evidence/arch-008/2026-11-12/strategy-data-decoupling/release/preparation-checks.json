@@ -1,0 +1,44 @@
+{
+  "state": "PREPARATION_ONLY_NOT_QUALIFIED_OR_INSTALLED",
+  "development_model": "GPT-6.1 Sol",
+  "development_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "review": "PENDING_INDEPENDENT_REVIEW",
+  "checks": [
+    {
+      "command": "ruff check release/*.py plus UI candidate source and test",
+      "result": "PASS"
+    },
+    {
+      "command": "python -m py_compile release/*.py",
+      "result": "PASS"
+    },
+    {
+      "command": "pytest -q release/ui-candidate/tests/unit/test_strategy_data_overview.py",
+      "result": "3 PASS"
+    },
+    {
+      "command": "importlib load UI candidate as futures_agent_os.channel_gateway.lh_i_operator_overview; pytest -q tests/unit/test_lh_i_operator_overview.py",
+      "result": "11 PASS"
+    },
+    {
+      "command": "candidate PYTHONPATH prepare_qualification.py prepare --apply --policy implementer final candidate/config/execution-policy.json",
+      "result": "PASS; only candidate files created; all14 old payload hashes match; exact5 revision6 prompt roles"
+    },
+    {
+      "command": "capture_closed_window.py --apply",
+      "result": "PASS; SELECT-only RR read-only DB, historical templates honestly labelled; only new evidence file created"
+    }
+  ],
+  "provider_calls_performed": 0,
+  "database_writes_performed": false,
+  "service_actions_performed": false,
+  "installed_source_modified": false,
+  "pending": [
+    "independent source/UI review",
+    "ROOT five actual qualification calls and replay",
+    "ROOT installation and activation",
+    "next actual natural fresh input"
+  ],
+  "coverage_correction": "UI-001: initial helper fixtures used fictional EXPERT_RESULT, so passing initial3 did not prove production SQL projection. Superseded by artifact-kind-correction.json and real OPPORTUNITY_SCAN isolated SQL regression."
+}

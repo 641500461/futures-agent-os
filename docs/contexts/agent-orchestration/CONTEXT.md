@@ -6,12 +6,20 @@
 
 ### Agent roles and work
 
+**User Interaction Channel**:
+用户与系统交换问题、控制意图和有来源的结果通知的沟通入口，Grok Bot 是其中一种通道。
+_Avoid_: Main Agent、策略执行者、交易许可
+
+**Workflow Orchestrator**:
+依据日历及市场、账户、用户事件推进、恢复和终止有界 Agent 工作的确定性协调者，不承担研究判断或业务真值裁决。
+_Avoid_: 主模型、自循环 Bot、风险裁决者
+
 **Agent Role**:
 一组明确目标、输入、输出、工具权限和禁止事项所定义的 Agent 责任边界。
 _Avoid_: 模型实例、Prompt、服务进程
 
 **Main Agent**:
-协调用户请求与自治周期、组织端到端工作并向用户报告重要信息的 Agent Role，不替代专业裁决或任何核心上下文真值。
+系统内部主动筛选机会、协调专业 Agent、综合证据并提出交易或不交易计划的决策责任角色；其解释经用户交互通道传达，不替代核心上下文真值。
 _Avoid_: Trading System、万能 Agent、唯一模型
 
 **Specialist Agent**:

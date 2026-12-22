@@ -1,0 +1,42 @@
+{
+  "task": "ARCH-008",
+  "status": "FROZEN_TESTED_SOURCE_CHECK_PASSED; separate service recovery and natural evidence required",
+  "worker": "/root/startup_decoupling_escalation",
+  "assigned_model": "GPT-6 Astra",
+  "assigned_reasoning_effort": "medium",
+  "provider_reported_build_effort_usage": "NOT_EXPOSED",
+  "escalation": "policy rule 7: 01:xx startup fix completed but same cross-product night restart acceptance failed when the identity cache aged out. Do not extend its clock.",
+  "evidence": [
+    "manifest.json",
+    "runtime-source.patch",
+    "red-green.json",
+    "catalog-diagnostic.json",
+    "source-probe.json",
+    "probe_static_catalog.py",
+    "failure-and-stop.json"
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/pytest -o addopts= -q tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_local_007_contract_metadata.py tests/contract/test_maint003_ram_snapshot.py tests/contract/test_maint003_ram_stream.py tests/contract/test_tqsdk_session_status.py",
+      "result": "93 passed in 3.19s"
+    },
+    {
+      "command": ".venv/bin/pytest tests/unit tests/property tests/contract -q -o addopts=",
+      "result": "1731 passed, 2 skipped in 55.92s"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/adapters/pilot_startup_registry.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/ruff check and ruff format --check on changed source, entrypoint and contract test",
+      "result": "PASS"
+    },
+    {
+      "command": "make check",
+      "result": "Stopped at repo-wide ruff format: 9 historical Evidence scripts would be reformatted; those unrelated files were not edited by worker. Component checks and test suites reported separately."
+    }
+  ],
+  "qualification": "Only deterministic reference adapter and runner startup acquisition changed. No model, model profile, prompt, strategy, tools, schemas, execution rule or active configuration changed. No requalification, binding edit, generation or new bundle required.",
+  "runtime_status": "No service start/resume or orders by worker. No quote eligibility, Q4, heartbeat or natural runs proven by static identity. Both owned Tq probes completed with explicit close."
+}

@@ -10,7 +10,9 @@ status: accepted
 
 ## Decision
 
-在模拟交易中采用 **Simulation Autonomy Mandate（模拟交易自治委托）** 作为默认日常运行的预授权机制。该 Mandate 由 Decision 上下文拥有，必须由有权用户显式激活，并绑定 Simulation Account、品种、策略、时段、有效期、风险引用、通知和升级边界。用户可暂停、恢复或撤销 Mandate，任何范围扩大都必须形成新版本并由用户重新确认。
+在模拟交易中采用 **Simulation Autonomy Mandate（模拟交易自治委托）** 作为默认日常运行的预授权机制。该 Mandate 由 Decision 上下文拥有，必须由有权用户显式激活，并绑定 Simulation Account、品种、策略、时段、有效性政策、风险引用、通知和升级边界。用户可暂停、恢复或撤销 Mandate，任何范围扩大都必须形成新版本并由用户重新确认。
+
+2026-12-14，用户为现有十合约本机模拟范围授权持续有效，直至主动暂停或撤销。显式无截止时间同时绑定 Mandate 与对应 Mode。账户、合约、策略、交易时段及风险额度继续参与每次准入。单笔 Basis、Receipt 和行情健康许可仍按各自期限失效。既有定期授权继续按原记录过期。
 
 Mandate 与运行模式是两个独立门禁。只有 `EffectiveAutonomy = ACTIVE Mandate ∧ ACTIVE AUTONOMOUS_SIMULATION Binding ∧ qualified bindings ∧ health permits` 成立时，Agent 才可按时间表或市场、账户、系统事件自主扫描机会、形成 TradePlan 并请求模拟执行，无需用户逐笔批准；OBSERVE/SHADOW 或 EXPIRED/SUPERSEDED Binding 不产生交易副作用。
 

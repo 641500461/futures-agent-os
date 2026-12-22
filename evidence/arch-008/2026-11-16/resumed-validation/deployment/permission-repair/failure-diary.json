@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_V1_RETAINED",
+  "failure": "ProgrammingError during pause under fao_runtime; command table SHARE ROW EXCLUSIVE lock and owner consumer not permitted for runtime SELECT/INSERT role",
+  "reported_observation": "11:38 preflight completed; 11:38:20 pause failed; ROOT confirmed entire pause transaction rolled back, no command/pause/fence persisted; PID10725 and product hashes unchanged",
+  "correction_boundary": "No grants or product changes. Public Port submit under runtime; exact consumption and locking under existing business-owner service role. Only disposable fao_arch004_shadow_* SQL regression allowed."
+}

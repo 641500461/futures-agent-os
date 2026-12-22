@@ -1,0 +1,46 @@
+{
+  "status": "ISOLATED_CUTOVER_TESTS_PASSED_AWAITING_INDEPENDENT_REVIEW",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "isolation": "fao_arch004_shadow_lh_entry_release_20261208 via local /tmp socket; actual PostgreSQL0038; fake launchd and health only",
+  "sql_checks": {
+    "passed": 8,
+    "commands": [
+      "LH_ENTRY_RELEASE_TEST_URL=postgresql+psycopg://qiu@/fao_arch004_shadow_lh_entry_release_20261208?host=/tmp PYTHONPATH=src .venv/bin/pytest -q .runtime/lh-dual-entry-release-20261208/controller/test_policy_release_sql.py",
+      "PYTHONPATH=src .venv/bin/pytest -q .runtime/lh-dual-entry-release-20261208/controller/test_startup_checks.py"
+    ],
+    "startup_unit_passed": 6,
+    "coverage": [
+      "g25 ACTIVE to g26 PAUSED_NEW_OPEN to g27 ACTIVE with mode13 to14",
+      "original scope/expiry and five simulation economic fingerprints preserved",
+      "stale/missing current-Q4 retains pause and owned fence",
+      "pre-authority verification failure restores exact source+policy preimages including deleting only own newly added source file",
+      "explicit prestart rollback",
+      "unrelated pending operator command refused without service stop",
+      "actual SQL lunch metadata commitments validated across both instruments before/after clear and pre/post canonical resume; execution readiness NOT_CERTIFIED",
+      "post-authority startup failure leaves pause and stop fence retained"
+    ]
+  },
+  "profile_qualification_compatibility": {
+    "profiles": 14,
+    "same_outputs": true,
+    "provider_calls": 0,
+    "strategy_research_replays": 0
+  },
+  "local_source_preimages": "Actual current shared-workspace disk bytes are bound, not old in-memory process source.",
+  "helper_sha256": {
+    "controller.py": "20d306caea36f745ae86c4c6432ceb6d9f61f885f216ccb63a8c4dedc4d04c44",
+    "check_candidate.py": "ef490d4ea0cb3dd481907ffb7e24bafabff43ef506e27acb4dd09d9cfd707b72",
+    "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    "closed_session.py": "a930fb7d3fd1bf15778b5ab2ac9fa8c3d0f60720799fc9efff0bce2039f434a6",
+    "execute.py": "37534f75d12555abd4abdba2ad43c8acdadb08539c41c09c67e8f7aee6548759",
+    "test_policy_release_sql.py": "d2083a9eafb621de307a43c3bb87275fc0bf5313bba64d38bbf33700cdb1eb69",
+    "test_startup_checks.py": "3f15d1293a20da2dad2dfe1761f087384323ace388191af7ca229441c950c798"
+  },
+  "production_sql_writes": 0,
+  "production_process_actions": 0,
+  "release_manifest": "/Users/qiu/work/futures-agent-os/.runtime/lh-dual-entry-release-20261208/controller/manifest.pending.json"
+}

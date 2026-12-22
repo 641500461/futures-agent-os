@@ -1,0 +1,752 @@
+{
+  "recorded_at": "2026-12-09T06:24:46.186795+00:00",
+  "observation_start": "2026-12-09T06:24:34.182841+00:00",
+  "source": "tqsdk authenticated read-only quote subscriptions",
+  "source_terms_urls": [
+    "https://www.shinnytech.com/products/tqsdk",
+    "https://doc.shinnytech.com/tqsdk2/master/usage/mddatas.html"
+  ],
+  "execution_authority": false,
+  "order_calls": 0,
+  "replays": 0,
+  "records": [
+    {
+      "requested_symbol": "KQ.m@SHFE.rb",
+      "actual_contract": "SHFE.rb2705",
+      "acquired_at": "2026-12-09T06:24:46.183957+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.000000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.000000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:43.500000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.rb",
+        "actual_contract": "SHFE.rb2705",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.183957+00:00",
+        "price_tick": "1.0",
+        "price_decs": 0,
+        "volume_multiple": 10,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-05-17T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "23:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 5,
+        "position_limit": 153955,
+        "open_limit": 32000,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@SHFE.cu",
+      "actual_contract": "SHFE.cu2701",
+      "acquired_at": "2026-12-09T06:24:46.185320+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.000000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.000000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:43.500000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.cu",
+        "actual_contract": "SHFE.cu2701",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.185320+00:00",
+        "price_tick": "10.0",
+        "price_decs": 0,
+        "volume_multiple": 5,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-01-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "25:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 1,
+        "position_limit": 3000,
+        "open_limit": 2000,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@SHFE.ag",
+      "actual_contract": "SHFE.ag2702",
+      "acquired_at": "2026-12-09T06:24:46.185667+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.000000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.000000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:43.500000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.ag",
+        "actual_contract": "SHFE.ag2702",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.185667+00:00",
+        "price_tick": "1.0",
+        "price_decs": 0,
+        "volume_multiple": 15,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-02-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "26:30:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 2,
+        "position_limit": 9000,
+        "open_limit": 7000,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@SHFE.au",
+      "actual_contract": "SHFE.au2702",
+      "acquired_at": "2026-12-09T06:24:46.185922+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.000000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.000000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:43.500000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.au",
+        "actual_contract": "SHFE.au2702",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.185922+00:00",
+        "price_tick": "0.02",
+        "price_decs": 2,
+        "volume_multiple": 1000,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-02-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "26:30:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 2,
+        "position_limit": 9000,
+        "open_limit": 2800,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@SHFE.al",
+      "actual_contract": "SHFE.al2701",
+      "acquired_at": "2026-12-09T06:24:46.186152+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.000000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.000000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:43.500000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.al",
+        "actual_contract": "SHFE.al2701",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.186152+00:00",
+        "price_tick": "5.0",
+        "price_decs": 0,
+        "volume_multiple": 5,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-01-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "25:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 1,
+        "position_limit": 3000,
+        "open_limit": 4000,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@SHFE.zn",
+      "actual_contract": "SHFE.zn2701",
+      "acquired_at": "2026-12-09T06:24:46.186312+00:00",
+      "distinct_quote_timestamps": 22,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:34.000000",
+        "2026-12-09 14:24:34.500000",
+        "2026-12-09 14:24:35.000000",
+        "2026-12-09 14:24:35.500000",
+        "2026-12-09 14:24:36.000000",
+        "2026-12-09 14:24:36.500000",
+        "2026-12-09 14:24:37.500000",
+        "2026-12-09 14:24:38.000000",
+        "2026-12-09 14:24:38.500000",
+        "2026-12-09 14:24:39.500000",
+        "2026-12-09 14:24:40.000000",
+        "2026-12-09 14:24:40.500000",
+        "2026-12-09 14:24:41.000000",
+        "2026-12-09 14:24:41.500000",
+        "2026-12-09 14:24:42.000000",
+        "2026-12-09 14:24:42.500000",
+        "2026-12-09 14:24:43.000000",
+        "2026-12-09 14:24:44.000000",
+        "2026-12-09 14:24:44.500000",
+        "2026-12-09 14:24:45.000000",
+        "2026-12-09 14:24:45.500000",
+        "2026-12-09 14:24:46.000000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@SHFE.zn",
+        "actual_contract": "SHFE.zn2701",
+        "source_time": "2026-12-09T06:24:46+00:00",
+        "acquired_at": "2026-12-09T06:24:46.186312+00:00",
+        "price_tick": "5.0",
+        "price_decs": 0,
+        "volume_multiple": 5,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-01-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "25:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 1,
+        "position_limit": 2400,
+        "open_limit": 3000,
+        "max_limit_order_volume": 500,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@DCE.m",
+      "actual_contract": "DCE.m2701",
+      "acquired_at": "2026-12-09T06:24:46.186468+00:00",
+      "distinct_quote_timestamps": 25,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:33.846000",
+        "2026-12-09 14:24:34.346000",
+        "2026-12-09 14:24:34.846000",
+        "2026-12-09 14:24:35.346000",
+        "2026-12-09 14:24:35.846000",
+        "2026-12-09 14:24:36.346000",
+        "2026-12-09 14:24:36.846000",
+        "2026-12-09 14:24:37.346000",
+        "2026-12-09 14:24:37.846000",
+        "2026-12-09 14:24:38.346000",
+        "2026-12-09 14:24:38.846000",
+        "2026-12-09 14:24:39.346000",
+        "2026-12-09 14:24:39.846000",
+        "2026-12-09 14:24:40.346000",
+        "2026-12-09 14:24:40.846000",
+        "2026-12-09 14:24:41.346000",
+        "2026-12-09 14:24:41.846000",
+        "2026-12-09 14:24:42.346000",
+        "2026-12-09 14:24:42.846000",
+        "2026-12-09 14:24:43.346000",
+        "2026-12-09 14:24:43.846000",
+        "2026-12-09 14:24:44.346000",
+        "2026-12-09 14:24:44.846000",
+        "2026-12-09 14:24:45.346000",
+        "2026-12-09 14:24:45.846000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@DCE.m",
+        "actual_contract": "DCE.m2701",
+        "source_time": "2026-12-09T06:24:45.846000+00:00",
+        "acquired_at": "2026-12-09T06:24:46.186468+00:00",
+        "price_tick": "1.0",
+        "price_decs": 0,
+        "volume_multiple": 10,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-01-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "23:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 1,
+        "position_limit": 68177,
+        "open_limit": 20000,
+        "max_limit_order_volume": 1000,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    },
+    {
+      "requested_symbol": "KQ.m@DCE.c",
+      "actual_contract": "DCE.c2701",
+      "acquired_at": "2026-12-09T06:24:46.186625+00:00",
+      "distinct_quote_timestamps": 21,
+      "observed_source_timestamps": [
+        "2026-12-09 14:24:33.346000",
+        "2026-12-09 14:24:34.346000",
+        "2026-12-09 14:24:34.846000",
+        "2026-12-09 14:24:35.346000",
+        "2026-12-09 14:24:35.846000",
+        "2026-12-09 14:24:36.346000",
+        "2026-12-09 14:24:37.346000",
+        "2026-12-09 14:24:37.846000",
+        "2026-12-09 14:24:38.346000",
+        "2026-12-09 14:24:38.846000",
+        "2026-12-09 14:24:39.346000",
+        "2026-12-09 14:24:39.846000",
+        "2026-12-09 14:24:40.346000",
+        "2026-12-09 14:24:41.346000",
+        "2026-12-09 14:24:41.846000",
+        "2026-12-09 14:24:42.346000",
+        "2026-12-09 14:24:42.846000",
+        "2026-12-09 14:24:44.346000",
+        "2026-12-09 14:24:44.846000",
+        "2026-12-09 14:24:45.346000",
+        "2026-12-09 14:24:45.846000"
+      ],
+      "metadata_candidate": {
+        "requested_symbol": "KQ.m@DCE.c",
+        "actual_contract": "DCE.c2701",
+        "source_time": "2026-12-09T06:24:45.846000+00:00",
+        "acquired_at": "2026-12-09T06:24:46.186625+00:00",
+        "price_tick": "1.0",
+        "price_decs": 0,
+        "volume_multiple": 10,
+        "min_limit_order_volume": 1,
+        "expire_at": "2027-01-15T07:00:00+00:00",
+        "sessions": [
+          [
+            "day",
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "day",
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "day",
+            "13:30:00",
+            "15:00:00"
+          ],
+          [
+            "night",
+            "21:00:00",
+            "23:00:00"
+          ]
+        ],
+        "delivery_year": 2027,
+        "delivery_month": 1,
+        "position_limit": 45869,
+        "open_limit": 8000,
+        "max_limit_order_volume": 2000,
+        "source_ref": "tqsdk:contract-metadata:v2",
+        "unresolved_rule_fields": [
+          "source_data_use_terms",
+          "physical_underlying_unit",
+          "complete_margin_rates",
+          "open_close_close_today_fee_schedule",
+          "dated_trading_calendar",
+          "last_trading_date_and_delivery_restrictions",
+          "position_and_daily_open_close_limits",
+          "offset_eligibility"
+        ],
+        "rules_eligible": false,
+        "decision_eligible": false,
+        "execution_authority": false
+      },
+      "normalization": "PASS",
+      "validated_in_memory": [
+        "fresh exact-contract quote",
+        "positive bilateral bid/ask and sizes",
+        "tick-aligned daily limit bounds",
+        "listed FUTURE and nonexpired",
+        "metadata identity matches exact contract"
+      ]
+    }
+  ],
+  "retention": "Only contract identity/reference metadata, availability counts and timestamps retained. No bid/ask/last/volume/OI/daily-price-limit/fee/margin observations retained."
+}

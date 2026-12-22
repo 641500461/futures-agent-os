@@ -1,0 +1,54 @@
+{
+  "schema_version": "arch008-independent-observer-prestart-review/1",
+  "reviewed_at": "2026-11-06T04:30:08.618512+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_OBSERVER_SOURCE_PREPARATION_CONDITIONAL_START_ONLY_AFTER_ACTUAL_RESUME",
+  "task_status": "IN_PROGRESS_PENDING",
+  "observer_freeze_ref": ".runtime/arch008-research-inputs/observer-source-freeze-20261106-v2.json",
+  "all3_source_hashes_match": true,
+  "independent_validation": [
+    {
+      "command": ".venv/bin/pytest -q evidence/arch-008/2026-11-06/observer/test_observer.py",
+      "result": "9 PASS"
+    },
+    {
+      "command": "All21 observer SELECT queries on disposable fao_arch008_refresh_review_20261106 with server READ ONLY REPEATABLE READ",
+      "result": "21 PASS_NO_WRITES"
+    }
+  ],
+  "fixed_findings": [
+    "Canonical owner intent selected through nested requested.plan.account_id and exact pinned workflow/producer-claim join; positive synthetic query row and wrong-generation rejection tested",
+    "Runtime research activation uses actual status field",
+    "Existing partial/different preserved destination refused instead of false preserved claim",
+    "Repeated oversized rows increment consecutive error count until5"
+  ],
+  "bounds": {
+    "cadence_seconds": 60,
+    "stop_at": "2026-11-06T15:10:00+08:00",
+    "max_rows": 240,
+    "sample_bytes_max": 67108864,
+    "max_consecutive_errors": 5,
+    "quote_closure_bytes_max": 134217728,
+    "post_archive_scan_seconds_bound": 120,
+    "post_archive_scan_entry_bound": 1000000
+  },
+  "preservation_scope": "Exact sampled Q4 snapshot deterministic ID plus exact asof only; recursive source closure to LOCAL_ONLY; unmatched retained explicitly, no nearest quote or full-stream claim. Separate explicit post-observation archive still must execute.",
+  "start_conditions": [
+    "Actual separate g15-or-current approved ACTIVE/resume readiness gate completed; canonical resume actually COMPLETED, account unpaused/stopclear, fresh Q4 and new-process natural Main evidence verified.",
+    "Use actual observed generation/config/full updated_at as --generation/--config-version/--since; predicted generation is not evidence.",
+    "No collector start or one-shot production sampling under this source-preparation record while g14 remains paused.",
+    "Exact source freeze must still match; bounded partial A04\u2013A08 scope, no full-day/ARCH008 acceptance claim."
+  ],
+  "exclusions": [
+    "No provider/model/source fetch/trading/control/service activation permission",
+    "No current hypothesis, experiment, edge or natural trade-learning proof",
+    "No source TTL, data rights or execution-calendar change"
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

@@ -1,0 +1,216 @@
+{
+  "status": "STRATEGY7_POST_AUTHORITY_IN_PROGRESS_READONLY_VERIFIED_NOT_RESUMED",
+  "meta": {
+    "at": "2026-11-16 14:49:09.260964+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "control": [
+    {
+      "paused": true,
+      "fenced": true,
+      "request_id": "arch007:pause-new-open"
+    }
+  ],
+  "producer": [
+    {
+      "generation": 7,
+      "state": "ACTIVE",
+      "producer_id": "internal-main",
+      "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119"
+    }
+  ],
+  "modes": [
+    {
+      "version": 1,
+      "run_versions_sha256": "6877fa1d7ff6d0ed32561cde02d032ff627433d964956236cca5123290f5f483",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "expires_at": "2026-12-11 00:00:00+08:00"
+    },
+    {
+      "version": 2,
+      "run_versions_sha256": "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "expires_at": "2026-12-11 00:00:00+08:00"
+    },
+    {
+      "version": 3,
+      "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "expires_at": "2026-12-11 00:00:00+08:00"
+    },
+    {
+      "version": 4,
+      "run_versions_sha256": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "expires_at": "2026-12-11 00:00:00+08:00"
+    }
+  ],
+  "original_mandate_preserved": [
+    {
+      "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+      "version": 1,
+      "status": "ACTIVE",
+      "simulation_account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+      "scope": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "risk_policy_ref": "grok-persistent-simulation-v1",
+      "expires_at": "2026-12-11 00:00:00+08:00",
+      "authority_sha256": "1beec551f17a9ef596feacfa71ebd58c98dc914b7b52b356b47738123ea4b141"
+    }
+  ],
+  "typed_authority_cutoff": {
+    "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+    "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+    "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+    "mandate_version": 1,
+    "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+    "binding_version": 4,
+    "run_versions_sha256": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+    "authority_expires_at": "2026-12-11T00:00:00+08:00"
+  },
+  "economic_fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "economic_unchanged": true,
+  "profile_preservation": {
+    "other13_exact": true,
+    "new_strategy_profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+    "new_payload_matches_actual_source": true,
+    "raw_real_receipt_exact": true,
+    "runtime_bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819"
+  },
+  "config": {
+    "version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+    "binding_version": 4,
+    "changed_fields_only": [
+      "binding_version",
+      "qualified_run_versions",
+      "config_version"
+    ]
+  },
+  "phase_note": "g6pausednewopen or subsequentg7 is expected; accountstillpaused/ownfenced, activation/start/clear/resume not inferred from thisreadback",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "production_mutations": 0,
+  "real_provider_calls": 0
+}

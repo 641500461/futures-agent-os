@@ -1,0 +1,44 @@
+{
+  "issue": "Initial UI helper looked for nonexistent persisted EXPERT_RESULT; initial three helper tests repeated this fictional kind and did not validate SQL persistence contract. ROOT found the bug.",
+  "snapshot": {
+    "cutoff": "2026-11-12 18:06:07.721979+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "production_distinct_artifact_kinds": [
+    "OPPORTUNITY_SCAN",
+    "SNAPSHOT"
+  ],
+  "fix": "Use actual OPPORTUNITY_SCAN top-level fields, bounded to exact latest workflow; add disposable PostgreSQL projection regression.",
+  "initial_ui_manifest": "ui-source-manifest.json",
+  "status": "FIXED_CANDIDATE_PENDING_REVIEW_INSTALL",
+  "production_database_writes": false,
+  "corrected_ui_manifest": "ui-source-manifest-v2.json",
+  "corrected_source_sha256": "8ff8680ffd77e9894e9c2174db6730eda377a67f944f87b2eed5085e61aafccf",
+  "checks": [
+    {
+      "command": "createdb -h /tmp arch008_bot_overview_test_strategy_data_1806",
+      "result": "fresh isolated DB created"
+    },
+    {
+      "command": "FAO_LH_I_OVERVIEW_TEST_URL='postgresql+psycopg://qiu@/arch008_bot_overview_test_strategy_data_1806?host=/tmp' .venv/bin/python -m pytest -q release/ui-candidate/tests/integration/test_strategy_data_overview_postgresql.py release/ui-candidate/tests/unit/test_strategy_data_overview.py",
+      "result": "4 passed; actual SQL OPPORTUNITY_SCAN roots project OBSERVED; newer exact-claim workflow with absent/empty assessment remains NOT_OBSERVED"
+    },
+    {
+      "command": "dropdb -h /tmp arch008_bot_overview_test_strategy_data_1806",
+      "result": "only the newly created isolated test DB removed"
+    },
+    {
+      "command": "ruff format/check corrected UI tests and source",
+      "result": "PASS"
+    },
+    {
+      "command": "fresh arch008_bot_overview_test_strategy_data_1809; same pytest4 --junitxml=release/ui-kind-correction-tests.xml",
+      "result": "4 passed; errors0 failures0 skipped0; second isolated test DB then dropped"
+    }
+  ],
+  "actual_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "junit_report": "ui-kind-correction-tests.xml"
+}

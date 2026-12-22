@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-11-02T16:27:15.074158+00:00",
+  "final_scan_status": "PASS",
+  "checks": [
+    {
+      "command": ".venv/bin/python scripts/verify_secret_scan.py",
+      "exit_code": 0,
+      "log": "final-scan-check.log"
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "log": "final-format-check.log",
+      "files": 580
+    },
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "log": "final-lint-check.log"
+    }
+  ],
+  "source_freeze_file": "evidence/arch-007/2026-11-02/continuous-activation-source-hashes.json",
+  "source_freeze_sha256": "ecaf648189ef53ca7231c7e82f7a60de8562094e57ffae70db9c13114559a79c",
+  "source_file_count": 49,
+  "all_source_hashes_match": true,
+  "full_test_log": "../2026-11-02/continuous-activation-make-check-complete.log",
+  "full_test_result": "1280 contract,20 property,1 unit,2 schema; make check exit0",
+  "public_fingerprint_audit": "98 new exact public SHA256 fingerprints; no scan-rule/plugin/exclusion changes; no file changed during audit"
+}

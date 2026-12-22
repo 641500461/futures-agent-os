@@ -1,0 +1,69 @@
+{
+  "task": "ARCH-008 Dec2 same-process exact-fence recovery independent review",
+  "status": "ACCEPT",
+  "scope": "EXACT_PRIVATE_REVIEWED_RECOVERY_HELPER_NOT_EXECUTED_BY_REVIEWER",
+  "reviewed_at": "2026-12-02T07:20:01.410723+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "recovery_freeze_sha256": "ca89c7eacf82da56921fe1539e39820d8f51fab1a780386c30b8a2886f792afc",
+    "recovery_helper_sha256": "a7e67c25c472d89f0f5b78a7ad3748f17e4518d495b678f5e1a99703a1210331",
+    "accepted_previous_helper_sha256": "512581f52a79cfc65704cad468545c83dd3cd866d9c89622bab345661234a20a",
+    "prepared_manifest_sha256": "23049ca7c157f179452996d10fdc8e02c8ec009e9d5a8f3b2c909b6fed19a60d",
+    "isolated_evidence_sha256": "65e439baedae5d5cbbeb75549f33d350caa212a88230d777e6918849199d544b",
+    "patch_sha256": "8a31ba648db620e4324d9ba6612d9bf1e0ba6b943c76467b66af7852fcdaf2d3",
+    "files": {
+      "recover_same_process.py": "a7e67c25c472d89f0f5b78a7ad3748f17e4518d495b678f5e1a99703a1210331",
+      "prepare_recovery.py": "84a517f7a0f39769a6ffa1e3d9874639ce02bb3ed3a44b7f40a3115284b6de58",
+      "test_recovery_sql.py": "2750e651ae9245e7f48eec56062ca0e1c79372a207588b24b0bcdc49e58b9016",
+      "test_source_release_sql.py": "9183b28b451a5fb6471e60f710ff7c8c724b27856e6017c4e4af03cf89060f20",
+      "controller.py": "8a98dfd7265cfeec7fa5e0bd7d5981abb89bef8e958f98251b738268c912cebc",
+      "base_controller.py": "2da35362a6d175fd0b7730ca2e82a5c557787db1e0c21d1266e6ee4502649117",
+      "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+      "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+      "closed_session.py": "d333bd4c98289583dad074171109a976df8750bdc9e28d3acd7e7064129a7581",
+      "check_candidate.py": "0470d051ad926c59a3fecd19fa1e62f1e38a1d74e97ee4f66cc13308e3e4c60e",
+      "prepare.py": "74bc805d211cc9c281aadfa96fe2e1a156f73efd3db4683cbe351e2c50a96fa7",
+      "execute.py": "769ac9f5bee939478103b39d619d2db8d89a72fe2ac3978dbef233e4996df49e",
+      "sql_fixture_base.py": "04f388e015d2f009f88abdfd6e4b316ae03c9f4746a71eaa4fa5a51027ccc18a",
+      "RECOVERY.md": "6af1c1cc00135c7e0c64739b4b856d08c0de2bf45f3dcc754a3c0575eef9342f"
+    },
+    "sealed_release_manifest": {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/release-source/manifest.ready.json",
+      "sha256": "8b202e182b983e86fe7bd0b38ee10bb0cf58694fa69d3a236f013bf75925c701"
+    },
+    "root_local_proof_sha256": "4def0db04cb1e0ec4712fa61a0ceebe82aa4747b675b7bb184444836f154cb7b",
+    "root_controller_log_sha256": "6f0e016399a408d75a4da9787e562dd25c36bcb859bf951347677ea9aa6616c2"
+  },
+  "findings": [],
+  "independent_tests": {
+    "postgresql": "12 passed in3.30s",
+    "command": "ARCH008_SOURCE_RELEASE_TEST_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_timing_release_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-live-audit-20261202/combined-staged/src:$PWD/.runtime/main-live-audit-20261202/recovery-source\" .venv/bin/python -m pytest .runtime/main-live-audit-20261202/recovery-source/test_recovery_sql.py",
+    "database": "fao_arch004_shadow_timing_release_20261202",
+    "explicitly_released": true,
+    "static": "PASS14frozenfile/patch/prepared/evidence hashes; acceptedhelper exact4constant replacement only; currentsealedrelease8helper bytes unchanged; localreadonly positiveH/provenance proof bound"
+  },
+  "verified": [
+    "Only constants changed in recovery runtime: disposableDB/PID3884/Dec2/current20:55UTC boundary; no restart/retry/source-write path added",
+    "File-only assembler refers exact current sealedrelease/controllerlog and requires trueSTARTED, both exact LH/I schedulers alive/noerror, samePID/runs1, originalpause/control/tokenhash and stable criticalprovenance",
+    "Runtime fresh afterimage/plist/config/process/runs/STARTEDlineinode+offset+hash/health checks retained; missing stage_timing afterimage refuses",
+    "Same original pause and stop tokenhash/time from actualcutover trace are compared under canonical control-account locks; no foreigntoken adoption",
+    "Originalg25/mode13/scope/twoinstruments/config/profile/bundle/sourcecutoff and fiveeconomics retained; no authorization expansion",
+    "clear_stop plus canonical exactrequest resume remain one transaction; injected failure afterclear/afterresume rolls back pause/token/commands and actualoperatoroutbox/tasks",
+    "Currentdated closedproof and exact20:55 boundary checked before and after transactional recovery; no execution quote certification",
+    "Postcommit reportfailure truthfully reports committed; no false rollback claim"
+  ],
+  "root_prerequisites": [
+    "Root positiveH readback supplied in local privateproof, not independently queried by this reviewer; root must refresh/seal only with same criticalprovenance and exactPID3884/runs1",
+    "Prepared state stays PENDING_RECOVERY_REVIEW; explicit readyseal/execution is root action",
+    "Actual helper must still pass all fresh runtime/DB invariants and remain strictly before Dec2 20:55; any refusal leaves previous durable control state",
+    "No claim of next natural model run, marketexecution readiness or strategy efficacy"
+  ],
+  "boundaries": [
+    "Only isolated disposable PostgreSQL mutated; no production DB/process/socket/provider access or actions by reviewer",
+    "No source/live writes; only sanitized independent evidence written",
+    "No raw stop token/account/provider content in this report"
+  ]
+}

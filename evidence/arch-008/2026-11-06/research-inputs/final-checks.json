@@ -1,0 +1,50 @@
+{
+  "recorded_at": "2026-11-06T04:01:09.547374+00:00",
+  "scope": "SOURCE_CANDIDATE_ONLY_NOT_PRODUCTION_OR_FIELD_ACCEPTANCE",
+  "command": "make lock format lint type schema test-unit test-property test-contract health",
+  "exit_code": 0,
+  "results": {
+    "lock": "PASS",
+    "format_files": 631,
+    "lint": "PASS",
+    "mypy_source_files": 229,
+    "schema_tests": 2,
+    "unit_tests": 1,
+    "property_tests": 20,
+    "contract_tests": 1434,
+    "health": "PASS"
+  },
+  "full_secret_scan": {
+    "command": "make scan",
+    "exit_code": 2,
+    "status": "FOUR_PUBLIC_METADATA_FINDINGS_RETAINED_NO_NEW_NOV6_OR_SOURCE_FINDINGS",
+    "findings": [
+      {
+        "path": "evidence/arch-007/2026-11-03/final-operational-readback.json",
+        "field": "config_version",
+        "classification": "PUBLIC_CONFIG_FINGERPRINT"
+      },
+      {
+        "path": "evidence/arch-008/2026-11-04/research-inputs/hypothesis-plumbing-implementation.json",
+        "field": "commit",
+        "classification": "PUBLIC_COMMIT_ID"
+      },
+      {
+        "path": "evidence/arch-008/2026-11-04/research-inputs/independent-daily-history-capture-gate.json",
+        "classification": "LONG_JSON_FIELD_NAME"
+      },
+      {
+        "path": "evidence/arch-008/2026-11-05/research-inputs/independent-current-native-gate.json",
+        "classification": "LONG_JSON_FIELD_NAME"
+      }
+    ],
+    "scanner_baseline_or_exclusions_changed_by_this_check": false
+  },
+  "private_logs": [
+    ".runtime/arch008-research-inputs/final-checks-20261106.log",
+    ".runtime/arch008-research-inputs/final-secret-scan-20261106.log"
+  ],
+  "implementation_and_reviewer_profile": "GPT-6.1 Sol / medium",
+  "coordinator_provider_metadata": "NOT_EXPOSED",
+  "production_actions": false
+}

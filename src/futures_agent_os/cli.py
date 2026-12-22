@@ -40,7 +40,7 @@ from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrum
 from futures_agent_os.adapters.tqsdk_calendar_release import load_tq_trading_calendar
 from futures_agent_os.adapters.tqsdk_readiness import (
     apply_tq_reference_releases,
-    build_tq_three_variety_readiness,
+    build_tq_readiness,
     load_tq_source_use_grants,
 )
 from futures_agent_os.adapters.tqsdk_reference_gate import check_tq_reference_release
@@ -78,7 +78,19 @@ def build_parser() -> argparse.ArgumentParser:
         item.add_argument("--request-id", required=True)
         item.add_argument("--input", default="-", help="JSON file or - for stdin")
     market = operator_actions.add_parser("market", help="certified market context")
-    market.add_subparsers(dest="market_action", required=True).add_parser("context")
+    market_actions = market.add_subparsers(dest="market_action", required=True)
+    market_actions.add_parser("context")
+    replacement = market_actions.add_parser(
+        "resolve-source-replacement", help="queue an audited exact feed replacement while paused"
+    )
+    replacement.add_argument("--request-id", required=True)
+    replacement.add_argument("--input", required=True, help="JSON file or - for stdin")
+    market_history = market_actions.add_parser("history", help="bounded consumed Q4 quote history for one contract")
+    market_history.add_argument("--instrument", required=True, help="exact listed futures contract")
+    market_history.add_argument("--as-of", default=None, help="timezone-aware ISO 8601 inclusive cutoff")
+    market_history.add_argument("--trading-date", default=None, help="exact YYYY-MM-DD trading date")
+    market_history.add_argument("--lookback-minutes", type=int, default=120, help="5-360 minutes (default 120)")
+    market_history.add_argument("--max-records", type=int, default=100, help="1-200 latest quote records (default 100)")
     proposal = operator_actions.add_parser("proposal", help="proposal context or submit")
     proposal_actions = proposal.add_subparsers(dest="proposal_action", required=True)
     proposal_context = proposal_actions.add_parser("context")
@@ -176,13 +188,13 @@ def build_parser() -> argparse.ArgumentParser:
     identity_probe.add_argument("--max-age-seconds", type=int, default=120)
     identity_probe.add_argument("--credentials-file", type=Path, help="private local TqSdk TOML file (mode 0600)")
     readiness = market_data_subcommands.add_parser(
-        "readiness", help="report layered RB/I/MA source, rule, decision, and simulation readiness"
+        "readiness", help="report configured source, rule, decision, and simulation readiness"
     )
     readiness.add_argument(
         "--symbols",
         nargs="+",
-        default=("KQ.m@SHFE.rb", "KQ.m@DCE.i", "KQ.m@CZCE.MA"),
-        help="explicit TqSdk main or listed contracts (defaults to SHFE.RB, DCE.I, CZCE.MA)",
+        required=True,
+        help="explicit TqSdk main or listed contracts",
     )
     readiness.add_argument("--timeout-seconds", type=int, default=15)
     readiness.add_argument("--max-age-seconds", type=int, default=120)
@@ -221,7 +233,7 @@ def build_parser() -> argparse.ArgumentParser:
     grant_check.add_argument(
         "--required-varieties",
         nargs="+",
-        default=("SHFE.RB", "DCE.I", "CZCE.MA"),
+        required=True,
         help="canonical exchange varieties required for capture readiness",
     )
     grant_check.add_argument("--at", help="optional UTC ISO-8601 PIT check time")
@@ -682,8 +694,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 registry = build_tq_instrument_registry(readiness_candidates)
                 grants = load_tq_source_use_grants(args.grant_file) if args.grant_file else ()
-                report = build_tq_three_variety_readiness(
+                from futures_agent_os.adapters.tqsdk_quotes import _identity
+
+                requested = tuple(
+                    f"{exchange.value}.{product}" for exchange, product, _ in map(_identity, args.symbols)
+                )
+                report = build_tq_readiness(
                     readiness_candidates,
+                    required_varieties=requested,
                     registry_id=str(registry.registry_id),
                     registry_content_sha256=registry.expected_content_sha256,
                     grants=grants,
@@ -946,6 +964,15 @@ def _operator_command(args: argparse.Namespace) -> int:
                         }
                 elif action == "tasks" and args.tasks_action == "status":
                     response = port.task(connection, args.task_id)
+                elif action == "market" and subaction == "history":
+                    response = port.market_history(
+                        connection,
+                        instrument=args.instrument,
+                        as_of=args.as_of,
+                        trading_date=args.trading_date,
+                        lookback_minutes=args.lookback_minutes,
+                        max_records=args.max_records,
+                    )
                 elif action in ("market", "proposal") and subaction == "context":
                     response = port.context(connection, instrument=args.instrument if action == "proposal" else None)
                 elif action == "review" and args.review_action in ("pending", "context"):
@@ -954,7 +981,9 @@ def _operator_command(args: argparse.Namespace) -> int:
                     response = port.lessons(connection, instrument=args.instrument)
                 else:
                     command = (
-                        "account.init"
+                        "market.resolve-source-replacement"
+                        if action == "market" and subaction == "resolve-source-replacement"
+                        else "account.init"
                         if action == "account"
                         else f"tasks.{args.tasks_action}"
                         if action == "tasks"

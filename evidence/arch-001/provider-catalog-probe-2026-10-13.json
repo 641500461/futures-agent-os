@@ -1,0 +1,40 @@
+{
+  "schema_version": "arch-001-provider-probe-v1",
+  "observed_at_utc": "2026-10-12T17:46:17.618101+00:00",
+  "requested_model": "gpt-5.6-terra",
+  "requested_effort": "medium",
+  "purpose": "existing product model catalog connectivity only; not development, qualification or activation",
+  "result": {
+    "response_id": "01a13138-d411-7010-92ad-53d8387ce366",
+    "model": "gpt-5.6-terra",
+    "model_provider": "openai",
+    "status": "completed",
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 11888,
+      "outputTokens": 23,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 11911
+    },
+    "final_texts": [
+      "{\"probe\":\"OK\",\"trading_side_effects\":false}"
+    ],
+    "dynamic_calls": [],
+    "server_requests": [],
+    "item_types": [
+      "userMessage",
+      "agentMessage"
+    ],
+    "reroutes": [],
+    "timed_out": false,
+    "latencyMs": 7496,
+    "provider_turn_started": true,
+    "provider_response_observed": true,
+    "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+    "cost_available": false,
+    "cost_amount": null,
+    "reasoning_effort": "medium"
+  },
+  "runtime_mutation": false
+}

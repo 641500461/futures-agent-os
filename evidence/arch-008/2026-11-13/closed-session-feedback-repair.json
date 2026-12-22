@@ -1,0 +1,86 @@
+{
+  "task": "ARCH-008 / existing Bot feedback routine repair only",
+  "status": "CONFIGURATION_SAVED_AND_READ_BACK; NATURAL_CLOSED_SESSION_ZERO_CONNECTION_PENDING",
+  "authorization": "2026-11-13 user: 处理一下，休盘时间怎么grok bot还在做检查",
+  "scope": "Only futures-agent-os Bot existing 运行反馈 routine; paused ARCH-008 development/natural watch remains paused.",
+  "cause": {
+    "observed": "UI showed existing feedback routine ON every15minutes; overnight connection-failure messages at02:45:13 and05:00:02 despite02:15:15 conversational promise to stay quiet.",
+    "inference": "Conversational promise had not prevented actual overnight polling/failure notifications; prior full saved prompt was not independently extracted."
+  },
+  "verification": {
+    "method": "Native Grok Bot CUA accessibility and screenshot; Bot configuration readback, not direct scheduler backend inspection.",
+    "updated_cards_observed": true,
+    "final_reply_cst": "2026-11-13 09:54:08",
+    "final_ui": "futures-agent-os 运行反馈 / 自定义计划 / ON; old two routines OFF",
+    "cron_bot_readback": "CRON_TZ=Asia/Shanghai */15 9,10,11,13,14,21,22 * * 1-5",
+    "flex_window_bot_reported": "0–7 minutes later; no exact dispatch SLA claimed",
+    "hard_schedule_scope": "Weekdays only; candidate hours09,10,11,13,14,21,22. No scheduled candidates23:00–09:00,12:00–13:00,weekends. Existing queued/late executions are gated by actual time.",
+    "instruction_gate": {
+      "sequence": "original expiry check -> actual Asia/Shanghai execution time/session applicability -> read-only overview only when at least one contract in session",
+      "day_intervals_half_open": [
+        "09:00–10:15",
+        "10:30–11:30",
+        "13:30–15:00"
+      ],
+      "night_interval_half_open": "DCE.I2701 only21:00–23:00 on applicable night; DCE.LH2701 no night",
+      "weekend": "Saturday/Sunday all day silent/zero connection; corrected erroneous Sunday-night assumption identified during readback",
+      "calendar": "Existing cloud calendar/known closure overrides ordinary weekdays. Explicit uncertainty/conflict => silent exit, no host connection to resolve it. No claim complete holiday calendar loaded.",
+      "closed_action": "Silent exit; no Mac/desktop connection,wake,retry,overview; no connection-failure notification; no stale-state substitution; late/catch-up actual time re-evaluated.",
+      "open_failure": "First failure and recovery only, repeated unchanged failure silent; normal closed-session quotes not failure"
+    },
+    "original_expiry_preserved": "2026-12-01 00:00 Asia/Shanghai; first subsequent wake self-stops before local query; not hard wallclock expiry"
+  },
+  "offline_cases_bot_reported": {
+    "closed": [
+      "Friday02:45",
+      "Friday05:00",
+      "Friday10:20",
+      "Friday11:45",
+      "Friday15:30",
+      "Friday23:25",
+      "Saturday09:30"
+    ],
+    "open_if_applicable": [
+      "09:15",
+      "10:45",
+      "13:45",
+      "21:15 iron ore only"
+    ],
+    "limitation": "Instruction-level walkthrough reported by Bot, not execution trace proving zero connections."
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_tqsdk_session_status.py",
+      "exit_code": 0,
+      "passed": 23,
+      "scope": "Existing deterministic session status contract tests, not native cloud routine integration."
+    }
+  ],
+  "side_effects": {
+    "configuration_requests_sent_to_authorized_bot": 4,
+    "new_routines": 0,
+    "manual_routine_runs": 0,
+    "root_business_queries": 0,
+    "trading_code_or_service_or_account_changes": false,
+    "old_routines_restored": false,
+    "codex_automation_changes": false
+  },
+  "implementation": {
+    "executor": "Root via CUA plus existing Grok Bot native routine configuration tool",
+    "root_model": "NOT_EXPOSED",
+    "root_reasoning_effort": "NOT_EXPOSED",
+    "grok_model": "NOT_EXPOSED",
+    "grok_reasoning_effort": "NOT_EXPOSED",
+    "routing": "External native configuration repair only; no product model or development-code change. No model/profile guessed."
+  },
+  "review": {
+    "kind": "Coordinator saved-configuration review; NOT independent review",
+    "model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "limitations": [
+    "No natural post-change closed-session execution observed; no zero-connection guarantee inferred from prompt alone.",
+    "Single cron only approximates session envelope; breaks/closures require instruction gate.",
+    "ARCH-008 overall remains pending; paused work not resumed."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PAUSED_BY_EXPLICIT_USER_REQUEST",
+  "at": "2026-11-12T14:42:24.749258+00:00",
+  "runtime_restoration": {
+    "src/futures_agent_os/adapters/codex_app_server.py": {
+      "candidate_copy": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/paused-candidate/src/futures_agent_os/adapters/codex_app_server.py",
+      "candidate_sha256": "1969d66a6457b0c4c8f9e39188d1c0740a38f4c1c3e8017ff7b7e18cb03bfd09",
+      "before_backup": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/codex_app_server.before.py",
+      "expected_restored_sha256": "9452fbd8cbb0ad1a6af5ecb1bd8c0b1573df92da7e4a1f41993a6e4cdb1696a7",
+      "restored_sha256": "9452fbd8cbb0ad1a6af5ecb1bd8c0b1573df92da7e4a1f41993a6e4cdb1696a7"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "candidate_copy": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/paused-candidate/src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "candidate_sha256": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36",
+      "before_backup": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/arch_experts.before.py",
+      "expected_restored_sha256": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce",
+      "restored_sha256": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce"
+    }
+  },
+  "tests": {
+    "tests/contract/test_arch_002_shadow.py": {
+      "candidate_sha256": "7d7040bcc38eced67e05425cc54db98d7f118844a14cf30a5dd1ad528e015f5b",
+      "restored_sha256": "a4779587f2d38267caf001f1e27fca5d33a302eada280ed4d837c29abfc576d9",
+      "restoration": "Exact one-line expectation reverted; all other preexisting content retained"
+    },
+    "tests/contract/test_arch008_local_provider_deadline.py": {
+      "candidate_sha256": "a956871604d4823643e49f093f67eca3ee5a157ea64ed213f8253f8b1eec6d7a",
+      "preserved_path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/paused-candidate/tests/contract/test_arch008_local_provider_deadline.py",
+      "active_test_file_removed": true
+    }
+  },
+  "remaining_own_test_processes": [],
+  "product_service_actions": false,
+  "new_tests_run_during_cleanup": false,
+  "already_observed_test_results": {
+    "green-targeted.log": "........................................................................ [ 57%]\n......................................................                   [100%]\n126 passed in 13.97s\n",
+    "full-tests.log": "...................................... [ 53%]\n........................................................................ [ 57%]\n........................................................................ [ 61%]\n........................................................................ [ 65%]\n........................................................................ [ 69%]\n........................................................................ [ 73%]\n........................................................................ [ 77%]\n........................................................................ [ 82%]\n........................................................................ [ 86%]\n........................................................................ [ 90%]\n........................................................................ [ 94%]\n........................................................................ [ 98%]\n...........................                                              [100%]\n- generated xml file: /Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/full-tests.xml -\n1753 passed, 2 skipped in 34.73s\n"
+  },
+  "preserved_deployed_fixes": {
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "2b42183ed57a7de416ff3736d67de73d4e665649f01733846541f53461817baa",
+    "calendar_expected_b742_match": true
+  }
+}

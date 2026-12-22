@@ -1,0 +1,73 @@
+{
+  "status": "ACCEPT_CONTROLLED_TEN_CONTRACT_CLOSED_SESSION_RELEASE",
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_release_implementation": true,
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T07:13:07.643315+00:00",
+  "reviewed_pending_manifest_sha256": "4ae718ac7527276bdf09563530cbe8c1fb627ae6dbbf9a37b5362e67057bfdee",
+  "reviewed_helpers_sha256": {
+    "controller.py": "80365e5492c4716b583a7a3b87f13c652c52c42c74f3fcdbe08c2872a4548ef1",
+    "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    "check_candidate.py": "3486e52fbcbd3a1a7eee1be1997e39aac498293c8512ca4c6c10d4b1bd221dc4",
+    "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    "closed_session.py": "8f5fcdeafaa869245f2b911a890589a2309baca57925af984aae22a4055fd087",
+    "execute.py": "37534f75d12555abd4abdba2ad43c8acdadb08539c41c09c67e8f7aee6548759"
+  },
+  "reviewed_source_and_market_files_sha256": {
+    "scripts/run_live_event_pilot.py": "8e8fa3ec2c34f91d79a5713af1b37ebdb869f3a66b4a1993aa456ba89ded6a88",
+    "src/futures_agent_os/adapters/main_market_evidence.py": "7c2b5d01cdfdfa8b4082ca642f7adf9eee35e46744dec776fbf4f4fe134945cf",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1a322e0109d4e0a73e1dca0d0f63c4f3cf5d596c291e80e25676750949cf1ea7",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "4e6ee3fc61109d18e3285fc91e1a3d387edbec1e10a473c43080fb2f49142276",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "29425b7b2a4742e0b1e9e7e49a48757f387aaac300f7040df6670ce7a55233c6",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "ce6468216ef601c158065b42d3c936295900cc87e0c3d4188b066b5ff342fd39",
+    "src/futures_agent_os/agent_orchestration/simulation_watch_window.py": "9675f09527043e0d69db485a35a7a3df958e8b1c9ac33caf6cede58838ae6c6b",
+    "src/futures_agent_os/agent_orchestration/universe_authority.py": "84f3e1c81bd04eaf6128b5a228d5f10cd60d3bf89a0bee8780efdfecc7de5ab7",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "0c328b0df563231e5f1e6db5e5af500bb0df05b88ef787a397740584467742ef",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "bd776b26b31011a4986e559059d0be5d1f28a990ff4e4fdb940ac78bc456bae4",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "c62c9f9146a369b27fb3892eb7867ccfd6d06a106b1b8af60f9b3da7999e1b16",
+    "src/futures_agent_os/channel_gateway/main_on_demand.py": "26a550e94016f5f8e7f8dc98040651af7d5bd397157cb32c245141cc6df3de2c",
+    ".runtime/maint004/experts.json": "33e42dbfafa52d66c39d6b39bb25f4e0f8ecbeed428791775235ff2e0deab234",
+    ".runtime/maint004/full.json": "17da6c8193088c6b23ef316d4af5e50b1dbc80d14aaa345da73441042a837b53",
+    ".runtime/maint004/execution-policy.json": "4eea6bcb673c37777dc4ac95c82ba7b82af06a7022f5a825795c1cae70935c41",
+    ".runtime/maint003/rules.json": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3",
+    ".runtime/maint003/grant.json": "bf7a339353fe228d70cbc619ac321e614c46f73d93c3e8140524484b854f11ca",
+    ".runtime/maint003/identity-date-relations.json": "5beaff9594af16f0b782dc51f59e8877497e16c228135a08cfbb1af3ae7198aa"
+  },
+  "reviewed_new_config_digest": "ae869d59e71b7794d6fa6753c218ffde27153de565c2f18f1b82027d9be6ed9b",
+  "source_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-09/ten-simulation/independent-review.json",
+    "sha256": "14f787ff66a27feba8ec545c417cfdce93f0662e35049b2b9e2384745688c2b5"
+  },
+  "validation": {
+    "command": "TEN_RELEASE_TEST_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_universe_release_20261209?host=/tmp' PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -q .runtime/ten-simulation-20261209/release/test_release_sql.py .runtime/ten-simulation-20261209/release/test_startup_checks.py",
+    "passed": 11,
+    "seconds": 134.15,
+    "sql_lifecycle_cases": 5,
+    "startup_unit_cases": 6,
+    "new_provider_calls": 0,
+    "production_mutations_by_reviewer": 0
+  },
+  "confirmed": [
+    "Exact10 source/config/policy/market rules/grants/identity-relation sidecars are installed together while stopped under owned fence.",
+    "Existing single account/scope producer27→28PAUSED_NEW_OPEN→29ACTIVE; typed Mandate1→2 and Mode14→15 retain original risk/actions/quantity/cutoff with exact expanded universe.",
+    "Original profile configs and receipts remain identical; registry activation and canonical resume are separate from qualification checks.",
+    "Ten provider dated session metadata proves bounded postclose control-only interval; new process STARTED and all10 healthy schedulers are mandatory before fence clear/resume.",
+    "Complete disposable PostgreSQL closed-session lifecycle passes with unchanged economic fingerprints and durable pre/post-resume proof.",
+    "Verification failure restores policy/source/market sidecar actual preimages before authority; startup failure after authority retains pause/owned fence.",
+    "Missing1 of10 dated calendar commitments refuses fence clearing; pending unrelated command refuses before service stop.",
+    "Startup waiting runs outside business locks, bounds360s, verifies current PID/new log boundary/scheduler health; driver420s allows this."
+  ],
+  "release_constraints": [
+    "Seal by attaching exact reviewed evidence references and refreshing current read-only PID/control/generation/economic preflight only; changed runtime/helper/market bytes require review.",
+    "Use current Dec9 closed control window ending before the earliest next auction boundary, as checked dynamically by all10 provider dated calendars; no stale prior-day closure reuse.",
+    "Closed-session control resume is NOT_CERTIFIED for execution Q4; actual market inputs must satisfy original calendar/age/rule/owner gates after opening.",
+    "After install read back exact10 schedulers, authority29/mode15/mandate2, original risk/cutoff and economic fingerprints; Feishu account/scope/chat binding/cursor remains unchanged.",
+    "Respect source/rule/calendar expiries separately. Pair ruleTradingDate2026-12-11 expiry is not extended by source grant09:41; the latter alone is not protection certification across expired rules.",
+    "Natural model plan/order/fill/ledger/review acceptance remains pending; ARCH-008 remains IN_PROGRESS."
+  ],
+  "open_release_findings": []
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "arch008-native-daily-semantic-verification/1",
+  "status": "CANDIDATE_OFFLINE_NORMALIZER_REPLAY_ONLY",
+  "verified_at": "2026-11-04T15:49:54.347055+00:00",
+  "raw_probe_ref": ".runtime/arch008-research-bars/root-daily-raw-result.json",
+  "source_ref": "tqsdk:kline:v1",
+  "instrument": "SHFE.AG2612",
+  "native_duration_seconds": 86400,
+  "source_rows": 6,
+  "candidate_closed_daily_bars": 5,
+  "actual_acquired_at": "2026-11-04T15:42:10.728341+00:00",
+  "provider_label_semantics": "Observed native SDK3.10.2 labels are trading-date midnight Asia/Shanghai, not physical bar start",
+  "labels": [
+    {
+      "label_cst": "2026-10-29T00:00:00+08:00",
+      "provider_id": "208.0"
+    },
+    {
+      "label_cst": "2026-10-30T00:00:00+08:00",
+      "provider_id": "209.0"
+    },
+    {
+      "label_cst": "2026-11-02T00:00:00+08:00",
+      "provider_id": "210.0"
+    },
+    {
+      "label_cst": "2026-11-03T00:00:00+08:00",
+      "provider_id": "211.0"
+    },
+    {
+      "label_cst": "2026-11-04T00:00:00+08:00",
+      "provider_id": "212.0"
+    },
+    {
+      "label_cst": "2026-11-05T00:00:00+08:00",
+      "provider_id": "213.0"
+    }
+  ],
+  "mapped_closed_days": [
+    {
+      "trading_date": "2026-10-29",
+      "actual_start": "2026-10-28T13:00:00+00:00",
+      "actual_end": "2026-10-29T07:00:00+00:00",
+      "successor_actual_start": "2026-10-29T13:00:00+00:00"
+    },
+    {
+      "trading_date": "2026-10-30",
+      "actual_start": "2026-10-29T13:00:00+00:00",
+      "actual_end": "2026-10-30T07:00:00+00:00",
+      "successor_actual_start": "2026-10-30T13:00:00+00:00"
+    },
+    {
+      "trading_date": "2026-11-02",
+      "actual_start": "2026-10-30T13:00:00+00:00",
+      "actual_end": "2026-11-02T07:00:00+00:00",
+      "successor_actual_start": "2026-11-02T13:00:00+00:00"
+    },
+    {
+      "trading_date": "2026-11-03",
+      "actual_start": "2026-11-02T13:00:00+00:00",
+      "actual_end": "2026-11-03T07:00:00+00:00",
+      "successor_actual_start": "2026-11-03T13:00:00+00:00"
+    },
+    {
+      "trading_date": "2026-11-04",
+      "actual_start": "2026-11-03T13:00:00+00:00",
+      "actual_end": "2026-11-04T07:00:00+00:00",
+      "successor_actual_start": "2026-11-04T13:00:00+00:00"
+    }
+  ],
+  "newest_raw_label_is_future_to_acquired": true,
+  "newest_successor_actual_session_started_before_acquired": true,
+  "raw_ohlcv_open_close_oi_present": true,
+  "raw_or_price_values_exported": false,
+  "closed_day_end_not_label_plus86400": true,
+  "canonical_sql_publication": false,
+  "normalized_dataset_persisted": false,
+  "additional_sdk_calls": false,
+  "current_pin_ag_dated_schedules": 22,
+  "backend_required_final_daily_bars": 40,
+  "research_backtest_ready": false,
+  "remaining": "Five closed daily observations prove mapping only; explicit bounded research-calendar coverage and actual history for40 final days plus backend dataset issuer remain missing."
+}

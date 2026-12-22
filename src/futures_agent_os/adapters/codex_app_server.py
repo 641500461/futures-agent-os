@@ -10,13 +10,16 @@ from __future__ import annotations
 
 import json
 import math
+import re
+from enum import StrEnum
 import tempfile
 from time import perf_counter_ns
 from collections.abc import Callable, Mapping
-from threading import Event, Timer
+from threading import Event, Lock, Timer
 from typing import Any, cast
 
 from openai_codex import CodexError
+from openai_codex.errors import TransportClosedError, ServerBusyError, InternalRpcError, JsonRpcError
 from openai_codex.client import CodexClient, CodexConfig
 from openai_codex.models import JsonValue as CodexJsonValue
 
@@ -36,6 +39,12 @@ from futures_agent_os.research_experiment.mvp_pivot_critic import (
 from futures_agent_os.shared_kernel import canonical_json_text
 from futures_agent_os.shared_kernel.observability import JsonValue
 
+from .provider_environment import (
+    empty_tool_config_overrides,
+    empty_tool_environment_binding,
+    verify_empty_tool_environment,
+)
+
 from .research_model_payload import (
     CONCLUSION_SCHEMA,
     PIVOT_CONCLUSION_SCHEMA,
@@ -46,6 +55,172 @@ from .research_model_payload import (
 
 CodexTurnTransport = Callable[[Mapping[str, object]], Mapping[str, object]]
 _PASSIVE_ITEM_TYPES = frozenset({"agentMessage", "reasoning", "userMessage", "dynamicToolCall"})
+
+
+class LocalProviderDeadlineExceeded(TimeoutError):
+    """The local invocation timer fired; no backend disconnect is inferred."""
+
+    timeout_origin = "LOCAL_TRANSPORT_TIMER"
+
+    def __init__(self, wait_stage: str, original_error_type: str) -> None:
+        super().__init__("Local provider invocation deadline expired")
+        self.wait_stage = wait_stage
+        self.original_error_type = original_error_type
+
+
+class AvailabilityIssue(StrEnum):
+    WORKSPACE_ROUTING_UNAVAILABLE = "WORKSPACE_ROUTING_UNAVAILABLE"
+    TRANSPORT_UNAVAILABLE = "TRANSPORT_UNAVAILABLE"
+    LOCAL_TIMEOUT = "LOCAL_TIMEOUT"
+    PROVIDER_UNAVAILABLE = "PROVIDER_UNAVAILABLE"
+
+
+AVAILABILITY_ISSUES = frozenset(item.value for item in AvailabilityIssue)
+NON_AVAILABILITY_CODES = frozenset(
+    {
+        "badRequest",
+        "contextWindowExceeded",
+        "unauthorized",
+        "sandboxError",
+        "usageLimitExceeded",
+        "sessionBudgetExceeded",
+        "cyberPolicy",
+        "threadRollbackFailed",
+    }
+)
+TRANSPORT_FAILURE_CODES = frozenset(
+    {"httpConnectionFailed", "responseStreamConnectionFailed", "responseStreamDisconnected"}
+)
+PROVIDER_FAILURE_CODES = frozenset({"serverOverloaded", "internalServerError", "responseTooManyFailedAttempts"})
+SDK_FAILURE_CODES = NON_AVAILABILITY_CODES | TRANSPORT_FAILURE_CODES | PROVIDER_FAILURE_CODES | {"other", "NOT_EXPOSED"}
+
+
+def known_availability(value: object) -> str | None:
+    return value if isinstance(value, str) and value in AVAILABILITY_ISSUES else None
+
+
+def most_specific_availability(*values: str | None) -> str | None:
+    for issue in (
+        AvailabilityIssue.WORKSPACE_ROUTING_UNAVAILABLE,
+        AvailabilityIssue.TRANSPORT_UNAVAILABLE,
+        AvailabilityIssue.PROVIDER_UNAVAILABLE,
+        AvailabilityIssue.LOCAL_TIMEOUT,
+    ):
+        if issue.value in values:
+            return issue.value
+    return None
+
+
+def _sdk_error_code(error: object) -> str | None:
+    if not isinstance(error, Mapping):
+        return None
+    info = error.get("codexErrorInfo", error.get("code"))
+    if isinstance(info, str):
+        return info if info in SDK_FAILURE_CODES else None
+    if isinstance(info, Mapping):
+        names = [name for name in SDK_FAILURE_CODES if name in info]
+        if len(names) == 1 and isinstance(info[names[0]], Mapping):
+            return names[0]
+    return None
+
+
+def sdk_error_availability(error: object) -> str | None:
+    """Classify only official SDK error fields; never retain their prose."""
+    if not isinstance(error, Mapping):
+        return None
+    code = _sdk_error_code(error)
+    if code in NON_AVAILABILITY_CODES:
+        return None
+    for field in ("message", "additionalDetails"):
+        value = error.get(field)
+        if isinstance(value, str) and re.search(
+            r"(?:^|sampling_error=)workspace routing discovery (?:timed out|failed)(?:$|[\s;,])", value.lower()
+        ):
+            return AvailabilityIssue.WORKSPACE_ROUTING_UNAVAILABLE.value
+    if code in TRANSPORT_FAILURE_CODES:
+        return AvailabilityIssue.TRANSPORT_UNAVAILABLE.value
+    if code in PROVIDER_FAILURE_CODES:
+        return AvailabilityIssue.PROVIDER_UNAVAILABLE.value
+    return None
+
+
+def _rpc_codes(data: object, depth: int = 0) -> set[str]:
+    if depth > 8:
+        return set()
+    if isinstance(data, str):
+        return {data} if data in SDK_FAILURE_CODES else set()
+    if not isinstance(data, Mapping):
+        return set()
+    codes = {
+        code for code in SDK_FAILURE_CODES if code in data and (data[code] is None or isinstance(data[code], Mapping))
+    }
+    for key in ("codexErrorInfo", "codex_error_info", "errorInfo", "code", "error", "data"):
+        if key in data:
+            codes.update(_rpc_codes(data[key], depth + 1))
+    return codes
+
+
+def _rpc_non_availability(error: Exception) -> bool:
+    return isinstance(error, JsonRpcError) and (
+        type(error.code) is int
+        and error.code in {-32700, -32600, -32601, -32602}
+        or bool(_rpc_codes(error.data) & NON_AVAILABILITY_CODES)
+    )
+
+
+def exception_availability(error: Exception) -> str | None:
+    # An explicit final RPC contract/auth/quota failure defeats earlier retry
+    # observations, including annotations on a legacy/shared exception object.
+    if _rpc_non_availability(error):
+        return None
+    observed = known_availability(getattr(error, "availability_issue", None))
+    if observed is not None:
+        return observed
+    if getattr(error, "timeout_origin", None) == "LOCAL_TRANSPORT_TIMER":
+        return AvailabilityIssue.LOCAL_TIMEOUT.value
+    if isinstance(error, TransportClosedError):
+        return AvailabilityIssue.TRANSPORT_UNAVAILABLE.value
+    if isinstance(error, JsonRpcError):
+        codes = _rpc_codes(error.data)
+        if codes & TRANSPORT_FAILURE_CODES:
+            return AvailabilityIssue.TRANSPORT_UNAVAILABLE.value
+        if codes & PROVIDER_FAILURE_CODES:
+            return AvailabilityIssue.PROVIDER_UNAVAILABLE.value
+        details = error.data.get("additionalDetails") if isinstance(error.data, Mapping) else None
+        issue = sdk_error_availability({"message": error.message, "additionalDetails": details})
+        if issue is not None:
+            return issue
+    if isinstance(error, (ServerBusyError, InternalRpcError)):
+        return AvailabilityIssue.PROVIDER_UNAVAILABLE.value
+    return None
+
+
+def receipt_non_availability(response: object) -> bool:
+    return isinstance(response, Mapping) and bool(_rpc_codes(response.get("provider_failure")) & NON_AVAILABILITY_CODES)
+
+
+def receipt_availability(response: Mapping[str, object]) -> str | None:
+    # Successful/retried-success or malformed validation receipts cannot become outages.
+    provenance = response.get("timeout_provenance")
+    local = isinstance(provenance, Mapping) and provenance.get("origin") == "LOCAL_TRANSPORT_TIMER"
+    status = response.get("status")
+    if not local and (not isinstance(status, str) or status not in {"failed", "timed_out", "timedOut"}):
+        return None
+    failure = response.get("provider_failure")
+    code_value = failure.get("code") if isinstance(failure, Mapping) else None
+    code = code_value if isinstance(code_value, str) and code_value in SDK_FAILURE_CODES else None
+    if code in NON_AVAILABILITY_CODES:
+        return AvailabilityIssue.LOCAL_TIMEOUT.value if local else None
+    if failure is not None and (not isinstance(failure, Mapping) or code is None):
+        return AvailabilityIssue.LOCAL_TIMEOUT.value if local else None
+    observed = response.get("availability_issue")
+    if isinstance(observed, str) and observed in AVAILABILITY_ISSUES:
+        return observed
+    if local:
+        return AvailabilityIssue.LOCAL_TIMEOUT.value
+    if code in TRANSPORT_FAILURE_CODES:
+        return AvailabilityIssue.TRANSPORT_UNAVAILABLE.value
+    return AvailabilityIssue.PROVIDER_UNAVAILABLE.value
 
 
 class LocalWireSerializationError(ValueError):
@@ -72,6 +247,9 @@ def _sdk_json_copy(value: object) -> object:
 
 class OfficialCodexAppServerTransport:
     """Invoke the pinned official SDK without reading or copying login files."""
+
+    def __init__(self, *, codex_bin: str | None = None) -> None:
+        self.codex_bin = codex_bin
 
     def __call__(self, payload: Mapping[str, object]) -> Mapping[str, object]:
         started_at_ns = perf_counter_ns()
@@ -100,11 +278,60 @@ class OfficialCodexAppServerTransport:
             # Defense in depth: the SDK default accepts command/file approvals.
             return {"decision": "decline"}
 
+        tool_free = "expected_provider_environment" in payload
+        if tool_free and _sequence(payload["tools"]):
+            raise CodexError("Empty provider environment requires an empty tool contract")
+        if tool_free and payload["expected_provider_environment"] != empty_tool_environment_binding():
+            raise CodexError("Provider environment differs from requested profile")
+        environment_overrides = empty_tool_config_overrides() if tool_free else ()
         with tempfile.TemporaryDirectory(prefix="fao-mvp-r-codex-") as cwd:
-            client = CodexClient(CodexConfig(cwd=cwd), approval_handler=approval_handler)
+            config = CodexConfig(
+                cwd=cwd,
+                codex_bin=self.codex_bin,
+                config_overrides=(f'model_reasoning_effort="{payload["effort"]}"', *environment_overrides),
+            )
+            client = CodexClient(config, approval_handler=approval_handler)
+            timed_out = Event()
+            deadline_lock = Lock()
+            invocation_finished = False
+
+            def finish_invocation() -> bool:
+                nonlocal invocation_finished
+                with deadline_lock:
+                    invocation_finished = True
+                    return timed_out.is_set()
+
+            def close_on_timeout() -> None:
+                # The SDK's initialize/request and notification waits have no
+                # timeout. Closing its stdio process wakes every pending waiter.
+                with deadline_lock:
+                    if invocation_finished:
+                        return
+                    timed_out.set()
+                try:
+                    client.close()
+                except CodexError, OSError, RuntimeError:
+                    pass
+
+            timer = Timer(cast(int, payload["timeout_seconds"]), close_on_timeout)
+            timer.daemon = True
+            timer.start()
+            wait_stage = "startup"
+            observed_availability: str | None = None
             try:
                 client.start()
+                if timed_out.is_set():
+                    raise CodexError("Codex invocation exceeded deadline during startup")
+                wait_stage = "initialize"
                 client.initialize()
+                if timed_out.is_set():
+                    raise CodexError("Codex invocation exceeded deadline during initialization")
+                wait_stage = "environment_verification"
+                environment_receipt = (
+                    verify_empty_tool_environment(client, cwd, environment_overrides) if tool_free else None
+                )
+                if timed_out.is_set():
+                    raise CodexError("Codex invocation exceeded deadline during environment verification")
                 thread_params: Any = {
                     "model": payload["model"],
                     "cwd": cwd,
@@ -123,61 +350,63 @@ class OfficialCodexAppServerTransport:
                         ),
                     ),
                     "dynamicTools": payload["tools"],
-                    "config": {"mcp_servers": {}},
+                    "config": {} if tool_free else {"mcp_servers": {}},
                 }
+                wait_stage = "thread_creation"
                 started = client.thread_start(cast(Any, _sdk_json_copy(thread_params)))
+                if timed_out.is_set():
+                    raise CodexError("Codex invocation exceeded deadline during thread creation")
                 started_metadata = cast(Any, started).model_dump(mode="json", by_alias=True)
                 turn_params: Any = {
                     "effort": payload["effort"],
                     "sandboxPolicy": {"type": "readOnly"},
                     "outputSchema": payload["output_schema"],
                 }
+                wait_stage = "turn_creation"
                 turn = client.turn_start(
                     started.thread.id,
                     cast(str, payload["input"]),
                     cast(Any, _sdk_json_copy(turn_params)),
                 )
+                if timed_out.is_set():
+                    raise CodexError("Codex invocation exceeded deadline during turn creation")
                 provider_turn_started = True
                 turn_metadata = cast(Any, turn.turn).model_dump(mode="json", by_alias=True)
-                timed_out = Event()
-
-                def interrupt_on_timeout() -> None:
-                    timed_out.set()
-                    try:
-                        client.turn_interrupt(started.thread.id, turn.turn.id)
-                    except CodexError:
-                        pass
-
-                timer = Timer(cast(int, payload["timeout_seconds"]), interrupt_on_timeout)
-                timer.daemon = True
-                timer.start()
                 item_types: list[str] = []
                 final_texts: list[str] = []
                 reroutes: list[dict[str, object]] = []
                 usage: dict[str, object] | None = None
                 status = "unknown"
                 completed: dict[str, object] = {}
-                try:
-                    while True:
-                        event = client.next_turn_notification(turn.turn.id)
-                        if event.method == "item/completed":
-                            item = cast(Any, event.payload).item.model_dump(mode="json", by_alias=True)
-                            item_type = item.get("type")
-                            if type(item_type) is str:
-                                item_types.append(item_type)
-                            if item_type == "agentMessage" and type(item.get("text")) is str:
-                                final_texts.append(item["text"])
-                        elif event.method == "thread/tokenUsage/updated":
-                            usage = cast(Any, event.payload).token_usage.last.model_dump(mode="json", by_alias=True)
-                        elif event.method == "model/rerouted":
-                            reroutes.append(cast(Any, event.payload).model_dump(mode="json", by_alias=True))
-                        elif event.method == "turn/completed":
-                            completed = cast(Any, event.payload).turn.model_dump(mode="json", by_alias=True)
-                            status_value = completed.get("status")
-                            status = status_value if type(status_value) is str else "unknown"
-                            break
-                finally:
-                    timer.cancel()
+                while True:
+                    wait_stage = "turn_notification"
+                    event = client.next_turn_notification(turn.turn.id)
+                    if event.method == "item/completed":
+                        item = cast(Any, event.payload).item.model_dump(mode="json", by_alias=True)
+                        item_type = item.get("type")
+                        if type(item_type) is str:
+                            item_types.append(item_type)
+                        if item_type == "agentMessage" and type(item.get("text")) is str:
+                            final_texts.append(item["text"])
+                    elif event.method == "thread/tokenUsage/updated":
+                        usage = cast(Any, event.payload).token_usage.last.model_dump(mode="json", by_alias=True)
+                    elif event.method == "model/rerouted":
+                        reroutes.append(cast(Any, event.payload).model_dump(mode="json", by_alias=True))
+                    elif event.method == "error":
+                        notification = cast(Any, event.payload).model_dump(mode="json", by_alias=True)
+                        if (
+                            notification.get("turnId") == turn.turn.id
+                            and notification.get("threadId") == started.thread.id
+                        ):
+                            issue = sdk_error_availability(notification.get("error"))
+                            if issue is not None:
+                                observed_availability = most_specific_availability(observed_availability, issue)
+                    elif event.method == "turn/completed":
+                        completed = cast(Any, event.payload).turn.model_dump(mode="json", by_alias=True)
+                        status_value = completed.get("status")
+                        status = status_value if type(status_value) is str else "unknown"
+                        break
+                local_deadline_observed = finish_invocation()
                 result: dict[str, object] = {
                     "response_id": turn.turn.id,
                     "model": started.model,
@@ -189,7 +418,7 @@ class OfficialCodexAppServerTransport:
                     "server_requests": server_requests,
                     "item_types": item_types,
                     "reroutes": reroutes,
-                    "timed_out": timed_out.is_set(),
+                    "timed_out": local_deadline_observed,
                     "latencyMs": (perf_counter_ns() - started_at_ns) // 1_000_000,
                     "provider_turn_started": provider_turn_started,
                     "provider_response_observed": True,
@@ -197,6 +426,28 @@ class OfficialCodexAppServerTransport:
                     "cost_available": False,
                     "cost_amount": None,
                 }
+                if local_deadline_observed:
+                    result["timeout_provenance"] = {
+                        "origin": "LOCAL_TRANSPORT_TIMER",
+                        "wait_stage": wait_stage,
+                        "original_error_type": "NO_EXCEPTION_RECEIPT_RETURNED",
+                    }
+                if environment_receipt is not None:
+                    result["provider_environment"] = environment_receipt
+                if completed.get("error") is not None:
+                    result["provider_failure"] = _bounded_provider_failure(completed["error"])
+                if local_deadline_observed or status in {"failed", "timed_out", "timedOut"}:
+                    invalid_request = _sdk_error_code(completed.get("error")) in NON_AVAILABILITY_CODES
+                    if invalid_request:
+                        issue = AvailabilityIssue.LOCAL_TIMEOUT.value if local_deadline_observed else None
+                    else:
+                        issue = most_specific_availability(
+                            sdk_error_availability(completed.get("error")), observed_availability
+                        )
+                        if issue is None:
+                            issue = receipt_availability(result)
+                    if issue is not None:
+                        result["availability_issue"] = issue
                 try:
                     actual_effort = _actual_reasoning_effort(started_metadata, turn_metadata, completed)
                 except PermissionError:
@@ -205,8 +456,36 @@ class OfficialCodexAppServerTransport:
                     if actual_effort is not None:
                         result["reasoning_effort"] = actual_effort
                 return result
+            except Exception as error:
+                if finish_invocation():
+                    deadline_error = LocalProviderDeadlineExceeded(wait_stage, type(error).__name__)
+                    if observed_availability is not None:
+                        setattr(deadline_error, "availability_issue", observed_availability)
+                    raise deadline_error from error
+                if (
+                    observed_availability is not None
+                    and isinstance(error, (TransportClosedError, ServerBusyError, InternalRpcError, JsonRpcError))
+                    and not _rpc_non_availability(error)
+                ):
+                    # Preserve SDK type/args without mutating a shared SDK error
+                    # instance that another waiter or request might reuse.
+                    annotated = (
+                        type(error)(error.code, error.message, error.data)
+                        if isinstance(error, JsonRpcError)
+                        else type(error)(*error.args)
+                    )
+                    setattr(annotated, "availability_issue", observed_availability)
+                    raise annotated from error
+                raise
             finally:
-                client.close()
+                finish_invocation()
+                timer.cancel()
+                try:
+                    client.close()
+                except CodexError, OSError, RuntimeError:
+                    # Cleanup cannot replace a completed receipt or the primary
+                    # invocation failure. A late timer cannot change either.
+                    pass
 
 
 class CodexAppServerProvider:
@@ -501,3 +780,32 @@ def _nonnegative_int(value: object) -> int:
 
 
 __all__ = ["CodexAppServerProvider", "CodexTurnTransport", "OfficialCodexAppServerTransport"]
+
+
+def _bounded_provider_failure(error: object) -> dict[str, object]:
+    """Retain allowlisted SDK error structure, never free-text error messages."""
+    result: dict[str, object] = {
+        "stage": "PROVIDER_TURN_COMPLETED",
+        "error_observed": True,
+        "code": "NOT_EXPOSED",
+        "http_status": None,
+    }
+    if not isinstance(error, Mapping):
+        return result
+    info = error.get("codexErrorInfo", error.get("code"))
+    code = _sdk_error_code(error)
+    if code is not None:
+        result["code"] = code
+    if isinstance(info, Mapping):
+        value = info.get(code) if code is not None else None
+        if isinstance(value, Mapping):
+            status = value.get("httpStatusCode")
+            if type(status) is int and 400 <= status <= 599:
+                result["http_status"] = status
+        status = info.get("httpStatusCode")
+        if type(status) is int and 400 <= status <= 599:
+            result["http_status"] = status
+    status = error.get("httpStatusCode")
+    if type(status) is int and 400 <= status <= 599:
+        result["http_status"] = status
+    return result

@@ -1,0 +1,47 @@
+{
+  "task": "ARCH-007",
+  "observed_at": "2026-11-02T14:55:19.112145+00:00",
+  "verdict": "BLOCK_ARCH007_COMPLETION_UNTIL_ACTIVATION_MATCHES_CONTINUOUS_AUTHORITY",
+  "priority": "P1",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "identity": "/root/arch007_review"
+  },
+  "requirement": {
+    "file": "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md",
+    "section": "3",
+    "line": 86,
+    "quote": "\u4fdd\u6301\u7528\u6237 2026-10-12 \u79fb\u9664\u4eba\u4e3a\u9010\u4ea4\u6613\u65e5\u7eed\u6279\u7684\u51b3\u5b9a\uff1b\u4e0d\u65b0\u52a0\u6bcf\u65e5\u603b\u6682\u505c\u6216\u7eed\u6279\u3002"
+  },
+  "finding": "Both mandatory role registries expire after1440minutes even while installed Mandate/Mode scope continues to Dec1. Current activation makes subsequent Main/full-plan work DEFER until an operator reactivates it. This is an additional recurring human activation gate incompatible with the agreed continuous bounded autonomy; merely documenting expiry as limitation does not satisfy007.",
+  "reproduction": {
+    "expert_registry": {
+      "active_until": "2026-11-03T14:04:20.310054+00:00",
+      "test_at": "2026-11-03T14:04:20.310055+00:00",
+      "mandate_cutoff": "2026-11-30T16:00:00+00:00",
+      "mandate_still_valid": true,
+      "actual_registry_refusal": "expert activation is not applicable"
+    },
+    "full_phase_registry": {
+      "active_until": "2026-11-03T14:04:23.436494+00:00",
+      "test_at": "2026-11-03T14:04:23.436495+00:00",
+      "mandate_cutoff": "2026-11-30T16:00:00+00:00",
+      "mandate_still_valid": true,
+      "actual_registry_refusal": "full phase activation not applicable"
+    }
+  },
+  "prior_field_facts_remain_valid": true,
+  "prior_task_acceptance_withdrawn": "2026-11-02-final-task-independent-review.json previously treated1440expiry as a nonblocking limitation; this was too broad and is superseded by this design-level finding.",
+  "minimal_remediation": [
+    "Add an explicit installed-scoped absolute activation end that is bounded by the already approved current authority cutoff, not automatic renewal. Same14qualified model/prompt/schema/tool/profile identities and same account/scope/strategy.",
+    "Read/validate the existing installed authority identity and cutoff, reject mismatched account/scope/strategy, past deadlines or any end later than approved Dec1 cutoff. Retain temporary minute-bound SHADOW qualification activation where applicable.",
+    "Tests must prove mandatory role resolution after24h remains applicable until existing cutoff; exact cutoff/beyond must refuse; mismatches and expired/out-of-bound authority fail closed. Keep profile qualification/bundle/execution/risk invariants.",
+    "Root must pause/control and guarded stop before changing frozen activation registries; independently reviewed configuration/generation transition, guarded start/current source/Main and canonical resume readback required. No current field record is fabricated or reclassified."
+  ],
+  "task_complete": false,
+  "production_writes": false,
+  "provider_calls": false
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PREPARATION_ONLY_NO_PROVIDER_CALL_NO_ACTIVATION",
+  "target_profile": {
+    "profile_id": "arch003-strategy",
+    "revision": 7,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "max_tokens": 32000
+  },
+  "registry_candidate_path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-release/experts.candidate.json",
+  "input_file": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase-repair/qualification-input.json",
+  "input_sha256_unchanged": "d3e75110758785f733ed1c21821e0c63546cfa72d96fbc31c59252b4268dd18c",
+  "provider_call_argv_not_executed": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "/Users/qiu/work/futures-agent-os/scripts/manage_arch_experts.py",
+    "qualify",
+    "--registry",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-release/experts.candidate.json",
+    "--context",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase-repair/qualification-input.json",
+    "--runner-binary",
+    "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+    "--roles",
+    "strategy",
+    "--revision",
+    "7",
+    "--timeout-seconds",
+    "60"
+  ],
+  "provider_call_environment_not_executed": {
+    "PYTHONPATH": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate/src"
+  },
+  "steps": [
+    "Before any real qualification copy installed expert registry to the candidate path; do not mutate installed registry",
+    "Qualify only Strategy revision7 using the exact pinned runner and frozen existing input; management command removes candidate activation and replaces only Strategy config/receipt",
+    "Preserve all thirteen unchanged role configs and qualification receipts byte-for-byte; compare before/after; retain fresh Strategy raw input/output/provider receipt/usage/status/profile hashes; no invented success",
+    "Independent review fresh real qualification and passively replay all14 exact receipts under candidate source; synthetic transport tests do not prove provider understanding or actual eligibility",
+    "New Strategy profile changes runtime bundle. Prepare canonical same-scope ModeBinding qualified-run-version update and new installed config/producer transition; preserve original Mandate/scope/quantity/risk/policy/expiry; do not reuse bundle790 or ModeBinding3",
+    "Only after candidate registries/config and canonical SQL authority agree on new bundle, use existing continuous_activation read-only authority/replay validation and separate exact-scope activation; retain original cutoff, never auto-extend it",
+    "Controlled installation/restart/resume only after separate review of concrete operations and fresh-source safety gates. Preserve old r6 observations; validate new natural ordinary chains separately"
+  ],
+  "activation_constraints": {
+    "old_activation_cannot_be_reused": true,
+    "all_14_receipts_must_replay": true,
+    "new_real_receipts_required": [
+      "strategy revision7 only"
+    ],
+    "other_13_profile_receipts_unchanged": true,
+    "new_bundle_requires_matching_mode_and_config": true,
+    "existing_continuous_activation_mismatch_is_expected_until_authority_matches": true
+  },
+  "not_authorized_in_this_preparation": [
+    "Real model/provider/qualification call",
+    "Database writes or authority activation",
+    "Product source/test/registry install",
+    "Service restart/resume",
+    "Input/token/budget/strategy/risk changes"
+  ],
+  "semantic_acceptance_of_fresh_receipt": [
+    "Provider COMPLETED and valid schema/usage/profile is necessary but not alone sufficient to accept the phase fix",
+    "CANDIDATE is not mandatory: own unsupported direction/cost/entry-exit/protection may correctly produce NO_TRADE/DEFER",
+    "Independent reviewer must read actual output and reject a claim that absent downstream PASS or empty upstream alone prevents creating the Strategy proposal",
+    "Never infer actual natural new-revision behavior or performance from oldr6 traces or synthetic graph tests"
+  ]
+}

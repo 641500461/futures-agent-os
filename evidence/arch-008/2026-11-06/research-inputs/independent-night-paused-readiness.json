@@ -1,0 +1,204 @@
+{
+  "schema_version": "arch008-independent-night-paused-readiness/1",
+  "verdict": "BLOCKED_FRESH_PAUSED_READINESS",
+  "observed_at": "2026-11-06 21:07:15.186237+08:00",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "production_writes": false,
+  "provider_calls": 0,
+  "forced_triggers": 0,
+  "observed_state": {
+    "schema": "0036",
+    "generation": 15,
+    "state": "PAUSED_NEW_OPEN",
+    "config_prefix": "273b20d",
+    "paused": true,
+    "fence": false,
+    "jobs_present": 4,
+    "pids": [
+      41197,
+      41398,
+      41401,
+      41404
+    ],
+    "service": "RUNNING",
+    "fresh_exact_consumed_AG_Q4": true,
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "source_publications": 2,
+    "proposals": 1,
+    "experiments": 1,
+    "learning_episodes": 0
+  },
+  "actual_traces": [
+    {
+      "run": "d1d3c11",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:01:04.262538+00:00",
+      "finished_at": "2026-11-06T13:01:16.401524+00:00",
+      "total_tokens": 11846,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "d1d3c11",
+      "role": "risk_analyst",
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "started_at": "2026-11-06T13:01:16.812909+00:00",
+      "finished_at": "2026-11-06T13:02:16.978856+00:00",
+      "total_tokens": null,
+      "warnings": null,
+      "empty_environment": null,
+      "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+    },
+    {
+      "run": "d1d3c11",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:02:17.326930+00:00",
+      "finished_at": "2026-11-06T13:02:32.775335+00:00",
+      "total_tokens": 12308,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "d790089",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:02:35.304216+00:00",
+      "finished_at": "2026-11-06T13:02:56.741993+00:00",
+      "total_tokens": 14354,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "d790089",
+      "role": "market_regime",
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "started_at": "2026-11-06T13:02:57.066424+00:00",
+      "finished_at": "2026-11-06T13:03:57.185171+00:00",
+      "total_tokens": null,
+      "warnings": null,
+      "empty_environment": null,
+      "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+    },
+    {
+      "run": "d790089",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:03:57.539459+00:00",
+      "finished_at": "2026-11-06T13:04:22.596648+00:00",
+      "total_tokens": 15218,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "3ee3713",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:04:25.063702+00:00",
+      "finished_at": "2026-11-06T13:04:47.331961+00:00",
+      "total_tokens": 14064,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "3ee3713",
+      "role": "market_regime",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:04:47.679732+00:00",
+      "finished_at": "2026-11-06T13:05:07.793915+00:00",
+      "total_tokens": 13573,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    },
+    {
+      "run": "3ee3713",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-06T13:05:08.139563+00:00",
+      "finished_at": "2026-11-06T13:05:31.908334+00:00",
+      "total_tokens": 15463,
+      "warnings": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START",
+      "timeout_classification": null
+    }
+  ],
+  "blockers": [
+    {
+      "kind": "UNRESOLVED_CURRENT_SPECIALIST_AVAILABILITY",
+      "description": "MARKET RiskAnalyst and SYSTEM Regime failed TransportClosedError at about 60 seconds, no completed receipts and usage UNKNOWN. Later SCHEDULE Regime is provider COMPLETED but research DEFER; research and RiskAnalyst were correctly skipped for unusable dependency, so RiskAnalyst availability recovery is not observed. Step7 outage gate requires paused HOLD pending bounded diagnosis/current natural recovery evidence.",
+      "root_cause": "NOT_OBSERVED",
+      "deadline_classification": "ELAPSED_DEADLINE_INFERENCE",
+      "not_required": "No zero-errors-ever requirement, no forced same-role call or original-window retry authorized."
+    }
+  ],
+  "passed_evidence": [
+    "Fresh RUNNING heartbeat and exact consumed AG Q4; 4 installed jobs and g15 sole producer, account paused/no fence.",
+    "Seven actual completed natural model calls within32k, warnings empty; empty environment effective-config verification matched before thread start; no dynamic calls/server requests.",
+    "SYSTEM and SCHEDULE snapshots and actual model inputs contain40 daily rows, new proposal/result and full matching binding; owner AVAILABLE with risk/portfolio facts and execution_authority false.",
+    "Main outputs explicitly constrain ACCEPT to retrospective stopped-treatment comparison, not current edge/strategy qualification/activation; final owner DEFER FULL_PLAN_PHASE_REQUIRED, no new order.",
+    "New native origination PROPOSED:10047 total tokens,749 output,Sol/low;5 actual deterministic research tools SUCCESS; ACCEPT is RETROSPECTIVE_SEALED_REPLAY/tradable false.",
+    "Original Nov6 window remainsUNKNOWN/model_reserved/no retry; new successor targetNov9 is distinct; old record updated_at remains12:18:17.536429CST.",
+    "Economic state unchanged; legitimate daily_trading_date advancedNov9 and source/proposal/result growth are separately recorded."
+  ],
+  "limitations": [
+    "Readiness HOLD does not cancel standing authority or require daily/per-trade approval.",
+    "Do not canonical ACTIVE/resume until independent updated fresh readiness acceptance; no observer started by reviewer.",
+    "ARCH008 overall remainsPENDING; no natural trade/close review/learning loop, no Bot or fault drills performed.",
+    "Provider32k/4k hard stop NOT_EXPOSED; budgets are local observed acceptance."
+  ],
+  "private_evidence": [
+    {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-night-readiness-20261106-v1-readback.json",
+      "sha256_prefix": "d959554",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-night-natural-actual-v1.json",
+      "sha256_prefix": "39cff67",
+      "mode": "0o600"
+    }
+  ],
+  "reproduce": ".venv/bin/python .runtime/arch008-research-inputs/provider-environment-v4/replacement/independent_night_readiness_probe.py (change exclusive output suffix for a new snapshot); read-only RR SQL and installed ops_helper readback",
+  "verdict_scope": "ONE_SHOT_NOV6_2105_TASK_HOLD_AT_2109; not a timeless provider-availability verdict",
+  "final_queue_at": "2026-11-06T21:08:49.212367+08:00",
+  "final_queue": "Three terminal natural runs, no ACTIVE run at readback; no forced retry",
+  "source_and_authority_final_checks": {
+    "source_freeze": "MATCHED_ALL",
+    "qualified14_profile_digest": "MATCHED_QUALIFIED_ONLY",
+    "current_runtime_bundle": "MATCHED",
+    "native_actual_qualification_replay": "MATCHED",
+    "canonical_authority_cutoff": "MATCHED_Dec1",
+    "real_routing": false,
+    "new_native_actual_output_tokens": 749,
+    "new_native_output_cap": 4000
+  },
+  "followup": "Report current technical failures; retain g15/paused and do not execute ACTIVE, resume or observer. Later legitimate natural recovery can support a new time-scoped readiness review without requiring zero historical errors."
+}

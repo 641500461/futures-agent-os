@@ -1,0 +1,419 @@
+{
+  "schema": "arch008-instrument-minute-controller/1",
+  "state": "DRAFT_NOT_AUTHORIZED",
+  "repository": "/Users/qiu/work/futures-agent-os",
+  "output_directory": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/execution",
+  "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.event-quote-pilot.plist",
+  "plist_sha256": "6ef074b0324aca4b279a41e3f6af8c65bc2d8841ec180f8511ffc24f32c9eeb8",
+  "program_arguments": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "-u",
+    "/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py",
+    "--main-config",
+    "/Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+  ],
+  "expected_old_pid": 73549,
+  "generation": 9,
+  "binding_version": 5,
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "scope": "main-lh-i-simulation",
+  "old_control_request": "arch008-synth50-20261118-resume",
+  "pause_request": "arch008-instrument-minute-20261118-pause",
+  "resume_request": "arch008-instrument-minute-20261118-resume",
+  "active_until": "2026-12-10T16:00:00+00:00",
+  "bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+  "new_config_source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-minute-bars/pilot-config.json",
+  "new_config_digest": "ef53b438e164b2fc7b79207220b6476a51e47cbbd52233767e1a1cec47e0ab3b",
+  "old_installed_sha256": "7df42e722adf7f018251cd8323bdcb736838c5501759ff4a9ce421976bdbb3c5",
+  "files": {
+    "src/futures_agent_os/cli.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/cli.py",
+      "sha256": "2682cac50dfe8cb10ed5fd2bd87eb5cc9856fc1218f51faeb7c93a8e82439b63",
+      "old_sha256": "119a3f47b2d4205d42df3d7726425676c17bb1ba05a174f3b2c157fae44bba47"
+    },
+    "src/futures_agent_os/reference_market_data/instrument_registry.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/reference_market_data/instrument_registry.py",
+      "sha256": "dcbdff7d9f537299de6e89969aa082a4a41679715a92e434d822374393641117",
+      "old_sha256": "d01248dab639cf25e38c3706282ace178344e8dffdfa18170bde39cf82b367b8"
+    },
+    "src/futures_agent_os/reference_market_data/event_quote_retention.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/reference_market_data/event_quote_retention.py",
+      "sha256": "2b20ba1ba518b634476ef01399b4e42aea7756a16ece739e3561180b350ab421",
+      "old_sha256": "4493703c5daea2bab16e3e9134ecea88ef98e4b4dbf3a663cfd9f51f9658d6d7"
+    },
+    "src/futures_agent_os/reference_market_data/proposal_reference.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/reference_market_data/proposal_reference.py",
+      "sha256": "8cba9e18c7424ca194e975dc04d9d19faff9d2e403d9ae7955b27ff594e54f39",
+      "old_sha256": "01c6e772ece3b00429758a9a468346ec4aafca58d8f2f8142286052c6e21a55b"
+    },
+    "src/futures_agent_os/adapters/tqsdk_instrument_config.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/tqsdk_instrument_config.py",
+      "sha256": "ecdbcb163be57f7a48bb1156ff72b9412a41457ecf353d159675bfda7eedf572",
+      "old_sha256": null
+    },
+    "src/futures_agent_os/adapters/internal_deployment.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/internal_deployment.py",
+      "sha256": "7fb1cd755b111d9f145ff3e0cce4976c7141aa8c9541d286b284fff4a117e24b",
+      "old_sha256": "b4c376bbe03586cfde45c0906afa24db7d999283cb1662834c5914f1f953b192"
+    },
+    "src/futures_agent_os/adapters/tqsdk_readiness.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/tqsdk_readiness.py",
+      "sha256": "a1534124414d8fced2ee0267ef86ee52b1969c6a8a35b24df96b4424589b35aa",
+      "old_sha256": "d77a97a049332613ef98d41673c0224b5f2da8845c3bc41abbf9693be4538142"
+    },
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/pilot_startup_registry.py",
+      "sha256": "52969a9d5de6d1f79b02c827a5cbf90f563a2cdadd73d507c03551e164aa46b2",
+      "old_sha256": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7"
+    },
+    "src/futures_agent_os/adapters/pilot_current_q4.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/pilot_current_q4.py",
+      "sha256": "aa016f98cfaec662517c984a0bc12a1ea4c01e8a3472ed2fe65bc06659f7259d",
+      "old_sha256": "da83f861966c8078db89bfbccc20d8d9e71b41d7a74920d869773dd9cd0d7dee"
+    },
+    "src/futures_agent_os/adapters/main_market_ingress.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/main_market_ingress.py",
+      "sha256": "93d9ce2929bd84950d0915e6883df59f71218aa74ccf66442bba37bc165116ae",
+      "old_sha256": "426d70b5b67105552e1b0b404bddc5eb085c97350d606685a373fe86531f83d6"
+    },
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/tqsdk_ram_stream.py",
+      "sha256": "c8f263d3395a138e9757fd5fdcb8cf3bc722bf61219c5cb080e48540994499dc",
+      "old_sha256": "1f74186e156c3412ede097471913dfed17da6d1b6b285d69d1b74f85d83f1bc4"
+    },
+    "src/futures_agent_os/adapters/ram_research_pilot.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/ram_research_pilot.py",
+      "sha256": "4518ef10ec77f10e205559961fd7e2b10b9a888046a83824a4f7480d52803b21",
+      "old_sha256": "580078caa2c78ac7ad68c4708ac4520e74b9462c968388036808bb2a10c7c53f"
+    },
+    "src/futures_agent_os/adapters/arch008_current_context.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/arch008_current_context.py",
+      "sha256": "4e4d76d7723a19acae365157d91a0ea45ae6c3047cabd899e7de4f4fd76adf69",
+      "old_sha256": "75d067cee55cd4dffa94a2fdb1fd21809aba0b2b88f9ea514779d7f9d43b4a0b"
+    },
+    "src/futures_agent_os/adapters/tqsdk_research_bars.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/tqsdk_research_bars.py",
+      "sha256": "796c343a0ed520417e6cc6aaddfaed33a1a0b48b2c25084ed65c97de3914fece",
+      "old_sha256": "146198af1a20e5166fb1bef2ddd95f5419b8248ed11d6b4f88efc83c45da540a"
+    },
+    "src/futures_agent_os/adapters/live_pilot_simulation.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/live_pilot_simulation.py",
+      "sha256": "b2b93b238b3d9f425865a5964278035323a6574253b85ed04c03220c33426541",
+      "old_sha256": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec"
+    },
+    "src/futures_agent_os/adapters/tqsdk_research_bar_worker.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/tqsdk_research_bar_worker.py",
+      "sha256": "e95332bb45b0c5c79de6861d45d45d16d8290048e9abd219edcd9ce41d220260",
+      "old_sha256": null
+    },
+    "src/futures_agent_os/channel_gateway/operator_overview.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/channel_gateway/operator_overview.py",
+      "sha256": "9f08f5097cf273fb8710985f19dbe4a2ab5c4d22c24c3699f62833103a13cade",
+      "old_sha256": "e35ccec340f07a4340f7c1e15349f6457f40aaf777c57154089aea7eda852783"
+    },
+    "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/channel_gateway/lh_i_operator_overview.py",
+      "sha256": "94c957547cdd14ddb273394f870442e4af8ee16903c454ec568de92847e1f316",
+      "old_sha256": "8ff8680ffd77e9894e9c2174db6730eda377a67f944f87b2eed5085e61aafccf"
+    },
+    "src/futures_agent_os/research_experiment/current_ag_daily.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/research_experiment/current_ag_daily.py",
+      "sha256": "2f5e0f88af82dc40d8aa13faadd7d8f73b3aa694081d1ee64eec6306714958a8",
+      "old_sha256": "88af1af97659e111f872a1597c8a60c60ce67063270f388e6555f4510a5f9ff9"
+    },
+    "src/futures_agent_os/research_experiment/mvp_validation.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/research_experiment/mvp_validation.py",
+      "sha256": "77eeab3670d12b76213696bba4a5966c0dcad08918e982ed4568e8c189e44d8c",
+      "old_sha256": "2724628dc50f6cab73658d9c767f190f09f243bdf1001ebc619df1e9f4cff6ad"
+    },
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/agent_orchestration/research_proposals.py",
+      "sha256": "55fbf8da78c8ec1143bd417eb0456bc13a4892d63bf33bc230d49221f85e667f",
+      "old_sha256": "d1419c76b45270e9d331c5488d66e02aaaf768fba0691e205dc5b704de7da8af"
+    },
+    "src/futures_agent_os/agent_orchestration/research_refresh.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/agent_orchestration/research_refresh.py",
+      "sha256": "ca7e763679294ed5392a055e373fe87c94d8cc3e0b6a2cfe3fab527cd785d8b5",
+      "old_sha256": "20d7214459f5fe15ad3a8d8dcd12935e7372c3f64accb814cb025bb82ff6ea90"
+    },
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/agent_orchestration/research_model_view.py",
+      "sha256": "dc12d7ce2b755cb5dfdfdbd86a6baf925f3522c4b212e583094d8ac1697baf99",
+      "old_sha256": "2fabf60aa47b824b128897d70ea903a230c2b566641cec5af6e2f40197dae221"
+    },
+    "src/futures_agent_os/learning_review/legacy_pilot_reviews.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/learning_review/legacy_pilot_reviews.py",
+      "sha256": "cf24eabf27e121c709ccb01861e070efef58c30fd3c2e53bb2daf2b4cec34a3b",
+      "old_sha256": "2820cad99d79a0ca889f1877e5a7975467753f2fa2d6ca47004e35b98179e597"
+    },
+    "scripts/run_live_event_pilot.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/run_live_event_pilot.py",
+      "sha256": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+      "old_sha256": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2"
+    },
+    "scripts/prepare_arch008_research_calendar.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/prepare_arch008_research_calendar.py",
+      "sha256": "4efc56cbc34e149ae0a6404714d6fe74743313accf7aa188dc8a567f7566929f",
+      "old_sha256": "3a2f7bf33138424675c4e67969fcde1e3e0313a75cacd3591a13f8435313d519"
+    },
+    "scripts/review_live_event_pilot.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/review_live_event_pilot.py",
+      "sha256": "2809e75a3070de1b6735305da376d64e026b972eb00a02a455c693a700d43242",
+      "old_sha256": "ecc5ce02e3e0901be62cd8e0c5d8e02ea403296d22c03f8998485db42e3ac749"
+    },
+    "scripts/capture_tqsdk_research_bars.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/capture_tqsdk_research_bars.py",
+      "sha256": "32a2f79b78df541e4802849aa9326b048dcbe95b2a2cb9292fc84e3c09791c99",
+      "old_sha256": "fdd306ca2d3f52b4d0dffe83e7ee2b45ac48df7ad3434038435f1484483e59a6"
+    },
+    "scripts/current_arch008_backend.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/current_arch008_backend.py",
+      "sha256": "2361214db5f37e52d01098487ae9677a7936661fa134b41c7dfb3971e5f12f8d",
+      "old_sha256": "6263ae3b3ad3ac9c28b50eab0126e363821b59942dad3e43994342aca95ba338"
+    },
+    "scripts/review_ram_pilot.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/review_ram_pilot.py",
+      "sha256": "eef96c30fe82b0cea1695278b7c08f55f1e8024a51e5099a7c4074c5647e05bf",
+      "old_sha256": "fa628bb974dfc8b2f7eeb5df6ac98e4576ca69c886aecff2a0cb1ffb5c05cce8"
+    },
+    "scripts/run_tqsdk_research_bars.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/run_tqsdk_research_bars.py",
+      "sha256": "1b04aa0fec251965cfadd75dd592c91c9bb0b39bf5bacafc2714bdbabd4f86fe",
+      "old_sha256": null
+    },
+    "scripts/run_ram_research_pilot.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/run_ram_research_pilot.py",
+      "sha256": "9beace72c089151db88c9123c256c333189eec7bb75a5edc6d56741d615210cd",
+      "old_sha256": "0690e44384d361d5c53923e57acd2dd888216e1461df88e9ebdd41cc9e0ddb5c"
+    },
+    "scripts/arch007_installed_channel.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/arch007_installed_channel.py",
+      "sha256": "99088d4ff33601e858c7dbea052bb6a7f60fdbda8784ce87687e922ffbbfd78a",
+      "old_sha256": "c0edc4697599735c7216a0c8b78a2eefb8b7f2dda49fd9078e1e556476e745e0"
+    },
+    "scripts/probe_arch007_shadow_comparison.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/probe_arch007_shadow_comparison.py",
+      "sha256": "231f8850e06afb47ebad91475396cfee89edd2440db70424f1df2cca2ce67c6f",
+      "old_sha256": "c943a5c4ab8c524abfe38b362e223f73185ed38c7a0475e4d9eb1b510ea654bb"
+    },
+    "scripts/stage_arch008_current_research.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/stage_arch008_current_research.py",
+      "sha256": "8af2d6bf45378de501fc5a802d165adc8d8116ee158fa989a3bf88b4bc3653ae",
+      "old_sha256": "c9acbd7acd11bc3b3409e81aeb27655c723e6f3d350fc7084336b3fdd75404c6"
+    },
+    "scripts/prepare_arch008_current_proposal.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/scripts/prepare_arch008_current_proposal.py",
+      "sha256": "c381329d968fc275ccb20900d457b51032893df4361fa88ec99117bf2e2ddb0f",
+      "old_sha256": "3a8103fc3addeb58c9c84537bdb0f4f2fc85b28c43d05f9c6b87391f9486e490"
+    },
+    "migrations/versions/0038_arch_008_instrument_scope.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/migrations/versions/0038_arch_008_instrument_scope.py",
+      "sha256": "652c8486128749afd73a763cbec756f1924408e83e809f3d38973f5b65848d98",
+      "old_sha256": null
+    },
+    "tests/unit/test_lh_i_operator_overview.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/unit/test_lh_i_operator_overview.py",
+      "sha256": "28446c362f568f40a39477426709244d77ecac69a70ddcd5dad59729b1d72844",
+      "old_sha256": "7a6189c72d7bf73869dac5eddf1360db97a4ba181ad5e456b47d1282d24f3abe"
+    },
+    "tests/unit/test_arch008_operator_overview.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/unit/test_arch008_operator_overview.py",
+      "sha256": "1dabf4b5b648f4bd3d41099e2d4b10b22a6a5867ef89cb9279893a7a9e0b173d",
+      "old_sha256": "e99860d4ea807be0439a50228d078f09eaf00050a6a399064c5afd18fcaa5c40"
+    },
+    "tests/unit/test_lh_i_installed_channel.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/unit/test_lh_i_installed_channel.py",
+      "sha256": "4e83bab039fe8d490821866171a7c1afa94cc7b3a13ac257ba603fedf66050b2",
+      "old_sha256": "b5a80d053970c2006d8b032bb07966dc9ce2b69f834dc848928cb6f0b62a35bf"
+    },
+    "tests/contract/test_arch_008_current_daily.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_current_daily.py",
+      "sha256": "562ae6b9a4750a78116f492e87559722d0b204c01df979252bcb7efcf6a8d7ab",
+      "old_sha256": "d325a2e31ae24174456ab5d1ad14dabcfaea0d05336721379c9088a5db9c91a3"
+    },
+    "tests/contract/test_legacy_pilot_configured_scope.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_legacy_pilot_configured_scope.py",
+      "sha256": "4a098f315fa53c2c976289ee8fd65648e600aa31e403ec403f8cd5fd5fcc688d",
+      "old_sha256": null
+    },
+    "tests/contract/test_arch_008_daily_raw_inspection.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_daily_raw_inspection.py",
+      "sha256": "5fa45cc51e83892278f3ad17b6e62dcf1156437564b272d964d21f02d74b9709",
+      "old_sha256": "5213866f90f3f9161c47eead282a708bb7c727dfe5a5382c2fb9f3098ae82ae1"
+    },
+    "tests/contract/test_arch_008_research_proposals.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_research_proposals.py",
+      "sha256": "2bd6da2ba38029d59e48da06c2e908d4ce733b54a6cb9185b9d89ee66bf63a63",
+      "old_sha256": "33e8c57e762ead29b25325d538735747eed12e149ae10d49b257fa2fcb8b41f2"
+    },
+    "tests/contract/test_arch_008_research_model_view.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_research_model_view.py",
+      "sha256": "51493d8cfee4a00d6f0683972cc74e79adff64e7bb3b0ac59a5d89e28ad28930",
+      "old_sha256": "e1306c056d363f14fda03448a1badbec38183b656bbcfca124e3dc3d8f401898"
+    },
+    "tests/contract/test_arch_008_research_calendar.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_research_calendar.py",
+      "sha256": "e989d0a1318201b55f844419c3402d5ee9b2767f792273e5524461fa3a87c436",
+      "old_sha256": "210744eb7d80bf1049b5bbe0d8f7c5d6c7f507333d2a3c40b00d1c135cc1a228"
+    },
+    "tests/contract/test_arch_008_proposal_reference.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_proposal_reference.py",
+      "sha256": "a2d300e6721e3abaa7ac2973ab4be3030601f082a5a5a615b545ed39efd689f1",
+      "old_sha256": "0599dbf7cf8ca6aefc6d1dfa228d8fb719f909aa5cc4e83dd6971f8779f68080"
+    },
+    "tests/contract/test_arch_008_research_bars.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_research_bars.py",
+      "sha256": "61e3c584a7244977ec768f00e77ea944546ec297707a00bedd35a0a2bc5b4257",
+      "old_sha256": "5dbb17b24d1748ba5b40fb2b79aa3b0dcd50f088b514823a34018cda8381706d"
+    },
+    "tests/contract/test_tqsdk_research_bar_worker.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_tqsdk_research_bar_worker.py",
+      "sha256": "e02756e056aba273eb3c18837daefb628f85f3f945c228dd00eb7dbb8bc26d22",
+      "old_sha256": null
+    },
+    "tests/contract/test_local_008_tqsdk_readiness.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_local_008_tqsdk_readiness.py",
+      "sha256": "a902541bb9bab83b71e374ecb7b2898926dfde77da9f4a9ba9da755f766315e4",
+      "old_sha256": "baba6c4ed336a32bdaaa17054159eb25888d73c6894cc321e03677c18540d12d"
+    },
+    "tests/contract/test_arch_007_operational_wrappers.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_007_operational_wrappers.py",
+      "sha256": "aa4ae4c5e58d493f85eea434bc049b13b9dc5beff71e92857792dd2ebc7d1e77",
+      "old_sha256": "94dab97958b1b9b54eaf6de0173d01cb8096bf11baedbcc7fd38ea373fa4cbb0"
+    },
+    "tests/contract/test_pilot_current_q4.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_pilot_current_q4.py",
+      "sha256": "ef5e839779c8023fef919946691d6bd68e2c543ae6cf52252e153ffde3be7185",
+      "old_sha256": "6fb61aef2c92a14b5adf96b8d1c20832ce2c3dafce22b72107896e42da8686d9"
+    },
+    "tests/contract/test_maint003_ram_stream.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_maint003_ram_stream.py",
+      "sha256": "78b6f366c283a59a487d34c7b7cda0f5ded22932988711429f7ff9c5ba55d277",
+      "old_sha256": "af04cc675f3b6a0e327d0eaea695e26d2a586f9b28c2cfa1be5d3b8da6bcda53"
+    },
+    "tests/contract/test_arch008_pilot_startup_registry.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch008_pilot_startup_registry.py",
+      "sha256": "f3cdf4b02fb9af10a352948d6f4ef1868a17758ff74ee9d4a2de2efdebf08ffe",
+      "old_sha256": "18b612a57dd310dd96e909e2cbb6ffc9e4face14fd33f0bdd6940ed8eb40e105"
+    },
+    "tests/contract/test_arch_008_research_refresh.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch_008_research_refresh.py",
+      "sha256": "73204135a2e576d9e47828fb53fe8d0f6bf6d042256d56a98224d8b315c30fa2",
+      "old_sha256": "4410979ddced005a9bdbaf905f5a1586eebf9c6a11ec6ff5064b06ff3db70f71"
+    },
+    "tests/contract/test_event_quote_retention.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_event_quote_retention.py",
+      "sha256": "b58b9f41137b74a7fd741b0120cc4f0d5f2fb62075c54f602b94fcd0c931f04b",
+      "old_sha256": "19be2831aa15e3ed3bfa768065468eb8bece3a37fef95c139b9bac696c125ef0"
+    },
+    "tests/integration/test_arch_008_research_bars_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_arch_008_research_bars_postgresql.py",
+      "sha256": "e5b35f6d91f542f52a308ff3f3a8eb9cdea2a86e271c26fcdc21517c06c7a4ad",
+      "old_sha256": "522eebdcc7a2fbb405bc4480d34c14d400ec2ead2c6b49887da41db613146450"
+    },
+    "tests/integration/test_strategy_data_overview_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_strategy_data_overview_postgresql.py",
+      "sha256": "22b85918e649e84af22fee8baeb2970c372161182efd776825ca5e247a9cff78",
+      "old_sha256": "bb288f5dd8d58fb1b82c5f719700554d95e6b3780db3bf9ff6c61b4edf875162"
+    },
+    "tests/integration/test_maint003_live_bridge_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_maint003_live_bridge_postgresql.py",
+      "sha256": "15c844375a3aaa6240f7ae04d5cbaa1d50f994e15f3c93a0390faad7cb0f3e5e",
+      "old_sha256": "995030c6717268191e7f8e930c838cc521d8ae1729de5933aa8b194c756409d9"
+    },
+    "tests/integration/test_lh_i_overview_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_lh_i_overview_postgresql.py",
+      "sha256": "ff09914554211e5de275d5ca8f32a04ceb4b59e6fc3908baa73332135e7a8f94",
+      "old_sha256": "cf4976d7f60dbcbb9eb7cca479df0f394a12a950445c1851b9804c0ccb948a49"
+    },
+    "tests/integration/test_arch_008_generic_instrument_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_arch_008_generic_instrument_postgresql.py",
+      "sha256": "8866e0c03977c08459ed1d7df074137b3d76f57f5d57cc79b9f43dfe113f4174",
+      "old_sha256": null
+    },
+    "tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py",
+      "sha256": "fe7dd1e9326c9b30fe3619aa3aa5b1addb67e9a26781d446a900b92577756c90",
+      "old_sha256": "6dbd452cf9ae5a58ce33d77dc2e8ea13cf23220af62aeeac3b5e5885c34b229b"
+    },
+    "tests/integration/test_arch_008_current_learning_postgresql.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/integration/test_arch_008_current_learning_postgresql.py",
+      "sha256": "4e48ce5083f27c6d310a88e10a24cf3e17ff54b982c6e797bce3c3f3e3b45f42",
+      "old_sha256": "7a0cfe24b134e8bb7e1460dc724f986640df624105c8e96a7a591b4cf5efdd10"
+    },
+    ".runtime/maint004/experts.json": {
+      "source": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/baseline-experts.json",
+      "sha256": "156006844ac8a755c5706d9b1c33a2e3bf892c145345fb7c99e65584f0d2da40",
+      "old_sha256": "156006844ac8a755c5706d9b1c33a2e3bf892c145345fb7c99e65584f0d2da40"
+    },
+    ".runtime/maint004/full.json": {
+      "source": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/baseline-full.json",
+      "sha256": "6ef17f0abce1e02045bfed7eede91480a6b3cdd9a6c4415dfccca9e18c82209c",
+      "old_sha256": "6ef17f0abce1e02045bfed7eede91480a6b3cdd9a6c4415dfccca9e18c82209c"
+    },
+    ".runtime/arch008-research-inputs/provider-environment-v4/research-config.json": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-minute-bars/ag-refresh/research-config.json",
+      "sha256": "fc9e80b8a4e1a533b7124a6bb46c1fe4556897570a327836022073e234188a8a",
+      "old_sha256": "cdceb67deb4e67e455a655174cd204b514301a837418d6e9aeb274942f9db308"
+    }
+  },
+  "unchanged_files": {
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    ".runtime/maint003/grant.json": "0dc432f2076f0d8e973a0f86b078ca4ed9330a9836a7b9d4aad8c7b3f600029a",
+    ".runtime/arch007-installed-runtime.json": "cb38677e225f8f6429d5065bc43e59929f08fa4514eb26252dc32a853558d0c4",
+    ".runtime/arch007-calendar-pinned.json": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf"
+  },
+  "helper_hashes": {
+    "controller.py": "b147012774774b68246be2180bd0bd1782b7ae26076ef62a40ea75ddc9d4c411",
+    "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    "check_candidate.py": "a8ce344f9fa7ea3b408d6f25e2ba268ec8e34d452db5562e8f99801aa4eb1fe9",
+    "closed_session.py": "d333bd4c98289583dad074171109a976df8750bdc9e28d3acd7e7064129a7581"
+  },
+  "candidate_source_root": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src",
+  "qualified_ref": "qualification://arch008/existing-f43b-preserved",
+  "evidence_ref": "evidence://arch-008/2026-11-18/instrument-release",
+  "installed_tests": [
+    "tests/contract/test_tqsdk_research_bar_worker.py",
+    "tests/contract/test_arch008_pilot_startup_registry.py",
+    "tests/contract/test_pilot_current_q4.py",
+    "tests/contract/test_arch_008_proposal_reference.py"
+  ],
+  "resume": {
+    "phase_start": "2026-11-18T07:00:00+00:00",
+    "phase_end": "2026-11-18T12:55:00+00:00"
+  },
+  "closed_control": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/dated-session-match.json",
+    "sha256": "f8a0ce7fd0333b3a8b442c14a30e2ca5e74f1e734d5742ff1f9b57a334563212",
+    "expected_date": "2026-11-18"
+  },
+  "migration_revision": "0038_arch008_instrument_scope",
+  "migration_targets": [
+    {
+      "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+      "allowed_from": [
+        "0037_arch_008_contract_reference"
+      ]
+    },
+    {
+      "db_url": "postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp",
+      "allowed_from": [
+        "0036_arch_008_research_refresh"
+      ]
+    }
+  ],
+  "post_install_commands": [
+    [
+      "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+      "/Users/qiu/work/futures-agent-os/scripts/run_arch008_research_refresh.py",
+      "--config",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-config.json",
+      "--database-env-file",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/refresh-db.env"
+    ]
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_CANDIDATE_FOR_CONTROLLED_SAME_SCOPE_INSTALL_ONLY",
+  "reviewed_at": "2026-11-12T13:46:35.088510+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "source": {
+    "path": "src/futures_agent_os/adapters/tqsdk_session_status.py",
+    "before_sha256": "e873686fc36a480f4fa74fdd2bbc968046f7f9745d62f7ee3401557111a8c1f2",
+    "after_sha256": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "backup": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/tqsdk_session_status.before.py",
+    "reverse_patch": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/tqsdk_session_status.reverse.patch"
+  },
+  "new_test_sha256": "b5097cf618e6aa4ea4b3ce302a7e66f8bd1e9f04ef734070442aa87c56cbd552",
+  "independent_review": [
+    "Compared full before/after helper source diff. Event key/global scheduler unchanged. Stable identity includes exact contract/source/variety/target trading date/full provider period templates/attributed day periods/observed night and explicit dated source rows+source.",
+    "Quote changes and observation/fetch time are excluded only from source-period identity; actual quote SHA remains in per-observation source_revision and acquired_at is unchanged. Source calendar publication unavailable remains None.",
+    "Fresh observed open requirement, explicit next trading date/PIT check, no invented future night, ingress freshness and owner lateness remain unchanged.",
+    "Normalized day periods preserve same night identity across midnight; phase/slot/day changes remain distinct. Stable source_ref fixes real upstream calendar -> ingress -> durable trigger path."
+  ],
+  "independent_tests": {
+    "targeted": {
+      "files": [
+        "test_main_calendar_identity.py",
+        "test_tqsdk_session_status.py",
+        "test_maint004_main_ingress.py"
+      ],
+      "passed": 38,
+      "exit_code": 0
+    },
+    "ruff": "PASS",
+    "mypy": "PASS one source",
+    "implementation_full_junit_independently_read": {
+      "tests": 1743,
+      "passed": 1741,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "qualification": {
+    "required_new_model_calls": false,
+    "required_new_economic_bundle": false,
+    "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "basis": "All qualified registry/policy file hashes independently unchanged from prior recomputed exact runtime identity; no profile/prompt/schema/tool/budget/policy changed. Executable source hash is a separate release boundary and must be recorded."
+  },
+  "deployment_conditions": [
+    "ROOT canonical flat zero working orders and pause/unload/install/start/current-source/readback/guardedresume chain. Record old/new process and source release hash; no exposure or scope changes.",
+    "New observer segment at exact source boundary; no unlabelled blending with prior repeated-key failures or maintenance-derived recovery analyses.",
+    "Postfix verify ordinary SCHEDULE/MARKET mature current-source runs and one-run-per-slot behavior; retain no-LLM short-circuit diagnostics, quote/calendar content changes and active-source health.",
+    "Preserve 21:40 SCHEDULE synthesis TransportClosedError separately from calendar defect. Later natural success proves recovery only; do not claim provider root cause fixed or widen budget."
+  ],
+  "field_acceptance": "PENDING_POST_INSTALL_ORDINARY_NATURAL_RUNS",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "production_actions_by_reviewer": false
+}

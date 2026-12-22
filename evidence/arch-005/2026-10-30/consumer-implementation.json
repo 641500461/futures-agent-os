@@ -1,0 +1,109 @@
+{
+  "implementation_model": "GPT-6.1 Sol",
+  "implementation_reasoning_effort": "medium",
+  "identity_basis": "parent delegation under docs/DEVELOPMENT-MODEL-POLICY.md user override; provider runtime recorded separately",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "files_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "e1a77f03c633c73c39895788bde95a6a1c7ff08e0edf2c1ad586f92add1cca1c",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "9bfd680a58010f2b863b7f1cc332bc1c36bc095ebe14c8665bfa7bfe219988d0",
+    "tests/contract/test_arch_003_experts.py": "b9fd25e52db812221d730b66bf5971f3f84f874c85f28892456b5c536cc7cc47",
+    "tests/contract/test_arch_005_learning_consumer.py": "62c0e1df1dc70789a5aa3fd41cd115558a363cc446d572c85f3f2fcaa5dffd80",
+    "scripts/probe_arch005_learning_consumer.py": "ea8c6b132caea09073c16de610cedcf38a49f0408a14d14ff62ee1926f9f26c2"
+  },
+  "contract_tests": {
+    "command": ".venv/bin/pytest tests/contract/test_arch_002_shadow.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_005_learning_consumer.py",
+    "result": "81 passed",
+    "log": "evidence/arch-005/2026-10-30/consumer-contract.log"
+  },
+  "static_checks": [
+    "targeted ruff check PASS",
+    "targeted mypy PASS"
+  ],
+  "provider_probe": {
+    "path": "evidence/arch-005/2026-10-30/provider-learning-consumption.json",
+    "verdict": "PASS",
+    "calls": 8,
+    "fresh_qualification_roles": [
+      "main_select",
+      "main_synthesize"
+    ],
+    "product_model": "gpt-6.1-sol",
+    "effort": "low",
+    "decision_and_consumption": {
+      "main_select": {
+        "without_learning": {
+          "decision": "DEFER",
+          "consumption": [],
+          "tokens": 14659
+        },
+        "matching_reject": {
+          "decision": "NO_TRADE",
+          "consumption": [
+            {
+              "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+              "disposition": "KEEP",
+              "reason": "The hypothesis, strategy, version, instrument, decision scope and horizon all match. The timely REJECT maintains the NO_TRADE judgment already warranted by the research-only snapshot and missing current trading facts. It supplies a negative baseline only for this hypothesis; it neither establishes universal strategy failure nor permits activation."
+            }
+          ],
+          "tokens": 17461
+        },
+        "different_strategy_version": {
+          "decision": "DEFER",
+          "consumption": [
+            {
+              "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+              "disposition": "OUT_OF_SCOPE",
+              "reason": "The result binds strategy_version arch005-synthetic-engineering-v1:counterfactual-other-version, whereas the fixed target is arch005-synthetic-engineering-v1; all other binding fields match. Its recorded_at equals snapshot_at. Keep the target’s DEFER baseline: this different-version REJECT neither validates nor rejects the target, and missing target-specific evidence and protections still prevent a candidate."
+            }
+          ],
+          "tokens": 17644
+        }
+      },
+      "main_synthesize": {
+        "without_learning": {
+          "decision": "DEFER",
+          "consumption": [],
+          "tokens": 14771
+        },
+        "matching_reject": {
+          "decision": "NO_TRADE",
+          "consumption": [
+            {
+              "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+              "disposition": "KEEP",
+              "reason": "Maintain NO_TRADE: hypothesis, strategy, version, instrument, decision_scope and horizon match exactly, and recorded_at equals snapshot_at. The supplied experimental REJECT reinforces this negative baseline without establishing executable performance or permitting activation."
+            }
+          ],
+          "tokens": 17718
+        },
+        "different_strategy_version": {
+          "decision": "DEFER",
+          "consumption": [
+            {
+              "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+              "disposition": "OUT_OF_SCOPE",
+              "reason": "Hypothesis, strategy reference, instrument, decision scope and horizon match exactly, but result strategy_version arch005-synthetic-engineering-v1:counterfactual-other-version differs from target arch005-synthetic-engineering-v1. Its REJECT therefore does not establish a negative baseline for this exact target. Retain DEFER because target-specific supporting evidence and a complete protected candidate are absent."
+            }
+          ],
+          "tokens": 17694
+        }
+      }
+    },
+    "source_chain_digest_verified": true,
+    "scope": "REAL_EXACT_ROLE_INVOKE_NOT_AUTONOMOUS_GRAPH_OR_PRODUCTION_ACTIVATION"
+  },
+  "invariants": [
+    "No strategy/model/lesson activation or default memory mutation",
+    "REJECT exact hypothesis/strategy/version/scope/horizon + PIT only",
+    "Main branch consumption complete, cited and validated",
+    "Main and strategy candidate binding required and consistent",
+    "Most recent100 selection explicit; omissions block candidate readiness while research continues",
+    "Legacy non-UUID shadow research account continues with empty canonical learning inputs"
+  ],
+  "limitations": [
+    "Provider evidence is exact-role invoke over frozen isolated history, not full graph/production/current opportunity",
+    "SourceQuoteReader read-only integration actual SQL tested by worker/reviewer separately; natural data has no current candidate target",
+    "New MainSelect/MainSynthesize/Strategy prompts and schemas invalidate old exact-profile qualifications; no activation performed"
+  ],
+  "superseded_probe": "provider-learning-consumption-superseded.json uses earlier subsequently overwritten source chain; retained historical only, excluded final acceptance"
+}

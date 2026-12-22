@@ -1,0 +1,49 @@
+{
+  "status": "DEPLOYED_AND_CANONICALLY_RESUMED_PENDING_NATURAL_OPENING",
+  "scope": "main-lh-i-simulation",
+  "instruments": ["DCE.LH2701", "DCE.I2701"],
+  "generation": 25,
+  "binding_version": 13,
+  "first_calendar_slot_delay_seconds": 90,
+  "other_calendar_slots_in_phase_interval_seconds": 600,
+  "old_pid": 48069,
+  "new_pid": 12385,
+  "new_pid_launch_count": 1,
+  "source_install_verified": 3,
+  "installed_contract_tests_passed": 71,
+  "existing_qualification_receipts_replayed_unchanged": 14,
+  "first_startup_wait_refusal": "NEW_MAIN_STARTUP_TIMEOUT_KEEP_FENCE",
+  "same_process_recovery": {
+    "canonical_resume_completed_at_local": "2026-12-01T20:36:02.424003+08:00",
+    "transaction_commit_observed_at_local": "2026-12-01T20:36:02.464788+08:00",
+    "paused": false,
+    "fenced": false,
+    "process_restarts_after_initial_cutover": 0,
+    "isolated_cases_passed": 11,
+    "independent_isolated_cases_passed": 13,
+    "independent_recovery_review_sha256": "6f065354be543ce150acd3294cd8c418e7366c4b6afbddd649003a19d9d85564"
+  },
+  "readback_local": "2026-12-01T20:36:13.450028+08:00",
+  "both_schedulers_healthy": true,
+  "unchanged_economic_fingerprints": 5,
+  "quote_service_status": "RECOVERING",
+  "execution_readiness": "NOT_CERTIFIED",
+  "last_qualified_quote_local": "2026-12-01T14:59:59.981455+08:00",
+  "post_resume_natural_runs_at_closed_readback": 0,
+  "post_resume_simulated_orders_at_closed_readback": 0,
+  "post_resume_simulated_fills_at_closed_readback": 0,
+  "next_opening_earliest_schedule_dispatch_local": {
+    "DCE.I2701": "2026-12-01T21:01:30+08:00",
+    "DCE.LH2701": "2026-12-02T09:01:30+08:00"
+  },
+  "model_profile": "gpt-6.2-sol",
+  "model_reasoning_effort": "low",
+  "real_routing_enabled": false,
+  "closed_control_resume_proof_source_generation": 21,
+  "local_evidence": {
+    "initial_release_log": ".runtime/main-opening-warmup-20261201/release-source/controller.log",
+    "recovery_log": ".runtime/main-opening-warmup-20261201/release-source/recovery-execution/execution.jsonl",
+    "read_only_after_state": ".runtime/main-opening-warmup-20261201/root-postverify.json",
+    "natural_initial_readback": ".runtime/main-opening-warmup-20261201/natural-initial-readback.json"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "task": "GROK-006",
+  "slice": "Continuous AG2612 one-lot local simulation OPEN authorization",
+  "status": "REVIEWED_TESTED_AND_DEPLOYED",
+  "recorded_at": "2026-10-10T04:34:44+08:00",
+  "user_authorization": "User removed the artificial per-trading-day OPEN restriction and authorized continuous AG2612 one-lot local simulation training until operator pause or later explicit revocation. Preserve deterministic market, account, risk, fill, delivery and close-protection gates.",
+  "executor": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "identity": "/root/oct12_rules",
+    "actual_model_self_report": "NOT_EXPOSED"
+  },
+  "reviewer": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "high",
+    "identity": "/root/oct12_review",
+    "actual_model_self_report": "NOT_EXPOSED",
+    "final_verdict": "ACCEPT",
+    "reviewed_at": "2026-10-12T09:24:23+08:00"
+  },
+  "candidate": "evidence/grok-006/candidates/shfe-ag-au-2612-continuous-training-v7.json",
+  "candidate_sha256_prefix_8": "94401cfc",
+  "manifest": "evidence/grok-006/candidates/shfe-ag-au-2612-continuous-training-manifest-v7.json",
+  "superseded_unpublished_draft": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-12-open-overlay-and-13-close-v7.json",
+  "installed_v6_sha256_prefix_8": "9d15fa25",
+  "immutable_oct12_anchors": {
+    "ag_economic_sha256_prefix_8": "1ac38f08",
+    "au_economic_sha256_prefix_8": "ec50d77e",
+    "policy_sha256_prefix_8": "afbb1d38",
+    "method": "The candidate retains the original v6 economic and policy JSON objects exactly. A disposable database first persists the CLOSE-only Oct12 Q4 fact; later grant-bearing Q4, fill, restart and protective CLOSE leave the fact and historical derived rule ID unchanged. Production facts were read only."
+  },
+  "mechanism": {
+    "grant": "Exact SHFE.AG2612 local-simulation-only grant version 1, acquired_at 2026-10-09T20:30:02Z after the user's revised authorization; no trading-date matching or arbitrary expiry. One lot per proposal and one concurrent lot. AU has no grant. Existing operator pause blocks acceptance immediately and cancels unfilled OPEN on the next qualified Q4; resume restores the unchanged grant. Future explicit revocation would require a separately reviewed release retaining immutable historical authority; no new revocation command is added here.",
+    "snapshot": "Fresh Q4 and dated economics/policy are still required. The grant digest participates in a distinct derived rule ID and snapshot hash only for dates where OPEN remains legally/economically permissible; the immutable daily-limit fact remains bound to original economic and policy hashes and old derived rule ID.",
+    "owner": "New admission checks the locked control row for pause after idempotent previous-request lookup; an old request replays its original result, a changed digest still conflicts, and a new TRADE request is blocked during pause. Grant is validated at snapshot and actual owner time; pending entry fill checks pause under the same lock. Protective CLOSE remains available after pause or grant loss. If no new qualified Q4 arrives after pause, pending OPEN stays WORKING until the next Q4, while new acceptance and fill remain blocked.",
+    "future_coverage": "Oct13-Dec15 AG/AU CLOSE-only version 8 economics reuse old numerical values explicitly as local training assumptions. Version 4 policy permits exact-contract Tq quote daily-limit source but stores no future numeric bounds; every day requires its own fresh Q4. Local weekday rolling calendar covers the upcoming window. Existing Dec1 new-open/close-only cutoff and Dec15 last-trading boundary keep derived OPEN false even with the continuous grant."
+  },
+  "reported_validation": {
+    "candidate_contract": "6/6 tests/contract/test_grok_006_oct12_open_overlay_candidate.py, including Oct12 anchor, continuous future coverage, AG/AU projection, PIT and Dec1 delivery cutoff",
+    "isolated_integration": "11/11 tests/integration/test_grok_006_daily_limits_postgresql.py on disposable fao_grok006_dynamic_test_oct12_rules_20261010 after pause-replay fix; existing fact to grant to fill and recovery, paused direct acceptance, same-key replay and different-digest conflict, pending OPEN cancellation on next Q4, and old-lot protective CLOSE",
+    "ruff_and_mypy": "PASS; mypy checked 200 source files",
+    "final_make_check": "PASS: uv lock, ruff format/check, mypy 200 source files, secret scan, schema 2, unit 1, property 20, contract 1160 and health ok",
+    "independent_final_review": "ACCEPT for the offline continuous-authorization candidate only. The reviewer independently verified unchanged v6 economic/policy JSON objects and candidate SHA 94401cfc matching its manifest; no date or expiry on the exact AG2612 one-lot grant; AU per-symbol projection; fresh daily Q4 limit and next-session coverage gates; Dec1 delivery prohibition; unchanged Oct12 durable anchor and historical derived rule; paused new-owner rejection, same-request replay and changed-digest conflict, pending OPEN cancellation on the next Q4, and existing-lot protective CLOSE. An independent fresh database fao_grok006_dynamic_test_continuous_review_20261010 passed 29/29 relevant contract/integration tests and was dropped. After the pause-replay fix, another fresh database fao_grok006_dynamic_test_idempotent_review_20261012 passed 2/2 targeted integration tests and was dropped. Executor's final post-fix make check passed 1160 contract plus all required gates. No production deployment or live Bot/open/fill/review acceptance is included."
+  },
+  "boundary": "Research and local simulation only; real order routing remains disabled. A grant cannot bypass fresh Q4, current exact-contract numerical bounds, delivery restrictions, last trading date, account/risk limits or next-session CLOSE coverage.",
+  "deployment": "Controlled pause/stop/atomic rule install/start/fresh Q4 verification/resume completed 2026-10-12 09:27 CST; see p5-continuous-ag-training-activation-2026-10-12.json.",
+  "task_status": "GROK-006 IN_PROGRESS; real Bot OPEN, fill, protective CLOSE, review and experiment Acceptance remain unproven."
+}

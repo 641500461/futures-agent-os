@@ -1,0 +1,24 @@
+{
+  "task": "MAINT-003",
+  "status": "OPERATOR_LOCAL_USE_AUTHORIZATION",
+  "scope": {
+    "source_ref": "tqsdk:quote:v1",
+    "varieties": [
+      "DCE.LH",
+      "DCE.I"
+    ],
+    "allowed_uses": [
+      "RESEARCH",
+      "SIMULATION_DECISION",
+      "SIMULATION_EXECUTION",
+      "LOCAL_RAW_RETENTION"
+    ],
+    "environment": "LOCAL_ONLY",
+    "redistribution_allowed": false
+  },
+  "operator_instruction": "那就按这个方案改吧，平时实时看盘，只有重点判断和模拟交易才把相关行情留下来。先用猪肉和铁矿石跑通，确认复盘时能查清楚当时为什么做、为什么没做。",
+  "operator_instruction_sha256": "4eda122ef4e4bc80b0e7181f6a683cd68de8daca58f2462150698cc69bbdb1a9",
+  "retention": "important decisions and simulation events only",
+  "limits": "isolated pilot only; no production account or vendor entitlement claim",
+  "recorded_at": "2026-11-11T01:41:09.486058+00:00"
+}

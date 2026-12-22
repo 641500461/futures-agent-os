@@ -1,0 +1,1417 @@
+{
+  "task": "ARCH-008",
+  "status": "READ_ONLY_DIAGNOSIS_COMPLETE_NO_REPAIR",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "meta": {
+    "cutoff": "2026-11-18 09:58:30.031238+08:00",
+    "read_only": "on"
+  },
+  "window": {
+    "start": "2026-11-18T09:00:00+08:00",
+    "end": "2026-11-18T10:00:00+08:00"
+  },
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+      "generation": 7,
+      "state": "ACTIVE"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false
+    }
+  ],
+  "historical_account_economics": [
+    {
+      "kind": "orders",
+      "n": 12,
+      "latest_at": "2026-11-11 13:37:04.668051+08:00"
+    },
+    {
+      "kind": "fills",
+      "n": 12,
+      "latest_at": "2026-11-11 21:16:48.416344+08:00"
+    },
+    {
+      "kind": "lots",
+      "n": 0,
+      "latest_at": null
+    }
+  ],
+  "call_counts": [
+    {
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "count": 12
+    },
+    {
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "count": 5
+    },
+    {
+      "role": "main_synthesize",
+      "status": "DEFERRED",
+      "failure_code": "LocalProviderDeadlineExceeded",
+      "count": 1
+    },
+    {
+      "role": "main_synthesize",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "count": 6
+    },
+    {
+      "role": "strategy",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "count": 12
+    }
+  ],
+  "synthesis": [
+    {
+      "run_id": "30e9dca5-af74-5470-936f-efb6135106e4",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:01:21.412282+08:00",
+      "content_sha256": "dce9bdf101e56b2316c00cbcdf3a1960470bf8fe0290d215db89b06286c42a31",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-18T01:00:51.982665+00:00",
+      "finished_at": "2026-11-18T01:01:21.403022+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 68
+      },
+      "timeout_provenance": null,
+      "input_bytes": 64894,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "proposal_reference_inputs",
+          9115
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "research_quote_window",
+          1388
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          541
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 28566,
+          "totalTokens": 29493,
+          "outputTokens": 927,
+          "cachedInputTokens": 3840,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 29361,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "errors": []
+      }
+    },
+    {
+      "run_id": "0df86bba-c2fa-53e6-bb61-99b2f2416d4a",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:01:18.217348+08:00",
+      "content_sha256": "77bc24904780cbb7b22a9ae30d04f3bec1d811dae01d95e68db8c33221b398b2",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-18T01:00:52.898227+00:00",
+      "finished_at": "2026-11-18T01:01:18.189561+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 68
+      },
+      "timeout_provenance": null,
+      "input_bytes": 64556,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "proposal_reference_inputs",
+          9142
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "research_quote_window",
+          796
+        ],
+        [
+          "quote_records",
+          541
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 28507,
+          "totalTokens": 29489,
+          "outputTokens": 982,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 25227,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "errors": []
+      }
+    },
+    {
+      "run_id": "a05cd17b-a37f-50cd-876b-e2d9f69f73a8",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:11:18.187655+08:00",
+      "content_sha256": "aa6cdb54dac192965f8954ed66d65a400666757f9e1893748d27a6ce77a6dd0f",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-18T01:10:53.786240+00:00",
+      "finished_at": "2026-11-18T01:11:18.165446+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 69
+      },
+      "timeout_provenance": null,
+      "input_bytes": 67174,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "proposal_reference_inputs",
+          9144
+        ],
+        [
+          "research_quote_window",
+          3540
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 29695,
+          "totalTokens": 30623,
+          "outputTokens": 928,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 24303,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "errors": []
+      }
+    },
+    {
+      "run_id": "b1507c21-313b-5316-b423-374cfd78a54f",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:16:27.686137+08:00",
+      "content_sha256": "fe644f211cb58efecec7032a6301ee3bb62278264d88a229847f8147c935e578",
+      "status": "DEFERRED",
+      "failure_code": "LocalProviderDeadlineExceeded",
+      "started_at": "2026-11-18T01:15:13.451654+00:00",
+      "finished_at": "2026-11-18T01:16:27.677318+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 72
+      },
+      "timeout_provenance": {
+        "origin": "LOCAL_TRANSPORT_TIMER",
+        "wait_stage": "turn_notification",
+        "original_error_type": "TransportClosedError"
+      },
+      "input_bytes": 67605,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "proposal_reference_inputs",
+          9119
+        ],
+        [
+          "research_quote_window",
+          4076
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          543
+        ]
+      ]
+    },
+    {
+      "run_id": "84c34ead-4c07-5e5f-939c-59127f5dfe90",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:21:21.469756+08:00",
+      "content_sha256": "8958ac970f823c59e97e8e2b3febca1e2efd6e50caee17f1e26c227387e87e23",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-18T01:20:57.988280+00:00",
+      "finished_at": "2026-11-18T01:21:21.457245+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 62
+      },
+      "timeout_provenance": null,
+      "input_bytes": 68967,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "proposal_reference_inputs",
+          9117
+        ],
+        [
+          "research_quote_window",
+          5147
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 30295,
+          "totalTokens": 31208,
+          "outputTokens": 913,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 23394,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "errors": []
+      }
+    },
+    {
+      "run_id": "2d26e405-7705-5b91-b3a5-28456bdff3fe",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:22:24.259393+08:00",
+      "content_sha256": "2cf9737afb206dbf3188e8be3fcf0b8b3374f9ea4e35ada538c57ccfcfd8cb8f",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-18T01:22:00.458528+00:00",
+      "finished_at": "2026-11-18T01:22:24.253774+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 72
+      },
+      "timeout_provenance": null,
+      "input_bytes": 68517,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "proposal_reference_inputs",
+          9144
+        ],
+        [
+          "research_quote_window",
+          5146
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 30384,
+          "totalTokens": 31369,
+          "outputTokens": 985,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 23727,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "errors": []
+      }
+    },
+    {
+      "run_id": "86877bf0-37bb-598a-82c3-d9b7e2b4b793",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:31:20.382453+08:00",
+      "content_sha256": "6da548611804fb7db249c41a7b97643453a50e5d34126262aba497228ba69534",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:30:52.158744+00:00",
+      "finished_at": "2026-11-18T01:31:20.371459+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 65
+      },
+      "timeout_provenance": null,
+      "input_bytes": 73020,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "research_quote_window",
+          9433
+        ],
+        [
+          "proposal_reference_inputs",
+          9117
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 32063,
+          "totalTokens": 33065,
+          "outputTokens": 1002,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 28144,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "692512c1-f513-5a08-93e7-b9cca9e85eec",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:31:41.720486+08:00",
+      "content_sha256": "36f81b59cd0a817e0d00e3028866a0ac2a33203694d460b6975cbf2139e6366f",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:31:15.651663+00:00",
+      "finished_at": "2026-11-18T01:31:41.712007+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 63
+      },
+      "timeout_provenance": null,
+      "input_bytes": 71453,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "proposal_reference_inputs",
+          9144
+        ],
+        [
+          "research_quote_window",
+          7824
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 31612,
+          "totalTokens": 32560,
+          "outputTokens": 948,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 25996,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "a87603ca-817c-59cf-9406-eec1add59dca",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:41:21.467637+08:00",
+      "content_sha256": "ebe21273bb2cd4a9e2c0c6f850758ef93c78f173fe703cd9b41c72758afed1e7",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:40:54.703871+00:00",
+      "finished_at": "2026-11-18T01:41:21.459004+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 64
+      },
+      "timeout_provenance": null,
+      "input_bytes": 72944,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "research_quote_window",
+          9439
+        ],
+        [
+          "proposal_reference_inputs",
+          9144
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 32282,
+          "totalTokens": 33357,
+          "outputTokens": 1075,
+          "cachedInputTokens": 3840,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 26687,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "e09bd054-b20e-53ec-9fa7-22a071034c59",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:41:31.602554+08:00",
+      "content_sha256": "56676594fb37f90ccf260f9a26b0bb174a194de0f52593a818eda4380d9126b1",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:41:04.486213+00:00",
+      "finished_at": "2026-11-18T01:41:31.593666+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 55
+      },
+      "timeout_provenance": null,
+      "input_bytes": 73265,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "research_quote_window",
+          9434
+        ],
+        [
+          "proposal_reference_inputs",
+          9117
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 32165,
+          "totalTokens": 33228,
+          "outputTokens": 1063,
+          "cachedInputTokens": 6016,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 27036,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "218f6663-8280-527b-b3db-28faed36e151",
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:51:11.637926+08:00",
+      "content_sha256": "4b350d1a73a54c74caf0075207e043853a536bffd612e660783611ad2827c879",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:50:47.012521+00:00",
+      "finished_at": "2026-11-18T01:51:11.627189+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 71
+      },
+      "timeout_provenance": null,
+      "input_bytes": 70473,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39542
+        ],
+        [
+          "proposal_reference_inputs",
+          9119
+        ],
+        [
+          "research_quote_window",
+          7287
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          543
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 31102,
+          "totalTokens": 32104,
+          "outputTokens": 1002,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 24465,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "c851f6ed-6f01-5921-baa4-0901af68a29e",
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-18 09:51:24.380899+08:00",
+      "content_sha256": "c117b3cb2f323d5774a7fbff21184265e4a85f8a340a6e6000a8fe84665b875e",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-11-18T01:50:59.311690+00:00",
+      "finished_at": "2026-11-18T01:51:24.375907+00:00",
+      "budget": {
+        "tools": 0,
+        "tokens": 32000,
+        "wall_seconds": 59
+      },
+      "timeout_provenance": null,
+      "input_bytes": 73274,
+      "snapshot_field_bytes": [
+        [
+          "trade_review_inputs",
+          39503
+        ],
+        [
+          "research_quote_window",
+          9433
+        ],
+        [
+          "proposal_reference_inputs",
+          9144
+        ],
+        [
+          "risk_facts",
+          2916
+        ],
+        [
+          "portfolio_facts",
+          942
+        ],
+        [
+          "quote_records",
+          542
+        ]
+      ],
+      "receipt": {
+        "status": "completed",
+        "usage": {
+          "inputTokens": 32350,
+          "totalTokens": 33389,
+          "outputTokens": 1039,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "latencyMs": 25028,
+        "timed_out": false,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "low"
+      },
+      "offline_saved_receipt_replay": {
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "errors": [
+          {
+            "function": "invoke",
+            "line": 551,
+            "error": "invalid token receipt or budget exceeded"
+          }
+        ]
+      }
+    }
+  ],
+  "strategies": [
+    {
+      "run_id": "30e9dca5-af74-5470-936f-efb6135106e4",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:00:50.760199+08:00",
+      "content_sha256": "7be3f89489bf28dc228a71062984eb4aadb07130335df81905b268e29ed8f8de",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: required quote data are insufficient under the selected contract. No protected strategy proposal is supported.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "0df86bba-c2fa-53e6-bb61-99b2f2416d4a",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:00:51.586506+08:00",
+      "content_sha256": "17051a88498dfd5993a856a39cd4cf95b8fcdbb882db83fb6657e53175e22a8d",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the exact registered binding is data-blocked. No protected StrategyCandidate can be supported from the supplied observation.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "a05cd17b-a37f-50cd-876b-e2d9f69f73a8",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:10:52.875558+08:00",
+      "content_sha256": "5d33ef6b6ec86a0950cb9ada5843893d3b27a45c4b92fc40ee4a6a48ce41e0e8",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "Defer: the exact selected strategy contract is blocked by insufficient quotes. No protected StrategyCandidate is supported.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "b1507c21-313b-5316-b423-374cfd78a54f",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:15:11.379549+08:00",
+      "content_sha256": "1174d34cfee5fd5299321940f348443c295a5ee28fa23e806c7b2eec9ebe6461",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the bound deterministic data assessment blocks proposal generation because required quote data is insufficient.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "84c34ead-4c07-5e5f-939c-59127f5dfe90",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:20:56.900445+08:00",
+      "content_sha256": "457f226c3cc51d3d37b66c2e35a0800647fc15c7059e7a95c12ab8427bd39a48",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE: data eligibility is satisfied, but directional continuation, a cost-aware exit objective and evidence-supported protection levels are insufficient for a complete protected proposal.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "2d26e405-7705-5b91-b3a5-28456bdff3fe",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:21:59.258349+08:00",
+      "content_sha256": "cb94dd528819f34cef75fb51ba57ccef37362a6c53b2e3d6036831ea12b73f8b",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the selected contract is BLOCKED by NEED_MORE_DATA:quotes. Defer without inventing protection parameters.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "86877bf0-37bb-598a-82c3-d9b7e2b4b793",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:30:50.316136+08:00",
+      "content_sha256": "25497d8fde4f9056cb4254b7743d533c2a32272a8f54f28beedb5b41d71f2b18",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "No supported protected proposal: current quotes do not establish a directional opportunity with justified exits after costs. Data eligibility is satisfied; absent downstream reviews are not the reason for withholding a proposal.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "692512c1-f513-5a08-93e7-b9cca9e85eec",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:31:14.633939+08:00",
+      "content_sha256": "71ea0acd4221f30212bf33036b01d9779740d0cc97d2104e5363088c21dadebb",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "No supported protected proposal: the observed recovery does not establish an entry advantage, achievable cost-adjusted exit, or defensible structural stop.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "a87603ca-817c-59cf-9406-eec1add59dca",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:40:53.754716+08:00",
+      "content_sha256": "01e3880c73e5149db8ee5a6615f17dad9be7150f52fafd9738ef0c86ae8fb967",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE: data eligibility is satisfied, but the supplied observations do not sufficiently support a directional, cost-aware entry/exit thesis and evidence-based protection.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "e09bd054-b20e-53ec-9fa7-22a071034c59",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:41:03.557729+08:00",
+      "content_sha256": "ca82905ef0b7e504394399bcda0835fad711dac2a854b5115f06cd02d21d7ed5",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the registered data contract is satisfied, but the supplied quotes do not support a complete directional, cost-aware protected strategy proposal.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "218f6663-8280-527b-b3db-28faed36e151",
+      "instrument": "DCE.I2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:50:46.021801+08:00",
+      "content_sha256": "7d7b8a88f3455223265605e4d2cca1975cdc19c58b1734fc6013759d648d200a",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the exact registered binding is data-blocked by NEED_MORE_DATA:quotes. Existing quotes and cost references do not override that assessment.",
+      "data_assessment": {
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "BLOCKED",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.I2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "run_id": "c851f6ed-6f01-5921-baa4-0901af68a29e",
+      "instrument": "DCE.LH2701",
+      "task_key": "strategy",
+      "recorded_at": "2026-11-18 09:50:58.284220+08:00",
+      "content_sha256": "4afe57af6a5129a0564c24728b77e31d98c0428c08900ae5b7a33b1b94d1fa53",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "Data are eligible, but conflicting directional observations and weak cost-aware retest economics do not support a complete protected proposal.",
+      "data_assessment": {
+        "gaps": [],
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "status": "DATA_SUFFICIENT",
+        "binding": {
+          "scope": {
+            "instrument": "DCE.LH2701",
+            "decision_scope": "main-lh-i-simulation"
+          },
+          "horizon": "intraday",
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+        "version": "arch008-strategy-data/1",
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION"
+      },
+      "reference_status": "AVAILABLE_REFERENCE",
+      "governed_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "vendor_cost_status": "AVAILABLE_REFERENCE_ESTIMATE",
+      "protection_capabilities_present": true,
+      "slippage": {
+        "cny": null,
+        "status": "UNKNOWN"
+      }
+    }
+  ],
+  "validator": {
+    "path": "/Users/qiu/work/futures-agent-os/src/futures_agent_os/agent_orchestration/arch_experts.py",
+    "sha256": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2"
+  },
+  "findings": [
+    "09:16 I synthesis hit a local transport timer while waiting for turn notification; no completed receipt. Provider-side root cause is not observed.",
+    "09:30,09:40,09:50 both synthesis calls have completed provider receipts but exceed the governed 32000 total-token cap. Saved receipts reproduce ValueError at the token validator.",
+    "The largest current model-view field is historical trade_review_inputs, followed by quote window and proposal reference. Byte sizes are not exact per-field token counts.",
+    "The existing model-view compaction handles native research fields; these quote-only snapshots retain historical trade review envelopes.",
+    "Actual natural Strategy calls contain persisted references, governed costs and protection capability facts. Missing supported direction or stop/exit intent is distinct from missing parameter delivery.",
+    "Subsequent selection/Strategy completion does not prove synthesis recovery. No forced candidate, relaxed budget, live model request, service/control mutation or external message was performed."
+  ],
+  "next_repair": "Compact repeated model input with full source references and required review facts preserved; reserve output room under the existing token cap and classify budget failures precisely. Validate saved receipt replays and governed qualification/release before deployment.",
+  "execution": {
+    "actual_model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED",
+    "independent_reviewer": null,
+    "behavioral_changes": false,
+    "live_model_calls": 0,
+    "production_writes": 0
+  }
+}

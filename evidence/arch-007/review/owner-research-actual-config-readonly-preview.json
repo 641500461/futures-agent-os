@@ -1,0 +1,123 @@
+{
+  "scope": "Independent production read-only new research source adapter invocation, not a production test or deployed process proof",
+  "checks": {
+    "portfolio_valid": true,
+    "risk_valid": true,
+    "actual_baseline": true,
+    "zero_current_positions": true,
+    "actual_equity_ratio_cap": true,
+    "authority_not_extended": true,
+    "rr_cutoff": true,
+    "account_scope_exact": true,
+    "control_pause_producer_active": true,
+    "no_execution_authority": true,
+    "market_missing_not_fabricated": true
+  },
+  "source_read_snapshot": {
+    "isolation": "REPEATABLE_READ_READ_ONLY",
+    "cutoff": "2026-10-30T05:55:23.959979+00:00",
+    "mvcc_snapshot": "2151666:2151666:",
+    "materialized_at": "2026-10-30T05:55:24.191128+00:00"
+  },
+  "portfolio_facts": {
+    "account_config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+    "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+    "account_updated_at": "2026-10-12 10:00:17.669231+08:00",
+    "as_of": "2026-10-30T05:55:23.959979+00:00",
+    "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+    "available_at": "2026-10-30T05:55:23.959979+00:00",
+    "cash": "999872.61775",
+    "decision_scope": "prod-ag2612-simulation",
+    "equity": "999872.61775",
+    "execution_authority": false,
+    "exposures": {},
+    "fees": "22.38225",
+    "owner": "deterministic_domain",
+    "pending_orders": [],
+    "position_state_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "positions": [],
+    "realized_pnl": "-105",
+    "schema_version": "owner-research-snapshot-v1",
+    "valuation_basis": [],
+    "valuation_ref": "cash-only:no-open-lots",
+    "source_ref": "owner:portfolio:71d1f33fa88891ba26bc2a9cf2a57856b92f2bb2e60b8acd28d7461af1a62b02"
+  },
+  "risk_facts": {
+    "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+    "as_of": "2026-10-30T05:55:23.959979+00:00",
+    "authority": {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "ceiling": "1000",
+      "constitution_ref": "grok-persistent-simulation-v1",
+      "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+      "constitution_version": 1,
+      "state_version": 1,
+      "updated_at": "2026-10-30 12:28:40.948233+08:00"
+    },
+    "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+    "available_at": "2026-10-30T05:55:23.959979+00:00",
+    "available_risk": "999.87261775",
+    "control": {
+      "paused": true,
+      "request_id": "arch007:pause-new-open",
+      "stop_fence_present": false,
+      "updated_at": "2026-10-30 13:38:18.548080+08:00"
+    },
+    "decision_scope": "prod-ag2612-simulation",
+    "execution_authority": false,
+    "execution_checks": "NOT_EVALUATED; mandate/mode/health/current market/rules/reviews/sizing/finalgate are re-read by canonical owner",
+    "health": {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "environment_policy_ref": "environment://simulation-only",
+      "permits": false,
+      "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+      "state_version": 1,
+      "valid_until_at": "2026-12-01 00:00:00+08:00"
+    },
+    "limits": {
+      "account_config": {
+        "initial_cash": "1000000",
+        "maximum_daily_loss_ratio": "0.01",
+        "maximum_distinct_contracts": 2,
+        "maximum_lots_per_contract": "1",
+        "maximum_single_loss_ratio": "0.001",
+        "version": 1
+      },
+      "authority_ceiling": "1000",
+      "constitution_ref": "grok-persistent-simulation-v1",
+      "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+      "constitution_version": 1,
+      "kill_switch": false,
+      "max_daily_drawdown": "10000",
+      "max_margin": "1000000",
+      "max_quantity": "1",
+      "max_single_loss": "1000",
+      "single_request_cap": "999.87261775"
+    },
+    "owner": "deterministic_domain",
+    "pending_open_approved_risk_cap": "0",
+    "position_stop_risk_at_basis": "0",
+    "producer": {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+      "decision_scope": "prod-ag2612-simulation",
+      "evidence_ref": "evidence:arch007-20261030",
+      "generation": 7,
+      "producer_id": "internal-main",
+      "state": "ACTIVE",
+      "updated_at": "2026-10-30 13:38:18.796905+08:00"
+    },
+    "reservation_state_refs": [],
+    "reservations": [],
+    "reserved_risk": "0",
+    "risk_status": "APPROVE",
+    "risk_status_semantics": "RESEARCH_CAPACITY_FACTS_COMPUTABLE_NOT_TRADE_APPROVAL",
+    "schema_version": "owner-research-snapshot-v1",
+    "source_ref": "owner:risk:1ad0a8105b5f35cefbe1d8a4a2b091ca6799b0ea53e36dd24fe1bbfde6f0a3d2"
+  },
+  "model_called": false,
+  "workflow_created": false,
+  "owner_submitted": false,
+  "not_deployed_process_evidence": true,
+  "resume_permission": false
+}

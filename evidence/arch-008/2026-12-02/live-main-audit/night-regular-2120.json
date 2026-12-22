@@ -1,0 +1,107 @@
+{
+  "run_id": "e1811a7d-b2d1-56f6-a1a8-15e6379e7182",
+  "trigger_origin": "SCHEDULE",
+  "created_at": "2026-12-02T21:20:02.394287+08:00",
+  "updated_at": "2026-12-02T21:21:08.312783+08:00",
+  "run_status": "COMPLETED",
+  "current_stage": "OPPORTUNITY_SCAN",
+  "scheduled_for": "2026-12-02T21:20:00+08:00",
+  "source_event": null,
+  "source_event_reason": null,
+  "snapshot_at": "2026-12-02T21:20:02.427603+08:00",
+  "snapshot_expired": "false",
+  "primary_quote_count": 1,
+  "research_window": "PARTIAL_WITH_GAPS",
+  "research_samples": 6,
+  "latest_research_quote_as_of": "2026-12-02T21:19:48.411439+08:00",
+  "decision": "NO_TRADE",
+  "graph_failure": null,
+  "strategy_data": "DATA_SUFFICIENT",
+  "graph_timing": {
+    "clock": "MONOTONIC",
+    "spans": [
+      {
+        "role": "graph",
+        "stage": "compaction",
+        "status": "RETURNED",
+        "end_millis": 5,
+        "start_millis": 2,
+        "duration_millis": 3
+      },
+      {
+        "role": "main_select",
+        "stage": "role_resolve",
+        "status": "RETURNED",
+        "end_millis": 2703,
+        "start_millis": 8,
+        "duration_millis": 2695
+      },
+      {
+        "role": "main_select",
+        "stage": "request_prepare",
+        "status": "RETURNED",
+        "end_millis": 2704,
+        "start_millis": 2703,
+        "duration_millis": 1
+      },
+      {
+        "role": "main_select",
+        "stage": "journal_get",
+        "status": "RETURNED",
+        "end_millis": 2707,
+        "start_millis": 2704,
+        "duration_millis": 3
+      },
+      {
+        "role": "main_select",
+        "stage": "invoke",
+        "status": "RETURNED",
+        "end_millis": 57867,
+        "start_millis": 2707,
+        "duration_millis": 55160
+      },
+      {
+        "role": "main_select",
+        "stage": "provider_transport",
+        "status": "RETURNED",
+        "end_millis": 57864,
+        "start_millis": 2711,
+        "duration_millis": 55153
+      },
+      {
+        "role": "main_select",
+        "stage": "journal_put",
+        "status": "RETURNED",
+        "end_millis": 57884,
+        "start_millis": 57867,
+        "duration_millis": 17
+      },
+      {
+        "role": "graph",
+        "stage": "final_validation",
+        "status": "RETURNED",
+        "end_millis": 62535,
+        "start_millis": 57884,
+        "duration_millis": 4651
+      }
+    ],
+    "version": "arch008.monotonic-stages/1",
+    "dropped_spans": 0,
+    "elapsed_millis": 62535
+  },
+  "candidate_ready": false,
+  "owner_outcome": null,
+  "order_id": null,
+  "roles": [
+    {
+      "task_key": "main_select",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient for analysis only. The last two sampled bid/ask prices stayed at 675.0/675.5 while displayed size dominance flipped from bid to ask. The separate one-minute trade bars show a late rebound, but neither source establishes a directional move likely to clear costs or supports a defensible stop and exit. No required specialist verdicts or complete protected candidate were supplied, so no further role is needed for this no-trade judgment. The three owner-recorded DCE.I2701 simulation closes from maint003-live-pilot, all in the supplied simulation account, reinforce caution about fees and stop fills: the long from 682.0 exited at 678.5 against a 681.0 stop (CNY -350 gross, 13.605 fees); the short from 682.5 exited at its 683.5 stop (-100 gross, 13.660 fees); and the long from 682.5 exited at its 681.5 stop (-100 gross, 13.640 fees). These episodes neither establish strategy performance nor replace current risk checks. Separately, the frozen persistence follow-up remains NEED_MORE_DATA: it needs untouched post-freeze boundary observations and complete executable quote paths for opportunity and exit replay with the frozen rules. Those gaps do not block analysis under the current-quote contract.",
+      "selected_roles": [],
+      "budget": "117",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    }
+  ]
+}

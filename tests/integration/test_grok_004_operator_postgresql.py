@@ -12,6 +12,7 @@ import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError
 
+import futures_agent_os.accounting_settlement.persistent_simulation as persistent_simulation_module
 from futures_agent_os.accounting_settlement.persistent_simulation import PersistentSimulation
 from futures_agent_os.adapters.grok_operator import (
     OperatorError,
@@ -21,6 +22,7 @@ from futures_agent_os.adapters.grok_operator import (
 )
 from futures_agent_os.adapters.tqsdk_owner_gate import (
     GROK_SIM_STRATEGY_VERSION,
+    OwnerPlanResult,
     OwnerPlanPolicy,
     owner_materialize_trade_plan,
 )
@@ -482,6 +484,94 @@ def test_owner_rejects_draft_without_governed_version_and_candidate_with_bot_ver
         assert connection.execute(text("SELECT count(*) FROM fao.grok_simulation_order")).scalar_one() == 0
 
 
+@pytest.mark.parametrize("with_baseline", [False, True])
+def test_versioned_open_without_owner_plan_persists_defer_without_trade_lineage(db, monkeypatch, with_baseline):
+    market = _market(at(13), at(14))
+    draft = _bot_proposal(
+        {
+            "snapshot_id": str(market.snapshot_id),
+            "snapshot_sha256": market.expected_content_sha256,
+            "action": "OPEN",
+            "direction": "SHORT",
+            "strategy_version": GROK_SIM_STRATEGY_VERSION,
+            "thesis": "Bot short thesis",
+            "invalidation": "Research invalidated",
+            "target_risk": "100",
+            "exit_intent": "Protected exit",
+            "stop_condition": "Owner stop",
+            "max_loss": "100",
+            "target_exposure": "1",
+        },
+        market,
+        market.as_of.value,
+    )
+
+    def no_plan(*_args, **_kwargs):
+        return OwnerPlanResult(None, "OWNER_DEFER", draft.content_sha256(), "sha256:" + market.expected_content_sha256)
+
+    monkeypatch.setattr(persistent_simulation_module, "owner_materialize_trade_plan", no_plan)
+    service = PersistentSimulation()
+    constitution = RiskConstitution(
+        "grok-test", 1, "a" * 64, Decimal("500"), Decimal("10000"), Decimal("10"), Decimal("0.2")
+    )
+    with db.begin() as connection:
+        connection.execute(text("SET LOCAL ROLE fao_business_owner"))
+        service.initialize(connection, EntityId.new("simulation_account"), market.as_of)
+        baseline_ref = "strategy-version://" + "d" * 64 if with_baseline else None
+        if baseline_ref is not None:
+            connection.execute(
+                text("""INSERT INTO fao.grok_learning_experiment
+                    (content_sha256,research_episode_id,instrument,dataset_manifest_sha256,source_code_ref,
+                     verdict,payload,recorded_at) VALUES (:sha,'defer-lineage',:instrument,:sha,'test:source',
+                     'REJECT','{}',:at)"""),
+                {
+                    "sha": "d" * 64,
+                    "instrument": market.rule_resolution.rule.instrument.reference_id,
+                    "at": market.as_of.value - timedelta(minutes=2),
+                },
+            )
+            connection.execute(
+                text("""INSERT INTO fao.grok_learning_strategy_baseline
+                    (strategy_ref,experiment_sha256,hypothesis_ref,plan_ref,instrument,
+                     dataset_manifest_sha256,source_code_ref,registered_at)
+                    VALUES (:ref,:sha,'test:hypothesis','test:plan',:instrument,:sha,'test:source',:at)"""),
+                {
+                    "ref": baseline_ref,
+                    "sha": "d" * 64,
+                    "instrument": market.rule_resolution.rule.instrument.reference_id,
+                    "at": market.as_of.value - timedelta(minutes=1),
+                },
+            )
+        kwargs = dict(
+            request_key="deferred-versioned-open",
+            proposal=draft,
+            snapshot=market,
+            constitution=constitution,
+            now=market.as_of,
+            strategy_version=GROK_SIM_STRATEGY_VERSION,
+            research_baseline_ref=baseline_ref,
+        )
+        assert service.accept_proposal(connection, **kwargs) is None
+        assert service.accept_proposal(connection, **kwargs) is None
+        if baseline_ref is not None:
+            with pytest.raises(ValueError, match="request key reused"):
+                service.accept_proposal(connection, **dict(kwargs, research_baseline_ref=None))
+        assert connection.execute(
+            text("""SELECT decision, order_id, proposal_direction, strategy_version, research_baseline_ref
+                FROM fao.grok_simulation_decision WHERE request_key=:key"""),
+            {"key": "deferred-versioned-open"},
+        ).one() == ("DEFER", None, None, None, None)
+        assert connection.execute(text("SELECT count(*) FROM fao.grok_simulation_order")).scalar_one() == 0
+        if baseline_ref is not None:
+            connection.execute(
+                text("DELETE FROM fao.grok_learning_strategy_baseline WHERE strategy_ref=:ref"),
+                {"ref": baseline_ref},
+            )
+            connection.execute(
+                text("DELETE FROM fao.grok_learning_experiment WHERE content_sha256=:sha"), {"sha": "d" * 64}
+            )
+
+
 def test_context_selects_claimed_instrument_and_owner_resolves_its_snapshot(db, capsys):
     first = _market(at(13), at(14))
     second_time = RecordedAt.from_datetime(first.as_of.value + timedelta(seconds=20))
@@ -759,10 +849,9 @@ def test_bot_work_claim_complete_replay_and_lease_fencing(db, tmp_path, capsys):
         worker.process_pending(connection, now=market.as_of.value)
         assert (
             connection.execute(
-                text("SELECT status FROM fao.grok_operator_work WHERE work_id=:id"),
-                {"id": EntityId.parse(work["work_id"]).value},
+                text("SELECT error_code FROM fao.grok_operator_command WHERE request_id='complete-1'"),
             ).scalar_one()
-            == "COMPLETED"
+            == "PROPOSAL_REQUIRED"
         )
         port.submit(
             connection,
@@ -776,8 +865,249 @@ def test_bot_work_claim_complete_replay_and_lease_fencing(db, tmp_path, capsys):
             connection.execute(
                 text("SELECT error_code FROM fao.grok_operator_command WHERE request_id='late-fail-1'")
             ).scalar_one()
+            is None
+        )
+        assert (
+            connection.execute(
+                text("SELECT status FROM fao.grok_operator_work WHERE work_id=:id"),
+                {"id": EntityId.parse(work["work_id"]).value},
+            ).scalar_one()
+            == "FAILED"
+        )
+        port.submit(
+            connection,
+            "tasks.complete",
+            "complete-after-fail",
+            {
+                "work_id": work["work_id"],
+                "claim_request_id": "claim-1",
+                "outcome": {"proposal_request_id": "missing-proposal"},
+            },
+            market.as_of.value,
+        )
+        worker.process_pending(connection, now=market.as_of.value)
+        assert (
+            connection.execute(
+                text("SELECT error_code FROM fao.grok_operator_command WHERE request_id='complete-after-fail'")
+            ).scalar_one()
             == "WORK_CLAIM_EXPIRED"
         )
+
+
+def _claimed_research(db):
+    market = _market(at(13), at(14))
+    port = OperatorPort()
+    worker = OperatorProcessor(
+        snapshot_resolver=lambda snapshot_id: market if snapshot_id == str(market.snapshot_id) else None,
+        constitution=RiskConstitution(
+            "grok-test", 1, "a" * 64, Decimal("500"), Decimal("10000"), Decimal("10"), Decimal("0.2")
+        ),
+    )
+    with db.begin() as connection:
+        worker.simulation.initialize(connection, EntityId.new("simulation_account"), market.as_of)
+        worker.publish_context(connection, market, market.as_of.value)
+        port.submit(connection, "tasks.claim", "claim-research", {"kind": "RESEARCH_CONTEXT"}, market.as_of.value)
+        worker.process_pending(connection, now=market.as_of.value)
+        work = port.task(connection, str(EntityId.deterministic("operator_task", "claim-research")))["result"]["work"]
+    return market, port, worker, work
+
+
+def _submit_research_proposal(db, port, worker, market, request_id, submitted_at):
+    with db.begin() as connection:
+        port.submit(
+            connection,
+            "proposal.submit",
+            request_id,
+            {
+                "snapshot_id": str(market.snapshot_id),
+                "snapshot_sha256": market.expected_content_sha256,
+                "action": "NO_TRADE",
+                "reason": "No defensible edge",
+            },
+            submitted_at,
+        )
+        worker.process_pending(connection, now=submitted_at)
+
+
+def _finish_research(db, port, worker, work, request_id, proposal_request_id, submitted_at):
+    with db.begin() as connection:
+        port.submit(
+            connection,
+            "tasks.complete",
+            request_id,
+            {
+                "work_id": work["work_id"],
+                "claim_request_id": work["claim_request_id"],
+                "outcome": {"proposal_request_id": proposal_request_id, "summary": "Reviewed qualified quote"},
+            },
+            submitted_at,
+        )
+        worker.process_pending(connection, now=submitted_at)
+        return port.task(connection, str(EntityId.deterministic("operator_task", request_id)))
+
+
+def test_research_completion_requires_persisted_decision_for_claimed_contract_and_day(db):
+    market, port, worker, work = _claimed_research(db)
+    base = market.as_of.value
+    missing = _finish_research(db, port, worker, work, "complete-missing", "missing-proposal", base)
+    assert missing["status"] == "FAILED" and missing["error_code"] == "PROPOSAL_REQUIRED"
+
+    # A queued proposal is not a decision, even when its request ID is known.
+    with db.begin() as connection:
+        port.submit(
+            connection,
+            "proposal.submit",
+            "pending-proposal",
+            {
+                "snapshot_id": str(market.snapshot_id),
+                "snapshot_sha256": market.expected_content_sha256,
+                "action": "NO_TRADE",
+                "reason": "No defensible edge",
+            },
+            base + timedelta(seconds=3),
+        )
+    pending = _finish_research(
+        db, port, worker, work, "complete-pending", "pending-proposal", base + timedelta(seconds=2)
+    )
+    assert pending["status"] == "FAILED" and pending["error_code"] == "PROPOSAL_REQUIRED"
+
+    # Both commands are queued in order, but completion was submitted before
+    # the owner had persisted a decision for the proposal.
+    with db.begin() as connection:
+        port.submit(
+            connection,
+            "proposal.submit",
+            "not-yet-decided-proposal",
+            {
+                "snapshot_id": str(market.snapshot_id),
+                "snapshot_sha256": market.expected_content_sha256,
+                "action": "NO_TRADE",
+                "reason": "No defensible edge",
+            },
+            base + timedelta(milliseconds=3100),
+        )
+        port.submit(
+            connection,
+            "tasks.complete",
+            "complete-before-decision",
+            {
+                "work_id": work["work_id"],
+                "claim_request_id": work["claim_request_id"],
+                "outcome": {"proposal_request_id": "not-yet-decided-proposal"},
+            },
+            base + timedelta(milliseconds=3200),
+        )
+        worker.process_pending(connection, now=base + timedelta(milliseconds=3300))
+        early = port.task(connection, str(EntityId.deterministic("operator_task", "complete-before-decision")))
+        assert early["status"] == "FAILED" and early["error_code"] == "PROPOSAL_REQUIRED"
+
+    failed_worker = OperatorProcessor(snapshot_resolver=lambda _: None, constitution=worker.constitution)
+    with db.begin() as connection:
+        port.submit(
+            connection,
+            "proposal.submit",
+            "failed-proposal",
+            {
+                "snapshot_id": str(market.snapshot_id),
+                "snapshot_sha256": market.expected_content_sha256,
+                "action": "NO_TRADE",
+                "reason": "No defensible edge",
+            },
+            base + timedelta(seconds=4),
+        )
+        failed_worker.process_pending(connection, now=base + timedelta(seconds=4))
+        assert (
+            port.task(connection, str(EntityId.deterministic("operator_task", "failed-proposal")))["error_code"]
+            == "SNAPSHOT_UNAVAILABLE"
+        )
+    failed = _finish_research(db, port, worker, work, "complete-failed", "failed-proposal", base + timedelta(seconds=5))
+    assert failed["status"] == "FAILED" and failed["error_code"] == "PROPOSAL_REQUIRED"
+
+    other = _other_instrument(market, "2607")
+    other_worker = OperatorProcessor(snapshot_resolver=lambda _: other, constitution=worker.constitution)
+    _submit_research_proposal(db, port, other_worker, other, "other-contract-proposal", base + timedelta(seconds=6))
+    unrelated = _finish_research(
+        db, port, worker, work, "complete-unrelated", "other-contract-proposal", base + timedelta(seconds=7)
+    )
+    assert unrelated["status"] == "FAILED" and unrelated["error_code"] == "PROPOSAL_REQUIRED"
+
+    duplicate_work_id = EntityId.new("agent_work_task")
+    with db.begin() as connection:
+        connection.execute(
+            text("""INSERT INTO fao.grok_operator_work
+                (work_id,dedupe_key,kind,status,payload,due_at,expires_at,created_at,updated_at)
+                VALUES (:id,'synthetic-second-research','RESEARCH_CONTEXT','PENDING',CAST(:payload AS jsonb),
+                    :now,:expires,:now,:now)"""),
+            {
+                "id": duplicate_work_id.value,
+                "payload": json.dumps(work["payload"]),
+                "now": base + timedelta(seconds=7),
+                "expires": base + timedelta(seconds=30),
+            },
+        )
+        port.submit(
+            connection,
+            "tasks.claim",
+            "claim-second-research",
+            {"kind": "RESEARCH_CONTEXT"},
+            base + timedelta(seconds=7),
+        )
+        worker.process_pending(connection, now=base + timedelta(seconds=7))
+        second_work = port.task(connection, str(EntityId.deterministic("operator_task", "claim-second-research")))[
+            "result"
+        ]["work"]
+        assert second_work["work_id"] == str(duplicate_work_id)
+
+    _submit_research_proposal(db, port, worker, market, "valid-proposal", base + timedelta(seconds=8))
+    with db.begin() as connection:
+        # A different trading day cannot borrow the persisted decision.
+        connection.execute(
+            text(
+                "UPDATE fao.grok_operator_work SET payload=jsonb_set(payload,'{trading_date}',to_jsonb(CAST(:day AS text))) WHERE work_id=:id"
+            ),
+            {
+                "day": (market.trading_date_resolution.trading_date.value + timedelta(days=1)).isoformat(),
+                "id": EntityId.parse(work["work_id"]).value,
+            },
+        )
+    wrong_day = _finish_research(
+        db, port, worker, work, "complete-wrong-day", "valid-proposal", base + timedelta(seconds=9)
+    )
+    assert wrong_day["status"] == "FAILED" and wrong_day["error_code"] == "PROPOSAL_REQUIRED"
+    with db.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE fao.grok_operator_work SET payload=jsonb_set(payload,'{trading_date}',to_jsonb(CAST(:day AS text))) WHERE work_id=:id"
+            ),
+            {"day": work["payload"]["trading_date"], "id": EntityId.parse(work["work_id"]).value},
+        )
+    accepted = _finish_research(
+        db, port, worker, work, "complete-valid", "valid-proposal", base + timedelta(seconds=10)
+    )
+    assert accepted["status"] == "COMPLETED"
+    reused = _finish_research(
+        db, port, worker, second_work, "complete-reused", "valid-proposal", base + timedelta(seconds=11)
+    )
+    assert reused["status"] == "FAILED" and reused["error_code"] == "PROPOSAL_ALREADY_USED"
+    with db.connect() as connection:
+        assert connection.execute(text("SELECT count(*) FROM fao.grok_simulation_order")).scalar_one() == 0
+        assert (
+            connection.execute(
+                text("SELECT status FROM fao.grok_operator_work WHERE work_id=:id"),
+                {"id": EntityId.parse(work["work_id"]).value},
+            ).scalar_one()
+            == "COMPLETED"
+        )
+
+
+def test_research_completion_rejects_proposal_submitted_before_claim(db):
+    market, port, worker, work = _claimed_research(db)
+    base = market.as_of.value
+    _submit_research_proposal(db, port, worker, market, "preclaim-proposal", base - timedelta(seconds=1))
+    stale = _finish_research(
+        db, port, worker, work, "complete-preclaim", "preclaim-proposal", base + timedelta(seconds=1)
+    )
+    assert stale["status"] == "FAILED" and stale["error_code"] == "PROPOSAL_REQUIRED"
 
 
 def test_research_claim_uses_latest_unexpired_context_in_bucket(db):

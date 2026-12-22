@@ -1,0 +1,199 @@
+{
+  "task": "ARCH-008",
+  "status": "STANDING_SIMULATION_AUTHORITY_INSTALLED_AND_CONTROL_RESUMED",
+  "requested_change": "Existing ten-contract local simulation without a fixed user authorization deadline, with the existing pause and revoke controls.",
+  "release_events": [
+    {
+      "event": "paused_and_fenced",
+      "observed_at": "2026-12-14 07:53:27.426453+00:00",
+      "execution_readiness": "NOT_CERTIFIED"
+    },
+    {
+      "event": "stopped",
+      "observed_at": "2026-12-14 07:53:27.675049+00:00",
+      "previous_pid": 43364
+    },
+    {
+      "event": "standing_authority_appended",
+      "observed_at": "2026-12-14 07:55:52.982441+00:00",
+      "producer_generation": 30,
+      "authority": {
+        "mode": "EXPLICIT_INSTALLED_STANDING_AUTHORITY",
+        "config_version": "44afa4fa35039093ad655f77a3fd427e5347e03fd6f965e2cbd5b18328a930eb",
+        "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+        "mandate_version": 3,
+        "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+        "binding_version": 16,
+        "run_versions_sha256": "d387066093d085b36a41836abb413cb268f404e4743a0e2b1e7bd62b9ab2556e",
+        "authority_expires_at": null
+      }
+    },
+    {
+      "event": "standing_runtime_installed",
+      "observed_at": "2026-12-14 07:56:28.523636+00:00",
+      "files": [
+        ".runtime/maint003/grant.json",
+        ".runtime/maint003/rules.json",
+        ".runtime/maint003/identity-date-relations.json",
+        ".runtime/maint004/experts.json",
+        ".runtime/maint004/full.json",
+        ".runtime/maint004/installed.json"
+      ],
+      "versions": {
+        "mandate": 3,
+        "mode": 16
+      }
+    },
+    {
+      "event": "producer_active_while_fenced",
+      "observed_at": "2026-12-14 07:56:29.656098+00:00",
+      "generation": 31
+    },
+    {
+      "event": "cutover_blocked",
+      "observed_at": "2026-12-14 07:58:00.000462+00:00",
+      "reason": "TEN_HEALTHY_CURRENT_SCHEDULERS_REQUIRED"
+    },
+    {
+      "event": "canonical_resume_committed",
+      "observed_at": "2026-12-14 08:00:39.565452+00:00",
+      "path": "SAME_LAUNCHED_PID_AFTER_EARLY_READINESS_TIMEOUT",
+      "pid": 50441,
+      "generation": 31,
+      "authority": {
+        "mode": "EXPLICIT_INSTALLED_STANDING_AUTHORITY",
+        "config_version": "44afa4fa35039093ad655f77a3fd427e5347e03fd6f965e2cbd5b18328a930eb",
+        "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+        "mandate_version": 3,
+        "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+        "binding_version": 16,
+        "run_versions_sha256": "d387066093d085b36a41836abb413cb268f404e4743a0e2b1e7bd62b9ab2556e",
+        "authority_expires_at": null
+      },
+      "execution_readiness": "NOT_CERTIFIED",
+      "scheduler_count": 10,
+      "economic_fingerprints_identical": true
+    }
+  ],
+  "live_readback": {
+    "observed_at": "2026-12-14T16:00:51.031227+08:00",
+    "pid": 50441,
+    "producer_generation": 31,
+    "scheduler_count": 10,
+    "schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "CZCE.CF701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.C2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.M2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.PP2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.Y2705": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "SHFE.AU2702": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "SHFE.CU2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "SHFE.FU2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    },
+    "control": {
+      "paused": false,
+      "stop_fenced": false
+    },
+    "authorization": {
+      "mode": "EXPLICIT_INSTALLED_STANDING_AUTHORITY",
+      "config_version": "44afa4fa35039093ad655f77a3fd427e5347e03fd6f965e2cbd5b18328a930eb",
+      "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+      "mandate_version": 3,
+      "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+      "binding_version": 16,
+      "run_versions_sha256": "d387066093d085b36a41836abb413cb268f404e4743a0e2b1e7bd62b9ab2556e",
+      "authority_expires_at": null
+    },
+    "economic_fingerprints_identical": true,
+    "historical_rows_identical": true,
+    "source_schema": "0040_arch008_standing_authority",
+    "feishu_transport_schema": "0039_arch008_feishu_private",
+    "feishu_today": [
+      {
+        "created_at": "2026-12-14 15:53:30.188605+08:00",
+        "delivered_at": "2026-12-14 15:53:33.111343+08:00",
+        "is_recap": false,
+        "provider_receipt": true
+      },
+      {
+        "created_at": "2026-12-14 15:56:32.006465+08:00",
+        "delivered_at": "2026-12-14 15:56:33.656526+08:00",
+        "is_recap": false,
+        "provider_receipt": true
+      },
+      {
+        "created_at": "2026-12-14 16:00:42.329794+08:00",
+        "delivered_at": "2026-12-14 16:00:44.493248+08:00",
+        "is_recap": false,
+        "provider_receipt": true
+      }
+    ],
+    "feishu_client_read_observed": false,
+    "service": {
+      "status": "RECOVERING",
+      "started_at": "2026-12-14 15:56:41.336353+08:00",
+      "heartbeat_at": "2026-12-14 15:56:41.336353+08:00"
+    },
+    "real_routing_enabled": false,
+    "execution_readiness": "NOT_CERTIFIED_WHILE_CLOSED"
+  },
+  "readback_reproduce_command": ".venv/bin/python .runtime/arch008-standing-simulation-20261214/release/verify_live.py",
+  "recovery": "The first readiness wait expired while the same PID continued its passive qualification work. The independent continuation checked the first launched PID and original fence, then restored canonical control after all ten schedulers were healthy.",
+  "market_inputs": {
+    "source_review_through": "2027-01-01T00:00:00+08:00",
+    "reference": "market-inputs.json",
+    "different_from_authority_expiry": true,
+    "natural_market_execution_and_review_pending": true
+  },
+  "feishu": {
+    "last_daily_report_before_cutover": "2026-12-11T15:13:09.772175+08:00",
+    "eligible_new_workflows_for_2026_12_14_recap": 0,
+    "automatic_control_receipts": 3,
+    "latest_control_receipt_at": "2026-12-14 16:00:44.493248+08:00"
+  },
+  "low_level_records": {
+    "controlled_release": {
+      "path": ".runtime/arch008-standing-simulation-20261214/release/cutover_control.py",
+      "sha256": "58d090dd3103a568b6b0b30f470066b903980e4805ffb43114a5dff172285746"
+    },
+    "late_readiness": {
+      "path": ".runtime/arch008-standing-simulation-20261214/release/finish_started.py",
+      "sha256": "5120c1e7899acea17711e7cb73fb9f4019ef4c8665373acb75b34fcf9fff52b4"
+    },
+    "tests": "implementation.json",
+    "independent_review": "independent-review.json"
+  },
+  "overall_ARCH_008": "IN_PROGRESS"
+}

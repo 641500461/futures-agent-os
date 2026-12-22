@@ -1,0 +1,36 @@
+{
+  "schema_version": "arch008-source-reproducibility-snapshot/1",
+  "recorded_at": "2026-11-06T04:24:38.574547+00:00",
+  "scope": "Original project source bytes, not signing/tamper resistance; no commit/cleanup",
+  "archive": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/source-snapshot-20261106-v1.tar.gz",
+  "archive_bytes": 1123419,
+  "file_count": 348,
+  "source_bytes": 5425456,
+  "requested_roots": [
+    "src",
+    "scripts",
+    "migrations",
+    "schemas",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "additional_scope": "Only exact frozen test source paths to preserve frozen source checks, no market/runtime data",
+  "frozen_reference_count": 41,
+  "frozen_references_verified_unchanged": true,
+  "excludes": [
+    "all.runtime contents",
+    "credentials",
+    "donor",
+    "git/venv/cache",
+    "rawmarket/providerreceiptdata"
+  ],
+  "archive_roundtrip_bytes_verified": true,
+  "production_or_provider_action": false,
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "archive_sha256_prefix7": "03e314e",
+  "frozen_source_refs_in_archive": 36,
+  "private_runtime_refs_excluded_and_retained_separately": 5,
+  "private_full_metadata": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/source-snapshot-20261106-v1.json"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASSIVE_POLICY_PREVIEW_ONLY",
+  "scope": [
+    "DCE.I2701",
+    "DCE.LH2701"
+  ],
+  "active_policy": "BOUNDED_170_WITH_SYNTHESIS_RESERVE",
+  "isolated_policy": "BOUNDED_215_WITH_SYNTHESIS_RESERVE",
+  "active_bundle": "c467f7f0ab3c144a39e0ded8e4811f7d045c8f0b011eae9a70c174795065cac1",
+  "isolated_bundle": "18d0e0fe53c95e50d1bb15865cf195656a47d1254da4352b8289e5adf1432b7b",
+  "bundle_difference": [
+    "execution_policy_sha256"
+  ],
+  "identical_current_profiles_and_outputs": [
+    "research:execution_advisor",
+    "research:main_select",
+    "research:main_synthesize",
+    "research:market_regime",
+    "research:portfolio",
+    "research:pre_trade_critic",
+    "research:research",
+    "research:risk_analyst",
+    "research:strategy",
+    "full_plan:main_plan",
+    "full_plan:portfolio",
+    "full_plan:pre_trade_critic",
+    "full_plan:risk",
+    "full_plan:strategy_plan"
+  ],
+  "provider_calls": 0,
+  "changed_policy_fields": [
+    "review_budget_mode"
+  ],
+  "strategy_data_contracts_identical": true,
+  "live_configuration_unchanged": true,
+  "live_binding_version": 13,
+  "execution_authority": false,
+  "production_operations": 0,
+  "isolated_policy_file_sha256": "14038a67b27d320f9f3244049fd5d0246f2c1a8e0bec70127a529fa6c565b558",
+  "existing_profile_files_sha256": {
+    "experts.json": "581d83c378aad6eefd9671f5bba0724d054c409e0584bce53e2cc70c1f7544b1",
+    "full.json": "cc6f3ca599cbfe21ef5caed7f58c2c76736eeaa90960695daa8fdc4d47cb5de8"
+  }
+}

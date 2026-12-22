@@ -1,0 +1,29 @@
+{
+  "task": "ARCH-005",
+  "status": "COMPLETE",
+  "date": "2026-10-30",
+  "development_configured_model": "gpt-6.1-sol",
+  "development_reasoning_effort": "medium",
+  "review_configured_model": "gpt-6.1-sol",
+  "review_reasoning_effort": "medium",
+  "product_model": "gpt-6.1-sol",
+  "product_effort": "low",
+  "verification": {
+    "make_check_exit_code": 0,
+    "contract_tests_passed": 1264,
+    "property_tests_passed": 20,
+    "independent_combined_tests_passed": 122,
+    "independent_legacy_shadow_postgresql_passed": 11,
+    "independent_boundary_probes_included": 4,
+    "governed_replay": "PASS separately; default guarded test explicitly skipped in combined suite",
+    "real_main_provider_turns": 8
+  },
+  "independent_review": "evidence/arch-005/independent-review-2026-10-30.json",
+  "scope": "Isolated canonical simulation closes plus newly executed governed historical experiment and real Main consumption counterfactuals. No production cutover or complete trading-day claim.",
+  "learning_result": "REJECT bound to exact hypothesis, strategy/version, scope and horizon; no automatic activation.",
+  "counterfactual": "Both Main stages DEFER without result, NO_TRADE for matched REJECT, DEFER for different strategy version.",
+  "public_hash_audit": {
+    "audited_new_findings": 198,
+    "reason": "Only explicit public content/source/commit/evidence-reference hashes matched detector fingerprints; final review source/artifact hashes verified against files; existing baseline preserved without new exclusions."
+  }
+}

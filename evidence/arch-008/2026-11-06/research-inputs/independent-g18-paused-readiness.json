@@ -1,0 +1,61 @@
+{
+  "schema_version": "arch008-independent-g18-paused-readiness/1",
+  "verdict": "HOLD_CURRENT_EXACT_AG_SOURCE_STALE",
+  "observed_at": "2026-11-06 22:50:37.336482+08:00",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "actual": "soleg18PAUSED_NEW_OPEN/config8063184/bundle1a5f4ef/accountpausedtrue/nofence/all4present/newPIDs89350,89925,89928,89931/serviceRECOVERING/start22:48:40.457962",
+  "blocker": {
+    "AG2612_consumed_last_asof": "2026-11-06T22:27:47.580481+08:00",
+    "AG_last_processed": "2026-11-06T22:27:48.732247+08:00",
+    "AU2612_last_asof": "2026-11-06T22:51:05.153759+08:00",
+    "finding": "Aggregatefreshservice.last_quote_at isAU; cannotproveauthorizedAGfreshness. AGstalesincebeforecontrolledreload.",
+    "root_cause": "NOT_OBSERVED",
+    "required": "Keepg18paused;boundedreadonlycapture/consume/outagediagnosisoractualnaturalrecovery, no forcedevent/freshnessrelaxation."
+  },
+  "actual_g18_runs": {
+    "runs": [
+      "3e4f4c5",
+      "67dd293",
+      "1134e3e"
+    ],
+    "failure_codes": [
+      "STALE_SOURCE",
+      "EXPIRED_OR_NO_SOURCE",
+      "STALE_SOURCE"
+    ],
+    "provider_turns": 0,
+    "classification": "Startupfailclosedsourcefailures,notproviderfailureorbudgetacceptance",
+    "snapshots": [
+      {
+        "run": "3e4f4c5",
+        "bars": 40,
+        "experiment_evidence_status": "COMPLETE"
+      },
+      {
+        "run": "67dd293",
+        "bars": 0,
+        "experiment_evidence_status": "NO_SOURCE"
+      },
+      {
+        "run": "1134e3e",
+        "bars": 40,
+        "experiment_evidence_status": "COMPLETE"
+      }
+    ]
+  },
+  "history": "OriginalUNKNOWNnotretried;twojobs/twosource/oneproposal/oneresult preserved;orders2fills2ledger3flat/economicsunchanged;previousproviderfailurespreserved.",
+  "observer_prestart": "Code6632f14 onlyPRIVATEpath/scope/docstringdelta,SQL/JOBS/boundsunchanged,10independentofflinePASS; staging8063184corrected. CodeconditionalACCEPTonly. No startuntilfreshreadiness+actualg19ACTIVE+guardedresumeCOMPLETED/readback;gateNOTMET.",
+  "limitations": [
+    "Time-scopedHOLDnotpermanentavailabilityverdict; reassessactualfreshAG+newnaturalproviderselectedchain.",
+    "No all14/samefailedrolecallrequirement;scientificDEFERlegitimate, butnog18realproviderchainobservedyet.",
+    "NoACTIVE/resume/newobserver/fullnight/ARCH008overallacceptance."
+  ],
+  "private_diagnostic": ".runtime/arch008-research-inputs/provider-environment-v5/replacement/independent-g18-market-freshness-diagnostic.json",
+  "production_actions_by_reviewer": 0,
+  "provider_calls_by_reviewer": 0
+}

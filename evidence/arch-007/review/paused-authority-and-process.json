@@ -1,0 +1,38 @@
+{
+  "scope": "Read-only live paused install authority/process verification",
+  "checks": {
+    "running_process_uses_internal_config": true,
+    "process_uses_service_script": true,
+    "installed_config_digest": true,
+    "current_actual_runtime_14_role_manifest": true,
+    "sql_mandate_hash": true,
+    "sql_binding_hash": true,
+    "sql_mandate_scope": true,
+    "sql_authority_expiry": true,
+    "sql_risk_hash": true,
+    "no_real_routing": true
+  },
+  "runtime_profile_activation": {
+    "expert_registry": {
+      "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+      "active_from": "2026-10-30T04:24:41.993619+00:00",
+      "active_until": "2026-10-31T04:24:41.993619+00:00",
+      "decision_scope": "prod-ag2612-simulation",
+      "mode": "SHADOW",
+      "profiles_sha256": "77319bb1c0f1989cd9a9866415018ac18f5519e0810367a30e0f24e5ffebd522"
+    },
+    "full_phase_registry": {
+      "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+      "active_from": "2026-10-30T04:24:53.477114+00:00",
+      "active_until": "2026-10-31T04:24:53.477114+00:00",
+      "decision_scope": "prod-ag2612-simulation",
+      "mode": "SIMULATION_PROPOSAL_ONLY",
+      "profiles_sha256": "a21183c09e1a01bebe484583d42e7e89a15df1a1f2181e4f6326fc837671a233",
+      "strategy_ref": "grok-bot-discretionary-v1"
+    }
+  },
+  "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+  "mandate_id": "01a18af4-e5c6-7038-a356-a1ab34cb33e4",
+  "binding_id": "01a18af4-e5c6-7038-a356-a1ac3df5923f",
+  "no_production_writes": true
+}

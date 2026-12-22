@@ -1,0 +1,61 @@
+{
+  "schema_version": "arch008-independent-native-call-gate/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T15:21:17.878297+00:00",
+  "verdict": "ONE_BOUNDED_HISTORICAL_NATIVE_CALL_READY",
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "scope": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "maximum_provider_calls": 1,
+    "timeout_seconds": 60,
+    "observed_output_token_ceiling": 4000,
+    "observed_total_token_ceiling": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "purpose": "NATIVE_HYPOTHESIS_PROPOSAL_ON_EXISTING_HISTORICAL_RESEARCH_ONLY",
+    "publication_or_production_install_authorized_by_gate": false
+  },
+  "reviewed_source": [
+    "scripts/prepare_arch008_research_proposals.py RecordingBoundedTransport/prepare_catalog/main",
+    "scripts/run_arch_learning_worker.py explicit supportedcriterionpath",
+    "research_experiment/mvp_r_003/model_workloads.py passive hypothesisgeneration workload",
+    "scripts/run_grok_learning_experiment.py governedhistoricaldataissuer"
+  ],
+  "context_check_ref": "evidence/arch-008/2026-11-04/research-inputs/independent-native-context-check.json",
+  "existing_data_authorization": {
+    "deployment_ref": "evidence/v5-012/deployment-data-manifest-shfe-research-2026-09-12.json",
+    "status": "ACTIVE_RESEARCH_ONLY",
+    "review_expires_at": "2027-09-12T00:00:00Z",
+    "retention": "local host through2027-09-12,noexternalbackup/redistribution",
+    "instrument": "SHFE.AG.DOMINANT_OI",
+    "quality": "Q2_RESEARCH",
+    "current_decision_or_execution_use": false,
+    "repository_owned_data_root_and_normalized_directory_confirmed": true
+  },
+  "independent_test": {
+    "command": ".venv/bin/python -m pytest -q tests/contract/test_arch_008_research_proposals.py::test_native_output_budget_is_locally_observed_not_claimed_provider_hard_cap",
+    "passed": 4,
+    "exit_code": 0,
+    "provider_calls": false
+  },
+  "conditions": [
+    "Root uses independentlyreviewedexisting pinneddirectofficialrunner and newLOCAL_ONLYprivateoutput/runrecord;no output intopubliclicensedrawdata",
+    "Recordactualpassiveproviderrequest/response metadata beforeoutputschema/budgetvalidation; retainfailureobservations, never fabricateproviderreceipt",
+    "Exactlyonecall, noautomaticretry/fallback/modelchange orforcedFOLLOWtemplate;allnativehypothesesandunsupportedreasonsretainedeven0entries",
+    "Do notexecuteexperiments orpublishproposalstoliveSQL underthiscallgate;those are separatefullcandidate/review gates",
+    "NoactualTqKlineaccess/dataretention underthisgate while factualrightspending",
+    "Historicalhypothesis/catalog is not currentmarket evidence, validatededge, strategyactivation ortrade/reviewacceptance"
+  ],
+  "reviewer_actions": {
+    "provider_calls": false,
+    "production_mutations": false,
+    "external_messages": false,
+    "implementation_edits": false
+  }
+}

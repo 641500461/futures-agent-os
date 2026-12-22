@@ -1,0 +1,305 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "baseline": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree": "pre-existing changes plus uncommitted reviewed files",
+  "history": {
+    "start": "2026-11-15T00:00:00+08:00",
+    "end_exclusive": "2026-12-15T15:00:00+08:00",
+    "month": {
+      "terminal_scans": 1662,
+      "strategy_traces": 918,
+      "strategy_completed": 802,
+      "strategy_proposals": 2,
+      "critic_verdicts": 2,
+      "ready_for_full_plan": 0,
+      "full_plan_reviews": 0,
+      "intents": 0,
+      "orders": 0,
+      "fills": 0
+    },
+    "proposals": [
+      {
+        "run": "f9e055d0-06e5-52ad-9705-30a56e35b9f2",
+        "instrument": "DCE.LH2701",
+        "at": "2026-12-09T09:40:01.567684+08:00",
+        "direction": "SHORT",
+        "verdict": "REJECT",
+        "target_net_scenario_cny": "20.944000",
+        "stop_loss_scenario_cny": "859.232000"
+      },
+      {
+        "run": "2a2fd830-9673-5adb-8bf6-9bb6ca2d06a5",
+        "instrument": "DCE.LH2701",
+        "at": "2026-12-10T14:10:01.344588+08:00",
+        "direction": "LONG",
+        "verdict": "DEFER",
+        "target_net_scenario_cny": "501.008000",
+        "stop_loss_scenario_cny": "698.752000"
+      }
+    ],
+    "before_dual_entry": {
+      "not_selected": 225,
+      "DEFER": 95,
+      "main_error": 160,
+      "no_main_trace": 27,
+      "NO_TRADE": 157,
+      "strategy_error": 15,
+      "selected_without_trace": 10
+    },
+    "recent_scans": {
+      "2026-12-14": 128,
+      "2026-12-15": 244
+    },
+    "pair_after_restoration": {
+      "DCE.I2701 EXPIRED_OR_NO_SOURCE": 35,
+      "DCE.LH2701 EXPIRED_OR_NO_SOURCE": 22,
+      "DCE.I2701 RESEARCH_PHASE_CLOSED": 1,
+      "DCE.LH2701 RESEARCH_PHASE_CLOSED": 1
+    },
+    "eight_after_restoration": {
+      "no_strategy_call": 34,
+      "LocalProviderDeadlineExceeded": 28,
+      "ValueError / provider failed": 8,
+      "NO_TRADE": 224,
+      "ValueError / provider completed": 13,
+      "DEFER": 6
+    },
+    "original_enqueue_time_bar_projection": {
+      "DCE.I2701 NEED_MORE_DATA": 36,
+      "DCE.LH2701 NEED_MORE_DATA": 23
+    },
+    "unaccepted_completed_provider_responses": {
+      "NO_TRADE / other provider or contract check": 10,
+      "CANDIDATE / protection max loss must be a finite positive amount": 32
+    },
+    "malformed_candidate_loss_by_date": {
+      "2026-12-09": 4,
+      "2026-12-10": 15,
+      "2026-12-14": 1,
+      "2026-12-15": 12
+    }
+  },
+  "original_enqueue_time_pre_fix": {
+    "DCE.I2701 BAR_SOURCE_GRANT_NOT_EFFECTIVE": 36,
+    "DCE.LH2701 BAR_SOURCE_GRANT_NOT_EFFECTIVE": 23
+  },
+  "isolated_strategy_replay": {
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "profile_revision": 7,
+    "qualification_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+    "selection": "Dec 14–15 raw CANDIDATE rejected for max_loss",
+    "cases": [
+      {
+        "run_id": "684b81a9-417f-5b63-9523-c43bc2c79950",
+        "instrument": "DCE.PP2701",
+        "input_hash": "5d7866cc27521c83f7cf2164c147b7419305cb69e0a04e4298b6189ac52c0165",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "ce664c57-8170-5414-97db-6ea24394242a",
+        "instrument": "SHFE.AU2702",
+        "input_hash": "9f1cabee68190be3b6485578494a60efb0061829ad34454242b495b49fbdab78",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "50c5e4d7-ffdb-58dc-9201-458ff4036511",
+        "instrument": "DCE.Y2705",
+        "input_hash": "bb2a81cee5fecf70a655534b66e006c2b2373306140bc878caf8ce0be79f736b",
+        "accepted_decision": "CANDIDATE",
+        "matched_strategy_input": true,
+        "critic": "DEFER",
+        "candidate_ready": false
+      },
+      {
+        "run_id": "fa19dc03-184f-5361-a898-a02e03dbc36a",
+        "instrument": "DCE.PP2701",
+        "input_hash": "cdfa2715b76068d0d0cde4ab434ddf80e16f8b64d7e2815a28ad81f468d9cb88",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "05a5fa82-8e0a-5bf7-99df-3ba40dc0390b",
+        "instrument": "DCE.PP2701",
+        "input_hash": "31c280cd120ce66f573e189cffe42dbca1fee80266751325a4e6cbc5f615f087",
+        "accepted_decision": "CANDIDATE",
+        "matched_strategy_input": true,
+        "critic": "DEFER",
+        "candidate_ready": false
+      },
+      {
+        "run_id": "e0740536-253b-5187-9d81-4df5aab730bd",
+        "instrument": "DCE.Y2705",
+        "input_hash": "785d3fa89b34bc8d54240b06346a7a0827547c8c480053be967ffcce864cb891",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "8cbed20e-36bc-509e-b94b-f2711470df70",
+        "instrument": "DCE.PP2701",
+        "input_hash": "d65765cdbbc5fcbaad967a0caec1ab5ad4e25051ffd35b24222e36c6b007617b",
+        "accepted_decision": "CANDIDATE",
+        "matched_strategy_input": true,
+        "critic": "DEFER",
+        "candidate_ready": false
+      },
+      {
+        "run_id": "a4a71cbb-28e7-58aa-a8c1-992bf0c351ec",
+        "instrument": "SHFE.FU2701",
+        "input_hash": "5edcfc0a17eb64c798bef57894957c1f198810b49bdb194cbc60a1b7b4a95c95",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "6c534132-e6cf-5f0e-a092-1f060257235e",
+        "instrument": "CZCE.CF701",
+        "input_hash": "c56ff5fcd7e248de27142eed047dcc77e470e612525ebf899fcd556bb78c2d70",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "90909091-a993-5876-a644-0125cfce5580",
+        "instrument": "SHFE.CU2701",
+        "input_hash": "ea1dae5340ba531d9fbe0366923e802becd096903860e1099cb906a845f7e75a",
+        "accepted_decision": "DEFER"
+      },
+      {
+        "run_id": "edf65908-321a-52f8-9948-22d17133d6c4",
+        "instrument": "SHFE.FU2701",
+        "input_hash": "58177b763a881aab86805e16017c928cc7a0bfcaa658d4454d42f65bb82ea2ca",
+        "accepted_decision": "CANDIDATE",
+        "matched_strategy_input": true,
+        "critic": "DEFER",
+        "candidate_ready": false
+      },
+      {
+        "run_id": "8b03c7bf-7c92-5694-bff3-a26399393aa0",
+        "instrument": "DCE.PP2701",
+        "input_hash": "5c87c3c9c5c4421c1753ca689baf96df48b21568306cf3d8e6ee77c34576d344",
+        "accepted_decision": "CANDIDATE",
+        "matched_strategy_input": true,
+        "critic": "DEFER",
+        "candidate_ready": false
+      },
+      {
+        "run_id": "e5bd5010-4587-5dc9-9bc8-b075fd4a3a7f",
+        "instrument": "SHFE.CU2701",
+        "input_hash": "a0c4dbb2f778e7935e0545729f0f7ef107dd3d182666c2ed8a6d9ef0cd1ec56b",
+        "accepted_decision": "DEFER"
+      }
+    ],
+    "orders_submitted": 0
+  },
+  "minute_bar_probe": [
+    {
+      "instrument": "DCE.I2701",
+      "duration_seconds": 300,
+      "probe_bars": 80,
+      "isolated_projection": "READY",
+      "isolated_projection_bars": 12
+    },
+    {
+      "instrument": "DCE.I2701",
+      "duration_seconds": 60,
+      "probe_bars": 80,
+      "isolated_projection": "READY",
+      "isolated_projection_bars": 24
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "duration_seconds": 300,
+      "probe_bars": 80,
+      "isolated_projection": "READY",
+      "isolated_projection_bars": 12
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "duration_seconds": 60,
+      "probe_bars": 80,
+      "isolated_projection": "READY",
+      "isolated_projection_bars": 24
+    }
+  ],
+  "reviewed_files": {
+    "src/futures_agent_os/adapters/tqsdk_research_bars.py": {
+      "before": "796c343a0ed520417e6cc6aaddfaed33a1a0b48b2c25084ed65c97de3914fece",
+      "after": "ce974beb8bd851dc7e62a610435fbe04c22848beeac87b471162064ab8a1f6da"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "before": "a1a6dbcd99563154b627fbf4f37134f5dcb9b047ec6afe5efcc51b4f64d40061",
+      "after": "cea59cf08a8f47fd6da04ae665abd6dab7d594a8c5757d0a4594347c2e53b19a"
+    },
+    "tests/integration/test_arch_008_research_bars_postgresql.py": {
+      "before": "e5b35f6d91f542f52a308ff3f3a8eb9cdea2a86e271c26fcdc21517c06c7a4ad",
+      "after": "dccf217c81bbea67b28f6422dbc6de774f12d2e546398d97e69f621184e102ea"
+    },
+    "tests/contract/test_arch008_lh_deterministic_entry.py": {
+      "before": "4507f8c7ba37f003d211c97d5e8b576f373f811733dd69d5ae81663a4efa6b90",
+      "after": "8d1074bb4e6dad0a77c3e346c30df3afe83ff47347ee41dcf29e9f74bde36a8e"
+    },
+    "tests/contract/test_ten_simulation_strategy.py": {
+      "before": "912122dd53c9d3d5339d2bfd4e5eebec698710bb6dda4c1c6891ad150f8ff50b",
+      "after": "9614df283c7e3b68d7901d352c8ae59ec468248b40502f01c7360b572090f837"
+    }
+  },
+  "local_evidence_sha256": {
+    "format_only.py": "4c38e64d99c5d07e1650ee99d5ebdfd80e26a10e8283f730e058eb51347d9b5f",
+    "review_replay.py": "be0463ed462bc944cd641a390056d3b76b61134a23f18a96e120e9905debcd5a",
+    "probe_bars.py": "b74c03e50a6275b935d8558a9073bb5c5a33f15feb87ec338ccfd5ef14c92ecc",
+    "verify_captures.py": "2efb8baae4f80da857b99d81db9f3717f8a02c52018c829539d50fd6533efeee",
+    "calendar.json": "016c946c371a9098a06b2700f31302d7b43e0c55970f9829f5bcee06e39e66e0",
+    "bar-inputs/source-use.json": "c57fe1b1bd8aaf40446da29fbea7591a471927d32506c4d7a86d659e634eb653",
+    "bar-inputs/worker-config.json": "7751d47b6d4947fad2750f78c03f1423080b9aa38567a9e72562c2d0b4a2e33b",
+    "restart/restart_control.py": "205edcf20a6a8afff3267c1c8f5817f50e1790b674157fca96c3697b2f2645c9",
+    "regression-retry.log": "2de71ac945c4d4901b3355b1c2aa017e4b088c98967b4006bde865fba94d22d0",
+    "installed.log": "28734ece3aa989b32348cbd6e8e7254ef16dec2666eee9f1675aba41a9eaec0d",
+    "full-phase.log": "f44919a3367dc52929a8af8f8919d5f9536d2eb90b5c6c6d38b1e58904be21bc"
+  },
+  "release": {
+    "resumed_at": "2026-12-15T15:46:05.502630+08:00",
+    "observed_at": "2026-12-15T15:46:20.013371+08:00",
+    "service_status": "RECOVERING",
+    "started_at": "2026-12-15T15:41:40.304032+08:00",
+    "pid": 18041,
+    "minutes_worker_pid": 70949,
+    "producer_generation": 31,
+    "producer": "ACTIVE",
+    "mandate_version": 3,
+    "mode_version": 16,
+    "real_routing_enabled": false,
+    "schedulers_healthy": 10,
+    "paused": false,
+    "stop_fence": false,
+    "same_config": true,
+    "same_economics": true,
+    "lots": 0,
+    "working_orders": 0,
+    "pending_commands": 0,
+    "nonterminal_workflows": 0,
+    "orders_since_nov15": 0,
+    "fills_since_nov15": 0,
+    "intents_since_nov15": 0,
+    "execution_readiness": "NOT_CERTIFIED"
+  },
+  "routing": {
+    "coordinator": {
+      "model": "gpt-6.3-astra",
+      "effort": "NOT_EXPOSED"
+    },
+    "implementation": [
+      "/root/strategy_inputs",
+      "/root/lh_gate",
+      "/root/execution_path"
+    ],
+    "reviewer": "/root/independent",
+    "worker_and_reviewer_requested": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "worker_host_reported": {
+      "family": "GPT-6",
+      "exact_profile": "NOT_EXPOSED",
+      "effort": "NOT_EXPOSED",
+      "budget": "NOT_EXPOSED"
+    },
+    "escalated": false,
+    "verdict": "ACCEPT_GUARDED_CLOSED_DEPLOYMENT"
+  }
+}

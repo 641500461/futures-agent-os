@@ -1,0 +1,49 @@
+{
+  "installed_sha256": {
+    "graph": "79732f5ca8ab6c299978009f94eeca4458ac4a6b5537bb9b9107bd37be9a2cdc",
+    "sdk": "1db6196eb4def9d5c3e65f8ad017db1ddf7bf20a4c4f57cb6b78a948b0de4b38"
+  },
+  "receipt_view": {
+    "workflows": 107,
+    "not_evaluated": 107,
+    "diagnostic_counts": {
+      "strategy/LOCAL_TIMEOUT": 91,
+      "main_select/LOCAL_TIMEOUT": 10,
+      "strategy/PROVIDER_UNAVAILABLE": 4,
+      "main_select/PROVIDER_UNAVAILABLE": 2
+    },
+    "result_codes": {
+      "REQUIRED_MODEL_LOCAL_DEADLINE": 91,
+      "ValueError": 12,
+      "REQUIRED_MODEL_UNAVAILABLE": 4
+    },
+    "synthesis_calls": 0,
+    "extra_synthesis_avoided_vs_original": 4,
+    "decisions_digest": "21fe18b4a8e3b89a0d7f28fc3ea8bbd268c3076d4e23cd268fb938100e540d0b",
+    "unchanged_inputs_and_receipts": 107,
+    "orders_authorized": 0
+  },
+  "local_failure_injection": {
+    "workflows": 107,
+    "not_evaluated": 107,
+    "diagnostic_counts": {
+      "strategy/LOCAL_TIMEOUT": 91,
+      "main_select/LOCAL_TIMEOUT": 10,
+      "strategy/PROVIDER_UNAVAILABLE": 4,
+      "main_select/PROVIDER_UNAVAILABLE": 2
+    },
+    "result_codes": {
+      "REQUIRED_MODEL_LOCAL_DEADLINE": 91,
+      "ValueError": 12,
+      "REQUIRED_MODEL_UNAVAILABLE": 4
+    },
+    "synthesis_calls": 0,
+    "extra_synthesis_avoided_vs_original": 4,
+    "decisions_digest": "21fe18b4a8e3b89a0d7f28fc3ea8bbd268c3076d4e23cd268fb938100e540d0b",
+    "unchanged_inputs_and_receipts": 107,
+    "orders_authorized": 0
+  },
+  "remote_calls": 0,
+  "owner_calls": 0,
+  "note": "Same 107 workflows in each arm. No inferred disconnection labels on historic timeouts or generic failed replies."
+}

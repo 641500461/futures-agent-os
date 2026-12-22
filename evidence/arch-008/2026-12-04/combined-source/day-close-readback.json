@@ -1,0 +1,512 @@
+{
+  "read_only": true,
+  "resume": "2026-12-02 15:20:42.656123+08:00",
+  "cutoff_exclusive": "2026-12-04 15:00:00+08:00",
+  "terminal_runs": 115,
+  "by_instrument": {
+    "DCE.I2701": {
+      "runs": 69,
+      "stages": {
+        "WORKFLOW_OR_MODEL_FAILURE": 23,
+        "NO_TRADE": 28,
+        "DATA_STOP": 5,
+        "DEFER": 13
+      },
+      "data_sufficient": 41,
+      "strategy_completed": 10,
+      "strategy_decisions": {
+        "NO_TRADE": 10
+      },
+      "candidates": 0,
+      "owner_intents": 0,
+      "simulated_orders": 0,
+      "simulated_fills": 0
+    },
+    "DCE.LH2701": {
+      "runs": 46,
+      "stages": {
+        "DATA_STOP": 2,
+        "DEFER": 13,
+        "NO_TRADE": 12,
+        "WORKFLOW_OR_MODEL_FAILURE": 19
+      },
+      "data_sufficient": 25,
+      "strategy_completed": 9,
+      "strategy_decisions": {
+        "NO_TRADE": 9
+      },
+      "candidates": 0,
+      "owner_intents": 0,
+      "simulated_orders": 0,
+      "simulated_fills": 0
+    }
+  },
+  "outcomes": {
+    "WORKFLOW_OR_MODEL_FAILURE": 42,
+    "NO_TRADE": 40,
+    "DATA_STOP": 7,
+    "DEFER": 26
+  },
+  "role_failures": [
+    {
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "count": 36
+    },
+    {
+      "role": "main_select",
+      "failure": "ValueError",
+      "wait_stage": null,
+      "provider_code": "other",
+      "count": 2
+    }
+  ],
+  "dec4_failure_receipts": [
+    {
+      "run_id": "3b3fa687-0a8e-5a3c-8771-ea27f1295e62",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.257,
+      "samples": 1
+    },
+    {
+      "run_id": "72019a76-2e83-5a33-b376-6772bb21d1f2",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T09:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 119,
+      "elapsed_s": 119.217,
+      "samples": 1
+    },
+    {
+      "run_id": "dc3cc23e-8d57-5125-bce2-e63f49666c50",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 112,
+      "elapsed_s": 112.215,
+      "samples": 10
+    },
+    {
+      "run_id": "1a453039-1d54-5df6-bc11-2319eeb7f172",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T09:20:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.415,
+      "samples": 16
+    },
+    {
+      "run_id": "86829d01-344d-59a2-9dae-5afae3695e76",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:20:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.23,
+      "samples": 16
+    },
+    {
+      "run_id": "77f6435a-e0e8-5afe-a8b1-ffb7e28c37c0",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:30:00+08:00",
+      "role": "main_select",
+      "failure": "ValueError",
+      "wait_stage": null,
+      "provider_code": "other",
+      "allotted_s": 118,
+      "elapsed_s": 57.958,
+      "samples": 16
+    },
+    {
+      "run_id": "b84bb453-a356-5782-8131-51272dacb3c3",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T09:30:00+08:00",
+      "role": "main_select",
+      "failure": "ValueError",
+      "wait_stage": null,
+      "provider_code": "other",
+      "allotted_s": 118,
+      "elapsed_s": 86.486,
+      "samples": 16
+    },
+    {
+      "run_id": "483e8791-a23a-5052-8798-7b4abb3dc4d0",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.367,
+      "samples": 16
+    },
+    {
+      "run_id": "f1f1c92c-f5e6-50e4-bdea-b06810c3a89b",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T09:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.231,
+      "samples": 16
+    },
+    {
+      "run_id": "fccfdb8c-aa6f-57bb-b04f-8c22cebc7b4a",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T09:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.289,
+      "samples": 16
+    },
+    {
+      "run_id": "100514b7-2e58-55d1-bfef-b2f333e10e43",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T09:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.292,
+      "samples": 16
+    },
+    {
+      "run_id": "5fe2fbd7-dfd6-5da3-ae95-f269167345a2",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T10:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.264,
+      "samples": 16
+    },
+    {
+      "run_id": "fc4508d2-4bee-532b-9704-e2910a2e5057",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T10:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.261,
+      "samples": 16
+    },
+    {
+      "run_id": "8936348a-8287-5a82-9552-e4768a40b287",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T10:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.264,
+      "samples": 16
+    },
+    {
+      "run_id": "2cb41f9e-c70d-5078-816f-bcc17eba34a6",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T10:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.265,
+      "samples": 16
+    },
+    {
+      "run_id": "fa68ba85-9714-53d1-a41b-a97480b43d05",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T10:30:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.224,
+      "samples": 2
+    },
+    {
+      "run_id": "ca82317e-a408-5f42-abe3-d6c2dfc27920",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T10:30:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.226,
+      "samples": 2
+    },
+    {
+      "run_id": "5af6975b-9864-559c-84d8-b54ea49168c3",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T10:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.267,
+      "samples": 11
+    },
+    {
+      "run_id": "2041b71b-34fd-50fa-b31f-9c6579385787",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T10:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.264,
+      "samples": 11
+    },
+    {
+      "run_id": "dfd67bea-ee47-59f2-aea7-7a44d895a705",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T10:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.26,
+      "samples": 16
+    },
+    {
+      "run_id": "890c51ac-b88d-5116-80df-0e35568100e4",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T10:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.16,
+      "samples": 16
+    },
+    {
+      "run_id": "40539384-71f2-5efc-9355-4347747b022a",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T11:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.275,
+      "samples": 16
+    },
+    {
+      "run_id": "0546e266-6315-57f6-b2b7-02eb9384685f",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T11:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.269,
+      "samples": 16
+    },
+    {
+      "run_id": "f9059b33-cfc0-58c0-8e27-16e350d166ab",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T11:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.257,
+      "samples": 16
+    },
+    {
+      "run_id": "fb681cdd-0fc4-53df-b34a-8d3d6f8dc3ce",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T11:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.219,
+      "samples": 16
+    },
+    {
+      "run_id": "567a99fe-91be-5e77-842b-c9a10a17a39f",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T11:20:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.263,
+      "samples": 16
+    },
+    {
+      "run_id": "c9555cd2-dc9c-5371-8784-daa48da2afc0",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T11:20:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.264,
+      "samples": 16
+    },
+    {
+      "run_id": "a7a8369d-2237-5ffd-abef-43a62cb46849",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T13:30:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.209,
+      "samples": 2
+    },
+    {
+      "run_id": "904a0698-7082-522d-9c1e-bce78c9c5204",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:30:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.227,
+      "samples": 1
+    },
+    {
+      "run_id": "d24d3948-abf9-5955-b54b-ad9b3579a0cd",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T13:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.253,
+      "samples": 11
+    },
+    {
+      "run_id": "d2c92411-d136-57f2-86a0-a24ab3dd5535",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:40:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.228,
+      "samples": 8
+    },
+    {
+      "run_id": "fa53c0af-c5a9-55ca-b678-2e14459c4f95",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T13:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.264,
+      "samples": 16
+    },
+    {
+      "run_id": "f910c828-a29b-510f-a2c3-1b50ba26947d",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:50:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.232,
+      "samples": 16
+    },
+    {
+      "run_id": "4ef42bb5-3bdd-507a-8bb3-9904ecc798cd",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T14:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.422,
+      "samples": 16
+    },
+    {
+      "run_id": "3a1b36d8-3a29-51b5-a0cb-30781360be1d",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:00:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 119,
+      "elapsed_s": 119.187,
+      "samples": 16
+    },
+    {
+      "run_id": "115e06e3-0de2-53b5-bf97-2a179122ab27",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-04T14:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.254,
+      "samples": 16
+    },
+    {
+      "run_id": "d76fd066-8d40-5b02-b70f-acbcf6ad25e6",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:10:00+08:00",
+      "role": "main_select",
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "provider_code": null,
+      "allotted_s": 118,
+      "elapsed_s": 118.233,
+      "samples": 16
+    }
+  ]
+}

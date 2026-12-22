@@ -228,6 +228,15 @@ def normalize_tq_contract_metadata(
     )
 
 
+def _incomplete_subscription_quote(error: TqQuoteError) -> bool:
+    """Retry subscription population only; never weaken accepted quote facts."""
+    return str(error) == "quote is future-dated or stale" or str(error) in {
+        f"{field} {reason}"
+        for field in ("last_price", "bid_price1", "ask_price1", "bid_volume1", "ask_volume1")
+        for reason in ("is missing", "is not finite and valid")
+    }
+
+
 def read_tq_contract_metadata(
     requested_symbol: str,
     *,
@@ -263,9 +272,9 @@ def read_tq_contract_metadata(
                     )
                     break
                 except TqQuoteError as error:
-                    if str(error) != "quote is future-dated or stale":
+                    if not _incomplete_subscription_quote(error):
                         raise
-            if not api.wait_update(deadline=deadline):
+            if time.time() >= deadline or not api.wait_update(deadline=deadline):
                 raise TqQuoteError("TqSdk main metadata subscription timed out")
         actual_ref = api.get_quote(main_fact.actual_contract)
         # A newly resolved actual contract needs its own bounded subscription
@@ -316,9 +325,9 @@ def read_tq_contract_metadata(
                     max_age_seconds=max_age_seconds,
                 )
             except TqQuoteError as error:
-                if str(error) != "quote is future-dated or stale":
+                if not _incomplete_subscription_quote(error):
                     raise
-                if not api.wait_update(deadline=deadline):
+                if time.time() >= deadline or not api.wait_update(deadline=deadline):
                     raise TqQuoteError("TqSdk actual contract metadata timed out") from None
                 raw.update(_quote_payload(actual_ref))
     except TqQuoteError:

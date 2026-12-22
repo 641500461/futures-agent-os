@@ -1,0 +1,90 @@
+{
+  "status": "ACCEPT",
+  "verdict_scope": "ISOLATED_STAGED_DIAGNOSTICS_SOURCE_ONLY_NOT_DEPLOYED",
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-01T11:30:29.260311+00:00",
+  "reviewer_identity": "/root/candidate_fix_review",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_host_model": "NOT_EXPOSED",
+  "actual_host_reasoning_effort": "NOT_EXPOSED",
+  "findings": [],
+  "baseline_and_staged_files": {
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": {
+      "baseline_sha256": "c8f263d3395a138e9757fd5fdcb8cf3bc722bf61219c5cb080e48540994499dc",
+      "staged_sha256": "8e60d56084256596fd158d6b4a9485405eb7e11d118681ac12aa8f063cb9eb09"
+    },
+    "scripts/run_live_event_pilot.py": {
+      "baseline_sha256": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+      "staged_sha256": "38b8a2e8de8e0ce80ecb40e783f16899b1dfe7bf306aaac878b910fa2539f808"
+    },
+    "tests/contract/test_maint003_ram_stream.py": {
+      "baseline_sha256": "78b6f366c283a59a487d34c7b7cda0f5ded22932988711429f7ff9c5ba55d277",
+      "staged_sha256": "f1894cdfe29e18ff798cc0824be938721e4c302a23ee4aa6c2e19f5b1e433eb3"
+    }
+  },
+  "patch_sha256": "1578753af4bac82091e3ba2c0a88c2c5dddfc2289123cb3ad2c28f211df0bff9",
+  "resolved_review_issues": [
+    {
+      "issue": "Payload TqQuoteError moved outside prior recoverable handler, changing continuation behavior.",
+      "resolution": "Payload TqQuoteError now uses a fixed safe status and continues; next poll recovery emits one qualified fact. Other unexpected read exceptions remain fatal."
+    },
+    {
+      "issue": "Secondary cleanup KeyboardInterrupt/SystemExit could replace a primary failure.",
+      "resolution": "With an existing primary, secondary BaseException is safely categorized without replacing it; script attempts later local closers. Without a primary, control-flow exceptions preserve original identity and propagation."
+    }
+  ],
+  "review_checks": [
+    "Public stream signature and complete research_grant_for AST are unchanged.",
+    "SDK initialization/subscription/read-normalize/poll and quote/status/stop callbacks carry fixed stage and fixed-category metadata. Unexpected exceptions still stop fail-closed; no retry, authority, strategy, order, fill, ledger, timing or grant change.",
+    "Ordinary stale/invalid normalize_tq_quote domain transitions retain previous behavior and fixed domain messages. Provider-origin payload TqQuoteError does not copy its text.",
+    "TqQuoteError from SDK/callback boundaries is sanitized just like other unexpected errors. Known locally generated chronology/rollover/grant failures retain their fixed messages and primary identity.",
+    "Consumer diagnostic stdout uses fixed category/stage only; underlying error propagates to stream wrapper, which suppresses original exception chain in displayed traceback.",
+    "Adapter and script cleanup preserve primary exceptions, emit only fixed category/component notes, and keep cleanup-only ordinary failures fatal.",
+    "Main script changes only consumer diagnostic and local teardown helpers; original stream invocation arguments and module main guard remain. Tests import staged script without invoking main."
+  ],
+  "independent_tests": {
+    "passed": 71,
+    "exit_code": 0,
+    "additional_risk_cases": 12,
+    "source_import_assertion": "Exact module.__file__ equals isolated staged/src/futures_agent_os/adapters/tqsdk_ram_stream.py before pytest dispatch.",
+    "files": [
+      "staged/tests/contract/test_maint003_ram_stream.py",
+      "tests/contract/test_local_005_tqsdk_quotes.py",
+      "tests/contract/test_maint003_ram_snapshot.py",
+      "independent-tests/test_review_risks.py"
+    ],
+    "risk_coverage": [
+      "Existing TqQuoteError across subscribe/poll/quote/status/stop callback stages: fatal, safe formatted traceback, API closed.",
+      "Secondary KeyboardInterrupt/SystemExit: primary retained in adapter/script and later script cleanup attempted.",
+      "No-primary cleanup interrupts retain exact original exception identity.",
+      "Payload TqQuoteError remains recoverable and secret marker absent from statuses."
+    ],
+    "warning": "One pytest assert-rewrite warning for preimported anyio; no test failure.",
+    "implementation_focused_passed": 93
+  },
+  "limits": [
+    "Root cause of prior real source exits remains UNKNOWN; offline fault injection does not identify it.",
+    "No market/account or production database connection, SDK session, provider call, process operation, production change or reload by reviewer.",
+    "Initial implementation edits in live worktree were restored by root/worker before final staged review; this is not evidence of candidate deployment. Baseline provenance is exact parent-confirmed prior source hashes.",
+    "Only staged candidate is accepted. Controlled release and actual next-failure diagnostics require separate authorization and observation.",
+    "ARCH-008 remains IN_PROGRESS; no Q4, natural-run, order or profitability claim."
+  ],
+  "production_db_access": false,
+  "market_account_access": false,
+  "provider_calls": 0,
+  "process_changes": 0,
+  "production_writes": 0,
+  "files_sha256": {
+    ".runtime/quote-source-diagnostics-20261201/freeze.json": "986b06c6584fdf40fd268f77b19cd740604c08ef338355a32f083d3b0e9a8dec",
+    ".runtime/quote-source-diagnostics-20261201/candidate.patch": "1578753af4bac82091e3ba2c0a88c2c5dddfc2289123cb3ad2c28f211df0bff9",
+    ".runtime/quote-source-diagnostics-20261201/independent-tests/test_review_risks.py": "9d7ef5ed8740cef8bdc8f521e496d4593e97cff9ee147e5cc5ee1a8ff46f4492",
+    ".runtime/quote-source-diagnostics-20261201/independent-tests.log": "ecf5ce5e2b73eea8eb9a5bd674d988f3e8505098d8d4904ccbfcc79215e75f9b",
+    ".runtime/quote-source-diagnostics-20261201/staged/src/futures_agent_os/adapters/tqsdk_ram_stream.py": "8e60d56084256596fd158d6b4a9485405eb7e11d118681ac12aa8f063cb9eb09",
+    ".runtime/quote-source-diagnostics-20261201/staged/scripts/run_live_event_pilot.py": "38b8a2e8de8e0ce80ecb40e783f16899b1dfe7bf306aaac878b910fa2539f808",
+    ".runtime/quote-source-diagnostics-20261201/staged/tests/contract/test_maint003_ram_stream.py": "f1894cdfe29e18ff798cc0824be938721e4c302a23ee4aa6c2e19f5b1e433eb3",
+    ".runtime/quote-source-diagnostics-20261201/baseline/src/futures_agent_os/adapters/tqsdk_ram_stream.py": "c8f263d3395a138e9757fd5fdcb8cf3bc722bf61219c5cb080e48540994499dc",
+    ".runtime/quote-source-diagnostics-20261201/baseline/scripts/run_live_event_pilot.py": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+    ".runtime/quote-source-diagnostics-20261201/baseline/tests/contract/test_maint003_ram_stream.py": "78b6f366c283a59a487d34c7b7cda0f5ded22932988711429f7ff9c5ba55d277"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_OBSERVED_IDENTITY_STARTUP_AND_DEPENDENCY_SKIP_FIRST_CHAIN_ONLY",
+  "reviewed_at": "2026-11-12T13:35:56.276839+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "evidence": [
+    "deployment.json",
+    "../dependency-skip-repair/after-start-resume.json",
+    "independent-restored-snapshot.json",
+    "independent-first-restored-run.json"
+  ],
+  "findings": [
+    "Independent 21:35:16 pilot DB READ ONLY/REPEATABLE READ snapshot confirms unpaused/no fence, g5ACTIVE/exactconfig, RUNNING with current heartbeat/quote, zero lots/working orders and process31506 exact installed script command.",
+    "Current identity/startup/v3_parallel hashes equal reviewed manifest; declared source release boundary records newPID and hashes.",
+    "ROOT startup evidence contains static catalog identity-only LH/I, correct provenance unknown publication, MainSTARTED, I SOURCE_CURRENT and closed LH stale preserved. Canonical resume COMPLETED21:31:41 remains recorded rather than inferred from service.",
+    "First restored natural SCHEDULE I chain has exact revalidated DATA_SUFFICIENT and three completed real provider inputs equal persisted snapshot/assessment. Strategy DEFER and three dependent reviews SKIPPED, zero downstream model usage; old deterministic KeyError no longer occurs in this chain.",
+    "That run was created21:30:37 before canonical resume; exclude from final >=2 created-after-resume acceptance sample."
+  ],
+  "bot_evidence_scope": "Read ROOT recorded native Bot transcript only; 21:31:02 pause statement precedes resume and is not a new defect. No message sent by reviewer.",
+  "remaining": [
+    "At least two distinct mature I runs created >=21:31:41 with different actual snapshots/window minutes",
+    "LH next applicable natural day session >=2 mature runs",
+    "Overall ARCH008 full trade/learning/complete-day acceptance"
+  ],
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "no_control_or_model_actions_by_reviewer": true
+}

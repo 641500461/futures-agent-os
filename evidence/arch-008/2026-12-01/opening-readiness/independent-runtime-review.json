@@ -1,0 +1,106 @@
+{
+  "status": "ACCEPT",
+  "verdict_scope": "EXACT_V2_ISOLATED_OPENING_SCHEDULE_WARMUP_SOURCE_ONLY_NOT_DEPLOYED",
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-01T11:44:52.275933+00:00",
+  "reviewer_identity": "/root/candidate_fix_review",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_host_model": "NOT_EXPOSED",
+  "actual_host_effort": "NOT_EXPOSED",
+  "findings": [],
+  "source_files": {
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": {
+      "baseline_sha256": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5",
+      "staged_sha256": "5d19ad8adf3fa85d2131d9056b2cda87f18e317bc416439137cfe3ec3dbb53c5"
+    },
+    "src/futures_agent_os/adapters/internal_deployment.py": {
+      "baseline_sha256": "7fb1cd755b111d9f145ff3e0cce4976c7141aa8c9541d286b284fff4a117e24b",
+      "staged_sha256": "88d860bd1cde281d7848f67d1c0c8dc7c56cb52fe3509332a09ac8b45b1eee53"
+    },
+    "scripts/run_live_event_pilot.py": {
+      "baseline_sha256": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+      "staged_sha256": "ecf647fa5e93f8f77b21630377eb6869fae172c176d77ca3e9343bde0f339ee8"
+    },
+    "tests/contract/test_arch008_opening_schedule_warmup.py": {
+      "baseline_sha256": null,
+      "staged_sha256": "d3d4163a38284b27075e8ced9ee7ea7d0347be9070353047f23232fcc8a94580"
+    }
+  },
+  "patch_sha256": "2c78fa81a114cfa9b5fac72ae600ae11c03e9161d0cb32d85e3eaf41916bbca7",
+  "resolved_scope_challenge": "v1 pilot caller enabled90 for any Main config. v2 startup helper now returns90 only for decision_scope main-lh-i-simulation and exact two-contract set DCE.LH2701/DCE.I2701 (order independent); all other pilot configs0.",
+  "semantics_verified": [
+    "Only new first-slot SCHEDULE enqueue is delayed until phase_start+90s. No blocking sleep or wait is introduced. Eligibility is not an exact dispatch latency SLA.",
+    "Original scheduled_for/key/payload and 600s grid remain unchanged. Repeated ticks/restart use original phase clock and durable idempotency, never process uptime or a newly shifted due.",
+    "Unfiltered phase base remains available before90 for MARKET/ACCOUNT/SYSTEM sources. Precise phase membership, source origin/key/payload and source cooldown behavior are preserved.",
+    "Source events may legitimately invoke Main before90; the repair does not promise a universal opening model-call delay.",
+    "Pending finalization and previously committed recoverable runs are not delayed again, including after the phase closes; their own original snapshot/lease/producer validation still applies.",
+    "Default delay0 short-circuits before reading previously unused event scheduled_for. Nonzero-offset legacy calendar occurrences are not rebased. Other caller/scope defaults remain0.",
+    "Real ShadowOwner snapshot tests retain original due aging: exactly300s may proceed while phase open, >300 expires. Snapshot timestamp is actual materialization time, not phase start or the warmup release time.",
+    "Short phases ending before90 produce no new first schedule; eligible source/account events remain independent.",
+    "Startup script is AST identical to baseline after removing only the new exact-scope helper and one installed_scheduler keyword. Owner market consumption/protection/exposed-account behavior is not modified.",
+    "Review170s/dispatch165s/specialist90s/synthesis45s and full-plan fixed snapshot+300/phase cap behavior source remains exact prior accepted hashes. No token/model/profile/scope/order/risk/authority expansion."
+  ],
+  "independent_tests": {
+    "passed": 79,
+    "exit_code": 0,
+    "new_independent_risk_tests": 8,
+    "source_import_assertion": "internal_runtime.__file__ exactly equals isolated staged/src before pytest dispatch",
+    "suites": [
+      "staged/tests/contract/test_arch008_opening_schedule_warmup.py",
+      "tests/contract/test_maint004_main_ingress.py",
+      "tests/contract/test_main_calendar_identity.py",
+      "tests/contract/test_main_research_window.py",
+      "tests/contract/test_arch008_review_budget.py",
+      "independent-tests/test_gate_review.py"
+    ],
+    "warning": "One preimported anyio assertion-rewrite warning; no failures."
+  },
+  "independent_historical_replay": {
+    "proof_path": "evidence/arch-008/2026-12-01/opening-readiness/independent-replay-check.json",
+    "raw_event_selection_rebuilt_independently": true,
+    "snapshots_verified": 126,
+    "days": 14,
+    "openings": 42,
+    "sufficient_at_seconds": {
+      "5": 0,
+      "90": 42,
+      "120": 42
+    },
+    "future_or_inherited_phase_rows_used": false,
+    "same_actual_strategy_predicate": true,
+    "Q4_proven": false,
+    "receipt_time_assumption": "Historical event time substitutes local receipt/availability; no local latency/source-health/owner verification.",
+    "scope": "LH only; cannot infer I2701, candidate direction, orders or economics."
+  },
+  "limits": [
+    "No production DB, credentials/account, provider or SDK connection; no isolated DB needed or used by this reviewer.",
+    "No deployment, source installation, reload or process transition by reviewer. Primary runtime source remains unchanged by this candidate review.",
+    "Source-only acceptance does not replace root separate PostgreSQL scheduler/source-event lifecycle or controlled release verification.",
+    "Acceptance applies exactly to v2 preimages and frozen overlay; another staged change to the same pilot script must be composed and reviewed before installation.",
+    "Historical actual 3/55 first-slot sufficiency and 258/394 later observations are separate cohorts from the42-opening LH historical format replay.",
+    "No runtime SLA, current Q4, model candidate, profitability, new order or ARCH-008 completion claim."
+  ],
+  "production_db_calls": 0,
+  "disposable_db_calls": 0,
+  "provider_calls": 0,
+  "credentials_used": false,
+  "production_writes": 0,
+  "process_changes": 0,
+  "files_sha256": {
+    ".runtime/main-opening-warmup-20261201/freeze.json": "e09decb0e44aad22782f5b49b2f4cd6ec5aa76bc6c45b6386e11274375e8db7d",
+    ".runtime/main-opening-warmup-20261201/candidate.patch": "2c78fa81a114cfa9b5fac72ae600ae11c03e9161d0cb32d85e3eaf41916bbca7",
+    ".runtime/main-opening-warmup-20261201/independent-tests.log": "6aaf699c2b57e904cccd47cf6f314367829c88d6ca084d8929c5b3f9f09469ba",
+    ".runtime/main-opening-warmup-20261201/independent-tests/test_gate_review.py": "e81a1375ac0bdaeff6b8f79361944bec6540c8dd8201477aaee5581a45411f46",
+    "evidence/arch-008/2026-12-01/opening-readiness/independent-replay-check.json": "1c04782aeb19158b33d06db6ed24f99e63642393a3486573dcbc0141c168cccd",
+    "evidence/arch-008/2026-12-01/opening-readiness/result.json": "6b81b37ba66b1fa2816cf5795cfc0a15164d5b5f3564030e684deeab8f6879b9",
+    "evidence/arch-008/2026-12-01/opening-readiness/protocol.json": "d1094ed58f19b2cd7c2c5349647f7cad4f6a729eaf55f20ec015b8d72bd30afa",
+    ".runtime/main-opening-warmup-20261201/staged/src/futures_agent_os/agent_orchestration/internal_runtime.py": "5d19ad8adf3fa85d2131d9056b2cda87f18e317bc416439137cfe3ec3dbb53c5",
+    ".runtime/main-opening-warmup-20261201/staged/src/futures_agent_os/adapters/internal_deployment.py": "88d860bd1cde281d7848f67d1c0c8dc7c56cb52fe3509332a09ac8b45b1eee53",
+    ".runtime/main-opening-warmup-20261201/staged/scripts/run_live_event_pilot.py": "ecf647fa5e93f8f77b21630377eb6869fae172c176d77ca3e9343bde0f339ee8",
+    ".runtime/main-opening-warmup-20261201/staged/tests/contract/test_arch008_opening_schedule_warmup.py": "d3d4163a38284b27075e8ced9ee7ea7d0347be9070353047f23232fcc8a94580",
+    ".runtime/main-opening-warmup-20261201/baseline/src/futures_agent_os/agent_orchestration/internal_runtime.py": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5",
+    ".runtime/main-opening-warmup-20261201/baseline/src/futures_agent_os/adapters/internal_deployment.py": "7fb1cd755b111d9f145ff3e0cce4976c7141aa8c9541d286b284fff4a117e24b",
+    ".runtime/main-opening-warmup-20261201/baseline/scripts/run_live_event_pilot.py": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624"
+  }
+}

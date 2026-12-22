@@ -1,0 +1,260 @@
+{
+  "task": "MAINT-001",
+  "date": "2026-10-22",
+  "status": "COMPLETE",
+  "authorization": "User requested 7-day retention and cleanup of .runtime/grok-tq-data in this chat.",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "implementation": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "agent": "01a15f51-c9e2-7531-b164-2c10da336d6f",
+    "self_reported_model": "GPT-6",
+    "self_reported_exact_profile": "NOT_EXPOSED",
+    "self_reported_reasoning_effort": "NOT_EXPOSED"
+  },
+  "reviewer": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "high",
+    "agent": "01a15f53-9841-7603-9385-85107cfd071e",
+    "self_reported_exact_profile": "NOT_EXPOSED",
+    "self_reported_reasoning_effort": "NOT_EXPOSED",
+    "result": "ACCEPT_SOURCE_AND_TARGETED_TESTS",
+    "targeted_tests_passed": 31,
+    "remaining": "Source review complete; operational acceptance recorded separately."
+  },
+  "coordinator": {
+    "model": "GPT-6",
+    "exact_profile": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "before_database": {
+    "lots": 0,
+    "account": [
+      {
+        "cash": 999872.61775,
+        "fees": 22.38225,
+        "config": {
+          "version": 1,
+          "initial_cash": "1000000",
+          "maximum_daily_loss_ratio": "0.01",
+          "maximum_lots_per_contract": "1",
+          "maximum_single_loss_ratio": "0.001",
+          "maximum_distinct_contracts": 2
+        },
+        "singleton": true,
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "created_at": "2026-09-22T23:02:07.347574+08:00",
+        "updated_at": "2026-10-12T10:00:17.669231+08:00",
+        "initial_cash": 1000000,
+        "realized_pnl": -105,
+        "config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+        "daily_start_equity": 999872.61775,
+        "daily_trading_date": "2026-10-22"
+      }
+    ],
+    "fact_count": 7,
+    "fill_count": 2,
+    "ledger_count": 3,
+    "review_count": 1,
+    "pending_orders": 0,
+    "fact_fingerprint": "6c44f6f55ba52084344964edee0fe92c",
+    "fill_fingerprint": "e4529d0d85d5c4c197144b8d827f86ac",
+    "ledger_fingerprint": "27d81617102de3d9e4471eb027351fe2",
+    "review_fingerprint": "7b7fe2a00629c063d974b1c7c692b93c"
+  },
+  "scope": "Filesystem quote objects/manifests only; database review/reflection/source facts/account/order/fill/ledger retained.",
+  "previous_size_claim": "64GB was not verified; directory st_size is not recursive disk usage.",
+  "disk_observations": [
+    "Initial df: about 5GiB available.",
+    "Before any maintenance deletion: about 16GiB available. External free-space changes cannot be attributed to this task.",
+    "2026-10-23 before third run: df about46GiB available. Completed removals total11673337856 allocated bytes; whole-disk free-space movement includes unrelated activity.",
+    "After third run 2026-10-23: df47GiB available. Total removed file allocation12370698240bytes; no attribution of unrelated whole-volume changes."
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/python -m pytest tests/contract/test_tq_retention.py",
+      "result": "8 passed (implementation)"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/contract/test_tq_retention.py tests/contract/test_data_lake_contracts.py tests/contract/test_market_snapshot_contracts.py tests/contract/test_grok_003_capture_source.py -q",
+      "result": "45 passed before final three additional retry/boundary tests; final retention suite independently passed."
+    },
+    {
+      "command": "make check",
+      "result": "PASS: format/lint/mypy (203 files), secret scan, schema 2, unit 1, property 20, contract 1183, health",
+      "log": ".runtime/maint001-make-check.log"
+    },
+    {
+      "command": "plutil -lint deploy/launchd/com.qiu.futures-agent-os.quote-retention.plist.example",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/contract/test_tq_retention.py -q",
+      "result": "8 passed on2026-10-23; no implementation changes since prior make check"
+    }
+  ],
+  "live_cleanup": {
+    "status": "COMPLETE",
+    "launchd_pid": 69281,
+    "trigger": "launchctl kickstart gui/501/com.qiu.futures-agent-os.quote-retention",
+    "dry_run": "Interrupted at 1120000 indexed manifests; no quote files deleted.",
+    "validation": "Final source/test build completes manifest index and ancestor closure before first deletion.",
+    "stdout_log": ".runtime/quote-retention.stdout.log",
+    "progress_log": ".runtime/quote-retention.stderr.log",
+    "first_run_tuning": "Removed Darwin background policy for PID69281 via taskpolicy -B; daily launchd configuration remains low-priority IO/Nice10.",
+    "completed_runs": [
+      {
+        "allocated_bytes_deleted": 9635930112,
+        "applied": true,
+        "candidate_allocated_bytes": 9635930112,
+        "candidate_logical_bytes": 2554022994,
+        "cutoff_utc": "2026-10-14T17:27:49.673892Z",
+        "logical_bytes_deleted": 2554022994,
+        "manifests_deleted": 1176261,
+        "manifests_expired": 1176261,
+        "manifests_retained": 914474,
+        "manifests_scanned": 2090735,
+        "objects_deleted": 1176261,
+        "objects_expired": 1176261,
+        "objects_retained": 914474,
+        "objects_scanned": 2090735,
+        "phase": "complete",
+        "pinned_ancestor_manifests": 0,
+        "retention_days": 7,
+        "root": "/Users/qiu/work/futures-agent-os/.runtime/grok-tq-data",
+        "unexpected_files": 0,
+        "vanished_files": 0
+      },
+      {
+        "allocated_bytes_deleted": 2037407744,
+        "applied": true,
+        "candidate_allocated_bytes": 2037407744,
+        "candidate_logical_bytes": 540971387,
+        "cutoff_utc": "2026-10-15T19:01:02.090253Z",
+        "logical_bytes_deleted": 540971387,
+        "manifests_deleted": 248707,
+        "manifests_expired": 248707,
+        "manifests_retained": 665767,
+        "manifests_scanned": 914474,
+        "objects_deleted": 248707,
+        "objects_expired": 248707,
+        "objects_retained": 665767,
+        "objects_scanned": 914474,
+        "phase": "complete",
+        "pinned_ancestor_manifests": 0,
+        "retention_days": 7,
+        "root": "/Users/qiu/work/futures-agent-os/.runtime/grok-tq-data",
+        "unexpected_files": 0,
+        "vanished_files": 0
+      },
+      {
+        "allocated_bytes_deleted": 697360384,
+        "applied": true,
+        "candidate_allocated_bytes": 697360384,
+        "candidate_logical_bytes": 185120005,
+        "cutoff_utc": "2026-10-16T10:21:30.889410Z",
+        "logical_bytes_deleted": 185120005,
+        "manifests_deleted": 85127,
+        "manifests_expired": 85127,
+        "manifests_retained": 580640,
+        "manifests_scanned": 665767,
+        "objects_deleted": 85127,
+        "objects_expired": 85127,
+        "objects_retained": 580640,
+        "objects_scanned": 665767,
+        "phase": "complete",
+        "pinned_ancestor_manifests": 0,
+        "retention_days": 7,
+        "root": "/Users/qiu/work/futures-agent-os/.runtime/grok-tq-data",
+        "unexpected_files": 0,
+        "vanished_files": 0
+      }
+    ],
+    "completed_allocated_bytes_deleted": 12370698240,
+    "completed_files_deleted": 3020190,
+    "current_run": {
+      "launchd_pid": 4306,
+      "cutoff_utc": "2026-10-16T10:21:30.889410Z",
+      "trigger": "User requested current seven-day expiry cleanup again on 2026-10-23",
+      "status": "COMPLETE"
+    },
+    "last_exit_code": 0,
+    "latest_retained": {
+      "manifests": 580640,
+      "objects": 580640
+    }
+  },
+  "automatic_cleanup": {
+    "installed_plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.quote-retention.plist",
+    "loaded_label": "gui/501/com.qiu.futures-agent-os.quote-retention",
+    "verified_by": "launchctl bootstrap; launchctl print",
+    "interval_seconds": 86400,
+    "retention_days": 7,
+    "runs": 3,
+    "first_run": "COMPLETE",
+    "latest_completed_exit_code": 0,
+    "latest_run": "COMPLETE"
+  },
+  "before_after_query": "BEGIN READ ONLY; SELECT jsonb_build_object('account',(SELECT jsonb_agg(to_jsonb(t)) FROM fao.grok_simulation_account t),'lots',(SELECT count(*) FROM fao.grok_simulation_lot),'pending_orders',(SELECT count(*) FROM fao.grok_simulation_order WHERE status IN ('WORKING','PARTIALLY_FILLED')),'fill_count',(SELECT count(*) FROM fao.grok_simulation_fill),'ledger_count',(SELECT count(*) FROM fao.grok_simulation_ledger),'review_count',(SELECT count(*) FROM fao.grok_learning_trade_review),'fact_count',(SELECT count(*) FROM fao.grok_learning_source_fact),'review_fingerprint',(SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY review_id)) FROM fao.grok_learning_trade_review t),'fact_fingerprint',(SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY fact_id)) FROM fao.grok_learning_source_fact t),'fill_fingerprint',(SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY fill_id)) FROM fao.grok_simulation_fill t),'ledger_fingerprint',(SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY entry_id)) FROM fao.grok_simulation_ledger t)); COMMIT;",
+  "digest_audit": "Six newly introduced commit/config/row digest findings classified as non-secret exact fingerprints in existing baseline; no paths excluded.",
+  "user_model_override": {
+    "effective_at": "2026-10-22 continuation",
+    "scope": "Subsequent subagents for this work",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "historical_assignments_preserved": true
+  },
+  "operational_reviewer": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_reasoning_effort": "low",
+    "agent": "01a16848-0b0b-7d50-8a00-b67fda952687",
+    "result": "ACCEPT",
+    "scope": "Third-run exit status, exact before/after business facts, legacy economic/learning fingerprints.",
+    "self_reported_exact_profile": "NOT_EXPOSED",
+    "self_reported_reasoning_effort": "NOT_EXPOSED",
+    "database_verification": {
+      "transaction": "READ ONLY",
+      "session_timezone": "Asia/Shanghai",
+      "before_third_equals_after": true,
+      "after_equals_legacy_before": true,
+      "cash": "999872.61775",
+      "realized_pnl": "-105",
+      "fees": "22.38225",
+      "lots": 0,
+      "pending_orders": 0,
+      "fill_count": 2,
+      "ledger_count": 3,
+      "review_count": 1,
+      "fact_count": 7,
+      "fill_ledger_review_fact_fingerprints_all_match": true,
+      "daily_trading_date": "2026-10-22",
+      "daily_roll_observed": false
+    },
+    "retained_sample": {
+      "dataset_id": "dataset_00000000-0000-7452-9cba-0d2a97a2808d",
+      "ingested_at": "2026-10-20T06:02:35.557221Z",
+      "readable": true,
+      "hash_valid": true
+    },
+    "expired_samples_absent": [
+      "dataset_00000000-0000-7411-851a-cfeae1810435",
+      "dataset_00000000-0000-7383-b972-3b11f22bd8e4",
+      "dataset_00000000-0000-79f7-9a1a-737596f03d76"
+    ]
+  },
+  "last_updated": "2026-10-23",
+  "previous_operational_reviewer": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_reasoning_effort": "low",
+    "agent": "01a15f86-0b8b-7c70-a4fe-720d09ed2e87",
+    "result": "NOT_RECOVERABLE_AFTER_INTERRUPTION; no completed verdict claimed",
+    "scope": "First-run completion, native last exit status, and read-only comparison of database facts."
+  },
+  "interrupted_preview_scratch_cleanup": {
+    "path": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/fao-tq-retention-3xrn7vvj/index.sqlite",
+    "logical_bytes": 64917504,
+    "reason": "Interrupted read-only preview scratch; directory inspected and no live open handles before removal; rebuildable."
+  },
+  "completed_date": "2026-10-23",
+  "worktree": "Implementation remains uncommitted in pre-existing dirty checkout; unrelated user changes preserved."
+}

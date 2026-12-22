@@ -1,0 +1,35 @@
+{
+  "task": "ARCH-008 LH/I pilot startup metadata subscription population retry",
+  "status": "SOURCE_CANDIDATE_TESTED_NOT_DEPLOYED",
+  "recorded_at": "2026-11-11T17:24:37.054136+00:00",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "reviewer": "PENDING_INDEPENDENT_REVIEW",
+  "diagnosis": "read_tq_contract_metadata immediately propagates nonfinite last_price while subscription may expose datetime before quote prices. Existing stale-only retry is too narrow for population delay. Permanent nonfinite source still correctly times out.",
+  "change": "Retry missing/nonfinite last_price/bid/ask/sizes only during bounded read subscription; original strict quote and metadata normalizers unchanged. Add explicit elapsed deadline check before retry. Conflicting source identity, crossed book and reversed limits remain immediate failures.",
+  "not_done": [
+    "No provider read by implementation agent",
+    "No runtime database writes or services changed",
+    "No cached or manufactured quote values",
+    "No claim of field restoration; permanent NaN still requires root-approved further path"
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_local_007_contract_metadata.py",
+      "result": "30 PASSED (23 existing,7 new)"
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/adapters/tqsdk_contract_metadata.py tests/contract/test_local_007_contract_metadata.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/adapters/tqsdk_contract_metadata.py",
+      "result": "PASS"
+    }
+  ],
+  "files": {
+    "src/futures_agent_os/adapters/tqsdk_contract_metadata.py": "94e4c07a9a69d08016aef3213559803c1c1d9dbfabe78d6b5407234c9b05f8c3",
+    "tests/contract/test_local_007_contract_metadata.py": "762820dddb88cf654d3fc82df3c453bf23bf802ed0b65824f076a06be424c27d"
+  }
+}

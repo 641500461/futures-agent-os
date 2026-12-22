@@ -1,0 +1,406 @@
+{
+  "purpose": "READ_ONLY_STATUS_INSPECTION_NOT_FINAL_ACCEPTANCE",
+  "active_scope": {
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "decision_scope": "main-lh-i-simulation",
+    "authority": "User scope correction on 2026-11-12"
+  },
+  "timezone": "Asia/Shanghai",
+  "requested_day_interpretation": "2026-11-11 daytime and following night; inspection after midnight on Nov12",
+  "nov11_window": "2026-11-11T00:00:00+08:00/2026-11-12T00:00:00+08:00",
+  "model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "independent_acceptance": "NOT_PERFORMED",
+  "tests": "Not run: read-only operational inspection, no behavior changed",
+  "task_status": "IN_PROGRESS/PENDING; unchanged",
+  "inspection_history": [
+    "Initial read-only collection rolled back on an incorrect outbox column name (status); corrected to delivery_state before rerun. No business mutation occurred."
+  ],
+  "queries": {
+    "account": "SELECT initial_cash,cash,realized_pnl,fees,daily_trading_date,updated_at FROM fao.grok_simulation_account",
+    "orders": "SELECT instrument,source_ref,status,count(*) n,min(accepted_at) first_at,max(accepted_at) last_at FROM fao.grok_simulation_order GROUP BY 1,2,3 ORDER BY 1,2,3",
+    "fills": "SELECT f.fill_id,f.order_id,f.instrument,f.direction,f.quantity,f.price,f.fee,f.filled_at,o.source_ref,o.request_key,o.producer_claim FROM fao.grok_simulation_fill f JOIN fao.grok_simulation_order o USING(order_id) ORDER BY filled_at",
+    "lots": "SELECT instrument,quantity,stop_price FROM fao.grok_simulation_lot",
+    "intents": "SELECT outcome,reason,count(*) n FROM fao.arch_trade_intent GROUP BY 1,2",
+    "learning": "SELECT (SELECT count(*) FROM fao.arch_learning_episode) reviewed,(SELECT count(*) FROM fao.arch_learning_freeze) frozen,(SELECT count(*) FROM fao.arch_learning_result) results,(SELECT count(*) FROM agent_shadow.full_plan_review) full_plan_reviews",
+    "nov11_model_calls": "SELECT task_key,content->>'status' status,content->>'failure_code' failure_code,count(*) n,min(recorded_at) first_at,max(recorded_at) last_at FROM agent_shadow.expert_trace WHERE recorded_at>='2026-11-11T00:00:00+08:00' AND recorded_at<'2026-11-12T00:00:00+08:00' AND content->>'implementation_kind'='LLM_PROVIDER' GROUP BY 1,2,3 ORDER BY 1,2,3",
+    "runs_by_trading_date": "SELECT trigger_payload->>'trading_date' trading_date,run_status,count(*) n FROM agent_checkpoint.v3_autonomy_workflow_run WHERE created_at>='2026-11-10T00:00:00+08:00' GROUP BY 1,2 ORDER BY 1,2",
+    "nov11_artifacts": "SELECT content->>'failure_code' failure_code,content->>'review_only' review_only,count(*) n FROM agent_shadow.artifact WHERE recorded_at>='2026-11-11T00:00:00+08:00' AND recorded_at<'2026-11-12T00:00:00+08:00' AND kind='OPPORTUNITY_SCAN' GROUP BY 1,2 ORDER BY n DESC",
+    "ledger": "SELECT entry_type,count(*) n,sum(amount) amount FROM fao.grok_simulation_ledger GROUP BY 1 ORDER BY 1",
+    "reconciliation": "SELECT cash-initial_cash-realized_pnl+fees AS cash_difference,(SELECT count(*) FROM fao.grok_simulation_fill f WHERE NOT EXISTS(SELECT 1 FROM fao.grok_simulation_ledger l WHERE l.fill_id=f.fill_id)) AS fills_without_ledger FROM fao.grok_simulation_account"
+  },
+  "databases": {
+    "fao_maint003_pilot": {
+      "snapshot": {
+        "cutoff": "2026-11-12 01:02:51.577920+08:00",
+        "read_only": "on",
+        "isolation": "repeatable read"
+      },
+      "account": [
+        {
+          "initial_cash": "1000000",
+          "cash": "998664.087000",
+          "realized_pnl": "-1110.0",
+          "fees": "225.913000",
+          "daily_trading_date": "2026-11-12",
+          "updated_at": "2026-11-11 21:16:48.416344+08:00"
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "DCE.I2701",
+          "source_ref": "local-simulation:grok-002",
+          "status": "FILLED",
+          "n": 3,
+          "first_at": "2026-11-11 11:23:14.106244+08:00",
+          "last_at": "2026-11-11 13:37:04.173665+08:00"
+        },
+        {
+          "instrument": "DCE.I2701",
+          "source_ref": "local-simulation:protection",
+          "status": "FILLED",
+          "n": 3,
+          "first_at": "2026-11-11 11:23:14.583799+08:00",
+          "last_at": "2026-11-11 13:37:04.668051+08:00"
+        },
+        {
+          "instrument": "DCE.LH2701",
+          "source_ref": "local-simulation:grok-002",
+          "status": "FILLED",
+          "n": 3,
+          "first_at": "2026-11-11 11:22:14.066858+08:00",
+          "last_at": "2026-11-11 11:28:07.548207+08:00"
+        },
+        {
+          "instrument": "DCE.LH2701",
+          "source_ref": "local-simulation:protection",
+          "status": "FILLED",
+          "n": 3,
+          "first_at": "2026-11-11 11:22:18.059766+08:00",
+          "last_at": "2026-11-11 11:28:08.051814+08:00"
+        }
+      ],
+      "fills": [
+        {
+          "fill_id": "00000000-0000-7046-9642-8db6c2222724",
+          "order_id": "00000000-0000-7298-8d80-429b560ee652",
+          "instrument": "DCE.LH2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "9645.0",
+          "fee": "30.864000",
+          "filled_at": "2026-11-11 11:22:18.059766+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-7172-a9b2-45b0fbe0d10d",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7e6c-97b4-b0bce35d1715",
+          "order_id": "00000000-0000-741b-aab3-ec5e6cd1a289",
+          "instrument": "DCE.LH2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "9635.0",
+          "fee": "30.832000",
+          "filled_at": "2026-11-11 11:22:48.035599+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-7cc9-bac2-11bba84827c9:market_snapshot_00000000-0000-7320-82a3-0635b2803ba0",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-755c-ac71-108b85c323b0",
+          "order_id": "00000000-0000-7475-98cc-b8c760bb018d",
+          "instrument": "DCE.I2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "682.5",
+          "fee": "6.825000",
+          "filled_at": "2026-11-11 11:23:14.583799+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-749d-b0da-a40f6c954cd9",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-78e6-ab3f-2aae31f476da",
+          "order_id": "00000000-0000-74e0-8e19-b6080dda87c5",
+          "instrument": "DCE.I2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "683.5",
+          "fee": "6.835000",
+          "filled_at": "2026-11-11 11:24:44.040371+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-773a-b08b-508b83f83b03:market_snapshot_00000000-0000-7904-b1e9-8a22e5a13ef1",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-726a-9d07-e16f73b3ca1e",
+          "order_id": "00000000-0000-79f4-8dc2-cc11640e0a39",
+          "instrument": "DCE.LH2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "9630.0",
+          "fee": "30.816000",
+          "filled_at": "2026-11-11 11:25:19.534087+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-715b-b93a-238f140a9159",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7eec-b324-de8c4f1b2b1a",
+          "order_id": "00000000-0000-72cc-a97f-0ff806807b65",
+          "instrument": "DCE.LH2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "9640.0",
+          "fee": "30.848000",
+          "filled_at": "2026-11-11 11:25:34.039329+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-7804-bc2c-6c114216b487:market_snapshot_00000000-0000-7d85-859f-2ead051ca4e1",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7a12-8f17-c427faa7bdec",
+          "order_id": "00000000-0000-7e2e-ae00-404ffc44c17e",
+          "instrument": "DCE.LH2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "9640.0",
+          "fee": "30.848000",
+          "filled_at": "2026-11-11 11:28:08.051814+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-7caf-bd8f-34fb23f1cb34",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7e77-9f7c-1e8101247b3f",
+          "order_id": "00000000-0000-7327-b32d-60c8ed43e660",
+          "instrument": "DCE.LH2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "9625.0",
+          "fee": "30.800000",
+          "filled_at": "2026-11-11 13:36:03.673130+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-7519-8834-1dfa5d676be1:market_snapshot_00000000-0000-7fbb-9541-af97efbb801e",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7934-a69a-24f4f736fb05",
+          "order_id": "00000000-0000-7525-aa4a-a0cc0d3ba753",
+          "instrument": "DCE.I2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "682.5",
+          "fee": "6.825000",
+          "filled_at": "2026-11-11 13:36:05.178143+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-7814-ab4d-a2b50920cc54",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7740-af60-c5571bb53da5",
+          "order_id": "00000000-0000-7c1f-96ac-84df708dabac",
+          "instrument": "DCE.I2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "681.5",
+          "fee": "6.815000",
+          "filled_at": "2026-11-11 13:37:03.672088+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-73ae-9b8c-d4a2823be9fd:market_snapshot_00000000-0000-77ec-813c-5e54877687ca",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7585-8560-bf49049ebe59",
+          "order_id": "00000000-0000-7546-b94c-e8799506fc22",
+          "instrument": "DCE.I2701",
+          "direction": "LONG",
+          "quantity": "1",
+          "price": "682.0",
+          "fee": "6.820000",
+          "filled_at": "2026-11-11 13:37:04.668051+08:00",
+          "source_ref": "local-simulation:grok-002",
+          "request_key": "maint003:market_snapshot_00000000-0000-7067-b7a1-2d6fc37bb2b9",
+          "producer_claim": null
+        },
+        {
+          "fill_id": "00000000-0000-7273-a61b-e2b016a5dabd",
+          "order_id": "00000000-0000-7778-bd1c-e461f7aa1ee9",
+          "instrument": "DCE.I2701",
+          "direction": "SHORT",
+          "quantity": "1",
+          "price": "678.5",
+          "fee": "6.785000",
+          "filled_at": "2026-11-11 21:16:48.416344+08:00",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-7a05-b270-463e6ae9d5e0:market_snapshot_00000000-0000-797b-9504-b9b704282065",
+          "producer_claim": null
+        }
+      ],
+      "lots": [],
+      "intents": [],
+      "learning": [
+        {
+          "reviewed": 0,
+          "frozen": 0,
+          "results": 0,
+          "full_plan_reviews": 0
+        }
+      ],
+      "nov11_model_calls": [
+        {
+          "task_key": "main_select",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "n": 30,
+          "first_at": "2026-11-11 21:17:13.616075+08:00",
+          "last_at": "2026-11-11 22:54:09.634694+08:00"
+        },
+        {
+          "task_key": "main_select",
+          "status": "DEFERRED",
+          "failure_code": "TransportClosedError",
+          "n": 1,
+          "first_at": "2026-11-11 22:34:41.992556+08:00",
+          "last_at": "2026-11-11 22:34:41.992556+08:00"
+        },
+        {
+          "task_key": "main_synthesize",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "n": 28,
+          "first_at": "2026-11-11 21:17:58.164029+08:00",
+          "last_at": "2026-11-11 22:54:57.492089+08:00"
+        },
+        {
+          "task_key": "main_synthesize",
+          "status": "DEFERRED",
+          "failure_code": "TransportClosedError",
+          "n": 1,
+          "first_at": "2026-11-11 22:45:46.895385+08:00",
+          "last_at": "2026-11-11 22:45:46.895385+08:00"
+        },
+        {
+          "task_key": "main_synthesize",
+          "status": "DEFERRED",
+          "failure_code": "ValueError",
+          "n": 1,
+          "first_at": "2026-11-11 22:21:06.051699+08:00",
+          "last_at": "2026-11-11 22:21:06.051699+08:00"
+        },
+        {
+          "task_key": "market_regime",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "n": 30,
+          "first_at": "2026-11-11 21:17:32.203681+08:00",
+          "last_at": "2026-11-11 22:54:30.034282+08:00"
+        },
+        {
+          "task_key": "post_trade_main",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "n": 2,
+          "first_at": "2026-11-11 15:21:32.197925+08:00",
+          "last_at": "2026-11-11 15:21:36.143697+08:00"
+        }
+      ],
+      "runs_by_trading_date": [
+        {
+          "trading_date": "2026-11-12",
+          "run_status": "DEFERRED",
+          "n": 396
+        },
+        {
+          "trading_date": null,
+          "run_status": "COMPLETED",
+          "n": 2
+        }
+      ],
+      "nov11_artifacts": [
+        {
+          "failure_code": "EXPIRED_OR_NO_SOURCE",
+          "review_only": null,
+          "n": 365
+        },
+        {
+          "failure_code": null,
+          "review_only": null,
+          "n": 28
+        },
+        {
+          "failure_code": "ValueError",
+          "review_only": null,
+          "n": 3
+        },
+        {
+          "failure_code": null,
+          "review_only": "true",
+          "n": 2
+        }
+      ],
+      "ledger": [
+        {
+          "entry_type": "FEE",
+          "n": 12,
+          "amount": "-225.913000"
+        },
+        {
+          "entry_type": "REALIZED_PNL",
+          "n": 6,
+          "amount": "-1110.0"
+        }
+      ],
+      "reconciliation": [
+        {
+          "cash_difference": "0.000000",
+          "fills_without_ledger": 0
+        }
+      ],
+      "retained_main_execution_events": [
+        {
+          "instrument": "DCE.I2701",
+          "event_at": "2026-11-11 21:16:48.416344+08:00",
+          "changes": {
+            "fills": [
+              {
+                "fee": "6.785000",
+                "price": "678.5",
+                "fill_id": "fill_00000000-0000-7273-a61b-e2b016a5dabd",
+                "version": 1,
+                "order_id": "order_00000000-0000-7778-bd1c-e461f7aa1ee9",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11T13:16:48.416344Z",
+                "instrument": "DCE.I2701",
+                "source_ref": "local-simulation:protection",
+                "schema_version": "1.0"
+              }
+            ],
+            "reductions": []
+          }
+        }
+      ],
+      "latest_synthesis": [
+        {
+          "run_id": "3983d848-24f8-59c0-a991-efd2ab9a4224",
+          "recorded_at": "2026-11-11 22:54:57.492089+08:00",
+          "decision": "DEFER",
+          "summary": "Research-only DEFER. The supplied market_regime deferral blocks a candidate; research was skipped and no other specialist artifacts were supplied. Both prior DCE.I2701 simulation trades stopped out with losses and fees, reinforcing caution without proving strategy performance. Their evidence remains limited to the supplied account and source_decision_scope maint003-live-pilot. Time-ordered market evidence, a falsifiable protected hypothesis and specialist qualification still require research."
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Current state is a point-in-time snapshot, not continuous all-day invariant proof.",
+    "Legacy pilot fills/reviews do not prove Main-originated trade/learning acceptance.",
+    "Nov11 natural day differs from exchange trading_date; following night belongs to Nov12.",
+    "ValueError root cause is not established by failure_code alone.",
+    "This inspection does not observe the Bot UI or validate delivery of the separate summary routine."
+  ],
+  "recorded_at": "2026-11-12T01:02:51.694426+08:00"
+}

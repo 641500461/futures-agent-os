@@ -1,0 +1,207 @@
+{
+  "canonical_resume": "2026-12-01 20:36:02.424003+08:00",
+  "cutoff_exclusive": "2026-12-02 14:37:00+08:00",
+  "read_only": true,
+  "total_runs": 51,
+  "stages": {
+    "DEFER": 11,
+    "NO_TRADE": 15,
+    "WORKFLOW_OR_MODEL_FAILURE": 22,
+    "DATA_STOP": 3
+  },
+  "data_sufficient": 40,
+  "candidate_ready": 0,
+  "canonical_owner_intents": 0,
+  "simulated_orders": 0,
+  "simulated_fills": 0,
+  "failure_codes": {
+    "ValueError": 10,
+    "EXPIRED_OR_NO_SOURCE": 1,
+    "REQUIRED_MODEL_LOCAL_DEADLINE": 4,
+    "GRAPH_DEADLINE": 8
+  },
+  "role_failures": [
+    {
+      "role": "main_select",
+      "code": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "count": 5
+    },
+    {
+      "role": "main_select",
+      "code": "ValueError",
+      "wait_stage": null,
+      "count": 3
+    },
+    {
+      "role": "strategy",
+      "code": "LocalProviderDeadlineExceeded",
+      "wait_stage": "initialize",
+      "count": 2
+    },
+    {
+      "role": "strategy",
+      "code": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "count": 2
+    },
+    {
+      "role": "main_synthesize",
+      "code": "LocalProviderDeadlineExceeded",
+      "wait_stage": "turn_notification",
+      "count": 4
+    },
+    {
+      "role": "main_synthesize",
+      "code": "LocalProviderDeadlineExceeded",
+      "wait_stage": "initialize",
+      "count": 2
+    }
+  ],
+  "provider_returned_failure_codes": {
+    "other": 3
+  },
+  "role_decisions": [
+    {
+      "role": "main_select",
+      "decision": "NO_TRADE",
+      "count": 18
+    },
+    {
+      "role": "strategy",
+      "decision": "NO_TRADE",
+      "count": 11
+    },
+    {
+      "role": "main_synthesize",
+      "decision": "NO_TRADE",
+      "count": 3
+    },
+    {
+      "role": "main_select",
+      "decision": "DEFER",
+      "count": 24
+    },
+    {
+      "role": "main_synthesize",
+      "decision": "DEFER",
+      "count": 9
+    }
+  ],
+  "opening_slots": [
+    {
+      "instrument": "DCE.I2701",
+      "scheduled_for": "2026-12-01T21:00:00+08:00",
+      "enqueue_delay_seconds": 90.778,
+      "samples": 2,
+      "data": "DATA_SUFFICIENT",
+      "stage": "DEFER"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "scheduled_for": "2026-12-02T10:30:00+08:00",
+      "enqueue_delay_seconds": 90.605,
+      "samples": 2,
+      "data": "DATA_SUFFICIENT",
+      "stage": "DEFER"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "scheduled_for": "2026-12-02T10:30:00+08:00",
+      "enqueue_delay_seconds": 120.657,
+      "samples": 2,
+      "data": "DATA_SUFFICIENT",
+      "stage": "DEFER"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "scheduled_for": "2026-12-02T13:30:00+08:00",
+      "enqueue_delay_seconds": 90.991,
+      "samples": 2,
+      "data": "DATA_SUFFICIENT",
+      "stage": "WORKFLOW_OR_MODEL_FAILURE"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "scheduled_for": "2026-12-02T13:30:00+08:00",
+      "enqueue_delay_seconds": 112.719,
+      "samples": 2,
+      "data": "DATA_SUFFICIENT",
+      "stage": "NO_TRADE"
+    }
+  ],
+  "timing_examples": [
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "2026-12-02T09:30:00+08:00",
+      "role": "main_select",
+      "elapsed_since_prior_role_or_graph_start_s": 18.876,
+      "role_elapsed_s": 51.199,
+      "trace_checkpoint_insert_lag_s": 0.008,
+      "graph_elapsed_s": 119.975,
+      "allotted_s": 101,
+      "failure": null,
+      "wait_stage": null
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "2026-12-02T09:30:00+08:00",
+      "role": "strategy",
+      "elapsed_since_prior_role_or_graph_start_s": 46.574,
+      "role_elapsed_s": 3.305,
+      "trace_checkpoint_insert_lag_s": 0.009,
+      "graph_elapsed_s": 119.975,
+      "allotted_s": 3,
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "initialize"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "2026-12-02T09:30:00+08:00",
+      "role": "main_select",
+      "elapsed_since_prior_role_or_graph_start_s": 18.674,
+      "role_elapsed_s": 50.496,
+      "trace_checkpoint_insert_lag_s": 0.006,
+      "graph_elapsed_s": 119.791,
+      "allotted_s": 101,
+      "failure": null,
+      "wait_stage": null
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "2026-12-02T09:30:00+08:00",
+      "role": "strategy",
+      "elapsed_since_prior_role_or_graph_start_s": 47.281,
+      "role_elapsed_s": 3.304,
+      "trace_checkpoint_insert_lag_s": 0.012,
+      "graph_elapsed_s": 119.791,
+      "allotted_s": 3,
+      "failure": "LocalProviderDeadlineExceeded",
+      "wait_stage": "initialize"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "local_slot": "2026-12-02T14:20:00+08:00",
+      "role": "main_select",
+      "elapsed_since_prior_role_or_graph_start_s": 23.885,
+      "role_elapsed_s": 73.378,
+      "trace_checkpoint_insert_lag_s": 0.008,
+      "graph_elapsed_s": 191.271,
+      "allotted_s": 96,
+      "failure": null,
+      "wait_stage": null
+    },
+    {
+      "instrument": "DCE.I2701",
+      "local_slot": "2026-12-02T14:20:00+08:00",
+      "role": "main_select",
+      "elapsed_since_prior_role_or_graph_start_s": 23.892,
+      "role_elapsed_s": 73.393,
+      "trace_checkpoint_insert_lag_s": 0.009,
+      "graph_elapsed_s": 191.275,
+      "allotted_s": 96,
+      "failure": null,
+      "wait_stage": null
+    }
+  ]
+}

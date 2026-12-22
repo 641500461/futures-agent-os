@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-22",
+  "scope": "ARCH-008 isolated historical research only",
+  "basis": "Current user instruction to validate deterministic candidate strategies historically for the existing ten instruments before changing simulation.",
+  "symbols": [
+    "DCE.lh2701",
+    "DCE.i2701",
+    "CZCE.CF701",
+    "DCE.c2701",
+    "DCE.m2701",
+    "DCE.pp2701",
+    "DCE.y2705",
+    "SHFE.au2702",
+    "SHFE.cu2701",
+    "SHFE.fu2701"
+  ],
+  "methods": "Supported TqBacktest and historical serial market data via existing local account only, where available, plus previously retained project research observations. No order operations.",
+  "use": "Local in-project historical strategy screening, aggregate results only. No publication to runtime or external disclosure. Temporary private local calculations only.",
+  "rights": "Do not assume execution or other uses. User-authorized research exercise, subscription terms not independently verified. Do not change existing source grants or use a denied API.",
+  "previous_project_methods": [
+    ".runtime/pork-imbalance-20261201/fetch_backtest_ticks.py",
+    ".runtime/pork-imbalance-20261201/fetch_earlier_minutes.py"
+  ],
+  "recorded_at": "2026-12-22T03:47:16.286529+00:00",
+  "expires": "2027-01-01T00:00:00+08:00",
+  "source": "TqSdk native TqBacktest tick subscription, historical event clock only",
+  "sdk": "3.10.2",
+  "source_refs": [
+    "https://www.shinnytech.com/products/tqsdk",
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.backtest.html",
+    "evidence/arch-008/2026-12-14/standing-simulation/source-use-review.json"
+  ],
+  "allowed_uses": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "environment": "LOCAL_ONLY",
+  "redistribution_allowed": false,
+  "restriction": "Explicit project-local historical research and backtest for this user request only. No bulk raw storage or redistribution. The existing live quote grant is checked for scope and research, does not confer backtest rights, and is unchanged. No execution, replay into live snapshots, current Q4 admission or report export of source rows. SDK support and access do not verify third-party contract terms.",
+  "grant_sha256": {
+    "DCE.LH2701": "4be4f524a99223526ba814a8fb051b3279dca3901310f31ae46c785486663145",
+    "DCE.I2701": "4be4f524a99223526ba814a8fb051b3279dca3901310f31ae46c785486663145",
+    "CZCE.CF701": "54a6b1149603e3080991f2a1a73a5ec0610d720f62cba60587b6f4ace5b2b4db",
+    "DCE.C2701": "ebb0c0cbdec896d97e753c365f34e1439e3cab6911b5f46146291e8717adbdfb",
+    "DCE.M2701": "2f69c8e8e5a6755f663aba6a2d76e039bb5352848cf78edbb90c78c8fee12823",
+    "DCE.PP2701": "68fd46c3de4e5daf8f7d6e2d8be80cd59c42d2b9f23e9babcaa12bdc325c0786",
+    "DCE.Y2705": "41b82f773c8598069dd2bdd5da79313c1b93f9e658a5026bab3a94d62ad2774f",
+    "SHFE.AU2702": "dc4c22b697fef72a1b8e7bfb71c21bd6ef1000a202c7a3c5fe93c8a53331b8d2",
+    "SHFE.CU2701": "7b668e00eae21e0c0f4e002b81e204d722c2192cf224182fa804ff431af76621",
+    "SHFE.FU2701": "33c31c37997058f78a3250ed83ec6c820950f56c4285b831a1aafb9926b9f432"
+  }
+}

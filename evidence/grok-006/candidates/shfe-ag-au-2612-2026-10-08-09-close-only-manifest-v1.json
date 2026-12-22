@@ -1,0 +1,89 @@
+{
+  "task_id": "GROK-006",
+  "artifact_kind": "NON_ACTIVATED_DYNAMIC_ECONOMIC_CANDIDATE_FIELD_MANIFEST",
+  "candidate_file": "shfe-ag-au-2612-2026-10-08-09-close-only-dynamic-v1.json",
+  "reviewed_as_of": "2026-10-08T00:00:00+08:00",
+  "activation_status": "NOT_ACTIVATED; NOT_APPROVED_FOR_OPEN; production rule path untouched",
+  "actual_contracts": ["SHFE.AG2612", "SHFE.AU2612"],
+  "covered_trading_dates": ["2026-10-08", "2026-10-09"],
+  "official_sources": [
+    {
+      "url": "https://www.shfe.com.cn/data/config/currentTradingday.dat",
+      "observed_values": {"currentTradingday": "20261008", "lastTradingday": "20260930"},
+      "use": "Identifies the latest published settlement session at pre-open review, not an assurance that all its economic fields remain unchanged for 2026-10-08 or 2026-10-09."
+    },
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20260930.dat",
+      "raw_file_sha256_prefix_8": "acf863ab",
+      "last_modified_utc": "2026-09-30T08:30:00Z",
+      "exact_rows": {
+        "ag2612": {
+          "TRADINGDAY": "20260930",
+          "TRADEFEERATION": "0.00005",
+          "TRADEFEEUNIT": "0",
+          "DISCOUNTRATE": "1",
+          "SPEC_LONGMARGINRATIO": "0.22",
+          "SPEC_SHORTMARGINRATIO": "0.22"
+        },
+        "au2612": {
+          "TRADINGDAY": "20260930",
+          "TRADEFEERATION": "0",
+          "TRADEFEEUNIT": "20",
+          "DISCOUNTRATE": "0",
+          "SPEC_LONGMARGINRATIO": "0.18",
+          "SPEC_SHORTMARGINRATIO": "0.18"
+        }
+      },
+      "use": "Latest published exact-contract prior settlement. Fees in the candidate are preliminary carry-forward modeling inputs; they need an effective-date and later-notice review before any actual simulated fill."
+    },
+    {
+      "url": "https://www.shfe.com.cn/products/futures/metal/ferrousandpreciousmetal/au_f/",
+      "finding": "The exchange's business-data note defines close-today fee as the ordinary trading fee times DISCOUNTRATE; zero means close-today is waived. This explains the AG 0.00005 and AU CNY 0 close-today values derived from the 2026-09-30 rows."
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "finding": "2026-10-08 08:55-09:00 reopening auction and night-session resumption; AG2612 22% general margin and gold 18% from 2026-09-29 settlement. Post-2026-10-08 settlement gold reversion is conditional; AG2612 is an exception. Special one-sided-market risk measures can still supersede these figures."
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829961.html",
+      "finding": "Silver 15 kg/lot, CNY 1/kg tick, December 15 last trading day subject to holiday adjustment; October general client position ceiling 9000 lots."
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829960.html",
+      "finding": "Gold 1000 g/lot, CNY 0.02/g tick, December 15 last trading day subject to holiday adjustment; October general client position ceiling 9000 lots."
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202601/t20260126_830244.html",
+      "finding": "AG2612 non-hedging daily open ceiling was set at 800 lots from 2026-01-27. This review did not prove the absence of subsequent amendments."
+    },
+    {
+      "url": "https://www.shfe.com.cn/eng/CircularNews/Circular/202606/t20260618_832181.html",
+      "finding": "From 2026-07-06, SHFE futures limit orders have a one-lot minimum and 500-lot per-order maximum. This does not establish a daily opening limit; subsequent amendments still require checking."
+    }
+  ],
+  "candidate_field_status": {
+    "multiplier_tick_last_trading_date": "2026 product-rule facts; future special last-trading-day notice still requires monitoring",
+    "minimum_order_quantity": "1 lot for a futures limit order under the 2026-06-18 SHFE notice, effective 2026-07-06; any later amendment still requires checking",
+    "margin_2026_10_08": "AG 22%, AU 18% from the holiday notice and exact 2026-09-30 settlement rows",
+    "margin_2026_10_09": "AG 22% exception in holiday notice subject to special risk measures; AU 18% is a provisional prior-settlement carry-forward, NOT an established October 9 exchange requirement",
+    "fees_open_close_close_today": "AG 0.00005 / 0.00005 / 0.00005 and AU CNY 20 / CNY 20 / CNY 0 per lot are derived from 2026-09-30 exact-contract rows and DISCOUNTRATE definition; effective October 8/9 schedule and amendments remain unverified",
+    "sessions": "Operator local simulation day/night session profile retained; 2026-10-08 night belongs to 2026-10-09 trading date under the local calendar",
+    "max_open_position": "9000 lots is the October general-client product-rule ceiling for each contract; local simulation account separately caps positions at 1 lot",
+    "max_daily_open_quantity": "500 lots is a stricter operator cap inherited from the prior local profile, NOT an exchange figure; OPEN is disabled regardless",
+    "max_daily_close_quantity": "9000 lots is an operator ceiling in this candidate, not a published exchange daily close limit",
+    "new_open_forbidden_from_and_close_only_from": "2026-10-08 is an operator close-only guard, NOT an exchange delivery restriction date",
+    "offset_rules": "OPEN=false, CLOSE=true, CLOSE_TODAY=true; candidate permits no new risk",
+    "daily_price_limits": "No absolute bounds are stored. Policy only names the Tq same-batch quote source; a qualified exact-contract Q4 quote must establish each day's bounds before consumption."
+  },
+  "unresolved_before_open": [
+    "Domain protection gate in accounting_settlement/persistent_simulation.py::_require_next_session_protection requires the same economic rule and dynamic limit policy to cover the 2026-12-15 last trading day. A release limited to October 8/9 cannot authorize OPEN even if the next trading day is covered; service recovery also checks every intervening natural day through December 15 in scripts/run_grok_simulation_service.py::validate_recovered_dynamic_authority.",
+    "Review a versioned, explicit continuity design for future economic-rule changes instead of projecting October 8 fees or margin to December 15. The current schema cannot express unknown future adjustments as reviewed facts.",
+    "Confirm October 8/9 exact-contract open, ordinary close and close-today fees against applicable later notices and the October 8 settlement when available.",
+    "Resolve AU2612 October 9 margin after the October 8 close/settlement and any one-sided-market measures; verify AG2612 exception remains effective.",
+    "Review official delivery-related restrictions and all applicable later AG/AU daily quantity notices. Candidate delivery dates and daily caps are operator guards, not exchange facts.",
+    "Observe the first qualified October 8 and October 9 actual-contract Q4 quote and anchor each trading date's absolute price limits; pre-open data cannot substitute.",
+    "Obtain an independent review of a revised OPEN release before any activation."
+  ],
+  "independent_review": "GPT-6 Sol/high assigned identity, runtime variant/effort NOT_EXPOSED: ACCEPT as a nonactivated close-only research candidate after manifest correction; REJECT as a production reviewed economic release because October 8/9 fees and October 9 AU margin remain provisional. The loader does not enforce this manifest's activation label.",
+  "verification_scope": "Schema loader and date/contract close-only assertions run in isolated contract tests; no production database, launchd, Bot, runtime rule path, or actual order state was modified."
+}

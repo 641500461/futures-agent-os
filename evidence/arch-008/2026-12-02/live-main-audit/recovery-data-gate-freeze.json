@@ -1,0 +1,74 @@
+{
+  "status": "FROZEN_PRIVATE_CANDIDATE_NOT_DEPLOYED",
+  "frozen_at": "2026-12-02T13:35:40.886332+00:00",
+  "files": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "staged_sha256": "8a9e99fac1c47b26ffa0dc3871f772727d4bff426a024d556b944eabb61e479b",
+      "baseline_sha256": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f"
+    },
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": {
+      "staged_sha256": "fc3d3d946aabce384d140b34fa8b2be130f6cdfbaffd470b8f4595b148521591",
+      "baseline_sha256": "02c244212ef41cb47deb9ee0810cb4f65f016c7f7a50692b1215fbd6c548cfa4"
+    },
+    "tests/contract/test_arch008_recovery_data_gate.py": {
+      "staged_sha256": "044b25d4be046d7f1d80bb12331fde73c8e1b2ce0329080b32ffdaa02171229f",
+      "baseline_sha256": null
+    },
+    "tests/integration/test_arch008_recovery_data_gate_postgresql.py": {
+      "staged_sha256": "f9021e0b82aa61f3df10d8329cb0f9bcab406702b3265e7cedc53441ecd1cfd8",
+      "baseline_sha256": null
+    }
+  },
+  "patch_sha256": "757782528eace4dce0f1a7718bfae4358d02c13f4edc585cdd1049763113130e",
+  "entry": "ExpertShadowCoordinator.__call__ with actualStageCommand SYSTEM+OPPORTUNITY_SCAN before provider/journal; run API unchanged",
+  "scope": [
+    "exact main-lh-i-simulation LH/I plus installedpolicy local scope version1 registered noauthority",
+    "exact observedSERVICE_RESTART_GAP ended-event refs/fullfacts/digest/time/UUIDv7/symbol",
+    "nonempty allapplicable registeredcontracts existingassessment version1 BLOCKED withactualgaps",
+    "otherwise originalgraph; no eventcreation/filter/budget/cooldown/source/owner/protectionchange"
+  ],
+  "result": [
+    "DEFER zero candidate/authority/effects/providertrace",
+    "allactual assessments/policyhash/actualgaps; singularactualassessment for existingFeishuSQL",
+    "fixed deterministic code maps todata in Feishu classificationonly; noSQL/routing/send/dedup/ratechanges"
+  ],
+  "tests": {
+    "contract_and_feishu_passed": 144,
+    "contract_log_sha256": "00ee4d2ea7f21065da9dd99265f3b6bfc03826f6408bab2974f273d6012936b7",
+    "postgresql_passed": 15,
+    "postgresql_log_sha256": "3948bc7fe891cdf9af6a4eac0e326916424e3ebf76f4b3251036ad81e933d2f1",
+    "private_frozen_replay_passed": 1,
+    "private_replay_log_sha256": "e14daf961f7200a789a02c48847aa46265a689a9b6f7e88173595d0a3186ab76",
+    "mypy": "Success: no issues found in 2 source files",
+    "ruff": "PASS4files",
+    "contract_command": "PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch008_recovery_data_gate.py .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch_008_strategy_data_graph.py .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch008_review_budget.py .runtime/main-recovery-data-gate-20261202/staged/tests/unit/test_feishu_main_activity.py",
+    "postgresql_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_arch003_shadow_arch002_shadow_gate_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch008_recovery_data_gate_postgresql.py .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_003_shadow_postgresql.py .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_002_shadow_postgresql.py",
+    "protection_postgresql_passed": 1,
+    "protection_log_sha256": "70211483dfd2e5cd2e64a895b775c66fdb5dd664a051c6e4c97344ef1f5334eb",
+    "protection_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_shadow_recovery_protection_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_007_scheduler_events_postgresql.py::test_slow_event_main_does_not_block_real_position_hard_stop"
+  },
+  "isolated_database": "fao_arch007_arch003_shadow_arch002_shadow_gate_20261202",
+  "private_oracle": {
+    "path": "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/night-recovery-and-schedule-frozen.json",
+    "sha256": "ca3907029773db4c0e606838991133b7312568bf8842fdbc64aa0655696f3301",
+    "public_test_or_source_embeds_raw_oracle": false,
+    "check_file_sha256": "18d057da5468a2c8f6378c30c8eff97dce7b6eddeea1553c690d8513896d3559"
+  },
+  "private_replay": "actualSYSTEM exactallassessments retained zero provider; actualSCHEDULE stillEXPIRED_OR_NO_SOURCE; frozeninput unchanged",
+  "limitations": [
+    "Does not create validQ4 or erase market gaps; regularSCHEDULE still requires current qualifiedquotes",
+    "No live provider/account/DB/service or send action",
+    "InitialprotectionURLprefixrefusal retained; actualhardstopcase reran on matching freshDB without changingfixtureguard"
+  ],
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "independent_review": "PENDING",
+  "live_source_preimages_unchanged": true,
+  "version": 2,
+  "previous_freeze_sha256": "919c23595c44f09a026457d54aa9aa2edbebf16a3854056d594cd697def5315d",
+  "isolated_database_explicitly_released": true,
+  "protection_database_explicitly_released": true,
+  "version2_correction": "Exact symbol allowlist now matches SourceEventReader/initialscheduler: None, exactcontract, KQ.m@DCE.lh orKQ.m@DCE.i; lowercasecontract/generic/wrongprefix/wrongcontract fall back."
+}

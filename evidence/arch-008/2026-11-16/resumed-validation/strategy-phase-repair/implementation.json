@@ -1,0 +1,98 @@
+{
+  "status": "ISOLATED_CANDIDATE_TESTED_PENDING_INDEPENDENT_REVIEW_NO_REAL_QUALIFICATION",
+  "at": "2026-11-16T06:03:21.872243+00:00",
+  "task": "ARCH-008",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "candidate_directory": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-phase-candidate",
+  "scope": [
+    "DCE.LH2701",
+    "DCE.I2701",
+    "main-lh-i-simulation",
+    "simulation_only"
+  ],
+  "diagnosis": {
+    "runs": [
+      "7419b694-94d5-5965-9722-48a136c5e688",
+      "cab4c4b8-f1c7-5038-a5f3-a6d3c797725c"
+    ],
+    "actual_status": "Both DATA_SUFFICIENT, Main/Strategy/Synthesis real COMPLETED, Strategy DEFER, downstream reviews skipped because no usable Strategy artifact",
+    "independent_economic_gaps_also_present": "Both Strategy outputs explicitly lack directional/cost-aware thesis and falsifiable protection/exit, with declining-then-rebounding sample quotes supporting stated uncertainty; cannot attribute those two DEFER outcomes solely to missing downstream reviews",
+    "confirmed_semantic_issue": "Strategy text incorrectly joins absent downstream reviews with proposal deferral; LH stop_condition says withhold candidate until all applicable reviews complete. Actual Strategy upstream={} is expected because Critic/Portfolio/Risk depend on Strategy artifact",
+    "reason_codes": "Current output schema has no reason_codes; cannot machine-isolate causal priority or prove counterfactual candidate generation"
+  },
+  "change": "Only Strategy revision>=7 appends explicit proposal-before-independent-review semantics; old r1-r6 and all other roles unchanged. No direction/cost/protection support still permits NO_TRADE/DEFER; no invented PASS or bypass of mandatory reviewers/fullplan/owner JIT",
+  "files": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+    "tests/contract/test_arch008_strategy_phase_semantics.py": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+    "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+    "tests/fixtures/arch008-phase-before-14-profiles.json": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5"
+  },
+  "validation": {
+    "targeted": "90 passed in 22.94s; targeted.log/xml",
+    "backward_compatibility": "54 role/revision1-6 prompt hashes preserved; installed14 exact profile payloads/qualification identities retained; old6 Strategy unchanged, new7 differs only config.revision and prompt_sha256",
+    "ordering": "Synthetic supported proposal with empty upstream dispatches Strategy then independent Critic/Portfolio/Risk; rejection/defer and missing protection still block",
+    "valid_no_trade": "Data-sufficient but own directional/cost/protection evidence inadequate may NO_TRADE/DEFER, skips dependent reviewers and still synthesizes",
+    "qualification_fencing": "New revision cannot reuse old6 qualification; valid new mock qualification cannot reuse old activation hash",
+    "lint": "PASS",
+    "format": "PASS",
+    "mypy_changed_source": "Success: no issues found in 1 source file",
+    "full_contract_unit_property": "1773 passed, 2 skipped in 51.82s; full-tests.log/xml; one new complete run after static compatibility-fixture fix",
+    "complete_regression_runs": 2,
+    "frozen_hashes_after_full_run": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+      "tests/contract/test_arch008_strategy_phase_semantics.py": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+      "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+      "tests/fixtures/arch008-phase-before-14-profiles.json": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5"
+    },
+    "fixture_links": {
+      "migrations": "/Users/qiu/work/futures-agent-os/migrations",
+      "alembic.ini": "/Users/qiu/work/futures-agent-os/alembic.ini",
+      "Makefile": "/Users/qiu/work/futures-agent-os/Makefile",
+      "datasets": "/Users/qiu/work/futures-agent-os/datasets",
+      "docs": "/Users/qiu/work/futures-agent-os/docs",
+      "schemas": "/Users/qiu/work/futures-agent-os/schemas",
+      "README.md": "/Users/qiu/work/futures-agent-os/README.md",
+      ".secrets.baseline": "/Users/qiu/work/futures-agent-os/.secrets.baseline",
+      "examples": "/Users/qiu/work/futures-agent-os/examples",
+      "scripts": "/Users/qiu/work/futures-agent-os/scripts",
+      ".github": "/Users/qiu/work/futures-agent-os/.github",
+      "prompts": "/Users/qiu/work/futures-agent-os/prompts",
+      "evidence/grok-006/official-shfe-experiment-2026-09-23.json": "/Users/qiu/work/futures-agent-os/evidence/grok-006/official-shfe-experiment-2026-09-23.json",
+      "evidence/v5-012/release-review-2026-09-12.json": "/Users/qiu/work/futures-agent-os/evidence/v5-012/release-review-2026-09-12.json",
+      "evidence/v5-012/paper-scope-decision-2026-09-12.json": "/Users/qiu/work/futures-agent-os/evidence/v5-012/paper-scope-decision-2026-09-12.json",
+      "evidence/v5-012/runtime-cost-baseline-2026-09-12.json": "/Users/qiu/work/futures-agent-os/evidence/v5-012/runtime-cost-baseline-2026-09-12.json",
+      "evidence/mvp-r-004/product-pivot-2026-09-02.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-004/product-pivot-2026-09-02.json",
+      "evidence/v5-exit/independent-review-2026-09-12.json": "/Users/qiu/work/futures-agent-os/evidence/v5-exit/independent-review-2026-09-12.json",
+      "evidence/mvp-r-005/scorecard.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-005/scorecard.json",
+      "evidence/mvp-r-005/reviewer-rejection-2026-09-02.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-005/reviewer-rejection-2026-09-02.json",
+      "evidence/mvp-r-003/discovery/scorecard.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-003/discovery/scorecard.json",
+      "evidence/mvp-r-004/discovery/scorecard.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-004/discovery/scorecard.json",
+      "evidence/mvp-r-004/discovery/user-blind-eval.json": "/Users/qiu/work/futures-agent-os/evidence/mvp-r-004/discovery/user-blind-eval.json",
+      "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-dynamic-v6.json": "/Users/qiu/work/futures-agent-os/evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-dynamic-v6.json",
+      "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-close-only-dynamic-v2.json": "/Users/qiu/work/futures-agent-os/evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-close-only-dynamic-v2.json",
+      "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-09-close-only-dynamic-v1.json": "/Users/qiu/work/futures-agent-os/evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-09-close-only-dynamic-v1.json",
+      "evidence/grok-006/candidates/shfe-ag-au-2612-continuous-training-v7.json": "/Users/qiu/work/futures-agent-os/evidence/grok-006/candidates/shfe-ag-au-2612-continuous-training-v7.json"
+    },
+    "full_run_completed_at": "2026-11-16T06:06:18.480092+00:00"
+  },
+  "qualification": "NOT_PERFORMED; candidate-profile.json has no receipt/activation; qualification-plan.json describes fresh Strategy-only exact profile and 13 preserved receipts, full14 passive replay, new bundle/matching canonical authority/config and separate scope-preserving activation",
+  "unchanged": [
+    "Product src/tests and watched source hashes",
+    "Main and other13 profiles/schema/input/model/effort/budgets/tools/data contracts/policy/risk/owner",
+    "Current g5/configeffe/binding3/bundle790/PID59918",
+    "No real provider/qualification call, DB write, deployment, service action or synthetic trading"
+  ],
+  "acceptance_limit": "Offline/fake-provider tests prove contract and deterministic ordering only. They do not show a real model understands new prompt, a natural7 candidate/trade, new qualification, deployment or overall ARCH008 completion.",
+  "product_source_hashes_still_unchanged": true,
+  "compatibility_fixture_fix": {
+    "reason": "Old compatibility test read current installedStrategy as old6, which becomes wrong after actualStrategy7 installation",
+    "change": "Use static minimal before14 profilepayload/hash fixture extracted from saved pre-qualification experts/full; no provider input/receipt/credentials in fixture; remove absolute PROJECT/current-installed dependency",
+    "new_fixture": "tests/fixtures/arch008-phase-before-14-profiles.json",
+    "new_fixture_sha256": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5",
+    "regression": "Already-installed-r7 synthetic state plus Path guard proves compatibility test never reads currentinstalled registry",
+    "source_profile_qualification_unchanged": true,
+    "old_logs": "implementation.before-static-fixture.json/frozen-hashes.before-static-fixture.json/full-tests.before-static-fixture.xml preserve prior evidence"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PRIOR_STATIC_ACCEPTANCE_RETRACTED_PENDING_ROLE_CORRECTION_AND_REAL_SQL_VALIDATION",
+  "at": "2026-11-16T03:41:06.548966+00:00",
+  "prior_review": "deployment-helper-review.json",
+  "missed_issue": "canonical helper used SET LOCAL ROLE fao_runtime before SHARE ROW EXCLUSIVE command-table lock and processor mutation; this producer role has SELECT/INSERT but not UPDATE/DELETE/TRUNCATE. Static review did not verify real SQL privilege boundary.",
+  "observed_effect": "Preflight succeeded, pause ProgrammingError; transaction rolled back, paused false, no fence, no task command; source not copied, PID10725 continued.",
+  "classification": "DEPLOYMENT_HELPER_REVIEW_OMISSION_NOT_PRODUCT_RESEARCH_OR_PROVIDER_FAILURE",
+  "corrective_acceptance": [
+    "Keep existing production role privileges unchanged",
+    "Separate producer submission from existing owner/consumer connection work",
+    "Actual migrated fao_arch004_shadow_* PostgreSQL positive/negative tests",
+    "Exact canonical pause idempotent replay and unrelated-command rejection rollback"
+  ],
+  "reviewer": {
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "production_actions": false
+}

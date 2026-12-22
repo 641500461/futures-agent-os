@@ -1,0 +1,85 @@
+{
+  "schema_version": "arch008-native-frozen-replay-and-semantic-dedup/1",
+  "recorded_at": "2026-11-04T15:44:12.193283+00:00",
+  "status": "SOURCE_CANDIDATE_TESTED_AWAITING_INDEPENDENT_EXPERIMENT_GATE",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "provider_reasoning_metadata": "NOT_EXPOSED",
+  "model_called_by_this_work": false,
+  "actual_experiment_executed": false,
+  "production_mutations": false,
+  "original_native_catalog_modified": false,
+  "freeze_display": "SHA256_PREFIX7_FULL_LOCAL_ONLY",
+  "freeze": {
+    "scripts/prepare_arch008_research_proposals.py": "8fe2c12",
+    "scripts/run_arch_learning_worker.py": "e030a39",
+    "scripts/run_arch007_learning_daemon.py": "7cd266c",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "60be87a",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c7b49d",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "7a7ad13",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1e1a53d",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1cdb961",
+    "src/futures_agent_os/learning_review/arch_learning.py": "d0ab29b",
+    "migrations/versions/0035_arch_008_research_proposals.py": "c505e99",
+    "tests/contract/test_arch_008_research_proposals.py": "95e116f",
+    "tests/integration/test_arch_008_research_proposals_postgresql.py": "751cfe4",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md": "8d46584",
+    "scripts/replay_arch008_frozen_proposal.py": "f879474"
+  },
+  "full_source_freeze_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/hypothesis-source-freeze-v3.json",
+  "delta_files": [
+    "scripts/replay_arch008_frozen_proposal.py",
+    "scripts/prepare_arch008_research_proposals.py",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py",
+    "migrations/versions/0035_arch_008_research_proposals.py",
+    "tests/contract/test_arch_008_research_proposals.py",
+    "tests/integration/test_arch_008_research_proposals_postgresql.py",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md"
+  ],
+  "verification": [
+    {
+      "command": "FAO_DATABASE_URL=<disposable fao_arch008_shadow_research_inputs_20261104> .venv/bin/pytest -o addopts= -q tests/contract/test_arch_008_research_proposals.py tests/integration/test_arch_008_research_proposals_postgresql.py tests/contract/test_arch_007_operational_wrappers.py tests/contract/test_arch_005_learning_consumer.py",
+      "result": "67 PASS",
+      "proposal_contract_tests": 33,
+      "proposal_pg_tests": 4
+    },
+    {
+      "command": ".venv/bin/ruff check <six candidate Python delta files>",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src",
+      "result": "PASS_224_SOURCE_FILES"
+    },
+    {
+      "command": "isolated 0035 downgrade to 0034 then upgrade head",
+      "result": "PASS_AMENDED_SEMANTIC_UNIQUE_SCHEMA"
+    }
+  ],
+  "semantic_dedup": [
+    "Compiled signal/parameters/control/metric/market/horizon/cutoff/instrument/dataset/window/config/criterion/code identity, excluding labels/prose/evidence-ref differences.",
+    "Generation retains raw outputs and records a semantic duplicate validation failure; does not rewrite actual previous native output.",
+    "Unique account/scope/strategy/semantic key prevents semantic duplicate SQL publication while identical content remains idempotent."
+  ],
+  "experiment_helper": [
+    "Exact supplied private catalog SHA and hypothesis identity; exactly one proposal.",
+    "Reprepare must equal original immutable prepared design before tools.",
+    "Verification-only default; actual five-tool replay requires explicit --execute-experiment.",
+    "VERIFIED_BEFORE_TOOLS recorded before one backend invocation; full actual payload retained privately even if later validation fails.",
+    "Typed complete exactly-five-tool payload must preserve hypothesis, plan and criterion scope; no desired verdict, retry, model call, publication, activation or trading."
+  ],
+  "bounded_command_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/frozen-proposal-experiment-command.json",
+  "role_bundle_readback": {
+    "actual_prefix7": "658a2ac",
+    "matches_prior_installed_qualified_bundle": true,
+    "model_called": false,
+    "full_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/role-bundle-readback-after-hypothesis-delta.json"
+  },
+  "limitations": [
+    "Prepared native strategy-version label remains research-only, not qualified or activated strategy evidence.",
+    "Historical result is retrospective policy evidence, never current edge or natural trade/review/learning-consumption proof.",
+    "No production migration/config/service or authority change is authorized by this source record.",
+    "ARCH008 remains PENDING."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task": "ARCH-007",
+  "verdict": "READY_FOR_PAUSED_DEPLOYMENT",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_runtime_metadata": "NOT_EXPOSED"
+  },
+  "scope": "Source, disposable PostgreSQL owner/runtime mechanism, read-only private candidate and installed configuration. Does not complete ARCH-007.",
+  "open_findings": [],
+  "source_manifest": "final-freeze-and-config.json",
+  "checks": {
+    "fresh_migration_to_0033": "PASS",
+    "final_combined_test": "35 passed; one global-zero-order test contaminated by earlier canonical owner test orders",
+    "clean_fullphase_and_independent_rerun": "20 passed in 16.72s",
+    "producer_and_independent_probes_in_combined_run": "16 passed",
+    "current_real_qualifications_replayed": "9 research + 5 full-phase passed; qualification is not activation",
+    "frozen_files": "27/27 current freeze match including5 health increment files",
+    "candidate_installed_settings": "16/16 checks pass; runtime registry files byte-identical private copies; historical qualification evidence unchanged",
+    "migration_roundtrip": "0033\u21920032\u21920033 PASS on review disposable DB",
+    "arch004_005_regression": "37 passed in26.94s; governed replay skipped without opt-in; all11 ARCH006 tests intentionally skipped by ARCH006-only DB guard (not claimed as executed)",
+    "health_increment": "33 passed in9.66s combined producer/health/9 independent probes, current false\u2192canonicalRESOLVED capability demonstrated"
+  },
+  "authorized_next_steps": [
+    "guarded stop preserving protection recovery token",
+    "backup/migrate",
+    "apply reviewed candidate while account paused",
+    "start service with exact reviewed installed config, NEW_OPEN paused"
+  ],
+  "not_authorized_by_this_verdict": [
+    "ACTIVE or owner resume without current Q4 and field review",
+    "legacy Bot producer or timers resumption",
+    "real order routing"
+  ],
+  "pending_field_acceptance": [
+    "fresh exact-contract owner Q4 after market resumes",
+    "actual internal Main workflow trace with truthful DEFER permitted",
+    "unique producer/generation and old-route/old-work fence evidence",
+    "retained lots/cash/ledger and report/review inventory",
+    "guarded rollback and protection continuity evidence"
+  ],
+  "evidence": [
+    "final-producer-fullphase-independent.log",
+    "fresh-fullphase-independent.log",
+    "fresh-migration.log",
+    "expert-qualification-replay.json",
+    "fullphase-qualification-replay.json",
+    "final-freeze-and-config.json",
+    "migration-roundtrip.log",
+    "arch004-006-regression.log",
+    "source-review.json",
+    "health-increment-review.json",
+    "health-and-producer-frozen-final.log"
+  ],
+  "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28"
+}

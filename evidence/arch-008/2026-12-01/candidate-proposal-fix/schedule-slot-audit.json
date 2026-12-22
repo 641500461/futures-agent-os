@@ -1,0 +1,441 @@
+{
+  "status": "READ_ONLY_ORIGINAL_663_SLOT_RECONCILIATION",
+  "checked_at": "2026-12-01T10:36:34.919538+00:00",
+  "archive_sha256": "3f213e2621b370811479210c14eb9f49d45c64e12874e2dbac404801ebf55719",
+  "production_writes": 0,
+  "model_calls": 0,
+  "full_sample": {
+    "terminal_rows": 663,
+    "distinct_due_slots": 202,
+    "additional_rows_same_due_slot": 461,
+    "slots_with_repeats": 23,
+    "distinct_calendar_hashes": 503,
+    "expired_rows": 412,
+    "qualified_quote_rows": 251,
+    "slots_with_qualified_quote": 199,
+    "slots_with_select_receipt": 198,
+    "slots_with_completed_select": 172,
+    "select_receipt_states": {
+      "COMPLETED": 224,
+      "NO_RECEIPT": 413,
+      "DEFERRED": 26
+    },
+    "completed_select_decisions": {
+      "DEFER": 205,
+      "NO_TRADE": 19
+    },
+    "select_failures": {
+      "TransportClosedError": 2,
+      "LocalProviderDeadlineExceeded": 8,
+      "ValueError": 16
+    },
+    "graph_row_states": {
+      "other_without_ready_candidate": 69,
+      "expired_before_model": 412,
+      "failure:ValueError": 40,
+      "strategy_data_blocked": 31,
+      "data_sufficient:DEFER": 96,
+      "failure:STALE_SOURCE": 1,
+      "data_sufficient:NO_TRADE": 12,
+      "failure:RuntimeError": 1,
+      "failure:GRAPH_DEADLINE": 1
+    },
+    "candidate_ready_rows": 0,
+    "owner_intent_rows": 0,
+    "owner_order_rows": 0
+  },
+  "after_2026_11_12": {
+    "terminal_rows": 181,
+    "distinct_due_slots": 180,
+    "additional_rows_same_due_slot": 1,
+    "slots_with_repeats": 1,
+    "distinct_calendar_hashes": 27,
+    "expired_rows": 4,
+    "qualified_quote_rows": 177,
+    "slots_with_qualified_quote": 177,
+    "slots_with_select_receipt": 176,
+    "slots_with_completed_select": 150,
+    "select_receipt_states": {
+      "COMPLETED": 150,
+      "DEFERRED": 26,
+      "NO_RECEIPT": 5
+    },
+    "completed_select_decisions": {
+      "DEFER": 136,
+      "NO_TRADE": 14
+    },
+    "select_failures": {
+      "TransportClosedError": 2,
+      "LocalProviderDeadlineExceeded": 8,
+      "ValueError": 16
+    },
+    "graph_row_states": {
+      "strategy_data_blocked": 31,
+      "data_sufficient:DEFER": 96,
+      "failure:ValueError": 35,
+      "expired_before_model": 4,
+      "failure:STALE_SOURCE": 1,
+      "data_sufficient:NO_TRADE": 12,
+      "failure:RuntimeError": 1,
+      "failure:GRAPH_DEADLINE": 1
+    },
+    "candidate_ready_rows": 0,
+    "owner_intent_rows": 0,
+    "owner_order_rows": 0
+  },
+  "days": {
+    "2026-11-12": {
+      "terminal_rows": 482,
+      "distinct_due_slots": 22,
+      "additional_rows_same_due_slot": 460,
+      "slots_with_repeats": 22,
+      "distinct_calendar_hashes": 476,
+      "expired_rows": 408,
+      "qualified_quote_rows": 74,
+      "slots_with_qualified_quote": 22,
+      "slots_with_select_receipt": 22,
+      "slots_with_completed_select": 22,
+      "select_receipt_states": {
+        "COMPLETED": 74,
+        "NO_RECEIPT": 408
+      },
+      "completed_select_decisions": {
+        "DEFER": 69,
+        "NO_TRADE": 5
+      },
+      "select_failures": {},
+      "graph_row_states": {
+        "other_without_ready_candidate": 69,
+        "expired_before_model": 408,
+        "failure:ValueError": 5
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-13": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 3,
+      "expired_rows": 0,
+      "qualified_quote_rows": 23,
+      "slots_with_qualified_quote": 23,
+      "slots_with_select_receipt": 23,
+      "slots_with_completed_select": 22,
+      "select_receipt_states": {
+        "COMPLETED": 22,
+        "DEFERRED": 1
+      },
+      "completed_select_decisions": {
+        "DEFER": 22
+      },
+      "select_failures": {
+        "TransportClosedError": 1
+      },
+      "graph_row_states": {
+        "strategy_data_blocked": 7,
+        "data_sufficient:DEFER": 14,
+        "failure:ValueError": 2
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-16": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 3,
+      "expired_rows": 0,
+      "qualified_quote_rows": 23,
+      "slots_with_qualified_quote": 23,
+      "slots_with_select_receipt": 23,
+      "slots_with_completed_select": 22,
+      "select_receipt_states": {
+        "COMPLETED": 22,
+        "DEFERRED": 1
+      },
+      "completed_select_decisions": {
+        "DEFER": 22
+      },
+      "select_failures": {
+        "TransportClosedError": 1
+      },
+      "graph_row_states": {
+        "strategy_data_blocked": 3,
+        "data_sufficient:DEFER": 18,
+        "failure:ValueError": 2
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-17": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 3,
+      "expired_rows": 0,
+      "qualified_quote_rows": 23,
+      "slots_with_qualified_quote": 23,
+      "slots_with_select_receipt": 23,
+      "slots_with_completed_select": 23,
+      "select_receipt_states": {
+        "COMPLETED": 23
+      },
+      "completed_select_decisions": {
+        "DEFER": 23
+      },
+      "select_failures": {},
+      "graph_row_states": {
+        "data_sufficient:DEFER": 21,
+        "strategy_data_blocked": 2
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-18": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 4,
+      "expired_rows": 1,
+      "qualified_quote_rows": 22,
+      "slots_with_qualified_quote": 22,
+      "slots_with_select_receipt": 22,
+      "slots_with_completed_select": 22,
+      "select_receipt_states": {
+        "COMPLETED": 22,
+        "NO_RECEIPT": 1
+      },
+      "completed_select_decisions": {
+        "DEFER": 22
+      },
+      "select_failures": {},
+      "graph_row_states": {
+        "strategy_data_blocked": 6,
+        "failure:ValueError": 5,
+        "data_sufficient:DEFER": 11,
+        "expired_before_model": 1
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-19": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 3,
+      "expired_rows": 1,
+      "qualified_quote_rows": 22,
+      "slots_with_qualified_quote": 22,
+      "slots_with_select_receipt": 22,
+      "slots_with_completed_select": 0,
+      "select_receipt_states": {
+        "DEFERRED": 22,
+        "NO_RECEIPT": 1
+      },
+      "completed_select_decisions": {},
+      "select_failures": {
+        "LocalProviderDeadlineExceeded": 6,
+        "ValueError": 16
+      },
+      "graph_row_states": {
+        "failure:ValueError": 22,
+        "expired_before_model": 1
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-20": {
+      "terminal_rows": 13,
+      "distinct_due_slots": 13,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 2,
+      "expired_rows": 0,
+      "qualified_quote_rows": 13,
+      "slots_with_qualified_quote": 13,
+      "slots_with_select_receipt": 13,
+      "slots_with_completed_select": 13,
+      "select_receipt_states": {
+        "COMPLETED": 13
+      },
+      "completed_select_decisions": {
+        "DEFER": 13
+      },
+      "select_failures": {},
+      "graph_row_states": {
+        "strategy_data_blocked": 2,
+        "data_sufficient:DEFER": 9,
+        "failure:ValueError": 1,
+        "failure:STALE_SOURCE": 1
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-24": {
+      "terminal_rows": 20,
+      "distinct_due_slots": 19,
+      "additional_rows_same_due_slot": 1,
+      "slots_with_repeats": 1,
+      "distinct_calendar_hashes": 4,
+      "expired_rows": 1,
+      "qualified_quote_rows": 19,
+      "slots_with_qualified_quote": 19,
+      "slots_with_select_receipt": 19,
+      "slots_with_completed_select": 18,
+      "select_receipt_states": {
+        "DEFERRED": 1,
+        "COMPLETED": 18,
+        "NO_RECEIPT": 1
+      },
+      "completed_select_decisions": {
+        "DEFER": 15,
+        "NO_TRADE": 3
+      },
+      "select_failures": {
+        "LocalProviderDeadlineExceeded": 1
+      },
+      "graph_row_states": {
+        "failure:ValueError": 2,
+        "data_sufficient:DEFER": 8,
+        "strategy_data_blocked": 6,
+        "expired_before_model": 1,
+        "data_sufficient:NO_TRADE": 3
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-11-30": {
+      "terminal_rows": 10,
+      "distinct_due_slots": 10,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 2,
+      "expired_rows": 1,
+      "qualified_quote_rows": 9,
+      "slots_with_qualified_quote": 9,
+      "slots_with_select_receipt": 9,
+      "slots_with_completed_select": 9,
+      "select_receipt_states": {
+        "NO_RECEIPT": 1,
+        "COMPLETED": 9
+      },
+      "completed_select_decisions": {
+        "DEFER": 7,
+        "NO_TRADE": 2
+      },
+      "select_failures": {},
+      "graph_row_states": {
+        "expired_before_model": 1,
+        "strategy_data_blocked": 1,
+        "data_sufficient:DEFER": 6,
+        "data_sufficient:NO_TRADE": 2
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "2026-12-01": {
+      "terminal_rows": 23,
+      "distinct_due_slots": 23,
+      "additional_rows_same_due_slot": 0,
+      "slots_with_repeats": 0,
+      "distinct_calendar_hashes": 3,
+      "expired_rows": 0,
+      "qualified_quote_rows": 23,
+      "slots_with_qualified_quote": 23,
+      "slots_with_select_receipt": 22,
+      "slots_with_completed_select": 21,
+      "select_receipt_states": {
+        "NO_RECEIPT": 1,
+        "DEFERRED": 1,
+        "COMPLETED": 21
+      },
+      "completed_select_decisions": {
+        "DEFER": 12,
+        "NO_TRADE": 9
+      },
+      "select_failures": {
+        "LocalProviderDeadlineExceeded": 1
+      },
+      "graph_row_states": {
+        "failure:RuntimeError": 1,
+        "failure:ValueError": 1,
+        "failure:GRAPH_DEADLINE": 1,
+        "data_sufficient:DEFER": 9,
+        "data_sufficient:NO_TRADE": 7,
+        "strategy_data_blocked": 4
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    }
+  },
+  "nov24_1000_source_revision_example": [
+    {
+      "run_id": "8b24dd03-56c8-59f2-95e3-2e56629447de",
+      "created_at": "2026-11-24 10:00:05.256348+08:00",
+      "run_status": "DEFERRED",
+      "instrument": "DCE.LH2701",
+      "scheduled_for": "2026-11-24T02:00:00+00:00",
+      "trading_date": "2026-11-24",
+      "calendar_hash": "2d80e1f3ddb46347e4bb30ace13c242a784345cb9c484cdc5050efc584ac3d05",
+      "calendar_source": "tqsdk:quote:observed-source-periods-v2:4f03e113126e5e0bfe77be07eb96dc993d37e1c63ff9cf9038efad9d903c7bd6:tqsdk:api:get_trading_calendar",
+      "generation": "19",
+      "expired": "false",
+      "market_source": "qualified_ram_q4_bid_ask_quotes",
+      "select_status": "COMPLETED",
+      "select_decision": "DEFER",
+      "select_failure": null,
+      "graph_decision": "DEFER",
+      "graph_failure": null,
+      "strategy_data_status": "DATA_SUFFICIENT",
+      "ready": false,
+      "owner_intent": false,
+      "owner_order": false,
+      "due_local": "2026-11-24T10:00:00+08:00"
+    },
+    {
+      "run_id": "0fc374e3-a017-57cf-9d00-9f271124f864",
+      "created_at": "2026-11-24 10:05:04.646489+08:00",
+      "run_status": "DEFERRED",
+      "instrument": "DCE.LH2701",
+      "scheduled_for": "2026-11-24T02:00:00+00:00",
+      "trading_date": "2026-11-24",
+      "calendar_hash": "150baa46d3329f9935b26844899a30557e2a3d5388128f05d5f0bc6984f7e174",
+      "calendar_source": "tqsdk:quote:observed-source-periods-v2:a6c1be2a075de45add78c46849e8fefcf7147afaebda94218a9cdde8e50ae237:tqsdk:api:get_trading_calendar",
+      "generation": "21",
+      "expired": "true",
+      "market_source": "expired_event",
+      "select_status": null,
+      "select_decision": null,
+      "select_failure": null,
+      "graph_decision": "DEFER",
+      "graph_failure": "EXPIRED_OR_NO_SOURCE",
+      "strategy_data_status": null,
+      "ready": null,
+      "owner_intent": false,
+      "owner_order": false,
+      "due_local": "2026-11-24T10:00:00+08:00"
+    }
+  ],
+  "slot_identity": "Exact instrument/scope and timezone-aware scheduled_for from authoritative workflow row",
+  "limits": [
+    "Repeated work rows are counted once per scheduled slot, even when calendar versions changed.",
+    "Quote qualification denotes stored source/expiry status, not all strategy data gates.",
+    "A select receipt records attempted work, while a completed select does not prove candidate quality."
+  ]
+}

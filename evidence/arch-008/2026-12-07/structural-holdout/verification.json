@@ -1,0 +1,73 @@
+{
+  "status": "FIXED_RULE_GENERATION_AND_SOURCE_EVENT_PATH_WITNESSES_ONLY",
+  "tests_passed": 38,
+  "tests_command": ".venv/bin/pytest -o addopts='' -q -p no:cacheprovider evidence/arch-008/2026-12-07/structural-holdout/test_path_audit.py evidence/arch-008/2026-12-07/structural-holdout/test_audit.py evidence/arch-008/2026-12-01/candidate-proposal-fix/test_shortlist.py",
+  "private_input": ".runtime/structural-holdout-20261207/input.json",
+  "private_input_sha256": "9ea0ddc61c288be3d0b3f2368ec17e933550d30545224d76d08c86f4703d0685",
+  "observed_at": "2026-12-07T09:51:49.003466+08:00",
+  "source_selection": "Read-only repeatable-read local database snapshot; exact generation25/config/account/scope LH SCHEDULE/MARKET; all rows retained.",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "provider_calls": 0,
+  "production_writes": 0,
+  "original_threshold_changes": 0,
+  "limitations": [
+    "Historical provider source event times do not prove original local availability.",
+    "No fills, position management, returns, expected value or strategy qualification claimed.",
+    "Missing original assessment retained unavailable; missing path coverage remains inconclusive.",
+    "Workflow feasibility uses archived terminal workflow updated_at and original snapshot invalidations, never resetting the five-minute expiry."
+  ],
+  "sha256": {
+    "audit.py": "bf68f2def41285ad220d64fac877b1d49b4d8249b332389ecc1814c21d10ce80",
+    "test_audit.py": "341c24f741d7a2028e1ac1b1e40b04e54f2edc24c973ad3167087d0a639179dd",
+    "generation-audit.json": "6c2a72b0ac90e610ad94692c0e89723c596128ced8318076b321e34012d07eaa",
+    "path_audit.py": "ad4d8fe3ab397abb5fe558b7de6464dd30c83887f273cddb386baccb8fcba5df",
+    "test_path_audit.py": "8642dfb62a3aff427e9fcac1a06fd5cc639618da54b28bd43b7e4ffa729f32e0",
+    "event-path-audit.json": "d44f77214ed7db255ec435ae84f1b96bae60bbb31aad745d60381927d9b0e81d"
+  },
+  "event_path_summary": {
+    "watches": 39,
+    "original_snapshot_clock": {
+      "OBSERVED_SPREAD_WIDENING": 11,
+      "OBSERVED_STOP_BEFORE_TRIGGER": 20,
+      "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT": 4,
+      "INCONCLUSIVE": 4
+    },
+    "workflow_finished_feasibility": {
+      "INVALIDATED_AT_OR_BEFORE_WORKFLOW_FINISH": 26,
+      "TRIGGER_AT_OR_BEFORE_WORKFLOW_FINISH": 1,
+      "AWAITING_AT_WORKFLOW_FINISH": 8,
+      "INCONCLUSIVE_PATH_BEFORE_WORKFLOW_FINISH": 4
+    },
+    "awaiting_after_finish_outcomes": {
+      "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT": 3,
+      "OBSERVED_STOP_BEFORE_TRIGGER": 3,
+      "OBSERVED_SPREAD_WIDENING": 2
+    },
+    "original_inconclusive_reasons": {
+      "NO_SOURCE_HANDLE_COVERING_SNAPSHOT": 4
+    }
+  },
+  "source_tick_metadata": [
+    {
+      "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+      "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+      "rows": 50599,
+      "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+      "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+      "invalid_rows": 3,
+      "id_discontinuities": 0
+    },
+    {
+      "path": ".runtime/main-postrelease-20261207/lh-open-source-quotes.csv",
+      "sha256": "ce2f82f70c7ee011d0d8b5db400e79c5cb85352ab9c7363b82f4dba25700afe9",
+      "rows": 2737,
+      "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+      "last_event_at": "2026-12-07T01:25:59.799000+00:00",
+      "invalid_rows": 0,
+      "id_discontinuities": 0
+    }
+  ]
+}

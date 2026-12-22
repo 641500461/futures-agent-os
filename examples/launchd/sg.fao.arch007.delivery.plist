@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/qiu/work/futures-agent-os</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PYTHONUNBUFFERED</key>
+		<string>1</string>
+	</dict>
+	<key>Label</key>
+	<string>sg.fao.arch007.delivery</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/qiu/work/futures-agent-os/.venv/bin/python</string>
+		<string>/Users/qiu/work/futures-agent-os/scripts/run_arch_grok_channel.py</string>
+		<string>--database-url</string>
+		<string>REPLACE_WITH_EXPLICIT_DATABASE_URL</string>
+		<string>--account</string>
+		<string>REPLACE_WITH_ACCOUNT_UUID</string>
+		<string>--scope</string>
+		<string>prod-ag2612-simulation</string>
+		<string>--strategy</string>
+		<string>grok-bot-discretionary-v1</string>
+		<string>--conversation</string>
+		<string>futures-agent-os</string>
+		<string>--bot-id</string>
+		<string>8315d4a6-5a65-4035-9b0b-80bde801988f</string>
+		<string>--installed-config-version</string>
+		<string>REPLACE_WITH_CONFIG_VERSION</string>
+		<string>--forever</string>
+		<string>--poll-seconds</string>
+		<string>5</string>
+	</array>
+	<key>StandardOutPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-delivery.stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-delivery.stderr.log</string>
+</dict>
+</plist>

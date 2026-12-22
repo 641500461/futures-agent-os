@@ -1,0 +1,74 @@
+{
+  "schema_version": "arch008-independent-current-native-nov6-gate/1",
+  "reviewed_at": "2026-11-06T03:38:42.491418+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "READY_FOR_ONE_BOUNDED_FACTUAL_CURRENT_MANUAL_RESEARCH_CALL_ONLY",
+  "scope": "ONE_OFF_RESEARCH_NOT_QUALIFICATION",
+  "task_status": "IN_PROGRESS_PENDING",
+  "command_ref": ".runtime/arch008-research-inputs/current-native-command-20261106.json",
+  "preflight_ref": ".runtime/arch008-research-inputs/current-native-20261106-preflight.json",
+  "source_freeze_ref": ".runtime/arch008-research-inputs/current-critical-freeze-20261106.json",
+  "source_freeze_sha_prefix7": "937fef9",
+  "all23_source_hashes_match_before_and_after_tests": true,
+  "actual_request_recomputed_exact_matches_preflight": true,
+  "request_sha_prefix7": "e9c5922",
+  "stage_sha_prefix7": "81f7b4f",
+  "policy_source_sha_prefix7": "649e542",
+  "immutable_runner_sha_prefix7": "508388d",
+  "factual_source": {
+    "instrument": "SHFE.AG2612",
+    "rows": 40,
+    "first_date": "2026-09-03",
+    "last_date": "2026-11-05",
+    "source_acquired_at": "2026-11-06T03:16:51.215255+00:00",
+    "episode_asof": "2026-11-06T03:25:18.737293Z",
+    "market_cutoff": "2026-11-05T07:00:00Z",
+    "advisory_target_close": "2026-11-06T15:00:00+08:00",
+    "source_grant_valid_through": "2026-12-01T00:00:00+08:00",
+    "typed_stage_reconstruction_matches": true
+  },
+  "bounds": {
+    "attempts": 1,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "requested_output_tokens": 4000,
+    "observed_total_token_rejection_limit": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "tools": [],
+    "automatic_retry": false,
+    "new_output_paths_verified_absent": true,
+    "hypotheses": "zero to three; DECLINE legitimate; no template fallback"
+  },
+  "independent_validation": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch_008_current_daily.py tests/contract/test_arch_008_research_proposals.py tests/contract/test_arch_008_model_view_callsites.py tests/contract/test_arch_008_research_model_view.py",
+      "result": "64 PASS"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<disposable fao_arch005_shadow_review_current_20261106> .venv/bin/pytest -q tests/integration/test_arch_008_current_learning_postgresql.py evidence/arch-008/2026-11-06/research-inputs/independent_full_snapshot_probe.py",
+      "result": "4 PASS_ON_FINAL_FROZEN_CANDIDATE"
+    }
+  ],
+  "proven_mechanisms": [
+    "FOLLOW/INVERT swap before own treatment stopping; retained-fold metrics/control/cost same sample",
+    "Real canonical synthetic close to REVIEW/FREEZE/EXPERIMENT uses original native snapshot with empty registry and expired original advisory; no activation",
+    "Late publication cannot substitute missing original pretrade proposal",
+    "Full SQL snapshot/journal source binds actual compact Main/expert request hashes;40bars and all121 negative entries preserved; owner facts unchanged"
+  ],
+  "limitations": [
+    "No current experiment execution is authorized; if genuine proposals returned freeze and review first.",
+    "This manual call is not separate research-worker qualification or activation; qualification on reviewed fixture remains required before autonomous deployment.",
+    "Worker must import this exact same-window outcome/call-budget fact, including DECLINE or ambiguous failure; no same-window repeat due to code/profile/source/artifact changes.",
+    "Old DECLINE and historical limited-raw REJECT remain preserved; new policy result cannot relabel them.",
+    "No SQL publication, production installation, authority or trading action authorized by this gate.",
+    "Ongoing refresh/origination, natural trade/review/learning and overall ARCH008 remain pending."
+  ],
+  "reviewer_provider_calls": 0,
+  "production_mutations": false
+}

@@ -1,0 +1,56 @@
+{
+  "classification": "ISOLATED_RECORDED_TOPOLOGY_AND_STATUS_REPLAY_NOT_MODEL_OR_FIELD_VALIDATION",
+  "source": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5/runs/3347f1dc-10d5-5417-8850-e8c74b607db2/4c5ca9013b33506cc618135f129139c5aec3231b6dc93b0763d192f5ebe8f914.json",
+  "source_sha256": "4c5ca9013b33506cc618135f129139c5aec3231b6dc93b0763d192f5ebe8f914",
+  "source_run_id": "3347f1dc-10d5-5417-8850-e8c74b607db2",
+  "recorded": {
+    "strategy": {
+      "status": "DEFERRED",
+      "reason": null
+    },
+    "pre_trade_critic": {
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact"
+    },
+    "portfolio": {
+      "status": "FAILED",
+      "reason": "KeyError:'strategy'"
+    },
+    "risk_analyst": {
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact"
+    }
+  },
+  "after": {
+    "strategy": {
+      "status": "DEFERRED",
+      "reason": null,
+      "tokens": 0,
+      "compute_units": 0
+    },
+    "pre_trade_critic": {
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "tokens": 0,
+      "compute_units": 0
+    },
+    "portfolio": {
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "tokens": 0,
+      "compute_units": 0
+    },
+    "risk_analyst": {
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "tokens": 0,
+      "compute_units": 0
+    }
+  },
+  "worker_calls": [
+    "strategy"
+  ],
+  "source_model_calls_added": 0,
+  "db_calls": 0,
+  "owner_calls": 0
+}

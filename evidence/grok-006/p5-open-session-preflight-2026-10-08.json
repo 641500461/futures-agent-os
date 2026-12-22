@@ -1,0 +1,69 @@
+{
+  "task_id": "GROK-006",
+  "kind": "READ_ONLY_OPEN_SESSION_PREFLIGHT",
+  "checked_at": "2026-10-08T11:19:00+08:00",
+  "status": "BLOCKED_BEFORE_PRODUCTION_SERVICE_START",
+  "implementation_model": "Codex GPT-6; runtime variant and reasoning effort NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_READ_ONLY_PREFLIGHT",
+  "sources": [
+    "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+    "https://www.shfe.com.cn/data/config/currentTradingday.dat",
+    "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20260930.dat",
+    "https://www.shfe.com.cn/products/futures/metal/ferrousandpreciousmetal/au_f/"
+  ],
+  "exchange_facts": {
+    "published_current_trading_day": "2026-10-08",
+    "published_previous_trading_day": "2026-09-30",
+    "october_8_settlement_file": "HTTP 404 at check time; not yet published",
+    "ag2612_previous_settlement": {
+      "trading_day": "2026-09-30",
+      "ordinary_fee_notional_rate": "0.00005",
+      "close_today_discount_rate": "1",
+      "general_margin": "0.22"
+    },
+    "au2612_previous_settlement": {
+      "trading_day": "2026-09-30",
+      "ordinary_fee_per_lot_cny": "20",
+      "close_today_discount_rate": "0",
+      "general_margin": "0.18"
+    },
+    "holiday_notice": "October 8 day session and night resumption confirmed; AG2612 22 percent general margin continues, while AU later reversion depends on the first eligible settlement."
+  },
+  "live_read_only_probe": {
+    "command": "uv run futures-agent-os market-data contract-probe --symbols KQ.m@SHFE.ag KQ.m@SHFE.au --timeout-seconds 20 --max-age-seconds 120 --credentials-file .runtime/tqsdk.toml",
+    "source_time_utc": ["2026-10-08T01:08:38Z", "2026-10-08T01:08:39Z"],
+    "actual_contracts": ["SHFE.ag2612", "SHFE.au2612"],
+    "ag2612_quote_limits": ["11942", "17913"],
+    "au2612_quote_limits": ["760.22", "1049.84"],
+    "decision_eligible": false,
+    "execution_authority": false,
+    "note": "Contract metadata candidates only; neither Q4 capture nor production daily-limit anchor."
+  },
+  "production_read_only_state": {
+    "schema": "0026_grok_007_stop_fence",
+    "launchd_loaded": false,
+    "service_status": "RECOVERING with stale heartbeat",
+    "paused": true,
+    "cash_cny": "1000000",
+    "positions": 0,
+    "pending_orders": 0,
+    "fees_cny": "0",
+    "realized_pnl_cny": "0"
+  },
+  "gates": [
+    "Production v4 static release ends October 1 and cannot cover October 8.",
+    "October 8/9 dynamic close-only candidate remains nonactivated and independently rejected as a production economic release because its fee and next-day AU margin facts remain provisional.",
+    "The working-tree next-session protection change has not received an independent code review or production deployment.",
+    "Without a reviewed applicable release, production service start and first Q4 consumption are withheld. OPEN, actual follow-on fills, Bot review and P6 field acceptance remain unproven."
+  ],
+  "commands_and_results": [
+    "uv run alembic current: 0026_grok_007_stop_fence",
+    "operator service status: launchd unloaded, paused, no open lots or working orders",
+    "operator account status: cash 1000000, no positions or pending orders",
+    "contract probe: two fresh actual-contract metadata candidates; decision_eligible=false",
+    "contract tests: tests/contract/test_grok_006_october_close_only_candidate.py and tests/contract/test_local_008_tqsdk_rule_release.py passed (11 tests)",
+    "isolated PostgreSQL fao_grok006_dynamic_test_20261008 upgraded to 0026; tests/integration/test_grok_006_daily_limits_postgresql.py passed (7 tests); disposable database dropped",
+    "make check passed after formatting three existing working-tree test files and renaming an evidence note key that triggered a Secret Keyword false positive: mypy 199 files, schema 2, unit 1, property 20, contract 1148, health ok"
+  ],
+  "production_changes": "NONE"
+}

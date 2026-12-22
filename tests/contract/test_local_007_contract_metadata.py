@@ -172,3 +172,118 @@ def test_contract_probe_cli_missing_credentials_fails_closed(
     monkeypatch.delenv("FAO_TQSDK_PASSWORD", raising=False)
     assert main(["market-data", "contract-probe", "--symbols", "KQ.m@DCE.i"]) == 1
     assert json.loads(capsys.readouterr().out) == {"reason": "RuntimeError", "status": "FAILED_CLOSED"}
+
+
+@pytest.mark.parametrize("stage", ("main", "actual"))
+def test_metadata_subscription_waits_for_initial_nan_quote(stage):
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    raw = _raw(at)
+    main = SimpleNamespace(**raw)
+    actual = SimpleNamespace(**{**raw, "trading_time": SimpleNamespace(**raw["trading_time"])})
+    target = main if stage == "main" else actual
+    target.last_price = float("nan")
+
+    class FakeApi:
+        closed = False
+        updates = 0
+
+        def get_quote(self, symbol):
+            return main if symbol == "KQ.m@DCE.i" else actual
+
+        def wait_update(self, deadline):
+            self.updates += 1
+            target.last_price = raw["last_price"]
+            return True
+
+        def close(self):
+            self.closed = True
+
+    api = FakeApi()
+    candidate = read_tq_contract_metadata("KQ.m@DCE.i", account="x", password="x", api_factory=lambda _a, _p: api)
+    assert candidate.lower_limit == 650 and candidate.upper_limit == 750
+    assert candidate.source_time == at
+    assert candidate.actual_contract == "DCE.i2701"
+    assert api.updates == 1 and api.closed
+
+
+@pytest.mark.parametrize("stage", ("main", "actual"))
+def test_metadata_subscription_permanent_nan_times_out_and_closes(stage):
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    raw = _raw(at)
+    main = SimpleNamespace(**raw)
+    actual = SimpleNamespace(**{**raw, "trading_time": SimpleNamespace(**raw["trading_time"])})
+    (main if stage == "main" else actual).last_price = float("nan")
+
+    class FakeApi:
+        closed = False
+        updates = 0
+
+        def get_quote(self, symbol):
+            return main if symbol == "KQ.m@DCE.i" else actual
+
+        def wait_update(self, deadline):
+            self.updates += 1
+            return False
+
+        def close(self):
+            self.closed = True
+
+    api = FakeApi()
+    with pytest.raises(TqQuoteError, match="metadata.*timed out"):
+        read_tq_contract_metadata("KQ.m@DCE.i", account="x", password="x", api_factory=lambda _a, _p: api)
+    assert api.updates == 1 and api.closed
+    with pytest.raises(TqQuoteError, match="last_price is not finite and valid"):
+        normalize_tq_contract_metadata(
+            "KQ.m@DCE.i", "DCE.i2701", {**raw, "last_price": float("nan")}, acquired_at=at + timedelta(seconds=1)
+        )
+
+
+@pytest.mark.parametrize("bad", ({"bid_price1": 712}, {"lower_limit": 800}))
+def test_metadata_retry_does_not_hide_conflicting_source_facts(bad):
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    raw = {**_raw(at), **bad}
+    main = SimpleNamespace(**raw)
+    actual = SimpleNamespace(**{**raw, "trading_time": SimpleNamespace(**raw["trading_time"])})
+
+    class FakeApi:
+        closed = False
+
+        def get_quote(self, symbol):
+            return main if symbol == "KQ.m@DCE.i" else actual
+
+        def wait_update(self, deadline):
+            raise AssertionError("conflicting source facts must fail immediately")
+
+        def close(self):
+            self.closed = True
+
+    api = FakeApi()
+    with pytest.raises(TqQuoteError, match="crossed|reversed"):
+        read_tq_contract_metadata("KQ.m@DCE.i", account="x", password="x", api_factory=lambda _a, _p: api)
+    assert api.closed
+
+
+def test_metadata_incomplete_quote_cannot_extend_deadline(monkeypatch):
+    at = datetime.now(UTC) - timedelta(seconds=2)
+    main = SimpleNamespace(**{**_raw(at), "last_price": float("nan")})
+    ticks = iter((100, 101))
+    monkeypatch.setattr("futures_agent_os.adapters.tqsdk_contract_metadata.time.time", lambda: next(ticks))
+
+    class FakeApi:
+        closed = False
+
+        def get_quote(self, symbol):
+            return main
+
+        def wait_update(self, deadline):
+            raise AssertionError("deadline already exhausted")
+
+        def close(self):
+            self.closed = True
+
+    api = FakeApi()
+    with pytest.raises(TqQuoteError, match="main metadata subscription timed out"):
+        read_tq_contract_metadata(
+            "DCE.i2701", timeout_seconds=1, account="x", password="x", api_factory=lambda _a, _p: api
+        )
+    assert api.closed

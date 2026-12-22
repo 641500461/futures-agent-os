@@ -1,0 +1,61 @@
+{
+  "task": "ARCH-007",
+  "status": "ISOLATED_IMPLEMENTATION_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ROOT_SITE_ACCEPTANCE",
+  "implementation_configured_model": "GPT-6.1 Sol",
+  "implementation_reasoning_effort": "medium",
+  "implementation_actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "product_model": "gpt-6.1-sol",
+  "product_reasoning_effort": "low",
+  "reviewer": "/root/arch004_review",
+  "implementation_agent": "/root/arch004_impl",
+  "full_phase_agent": "/root/arch003_review_1028",
+  "database": "fao_arch007_shadow_20261030_impl",
+  "migration_head": "0033_arch_007_producer",
+  "real_routing_enabled": false,
+  "production_changes_by_implementation": false,
+  "source_hashes": "evidence/arch-007/2026-10-30/implementation-source-hashes.json",
+  "checks": {
+    "producer_original_suite": {
+      "passed": 11,
+      "log": "producer-tests.log"
+    },
+    "startup_failure_protection": {
+      "passed": 1,
+      "log": "startup-failure-protection-test.log"
+    },
+    "final_suite": {
+      "passed": 12,
+      "failed": 0,
+      "log": "producer-tests-final.log"
+    },
+    "ruff": "implementation-ruff.log",
+    "mypy": "implementation-mypy.log",
+    "format_only_followup": {
+      "file": "src/futures_agent_os/accounting_settlement/persistent_simulation.py",
+      "ruff_check": "PASS",
+      "mypy": "PASS"
+    },
+    "health_increment": {
+      "passed": 12,
+      "failed": 0,
+      "log": "health-tests-final.log",
+      "ruff": "health-ruff.log",
+      "mypy": "health-mypy.log",
+      "hashes": "health-increment-source-hashes.json"
+    },
+    "producer_health_regression": {
+      "passed": 24,
+      "failed": 0,
+      "log": "producer-health-final-regression.log"
+    }
+  },
+  "evidence_limits": [
+    "Provider calls in implementation integration tests use explicitly synthetic outputs; canonical owner/order/fill/protection/account truth uses real migrated PostgreSQL owners.",
+    "Positive complete-plan integration supplies labelled synthetic research fields; actual bid/ask source lacks OHLCV/volume/OI and must DEFER.",
+    "Qualification is distinct from exact scoped ACTIVE profile activation; root owns actual new model trace and deployment evidence.",
+    "No production migration/restart/cutover performed by implementation agent.",
+    "Profile activation expires explicitly (at most 1440 minutes via existing CLI); no automatic legacy fallback.",
+    "Pending legacy reviews/reports remain unfinished and readable; no fake completion or delivery ack."
+  ],
+  "health_refresh": "Installed deterministic owner facts wrapper refreshes existing canonical health permit from DBclock, current consumed Q4, current RUNNING service heartbeat, no outage/controlstop/paused, active producer/qualified authority; TTL <=5 seconds and bounded by quote/heartbeat/authority expiry. Order/basis expiry clamped to same TTL. No direct true switch, no authority extension."
+}

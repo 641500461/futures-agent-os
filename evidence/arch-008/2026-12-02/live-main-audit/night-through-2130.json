@@ -1,0 +1,315 @@
+{
+  "observed_at": "2026-12-02T21:32:12.108595+08:00",
+  "read_only": true,
+  "rows": [
+    {
+      "run_id": "25e0ba36-0ba1-5855-a94f-d2b208f4c376",
+      "trigger_origin": "SYSTEM",
+      "created_at": "2026-12-02T21:10:31.141114+08:00",
+      "updated_at": "2026-12-02T21:11:38.584692+08:00",
+      "run_status": "DEFERRED",
+      "current_stage": "OPPORTUNITY_SCAN",
+      "scheduled_for": "2026-12-02T21:10:28.914305+08:00",
+      "source_event": "simulation-outage:20:ended",
+      "source_event_reason": "SERVICE_RESTART_GAP",
+      "snapshot_at": "2026-12-02T21:10:31.272338+08:00",
+      "snapshot_expired": "false",
+      "primary_quote_count": 1,
+      "research_window": "WARMUP",
+      "research_samples": 1,
+      "latest_research_quote_as_of": "2026-12-02T21:10:28.914305+08:00",
+      "decision": "DEFER",
+      "graph_failure": null,
+      "strategy_data": "BLOCKED",
+      "graph_timing": {
+        "clock": "MONOTONIC",
+        "spans": [
+          {
+            "role": "graph",
+            "stage": "compaction",
+            "status": "RETURNED",
+            "end_millis": 52,
+            "start_millis": 47,
+            "duration_millis": 5
+          },
+          {
+            "role": "main_select",
+            "stage": "role_resolve",
+            "status": "RETURNED",
+            "end_millis": 2281,
+            "start_millis": 58,
+            "duration_millis": 2223
+          },
+          {
+            "role": "main_select",
+            "stage": "request_prepare",
+            "status": "RETURNED",
+            "end_millis": 2282,
+            "start_millis": 2281,
+            "duration_millis": 1
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_get",
+            "status": "RETURNED",
+            "end_millis": 2284,
+            "start_millis": 2282,
+            "duration_millis": 2
+          },
+          {
+            "role": "main_select",
+            "stage": "invoke",
+            "status": "RETURNED",
+            "end_millis": 60443,
+            "start_millis": 2284,
+            "duration_millis": 58159
+          },
+          {
+            "role": "main_select",
+            "stage": "provider_transport",
+            "status": "RETURNED",
+            "end_millis": 60440,
+            "start_millis": 2285,
+            "duration_millis": 58155
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_put",
+            "status": "RETURNED",
+            "end_millis": 60463,
+            "start_millis": 60443,
+            "duration_millis": 20
+          },
+          {
+            "role": "graph",
+            "stage": "final_validation",
+            "status": "RETURNED",
+            "end_millis": 63623,
+            "start_millis": 60463,
+            "duration_millis": 3160
+          }
+        ],
+        "version": "arch008.monotonic-stages/1",
+        "dropped_spans": 0,
+        "elapsed_millis": 63623
+      },
+      "candidate_ready": false,
+      "owner_outcome": null,
+      "order_id": null
+    },
+    {
+      "run_id": "c6fc7150-ed0c-56ab-a296-1328503ac48f",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-12-02T21:10:31.203166+08:00",
+      "updated_at": "2026-12-02T21:11:39.715762+08:00",
+      "run_status": "DEFERRED",
+      "current_stage": "OPPORTUNITY_SCAN",
+      "scheduled_for": "2026-12-02T21:10:00+08:00",
+      "source_event": null,
+      "source_event_reason": null,
+      "snapshot_at": "2026-12-02T21:11:38.651752+08:00",
+      "snapshot_expired": "false",
+      "primary_quote_count": 0,
+      "research_window": "WARMUP",
+      "research_samples": 1,
+      "latest_research_quote_as_of": "2026-12-02T21:10:37.914375+08:00",
+      "decision": "DEFER",
+      "graph_failure": "EXPIRED_OR_NO_SOURCE",
+      "strategy_data": null,
+      "graph_timing": null,
+      "candidate_ready": false,
+      "owner_outcome": null,
+      "order_id": null
+    },
+    {
+      "run_id": "e1811a7d-b2d1-56f6-a1a8-15e6379e7182",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-12-02T21:20:02.394287+08:00",
+      "updated_at": "2026-12-02T21:21:08.312783+08:00",
+      "run_status": "COMPLETED",
+      "current_stage": "OPPORTUNITY_SCAN",
+      "scheduled_for": "2026-12-02T21:20:00+08:00",
+      "source_event": null,
+      "source_event_reason": null,
+      "snapshot_at": "2026-12-02T21:20:02.427603+08:00",
+      "snapshot_expired": "false",
+      "primary_quote_count": 1,
+      "research_window": "PARTIAL_WITH_GAPS",
+      "research_samples": 6,
+      "latest_research_quote_as_of": "2026-12-02T21:19:48.411439+08:00",
+      "decision": "NO_TRADE",
+      "graph_failure": null,
+      "strategy_data": "DATA_SUFFICIENT",
+      "graph_timing": {
+        "clock": "MONOTONIC",
+        "spans": [
+          {
+            "role": "graph",
+            "stage": "compaction",
+            "status": "RETURNED",
+            "end_millis": 5,
+            "start_millis": 2,
+            "duration_millis": 3
+          },
+          {
+            "role": "main_select",
+            "stage": "role_resolve",
+            "status": "RETURNED",
+            "end_millis": 2703,
+            "start_millis": 8,
+            "duration_millis": 2695
+          },
+          {
+            "role": "main_select",
+            "stage": "request_prepare",
+            "status": "RETURNED",
+            "end_millis": 2704,
+            "start_millis": 2703,
+            "duration_millis": 1
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_get",
+            "status": "RETURNED",
+            "end_millis": 2707,
+            "start_millis": 2704,
+            "duration_millis": 3
+          },
+          {
+            "role": "main_select",
+            "stage": "invoke",
+            "status": "RETURNED",
+            "end_millis": 57867,
+            "start_millis": 2707,
+            "duration_millis": 55160
+          },
+          {
+            "role": "main_select",
+            "stage": "provider_transport",
+            "status": "RETURNED",
+            "end_millis": 57864,
+            "start_millis": 2711,
+            "duration_millis": 55153
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_put",
+            "status": "RETURNED",
+            "end_millis": 57884,
+            "start_millis": 57867,
+            "duration_millis": 17
+          },
+          {
+            "role": "graph",
+            "stage": "final_validation",
+            "status": "RETURNED",
+            "end_millis": 62535,
+            "start_millis": 57884,
+            "duration_millis": 4651
+          }
+        ],
+        "version": "arch008.monotonic-stages/1",
+        "dropped_spans": 0,
+        "elapsed_millis": 62535
+      },
+      "candidate_ready": false,
+      "owner_outcome": null,
+      "order_id": null
+    },
+    {
+      "run_id": "c3ffb517-274d-580b-947a-9f29eb1c6c42",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-12-02T21:30:44.937125+08:00",
+      "updated_at": "2026-12-02T21:31:40.214348+08:00",
+      "run_status": "COMPLETED",
+      "current_stage": "OPPORTUNITY_SCAN",
+      "scheduled_for": "2026-12-02T21:30:00+08:00",
+      "source_event": null,
+      "source_event_reason": null,
+      "snapshot_at": "2026-12-02T21:30:44.962309+08:00",
+      "snapshot_expired": "false",
+      "primary_quote_count": 1,
+      "research_window": "PARTIAL_WITH_GAPS",
+      "research_samples": 12,
+      "latest_research_quote_as_of": "2026-12-02T21:30:44.089422+08:00",
+      "decision": "NO_TRADE",
+      "graph_failure": null,
+      "strategy_data": "DATA_SUFFICIENT",
+      "graph_timing": {
+        "clock": "MONOTONIC",
+        "spans": [
+          {
+            "role": "graph",
+            "stage": "compaction",
+            "status": "RETURNED",
+            "end_millis": 12,
+            "start_millis": 2,
+            "duration_millis": 10
+          },
+          {
+            "role": "main_select",
+            "stage": "role_resolve",
+            "status": "RETURNED",
+            "end_millis": 2518,
+            "start_millis": 17,
+            "duration_millis": 2501
+          },
+          {
+            "role": "main_select",
+            "stage": "request_prepare",
+            "status": "RETURNED",
+            "end_millis": 2520,
+            "start_millis": 2518,
+            "duration_millis": 2
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_get",
+            "status": "RETURNED",
+            "end_millis": 2524,
+            "start_millis": 2520,
+            "duration_millis": 4
+          },
+          {
+            "role": "main_select",
+            "stage": "invoke",
+            "status": "RETURNED",
+            "end_millis": 48816,
+            "start_millis": 2524,
+            "duration_millis": 46292
+          },
+          {
+            "role": "main_select",
+            "stage": "provider_transport",
+            "status": "RETURNED",
+            "end_millis": 48808,
+            "start_millis": 2526,
+            "duration_millis": 46282
+          },
+          {
+            "role": "main_select",
+            "stage": "journal_put",
+            "status": "RETURNED",
+            "end_millis": 48890,
+            "start_millis": 48816,
+            "duration_millis": 74
+          },
+          {
+            "role": "graph",
+            "stage": "final_validation",
+            "status": "RETURNED",
+            "end_millis": 51874,
+            "start_millis": 48891,
+            "duration_millis": 2983
+          }
+        ],
+        "version": "arch008.monotonic-stages/1",
+        "dropped_spans": 0,
+        "elapsed_millis": 51874
+      },
+      "candidate_ready": false,
+      "owner_outcome": null,
+      "order_id": null
+    }
+  ]
+}

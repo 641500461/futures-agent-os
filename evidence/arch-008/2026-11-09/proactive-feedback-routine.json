@@ -1,0 +1,67 @@
+{
+  "task": "ARCH-008 A10",
+  "status": "FIRST_AUTOMATIC_VISIBLE_FEEDBACK_VERIFIED_REPEATED_CHECKS_BOT_REPORTED",
+  "authorization": "User continued proactive communication work after explicit primary-conversational-agent/plain-language requirements; previous single-query authorization separately completed. This run implements feedback only, no trading scope expansion.",
+  "native_app": "Grok Bot",
+  "routine_name": "futures-agent-os 运行反馈",
+  "routine_folder_bot_reported": "futures-agent-os-3",
+  "created_visible_cst": "2026-11-09 15:01:52",
+  "updated_visible_cst": "2026-11-09 15:03:42",
+  "interval_minutes": 15,
+  "platform_next_run_bot_reported_cst": "2026-11-09 15:07",
+  "platform_lateness_bot_reported_minutes": 7,
+  "enabled_ui_observed": true,
+  "old_two_research_routines_paused_ui_observed": true,
+  "checks_before_query": {
+    "cutoff_cst": "2026-12-01 00:00",
+    "behavior": "First platform wake at/after cutoff deletes/disables own routine before any local query; may explain end once; no renewal.",
+    "limitation": "Instruction-level guard, not hard scheduler expiration or independently enforced wallclock stop."
+  },
+  "communication": "Use latest installed Skill; actual important changes/progress/failures/recovery; merge unchanged DEFER; concise naturalChinese, no internalcodes/IDs; first natural run visible for acceptance, later unchanged silent.",
+  "commands": "Existing installed-channel overview only; no LLMMain/sourcefetch/trade/queue/lease/ACK/business commands. Own native routine self-lifecycle only.",
+  "first_attempt": "Hard scheduler cutoff requested; native Bot reported unsupported and did not create any infinite replacement. Root revised own implementation requirement to supported first-wake self-stop, without extending business authority.",
+  "side_effects": {
+    "external_messages_this_turn": 4,
+    "native_routines_created": 1,
+    "native_routines_updated": 1,
+    "business_or_source_calls_by_root": false,
+    "manual_execution_of_routine": false,
+    "new_codex_automation": false
+  },
+  "verification_limits": [
+    "UI shows taskCreated/taskUpdated and enabled15min; saved prompt policy readback is Bot-reported, not independent byte-level routine artifact inspection.",
+    "Natural scheduler run and actual resulting Bot message are not yet observed.",
+    "Old durable notifications remain pending; overview summary does not ACK them.",
+    "No claim of exact event push latency or stable repeated schedule.",
+    "Manual15:00 new-language reply observed; natural15min trigger/visible feedback/stability and instruction-level expiry remain unverified. Native task remains enabled; no further actions declared to have occurred."
+  ],
+  "root_postcreation_readback": {
+    "cutoff": "2026-11-09 15:03:36.327377+08:00",
+    "generation": 20,
+    "producer_state": "ACTIVE",
+    "historical_fills": {
+      "historical_total": 2,
+      "since_current_generation": 0,
+      "since_resume": null
+    },
+    "lots": 0
+  },
+  "coordinator_model_and_effort": "NOT_EXPOSED",
+  "natural_observation": {
+    "no_manual_commands_between": "15:03:42 saved readback and15:14:55 read-only scheduling diagnosis",
+    "expected_first_bot_reported": "15:07",
+    "expected_late_window_bot_reported": "up to15:14",
+    "checked_no_message_through_cst": "2026-11-09 15:14:41",
+    "diagnostic_request_visible_cst": "2026-11-09 15:14:55",
+    "diagnostic_reply_visible_cst": "2026-11-09 15:15:33",
+    "bot_reported_current_time_cst": "2026-11-09 15:15:22",
+    "bot_readback": "Enabled15min; configured minute positions07,22,37,52. First-visible-report instruction and guards saved. Next-field returned15:07 both before/after update; no evidence updatepostponed. No live next-execution field or per-routine scheduling/execution/failure history exposed.",
+    "finding": "No first automatic message within reported expected+lateness window; cannot distinguish unscheduled vs notexecuted vs no message. No manualoverview or force-run used to pass acceptance.",
+    "next_configured_minute_only": "15:22, not proof of queued futureexecution",
+    "provider_root_cause": "NOT_OBSERVED"
+  },
+  "natural_result_ref": "trigger-diagnosis/first-natural-feedback.json",
+  "first_auto_message_visible_cst": "2026-11-09 15:21:18",
+  "later_quiet_checks": "Bot-reported9snapshots after first reply through17:32; no independent serverexecutionreceipt",
+  "delay_cause": "Initial failure to see message was delayed actual feedback; specific platform queue/retry reason not established"
+}

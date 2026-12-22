@@ -1,0 +1,86 @@
+{
+  "task": "ARCH-008",
+  "status": "POST_CALENDAR_FIX_NEW_SOURCE_SEGMENT",
+  "overall": "IN_PROGRESS/PENDING",
+  "implementation": {
+    "identity": "/root/lh_i_natural_observer",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "baseline": {
+    "database": "fao_maint003_pilot",
+    "account": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "scope": "main-lh-i-simulation",
+    "decision_scope": "main-lh-i-simulation",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "producer_id": "internal-main",
+    "generation": 5,
+    "binding_version": 3,
+    "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+    "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "mandatory_roles": [
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst"
+    ],
+    "strategy_binding": {
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1",
+      "horizon": "intraday"
+    },
+    "source_release": {
+      "identity_source_hashes": {
+        "src/futures_agent_os/adapters/pilot_startup_registry.py": "5e597a92dfeb05bfa9f99cdf6b2d69f89fec6f470a2d62b9fd3b0e0eb160bf48",
+        "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f",
+        "tests/contract/test_arch008_pilot_startup_registry.py": "b679468eed4460c6cf4f176c93c0108db36f7ea69c79df8665e18aef78de0aef",
+        "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md": "8c814818213d23b8cc54c3a28052ac400ec6bbe506e50365414c44f368569796"
+      },
+      "v3_parallel_sha256": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+      "new_pid": 10725,
+      "boundary_at": "2026-11-12T13:47:42.851534+00:00",
+      "calendar_source_sha256": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a"
+    }
+  },
+  "hard_stop_utc": "2026-11-13T03:40:00+00:00",
+  "poll_seconds": 60,
+  "statement_timeout_ms": 10000,
+  "candidate_sessions": {
+    "DCE.I2701": "Expected Nov12 21:00-23:00 CST; not a dated-open assertion",
+    "DCE.LH2701": "Next applicable day session expected Nov13 09:00 CST; requires actual source/calendar verification"
+  },
+  "goal": "At least 2 independent mature natural runs per instrument in next applicable phase; NO_TRADE may pass decoupled-analysis subitem only after independent raw trace review",
+  "limits": [
+    "No model calls, owner or service commands, writes to DB, new orders, notifications or full stream retention",
+    "Closed-session stale heartbeat/RECOVERING is not failure",
+    "No eligible source/run 5-10 min after independently confirmed active window requires ROOT review, not automatic mutation",
+    "Keyword classification is triage only; original trace is final review evidence",
+    "Each baseline/version change requires explicit new baseline, session ID and output; no follow-latest",
+    "Normal fills change economic state; compare invariants, preserve owner source, do not require frozen fingerprints",
+    "Local evidence potentially includes licensed research sequences; LOCAL_ONLY"
+  ],
+  "pending_root_checks": [
+    "Independent dated phase/source qualification",
+    "Review no-run/stale gap after actual expected-active window",
+    "Independent trace binding, required roles, NO_TRADE reasons and data sufficiency",
+    "Review source/trade origin and exact plan/protection invariants if natural trade occurs"
+  ],
+  "validation": {
+    "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-12/natural-decoupling-verification/test_observer.py",
+    "result": "30 PASS (offline/mock only)",
+    "ruff": "check and format PASS",
+    "production_reads_performed_by_implementation_agent": false,
+    "watch_started_by_implementation_agent": false,
+    "files": {
+      "observer.py": "ef1b94990adc54ba451838e161208a161accc0d99be5357b7345b4d839749eee",
+      "test_observer.py": "1c9ddd2f61e6f4aca8db1300325e3ba264b8bea2e41d9bd0be0e26b698158b96"
+    }
+  }
+}

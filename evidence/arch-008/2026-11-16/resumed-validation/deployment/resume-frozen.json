@@ -1,0 +1,20 @@
+{
+  "status": "INDEPENDENTLY_ACCEPTED_QUEUE_CORRECTION_PREPARED_NOT_EXECUTED",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "hashes": {
+    "canonical_resume.py": "ab6d07637cbefb2c2fce9d4edd6299b628c3e845d319eec4a60e5ed3f55a873f",
+    "resume-manifest.json": "f4942ecbe0fb7646c185eb08f178c9647f1918479546976d4fb0beeb61723521",
+    "test_canonical_resume.py": "8125aa34d78e87a7a0912e7e1ae2aa2d397ce1a224b5ca4abefa36f16cafda1f"
+  },
+  "validation": "47 offline tests PASS; ruff PASS; no production check/execute/DB write",
+  "scope": "Exact pilot PID59918/g5/configeffe/mode3/bundle790, only Nov16 actual afternoon two-contract sourceframes",
+  "production_actions": false,
+  "database_connections_by_preparer": false,
+  "role_boundary": "business_owner domain locks/guards/consume; fixed checkpoint SELECT only under existing agent_worker then restored owner; only public submit under runtime",
+  "queue_time_correction": "created_at only requires STARTED<=created_at<=now and existing created_at<=fresh snapshot_at<=fresh recorded_at; all actual source times keep30s bound",
+  "previous_helper_sha256": "f60e486e86d720144d873bc01321b095926be7ddc4a15d879595af5511d33744",
+  "independent_review": "../independent-review/canonical-resume-queue-correction-review.json",
+  "independent_validation": "53 passed =47 offline rerun +6 independent probes; actual role SQL5 earlier unchanged"
+}

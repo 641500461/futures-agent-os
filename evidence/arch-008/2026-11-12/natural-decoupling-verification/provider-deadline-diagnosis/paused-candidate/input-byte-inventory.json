@@ -1,0 +1,737 @@
+{
+  "source": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-calendar-fixed/runs/596758d8-34c8-5f36-bcaf-f3b18169ad9f/a892d668425a10bcb356ad40e1043a86578e8ceeda5f1af116d78725ab97922c.json",
+  "classification": "BYTE_COUNTS_NOT_TOKEN_OR_LATENCY_CAUSAL_PROOF",
+  "roles": {
+    "main_select": {
+      "total_input_json_bytes": 53933,
+      "top_fields": [
+        {
+          "field": "snapshot",
+          "bytes": 52167,
+          "percent": 96.73
+        },
+        {
+          "field": "strategy_data_registry",
+          "bytes": 1029,
+          "percent": 1.91
+        },
+        {
+          "field": "allowed_refs",
+          "bytes": 454,
+          "percent": 0.84
+        },
+        {
+          "field": "source_ref",
+          "bytes": 47,
+          "percent": 0.09
+        },
+        {
+          "field": "parent_run_id",
+          "bytes": 38,
+          "percent": 0.07
+        },
+        {
+          "field": "as_of",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "expires_at",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent": 0.0
+        }
+      ],
+      "snapshot_fields": [
+        {
+          "field": "trade_review_inputs",
+          "bytes": 39542,
+          "percent_of_snapshot": 75.8
+        },
+        {
+          "field": "research_quote_window",
+          "bytes": 6764,
+          "percent_of_snapshot": 12.97
+        },
+        {
+          "field": "risk_facts",
+          "bytes": 2923,
+          "percent_of_snapshot": 5.6
+        },
+        {
+          "field": "portfolio_facts",
+          "bytes": 942,
+          "percent_of_snapshot": 1.81
+        },
+        {
+          "field": "quote_records",
+          "bytes": 544,
+          "percent_of_snapshot": 1.04
+        },
+        {
+          "field": "source_read_snapshot",
+          "bytes": 173,
+          "percent_of_snapshot": 0.33
+        },
+        {
+          "field": "calendar_source_ref",
+          "bytes": 136,
+          "percent_of_snapshot": 0.26
+        },
+        {
+          "field": "learning_input_selection",
+          "bytes": 116,
+          "percent_of_snapshot": 0.22
+        },
+        {
+          "field": "calendar_sha256",
+          "bytes": 66,
+          "percent_of_snapshot": 0.13
+        },
+        {
+          "field": "account_id",
+          "bytes": 57,
+          "percent_of_snapshot": 0.11
+        },
+        {
+          "field": "snapshot_at",
+          "bytes": 34,
+          "percent_of_snapshot": 0.07
+        },
+        {
+          "field": "source",
+          "bytes": 33,
+          "percent_of_snapshot": 0.06
+        },
+        {
+          "field": "phase_end",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "phase_start",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "scheduled_for",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "session",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "decision_scope",
+          "bytes": 22,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quote_flags_scope",
+          "bytes": 20,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quality_level",
+          "bytes": 14,
+          "percent_of_snapshot": 0.03
+        },
+        {
+          "field": "trading_date",
+          "bytes": 12,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "instrument",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "owner_facts_status",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "purpose",
+          "bytes": 10,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "execution_authority",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "expired",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "has_volume_or_open_interest",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "is_trade_bar",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "calendar_assumption",
+          "bytes": 4,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "max_quote_age_seconds",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "owner_facts_missing",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "calendar_version",
+          "bytes": 1,
+          "percent_of_snapshot": 0.0
+        }
+      ],
+      "actual_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 26303,
+        "outputTokens": 993,
+        "reasoningOutputTokens": 72,
+        "totalTokens": 27296
+      },
+      "duplicated_top_vs_snapshot_fields": [
+        "learning_inputs"
+      ]
+    },
+    "strategy": {
+      "total_input_json_bytes": 54600,
+      "top_fields": [
+        {
+          "field": "snapshot",
+          "bytes": 52167,
+          "percent": 95.54
+        },
+        {
+          "field": "strategy_data_registry",
+          "bytes": 1029,
+          "percent": 1.88
+        },
+        {
+          "field": "strategy_data_assessment",
+          "bytes": 750,
+          "percent": 1.37
+        },
+        {
+          "field": "selected_research_binding",
+          "bytes": 251,
+          "percent": 0.46
+        },
+        {
+          "field": "allowed_refs",
+          "bytes": 49,
+          "percent": 0.09
+        },
+        {
+          "field": "source_ref",
+          "bytes": 47,
+          "percent": 0.09
+        },
+        {
+          "field": "parent_run_id",
+          "bytes": 38,
+          "percent": 0.07
+        },
+        {
+          "field": "as_of",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "expires_at",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent": 0.0
+        },
+        {
+          "field": "upstream",
+          "bytes": 2,
+          "percent": 0.0
+        }
+      ],
+      "snapshot_fields": [
+        {
+          "field": "trade_review_inputs",
+          "bytes": 39542,
+          "percent_of_snapshot": 75.8
+        },
+        {
+          "field": "research_quote_window",
+          "bytes": 6764,
+          "percent_of_snapshot": 12.97
+        },
+        {
+          "field": "risk_facts",
+          "bytes": 2923,
+          "percent_of_snapshot": 5.6
+        },
+        {
+          "field": "portfolio_facts",
+          "bytes": 942,
+          "percent_of_snapshot": 1.81
+        },
+        {
+          "field": "quote_records",
+          "bytes": 544,
+          "percent_of_snapshot": 1.04
+        },
+        {
+          "field": "source_read_snapshot",
+          "bytes": 173,
+          "percent_of_snapshot": 0.33
+        },
+        {
+          "field": "calendar_source_ref",
+          "bytes": 136,
+          "percent_of_snapshot": 0.26
+        },
+        {
+          "field": "learning_input_selection",
+          "bytes": 116,
+          "percent_of_snapshot": 0.22
+        },
+        {
+          "field": "calendar_sha256",
+          "bytes": 66,
+          "percent_of_snapshot": 0.13
+        },
+        {
+          "field": "account_id",
+          "bytes": 57,
+          "percent_of_snapshot": 0.11
+        },
+        {
+          "field": "snapshot_at",
+          "bytes": 34,
+          "percent_of_snapshot": 0.07
+        },
+        {
+          "field": "source",
+          "bytes": 33,
+          "percent_of_snapshot": 0.06
+        },
+        {
+          "field": "phase_end",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "phase_start",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "scheduled_for",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "session",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "decision_scope",
+          "bytes": 22,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quote_flags_scope",
+          "bytes": 20,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quality_level",
+          "bytes": 14,
+          "percent_of_snapshot": 0.03
+        },
+        {
+          "field": "trading_date",
+          "bytes": 12,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "instrument",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "owner_facts_status",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "purpose",
+          "bytes": 10,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "execution_authority",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "expired",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "has_volume_or_open_interest",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "is_trade_bar",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "calendar_assumption",
+          "bytes": 4,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "max_quote_age_seconds",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "owner_facts_missing",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "calendar_version",
+          "bytes": 1,
+          "percent_of_snapshot": 0.0
+        }
+      ],
+      "actual_usage": null,
+      "duplicated_top_vs_snapshot_fields": [
+        "learning_inputs"
+      ]
+    },
+    "main_synthesize": {
+      "total_input_json_bytes": 59234,
+      "top_fields": [
+        {
+          "field": "snapshot",
+          "bytes": 52167,
+          "percent": 88.07
+        },
+        {
+          "field": "fan_in",
+          "bytes": 2520,
+          "percent": 4.25
+        },
+        {
+          "field": "execution_policy",
+          "bytes": 1630,
+          "percent": 2.75
+        },
+        {
+          "field": "strategy_data_registry",
+          "bytes": 1029,
+          "percent": 1.74
+        },
+        {
+          "field": "strategy_data_assessment",
+          "bytes": 750,
+          "percent": 1.27
+        },
+        {
+          "field": "allowed_refs",
+          "bytes": 454,
+          "percent": 0.77
+        },
+        {
+          "field": "selected_research_binding",
+          "bytes": 251,
+          "percent": 0.42
+        },
+        {
+          "field": "source_ref",
+          "bytes": 47,
+          "percent": 0.08
+        },
+        {
+          "field": "parent_run_id",
+          "bytes": 38,
+          "percent": 0.06
+        },
+        {
+          "field": "as_of",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "expires_at",
+          "bytes": 34,
+          "percent": 0.06
+        },
+        {
+          "field": "blocking",
+          "bytes": 4,
+          "percent": 0.01
+        },
+        {
+          "field": "background_research",
+          "bytes": 2,
+          "percent": 0.0
+        },
+        {
+          "field": "expert_artifacts",
+          "bytes": 2,
+          "percent": 0.0
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent": 0.0
+        }
+      ],
+      "snapshot_fields": [
+        {
+          "field": "trade_review_inputs",
+          "bytes": 39542,
+          "percent_of_snapshot": 75.8
+        },
+        {
+          "field": "research_quote_window",
+          "bytes": 6764,
+          "percent_of_snapshot": 12.97
+        },
+        {
+          "field": "risk_facts",
+          "bytes": 2923,
+          "percent_of_snapshot": 5.6
+        },
+        {
+          "field": "portfolio_facts",
+          "bytes": 942,
+          "percent_of_snapshot": 1.81
+        },
+        {
+          "field": "quote_records",
+          "bytes": 544,
+          "percent_of_snapshot": 1.04
+        },
+        {
+          "field": "source_read_snapshot",
+          "bytes": 173,
+          "percent_of_snapshot": 0.33
+        },
+        {
+          "field": "calendar_source_ref",
+          "bytes": 136,
+          "percent_of_snapshot": 0.26
+        },
+        {
+          "field": "learning_input_selection",
+          "bytes": 116,
+          "percent_of_snapshot": 0.22
+        },
+        {
+          "field": "calendar_sha256",
+          "bytes": 66,
+          "percent_of_snapshot": 0.13
+        },
+        {
+          "field": "account_id",
+          "bytes": 57,
+          "percent_of_snapshot": 0.11
+        },
+        {
+          "field": "snapshot_at",
+          "bytes": 34,
+          "percent_of_snapshot": 0.07
+        },
+        {
+          "field": "source",
+          "bytes": 33,
+          "percent_of_snapshot": 0.06
+        },
+        {
+          "field": "phase_end",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "phase_start",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "scheduled_for",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "session",
+          "bytes": 27,
+          "percent_of_snapshot": 0.05
+        },
+        {
+          "field": "decision_scope",
+          "bytes": 22,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quote_flags_scope",
+          "bytes": 20,
+          "percent_of_snapshot": 0.04
+        },
+        {
+          "field": "quality_level",
+          "bytes": 14,
+          "percent_of_snapshot": 0.03
+        },
+        {
+          "field": "trading_date",
+          "bytes": 12,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "instrument",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "owner_facts_status",
+          "bytes": 11,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "purpose",
+          "bytes": 10,
+          "percent_of_snapshot": 0.02
+        },
+        {
+          "field": "execution_authority",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "expired",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "has_volume_or_open_interest",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "is_trade_bar",
+          "bytes": 5,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "calendar_assumption",
+          "bytes": 4,
+          "percent_of_snapshot": 0.01
+        },
+        {
+          "field": "learning_inputs",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "max_quote_age_seconds",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "owner_facts_missing",
+          "bytes": 2,
+          "percent_of_snapshot": 0.0
+        },
+        {
+          "field": "calendar_version",
+          "bytes": 1,
+          "percent_of_snapshot": 0.0
+        }
+      ],
+      "actual_usage": null,
+      "duplicated_top_vs_snapshot_fields": [
+        "learning_inputs"
+      ]
+    }
+  },
+  "input_contract_changes_made": false,
+  "later_research_repetition": [
+    {
+      "review_ref": "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+      "later_research_bytes": 8524,
+      "later_research_sha256": "7b7f2e39319418f97dbe3b7a08f6a62116c7c025e733f80baec866eb752a8c49",
+      "later_research_fields": [
+        "available_at",
+        "freeze",
+        "freeze_event_ref",
+        "result",
+        "result_event_ref"
+      ]
+    },
+    {
+      "review_ref": "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+      "later_research_bytes": 8524,
+      "later_research_sha256": "7b7f2e39319418f97dbe3b7a08f6a62116c7c025e733f80baec866eb752a8c49",
+      "later_research_fields": [
+        "available_at",
+        "freeze",
+        "freeze_event_ref",
+        "result",
+        "result_event_ref"
+      ]
+    },
+    {
+      "review_ref": "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274",
+      "later_research_bytes": 8524,
+      "later_research_sha256": "7b7f2e39319418f97dbe3b7a08f6a62116c7c025e733f80baec866eb752a8c49",
+      "later_research_fields": [
+        "available_at",
+        "freeze",
+        "freeze_event_ref",
+        "result",
+        "result_event_ref"
+      ]
+    }
+  ],
+  "later_research_identical_across_reviews": true,
+  "qualification_assessment": "No input changes made. Any role-visible review/freeze projection or deduplicated lookup must be a versioned input-contract change and exact affected-profile qualification review; no qualification exemption assumed."
+}

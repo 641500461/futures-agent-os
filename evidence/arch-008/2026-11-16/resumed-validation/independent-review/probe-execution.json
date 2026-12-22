@@ -1,0 +1,11 @@
+{
+  "command": "PYTHONPATH=.runtime/arch008-resume-deadline-candidate/src:tests/contract .venv/bin/python -m pytest --import-mode=importlib -q evidence/arch-008/2026-11-16/resumed-validation/independent-review/test_independent_deadline_edges.py .runtime/arch008-resume-deadline-candidate/tests/contract/test_arch008_local_provider_deadline.py tests/contract/test_arch_008_strategy_data_graph.py --junitxml=evidence/arch-008/2026-11-16/resumed-validation/independent-review/independent-tests.xml",
+  "result": {"passed": 48, "failures": 0, "errors": 0, "skipped": 0},
+  "independent_new_probe_cases": 8,
+  "real_model_calls": 0,
+  "product_mutations": 0,
+  "configured_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "natural_review_harness_correction": "Initial offline review harness incorrectly expected internal_runtime.order_id; actual typed record is outcome/reason. Probe corrected to exact DEFER/FULL_PLAN_PHASE_REQUIRED; no runtime/source/data changes."
+}

@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN_ISOLATED_CANDIDATE_NOT_DEPLOYED",
+  "frozen_at": "2026-12-02T07:43:26.264603+00:00",
+  "task": "ARCH-008 explicit review budget calibration",
+  "new_mode": "BOUNDED_215_WITH_SYNTHESIS_RESERVE",
+  "new_budget": {
+    "wall_seconds": 215,
+    "dispatch_seconds": 210,
+    "specialist_seconds": 120,
+    "synthesis_reserve_seconds": 45
+  },
+  "files": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "staged_sha256": "4508610d8069f40a8130407a04131c31e821e616be235ebd30e610fcabc9f975",
+      "baseline_sha256": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": {
+      "staged_sha256": "45dbae135dbe1537fdf5393eb461511f231b3bb804abf1657fcc92aaa739a935",
+      "baseline_sha256": "0305e3bc4a9adb1497599310efc875557fd766f0c66962877fc15d020987510d"
+    },
+    "tests/contract/test_arch008_budget_calibration.py": {
+      "staged_sha256": "6a61175f80b9273b6427aab00574d55f3a34372c6155d6e0c3430aadb401696d",
+      "baseline_sha256": null
+    },
+    "tests/integration/test_arch008_budget_calibration_postgresql.py": {
+      "staged_sha256": "4ad039c52fbab35e63aec3db215fa30156d9cbc08c20350ea00bedd158e2c700",
+      "baseline_sha256": null
+    }
+  },
+  "patch_sha256": "ce53f3a2350c38bdef19c82634f06274fee3be1e4d646eb9a2d1e691162be3b5",
+  "tests": {
+    "contract_passed": 96,
+    "contract_log_sha256": "562df50edd22999e7ad4b557afb0d2a9e431d1c9464abdbf0f00dd48bce4d7ca",
+    "postgresql_passed": 26,
+    "postgresql_log_sha256": "91b73ab7be27f83635a75a723bd7cb406dfd8c781152e4c748e4b8d6c526c1bf",
+    "mypy": "Success: no issues found in 2 source files",
+    "ruff": "PASS4files",
+    "contract_command": "PYTHONPATH=\"$PWD/.runtime/main-budget-calibration-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_budget_calibration.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_review_budget.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_strategy_budget.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_stage_timing.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_cap_discovery.py",
+    "postgresql_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_shadow_budget_calibration_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-budget-calibration-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-budget-calibration-20261202/staged/tests/integration/test_arch008_budget_calibration_postgresql.py .runtime/main-budget-calibration-20261202/staged/tests/integration/test_arch008_review_budget_postgresql.py .runtime/main-budget-calibration-20261202/staged/tests/integration/test_arch_007_full_phase_postgresql.py"
+  },
+  "isolated_db": "fao_arch007_shadow_budget_calibration_20261202",
+  "isolated_db_released": true,
+  "headroom_report_sha256": "b992ed3d5d5fa6367b31f49b9f0a42581e129caeded72d4d0a1a4c349268c7d5",
+  "unchanged": [
+    "Legacy120/115/65/0 and reserved170/165/90/45 budgets",
+    "Profile/model/prompt/dependencies/owner/JIT/risk/lease/TTL/eligibility/authority",
+    "Source expiry at snapshot+300 and originalphaseend; plan capped before reviews, retries do not renew",
+    "Production files/config/service/DB unchanged"
+  ],
+  "shared_reserved_detection": "arch_full_phase uses uses_reserved_review_budget for both explicit modes; legacy remains original path",
+  "fixture_corrections": [
+    "Initialsynthesisexpected45was wrong:45is minimum reserve, earlycompletion63valid; runtime unchanged",
+    "InitialfuturePythonentrycollidedwith180sfixturelease; finalfixtureagesfrozen source220.915s, alignsPython/SQLnow, startswithruntime600sassignment then tests12slease separately; runtime unchanged"
+  ],
+  "initial_failure_logs_retained": [
+    "initial-fixture-assumption-failure-contract.log",
+    "initial-fixture-assumption-failure-integration.log"
+  ],
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "independent_review": "PENDING"
+}

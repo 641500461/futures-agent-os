@@ -1,0 +1,3850 @@
+{
+  "version": "structural-range-reversal/1",
+  "execution_authority": false,
+  "activated": false,
+  "implementation": {
+    "routed_model": "gpt-6.1-sol",
+    "routed_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED"
+  },
+  "rule": {
+    "envelope_max_5m_bars": 12,
+    "minimum_5m_bars": 5,
+    "trigger_buffer_ticks": 1,
+    "stop_buffer_ticks": 1,
+    "stress_adverse_ticks_each_leg": 1,
+    "expiry_minutes": 5,
+    "cost_offset": "close_today",
+    "rejection_candle_required": false,
+    "confirmation": "Future executable-side breakout of last completed 1m bar; hypothesis that rejection continues toward prior 5m range edge; not a direction prediction"
+  },
+  "limitations": [
+    "Post-hoc newly invented hypothesis on previously inspected archive; no out-of-sample evidence.",
+    "Cost-feasible conditional watch is weaker than a Strategy CANDIDATE; counts are not comparable trade counts.",
+    "No calibration of win probability or expected value; positive target payoff is not positive expectancy.",
+    "Sparse stored quotes cannot establish stops, fills, ordering, depth, or full opportunity coverage."
+  ],
+  "summary": {
+    "frozen_lh_runs": 23,
+    "original_candidate_ready": 0,
+    "conditional_watch_setups": 15,
+    "runs_with_conditional_watch": 12,
+    "watch_directions": {
+      "LONG": 11,
+      "SHORT": 4
+    },
+    "skipped": {
+      "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT": 5,
+      "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS": 5
+    },
+    "rejected_reasons": {
+      "NO_OBSERVED_TARGET_BEYOND_ENTRY": 6,
+      "TARGET_DOES_NOT_COVER_STRESSED_COSTS": 9,
+      "STRUCTURAL_STOP_EXCEEDS_RESEARCH_RISK_CAP": 2,
+      "TRIGGER_ALREADY_PASSED_AT_DECISION_NO_CHASING": 1
+    },
+    "new_candidate_ready": 0
+  },
+  "rows": [
+    {
+      "run_id": "c9d7d75b-958d-54f0-83a5-55b84f9fd191",
+      "snapshot_sha256": "a08a80b336e3466bd1f5d93f788ec27daf858e934e35b521edf0e4ba55f2a865",
+      "as_of": "2026-11-30T05:30:05.067477+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT"
+    },
+    {
+      "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+      "snapshot_sha256": "326b8fb9550425f4ee0931aada87e063c9af4d407f8efc37385ae77ea027f63e",
+      "as_of": "2026-11-30T05:40:02.175295+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS"
+    },
+    {
+      "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+      "snapshot_sha256": "ddfb30f050340abaa962f6c029989e6fbc413c2f97e6d71f4001ab39dc9c0fbe",
+      "as_of": "2026-11-30T05:50:03.189636+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS"
+    },
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "snapshot_sha256": "43d4793820bcf802b500c4ffd498b5235653aae5cd64e87b8dc80f590e4c5597",
+      "as_of": "2026-11-30T06:00:01.831008+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "10010.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "10015.0",
+          "observed_bid": "10005.0",
+          "observed_ask": "10010.0",
+          "stop": "9990.0",
+          "target": "10075.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "624.016000",
+          "estimated_stressed_target_net_cny": "735.712000",
+          "net_reward_to_risk": "1.178995410374092971975077562",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "64.288000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:05:01.831008+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T05:59:11.694538+00:00",
+            "close": "9995.0",
+            "close_oi": "78308.0",
+            "datetime": 1796018280000000000,
+            "end": "2026-11-30T05:59:00+00:00",
+            "expected_next_start": "2026-11-30T05:59:00+00:00",
+            "high": "10005.0",
+            "id": 45388,
+            "ingested_at": "2026-11-30T05:59:11.793705+00:00",
+            "low": "9995.0",
+            "manifest_sha256": "53f0fb2d621af8de46311a3437fe76bbf71ea32ea78a66ef6922db39f64dd65c",
+            "open": "9995.0",
+            "open_oi": "78255.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T13:59:12.368609+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-79ad-87ae-19a29fcd42dc",
+            "start": "2026-11-30T05:58:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "298.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9990.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9985.0",
+          "observed_bid": "10005.0",
+          "observed_ask": "10010.0",
+          "stop": "10010.0",
+          "target": "9985.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "623.984000",
+          "estimated_stressed_target_net_cny": "-223.904000",
+          "net_reward_to_risk": "-0.3588297135823995487063770866",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "63.904000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:05:01.831008+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T05:59:11.694538+00:00",
+            "close": "9995.0",
+            "close_oi": "78308.0",
+            "datetime": 1796018280000000000,
+            "end": "2026-11-30T05:59:00+00:00",
+            "expected_next_start": "2026-11-30T05:59:00+00:00",
+            "high": "10005.0",
+            "id": 45388,
+            "ingested_at": "2026-11-30T05:59:11.793705+00:00",
+            "low": "9995.0",
+            "manifest_sha256": "53f0fb2d621af8de46311a3437fe76bbf71ea32ea78a66ef6922db39f64dd65c",
+            "open": "9995.0",
+            "open_oi": "78255.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T13:59:12.368609+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-79ad-87ae-19a29fcd42dc",
+            "start": "2026-11-30T05:58:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "298.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "09ef2993a7c3ef924212a2e03a4c669030deaeaa91c4c93894b42e8779d9871b"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "snapshot_sha256": "6992895091d77b084641836b6fd02a6772ee8e6a5c3838746236e99accf28f79",
+      "as_of": "2026-11-30T06:10:01.852297+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "10025.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "10030.0",
+          "observed_bid": "10015.0",
+          "observed_ask": "10020.0",
+          "stop": "10005.0",
+          "target": "10075.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "624.112000",
+          "estimated_stressed_target_net_cny": "495.664000",
+          "net_reward_to_risk": "0.7941907862691311815827928321",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "64.336000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:15:01.852297+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:09:08.530611+00:00",
+            "close": "10015.0",
+            "close_oi": "78145.0",
+            "datetime": 1796018880000000000,
+            "end": "2026-11-30T06:09:00+00:00",
+            "expected_next_start": "2026-11-30T06:09:00+00:00",
+            "high": "10020.0",
+            "id": 45398,
+            "ingested_at": "2026-11-30T06:09:08.628923+00:00",
+            "low": "10010.0",
+            "manifest_sha256": "bd1fd84fe4d8c6087a7b82956ee8cb8648da59f03c092e5bdf11426e413de75a",
+            "open": "10015.0",
+            "open_oi": "78168.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:09:09.198149+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-79f7-9206-dd15651d629f",
+            "start": "2026-11-30T06:08:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "223.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "10005.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "10000.0",
+          "observed_bid": "10015.0",
+          "observed_ask": "10020.0",
+          "stop": "10025.0",
+          "target": "9985.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "624.080000",
+          "estimated_stressed_target_net_cny": "16.048000",
+          "net_reward_to_risk": "0.02571465196769644917318292527",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "63.952000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:15:01.852297+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:09:08.530611+00:00",
+            "close": "10015.0",
+            "close_oi": "78145.0",
+            "datetime": 1796018880000000000,
+            "end": "2026-11-30T06:09:00+00:00",
+            "expected_next_start": "2026-11-30T06:09:00+00:00",
+            "high": "10020.0",
+            "id": 45398,
+            "ingested_at": "2026-11-30T06:09:08.628923+00:00",
+            "low": "10010.0",
+            "manifest_sha256": "bd1fd84fe4d8c6087a7b82956ee8cb8648da59f03c092e5bdf11426e413de75a",
+            "open": "10015.0",
+            "open_oi": "78168.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:09:09.198149+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-79f7-9206-dd15651d629f",
+            "start": "2026-11-30T06:08:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "223.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "897f90b7052acf219d176836a4c509fc13a0959c17250eb01a662619630f17fe"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "snapshot_sha256": "7fe60df58fa2855f5e16161c47a6337244d18e8e7f31daa2188570341126756f",
+      "as_of": "2026-11-30T06:20:04.490753+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "10020.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "10025.0",
+          "observed_bid": "10005.0",
+          "observed_ask": "10010.0",
+          "stop": "10000.0",
+          "target": "10075.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "624.080000",
+          "estimated_stressed_target_net_cny": "575.680000",
+          "net_reward_to_risk": "0.9224458402768875785155749263",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "64.320000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:25:04.490753+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:19:09.180468+00:00",
+            "close": "10010.0",
+            "close_oi": "78034.0",
+            "datetime": 1796019480000000000,
+            "end": "2026-11-30T06:19:00+00:00",
+            "expected_next_start": "2026-11-30T06:19:00+00:00",
+            "high": "10015.0",
+            "id": 45408,
+            "ingested_at": "2026-11-30T06:19:09.284608+00:00",
+            "low": "10005.0",
+            "manifest_sha256": "0aa783edff2c011dcb3be7557bb6888d718de3cf47c883ff6ff0512db411511d",
+            "open": "10010.0",
+            "open_oi": "78048.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:19:09.972518+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-717e-b37a-0e80f234d76b",
+            "start": "2026-11-30T06:18:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "49.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "10000.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9995.0",
+          "observed_bid": "10005.0",
+          "observed_ask": "10010.0",
+          "stop": "10020.0",
+          "target": "9985.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "624.048000",
+          "estimated_stressed_target_net_cny": "-63.936000",
+          "net_reward_to_risk": "-0.1024536574109683870471502192",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "63.936000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:25:04.490753+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:19:09.180468+00:00",
+            "close": "10010.0",
+            "close_oi": "78034.0",
+            "datetime": 1796019480000000000,
+            "end": "2026-11-30T06:19:00+00:00",
+            "expected_next_start": "2026-11-30T06:19:00+00:00",
+            "high": "10015.0",
+            "id": 45408,
+            "ingested_at": "2026-11-30T06:19:09.284608+00:00",
+            "low": "10005.0",
+            "manifest_sha256": "0aa783edff2c011dcb3be7557bb6888d718de3cf47c883ff6ff0512db411511d",
+            "open": "10010.0",
+            "open_oi": "78048.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:19:09.972518+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-717e-b37a-0e80f234d76b",
+            "start": "2026-11-30T06:18:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "49.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "c7a3a3dcfb7f48801fc12f9fd1c6da76e74091a36e1c1847cb0a6685665c0868"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "snapshot_sha256": "3d1826a0e964a2d2d1b0bdadc73040ddcb690bd64b45ce8b14fedda636266b6e",
+      "as_of": "2026-11-30T06:30:01.936471+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9995.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "10000.0",
+          "observed_bid": "9970.0",
+          "observed_ask": "9975.0",
+          "stop": "9960.0",
+          "target": "10075.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.872000",
+          "estimated_stressed_target_net_cny": "975.760000",
+          "net_reward_to_risk": "1.129519188027855978663505705",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "64.240000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:35:01.936471+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:29:14.918606+00:00",
+            "close": "9985.0",
+            "close_oi": "77558.0",
+            "datetime": 1796020080000000000,
+            "end": "2026-11-30T06:29:00+00:00",
+            "expected_next_start": "2026-11-30T06:29:00+00:00",
+            "high": "9990.0",
+            "id": 45418,
+            "ingested_at": "2026-11-30T06:29:15.019957+00:00",
+            "low": "9965.0",
+            "manifest_sha256": "35942668ba8da35c189cf9eeb4db07c3c6ab60fd813046f167695719288c3160",
+            "open": "9965.0",
+            "open_oi": "77595.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:29:15.835782+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7548-b233-0859478e04e6",
+            "start": "2026-11-30T06:28:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "309.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9960.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9955.0",
+          "observed_bid": "9970.0",
+          "observed_ask": "9975.0",
+          "stop": "9995.0",
+          "target": "9985.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.840000",
+          "estimated_stressed_target_net_cny": "-703.808000",
+          "net_reward_to_risk": "-0.8147434710131505834413780330",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "63.808000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:35:01.936471+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:29:14.918606+00:00",
+            "close": "9985.0",
+            "close_oi": "77558.0",
+            "datetime": 1796020080000000000,
+            "end": "2026-11-30T06:29:00+00:00",
+            "expected_next_start": "2026-11-30T06:29:00+00:00",
+            "high": "9990.0",
+            "id": 45418,
+            "ingested_at": "2026-11-30T06:29:15.019957+00:00",
+            "low": "9965.0",
+            "manifest_sha256": "35942668ba8da35c189cf9eeb4db07c3c6ab60fd813046f167695719288c3160",
+            "open": "9965.0",
+            "open_oi": "77595.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:29:15.835782+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7548-b233-0859478e04e6",
+            "start": "2026-11-30T06:28:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "309.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:30:00+00:00",
+              "end": "2026-11-30T05:35:00+00:00",
+              "high": "10075.0",
+              "low": "10015.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:35:00+00:00",
+              "end": "2026-11-30T05:40:00+00:00",
+              "high": "10050.0",
+              "low": "10025.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "a9d61195440350f5cc939db904f62b888504c6eb8c0c3687a59127dce1d09cd9"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+      "snapshot_sha256": "44109d3360dfd721d925fdb088c459266ef3ac40bcdc99b413830711221819fb",
+      "as_of": "2026-11-30T06:40:34.367305+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "REJECTED",
+          "blockers": [
+            "STRUCTURAL_STOP_EXCEEDS_RESEARCH_RISK_CAP"
+          ],
+          "trigger": "9955.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9960.0",
+          "observed_bid": "9915.0",
+          "observed_ask": "9920.0",
+          "stop": "9905.0",
+          "target": "10060.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "1103.568000",
+          "estimated_stressed_target_net_cny": "1375.936000",
+          "net_reward_to_risk": "1.246806721470720426833688545",
+          "gross_stop_distance_cny": "880.0",
+          "estimated_target_fees_cny": "64.064000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:45:34.367305+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:40:12.469922+00:00",
+            "close": "9920.0",
+            "close_oi": "76637.0",
+            "datetime": 1796020740000000000,
+            "end": "2026-11-30T06:40:00+00:00",
+            "expected_next_start": "2026-11-30T06:40:00+00:00",
+            "high": "9950.0",
+            "id": 45429,
+            "ingested_at": "2026-11-30T06:40:12.560537+00:00",
+            "low": "9910.0",
+            "manifest_sha256": "e9f6fa5967977095aab2b52110462341fa3629cb783defbb26b7e93ebffdf915",
+            "open": "9945.0",
+            "open_oi": "76892.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:40:13.311123+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7fd0-985c-253ce1f0f2a5",
+            "start": "2026-11-30T06:39:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "1371.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:25:00+00:00",
+              "end": "2026-11-30T06:30:00+00:00",
+              "high": "10000.0",
+              "low": "9955.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:30:00+00:00",
+              "end": "2026-11-30T06:35:00+00:00",
+              "high": "9990.0",
+              "low": "9965.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:35:00+00:00",
+              "end": "2026-11-30T06:40:00+00:00",
+              "high": "9985.0",
+              "low": "9910.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS",
+            "STRUCTURAL_STOP_EXCEEDS_RESEARCH_RISK_CAP"
+          ],
+          "trigger": "9905.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9900.0",
+          "observed_bid": "9915.0",
+          "observed_ask": "9920.0",
+          "stop": "9955.0",
+          "target": "9910.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "1103.536000",
+          "estimated_stressed_target_net_cny": "-383.392000",
+          "net_reward_to_risk": "-0.3474213800002899769468327268",
+          "gross_stop_distance_cny": "880.0",
+          "estimated_target_fees_cny": "63.392000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:45:34.367305+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:40:12.469922+00:00",
+            "close": "9920.0",
+            "close_oi": "76637.0",
+            "datetime": 1796020740000000000,
+            "end": "2026-11-30T06:40:00+00:00",
+            "expected_next_start": "2026-11-30T06:40:00+00:00",
+            "high": "9950.0",
+            "id": 45429,
+            "ingested_at": "2026-11-30T06:40:12.560537+00:00",
+            "low": "9910.0",
+            "manifest_sha256": "e9f6fa5967977095aab2b52110462341fa3629cb783defbb26b7e93ebffdf915",
+            "open": "9945.0",
+            "open_oi": "76892.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:40:13.311123+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7fd0-985c-253ce1f0f2a5",
+            "start": "2026-11-30T06:39:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "1371.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:40:00+00:00",
+              "end": "2026-11-30T05:45:00+00:00",
+              "high": "10060.0",
+              "low": "10030.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:45:00+00:00",
+              "end": "2026-11-30T05:50:00+00:00",
+              "high": "10050.0",
+              "low": "10010.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:25:00+00:00",
+              "end": "2026-11-30T06:30:00+00:00",
+              "high": "10000.0",
+              "low": "9955.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:30:00+00:00",
+              "end": "2026-11-30T06:35:00+00:00",
+              "high": "9990.0",
+              "low": "9965.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            },
+            {
+              "start": "2026-11-30T06:35:00+00:00",
+              "end": "2026-11-30T06:40:00+00:00",
+              "high": "9985.0",
+              "low": "9910.0",
+              "manifest_sha256": "cff82a573a3435fcd1a10e1ccc793fb061711389b3bfc256f42fc39039b76493"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "snapshot_sha256": "496799c15ee261d0b2825d0de299418e79effc28217a2359617e37b5aa76adbf",
+      "as_of": "2026-11-30T06:50:16.297611+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9955.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9960.0",
+          "observed_bid": "9935.0",
+          "observed_ask": "9940.0",
+          "stop": "9920.0",
+          "target": "10040.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.616000",
+          "estimated_stressed_target_net_cny": "1056.000000",
+          "net_reward_to_risk": "1.222765673632725655847043130",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "64.000000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:55:16.297611+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:50:10.512671+00:00",
+            "close": "9935.0",
+            "close_oi": "76269.0",
+            "datetime": 1796021340000000000,
+            "end": "2026-11-30T06:50:00+00:00",
+            "expected_next_start": "2026-11-30T06:50:00+00:00",
+            "high": "9950.0",
+            "id": 45439,
+            "ingested_at": "2026-11-30T06:50:10.611265+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "13da375cb48598ca0cecf7edc229fcfebb7946193935fdd611cb2ac6261713b2",
+            "open": "9950.0",
+            "open_oi": "76299.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:50:11.206393+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7f89-ab7e-042b95ae2384",
+            "start": "2026-11-30T06:49:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "310.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:25:00+00:00",
+              "end": "2026-11-30T06:30:00+00:00",
+              "high": "10000.0",
+              "low": "9955.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:30:00+00:00",
+              "end": "2026-11-30T06:35:00+00:00",
+              "high": "9990.0",
+              "low": "9965.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:35:00+00:00",
+              "end": "2026-11-30T06:40:00+00:00",
+              "high": "9985.0",
+              "low": "9910.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:40:00+00:00",
+              "end": "2026-11-30T06:45:00+00:00",
+              "high": "9960.0",
+              "low": "9910.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:45:00+00:00",
+              "end": "2026-11-30T06:50:00+00:00",
+              "high": "9965.0",
+              "low": "9925.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9920.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9915.0",
+          "observed_bid": "9935.0",
+          "observed_ask": "9940.0",
+          "stop": "9955.0",
+          "target": "9910.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.584000",
+          "estimated_stressed_target_net_cny": "-143.440000",
+          "net_reward_to_risk": "-0.1660984918664542186978915774",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "63.440000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-11-30T06:55:16.297611+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-11-30T06:50:10.512671+00:00",
+            "close": "9935.0",
+            "close_oi": "76269.0",
+            "datetime": 1796021340000000000,
+            "end": "2026-11-30T06:50:00+00:00",
+            "expected_next_start": "2026-11-30T06:50:00+00:00",
+            "high": "9950.0",
+            "id": 45439,
+            "ingested_at": "2026-11-30T06:50:10.611265+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "13da375cb48598ca0cecf7edc229fcfebb7946193935fdd611cb2ac6261713b2",
+            "open": "9950.0",
+            "open_oi": "76299.0",
+            "phase_end": "2026-11-30T07:00:00+00:00",
+            "phase_start": "2026-11-30T05:30:00+00:00",
+            "published_at": "2026-11-30T14:50:11.206393+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7f89-ab7e-042b95ae2384",
+            "start": "2026-11-30T06:49:00+00:00",
+            "trading_date": "2026-11-30",
+            "volume": "310.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-11-30T05:50:00+00:00",
+              "end": "2026-11-30T05:55:00+00:00",
+              "high": "10040.0",
+              "low": "9985.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T05:55:00+00:00",
+              "end": "2026-11-30T06:00:00+00:00",
+              "high": "10020.0",
+              "low": "9990.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:00:00+00:00",
+              "end": "2026-11-30T06:05:00+00:00",
+              "high": "10030.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:05:00+00:00",
+              "end": "2026-11-30T06:10:00+00:00",
+              "high": "10035.0",
+              "low": "10010.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:10:00+00:00",
+              "end": "2026-11-30T06:15:00+00:00",
+              "high": "10025.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:15:00+00:00",
+              "end": "2026-11-30T06:20:00+00:00",
+              "high": "10020.0",
+              "low": "10005.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:20:00+00:00",
+              "end": "2026-11-30T06:25:00+00:00",
+              "high": "10015.0",
+              "low": "9990.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:25:00+00:00",
+              "end": "2026-11-30T06:30:00+00:00",
+              "high": "10000.0",
+              "low": "9955.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:30:00+00:00",
+              "end": "2026-11-30T06:35:00+00:00",
+              "high": "9990.0",
+              "low": "9965.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:35:00+00:00",
+              "end": "2026-11-30T06:40:00+00:00",
+              "high": "9985.0",
+              "low": "9910.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:40:00+00:00",
+              "end": "2026-11-30T06:45:00+00:00",
+              "high": "9960.0",
+              "low": "9910.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            },
+            {
+              "start": "2026-11-30T06:45:00+00:00",
+              "end": "2026-11-30T06:50:00+00:00",
+              "high": "9965.0",
+              "low": "9925.0",
+              "manifest_sha256": "32d4a7b680e7a7498a3cb625f1df0ba02216ece3fee1b7624a0a52cb82be32e7"
+            }
+          ],
+          "rule_sha256": "355e7c2e494a0beed4c6b684e53f7cf99d8320805a68a26a42260a8f912bb3d1",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "4a8a13d8-55aa-5fe3-8044-ecd245aced3d",
+      "snapshot_sha256": "5f96619b7ad7755260ceca8fb030fc2636b00cc56354181f5ca6f57a8a1b4729",
+      "as_of": "2026-12-01T01:04:38.552551+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT"
+    },
+    {
+      "run_id": "32408da3-62a1-5137-8066-07fe3dd27195",
+      "snapshot_sha256": "46a27e5b56c0794c2afd180f3f621b7175f748116977a6ad9d3b5ee07efce4c3",
+      "as_of": "2026-12-01T01:10:14.086568+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT"
+    },
+    {
+      "run_id": "bcf19928-0275-51d9-955f-17b0709d2f5e",
+      "snapshot_sha256": "f1799c9458e8e6fa9a0a34193f5dbe1e5aed54da73ae2a30cbd6dc7eeafb1fa7",
+      "as_of": "2026-12-01T01:20:05.695379+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS"
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "snapshot_sha256": "229bfd14067f167d0c7051db94af2eab2226f8b4bc375fe6dc8c652983a62df5",
+      "as_of": "2026-12-01T01:30:00.787765+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9915.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9920.0",
+          "observed_bid": "9895.0",
+          "observed_ask": "9900.0",
+          "stop": "9885.0",
+          "target": "10030.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "783.376000",
+          "estimated_stressed_target_net_cny": "1536.160000",
+          "net_reward_to_risk": "1.960948510038602152733808541",
+          "gross_stop_distance_cny": "560.0",
+          "estimated_target_fees_cny": "63.840000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:35:00.787765+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:29:12.045313+00:00",
+            "close": "9890.0",
+            "close_oi": "74794.0",
+            "datetime": 1796088480000000000,
+            "end": "2026-12-01T01:29:00+00:00",
+            "expected_next_start": "2026-12-01T01:29:00+00:00",
+            "high": "9910.0",
+            "id": 45478,
+            "ingested_at": "2026-12-01T01:29:12.133785+00:00",
+            "low": "9890.0",
+            "manifest_sha256": "84d382e9bae5bc84ab45e642a25dfbb22f3520c10831e3b07350d30863906a0b",
+            "open": "9890.0",
+            "open_oi": "74828.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:29:12.715924+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7eaa-88ec-55c6f6fbd882",
+            "start": "2026-12-01T01:28:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "577.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9885.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9880.0",
+          "observed_bid": "9895.0",
+          "observed_ask": "9900.0",
+          "stop": "9915.0",
+          "target": "9920.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "783.344000",
+          "estimated_stressed_target_net_cny": "-863.360000",
+          "net_reward_to_risk": "-1.102146694172675095488061439",
+          "gross_stop_distance_cny": "560.0",
+          "estimated_target_fees_cny": "63.360000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:35:00.787765+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:29:12.045313+00:00",
+            "close": "9890.0",
+            "close_oi": "74794.0",
+            "datetime": 1796088480000000000,
+            "end": "2026-12-01T01:29:00+00:00",
+            "expected_next_start": "2026-12-01T01:29:00+00:00",
+            "high": "9910.0",
+            "id": 45478,
+            "ingested_at": "2026-12-01T01:29:12.133785+00:00",
+            "low": "9890.0",
+            "manifest_sha256": "84d382e9bae5bc84ab45e642a25dfbb22f3520c10831e3b07350d30863906a0b",
+            "open": "9890.0",
+            "open_oi": "74828.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:29:12.715924+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7eaa-88ec-55c6f6fbd882",
+            "start": "2026-12-01T01:28:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "577.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "bcd563001192ff593e6f833c2fdfca4ed038e4794e84a661afa762183801ce8d"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "snapshot_sha256": "ab5e587ba79c42cdf56322df8748807c76f62a538d89f8abfae0f86495bd9268",
+      "as_of": "2026-12-01T01:40:03.158760+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9910.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9915.0",
+          "observed_bid": "9900.0",
+          "observed_ask": "9905.0",
+          "stop": "9880.0",
+          "target": "10030.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "783.344000",
+          "estimated_stressed_target_net_cny": "1616.176000",
+          "net_reward_to_risk": "2.063175309953226168835147777",
+          "gross_stop_distance_cny": "560.0",
+          "estimated_target_fees_cny": "63.824000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:45:03.158760+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:39:04.627553+00:00",
+            "close": "9890.0",
+            "close_oi": "74548.0",
+            "datetime": 1796089080000000000,
+            "end": "2026-12-01T01:39:00+00:00",
+            "expected_next_start": "2026-12-01T01:39:00+00:00",
+            "high": "9905.0",
+            "id": 45488,
+            "ingested_at": "2026-12-01T01:39:04.717629+00:00",
+            "low": "9885.0",
+            "manifest_sha256": "edc462fbd00d49e71e8c77ebffa786a4581aa79427665390140e97fa8ee6b5fe",
+            "open": "9900.0",
+            "open_oi": "74672.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:39:05.322650+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c68-af77-5a56da4c62d5",
+            "start": "2026-12-01T01:38:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "563.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9880.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9875.0",
+          "observed_bid": "9900.0",
+          "observed_ask": "9905.0",
+          "stop": "9910.0",
+          "target": "9885.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "783.312000",
+          "estimated_stressed_target_net_cny": "-383.232000",
+          "net_reward_to_risk": "-0.4892456645627795820822354311",
+          "gross_stop_distance_cny": "560.0",
+          "estimated_target_fees_cny": "63.232000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:45:03.158760+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:39:04.627553+00:00",
+            "close": "9890.0",
+            "close_oi": "74548.0",
+            "datetime": 1796089080000000000,
+            "end": "2026-12-01T01:39:00+00:00",
+            "expected_next_start": "2026-12-01T01:39:00+00:00",
+            "high": "9905.0",
+            "id": 45488,
+            "ingested_at": "2026-12-01T01:39:04.717629+00:00",
+            "low": "9885.0",
+            "manifest_sha256": "edc462fbd00d49e71e8c77ebffa786a4581aa79427665390140e97fa8ee6b5fe",
+            "open": "9900.0",
+            "open_oi": "74672.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:39:05.322650+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c68-af77-5a56da4c62d5",
+            "start": "2026-12-01T01:38:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "563.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3e069f32446d5158e317bc69c019020ff2c1c6060a19d6f300353af3cb646620"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "snapshot_sha256": "c9836ea5c1a0d2790465a6d407b3afe833557d295231a6f483c63b11623901c9",
+      "as_of": "2026-12-01T01:50:00.125662+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9915.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9920.0",
+          "observed_bid": "9895.0",
+          "observed_ask": "9900.0",
+          "stop": "9890.0",
+          "target": "10030.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "703.392000",
+          "estimated_stressed_target_net_cny": "1536.160000",
+          "net_reward_to_risk": "2.183931577271279741595013876",
+          "gross_stop_distance_cny": "480.0",
+          "estimated_target_fees_cny": "63.840000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:55:00.125662+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:49:11.619015+00:00",
+            "close": "9900.0",
+            "close_oi": "74351.0",
+            "datetime": 1796089680000000000,
+            "end": "2026-12-01T01:49:00+00:00",
+            "expected_next_start": "2026-12-01T01:49:00+00:00",
+            "high": "9910.0",
+            "id": 45498,
+            "ingested_at": "2026-12-01T01:49:11.716210+00:00",
+            "low": "9895.0",
+            "manifest_sha256": "ea1a8332117831ee5dd401cc60ea1487b57faaabc185e96ddc1f7c27ca439adb",
+            "open": "9910.0",
+            "open_oi": "74390.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:49:12.329792+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c9c-b23c-514b4bb9a309",
+            "start": "2026-12-01T01:48:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "211.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "NO_OBSERVED_TARGET_BEYOND_ENTRY",
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9890.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9885.0",
+          "observed_bid": "9895.0",
+          "observed_ask": "9900.0",
+          "stop": "9915.0",
+          "target": "9885.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "703.360000",
+          "estimated_stressed_target_net_cny": "-223.264000",
+          "net_reward_to_risk": "-0.3174249317561419472247497725",
+          "gross_stop_distance_cny": "480.0",
+          "estimated_target_fees_cny": "63.264000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T01:55:00.125662+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:49:11.619015+00:00",
+            "close": "9900.0",
+            "close_oi": "74351.0",
+            "datetime": 1796089680000000000,
+            "end": "2026-12-01T01:49:00+00:00",
+            "expected_next_start": "2026-12-01T01:49:00+00:00",
+            "high": "9910.0",
+            "id": 45498,
+            "ingested_at": "2026-12-01T01:49:11.716210+00:00",
+            "low": "9895.0",
+            "manifest_sha256": "ea1a8332117831ee5dd401cc60ea1487b57faaabc185e96ddc1f7c27ca439adb",
+            "open": "9910.0",
+            "open_oi": "74390.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:49:12.329792+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c9c-b23c-514b4bb9a309",
+            "start": "2026-12-01T01:48:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "211.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "683ccb5e260b5de6d6f5dbd2ecbbc0619b3d3889c1e43522cf6f2d77f0d7ef82"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "snapshot_sha256": "ed6d833ea43f19992f415e25f486b08b228ea2420e9ccdcafe8be7adcddfb123",
+      "as_of": "2026-12-01T02:00:02.031665+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9935.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9940.0",
+          "observed_bid": "9920.0",
+          "observed_ask": "9925.0",
+          "stop": "9900.0",
+          "target": "10030.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.488000",
+          "estimated_stressed_target_net_cny": "1216.096000",
+          "net_reward_to_risk": "1.408353098132226504595315743",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "63.904000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T02:05:02.031665+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:59:14.957756+00:00",
+            "close": "9930.0",
+            "close_oi": "74054.0",
+            "datetime": 1796090280000000000,
+            "end": "2026-12-01T01:59:00+00:00",
+            "expected_next_start": "2026-12-01T01:59:00+00:00",
+            "high": "9930.0",
+            "id": 45508,
+            "ingested_at": "2026-12-01T01:59:15.054372+00:00",
+            "low": "9905.0",
+            "manifest_sha256": "5d69d1784e497bb63cf9d9406ef0b7b0bce64a83d24f463dade746efcec4e427",
+            "open": "9910.0",
+            "open_oi": "74122.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:59:15.654838+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7159-80f3-5e573e638377",
+            "start": "2026-12-01T01:58:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "237.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:45:00+00:00",
+              "end": "2026-12-01T01:50:00+00:00",
+              "high": "9920.0",
+              "low": "9895.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:50:00+00:00",
+              "end": "2026-12-01T01:55:00+00:00",
+              "high": "9915.0",
+              "low": "9890.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "REJECTED",
+          "blockers": [
+            "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+          ],
+          "trigger": "9900.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9895.0",
+          "observed_bid": "9920.0",
+          "observed_ask": "9925.0",
+          "stop": "9935.0",
+          "target": "9885.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "863.456000",
+          "estimated_stressed_target_net_cny": "-63.296000",
+          "net_reward_to_risk": "-0.07330541452025349293999925879",
+          "gross_stop_distance_cny": "640.0",
+          "estimated_target_fees_cny": "63.296000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T02:05:02.031665+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T01:59:14.957756+00:00",
+            "close": "9930.0",
+            "close_oi": "74054.0",
+            "datetime": 1796090280000000000,
+            "end": "2026-12-01T01:59:00+00:00",
+            "expected_next_start": "2026-12-01T01:59:00+00:00",
+            "high": "9930.0",
+            "id": 45508,
+            "ingested_at": "2026-12-01T01:59:15.054372+00:00",
+            "low": "9905.0",
+            "manifest_sha256": "5d69d1784e497bb63cf9d9406ef0b7b0bce64a83d24f463dade746efcec4e427",
+            "open": "9910.0",
+            "open_oi": "74122.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T09:59:15.654838+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7159-80f3-5e573e638377",
+            "start": "2026-12-01T01:58:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "237.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:00:00+00:00",
+              "end": "2026-12-01T01:05:00+00:00",
+              "high": "10030.0",
+              "low": "9970.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:45:00+00:00",
+              "end": "2026-12-01T01:50:00+00:00",
+              "high": "9920.0",
+              "low": "9895.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            },
+            {
+              "start": "2026-12-01T01:50:00+00:00",
+              "end": "2026-12-01T01:55:00+00:00",
+              "high": "9915.0",
+              "low": "9890.0",
+              "manifest_sha256": "e7bab14f2ab9b2ff5039ec54c60c5d8dcfb7f7e14d81a57f83803b90758c7669"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "snapshot_sha256": "e1c9002385f8ceac74664e9315196efd15973b4fb5c0057cbd650ec65b7dc9e2",
+      "as_of": "2026-12-01T02:10:00.977000+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "REJECTED",
+          "blockers": [
+            "TRIGGER_ALREADY_PASSED_AT_DECISION_NO_CHASING"
+          ],
+          "trigger": "9935.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9940.0",
+          "observed_bid": "9935.0",
+          "observed_ask": "9940.0",
+          "stop": "9920.0",
+          "target": "10010.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "543.552000",
+          "estimated_stressed_target_net_cny": "896.160000",
+          "net_reward_to_risk": "1.648710702931826209819851643",
+          "gross_stop_distance_cny": "320.0",
+          "estimated_target_fees_cny": "63.840000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T02:15:00+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T02:09:15.380841+00:00",
+            "close": "9930.0",
+            "close_oi": "74034.0",
+            "datetime": 1796090880000000000,
+            "end": "2026-12-01T02:09:00+00:00",
+            "expected_next_start": "2026-12-01T02:09:00+00:00",
+            "high": "9930.0",
+            "id": 45518,
+            "ingested_at": "2026-12-01T02:09:15.478163+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "0a56d0b8b2020b2a2a853ffd42a69cc6641e339254504bfeaf98da20ab868e05",
+            "open": "9930.0",
+            "open_oi": "74038.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T10:09:15.991297+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-74e8-8b86-c04e55c81e9f",
+            "start": "2026-12-01T02:08:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "46.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:45:00+00:00",
+              "end": "2026-12-01T01:50:00+00:00",
+              "high": "9920.0",
+              "low": "9895.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:50:00+00:00",
+              "end": "2026-12-01T01:55:00+00:00",
+              "high": "9915.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:55:00+00:00",
+              "end": "2026-12-01T02:00:00+00:00",
+              "high": "9935.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T02:00:00+00:00",
+              "end": "2026-12-01T02:05:00+00:00",
+              "high": "9940.0",
+              "low": "9920.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9920.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9915.0",
+          "observed_bid": "9935.0",
+          "observed_ask": "9940.0",
+          "stop": "9935.0",
+          "target": "9885.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "543.520000",
+          "estimated_stressed_target_net_cny": "256.640000",
+          "net_reward_to_risk": "0.4721813364733588460406240801",
+          "gross_stop_distance_cny": "320.0",
+          "estimated_target_fees_cny": "63.360000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T02:15:00+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T02:09:15.380841+00:00",
+            "close": "9930.0",
+            "close_oi": "74034.0",
+            "datetime": 1796090880000000000,
+            "end": "2026-12-01T02:09:00+00:00",
+            "expected_next_start": "2026-12-01T02:09:00+00:00",
+            "high": "9930.0",
+            "id": 45518,
+            "ingested_at": "2026-12-01T02:09:15.478163+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "0a56d0b8b2020b2a2a853ffd42a69cc6641e339254504bfeaf98da20ab868e05",
+            "open": "9930.0",
+            "open_oi": "74038.0",
+            "phase_end": "2026-12-01T02:15:00+00:00",
+            "phase_start": "2026-12-01T01:00:00+00:00",
+            "published_at": "2026-12-01T10:09:15.991297+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-74e8-8b86-c04e55c81e9f",
+            "start": "2026-12-01T02:08:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "46.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T01:05:00+00:00",
+              "end": "2026-12-01T01:10:00+00:00",
+              "high": "10010.0",
+              "low": "9935.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:10:00+00:00",
+              "end": "2026-12-01T01:15:00+00:00",
+              "high": "9965.0",
+              "low": "9920.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:15:00+00:00",
+              "end": "2026-12-01T01:20:00+00:00",
+              "high": "9970.0",
+              "low": "9940.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:20:00+00:00",
+              "end": "2026-12-01T01:25:00+00:00",
+              "high": "9985.0",
+              "low": "9940.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:25:00+00:00",
+              "end": "2026-12-01T01:30:00+00:00",
+              "high": "9950.0",
+              "low": "9885.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:30:00+00:00",
+              "end": "2026-12-01T01:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:35:00+00:00",
+              "end": "2026-12-01T01:40:00+00:00",
+              "high": "9925.0",
+              "low": "9885.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:40:00+00:00",
+              "end": "2026-12-01T01:45:00+00:00",
+              "high": "9920.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:45:00+00:00",
+              "end": "2026-12-01T01:50:00+00:00",
+              "high": "9920.0",
+              "low": "9895.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:50:00+00:00",
+              "end": "2026-12-01T01:55:00+00:00",
+              "high": "9915.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T01:55:00+00:00",
+              "end": "2026-12-01T02:00:00+00:00",
+              "high": "9935.0",
+              "low": "9890.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            },
+            {
+              "start": "2026-12-01T02:00:00+00:00",
+              "end": "2026-12-01T02:05:00+00:00",
+              "high": "9940.0",
+              "low": "9920.0",
+              "manifest_sha256": "23482d13f51d7c6acec961acc73d03a72cb69d742f019bc818fc529ca5ecfd8d"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "39205ee2-d3c0-5cb0-83e7-20bb10f3b07e",
+      "snapshot_sha256": "00e9ec3af72a1c169cab0337e7763509d5c748fc8186a535044e9b4e78d72ead",
+      "as_of": "2026-12-01T02:30:04.773053+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT"
+    },
+    {
+      "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+      "snapshot_sha256": "a496b03fbb0d2cac8bd84bc9deb07bb68881782886608ece2ebc9e30e9f8a8d2",
+      "as_of": "2026-12-01T02:40:03.503523+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS"
+    },
+    {
+      "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+      "snapshot_sha256": "d90ccc4c1c3998cd3ac6d22f139f4e9a8e0afc683fe66378c9042ec9fc1bfa67",
+      "as_of": "2026-12-01T02:50:01.469983+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "MISSING_ELIGIBLE_COMPLETED_1M_OR_FIVE_5M_BARS"
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "snapshot_sha256": "e5ffc6daf433824de86aa1d9e25e241890fb4dd3e6043d190896b1e73a6c949d",
+      "as_of": "2026-12-01T03:00:01.420821+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9940.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9945.0",
+          "observed_bid": "9930.0",
+          "observed_ask": "9935.0",
+          "stop": "9920.0",
+          "target": "9975.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "623.568000",
+          "estimated_stressed_target_net_cny": "256.256000",
+          "net_reward_to_risk": "0.4109511713237369460908834321",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "63.744000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T03:05:01.420821+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T02:59:05.197880+00:00",
+            "close": "9930.0",
+            "close_oi": "73783.0",
+            "datetime": 1796093880000000000,
+            "end": "2026-12-01T02:59:00+00:00",
+            "expected_next_start": "2026-12-01T02:59:00+00:00",
+            "high": "9935.0",
+            "id": 45553,
+            "ingested_at": "2026-12-01T02:59:05.289509+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "99a41162a12c4a817c5c5a854e332bff1eb73d3b3af832d6cff23c12db63210c",
+            "open": "9925.0",
+            "open_oi": "73769.0",
+            "phase_end": "2026-12-01T03:30:00+00:00",
+            "phase_start": "2026-12-01T02:30:00+00:00",
+            "published_at": "2026-12-01T10:59:05.960296+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-74f5-8fc0-117fd3d3d266",
+            "start": "2026-12-01T02:58:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "68.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T02:30:00+00:00",
+              "end": "2026-12-01T02:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:35:00+00:00",
+              "end": "2026-12-01T02:40:00+00:00",
+              "high": "9930.0",
+              "low": "9910.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:40:00+00:00",
+              "end": "2026-12-01T02:45:00+00:00",
+              "high": "9975.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:45:00+00:00",
+              "end": "2026-12-01T02:50:00+00:00",
+              "high": "9970.0",
+              "low": "9950.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:50:00+00:00",
+              "end": "2026-12-01T02:55:00+00:00",
+              "high": "9955.0",
+              "low": "9925.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9920.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9915.0",
+          "observed_bid": "9930.0",
+          "observed_ask": "9935.0",
+          "stop": "9940.0",
+          "target": "9895.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "623.536000",
+          "estimated_stressed_target_net_cny": "96.608000",
+          "net_reward_to_risk": "0.1549357214338867362910882451",
+          "gross_stop_distance_cny": "400.0",
+          "estimated_target_fees_cny": "63.392000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T03:05:01.420821+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T02:59:05.197880+00:00",
+            "close": "9930.0",
+            "close_oi": "73783.0",
+            "datetime": 1796093880000000000,
+            "end": "2026-12-01T02:59:00+00:00",
+            "expected_next_start": "2026-12-01T02:59:00+00:00",
+            "high": "9935.0",
+            "id": 45553,
+            "ingested_at": "2026-12-01T02:59:05.289509+00:00",
+            "low": "9925.0",
+            "manifest_sha256": "99a41162a12c4a817c5c5a854e332bff1eb73d3b3af832d6cff23c12db63210c",
+            "open": "9925.0",
+            "open_oi": "73769.0",
+            "phase_end": "2026-12-01T03:30:00+00:00",
+            "phase_start": "2026-12-01T02:30:00+00:00",
+            "published_at": "2026-12-01T10:59:05.960296+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-74f5-8fc0-117fd3d3d266",
+            "start": "2026-12-01T02:58:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "68.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T02:30:00+00:00",
+              "end": "2026-12-01T02:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:35:00+00:00",
+              "end": "2026-12-01T02:40:00+00:00",
+              "high": "9930.0",
+              "low": "9910.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:40:00+00:00",
+              "end": "2026-12-01T02:45:00+00:00",
+              "high": "9975.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:45:00+00:00",
+              "end": "2026-12-01T02:50:00+00:00",
+              "high": "9970.0",
+              "low": "9950.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            },
+            {
+              "start": "2026-12-01T02:50:00+00:00",
+              "end": "2026-12-01T02:55:00+00:00",
+              "high": "9955.0",
+              "low": "9925.0",
+              "manifest_sha256": "3a38a3ccefb08447cd50ff867954205b4eb87f20dc521259b7fee0b05fc44217"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    },
+    {
+      "run_id": "d50083b3-cb65-50d7-af55-207b1111f385",
+      "snapshot_sha256": "9aec551f888e6eb46e4d3e69147b9b2c0a3f1f08124c54851159c548c8136ce6",
+      "as_of": "2026-12-01T03:10:19.945985+00:00",
+      "original_candidate_ready": false,
+      "setups": [],
+      "skipped": "ORIGINAL_DATA_CONTRACT_NOT_SUFFICIENT"
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "snapshot_sha256": "31d36b0755a4069ec69624cce5f95f16b1800b88fc8423e4ddbac1d9ce620074",
+      "as_of": "2026-12-01T03:20:04.071142+00:00",
+      "original_candidate_ready": false,
+      "setups": [
+        {
+          "direction": "LONG",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9875.0",
+          "trigger_condition": "fresh bid >= trigger",
+          "maximum_entry_price": "9880.0",
+          "observed_bid": "9865.0",
+          "observed_ask": "9870.0",
+          "stop": "9850.0",
+          "target": "9975.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "703.136000",
+          "estimated_stressed_target_net_cny": "1296.464000",
+          "net_reward_to_risk": "1.843831065398443544349883948",
+          "gross_stop_distance_cny": "480.0",
+          "estimated_target_fees_cny": "63.536000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T03:25:04.071142+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T03:19:11.451168+00:00",
+            "close": "9870.0",
+            "close_oi": "72789.0",
+            "datetime": 1796095080000000000,
+            "end": "2026-12-01T03:19:00+00:00",
+            "expected_next_start": "2026-12-01T03:19:00+00:00",
+            "high": "9870.0",
+            "id": 45573,
+            "ingested_at": "2026-12-01T03:19:11.542914+00:00",
+            "low": "9855.0",
+            "manifest_sha256": "862bd779eb357f44e1cc9461be74f59a42484e7bdb5eabe3f0bc4911f3535f06",
+            "open": "9855.0",
+            "open_oi": "72800.0",
+            "phase_end": "2026-12-01T03:30:00+00:00",
+            "phase_start": "2026-12-01T02:30:00+00:00",
+            "published_at": "2026-12-01T11:19:12.066043+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c98-99da-960427a712f7",
+            "start": "2026-12-01T03:18:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "208.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T02:30:00+00:00",
+              "end": "2026-12-01T02:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:35:00+00:00",
+              "end": "2026-12-01T02:40:00+00:00",
+              "high": "9930.0",
+              "low": "9910.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:40:00+00:00",
+              "end": "2026-12-01T02:45:00+00:00",
+              "high": "9975.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:45:00+00:00",
+              "end": "2026-12-01T02:50:00+00:00",
+              "high": "9970.0",
+              "low": "9950.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:50:00+00:00",
+              "end": "2026-12-01T02:55:00+00:00",
+              "high": "9955.0",
+              "low": "9925.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:55:00+00:00",
+              "end": "2026-12-01T03:00:00+00:00",
+              "high": "9950.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:00:00+00:00",
+              "end": "2026-12-01T03:05:00+00:00",
+              "high": "9935.0",
+              "low": "9870.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:05:00+00:00",
+              "end": "2026-12-01T03:10:00+00:00",
+              "high": "9895.0",
+              "low": "9845.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:10:00+00:00",
+              "end": "2026-12-01T03:15:00+00:00",
+              "high": "9890.0",
+              "low": "9830.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        },
+        {
+          "direction": "SHORT",
+          "status": "CONDITIONAL_WATCH",
+          "blockers": [],
+          "trigger": "9850.0",
+          "trigger_condition": "fresh ask <= trigger",
+          "maximum_entry_price": "9845.0",
+          "observed_bid": "9865.0",
+          "observed_ask": "9870.0",
+          "stop": "9875.0",
+          "target": "9830.0",
+          "risk_cap_cny": "998.664087000",
+          "estimated_stressed_stop_loss_cny": "703.104000",
+          "estimated_stressed_target_net_cny": "17.040000",
+          "net_reward_to_risk": "0.02423539049699617695248498088",
+          "gross_stop_distance_cny": "480.0",
+          "estimated_target_fees_cny": "62.960000",
+          "additional_slippage_cny": "160.0",
+          "quantity": "1",
+          "expires_at": "2026-12-01T03:25:04.071142+00:00",
+          "invalidation": "Stop crossed before confirmation; expiry; fresh spread wider than observed; price gaps beyond entry limit; changed costs/risk/phase. Re-read canonical owners before any proposal.",
+          "missing_evidence": [
+            "future fresh trigger confirmation",
+            "independent thesis/risk/portfolio/critic review",
+            "current canonical owner admission",
+            "prospective unselected outcome evaluation"
+          ],
+          "last_bar": {
+            "available_at": "2026-12-01T03:19:11.451168+00:00",
+            "close": "9870.0",
+            "close_oi": "72789.0",
+            "datetime": 1796095080000000000,
+            "end": "2026-12-01T03:19:00+00:00",
+            "expected_next_start": "2026-12-01T03:19:00+00:00",
+            "high": "9870.0",
+            "id": 45573,
+            "ingested_at": "2026-12-01T03:19:11.542914+00:00",
+            "low": "9855.0",
+            "manifest_sha256": "862bd779eb357f44e1cc9461be74f59a42484e7bdb5eabe3f0bc4911f3535f06",
+            "open": "9855.0",
+            "open_oi": "72800.0",
+            "phase_end": "2026-12-01T03:30:00+00:00",
+            "phase_start": "2026-12-01T02:30:00+00:00",
+            "published_at": "2026-12-01T11:19:12.066043+08:00",
+            "session": "DAY",
+            "source_ref": "research-bar:dataset_00000000-0000-7c98-99da-960427a712f7",
+            "start": "2026-12-01T03:18:00+00:00",
+            "trading_date": "2026-12-01",
+            "volume": "208.0"
+          },
+          "envelope_refs": [
+            {
+              "start": "2026-12-01T02:30:00+00:00",
+              "end": "2026-12-01T02:35:00+00:00",
+              "high": "9925.0",
+              "low": "9895.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:35:00+00:00",
+              "end": "2026-12-01T02:40:00+00:00",
+              "high": "9930.0",
+              "low": "9910.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:40:00+00:00",
+              "end": "2026-12-01T02:45:00+00:00",
+              "high": "9975.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:45:00+00:00",
+              "end": "2026-12-01T02:50:00+00:00",
+              "high": "9970.0",
+              "low": "9950.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:50:00+00:00",
+              "end": "2026-12-01T02:55:00+00:00",
+              "high": "9955.0",
+              "low": "9925.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T02:55:00+00:00",
+              "end": "2026-12-01T03:00:00+00:00",
+              "high": "9950.0",
+              "low": "9920.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:00:00+00:00",
+              "end": "2026-12-01T03:05:00+00:00",
+              "high": "9935.0",
+              "low": "9870.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:05:00+00:00",
+              "end": "2026-12-01T03:10:00+00:00",
+              "high": "9895.0",
+              "low": "9845.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            },
+            {
+              "start": "2026-12-01T03:10:00+00:00",
+              "end": "2026-12-01T03:15:00+00:00",
+              "high": "9890.0",
+              "low": "9830.0",
+              "manifest_sha256": "3a74b06993d39b6d0cd1083b0b25ac1b103eca4d0e9b40f3c904437d0c478b9c"
+            }
+          ],
+          "rule_sha256": "fbc06c824640192fcd9e24761d7ad7912f10689c138095d8ccbff860c0313e1f",
+          "execution_authority": false,
+          "candidate_ready": false
+        }
+      ]
+    }
+  ],
+  "stored_sample_sensitivity": [
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-11-30T06:05:57.941481+00:00",
+          "exit_side_quote": "10020.0",
+          "hypothetical_entry_assumed": "10015.0",
+          "assumed_entry_to_sample_net_cny": "-144.112000"
+        },
+        "10": {
+          "quote_at": "2026-11-30T06:10:58.946469+00:00",
+          "exit_side_quote": "10015.0",
+          "hypothetical_entry_assumed": "10015.0",
+          "assumed_entry_to_sample_net_cny": "-224.096000"
+        },
+        "15": {
+          "quote_at": "2026-11-30T06:15:57.967658+00:00",
+          "exit_side_quote": "10005.0",
+          "hypothetical_entry_assumed": "10015.0",
+          "assumed_entry_to_sample_net_cny": "-384.064000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-11-30T06:15:57.967658+00:00",
+          "exit_side_quote": "10005.0",
+          "hypothetical_entry_assumed": "10030.0",
+          "assumed_entry_to_sample_net_cny": "-624.112000"
+        },
+        "10": {
+          "quote_at": "2026-11-30T06:20:04.456895+00:00",
+          "exit_side_quote": "10005.0",
+          "hypothetical_entry_assumed": "10030.0",
+          "assumed_entry_to_sample_net_cny": "-624.112000"
+        },
+        "15": {
+          "quote_at": "2026-11-30T06:25:54.179210+00:00",
+          "exit_side_quote": "9965.0",
+          "hypothetical_entry_assumed": "10030.0",
+          "assumed_entry_to_sample_net_cny": "-1263.984000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "direction": "SHORT",
+      "marks": {
+        "5": {
+          "quote_at": "2026-11-30T06:15:57.967658+00:00",
+          "exit_side_quote": "10010.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "-384.032000"
+        },
+        "10": {
+          "quote_at": "2026-11-30T06:20:04.456895+00:00",
+          "exit_side_quote": "10010.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "-384.032000"
+        },
+        "15": {
+          "quote_at": "2026-11-30T06:25:54.179210+00:00",
+          "exit_side_quote": "9970.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "256.096000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-11-30T06:25:54.179210+00:00",
+          "exit_side_quote": "9965.0",
+          "hypothetical_entry_assumed": "10025.0",
+          "assumed_entry_to_sample_net_cny": "-1183.968000"
+        },
+        "10": {
+          "quote_at": "2026-11-30T06:30:57.570466+00:00",
+          "exit_side_quote": "9965.0",
+          "hypothetical_entry_assumed": "10025.0",
+          "assumed_entry_to_sample_net_cny": "-1183.968000"
+        },
+        "15": {
+          "quote_at": "2026-11-30T06:35:57.489889+00:00",
+          "exit_side_quote": "9975.0",
+          "hypothetical_entry_assumed": "10025.0",
+          "assumed_entry_to_sample_net_cny": "-1024.000000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-11-30T06:35:57.489889+00:00",
+          "exit_side_quote": "9975.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "-623.920000"
+        },
+        "10": {
+          "quote_at": "2026-11-30T06:40:31.772685+00:00",
+          "exit_side_quote": "9915.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "-1583.728000"
+        },
+        "15": {
+          "quote_at": "2026-11-30T06:45:29.955719+00:00",
+          "exit_side_quote": "9955.0",
+          "hypothetical_entry_assumed": "10000.0",
+          "assumed_entry_to_sample_net_cny": "-943.856000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "direction": "LONG",
+      "marks": {},
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T01:35:58.022320+00:00",
+          "exit_side_quote": "9910.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "-383.456000"
+        },
+        "10": {
+          "quote_at": "2026-12-01T01:40:02.591866+00:00",
+          "exit_side_quote": "9900.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "-543.424000"
+        },
+        "15": {
+          "quote_at": "2026-12-01T01:45:59.039965+00:00",
+          "exit_side_quote": "9910.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "-383.456000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T01:45:59.039965+00:00",
+          "exit_side_quote": "9910.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "-303.440000"
+        },
+        "10": {
+          "quote_at": "2026-12-01T01:50:55.052060+00:00",
+          "exit_side_quote": "9890.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "-623.376000"
+        },
+        "15": {
+          "quote_at": "2026-12-01T01:55:58.168976+00:00",
+          "exit_side_quote": "9895.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "-543.392000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T01:55:58.168976+00:00",
+          "exit_side_quote": "9895.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "-623.408000"
+        },
+        "10": {
+          "quote_at": "2026-12-01T02:00:01.563978+00:00",
+          "exit_side_quote": "9920.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "-223.488000"
+        },
+        "15": {
+          "quote_at": "2026-12-01T02:05:57.507620+00:00",
+          "exit_side_quote": "9935.0",
+          "hypothetical_entry_assumed": "9920.0",
+          "assumed_entry_to_sample_net_cny": "16.464000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T02:05:57.507620+00:00",
+          "exit_side_quote": "9935.0",
+          "hypothetical_entry_assumed": "9940.0",
+          "assumed_entry_to_sample_net_cny": "-303.600000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "direction": "SHORT",
+      "marks": {},
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "direction": "LONG",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T03:05:53.445222+00:00",
+          "exit_side_quote": "9885.0",
+          "hypothetical_entry_assumed": "9945.0",
+          "assumed_entry_to_sample_net_cny": "-1183.456000"
+        },
+        "10": {
+          "quote_at": "2026-12-01T03:10:18.939635+00:00",
+          "exit_side_quote": "9855.0",
+          "hypothetical_entry_assumed": "9945.0",
+          "assumed_entry_to_sample_net_cny": "-1663.360000"
+        },
+        "15": {
+          "quote_at": "2026-12-01T03:15:34.959964+00:00",
+          "exit_side_quote": "9850.0",
+          "hypothetical_entry_assumed": "9945.0",
+          "assumed_entry_to_sample_net_cny": "-1743.344000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "direction": "SHORT",
+      "marks": {
+        "5": {
+          "quote_at": "2026-12-01T03:05:53.445222+00:00",
+          "exit_side_quote": "9890.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "176.624000"
+        },
+        "10": {
+          "quote_at": "2026-12-01T03:10:18.939635+00:00",
+          "exit_side_quote": "9860.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "656.720000"
+        },
+        "15": {
+          "quote_at": "2026-12-01T03:15:34.959964+00:00",
+          "exit_side_quote": "9855.0",
+          "hypothetical_entry_assumed": "9915.0",
+          "assumed_entry_to_sample_net_cny": "736.736000"
+        }
+      },
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "direction": "LONG",
+      "marks": {},
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "direction": "SHORT",
+      "marks": {},
+      "semantics": "Hypothetical entry price assumption only. Trigger may never occur; expired setup and unknown stop path ignored; not fills, strategy PnL, or validation."
+    }
+  ],
+  "trigger_witnesses": [
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "direction": "LONG",
+      "status": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT",
+      "observations_checked": 1,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-11-30T06:00:58.942599+00:00",
+        "event_time": "2026-11-30T06:00:58.608000+00:00",
+        "observation_sha256": "15542c508223cc4020e667e46e92041c81bfe4c79954c90c4e51793833767014",
+        "bid": "10010.0",
+        "ask": "10015.0"
+      },
+      "max_observed_sample_gap_seconds": "57.111591",
+      "remaining_expiry_gap_seconds": "242.888409"
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "direction": "LONG",
+      "status": "OBSERVED_STOP_BEFORE_TRIGGER",
+      "observations_checked": 2,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-11-30T06:11:58.945189+00:00",
+        "event_time": "2026-11-30T06:11:58.610000+00:00",
+        "observation_sha256": "e54ae19833c1c063681853e8369fec2371aba39b5911b425b84a49ae92649ba4",
+        "bid": "10005.0",
+        "ask": "10010.0"
+      },
+      "max_observed_sample_gap_seconds": "59.99872",
+      "remaining_expiry_gap_seconds": "182.907108"
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "direction": "SHORT",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 5,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": "61.015519",
+      "remaining_expiry_gap_seconds": "2.888861"
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "direction": "LONG",
+      "status": "OBSERVED_STOP_BEFORE_TRIGGER",
+      "observations_checked": 2,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-11-30T06:21:56.958698+00:00",
+        "event_time": "2026-11-30T06:21:56.610000+00:00",
+        "observation_sha256": "fafec828098e98d1fc01f8cdb18e35aa9e034b63193763eb4fdc79360c2248e1",
+        "bid": "10000.0",
+        "ask": "10005.0"
+      },
+      "max_observed_sample_gap_seconds": "61.487823",
+      "remaining_expiry_gap_seconds": "187.532055"
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "direction": "LONG",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 5,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": "61.881477",
+      "remaining_expiry_gap_seconds": "3.490927"
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "direction": "LONG",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 0,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": null,
+      "remaining_expiry_gap_seconds": "300.0"
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "direction": "LONG",
+      "status": "OBSERVED_SPREAD_WIDENING",
+      "observations_checked": 1,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T01:30:59.520924+00:00",
+        "event_time": "2026-12-01T01:30:59.067000+00:00",
+        "observation_sha256": "36fdfccd4330b12f3b69ab4c0b5c00a6ff7208fab25d43e186e9c422f3d30ceb",
+        "bid": "9900.0",
+        "ask": "9910.0"
+      },
+      "max_observed_sample_gap_seconds": "58.733159",
+      "remaining_expiry_gap_seconds": "241.266841"
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "direction": "LONG",
+      "status": "OBSERVED_GAP_BEYOND_ENTRY_LIMIT",
+      "observations_checked": 5,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T01:44:59.602597+00:00",
+        "event_time": "2026-12-01T01:44:59.596000+00:00",
+        "observation_sha256": "0374b575e76cad0b9ad89ff564501a33cd683e7717198dfdba1cf8196cc43e3c",
+        "bid": "9915.0",
+        "ask": "9920.0"
+      },
+      "max_observed_sample_gap_seconds": "69.512084",
+      "remaining_expiry_gap_seconds": "3.556163"
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "direction": "LONG",
+      "status": "OBSERVED_STOP_BEFORE_TRIGGER",
+      "observations_checked": 1,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T01:50:55.052060+00:00",
+        "event_time": "2026-12-01T01:50:54.610000+00:00",
+        "observation_sha256": "752ee9910022a1c36bd4af4ca27e42fa7899d95bce49d5be716dba12a4f119bb",
+        "bid": "9890.0",
+        "ask": "9895.0"
+      },
+      "max_observed_sample_gap_seconds": "54.926398",
+      "remaining_expiry_gap_seconds": "245.073602"
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "direction": "LONG",
+      "status": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT",
+      "observations_checked": 3,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T02:02:46.510343+00:00",
+        "event_time": "2026-12-01T02:02:46.121000+00:00",
+        "observation_sha256": "52e24b7a3653acfc7f5883b3704a3e4839207aa7badd41651441627ffb1fa5a0",
+        "bid": "9935.0",
+        "ask": "9940.0"
+      },
+      "max_observed_sample_gap_seconds": "57.529254",
+      "remaining_expiry_gap_seconds": "135.521322"
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "direction": "SHORT",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 0,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": null,
+      "remaining_expiry_gap_seconds": "299.023"
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "direction": "LONG",
+      "status": "OBSERVED_STOP_BEFORE_TRIGGER",
+      "observations_checked": 1,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T03:00:42.450354+00:00",
+        "event_time": "2026-12-01T03:00:41.664000+00:00",
+        "observation_sha256": "aee60a939b9bc887cb56d3fb38263347784964f01bc0568425a42ea5c9f47f70",
+        "bid": "9920.0",
+        "ask": "9925.0"
+      },
+      "max_observed_sample_gap_seconds": "41.029533",
+      "remaining_expiry_gap_seconds": "258.970467"
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "direction": "SHORT",
+      "status": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT",
+      "observations_checked": 2,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "witness": {
+        "as_of": "2026-12-01T03:01:58.946217+00:00",
+        "event_time": "2026-12-01T03:01:58.664000+00:00",
+        "observation_sha256": "b97dc06945fde81c436affa77e5e2d2e350ed638f06d5ea26a389964c2020f3a",
+        "bid": "9915.0",
+        "ask": "9920.0"
+      },
+      "max_observed_sample_gap_seconds": "76.495863",
+      "remaining_expiry_gap_seconds": "182.474604"
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "direction": "LONG",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 0,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": null,
+      "remaining_expiry_gap_seconds": "300.0"
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "direction": "SHORT",
+      "status": "NO_STORED_TRIGGER_WITNESS",
+      "observations_checked": 0,
+      "complete_path": false,
+      "execution_authority": false,
+      "limitation": "Observed sample predicate only; unsampled pre-trigger stop/spread breach may invalidate. No fills or full-path validity established.",
+      "max_observed_sample_gap_seconds": null,
+      "remaining_expiry_gap_seconds": "300.0"
+    }
+  ],
+  "fixed_cost_sensitivity": [
+    {
+      "adverse_ticks_each_leg": 0,
+      "same_watch_set_positive_target": 15
+    },
+    {
+      "adverse_ticks_each_leg": 1,
+      "same_watch_set_positive_target": 15
+    },
+    {
+      "adverse_ticks_each_leg": 2,
+      "same_watch_set_positive_target": 12
+    }
+  ],
+  "input_sha256": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c"
+}

@@ -1,0 +1,93 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-11-06T06:56:40.829572+00:00",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "observed_first_synth": {
+    "status": "COMPLETED",
+    "profile_sha256_prefix": "b1e729c",
+    "input_tokens": 12575,
+    "output_tokens": 523,
+    "total_tokens": 13098,
+    "remaining_cap_tokens": 18902,
+    "warning": [],
+    "passive_items": [
+      "userMessage",
+      "agentMessage"
+    ],
+    "tools_reroutes_server_requests": [],
+    "effective_controls_verified": 22,
+    "source_and_input_mismatches": 0,
+    "offline_exact_output_replay": "PASS"
+  },
+  "decision": "APPROVED_REMAINING13_ROLE_QUALIFICATIONS_AND_SEPARATE_ONE_SYNTHETIC_NATIVE_QUALIFICATION",
+  "exact_remaining_argv": {
+    "expert_argv": [
+      "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+      "/Users/qiu/work/futures-agent-os/scripts/manage_arch_experts.py",
+      "qualify",
+      "--registry",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/expert-profiles.json",
+      "--context",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/expert-fixture-context.json",
+      "--runner-binary",
+      "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d/CodexCLI.app/Contents/MacOS/codex",
+      "--revision",
+      "4",
+      "--timeout-seconds",
+      "60",
+      "--roles",
+      "main_select",
+      "market_regime",
+      "research",
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst",
+      "execution_advisor"
+    ],
+    "full_phase_argv": [
+      "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+      "/Users/qiu/work/futures-agent-os/scripts/manage_arch_full_phase.py",
+      "qualify",
+      "--registry",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/full-phase-profiles.json",
+      "--context",
+      "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/full-phase-fixture-context.json",
+      "--runner-binary",
+      "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d/CodexCLI.app/Contents/MacOS/codex",
+      "--revision",
+      "4"
+    ]
+  },
+  "exact_native_argv": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "/Users/qiu/work/futures-agent-os/scripts/run_arch008_research_refresh.py",
+    "--config",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-config.json",
+    "--qualify-synthetic",
+    "--activation-file",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-activation-INACTIVE.json",
+    "--qualification-output",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-qualification.json"
+  ],
+  "native_profile_sha256_prefix": "d6725fb",
+  "native_request_sha256_prefix": "cac9fbb",
+  "offline_checks": [
+    "All14 expected profiles independently rebuilt exact.",
+    "Native synthetic profile and compiled exactrequest rebuilt; expected environment+budget bound before hashing.",
+    "Synthetic activation staysINACTIVE; no currentmarket scientific conclusion."
+  ],
+  "conditions": [
+    "ROOTONLY; serialwithin eachregistry chain, independentregistry chains mayparallel; native separateoutput.",
+    "At mostoneattempt perrole and one syntheticnativeattempt; preserve STARTED/results/passive failures; stop failedchain,no automaticretry.",
+    "Eachcalllow/60s/32k inclusive,28k nonblockingwarning,nativeoutput4k unchanged; no cap/tool/prompt/source/context changes.",
+    "No activation/production/modelbusiness commands/sourcepublish/scientific third currentwindow attempt.",
+    "All4productionjobs remainstopped/g14paused/fenced/flat untilseparateops/readinessgate."
+  ],
+  "model_calls_by_reviewer": 0,
+  "production_mutations_by_reviewer": 0,
+  "private_full_original_ref": ".runtime/arch008-research-inputs/independent-review-full-originals-20261106/independent-v4-remaining-qualification-gate.json",
+  "public_hash_convention": "7-character metadata hash prefixes only; full original review, exact argv and full hash bindings remain in private_full_original_ref. Decision/outcome unchanged; displayed argv paths are abbreviations."
+}

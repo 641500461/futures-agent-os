@@ -1,0 +1,45 @@
+{
+  "reviewed_at": "2026-11-18T02:43:58.190608+00:00",
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/review",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_reasoning_effort": "medium",
+  "model_metadata_basis": "Parent explicitly disclosed spawn configuration; provider build NOT_EXPOSED.",
+  "baseline_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree": "Existing dirty repository; compared candidate to current repository source rather than HEAD.",
+  "decision": "ACCEPT_SOURCE_AND_REAL_QUALIFICATION_ONLY",
+  "findings": [],
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_model_budget.py": "d7e627ac8b3d102dcac0512ab94a106ac3e3ec06969a620e4b976949fae29eaf",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "cee91fb7c942234c61f9f9af8a9c41a3f4c8908ce0b11eebd6b7a012375079c3",
+    "tests/contract/test_arch008_synthesis_budget.py": "250ac175cd4be817d2769d41fa7acd8c636f786bcb8e55a4bb0c61cdb840f172"
+  },
+  "checks": [
+    "Final frozen source: 82 independent contracts passed in 22.89s; exact 50000 accepted, 50001 deferred, invalid caps refused, non-synthesis/full-plan roles remain <=32000.",
+    "13 current unchanged registry entries retain exact config and qualification content; candidate payloads match actual stored qualification profile hashes, including current runner identity. All 14 real receipts replay COMPLETED with no new provider calls.",
+    "New actual synthesis qualification: input frozen from c851f6ed-6f01-5921-baa4-0901af68a29e, RESEARCH purpose, profile 48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5, total33314, model gpt-6.1-sol/low, DEFER. Receipt content digest matches published summary.",
+    "Independent no-provider read-only DB replay reproduced all six original 32104..33389-token failures as old DEFERRED/new COMPLETED, output still validated DEFER. Did not edit DB.",
+    "Only two source files differ from current repository; synthesis config changes only max_tokens. Prompt/schema/toolset/runner/model/effort/timeout identities remain exact. Full-plan manifest and execution policy exact.",
+    "Graph maximum derives 8*32000+50000=306000, specialist maximum224000, 9 calls, 120-second wall remain; test covers maximum usage and exact checkpoint replay with no extra turns. 28000 warning remains nonblocking; smaller-profile warning legacy content preserved.",
+    "Qualification identity changes, stale 32k qualification cannot authorize 50k profile; registry resolve revalidates stored actual provider/output/usage. Registration qualification is separate from activation.",
+    "No changed owner/risk/authorization/account/order/fill/ledger code; candidate remains proposal-only, execution_authority false, side_effects empty. No business authority enlargement."
+  ],
+  "commands": [
+    "PYTHONPATH=.runtime/arch008-synth50-candidate/src .venv/bin/python -m pytest .runtime/arch008-synth50-candidate/tests/contract/test_arch008_synthesis_budget.py .runtime/arch008-synth50-candidate/tests/contract/test_arch_003_experts.py -o addopts='' -q",
+    "PYTHONPATH=.runtime/arch008-synth50-candidate/src .venv/bin/python evidence/arch-008/2026-11-18/synth50/independent-review/source-probes.py",
+    "PYTHONPATH=.runtime/arch008-synth50-candidate/src .venv/bin/python evidence/arch-008/2026-11-18/synth50/qualify.py"
+  ],
+  "review_script_correction": "Initial reviewer probe incorrectly passed profile_payload to full.invoke and failed TypeError; corrected invocation and reran all probes successfully. No product source change.",
+  "limits": [
+    "50000 is response-observed total-token validation; provider-side hard cap is NOT_EXPOSED. This is existing enforcement semantics, not a guarantee that rejected calls consume <=cap.",
+    "Graph reporting per_call_max_tokens retains legacy base32000 with explicit per_call_max_tokens_by_role synthesis50000 override; aggregate is306000.",
+    "No production deployment, activation, resume, natural postrelease runs, positive candidate, order/fill or full ARCH008 acceptance claimed. Release protocol and production installation need separate final review."
+  ],
+  "evidence": [
+    "source-probes.py",
+    "source-probes.json",
+    "final-tests.txt",
+    "../receipt-replay.json",
+    "../qualification-summary.json"
+  ]
+}

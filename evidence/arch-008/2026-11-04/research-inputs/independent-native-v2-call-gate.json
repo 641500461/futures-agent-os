@@ -1,0 +1,57 @@
+{
+  "schema_version": "arch008-independent-native-v2-call-gate/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T15:33:26.251273+00:00",
+  "verdict": "ONE_NEW_BOUNDED_HISTORICAL_NATIVE_V2_CALL_READY",
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "candidate_ref": "evidence/arch-008/2026-11-04/research-inputs/native-generation-alignment-v2.json",
+  "earlier_gate_and_history": [
+    "evidence/arch-008/2026-11-04/research-inputs/independent-native-call-gate.json",
+    "evidence/arch-008/2026-11-04/research-inputs/independent-native-call-observation.json"
+  ],
+  "new_call_only": {
+    "maximum_provider_calls": 1,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "observed_output_tokens_max": 4000,
+    "observed_total_tokens_max": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "output": "NEW_PRIVATE_LOCAL_ONLY_PATH_NEVER_OVERWRITE_V1",
+    "dataset": "EXISTING_GOVERNED_HISTORICAL_AG_DOMINANT_DAILY_ONLY",
+    "execution_authority": false
+  },
+  "independent_test": {
+    "command": ".venv/bin/python -m pytest -q tests/contract/test_arch_008_research_proposals.py -k supported_native_contract",
+    "passed": 7,
+    "exit_code": 0,
+    "provider_calls": false
+  },
+  "checks": [
+    "Compilerlanguage and fixedcomparisons suppliedbeforegenerationandrequesthash, no posthocrewriting",
+    "Follow/daily-close/exactcanonicalmarketcondition/signal_accuracy/threshold/control subsetdescribescompilecapability, notdesiredoutcome",
+    "Legitimatezero-hypothesisDECLINEandreason supported; one-to-threePROPOSED notrequiredforsuccess",
+    "GenericMVP/Mainschema notchangedbythisstandalonecontract",
+    "Budget/passiveactualobservation wrapperunchanged and controlledrawrequest/responseprivate",
+    "ExistingSHFEauthorization/retention and actualhistoricalcontextissuerremainvalid; noTqsourceaccessdependentrightsused"
+  ],
+  "call_conditions": [
+    "Rootexecutesoneexplicitnewcallonverifiedpinneddirectrunner; noautomaticretry/fallback",
+    "Preserveallv1rawoutputs/rejections;v2request/receipts/version taggedseparately",
+    "Do not executeexperiments, publishSQLcatalogs, alterinstalledconfig/strategyactivation or forcecurrenttrade",
+    "ZeroDECLINEorunsupportedresponse remainslegitimate outcome; nopositiveedgeinference"
+  ],
+  "nonblocking_for_call_only_followup": "Beforecatalogpublication/fullcandidateacceptance tighten semanticdistinctness beyondwholeJSON so evidence/unknown-onlysurfacevariantsarenotclaimedindependentideas; do not retroactivelyrewriteactualresponses.",
+  "reviewer_actions": {
+    "provider_calls": false,
+    "production_mutations": false,
+    "external_messages": false,
+    "implementation_edits": false
+  }
+}

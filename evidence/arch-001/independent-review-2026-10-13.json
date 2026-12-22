@@ -1,0 +1,87 @@
+{
+  "schema_version": "arch-001-independent-review-v1",
+  "task": "ARCH-001",
+  "reviewed_at_utc": "2026-10-12T17:48:12Z",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "reviewer": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "identity": "independent of ARCH-001 implementation worker"
+  },
+  "verdict": "ACCEPT",
+  "reason": "The audit now incorporates the local inventory and both completed provider probes, with explicit limits. Source paths, proposed contract semantics and the focused contract tests support ARCH-001 acceptance as an audit and interface freeze only.",
+  "reviewed_artifacts": [
+    "docs/ARCH-001-CAPABILITY-AUDIT.md",
+    "schemas/architecture-restoration-v1.json",
+    "tests/contract/test_arch_001_interface_contract.py",
+    "evidence/arch-001/source-audit-2026-10-13.json",
+    "evidence/arch-001/runtime-observation-2026-10-13.json",
+    "evidence/arch-001/local-inventory-2026-10-13.json",
+    "evidence/arch-001/provider-probe-2026-10-13.json",
+    "evidence/arch-001/provider-catalog-probe-2026-10-13.json"
+  ],
+  "checks": [
+    {
+      "command": "uv run pytest -q tests/contract/test_arch_001_interface_contract.py",
+      "result": "PASS: 4 passed",
+      "scope": "Proposed schema shape, provenance, aware timestamps, empty shadow effects, trade proposal reference, and delivery receipt fields. This does not demonstrate runtime wiring or actual channel delivery."
+    },
+    {
+      "command": "shasum -a 256 <14 source files listed in source-audit source_file_sha256>",
+      "result": "PASS: all 14 digests matched source-audit-2026-10-13.json",
+      "scope": "Source observations are tied to the current dirty checkout, not only base HEAD."
+    },
+    {
+      "command": "git rev-parse HEAD; git status --short",
+      "result": "HEAD ed076e553f12febe7282eab392603b14da5c8e86; pre-existing dirty checkout and ARCH-001 untracked artifacts observed",
+      "scope": "No production service, database, credentials, or provider call made by reviewer."
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "id": "current_entrypoint",
+      "finding": "scripts/run_grok_simulation_service.py:686-721 composes TqCaptureSource, OperatorProcessor and SimulationRuntime. The cited service run loop consumes snapshots and operator commands. No Main/workflow/provider is assembled in this entrypoint. Implemented workflow and agent interfaces must be classified as not wired to this entrypoint."
+    },
+    {
+      "id": "owner_and_draft",
+      "finding": "grok_operator.py:2145-2223 accepts an OPEN TradePlanDraft with target_risk, exit_intent, stop_condition, max_loss and target_exposure. tqsdk_owner_gate.py:116-153 recomputes entry, minimum quantity, max_loss and stop from OwnerPlanPolicy.stop_ticks, default 2, rather than preserving the proposed structural stop. Existing owner route is deterministic and is not the proposed Main handoff."
+    },
+    {
+      "id": "quote_fields",
+      "finding": "grok_quote_history.py:92-155 reads consumed bid_price and ask_price marks, derives midpoint samples and five-minute midpoint open/high/low/close buckets. It does not read transaction OHLCV, volume or open interest. MarketObservation type support for those fields is not proof of current capture."
+    },
+    {
+      "id": "notification_semantics",
+      "finding": "channel_gateway/runtime.py:34-75 defaults to a Feishu adapter; durable.py:976-1011 marks DELIVERED after adapter.send returns. Grok operator outbox and CLI lookup prove local durable query, not Grok conversation delivery, provider acknowledgement or user read. The proposed schema separates those levels but cannot independently authenticate receipt references."
+    },
+    {
+      "id": "runtime_state",
+      "finding": "runtime-observation records one read-only instant with service RUNNING, paused=true, zero open lots and working orders, execution_authority=false. local-inventory records migration 0026, zero agent_task/decision_episode/generic outbox rows, and no OPENAI_API_KEY/XAI_API_KEY/GROK_API_KEY names in the service process environment. These are bounded observations, not durable absence or model activation proof."
+    },
+    {
+      "id": "provider_capability",
+      "finding": "Observed Codex catalog lists 5.6 Sol/Terra/Luna only, whereas local Codex config names gpt-6-luna/medium. A gpt-6-sol/medium headless probe failed without usage or final text. A gpt-5.6-terra/medium headless transport probe completed with 11,911 total tokens and no dynamic tool calls. Neither probe qualifies or activates a Main product workload, establishes Grok delivery, or changes the development review model."
+    },
+    {
+      "id": "proposed_contract",
+      "finding": "architecture-restoration-v1.json is a proposed record schema only: shadow decisions require empty side_effects, delivery claims require evidence-reference fields at provider/read levels, and producer binding records carry account_id plus decision_scope with version/generation/fence values. Database uniqueness, monotonic fencing, real receipt provenance and runtime qualification remain future implementation work."
+    }
+  ],
+  "required_revisions": [],
+  "revision_resolved_during_review": [
+    "docs/ARCH-001-CAPABILITY-AUDIT.md section 3 now reports both completed provider probes and local inventory with point-in-time limitations.",
+    "docs/ARCH-001-CAPABILITY-AUDIT.md model-provider matrix now points to completed probes and states the remaining Main workload qualification and activation gates.",
+    "evidence/arch-001/source-audit-2026-10-13.json now references the four read-only field evidence files and records probe and selected database conclusions without treating them as activation proof."
+  ],
+  "remaining_limits_after_revision": [
+    "No qualified and active Main shadow binding or product Main trace is shown; ARCH-002 gate remains unmet.",
+    "No Grok push, bridge or delivery-only polling receipt is shown; ARCH-006 channel delivery remains unverified/blocked.",
+    "The ARCH-001 schema and four tests freeze shape and negative claims, not runtime idempotency or producer fencing."
+  ],
+  "reviewer_mutations": [
+    "evidence/arch-001/independent-review-2026-10-13.json only"
+  ],
+  "production_mutation": false,
+  "new_provider_calls": false,
+  "database_queries": false
+}

@@ -1,0 +1,73 @@
+{
+  "end_exclusive": "2026-12-22T11:23:00+08:00",
+  "owner": {
+    "account_context_orders_not_cohort": 0,
+    "ambiguous_protection_orders": 0,
+    "cohort_intent_links_as_of_end": 0,
+    "cohort_intent_links_recorded_before_start": 0,
+    "deferred_intents": 0,
+    "direct_fills": 0,
+    "direct_orders": 0,
+    "expert_traces": 16,
+    "full_plan_reviews": 0,
+    "intent_records": 0,
+    "learning_freezes": 0,
+    "learning_results": 0,
+    "learning_reviews": 0,
+    "ledger_entries": 0,
+    "linked_direct_orders_as_of_end": 0,
+    "protection_fills": 0,
+    "protection_orders": 0,
+    "rejected_intents": 0,
+    "resolved_intents": 0,
+    "workflow_runs": 20
+  },
+  "slots": {
+    "11:10": {
+      "first_stop": {
+        "DIRECT_DATA_BLOCKED": 8,
+        "MAIN_DATA_BLOCKED": 1,
+        "STRATEGY_DATA_REQUIREMENTS_UNSATISFIED": 1
+      },
+      "full_plan_calls": 0,
+      "input_status": {
+        "BLOCKED": 10
+      },
+      "ready": 0,
+      "retained_missing_minutes": {
+        "3": 8,
+        "4": 2
+      },
+      "source_gaps": {
+        "NEED_MORE_DATA:quotes": 10
+      },
+      "strategy_called": 0,
+      "workflows": 10
+    },
+    "11:20": {
+      "first_stop": {
+        "DIRECT_DATA_BLOCKED": 1,
+        "MAIN_NO_TRADE": 1,
+        "STALE_COMPLETED_BAR": 1,
+        "STRATEGY_DEFER": 7
+      },
+      "full_plan_calls": 0,
+      "input_status": {
+        "BLOCKED": 1,
+        "DATA_SUFFICIENT": 9
+      },
+      "ready": 0,
+      "retained_missing_minutes": {
+        "3": 8,
+        "5": 1,
+        "6": 1
+      },
+      "source_gaps": {
+        "NEED_MORE_DATA:quotes": 1
+      },
+      "strategy_called": 7,
+      "workflows": 10
+    }
+  },
+  "start": "2026-12-22T11:07:00+08:00"
+}

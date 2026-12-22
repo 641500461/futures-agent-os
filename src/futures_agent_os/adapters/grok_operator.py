@@ -32,6 +32,7 @@ from futures_agent_os.adapters.grok_operations import (
     stored_report,
 )
 from futures_agent_os.adapters.grok_weekly_comparison import publish_weekly_reports, stored_weekly_report
+from futures_agent_os.adapters.grok_quote_history import QuoteHistoryError, quote_history
 from futures_agent_os.adapters.tqsdk_owner_gate import GROK_SIM_STRATEGY_VERSION
 from futures_agent_os.adapters.tqsdk_strategy_agent import snapshot_artifact_ref
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteError, _identity
@@ -57,6 +58,7 @@ _REQUEST_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
 _POSITIVE_DECIMAL = re.compile(r"^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$")
 _MUTATIONS = frozenset(
     {
+        "market.resolve-source-replacement",
         "account.init",
         "pause",
         "resume",
@@ -608,6 +610,42 @@ def _market_health(connection: Connection, actual_contract: str, now: datetime) 
     return True, None
 
 
+def _validate_source_replacement_payload(body: Mapping[str, Any]) -> None:
+    required = {
+        "expected_generation",
+        "expected_config_version",
+        "old_outage_id",
+        "old_symbol",
+        "expected_old_started_at",
+        "new_symbol",
+        "evidence_ref",
+    }
+    if set(body) != required:
+        raise OperatorError(
+            "INVALID_INPUT",
+            "source replacement requires exact config/generation, outage identity, old/new symbols and evidence",
+        )
+    if any(type(body[key]) is not int or body[key] < 1 for key in ("expected_generation", "old_outage_id")):
+        raise OperatorError("INVALID_INPUT", "source replacement generation and outage id must be positive integers")
+    if not isinstance(body["expected_config_version"], str) or not _SHA256.fullmatch(body["expected_config_version"]):
+        raise OperatorError("INVALID_INPUT", "source replacement requires an exact config SHA256")
+    if any(
+        not isinstance(body[key], str) or not 1 <= len(body[key]) <= 512
+        for key in ("old_symbol", "new_symbol", "evidence_ref")
+    ):
+        raise OperatorError("INVALID_INPUT", "source replacement symbols/evidence must be nonempty bounded text")
+    try:
+        stamp = datetime.fromisoformat(body["expected_old_started_at"])
+        if stamp.tzinfo is None:
+            raise ValueError("aware timestamp required")
+        _identity(body["old_symbol"])
+        _identity(body["new_symbol"])
+    except ValueError, TypeError, TqQuoteError:
+        raise OperatorError(
+            "INVALID_INPUT", "source replacement requires valid symbols and an aware outage timestamp"
+        ) from None
+
+
 class OperatorPort:
     """Restricted CLI side: enqueue intent and read projections only."""
 
@@ -619,6 +657,8 @@ class OperatorPort:
         if not isinstance(request_id, str) or not _REQUEST_ID.fullmatch(request_id):
             raise OperatorError("INVALID_REQUEST_ID", "request id must be 1-128 stable ASCII characters")
         body = _validate_json(payload)
+        if command == "market.resolve-source-replacement":
+            _validate_source_replacement_payload(body)
         if command in {"account.init", "pause", "resume"} and body:
             raise OperatorError("INVALID_INPUT", "command accepts an empty JSON object only")
         if command == "tasks.claim" and (set(body) - {"kind"} or body.get("kind") not in _WORK_KINDS):
@@ -635,12 +675,32 @@ class OperatorPort:
         digest = canonical_sha256({"command": command, "payload": _freeze_json(body)})
         timestamp = now or datetime.now(UTC)
         task_id = EntityId.deterministic("operator_task", request_id)
+        producer_claim = None
+        if command == "proposal.submit":
+            from futures_agent_os.decision.producer_fence import available, claim_for_strategy
+
+            if available(connection):
+                account = connection.execute(
+                    text("SELECT account_id FROM fao.grok_simulation_account WHERE singleton")
+                ).scalar_one_or_none()
+                producer_claim = (
+                    claim_for_strategy(connection, account, body.get("strategy_version", GROK_SIM_STRATEGY_VERSION))
+                    if account
+                    else None
+                )
         connection.execute(
             text("""INSERT INTO fao.grok_operator_command
-            (request_id,command,payload,content_sha256,status,submitted_at)
-            VALUES (:request,:command,CAST(:payload AS jsonb),:digest,'PENDING',:now)
+            (request_id,command,payload,content_sha256,status,submitted_at,producer_claim)
+            VALUES (:request,:command,CAST(:payload AS jsonb),:digest,'PENDING',:now,CAST(:producer_claim AS jsonb))
             ON CONFLICT (request_id) DO NOTHING"""),
-            {"request": request_id, "command": command, "payload": _json(body), "digest": digest, "now": timestamp},
+            {
+                "request": request_id,
+                "command": command,
+                "payload": _json(body),
+                "digest": digest,
+                "now": timestamp,
+                "producer_claim": _json(producer_claim) if producer_claim is not None else None,
+            },
         )
         row = (
             connection.execute(
@@ -833,6 +893,31 @@ class OperatorPort:
         result["ineligibility_reason"] = (
             "SNAPSHOT_NOT_YET_AVAILABLE" if as_of > current else "SNAPSHOT_STALE" if result["stale"] else reason
         )
+        return _response(None, "OK", result)
+
+    def market_history(
+        self,
+        connection: Connection,
+        *,
+        instrument: str,
+        as_of: str | None = None,
+        trading_date: str | None = None,
+        lookback_minutes: int = 120,
+        max_records: int = 100,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        try:
+            result = quote_history(
+                connection,
+                instrument=instrument,
+                as_of=as_of,
+                trading_date=trading_date,
+                lookback_minutes=lookback_minutes,
+                max_records=max_records,
+                now=now,
+            )
+        except QuoteHistoryError as exc:
+            raise OperatorError(exc.code, str(exc)) from exc
         return _response(None, "OK", result)
 
     def daily_report(
@@ -1094,12 +1179,228 @@ class OperatorProcessor:
         snapshot_provider: Callable[[], MarketSnapshot | None] | None = None,
         snapshot_resolver: Callable[[str], MarketSnapshot | None] | None = None,
         constitution: RiskConstitution | None = None,
+        source_replacement_context_provider: Callable[[str], Mapping[str, Any]] | None = None,
     ) -> None:
+        self.source_replacement_context_provider = source_replacement_context_provider
         self.snapshot_provider = snapshot_provider or (lambda: None)
         self.snapshot_resolver = snapshot_resolver
         self.constitution = constitution
         self.simulation = PersistentSimulation()
         self._next_schedule_check: datetime | None = None
+
+    def _resolve_source_replacement(self, connection: Connection, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Resolve one retired feed outage through current consumed source truth.
+
+        This is an operator-audited replacement, not recovery of the old vendor
+        feed. Control/account locks serialize with the normal quote owner; the
+        outage->service suffix matches that owner's recovery update order.
+        """
+        from futures_agent_os.agent_orchestration.scoped_activation import authority_cutoff
+        from futures_agent_os.adapters.tqsdk_use_admission import TqSourceUseGrant, TqUse
+        from futures_agent_os.reference_market_data import TradingDateService, ContractRuleResolver, SessionPhase
+        from futures_agent_os.shared_kernel import Failure, ShanghaiTimestamp
+        from zoneinfo import ZoneInfo
+
+        _validate_source_replacement_payload(payload)
+        if self.source_replacement_context_provider is None:
+            raise OperatorError("SOURCE_REPLACEMENT_UNAVAILABLE", "runtime source provenance is unavailable")
+        context = self.source_replacement_context_provider(payload["new_symbol"])
+        config = context.get("installed_runtime")
+        if not isinstance(config, Mapping) or config.get("real_routing_enabled") is not False:
+            raise OperatorError("SOURCE_REPLACEMENT_UNAVAILABLE", "installed simulation authority is unavailable")
+        control = (
+            connection.execute(
+                text("SELECT paused,stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if control is None or control["paused"] is not True or control["stop_token"] is not None:
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_NOT_PAUSED", "replacement requires paused control and verified cleared stop fence"
+            )
+        account = (
+            connection.execute(text("SELECT account_id FROM fao.grok_simulation_account WHERE singleton FOR UPDATE"))
+            .mappings()
+            .one_or_none()
+        )
+        if account is None or EntityId.parse(config["account_id"]).value != account["account_id"]:
+            raise OperatorError("SOURCE_REPLACEMENT_ACCOUNT", "installed account differs from current owner")
+        producer = (
+            connection.execute(
+                text(
+                    "SELECT * FROM fao.arch_producer_binding WHERE account_id=:account AND decision_scope=:scope FOR UPDATE"
+                ),
+                {"account": account["account_id"], "scope": config["decision_scope"]},
+            )
+            .mappings()
+            .one_or_none()
+        )
+        outage = (
+            connection.execute(
+                text("SELECT * FROM fao.grok_simulation_outage WHERE outage_id=:id FOR UPDATE"),
+                {"id": payload["old_outage_id"]},
+            )
+            .mappings()
+            .one_or_none()
+        )
+        service = (
+            connection.execute(text("SELECT * FROM fao.grok_simulation_service WHERE singleton FOR UPDATE"))
+            .mappings()
+            .one_or_none()
+        )
+        now = connection.execute(text("SELECT clock_timestamp()")).scalar_one()
+        if (
+            producer is None
+            or producer["producer_id"] != "internal-main"
+            or producer["generation"] != payload["expected_generation"]
+            or producer["config_version"] != payload["expected_config_version"]
+            or config["config_version"] != payload["expected_config_version"]
+        ):
+            raise OperatorError("SOURCE_REPLACEMENT_CONFIG", "current producer generation/config differs")
+        if connection.execute(
+            text(
+                "SELECT EXISTS(SELECT 1 FROM fao.grok_simulation_lot WHERE account_id=:account) OR EXISTS(SELECT 1 FROM fao.grok_simulation_order WHERE account_id=:account AND status IN ('WORKING','PARTIALLY_FILLED'))"
+            ),
+            {"account": account["account_id"]},
+        ).scalar_one():
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_EXPOSURE", "replacement requires flat account and no working orders"
+            )
+        if (
+            outage is None
+            or outage["ended_at"] is not None
+            or outage["started_at"] > now
+            or outage["symbol"] != payload["old_symbol"]
+            or outage["started_at"] != datetime.fromisoformat(payload["expected_old_started_at"])
+        ):
+            raise OperatorError("SOURCE_REPLACEMENT_OUTAGE", "exact expected outage is no longer open")
+        old_exchange, old_variety, old_main = _identity(payload["old_symbol"])
+        new_exchange, new_variety, new_main = _identity(payload["new_symbol"])
+        configured = context.get("configured_symbols", ())
+        if (
+            not old_main
+            or new_main
+            or (old_exchange, old_variety) != (new_exchange, new_variety)
+            or payload["old_symbol"] in configured
+            or payload["new_symbol"] not in configured
+            or payload["new_symbol"].upper() != config["instrument"].upper()
+        ):
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_SYMBOL",
+                "replacement must retire the old main alias for the configured authorized exact contract",
+            )
+        snapshot = context.get("snapshot")
+        if (
+            not isinstance(snapshot, MarketSnapshot)
+            or service is None
+            or service["status"] not in {"RUNNING", "RECOVERING"}
+            or context.get("started_at") is None
+            or context["started_at"] != service["started_at"]
+        ):
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_INSTANCE", "current service instance has no consumed replacement snapshot"
+            )
+        event = (
+            connection.execute(
+                text("SELECT * FROM fao.grok_simulation_market_event WHERE snapshot_id=:id"),
+                {"id": snapshot.snapshot_id.value},
+            )
+            .mappings()
+            .one_or_none()
+        )
+        times = (
+            []
+            if event is None
+            else [snapshot.as_of.value, event["event_time"], event["available_time"], event["processed_at"]]
+        )
+        if (
+            event is None
+            or event["status"] != "CONSUMED"
+            or event["snapshot_sha256"] != snapshot.expected_content_sha256
+            or event["source_ref"] != snapshot.active_observations[-1].source.source_ref
+            or event["instrument"] != config["instrument"]
+            or snapshot.rule_resolution.rule.instrument.reference_id != config["instrument"]
+            or any(
+                stamp < service["started_at"] or stamp > now or (now - stamp).total_seconds() > 30 for stamp in times
+            )
+            or snapshot.dataset_manifest.quality.level is not DataQualityLevel.Q4_EXECUTION
+            or snapshot.eligible_for(SnapshotPurpose.EXECUTION) is not None
+        ):
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_SNAPSHOT",
+                "replacement requires exact fresh post-start consumed Q4 with matching immutable identity",
+            )
+        as_of = RecordedAt.from_datetime(now)
+        calendar = TradingDateService(snapshot.trading_calendar).resolve(
+            snapshot.rule_resolution.rule.instrument.variety,
+            ShanghaiTimestamp.from_iso(now.astimezone(ZoneInfo("Asia/Shanghai")).isoformat()),
+            as_of,
+        )
+        if (
+            isinstance(calendar, Failure)
+            or calendar.phase is not SessionPhase.CONTINUOUS
+            or calendar.trading_date != snapshot.trading_date_resolution.trading_date
+        ):
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_CALENDAR", "current continuous calendar does not support this snapshot"
+            )
+        rule = ContractRuleResolver(snapshot.contract_rule_registry).resolve(
+            snapshot.rule_resolution.rule.instrument, calendar.trading_date, as_of
+        )
+        if isinstance(rule, Failure) or rule.rule != snapshot.rule_resolution.rule:
+            raise OperatorError("SOURCE_REPLACEMENT_RULE", "current exact contract rule differs")
+        required = {TqUse.SIMULATION_DECISION, TqUse.SIMULATION_EXECUTION, TqUse.LOCAL_RAW_RETENTION}
+        grants = [
+            g
+            for g in context.get("grants", ())
+            if isinstance(g, TqSourceUseGrant)
+            and g.source_ref == event["source_ref"]
+            and f"{new_exchange.value}.{new_variety}" in g.varieties
+            and required <= g.allowed_uses
+            and g.recorded_at.value <= now < g.effective_until.value
+        ]
+        if len(grants) != 1:
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_GRANT", "current exact source-use grant is unavailable or ambiguous"
+            )
+        try:
+            authority = authority_cutoff(
+                connection, config, now + timedelta(microseconds=1), now, config["qualified_run_versions"][0]
+            )
+        except ValueError, KeyError, TypeError, IndexError:
+            raise OperatorError(
+                "SOURCE_REPLACEMENT_AUTHORITY",
+                "current canonical Mode/Mandate does not support the installed exact scope",
+            ) from None
+        changed = connection.execute(
+            text(
+                "UPDATE fao.grok_simulation_outage SET ended_at=:now,recovered_snapshot_id=:snapshot WHERE outage_id=:id AND ended_at IS NULL"
+            ),
+            {"now": now, "snapshot": snapshot.snapshot_id.value, "id": outage["outage_id"]},
+        )
+        if changed.rowcount != 1:
+            raise OperatorError("SOURCE_REPLACEMENT_OUTAGE", "outage changed concurrently")
+        return {
+            "resolution_kind": "SOURCE_REPLACEMENT",
+            "vendor_old_source_recovered": False,
+            "outage_id": outage["outage_id"],
+            "old_symbol": outage["symbol"],
+            "old_reason": outage["reason"],
+            "old_started_at": outage["started_at"].isoformat(),
+            "new_symbol": payload["new_symbol"],
+            "replacement_snapshot_id": str(snapshot.snapshot_id),
+            "replacement_snapshot_sha256": snapshot.expected_content_sha256,
+            "service_started_at": service["started_at"].isoformat(),
+            "producer_generation": producer["generation"],
+            "config_version": config["config_version"],
+            "authority": authority,
+            "source_grant_sha256": grants[0].content_sha256,
+            "evidence_ref": payload["evidence_ref"],
+            "resolved_at": now.isoformat(),
+            "service_health_write": False,
+            "resume_performed": False,
+        }
 
     def publish_scheduled_work(self, connection: Connection, now: datetime) -> int:
         """Throttled service hook; missed report cutoffs are backfilled in date order."""
@@ -1131,6 +1432,7 @@ class OperatorProcessor:
             "as_of": _timestamp(snapshot.as_of.value),
             "expires_at": _timestamp(snapshot.as_of.value + timedelta(seconds=30)),
             "instrument": snapshot.rule_resolution.rule.instrument.reference_id,
+            "trading_date": snapshot.trading_date_resolution.trading_date.value.isoformat(),
             "bid_price": str(observation.bid_price.amount),
             "ask_price": str(observation.ask_price.amount),
             "bid_size": None if observation.bid_size is None else str(observation.bid_size.amount),
@@ -1184,6 +1486,10 @@ class OperatorProcessor:
                 "now": now,
             },
         )
+        from futures_agent_os.decision.producer_fence import legacy_research_enabled
+
+        if not legacy_research_enabled(connection):
+            return
         bucket = int(now.timestamp()) // 300
         key = f"research-context:{payload['instrument']}:{bucket}"
         work_id = EntityId.deterministic("agent_work_task", key)
@@ -1300,10 +1606,12 @@ class OperatorProcessor:
     ) -> dict[str, Any]:
         if command == "tasks.claim":
             return self._claim_work(connection, payload, request_id, now)
+        if command == "market.resolve-source-replacement":
+            return self._resolve_source_replacement(connection, payload)
         if command == "routine.checkin":
             return self._routine_checkin(connection, payload, request_id, now)
         if command in {"tasks.complete", "tasks.fail"}:
-            return self._finish_work(connection, command, payload, now)
+            return self._finish_work(connection, command, payload, request_id, now)
         if command == "account.init":
             account_id = EntityId.deterministic("simulation_account", "grok-fixed-account-v1")
             state = self.simulation.initialize(
@@ -1333,6 +1641,37 @@ class OperatorProcessor:
             )
             return {"paused": paused, "effective_at": _timestamp(now)}
         if command == "proposal.submit":
+            from futures_agent_os.decision.producer_fence import (
+                available,
+                lock_account,
+                require_producer,
+                LEGACY_PRODUCER,
+            )
+
+            if available(connection):
+                account = connection.execute(
+                    text("SELECT account_id FROM fao.grok_simulation_account WHERE singleton")
+                ).scalar_one_or_none()
+                if account:
+                    lock_account(connection, account)
+                    queued = (
+                        connection.execute(
+                            text("SELECT producer_claim FROM fao.grok_operator_command WHERE request_id=:request"),
+                            {"request": request_id},
+                        )
+                        .mappings()
+                        .one_or_none()
+                    )
+                    try:
+                        require_producer(
+                            connection,
+                            account,
+                            payload.get("strategy_version", GROK_SIM_STRATEGY_VERSION),
+                            queued["producer_claim"] if queued else None,
+                            route=LEGACY_PRODUCER,
+                        )
+                    except ValueError as error:
+                        raise OperatorError("PRODUCER_FENCED", str(error)) from error
             if payload.get("action") != "NO_TRADE" and self.paused(connection):
                 raise OperatorError("SIMULATION_PAUSED", "new proposals are paused")
             snapshot_id = payload.get("snapshot_id")
@@ -1393,6 +1732,7 @@ class OperatorProcessor:
                 "order_id": None if order is None else str(order.order_id),
                 "snapshot_id": str(snapshot.snapshot_id),
                 "snapshot_sha256": snapshot.expected_content_sha256,
+                "trading_date": snapshot.trading_date_resolution.trading_date.value.isoformat(),
                 "proposal_direction": payload.get("direction"),
                 "strategy_version": payload.get("strategy_version"),
                 "research_baseline_ref": baseline_ref,
@@ -1912,6 +2252,15 @@ class OperatorProcessor:
 
     @staticmethod
     def _claim_work(connection: Connection, payload: dict[str, Any], request_id: str, now: datetime) -> dict[str, Any]:
+        from futures_agent_os.decision.producer_fence import legacy_research_enabled
+
+        if not legacy_research_enabled(connection):
+            connection.execute(
+                text("""UPDATE fao.grok_operator_work SET status='EXPIRED',claim_request_id=NULL,
+                lease_until=NULL,outcome='{"reason":"PRODUCER_FENCE_REVOKED"}'::jsonb,updated_at=:now
+                WHERE kind='RESEARCH_CONTEXT' AND status IN ('PENDING','CLAIMED')"""),
+                {"now": now},
+            )
         skipped = connection.execute(
             text("""UPDATE fao.grok_operator_work SET status='EXPIRED',lease_until=NULL,updated_at=:now
                 WHERE status IN ('PENDING','CLAIMED') AND (
@@ -1967,7 +2316,9 @@ class OperatorProcessor:
         }
 
     @staticmethod
-    def _finish_work(connection: Connection, command: str, payload: dict[str, Any], now: datetime) -> dict[str, Any]:
+    def _finish_work(
+        connection: Connection, command: str, payload: dict[str, Any], request_id: str, now: datetime
+    ) -> dict[str, Any]:
         try:
             work_id = EntityId.parse(payload["work_id"])
             if work_id.namespace != "agent_work_task":
@@ -1993,6 +2344,75 @@ class OperatorProcessor:
             raise OperatorError("WORK_NOT_FOUND", "unknown Bot work item")
         if row["status"] != "CLAIMED" or row["claim_request_id"] != claim_request_id or row["lease_until"] <= now:
             raise OperatorError("WORK_CLAIM_EXPIRED", "work must have an active matching claim")
+        if command == "tasks.complete" and row["kind"] == "RESEARCH_CONTEXT":
+            proposal_request_id = outcome.get("proposal_request_id")
+            if not isinstance(proposal_request_id, str) or not _REQUEST_ID.fullmatch(proposal_request_id):
+                raise OperatorError("PROPOSAL_REQUIRED", "research completion needs a proposal_request_id")
+            claim = (
+                connection.execute(
+                    text("""SELECT status,submitted_at,processed_at,result FROM fao.grok_operator_command
+                    WHERE request_id=:request AND command='tasks.claim'"""),
+                    {"request": claim_request_id},
+                )
+                .mappings()
+                .one_or_none()
+            )
+            completion_submitted_at = connection.execute(
+                text("SELECT submitted_at FROM fao.grok_operator_command WHERE request_id=:request"),
+                {"request": request_id},
+            ).scalar_one()
+            proposal = (
+                connection.execute(
+                    text("""SELECT c.status,c.payload,c.result,c.submitted_at,c.processed_at,
+                        d.snapshot_sha256,d.decision,d.order_id
+                    FROM fao.grok_operator_command c
+                    LEFT JOIN fao.grok_simulation_decision d ON d.request_key=c.request_id
+                    WHERE c.request_id=:request AND c.command='proposal.submit'
+                    FOR UPDATE OF c"""),
+                    {"request": proposal_request_id},
+                )
+                .mappings()
+                .one_or_none()
+            )
+            work_context = row["payload"]
+            if (
+                claim is None
+                or claim["status"] != "COMPLETED"
+                or not isinstance(claim["result"], dict)
+                or (claim["result"].get("work") or {}).get("work_id") != str(work_id)
+                or proposal is None
+                or proposal["status"] != "COMPLETED"
+                or proposal["processed_at"] is None
+                or not (claim["processed_at"] <= proposal["submitted_at"] <= completion_submitted_at)
+                or proposal["processed_at"] > completion_submitted_at
+                or proposal["submitted_at"] > row["lease_until"]
+                or not isinstance(proposal["result"], dict)
+                or proposal["result"].get("decision") not in ("TRADE", "NO_TRADE")
+                or proposal["decision"] not in ("TRADE", "NO_TRADE", "DEFER")
+                or proposal["result"].get("decision") != ("TRADE" if proposal["decision"] == "TRADE" else "NO_TRADE")
+                or proposal["result"].get("order_id")
+                != (None if proposal["order_id"] is None else str(EntityId("order", proposal["order_id"])))
+                or proposal["payload"].get("snapshot_id") != proposal["result"].get("snapshot_id")
+                or proposal["payload"].get("snapshot_sha256") != proposal["snapshot_sha256"]
+                or proposal["result"].get("snapshot_sha256") != proposal["snapshot_sha256"]
+                or proposal["result"].get("review_market_context", {}).get("instrument")
+                != work_context.get("instrument")
+                or not isinstance(work_context.get("trading_date"), str)
+                or proposal["result"].get("trading_date") != work_context.get("trading_date")
+            ):
+                raise OperatorError(
+                    "PROPOSAL_REQUIRED", "research completion requires a persisted decision for this claim and contract"
+                )
+            reused = connection.execute(
+                text("""SELECT EXISTS(SELECT 1 FROM fao.grok_operator_work
+                    WHERE kind='RESEARCH_CONTEXT' AND status='COMPLETED' AND work_id<>:work
+                    AND outcome->>'proposal_request_id'=:proposal)"""),
+                {"work": work_id.value, "proposal": proposal_request_id},
+            ).scalar_one()
+            if reused:
+                raise OperatorError(
+                    "PROPOSAL_ALREADY_USED", "proposal decision already completed another research item"
+                )
         if command == "tasks.complete" and row["kind"] == "TRADE_REVIEW":
             fill_text = row["payload"].get("fill_id")
             if (

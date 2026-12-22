@@ -1,0 +1,39 @@
+{
+  "task": "ARCH-008 A10",
+  "reviewed_at": "2026-11-09T07:05:58.282848+00:00",
+  "reviewer": {
+    "identity": "/root/feedback_review",
+    "actual_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_PROACTIVE_FEEDBACK_SETUP_ONLY",
+  "setup_source": "evidence/arch-008/2026-11-09/proactive-feedback-routine.json",
+  "setup_source_sha256_at_review": "38c7e4b83177c5ccc10e5f618c178b4e708134daa78b3417cc381e2372f13353",
+  "review_basis": "Independent review of recorded setup/claims against prior read-only helper and dialogue policy; native UI actions and Bot reports supplied by root, not independently re-performed.",
+  "accepted_boundaries": [
+    "One enabled15minute conversational-feedback routine is reported UI-observed; two legacy research routines remain OFF. This is metadata/setup evidence, not natural execution proof.",
+    "Routine queries only the installed read-only overview; no Main invocation, data fetch, queue/lease/ACK, trade/service/control or authority changes. Own native routine lifecycle is the sole additional operation described.",
+    "Latest installed dialogue policy calls for concise meaningful natural Chinese, actual important changes/failures/recovery/progress and no forced six-field dump. First natural visible reply is for bounded acceptance; unchanged later runs should be quiet.",
+    "Hard scheduler expiration is explicitly unavailable. First platform wake at/after2026-12-01 00:00CST should delete/disable this routine before querying, with no renewal. This is an instruction-level self-stop only and may execute later than the wallclock cutoff.",
+    "Feedback polling and own self-stop do not extend any Main/strategy/mandate/business authority. Existing Nov13 calendar pin is unchanged; clock wake does not prove active session or current trading phase.",
+    "Root postcreation15:03snapshot keeps g20ACTIVE/historicalfills2/currentgeneration0/flat; marketRECOVERING after15:00 cannot by itself be labeled permanent source failure. No change to research-and-simulation-only boundary.",
+    "Overview summary does not acknowledge durable messages, prove providerACK/user-read or clear the backlog. Event-push latency and repeated schedule stability are not claimed."
+  ],
+  "deadline_assessment": "No actual business-correctness blocker for this bounded overview-only setup. Instruction-level own-routine cutoff is weaker than hard expiration and must continue to be described that way. It cannot substitute for existing deterministic business gates.",
+  "evidence_limits": [
+    "Saved routine prompt contents are Bot-reported; UI-observed creation/update/ONinterval metadata does not independently establish byte-for-byte saved instructions.",
+    "15:07 next-run and7minute jitter are Bot-reported estimates; neither is a guaranteed execution deadline or observed delivery time.",
+    "Natural scheduler run/message remains unobserved at setup review; no manual execution was used to simulate acceptance.",
+    "Later quiet-on-unchanged behavior, repeat cadence, expiry self-stop and recovery after sleep/offline remain unproven until actual observations.",
+    "Parent supplied user authorization and native UI evidence; reviewer sent no messages and performed no UI/runtime/business mutation.",
+    "Overall ARCH-008 remains IN_PROGRESS/PENDING; this is not final proactive feedback or full field acceptance."
+  ],
+  "documentation_note": "Old bot-feedback-routine-draft.txt is a historical precreation proposal, still containing six-field/hard-expiry requirements superseded by current conversation policy and supported first-wake self-stop setup. Root notified to label it superseded; do not use old draft as saved-task readback.",
+  "natural_run_acceptance_needed": [
+    "Observe an independently scheduled wake and a new resulting visible message in the same dedicated Bot; retain actual times and current query provenance.",
+    "Separate root manual query, user message and routine-caused activity so the natural run is not inferred merely from another recent response.",
+    "Check response respects current-fact/simulation/technical-versus-scientific/plain-language boundaries; do not turn a single reply into ongoing cadence or backlog ACK proof."
+  ],
+  "changes_by_reviewer": "Only independent-proactive-feedback-review.json written; no external communications, UI actions, routine execution or runtime/business operations."
+}

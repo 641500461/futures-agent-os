@@ -1,0 +1,103 @@
+{
+  "status": "INDEPENDENT_READ_ONLY_PAUSED_RECOVERY_VERIFIED",
+  "meta": [
+    {
+      "at": "2026-11-16 12:21:55.092886+08:00",
+      "database": "fao_maint003_pilot",
+      "read_only": "on",
+      "isolation": "repeatable read"
+    }
+  ],
+  "launchd": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": true,
+    "running": true,
+    "pid": 59918
+  },
+  "control": [
+    {
+      "paused": true,
+      "fenced": false,
+      "request_id": "arch008-deadline-20261116-pause"
+    }
+  ],
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-16 12:16:11.509259+08:00",
+      "heartbeat_at": "2026-11-16 12:16:11.509259+08:00",
+      "last_quote_at": "2026-11-16 11:29:59.636883+08:00"
+    }
+  ],
+  "producer": [
+    {
+      "generation": 5,
+      "state": "ACTIVE",
+      "producer_id": "internal-main",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+    }
+  ],
+  "mode": [
+    {
+      "version": 3,
+      "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+      "expires_at": "2026-12-11 00:00:00+08:00"
+    }
+  ],
+  "economic_fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "working": [
+    {
+      "count": 0
+    }
+  ],
+  "source_hashes": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f"
+  },
+  "unchanged_manifest_files": {
+    ".runtime/maint004/installed.json": true,
+    ".runtime/maint004/experts.json": true,
+    ".runtime/maint004/full.json": true,
+    ".runtime/maint004/execution-policy.json": true,
+    "scripts/run_live_event_pilot.py": true
+  },
+  "new_main_started": {
+    "main_runtime": "STARTED",
+    "scope": "main-lh-i-simulation",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ]
+  },
+  "new_main_started_offset": 3932966,
+  "no_resume": true,
+  "market_readiness": "NOT_CERTIFIED_LUNCH_LAST_QUOTE_112959",
+  "real_model_calls": 0,
+  "production_mutations": 0
+}

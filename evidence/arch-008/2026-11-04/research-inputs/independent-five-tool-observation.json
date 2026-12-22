@@ -1,0 +1,88 @@
+{
+  "schema_version": "arch008-independent-five-tool-observation/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T15:52:05.366803+00:00",
+  "verdict": "ACCEPT_COMPLETED_SCOPED_RESEARCH_REJECT_ONLY",
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "private_result_ref": ".runtime/arch008-research-inputs/native-experiment-v2/experiment.json",
+  "private_run_ref": ".runtime/arch008-research-inputs/native-experiment-v2/experiment.run.json",
+  "actual_result": "REJECT",
+  "packet_complete": true,
+  "tool_results": [
+    {
+      "tool": "l0_signal_test",
+      "status": "SUCCESS"
+    },
+    {
+      "tool": "l1_bar_backtest",
+      "status": "SUCCESS"
+    },
+    {
+      "tool": "walk_forward_test",
+      "status": "SUCCESS"
+    },
+    {
+      "tool": "cost_slippage_stress",
+      "status": "SUCCESS"
+    },
+    {
+      "tool": "counterfactual_test",
+      "status": "SUCCESS"
+    }
+  ],
+  "actual_frozen_catalog_digest_and_hypothesis_ref_match": true,
+  "same_native_hypothesis_plan_binding_and_criterion_policy_scope_verified": true,
+  "result_payload_content_hash_verified": true,
+  "typed_hydration_pass": true,
+  "independent_policy_comparisons": {
+    "signal_accuracy": "0.44736842",
+    "inverted_control_signal_accuracy": "0.55263158",
+    "signal_beats_control": false,
+    "stressed_net_return": "0.06614585",
+    "inverted_control_stressed_net_return": "-0.11174585",
+    "stressed_net_beats_control": true,
+    "positive_fold_ratio": "0.33333333",
+    "positive_fold_ratio_at_least_half": false,
+    "computed_policy_verdict": "REJECT"
+  },
+  "criterion_policy": "mvp-r003-relative-comparisons/v1",
+  "verdict_scope": "REGISTERED_RELATIVE_COMPARISONS_NOT_FREE_TEXT_HYPOTHESIS_TRUTH",
+  "actual_started_at": "2026-11-04T15:47:19.449899+00:00",
+  "actual_finished_at": "2026-11-04T15:47:19.494426+00:00",
+  "model_called": false,
+  "SQL_publication_performed": false,
+  "strategy_or_model_activation": false,
+  "trade_or_account_effects": false,
+  "retrospective_historical_daily_only": true,
+  "research_result_is_not_current_edge_or_strategy_qualification": true,
+  "root_prelaunch_wrapper_failure": "Rootreportedabsolute-relativepathassertionfailedbeforechildprocess;notasecondactualexperimentexecution. Preserveitsprivatehistory.",
+  "next_constraints": [
+    "RetainREJECTwithexactnativebinding/frozenplan/dataset/policyhorizon;not universaltruth aboutallfutureAGhypotheses",
+    "AnypublicationorMainconsumption must exposeactualREJECT ratherthan originaldraftonly, and cannotturnitintovalidatedactive strategy",
+    "Pretradeprivatehistoricalresearchtest doesnotprove naturaltrade→posttradereview→experiment→laterconsumptionfieldchain",
+    "DailyexactcurrentTqclosedbarsemantics and approvedcompatiblehypothesisdata still requireseparatereview",
+    "KnownREJECTmusttravelwithanylaterpublication/consumer;do not publisholduntestedproposalwhileomittingknownnegativeoutcome"
+  ],
+  "reviewer_actions": {
+    "actual_tool_rerun": false,
+    "provider_calls": false,
+    "production_mutations": false,
+    "external_messages": false
+  },
+  "execution_scope_caveat": {
+    "actual_verdict_preserved": "REJECT",
+    "metric_scope": "LIMITED_RAW_RELATIVE_COMPARISON_ONLY",
+    "serialized_plan_identity_matched": true,
+    "full_stop_rule_execution_conformance_certified": false,
+    "reason": "Legacycompiledplan.stop_rule describes stoppingafterconsecutivefailedfolds,but rawToolRunResult retainsallplannedFOLLOWfoldmetrics; treatment_metric_view holdsstoppedfoldsemantics. Thisreview validatesexactraw3comparisonverdict only,notfullstopruleconformance.",
+    "validated_lesson_or_strategy_promotion_supported": false,
+    "historical_result_rewritten_or_rerun": false,
+    "future_policy_requirement": "Bindtreatmentview/stoppingpolicybeforegeneration/freezingfornewcurrentdataset,orexplicitrawpolicyplanwithoutmisleadingstoptext"
+  }
+}

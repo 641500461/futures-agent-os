@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-12-08 04:05:32.327175+00:00",
+  "pid": 99689,
+  "producer_generation": 27,
+  "state": "ACTIVE",
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-lh-dual-entry-20261208-resume"
+  },
+  "mode": [
+    {
+      "version": 14,
+      "expires_at": "2026-12-11 00:00:00+08:00",
+      "run_versions_sha256": "d8e636196daac5b0d17953a451de28db3423a2581b5d1f273120d14677804dd1"
+    }
+  ],
+  "schedulers": {
+    "DCE.LH2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.I2701": {
+      "thread_alive": true,
+      "error_present": false
+    }
+  },
+  "operations": {
+    "lots": 0,
+    "working_orders": 0,
+    "pending_commands": 0,
+    "nonterminal_workflows": 0
+  },
+  "strategy": {
+    "version": "lh-structural-range-reversal/1",
+    "research_binding": {
+      "hypothesis_ref": "arch008:lh-structural-range-reversal-v1",
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "lh-structural-range-reversal-v1",
+      "horizon": "intraday",
+      "scope": {
+        "instrument": "DCE.LH2701",
+        "decision_scope": "main-lh-i-simulation"
+      }
+    }
+  },
+  "economic_fingerprints_equal": true,
+  "active_bundle_verified": true,
+  "natural_entry_verification": "PENDING_NEXT_QUALIFYING_SESSION",
+  "verification_kind": "READ_ONLY_AFTER_CANONICAL_RESUME"
+}

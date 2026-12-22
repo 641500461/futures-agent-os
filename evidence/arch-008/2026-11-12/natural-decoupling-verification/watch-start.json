@@ -1,0 +1,27 @@
+{
+  "task": "ARCH-008",
+  "status": "PAUSED_USER_REQUEST",
+  "observed_at": "2026-11-12T10:32:43.409916+00:00",
+  "collector_session_id": 68995,
+  "collector_output": "watch-g5",
+  "bounded_until": "2026-11-13T03:40:00+00:00",
+  "scope": "main-lh-i-simulation",
+  "instruments": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "root_model": "NOT_EXPOSED",
+  "root_effort": "NOT_EXPOSED",
+  "implementation_model": "gpt-6.1-sol",
+  "implementation_effort": "medium",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_effort": "medium",
+  "business_mutations": false,
+  "no_forced_model_trigger": true,
+  "no_automation_created": true,
+  "calendar": "source-trading-dates.json",
+  "acceptance": "acceptance-plan.json",
+  "review": "preflight-review.json",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "pause_checkpoint": "pause-checkpoint.json"
+}

@@ -59,6 +59,18 @@ def hydrate_experiment(
     ):
         raise ValueError("experiment requires exactly one request and run for each declared tool")
     validation_binding(payload)
+    if str(payload.get("criterion_policy", "")).startswith("arch008-daily-treatment-stopped-comparisons/"):
+        from futures_agent_os.research_experiment.mvp_r_005.treatment_view import build_treatment_metric_view
+        from futures_agent_os.research_experiment.current_ag_daily import stopped_policy_decision
+        from futures_agent_os.research_experiment.validation_tools import ValidationConfig
+
+        config = ValidationConfig.hydrate(payload["validation_config_value"])
+        view = build_treatment_metric_view(result, hypothesis=hypothesis, plan=plan, config=config)
+        if _freeze(payload.get("treatment_metric_view")) != _freeze(view.to_dict()):
+            raise ValueError("current stopped treatment view differs from raw packet")
+        decision = stopped_policy_decision(view, config)
+        if verdict.verdict.value != decision["policy_verdict"]:
+            raise ValueError("current policy verdict differs from retained-fold comparisons")
     return hypothesis, plan, result, verdict
 
 
@@ -183,6 +195,14 @@ def assess_linked_experiment(
         for code in ("OOS_BELOW_MINIMUM", "COST_STRESS_FAILED", "DRAWDOWN_LIMIT_FAILED", "EXPERIMENT_REJECTED")
     )
     verdict = "REJECT" if failure else "PASS" if not reasons and typed_verdict.verdict.value == "ACCEPT" else "DEFER"
+    if str(payload.get("criterion_policy", "")).startswith("arch008-daily-treatment-stopped-comparisons/"):
+        # Retrospective comparison evidence is not independent lesson evidence.
+        # A scoped negative remains usable; ACCEPT never silently qualifies a
+        # lesson through legacy raw/full-window thresholds.
+        verdict = "REJECT" if typed_verdict.verdict.value == "REJECT" else "DEFER"
+        reasons = ["CURRENT_RETROSPECTIVE_COMPARISON_NOT_LESSON_QUALIFICATION"]
+        if verdict == "REJECT":
+            reasons.append("EXPERIMENT_REJECTED")
     if verdict == "DEFER" and not reasons:
         reasons.append("EXPERIMENT_NOT_ACCEPTED")
     source_refs = tuple(

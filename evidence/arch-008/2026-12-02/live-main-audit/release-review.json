@@ -1,0 +1,77 @@
+{
+  "task": "ARCH-008 combined timing and cap source-only release independent review",
+  "status": "ACCEPT",
+  "scope": "EXACT_PRIVATE_SOURCE_ONLY_CAPSULE_NOT_EXECUTED",
+  "reviewed_at": "2026-12-02T07:05:26.967482+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "code_freeze_sha256": "3069cf4ed3f4045f9afdbb731aaa1f4c06e8555917d4af507baee8a80cb972fc",
+    "prepared_manifest_sha256": "59b3922695cb4671f4c2dc6c2d7d6cad604057e8065163b0a55c0f0d724c3c5a",
+    "isolated_lifecycle_evidence_sha256": "0e1d70220f8a26b61d9290345f58399027cb47dc44c94bfb6f6130bb46ad1f3c",
+    "helper_test_doc_hashes": {
+      "controller.py": "8a98dfd7265cfeec7fa5e0bd7d5981abb89bef8e958f98251b738268c912cebc",
+      "base_controller.py": "2da35362a6d175fd0b7730ca2e82a5c557787db1e0c21d1266e6ee4502649117",
+      "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+      "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+      "closed_session.py": "d333bd4c98289583dad074171109a976df8750bdc9e28d3acd7e7064129a7581",
+      "check_candidate.py": "0470d051ad926c59a3fecd19fa1e62f1e38a1d74e97ee4f66cc13308e3e4c60e",
+      "prepare.py": "74bc805d211cc9c281aadfa96fe2e1a156f73efd3db4683cbe351e2c50a96fa7",
+      "execute.py": "769ac9f5bee939478103b39d619d2db8d89a72fe2ac3978dbef233e4996df49e",
+      "sql_fixture_base.py": "04f388e015d2f009f88abdfd6e4b316ae03c9f4746a71eaa4fa5a51027ccc18a",
+      "test_source_release_sql.py": "f54c3251751fd3bcff6e14f62b1131931a43b5361749a39fe2d5d9b73a0660a0",
+      "test_startup_checks.py": "d665754d4d7f414584010cfcde927bb3b01b4d560431d6714a9ced09cda5008e",
+      "test_source_install.py": "b028c2f0f6b2db007603df517077710772202625cb3f01b04aa8a24d01e20e5e",
+      "OPERATOR.md": "984dcc072668523b675ef81f0eb3bc6632df3669135cfd076bf6687400067e7f"
+    },
+    "accepted_to_prepared_patch_sha256": "e61617e6bf81f9e8c1efd47a4cf7b6364debee7d08c6a240b6828579f21289de",
+    "combined_freeze_sha256": "3feca33d0458d7427c3acb94cfa0c79ac19e5e8ad39b87e605096d7c1ba7b0aa",
+    "combined_review_sha256": "4dd0e8cf4ed3833dfb0c5df07121dd4ab70765ae353acc958ea959d26bac2e1d",
+    "strategy_budget_test_fix_sha256": "97ea5c8c6ba823cf0e48dd5118c3a5a96f1f8f721fe7076990925daf1dbf9077",
+    "strategy_budget_test_sha256": "a6b6b592f0c63283a1e6df070fc34e8cc12bd15292db525507601fc0459d9d54",
+    "strategy_budget_test_patch_sha256": "0c52322d9e9da00c09283836299e79f8ac730620e42c3081271ef9c453e76e41",
+    "dated_closed_proof_sha256": "8d6a044124116c4f88f40eb03e52bc99a3520c2dd2ddbdfac818d05ef0b0a48a",
+    "prepared_root_preflight_sha256": "abca2fed4bec8de18d8bf4891f0a239d1203ea3dca33c70877ed85f2b3c34a5f",
+    "source_afterimages": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f",
+      "src/futures_agent_os/agent_orchestration/stage_timing.py": "6850634ea85c03c2fc9be66f519b5aba2dc5bc97a8099e4b7726e68ba4871266"
+    },
+    "source_preimages": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "bb63ca6cccebea1bec438537a6a5a10c4517e168fb551d391edc2080596f3147",
+      "src/futures_agent_os/agent_orchestration/stage_timing.py": null
+    }
+  },
+  "findings": [],
+  "independent_validation": {
+    "combined_changed_tests": "20 passed in3.95s",
+    "stage_specific_fixture_fix": "49 passed in3.98s; planningfail injected at declaredcap; actual one-shot/persistent freshresolve failure refuses once before strategyprovider; no genericretry",
+    "file_startup_tests": "7 passed in2.32s: exact absentmodule rollback/modes/unknownbytes refusal and80s H readiness within120",
+    "isolated_postgresql": "2 passed,5 deselected in90.06s; full lifecycle plus failed verification auto rollback",
+    "isolated_command": "ARCH008_SOURCE_RELEASE_TEST_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_timing_release_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-live-audit-20261202/combined-staged/src:$PWD/.runtime/main-live-audit-20261202/release-source\" .venv/bin/python -m pytest .runtime/main-live-audit-20261202/release-source/test_source_release_sql.py -k 'test_source_only_full_lifecycle_unchanged_g25_config_profiles_and_economics or test_failed_verification_auto_rolls_back_before_start_and_keeps_fence'",
+    "database": "fao_arch004_shadow_timing_release_20261202",
+    "database_released": true,
+    "static": "Final13files exacthash; seven prior accepted helper bytes unchanged; only new allowedsource2; live source/config/profile/calendar preimages unchanged;9expert+5full profiles",
+    "closed_boundaries": "Actual local Dec2 metadata2commitments/g25/14:50;14:59:59refuses,15:00/20:54:59pass,20:55andnextdaterefuse; NOT_CERTIFIED/noexecutioninstruments"
+  },
+  "verified": [
+    "Exact g25/mode13/main-lh-i-simulation/LH2701+I2701 source-only change; no schema/config/activation/strategy/economic changes",
+    "Canonical exact-request pause/stop acknowledgment/old PID exit precedes install; same own stop token retained across protocol",
+    "New stage_timing preimage explicitly absent; only exact ownafterimage removed under offline ownfence; existing source bytes+mode restored; unknownbytes preserved and refusal",
+    "New genuine STARTED+exact scheduler H wait up to120s outside business transaction/locks; fresh samePID/health/source/closedproof checked under lock before and after clear/resume",
+    "Five expected economics match root local preflight and isolated before/after;14sameprofiles and original authorization cutoff preserved",
+    "20:55 hard bound is closed-control restore authorization; midflight passive maintenance after cutoff stays paused/fenced, not permission to resume",
+    "Worker full12isolated SQL/startup+7pure evidence read and bound; independent changed checks avoid redundant expensive unchanged suite"
+  ],
+  "release_prerequisites": [
+    "Root must refresh actual read-only production preflight at seal and preserve exact baseline facts/economics; this reviewer made no production DB/process observation",
+    "Root sealer requires at least10minutes before20:55 to begin; REVIEWED_READY remains separate explicit reviewed action; current prepared state is PENDING",
+    "Any poststart health/identity/closed-window failure leaves pause/fence and needs separately reviewed recovery; no automatic restart/resume or unknowntoken adoption"
+  ],
+  "limits": [
+    "Offline release acceptance is not live natural-run performance/strategy/order efficacy",
+    "Closed metadata is control restoration proof, not Q4 or execution quote certification",
+    "Only disposable test DB mutated; no production DB/provider/service/process actions or live source writes"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "state": "ISOLATED_SYNTHETIC",
+  "repository": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/repo",
+  "output_directory": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/out",
+  "db_url": "postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_instrument_20261118?host=/tmp",
+  "label": "com.qiu.fao.TEST_ONLY.phase",
+  "plist": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/test.plist",
+  "plist_sha256": "d695a430a7b0991b69175925a6ffb1044fa255d4df8ed9e7627075180e38ddce",
+  "program_arguments": [
+    "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/repo/.venv/bin/python",
+    "-u",
+    "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/repo/scripts/TEST_ONLY_no_service.py"
+  ],
+  "generation": 9,
+  "binding_version": 5,
+  "active_until": "2026-12-10T16:00:00+00:00",
+  "old_installed_sha256": "8153a4828876ab815e04acaf66b198086f201bfde22bb53ce2121c69a614d96d",
+  "helper_hashes": {
+    "controller.py": "b147012774774b68246be2180bd0bd1782b7ae26076ef62a40ea75ddc9d4c411",
+    "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    "check_candidate.py": "a8ce344f9fa7ea3b408d6f25e2ba268ec8e34d452db5562e8f99801aa4eb1fe9",
+    "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    "closed_session.py": "d333bd4c98289583dad074171109a976df8750bdc9e28d3acd7e7064129a7581"
+  },
+  "files": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "sha256": "cee91fb7c942234c61f9f9af8a9c41a3f4c8908ce0b11eebd6b7a012375079c3",
+      "old_sha256": "cee91fb7c942234c61f9f9af8a9c41a3f4c8908ce0b11eebd6b7a012375079c3"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_model_budget.py": {
+      "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/agent_orchestration/arch_model_budget.py",
+      "sha256": "d7e627ac8b3d102dcac0512ab94a106ac3e3ec06969a620e4b976949fae29eaf",
+      "old_sha256": "d7e627ac8b3d102dcac0512ab94a106ac3e3ec06969a620e4b976949fae29eaf"
+    },
+    ".runtime/maint004/experts.json": {
+      "source": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/candidate/experts.json",
+      "sha256": "d51d0e67a0ac04dae9cb5dba522f5f3e83e5cfc057e7cded28c811dd9a87c5c7",
+      "old_sha256": "156006844ac8a755c5706d9b1c33a2e3bf892c145345fb7c99e65584f0d2da40"
+    },
+    ".runtime/maint004/full.json": {
+      "source": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/candidate/full.json",
+      "sha256": "6ef17f0abce1e02045bfed7eede91480a6b3cdd9a6c4415dfccca9e18c82209c",
+      "old_sha256": "6ef17f0abce1e02045bfed7eede91480a6b3cdd9a6c4415dfccca9e18c82209c"
+    }
+  },
+  "unchanged_files": {
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+  },
+  "bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+  "new_config_digest": "4bd697c2d0428b6ec340eb47f08e9536e2011283813597733b378d860cc3d5de",
+  "new_config_source": "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/candidate/installed.json",
+  "migration_targets": [],
+  "migration_revision": "0038_arch008_instrument_scope",
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "scope": "main-lh-i-simulation",
+  "old_control_request": "fixture-initial-control",
+  "pause_request": "test-only-phase-pause",
+  "resume_request": "test-only-phase-resume",
+  "expected_old_pid": 59918,
+  "qualified_ref": "qualified://SYNTHETIC_SQL_ONLY_NOT_NEW_REAL_QUALIFICATION",
+  "evidence_ref": "evidence://ISOLATED_SYNTHETIC_PHASE_REHEARSAL",
+  "installed_tests": [
+    "/private/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-81/test_full_closed_control_sql_l0/repo/test_installed_no_model.py"
+  ],
+  "resume": {
+    "phase_start": "2026-11-18T07:00:00+00:00",
+    "phase_end": "2026-11-18T12:55:00+00:00"
+  },
+  "closed_control": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/dated-session-match.json",
+    "sha256": "f8a0ce7fd0333b3a8b442c14a30e2ca5e74f1e734d5742ff1f9b57a334563212",
+    "expected_date": "2026-11-18"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "status": "ACCEPT_LIMITED_SOURCE_ONLY_INSTALL_AND_EXACT_G7_CONTROL_RECOVERY",
+  "reviewed_at": "2026-11-16T07:25:29.550324+00:00",
+  "reviewer": {
+    "agent": "/root/resume_independent_review",
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "pins": {
+    "controller": "314bfaae9c4474f8456d1c0811c8b04ea09e5b54cc7ec8d4cb76b5471c27743c",
+    "manifest": "8ff45782933e078834d8e19ff9ba8cd837fc9f7d25611a3607a3254c62b1c3d2",
+    "protocol": "8f8d11a29a53b3d02445a12e9dac2cdc848b34f3a5cec7b5eabc6be42cd01c05",
+    "frozen_list": "c8cc47097915d7725898d2359d3393cfdbdbe3f23b3b37bfce89060621dbf515"
+  },
+  "evidence": {
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/controller.py": "314bfaae9c4474f8456d1c0811c8b04ea09e5b54cc7ec8d4cb76b5471c27743c",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/manifest.json": "8ff45782933e078834d8e19ff9ba8cd837fc9f7d25611a3607a3254c62b1c3d2",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/source_guard.py": "da8f47a9ec5c5eeac405d627a80c589284b7a8175e58861a4ae72b2310ddc0c1",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/test_resume.py": "181b96cd54c6657030264f750dcc9fda379dfe477b386753903fa1a454fca176",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/check.sh": "1d35a60c301171d41842d6f58610a9d47b23c797a24428d0ec90faeb277b8e13",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/dated-session-match.json": "01cb2a89b560cbe51d9da09d8a9776eb22d8f6211ef80185be2d41910f952179",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/dated-days.json": "8bacdcb936f0f7f6f49f2b75a96e601493485010053eae4d0d6b9789cdad6f39",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/attest_session.py": "7407976f0098f3a5844a48107af016a8d0a312ffa50190579c4cb4dacff26350",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/review-inputs.sha256": "c8cc47097915d7725898d2359d3393cfdbdbe3f23b3b37bfce89060621dbf515",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/PROTOCOL.md": "8f8d11a29a53b3d02445a12e9dac2cdc848b34f3a5cec7b5eabc6be42cd01c05",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/candidate.patch": "5c19353e28faf1aa7d7151209df51980e8976792f233727156af723a542296a2",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/final-sql-tests.log": "70bdd8d85cbbb70f225f74a4bbea5ea427c320573fdb83b90bc66fd859ab1ef7",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/final-sql-tests.xml": "8c82e07247d46e42367601dd62d45eb4c73d16672c256f1682dc103482513ab8",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/full-tests.log": "8be7460e1a5cfadf417061a1721da866e6ea655f78f48361fc719d3d9d29f62f",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/full-tests.xml": "1cee8cdfb7874fa597c72fb0ce6ab787dbf72bb313709adddbbde344e6589c11",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-independent-sql.log": "eb45005f72fed76916eb9d0297ecd116f5ad91959d444b988ea529292113914e",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-independent-sql.xml": "f0de23e19aefcea69c27cfd3f8e34b359f56b17b817710bcf2350274b85611ec",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-edge-tests.log": "06f3dd47be60de54d21079b26544a7a2729597c5ec6056e9aff12f82f874d06a",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-edge-tests.xml": "8ed987f711bd76a5f84d91daa3c331e2e16e280e6a726886210d148ed5e5b988",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/test_ram_pair_edges.py": "9a7b4f6bbfc0193f6fab27424774597e8d698ae7cf03cf8eb82e93d3e71b1ecc",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-source-boundary.json": "e53d38957d21522fe3aea87c2d7760bfa6d40031f012ecde81896611835c6513"
+  },
+  "validation": {
+    "independent_sql": "22 passed in193.95s; newly created/migrated disposable fao_arch004_shadow_pair_* DB; true PostgreSQL roles/locks/producer authority/canonical command processor; real typed Q4 + real UDS; fake launchd; full initial g5→g7 fixture then exact g7-only source release; DB/workspace dropped by trap",
+    "independent_edges": "7 passed in3.01s; health opcode never reads ingress; unknown opcode has no action; repeated reads preserve all source facts; actual metadata acquisition/20:55 exclusive/other-date refusal",
+    "implementation_sql": "22 passed in203.25s",
+    "full_candidate_regression": "1776 passed,2 skipped in77.68s",
+    "source_boundary": "16 frozen inputs and actual installed product preimages/unchanged runtime identity hashes match; four product files only",
+    "no_new_qualification": "14 profiles/prompt/schema/tool/model/policy/receipts unchanged; new readonly pilot composition/accessor has no provider environment or graph semantics change; historical passive replay in SQL fixture is not fresh qualification"
+  },
+  "accepted_scope": {
+    "installation": "Exact pilot label/plist/args only; oldPID61463, current paused/nofence g7ACTIVE/Mode4/config8ed7/bundle587; owner control→account locks, original pause command COMPLETED, exact economic fingerprints, new own fence committed before shutdown; await actual unload+old PID exit; copy four frozen files; installed real tests; same-process first launch+new complete STARTED; clear only own token; do not re-run g5→g7 or alter mode/profile/authority",
+    "ipc": "One fixed local S/H request with bounded timeout/reply. S atomically copies current immutable typed Q4 from actual same MainIngress, retaining event/available/ingested/asof; no refresh, feed subscription, quote writes, model call, checkpoint write or owner admission. H reads only actual two scheduler threads/error flags. Scope/PID/config bind independently to current SQL g7/config/authority and exact service target. No periodic observer",
+    "active_resume": "Original one-time canonical request; true current≤30s Q4, actual dated active continuous phase and service readiness; day both contracts. Night actual I Q4 only with visible pinned day-only LH rule and no contradictory current LH snapshot; LH explicitly NOT_APPLICABLE, never certified current. Before/after owner-consume source/time/Main recheck; any failure rolls back",
+    "closed_resume": "Explicit --check-closed/--resume-closed only Nov16 after true15:10:53 metadata acquisition and inside proven15:00–20:55 exclusive gap. Actual preserved templates+Nov16–26 dated metadata independently recompute exact two g7 calendar commitments; SQL rereads artifact hash/source/ordinary origin/g7claim. No quote read; current newPID STARTED and both Main threads healthy. RUNNING/RECOVERING and only expected SERVICE_RESTART_GAP accepted as control state; stale heartbeat retained honestly. certified_instruments=[] and execution_readiness=NOT_CERTIFIED. No ownerhealth update/order authority; ordinary owner JIT remains mandatory",
+    "failure_and_replay": "No unknown fence adoption or token logging. Later pause, wrong identity/economics, pending command, unhealthy Main, wrong metadata/phase/source reject. No blind replay partially committed installation. Exact completed resume is no-new-effect; failed freshness/readiness leaves paused/zero resume commands"
+  },
+  "proof_semantics": {
+    "prewrite": "Final314bf lines484–489 persist distinct before-resume-* with prewrite_validated:true and commit:NOT_ATTEMPTED before consume line490",
+    "postguard": "maintenance-pair-* is separate finalguard/precommit proof with NOT_YET_OBSERVED; not commit proof",
+    "commit": "Only outer canonical-resume-committed journal plus current canonical command/control readback prove committed resume",
+    "review_correction": "Initial reviewer warning incorrectly relied on pre-freeze static excerpt and overlooked final independent before-resume file. Final314bf source/frozen hashes rechecked; warning withdrawn. No source/doc mutation or gate relaxation required."
+  },
+  "preserved_failures": {
+    "implementation": "Prior fixture-path/type-parameter failures retained; final actual role/lifecycle suite passed with no gate reduction",
+    "independent": "First edge UDS fixture hit macOS long pytest temp path. Retained long-fixture-path log/xml; same test passed using short /tmp basetemp. Production fixed .runtime/maint004 socket path is within platform bound."
+  },
+  "limitations": [
+    "This is permission to run exact controlled source-only install and reviewed canonical control recovery, not evidence those production phases have happened.",
+    "Closed control restoration is not fresh-source, phase, performance or trade certification.",
+    "Paused r7 ordinary14:50 two runs give narrow data/stage-semantics evidence only. No r7 post-resume2+2 yet.",
+    "Old r6 post-resume2+2 cannot substitute for r7. No positive candidate observed; actual proposal→mandatory review dispatch still unproven.",
+    "No automatic night watch; user23–09 quiet preference remains.",
+    "ARCH008 remains pending until reproducible relevant acceptance is independently proven."
+  ],
+  "production_mutations": 0,
+  "real_model_calls": 0,
+  "overall_ARCH008": "PENDING"
+}

@@ -1,0 +1,154 @@
+{
+  "at": "2026-11-17T06:30:24.360065+00:00",
+  "simulator_rules_sha256": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+  "comparison": [
+    {
+      "instrument": "DCE.LH2701",
+      "website_reference": {
+        "tick_size": "5",
+        "multiplier": "16",
+        "margin_long_rate": "0.10",
+        "margin_short_rate": "0.10",
+        "fees": {
+          "open": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0001"
+          },
+          "close_today": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0002"
+          },
+          "close_yesterday": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0001"
+          }
+        }
+      },
+      "installed_simulation_parameters": {
+        "version": 1,
+        "tick_size": {
+          "amount": "5.0",
+          "currency": "CNY",
+          "unit": "CNY/tonne",
+          "scale": 1
+        },
+        "multiplier": {
+          "amount": "16",
+          "unit": "tonne/lot",
+          "scale": 0
+        },
+        "fees": {
+          "open": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00020",
+              "scale": 5
+            }
+          },
+          "close": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00020",
+              "scale": 5
+            }
+          },
+          "close_today": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00020",
+              "scale": 5
+            }
+          }
+        },
+        "margin": {
+          "initial": {
+            "value": "0.15",
+            "scale": 2
+          },
+          "maintenance": {
+            "value": "0.15",
+            "scale": 2
+          }
+        }
+      },
+      "interpretation": "Both are useful analysis facts; actual simulated execution uses installed governed rules. Website estimates must be labeled separately."
+    },
+    {
+      "instrument": "DCE.I2701",
+      "website_reference": {
+        "tick_size": "0.5",
+        "multiplier": "100",
+        "margin_long_rate": "0.08",
+        "margin_short_rate": "0.08",
+        "fees": {
+          "open": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0001"
+          },
+          "close_today": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0001"
+          },
+          "close_yesterday": {
+            "basis": "NOTIONAL_RATE",
+            "value": "0.0001"
+          }
+        }
+      },
+      "installed_simulation_parameters": {
+        "version": 2,
+        "tick_size": {
+          "amount": "0.5",
+          "currency": "CNY",
+          "unit": "CNY/tonne",
+          "scale": 1
+        },
+        "multiplier": {
+          "amount": "100",
+          "unit": "tonne/lot",
+          "scale": 0
+        },
+        "fees": {
+          "open": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00010",
+              "scale": 5
+            }
+          },
+          "close": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00010",
+              "scale": 5
+            }
+          },
+          "close_today": {
+            "basis": "NOTIONAL_RATE",
+            "per_lot": null,
+            "notional_rate": {
+              "value": "0.00010",
+              "scale": 5
+            }
+          }
+        },
+        "margin": {
+          "initial": {
+            "value": "0.15",
+            "scale": 2
+          },
+          "maintenance": {
+            "value": "0.15",
+            "scale": 2
+          }
+        }
+      },
+      "interpretation": "Both are useful analysis facts; actual simulated execution uses installed governed rules. Website estimates must be labeled separately."
+    }
+  ]
+}

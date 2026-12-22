@@ -1,0 +1,857 @@
+{
+  "task": "ARCH-008",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "status": "POSTRESUME_READONLY_EVIDENCE_AND_ISOLATED_CANDIDATE_PENDING_REVIEW",
+  "observed_at": "2026-11-06 22:16:57.106413+08:00",
+  "generation": 16,
+  "state": "ACTIVE",
+  "control": {
+    "paused": false,
+    "stop_fence_present": false
+  },
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-06 15:21:59.574351+08:00",
+      "heartbeat_at": "2026-11-06 22:16:56.067928+08:00",
+      "last_quote_at": "2026-11-06 22:16:56.003825+08:00"
+    }
+  ],
+  "all_four_jobs_present": true,
+  "actual_pids": [
+    41197,
+    41398,
+    41401,
+    41404
+  ],
+  "config_prefix": "273b20d",
+  "bundle_prefix": "8e0c6a7",
+  "scope": "AG2612/1lot/risk1000/DAY_NIGHT/Dec1/simulationonly unchanged",
+  "economics_unchanged_since_night_baseline": true,
+  "counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0,
+    "arch_learning_freeze": 0,
+    "arch_learning_result": 0
+  },
+  "historical_unknown_exact_unchanged": true,
+  "postresume_counts": {
+    "runs": 13,
+    "all_runs_deferred": true,
+    "completed_calls": 27,
+    "failed_calls": 4,
+    "roles": {
+      "main_select": 9,
+      "market_regime": 9,
+      "main_synthesize": 9
+    },
+    "min_completed_tokens": 13542,
+    "max_completed_tokens": 15798,
+    "budget_warnings": 0,
+    "all_completed_empty_environment_matched": true
+  },
+  "runs": [
+    {
+      "run_id": "29ebce6b-536b-55b7-981d-5312d6b17805",
+      "created_at": "2026-11-06 22:11:31.380575+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13658,
+            "totalTokens": 14091,
+            "outputTokens": 433,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:11:32.195553+00:00",
+          "finished_at": "2026-11-06T14:11:51.427998+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13211,
+            "totalTokens": 13555,
+            "outputTokens": 344,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:11:51.772008+00:00",
+          "finished_at": "2026-11-06T14:12:10.813916+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 14764,
+            "totalTokens": 15373,
+            "outputTokens": 609,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:12:11.171140+00:00",
+          "finished_at": "2026-11-06T14:12:33.583112+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "ef0ef21a-bc1f-59c0-954b-d53181da25a9",
+      "created_at": "2026-11-06 22:10:04.566420+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13951,
+            "totalTokens": 14380,
+            "outputTokens": 429,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:10:05.325923+00:00",
+          "finished_at": "2026-11-06T14:10:21.849219+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13502,
+            "totalTokens": 13886,
+            "outputTokens": 384,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:10:22.488357+00:00",
+          "finished_at": "2026-11-06T14:10:53.283847+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 15095,
+            "totalTokens": 15777,
+            "outputTokens": 682,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T14:10:54.006761+00:00",
+          "finished_at": "2026-11-06T14:11:24.061198+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "619b6e9d-4aba-5c6a-8e19-9c3a01ad962d",
+      "created_at": "2026-11-06 22:01:10.258278+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": null,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "DEFERRED",
+          "usage": null,
+          "failure_code": "TransportClosedError",
+          "deadline_exceeded": true,
+          "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+          "started_at": "2026-11-06T14:01:10.966674+00:00",
+          "finished_at": "2026-11-06T14:02:11.136676+00:00",
+          "empty_environment": null,
+          "warnings": null
+        }
+      ]
+    },
+    {
+      "run_id": "3b542255-362c-568b-978d-a4550ef3cc87",
+      "created_at": "2026-11-06 22:00:03.634487+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": null,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "DEFERRED",
+          "usage": null,
+          "failure_code": "TransportClosedError",
+          "deadline_exceeded": true,
+          "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+          "started_at": "2026-11-06T14:00:04.134292+00:00",
+          "finished_at": "2026-11-06T14:01:04.221675+00:00",
+          "empty_environment": null,
+          "warnings": null
+        }
+      ]
+    },
+    {
+      "run_id": "d9c6a157-cf8d-55ec-ae07-ede18054539b",
+      "created_at": "2026-11-06 21:51:01.167064+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13645,
+            "totalTokens": 14107,
+            "outputTokens": 462,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:51:01.902984+00:00",
+          "finished_at": "2026-11-06T13:51:19.043053+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13192,
+            "totalTokens": 13546,
+            "outputTokens": 354,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:51:19.365350+00:00",
+          "finished_at": "2026-11-06T13:51:36.544243+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 14753,
+            "totalTokens": 15427,
+            "outputTokens": 674,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:51:36.886442+00:00",
+          "finished_at": "2026-11-06T13:51:55.912437+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "7d1d53c4-215f-5ffe-83ef-2a148fc86f26",
+      "created_at": "2026-11-06 21:50:06.077693+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13964,
+            "totalTokens": 14571,
+            "outputTokens": 607,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 42
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:50:06.608834+00:00",
+          "finished_at": "2026-11-06T13:50:25.047087+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13511,
+            "totalTokens": 13851,
+            "outputTokens": 340,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:50:25.385172+00:00",
+          "finished_at": "2026-11-06T13:50:39.394229+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 15070,
+            "totalTokens": 15565,
+            "outputTokens": 495,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:50:39.729294+00:00",
+          "finished_at": "2026-11-06T13:50:53.944972+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "685668c6-2f69-5bc0-b7a4-59c25018d728",
+      "created_at": "2026-11-06 21:41:04.701756+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13640,
+            "totalTokens": 14196,
+            "outputTokens": 556,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:41:05.331416+00:00",
+          "finished_at": "2026-11-06T13:41:23.630330+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13185,
+            "totalTokens": 13542,
+            "outputTokens": 357,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:41:23.953634+00:00",
+          "finished_at": "2026-11-06T13:41:42.494171+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 14761,
+            "totalTokens": 15393,
+            "outputTokens": 632,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:41:42.831518+00:00",
+          "finished_at": "2026-11-06T13:42:00.660006+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "b03a5e0f-d528-5966-a0f7-a6979550c94a",
+      "created_at": "2026-11-06 21:40:04.926775+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13970,
+            "totalTokens": 14511,
+            "outputTokens": 541,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:40:05.488606+00:00",
+          "finished_at": "2026-11-06T13:40:22.280628+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13521,
+            "totalTokens": 13865,
+            "outputTokens": 344,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:40:22.630089+00:00",
+          "finished_at": "2026-11-06T13:40:38.534285+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 15076,
+            "totalTokens": 15751,
+            "outputTokens": 675,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:40:38.881293+00:00",
+          "finished_at": "2026-11-06T13:40:57.481554+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "afa4d092-9130-5688-b73b-5bbeb3376b85",
+      "created_at": "2026-11-06 21:31:11.955348+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": null,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "DEFERRED",
+          "usage": null,
+          "failure_code": "TransportClosedError",
+          "deadline_exceeded": true,
+          "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+          "started_at": "2026-11-06T13:31:12.626192+00:00",
+          "finished_at": "2026-11-06T13:32:12.795813+00:00",
+          "empty_environment": null,
+          "warnings": null
+        }
+      ]
+    },
+    {
+      "run_id": "f0b36226-e30a-50a3-a805-9d3baa8d0da3",
+      "created_at": "2026-11-06 21:30:05.253150+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": null,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "DEFERRED",
+          "usage": null,
+          "failure_code": "TransportClosedError",
+          "deadline_exceeded": true,
+          "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+          "started_at": "2026-11-06T13:30:05.828800+00:00",
+          "finished_at": "2026-11-06T13:31:06.004597+00:00",
+          "empty_environment": null,
+          "warnings": null
+        }
+      ]
+    },
+    {
+      "run_id": "dcc43ba6-8e14-5a8d-b5ca-80b215cb991d",
+      "created_at": "2026-11-06 21:21:13.926456+08:00",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13686,
+            "totalTokens": 14242,
+            "outputTokens": 556,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:21:14.574496+00:00",
+          "finished_at": "2026-11-06T13:21:31.078598+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13239,
+            "totalTokens": 13653,
+            "outputTokens": 414,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:21:31.432708+00:00",
+          "finished_at": "2026-11-06T13:21:50.493534+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 14870,
+            "totalTokens": 15527,
+            "outputTokens": 657,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:21:50.811735+00:00",
+          "finished_at": "2026-11-06T13:22:12.962556+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "027f598a-39af-5a54-8ea7-7849d41c94c4",
+      "created_at": "2026-11-06 21:20:04.823192+08:00",
+      "origin": "MARKET",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13974,
+            "totalTokens": 14549,
+            "outputTokens": 575,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:20:05.415826+00:00",
+          "finished_at": "2026-11-06T13:20:27.512095+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13521,
+            "totalTokens": 13913,
+            "outputTokens": 392,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:20:27.848540+00:00",
+          "finished_at": "2026-11-06T13:20:46.528646+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 15125,
+            "totalTokens": 15798,
+            "outputTokens": 673,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:20:46.878344+00:00",
+          "finished_at": "2026-11-06T13:21:06.638596+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "run_id": "da0ee37e-d4eb-58bc-b77a-5d1ddd27921e",
+      "created_at": "2026-11-06 21:14:54.979317+08:00",
+      "origin": "ACCOUNT",
+      "status": "DEFERRED",
+      "candidate_ready": false,
+      "research_decision": "DEFER",
+      "internal_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "blockers": true,
+      "traces": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13903,
+            "totalTokens": 14480,
+            "outputTokens": 577,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:14:55.581707+00:00",
+          "finished_at": "2026-11-06T13:15:16.128296+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 13454,
+            "totalTokens": 13790,
+            "outputTokens": 336,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:15:16.504687+00:00",
+          "finished_at": "2026-11-06T13:15:35.027880+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "usage": {
+            "inputTokens": 15008,
+            "totalTokens": 15476,
+            "outputTokens": 468,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "failure_code": null,
+          "deadline_exceeded": null,
+          "timeout_classification": null,
+          "started_at": "2026-11-06T13:15:35.377805+00:00",
+          "finished_at": "2026-11-06T13:15:54.128633+00:00",
+          "empty_environment": "MATCHED_BEFORE_THREAD_START",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "provider_diagnosis": {
+    "actual": "Four MainSelect TransportClosedError with no completed receipt; each elapsed60.09\u201360.18s, deadline_exceededtrue. Later22:10/22:11 bothchainscompleted naturally.",
+    "classification": "ELAPSED_DEADLINE_INFERENCE",
+    "underlying_root_cause": "NOT_OBSERVED",
+    "not_proven": [
+      "watchdog actually fired vs earlier transportclosure",
+      "startup/initialize/environment/thread_start/turn_start/notification-wait stage",
+      "providerqueue/latency/outage/backendfailure"
+    ],
+    "passive_limits": "Persisted trace omits exception text/SDKstage/stderr; SDK captures stderr only in in-memory deque and TransportClosedError text, then invoke records only classname. launchd service logs lastupdated before22failurewindow. Cannot reconstruct loststage by retrying oldwindow.",
+    "source_refs": [
+      "src/futures_agent_os/adapters/codex_app_server.py:118",
+      "src/futures_agent_os/agent_orchestration/arch_experts.py:500",
+      ".venv/lib/python3.14/site-packages/openai_codex/client.py:823"
+    ]
+  },
+  "observer": {
+    "state": "RUNNING",
+    "count": 62,
+    "errors": 0,
+    "at": "2026-11-06 14:17:42.775052+00:00",
+    "stop_at": "2026-11-07 02:40:00+08:00",
+    "archive_actual_at": "2026-11-06T14:11:16.375770+00:00",
+    "archive_target_count": 54,
+    "archive_preserved_count": 54,
+    "archive_unmatched": 0,
+    "full_stream_preserved": false,
+    "future_exit_sequential_preservation": "PENDING_NOT_CLAIMED_COMPLETE"
+  },
+  "bottlenecks": [
+    {
+      "kind": "ACTUAL_SCIENTIFIC_INSUFFICIENCY",
+      "facts": "Retrospective stopped-treatment ACCEPT is nontradable/noqualification and not current edge; actualRegime DEFER blocks downstreamResearch, candidate_readyfalse. No completeprotectedStrategyCandidate or fullphase invoked.",
+      "auto_relaxation": false
+    },
+    {
+      "kind": "STALE_ROLE_PROMPT_BOUNDARY",
+      "source": "src/futures_agent_os/agent_orchestration/arch_experts.py:68",
+      "facts": "MainSelect still says No candidate may reach an owner in this release; actual21:51 output repeatsit despiteinstalledfullphase+canonicalowner path. Contradictory guidance, not proof that correctedpromptwouldfindopportunity."
+    },
+    {
+      "kind": "MISSING_EXPERIMENT_MEASUREMENTS_PROJECTION",
+      "source": "src/futures_agent_os/agent_orchestration/research_proposals.py:296",
+      "facts": "Sqlprojection already stripsDBpayload toverdict/binding/scope. Actualmodelinput hasnomeasurements andoutputs reportmissingfoldcounts/control/stress; DBcontains exact3fold15OOSsignalsplusnegativefullwindowandpositivestoppedcomparisons. Modelviewcannotrestorefieldsneverprojected."
+    },
+    {
+      "kind": "NOT_LICENSING_OR_MISSING_REAL_D1",
+      "facts": "ActualREADY40D1/ohlcv/volume/OI exact86400s/SIMULATION_DECISION decisioneligibletrue; candidate_research_gaps exactbinding[]; do notasknewgrant ormanufacture currentedge."
+    }
+  ],
+  "isolated_candidate": {
+    "path": ".runtime/arch008-research-inputs/repair22-candidate",
+    "status": "TESTED_NOT_INSTALLED_AWAIT_INDEPENDENT_SOURCE_REVIEW",
+    "scope": "Onlyroleboundaryguidance andcompleteboundedimmutablemeasurementprojection; no scientific/owner/risk/route/limitrelaxation",
+    "diff": ".runtime/arch008-research-inputs/repair22-candidate/candidate.diff",
+    "tests": "80passed/2existingprivatefixtureSKIP",
+    "new_tests": 6,
+    "format_lint": "PASS",
+    "changed_sources": [
+      "arch_experts.py",
+      "research_proposals.py"
+    ],
+    "installed_source_hashes_untouched": true,
+    "identity_comparison": ".runtime/arch008-research-inputs/repair22-candidate/identity-comparison.json",
+    "changed_identity": "MainSelectpromptshaonly;8otherexpert+5full/nativeunchangedd6725fb",
+    "evidence_guard": "32KiBserializationbytes,NOT32kLLMtokens. Exactfullmetricviewunderbound; overflowexplicitINCOMPLETE/no partialnumbers/failclosedonlynewmarker.",
+    "future_gate": "Independentreview beforeinstalledsrcchange;newpromptqualification andrealnewlargeSynthtechnicalheadroomrequired; existingnativewindowUNKNOWN/PUBLISHEDnotreset.",
+    "portable_synthetic_tests": "6passed",
+    "preparation_ref": "evidence/arch-008/2026-11-06/research-inputs/repair22-candidate-preparation.json"
+  },
+  "private_refs": [
+    ".runtime/arch008-research-inputs/night-20261106/postresume-22-final-readback.json",
+    ".runtime/arch008-research-inputs/night-20261106/postresume-22-final-natural.json",
+    ".runtime/arch008-research-inputs/repair22-candidate/fixtures/actual-night-source.json"
+  ],
+  "one_shot_automation": "arch-008 deleted; nofutureperiodicplan; existingboundedobserverindependent",
+  "executor_provider_calls": 0,
+  "executor_production_mutations": 0,
+  "forced_triggers_or_fault_drills": 0,
+  "overall_arch008_acceptance": "PENDING"
+}

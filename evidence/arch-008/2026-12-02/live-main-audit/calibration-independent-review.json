@@ -1,0 +1,75 @@
+{
+  "task": "ARCH-008 isolated215s budget calibration independent design and code review",
+  "status": "ACCEPT",
+  "scope": "ISOLATED_CANDIDATE_ONLY_NOT_DEPLOYED_NO_RELEASE_REVIEW_OR_APPROVAL",
+  "reviewed_at": "2026-12-02T07:47:47.120008+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "freeze_sha256": "58abe389e28e8b9f4b3b580b481350d7c4fb4b15d95e8069c8edd5f678af2c69",
+    "patch_sha256": "ce53f3a2350c38bdef19c82634f06274fee3be1e4d646eb9a2d1e691162be3b5",
+    "files": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+        "staged_sha256": "4508610d8069f40a8130407a04131c31e821e616be235ebd30e610fcabc9f975",
+        "baseline_sha256": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f"
+      },
+      "src/futures_agent_os/agent_orchestration/arch_full_phase.py": {
+        "staged_sha256": "45dbae135dbe1537fdf5393eb461511f231b3bb804abf1657fcc92aaa739a935",
+        "baseline_sha256": "0305e3bc4a9adb1497599310efc875557fd766f0c66962877fc15d020987510d"
+      },
+      "tests/contract/test_arch008_budget_calibration.py": {
+        "staged_sha256": "6a61175f80b9273b6427aab00574d55f3a34372c6155d6e0c3430aadb401696d",
+        "baseline_sha256": null
+      },
+      "tests/integration/test_arch008_budget_calibration_postgresql.py": {
+        "staged_sha256": "4ad039c52fbab35e63aec3db215fa30156d9cbc08c20350ea00bedd158e2c700",
+        "baseline_sha256": null
+      }
+    },
+    "end_to_end_headroom_sha256": "b992ed3d5d5fa6367b31f49b9f0a42581e129caeded72d4d0a1a4c349268c7d5",
+    "counterfactual_basis_sha256": "6365e97b1631145753c6d751600c26bcde331b1f49ee1d8ffa6962c83707e3cb",
+    "root_full_log_sha256": "667ec5947329a789cfa3ceca6d8e29151d21bbd1e8e896fc6182cd2b3526028e",
+    "root_targeted_log_sha256": "a0e18409d393b6f0b5acbb5fd2dc304fc8289064f3cc2d1d63d84721130079ea"
+  },
+  "findings": [],
+  "independent_tests": {
+    "contracts": "96 passed in7.96s",
+    "contract_command": "PYTHONPATH=\"$PWD/.runtime/main-budget-calibration-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_budget_calibration.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_review_budget.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_strategy_budget.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_stage_timing.py .runtime/main-budget-calibration-20261202/staged/tests/contract/test_arch008_cap_discovery.py",
+    "postgresql": "9 newmode cases passed in4.42s; preexisting unchanged PG paths reviewed using prior independent evidence plus worker26 suite",
+    "postgresql_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_shadow_budget_calibration_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-budget-calibration-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-budget-calibration-20261202/staged/tests/integration/test_arch008_budget_calibration_postgresql.py",
+    "disposable_database": "fao_arch007_shadow_budget_calibration_20261202",
+    "database_explicitly_released": true,
+    "static": "Fourfrozenfiles/patch match; two live source preimages unchanged; AST prompt/schema/provider invocation/profile/qualification/journal/source_deadline/finalvalidation unchanged; fullphase change limited to recognizing samecap for newmode",
+    "headroom": "Independent Decimal6cases/5endpoints recomputed;165minserialmargin10.615956s,155min0.615956s;215fullgraph leaves79.085..82.890ssource; actual6selectorfinish48.314..69.610s so120specialistwindow doesnotshorten165endpoint inthese cases"
+  },
+  "additional_evidence_attribution": {
+    "worker": "96contracts+26PG+Mypy2/Ruff4 recorded frozen; initialfixture errors honestly retained and corrected without runtime weakening",
+    "root": "Complete isolated source clone2352passed,2existing skipped42.37s; independent targeted27passed4.06s; logs read, not claimed as reviewer reruns"
+  },
+  "design_verdict": [
+    "New explicitBOUNDED_215_WITH_SYNTHESIS_RESERVE only:215wall/210dispatch/120specialists/45minimum synthesisreserve; default120/115/65/0 and old170/165/90/45 identities preserved",
+    "Mode does not activate itself; current product executionpolicy unchanged; no model/profile/prompt/token caps/qualification/dependency/requiredrole changes",
+    "Shared helper recognizes old170 and new215 in FullPhase so newmode cannot accidentally take legacy uncapped-source path",
+    "Expert absolute bound remains min(graphwall, snapshot+300,phaseend); older source/shortphase narrows effective budget and presynth=effective−50, not unconditional165",
+    "FullPhase receives actual entrynow from unchangedInternalOwner; journal/provider bound remains min150,remaininglease,source+300,phaseend with existing2s dispatchmargin",
+    "Canonical plan expires min(model expiry,source+300,phaseend) before critic/portfolio/risk/Main review; lease bounds writing/dispatch but does not rehash adopted plan; replay deterministic with no source renewal",
+    "Same600s workflow lease assignment, pinned producer claim, fresh qualifications, checkpoint fencing and canonical ownerJIT remain; expiredplan/workflow/control/producer/market/risk/order/protection checks unchanged",
+    "Nearexpiredsnapshot,shortphase,12slease,expiredlease,latefinalvalidation,canonicalhash/reviewexpiry/replay all failclosed or retain exact caps asappropriate"
+  ],
+  "alternatives_comparison": [
+    "205/200 with155presynth fits synthetic6cases but minimum0.615956s before validation/checkpoint/host costs;215 gives10.615956s syntheticreview margin while sharing original300s validity, useful privatecalibration notoptimality proof",
+    "Keeping170 plus measured3.021s planning saving or partial critic/portfolio parallel still fits0/6; changing reviewdependencies would alter reviewinput/qualification semantics and is excluded",
+    "Retaining current exactselector120profile already limits newmode selector growth to about1s versus old119 dispatch; a future150profile could use more, so currentbundle evidence doesnotgeneralize automatically",
+    "Extending sourceTTL/lease/planvalidity or weakening requiredroles/ownerJIT is unnecessary for this candidate and unsupported"
+  ],
+  "material_limits": [
+    "All6 actualStrategy outputs wereNO_TRADE; zero observed positive candidate downstreamreview/owner/order chain inthis evidence",
+    "Review36.624044s and fullphase26.904518s are single syntheticqualification timings, not live latency guarantees; host/registry/checkpoint/owner/entryresidence consume remaining79..83s; modelplan mayexpire earlier",
+    "45s synthesisreserve is minimum reserved headroom, not hard percall ceiling; actual qualifiedprofile timeout and remaining deadline still bound calls",
+    "Configured graphwall is failclosed acceptance deadline, not OS preemption: synchronous qualification/cleanup can finish later and produceDEFER. Expertgraph doesnotrefresh/readlease before everyproviderdispatch; stale/expired writers are rejected by journal and laterFullPhase/owner checks",
+    "No production DB/provider/socket/process actions or live source/config writes; only disposable test DB and sanitized evidence written",
+    "No release requested, no manifestready/activation/restart or live efficacy claim"
+  ]
+}

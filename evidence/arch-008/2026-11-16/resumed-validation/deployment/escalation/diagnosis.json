@@ -1,0 +1,36 @@
+{
+  "task": "ARCH-008 controlled installation incident",
+  "date": "2026-11-16",
+  "implementation_assignment": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "usage_metadata": "NOT_EXPOSED",
+  "head": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "policy_rule": 7,
+  "trigger": "After the role correction, real isolated PostgreSQL role tests and independent review, the same deployment acceptance failed a second time in the field. The earlier suite did not run the complete state machine through launchd transitions.",
+  "field_failure": "The predecessor retained only RuntimeError at 03:47:40.332124Z and lost the exception code on exit. The stop fence had committed 28.5ms earlier. The pilot was later observed unloaded, old PID absent and all product files unchanged. The old PID timeout required 10 seconds. All five economic fingerprints match before and after. The strongest supported cause is immediate SERVICE_NOT_UNLOADED after bootout. No original launchctl print response or exception code was recorded, so exact historical attribution remains inferred.",
+  "reproduction": "Frozen predecessor, complete preflight -> domain pause -> request_stop -> bootout (rc=0) -> print terminating (loaded) -> SERVICE_NOT_UNLOADED, followed by print rc=113 (unloaded). All database phases use real separately migrated PostgreSQL; launchd, filesystem target and economic activity are fixtures. Rehearsal never controls an actual service.",
+  "prior_review_omission": "Earlier SQL role and fence tests excluded stop/start process control and installed validation. They did not test delayed launchd convergence.",
+  "economic_evidence": "readonly-economics.json",
+  "implementation_boundaries": "No production SQL write, service action, model call, product file edit or grant by the preparer. Fence continuation, installation, startup and separate afternoon resume are ROOT-owned.",
+  "rehearsal_discovery": "First complete rehearsal reproduced the predecessor failure then stopped at installed validation because the test tree omitted scripts/probe_mvp_r_002_capability.py. 112 passed, 8 failed in that nested suite; outer 1 failed, 6 passed. Fixed the temporary checkout by copying public scripts. Preserved initial-run.log.",
+  "independent_reviewer": "/root/resume_independent_review",
+  "implementation_verification": {
+    "outer_sql_cases_passed": 7,
+    "nested_installed_tests_passed": 120,
+    "nested_warnings": [
+      "PytestAssertRewriteWarning: anyio imported before pytest plugin rewrite"
+    ],
+    "import_origin": "both installed modules read from rehearsal checkout src",
+    "failure_evidence": "initial-run.log",
+    "final_evidence": [
+      "validation.log",
+      "validation.xml",
+      "rehearsal-original-phases.jsonl",
+      "rehearsal-recovery-phases.jsonl",
+      "rehearsal-nested-tests.log"
+    ],
+    "cleanup": "script drops each owned temporary database on EXIT; catalog match empty after last implementer run",
+    "command": "sh evidence/arch-008/2026-11-16/resumed-validation/deployment/escalation/check.sh -v"
+  }
+}

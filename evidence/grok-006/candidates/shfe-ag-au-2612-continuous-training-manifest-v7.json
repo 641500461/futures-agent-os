@@ -1,0 +1,41 @@
+{
+  "task_id": "GROK-006",
+  "artifact_kind": "REVIEW_ONLY_CONTINUOUS_LOCAL_SIMULATION_TRAINING_RULE_MANIFEST",
+  "candidate_file": "shfe-ag-au-2612-continuous-training-v7.json",
+  "candidate_file_sha256_prefix_8": "94401cfc",
+  "installed_v6_sha256_prefix_8": "9d15fa25",
+  "release_version": 7,
+  "activation_status": "ACTIVATED 2026-10-12 09:27 CST; independent review ACCEPT; production installed exact reviewed bytes",
+  "supersedes_unpublished_draft": "shfe-ag-au-2612-2026-10-12-open-overlay-and-13-close-v7.json",
+  "purpose": "Research and local simulation training only; no real order routing or funds.",
+  "continuous_open_authorization": {
+    "grant_id": "local-simulation-ag2612-one-lot-continuous-v1",
+    "actual_contract": "SHFE.AG2612",
+    "acquired_at_utc": "2026-10-09T20:30:02Z",
+    "source_ref": "operator-simulation:user-authorized-continuous-ag-training-2026-10-10",
+    "maximum_per_proposal_lots": "1",
+    "maximum_concurrent_lots": "1",
+    "termination": "No artificial trading-day or expiration field. The existing operator pause immediately blocks new OPEN and cancels pending OPEN on the next qualified Q4; resume restores this authorization. A future separately reviewed release can retire the grant while retaining its immutable history.",
+    "scope": "Only supplements OPEN for AG2612 when the underlying dated economic rule is CLOSE-only. AU2612 has no grant. It does not change prices, margin, fees, tick, actual daily price limits, delivery cutoff, last trading date or deterministic owner/risk/account gates."
+  },
+  "retained_authority": {
+    "v6": "All six v6 economic and all three v6 daily-limit policy JSON objects are retained exactly, including the October 12 AG CLOSE-only economic version 7.",
+    "october_12_ag_economic_sha256_prefix_8": "1ac38f08",
+    "october_12_au_economic_sha256_prefix_8": "ec50d77e",
+    "october_12_policy_sha256_prefix_8": "afbb1d38",
+    "daily_limit_fact": "The existing first qualified October 12 Q4 fact remains bound to its original economic and policy digests and old derived rule ID. A later grant-bearing Q4 snapshot has a distinct derived rule identity and snapshot hash."
+  },
+  "future_close_protection": {
+    "period": "2026-10-13 through 2026-12-15",
+    "ag_and_au_economics": "One non-overlapping version 8 CLOSE-only interval for each exact contract carries v6 numerical values as expressly non-official local simulation training assumptions; it is not a statement of current exchange terms.",
+    "daily_limit_source": "One version 4 source policy permits daily exact-contract Tq quote bounds throughout the interval. No numeric bounds for a future day are stored; each actual trading day still needs its own fresh qualified Q4 anchor.",
+    "calendar": "The existing weekday-based local simulation calendar rolls explicit sessions for the next 30 days; it is a local simulation assumption, not an exchange holiday feed.",
+    "delivery_cutoff": "The existing conservative December 1 new-open/close-only cutoff and December 15 last trading date continue to bind the derived rule and owner: OPEN remains false on and after the cutoff even though the continuous grant is retained. Later policy/economic changes require a reviewed release."
+  },
+  "quantity_interpretation": "The configured max_daily_open_quantity=1 is checked per proposed order, not as a cumulative daily fill count. Simultaneous one-lot and account/risk gates are separate.",
+  "activation_gates": [
+    "Independent GPT-6 Sol/high or xhigh review and passing contract, isolated PostgreSQL and make check results.",
+    "At a qualified fresh-Q4 window, root checks production account/service/durable authority before controlled rule-file replacement and safe restart. This candidate producer does not deploy.",
+    "A real Bot may choose NO_TRADE or have OPEN rejected by any owner gate. No production trade, fill, close, review, experiment or GROK-006 completion is claimed."
+  ]
+}

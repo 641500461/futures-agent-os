@@ -1,0 +1,35 @@
+{
+  "schema_version": "arch008-bar-source-use-evidence/2",
+  "recorded_at": "2026-11-04T16:01:58.343284+00:00",
+  "scope": "APPENDED_BACKTEST_USE_FOR_ALREADY_AUTHORIZED_RESEARCH_HYPOTHESIS_VALIDATION",
+  "prior_evidence_ref": "evidence/arch-008/2026-11-04/research-inputs/bar-source-use-evidence.json",
+  "prior_grant_private_ref": ".runtime/arch008-research-bars/source-use-grant.json",
+  "prior_grant_identity_prefix7": "a398c1c",
+  "operator_basis": {
+    "current_chat_user_statement_ref": "current-chat:user-factual-account-rights-response-2026-11-04",
+    "current_chat_task_ref": "user-authorized-ARCH008-research-data-hypothesis-gaps-then-trade-review",
+    "same_account_verified": true,
+    "interpretation": "Explicit BACKTEST use is recorded for the existing hypothesis-validation research task and confirmed account uses. No source identity, instrument, quantity/risk or execution authority is expanded."
+  },
+  "added_use": "BACKTEST",
+  "allowed_uses": [
+    "RESEARCH",
+    "LOCAL_RAW_RETENTION",
+    "SIMULATION_DECISION",
+    "BACKTEST"
+  ],
+  "instrument": "SHFE.AG2612",
+  "source_ref": "tqsdk:kline:v1",
+  "environment": "LOCAL_ONLY",
+  "source_expiry_application_bound": "2026-12-01T00:00:00+08:00",
+  "vendor_contract_status": "NOT_VERIFIED",
+  "actual_api_access_refs": [
+    "evidence/arch-008/2026-11-04/research-inputs/minute-capability-verification.json",
+    "evidence/arch-008/2026-11-04/research-inputs/daily-semantic-verification.json"
+  ],
+  "original_grant_and_artifacts_unchanged": true,
+  "retrospective_research_not_historical_decision_availability": true,
+  "SIMULATION_EXECUTION_granted": false,
+  "redistribution_allowed": false,
+  "retention_hours": 168
+}

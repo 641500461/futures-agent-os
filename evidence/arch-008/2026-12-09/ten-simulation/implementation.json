@@ -1,0 +1,38 @@
+{
+  "task": "ARCH-008",
+  "status": "TEN_SIMULATION_SOURCE_AND_MARKET_INPUTS_READY",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "actual_model": "gpt-6.2-sol",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "delegated_model": "GPT-6.1 Sol / medium",
+  "source_sha256": {
+    "scripts/prepare_simulation_universe.py": "7d1a0068953e0a920408a92f9069e3864add143fb2455bffea558fb883a4cabe",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "0c328b0df563231e5f1e6db5e5af500bb0df05b88ef787a397740584467742ef",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "bd776b26b31011a4986e559059d0be5d1f28a990ff4e4fdb940ac78bc456bae4",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "c62c9f9146a369b27fb3892eb7867ccfd6d06a106b1b8af60f9b3da7999e1b16",
+    "src/futures_agent_os/channel_gateway/main_on_demand.py": "26a550e94016f5f8e7f8dc98040651af7d5bd397157cb32c245141cc6df3de2c",
+    "tests/contract/test_ten_simulation_strategy.py": "912122dd53c9d3d5339d2bfd4e5eebec698710bb6dda4c1c6891ad150f8ff50b",
+    "tests/integration/test_ten_simulation_full_phase_postgresql.py": "302c314806af8c4a184f9164a1b9b8982b05b52edf204daf48bb144d91eb915c"
+  },
+  "coverage": {
+    "expanded_strategy_candidate_review_exact_eight_fixture_markets": "PASS",
+    "full_plan_review_exact_representatives": [
+      "CZCE.CF701",
+      "DCE.PP2701",
+      "SHFE.FU2701"
+    ],
+    "raw_quote_provider_operator_egress": "DERIVED_ONLY_FOR_ADDITIONS",
+    "actual_catalog_and_q4_ram_acceptance": 10,
+    "new_live_orders": 0,
+    "historical_strategy_replay": 0
+  },
+  "tests": {
+    "full_regression": "2460 passed, 2 skipped",
+    "final_source_regression": "2469 passed, 2 skipped (unit, contract, property)",
+    "latest_source_contract": "11 passed",
+    "postgresql_full_phase": "3 passed",
+    "ruff": "PASS",
+    "mypy": "PASS"
+  },
+  "expected_config_version": "3ef8756486656c355ad5a427c56eb58ba9a18a8a6a056f09dac06c0e1a671661"
+}

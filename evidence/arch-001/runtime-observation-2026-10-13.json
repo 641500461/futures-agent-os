@@ -1,0 +1,139 @@
+{
+  "schema_version": "arch-001-runtime-observation-v1",
+  "observed_at_utc": "2026-10-12T17:44:53.386859+00:00",
+  "service_command": ".venv/bin/futures-agent-os operator service status",
+  "database_identity": "fao_grok_simulation local unix socket",
+  "service_status": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": null,
+    "result": {
+      "bound_to_this_database": true,
+      "database_service": {
+        "heartbeat_at": "2026-10-12T17:44:46.151409+00:00",
+        "heartbeat_stale": false,
+        "last_quote_at": "2026-10-12T17:44:46.069325+00:00",
+        "last_snapshot_id": "00000000-0000-77dc-9c2f-1fd46c5ae32f",
+        "status": "RUNNING"
+      },
+      "execution_authority": false,
+      "facts": {
+        "heartbeat_at": "2026-10-12T17:44:46.151409Z",
+        "last_quote_at": "2026-10-12T17:44:46.069325Z",
+        "open_lots": 0,
+        "paused": true,
+        "service_status": "RUNNING",
+        "stop_acknowledged": false,
+        "stop_requested": false,
+        "working_orders": 0
+      },
+      "launchd": {
+        "label": "com.qiu.futures-agent-os.simulation",
+        "loaded": true,
+        "pid": 85887,
+        "running": true
+      }
+    },
+    "status": "OK"
+  },
+  "codex_account_metadata": {
+    "account_type": "chatgpt",
+    "requires_openai_auth": true,
+    "identity_fields_omitted": true
+  },
+  "codex_model_catalog": [
+    {
+      "id": "gpt-5.6-sol",
+      "model": "gpt-5.6-sol",
+      "is_default": true,
+      "reasoning_efforts": [
+        {
+          "description": "Fast responses with lighter reasoning",
+          "reasoningEffort": "low"
+        },
+        {
+          "description": "Balances speed and reasoning depth for everyday tasks",
+          "reasoningEffort": "medium"
+        },
+        {
+          "description": "Greater reasoning depth for complex problems",
+          "reasoningEffort": "high"
+        },
+        {
+          "description": "Extra high reasoning depth for complex problems",
+          "reasoningEffort": "xhigh"
+        },
+        {
+          "description": "Maximum reasoning depth for the hardest problems",
+          "reasoningEffort": "max"
+        },
+        {
+          "description": "Maximum reasoning with automatic task delegation",
+          "reasoningEffort": "ultra"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "model": "gpt-5.6-terra",
+      "is_default": false,
+      "reasoning_efforts": [
+        {
+          "description": "Fast responses with lighter reasoning",
+          "reasoningEffort": "low"
+        },
+        {
+          "description": "Balances speed and reasoning depth for everyday tasks",
+          "reasoningEffort": "medium"
+        },
+        {
+          "description": "Greater reasoning depth for complex problems",
+          "reasoningEffort": "high"
+        },
+        {
+          "description": "Extra high reasoning depth for complex problems",
+          "reasoningEffort": "xhigh"
+        },
+        {
+          "description": "Maximum reasoning depth for the hardest problems",
+          "reasoningEffort": "max"
+        },
+        {
+          "description": "Maximum reasoning with automatic task delegation",
+          "reasoningEffort": "ultra"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "model": "gpt-5.6-luna",
+      "is_default": false,
+      "reasoning_efforts": [
+        {
+          "description": "Fast responses with lighter reasoning",
+          "reasoningEffort": "low"
+        },
+        {
+          "description": "Balances speed and reasoning depth for everyday tasks",
+          "reasoningEffort": "medium"
+        },
+        {
+          "description": "Greater reasoning depth for complex problems",
+          "reasoningEffort": "high"
+        },
+        {
+          "description": "Extra high reasoning depth for complex problems",
+          "reasoningEffort": "xhigh"
+        },
+        {
+          "description": "Maximum reasoning depth for the hardest problems",
+          "reasoningEffort": "max"
+        }
+      ]
+    }
+  ],
+  "catalog_is_not_inference_or_activation_proof": true,
+  "read_only": true,
+  "secret_values_recorded": false,
+  "runtime_mutation": false
+}

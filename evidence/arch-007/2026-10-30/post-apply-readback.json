@@ -1,0 +1,65 @@
+{
+  "migration": "0033_arch_007_producer",
+  "account": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225"
+  },
+  "producer": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "producer_id": "internal-main",
+    "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+    "generation": 1,
+    "state": "PAUSED_NEW_OPEN",
+    "evidence_ref": "evidence:arch007-20261030",
+    "updated_at": "2026-10-30 12:28:40.972981+08:00"
+  },
+  "legacy_transfer_count": 1499,
+  "work_status": [
+    {
+      "kind": "RESEARCH_CONTEXT",
+      "status": "FAILED",
+      "count": 6
+    },
+    {
+      "kind": "DAILY_REPORT",
+      "status": "COMPLETED",
+      "count": 8
+    },
+    {
+      "kind": "DAILY_REPORT",
+      "status": "PENDING",
+      "count": 8
+    },
+    {
+      "kind": "RESEARCH_CONTEXT",
+      "status": "EXPIRED",
+      "count": 2179
+    },
+    {
+      "kind": "TRADE_REVIEW",
+      "status": "COMPLETED",
+      "count": 1
+    },
+    {
+      "kind": "STRATEGY_COMPARISON",
+      "status": "PENDING",
+      "count": 2
+    },
+    {
+      "kind": "STRATEGY_COMPARISON",
+      "status": "COMPLETED",
+      "count": 3
+    },
+    {
+      "kind": "RESEARCH_CONTEXT",
+      "status": "COMPLETED",
+      "count": 21
+    }
+  ],
+  "fills": 2,
+  "ledger": 3
+}

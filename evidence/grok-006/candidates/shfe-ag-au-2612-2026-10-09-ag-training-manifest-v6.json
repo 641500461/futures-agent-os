@@ -1,0 +1,61 @@
+{
+  "task_id": "GROK-006",
+  "artifact_kind": "REVIEW_ONLY_LOCAL_SIMULATION_TRAINING_RULE_MANIFEST",
+  "candidate_file": "shfe-ag-au-2612-2026-10-09-ag-training-dynamic-v6.json",
+  "candidate_file_sha256_prefix_8": "9d15fa25",
+  "release_version": 6,
+  "activation_status": "NOT_ACTIVATED; INDEPENDENT_REVIEW_PENDING; ACCOUNT_REMAINS_PAUSED",
+  "intended_use": "Local research and simulation training with real qualified Q4 quotes and a real Grok Bot proposal. The Bot may choose NO_TRADE. No real order routing or funds.",
+  "scope": {
+    "contracts": ["SHFE.AG2612", "SHFE.AU2612"],
+    "current_trading_date": "2026-10-09",
+    "next_protection_trading_date": "2026-10-12",
+    "ag2612_open": "Allowed only on the October 9 trading date, at most one lot per proposal and concurrent position; owner and Risk Constitution remain authoritative. The current owner does not enforce a cumulative one-lot-per-day cap: after a full close, another one-lot OPEN on October 9 can be accepted if all other gates pass.",
+    "au2612_open": "Disabled on both dates.",
+    "october_12_open": "Disabled for both contracts; close and close-today authority is retained for an October 9 position.",
+    "after_october_12": "No reviewed policy or economics; fail closed until another immutable release is reviewed."
+  },
+  "retained_history": {
+    "v5_candidate_file": "shfe-ag-au-2612-2026-10-08-close-only-dynamic-v2.json",
+    "v5_candidate_file_sha256_prefix_8": "c7520981",
+    "v5_policy_sha256_prefix_8": "15e51093",
+    "rule_preservation": "Both v5 economic rule JSON objects and the v5 policy JSON object are copied without field changes. Before publication, compare these canonical objects with the actually installed v5 release and the durable October 8 Q4 anchors."
+  },
+  "sources_and_assumptions": [
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20261008.dat",
+      "retrieved_at_utc": "2026-10-08T07:37:00Z",
+      "published_update_date": "20261008 15:35:00 Asia/Shanghai",
+      "sha256_prefix_8": "42cf6b8b",
+      "observed_ag2612": {"TRADINGDAY": "20261008", "TRADEFEERATION": "0.00005", "HTRADEFEERATIO": "0.000025", "DISCOUNTRATE": "1", "LONGMARGINRATIO": "0.21", "SPEC_LONGMARGINRATIO": "0.22"},
+      "observed_au2612": {"TRADINGDAY": "20261008", "TRADEFEEUNIT": "20", "HTRADEFEEUNIT": "10", "DISCOUNTRATE": "0", "LONGMARGINRATIO": "0.15", "SPEC_LONGMARGINRATIO": "0.16"},
+      "interpretation": "Published October 8 settlement parameters, not a guarantee that October 9 or October 12 conditions are unchanged."
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829961.html",
+      "use": "AG 15 kg/lot, CNY 1/kg tick, December contract last trading day on December 15 subject to statutory holiday postponement."
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829960.html",
+      "use": "AU 1000 g/lot, CNY 0.02/g tick, December contract last trading day on December 15 subject to statutory holiday postponement."
+    },
+    {
+      "source": "Previously reviewed v5 October 8 close-only candidate and the user's local simulation training authorization",
+      "simulation_hypothesis": "AG 22% and AU 18% initial/maintenance margin; AG 0.00005 notional open, ordinary close and close-today fees; AU CNY 20/lot for all three fee legs. AU close-today CNY 20 is deliberately more conservative than the October 8 published zero-discount result. These are modeled costs for October 9 and October 12, not official current contract parameters."
+    },
+    {
+      "source": "Operator-imposed conservative delivery cutoff",
+      "simulation_hypothesis": "New opening is forbidden and the profile becomes close-only from December 1, earlier than the cited December 15 final trading date. This date is a local safety cutoff, not an exchange guarantee or proof of delivery eligibility."
+    }
+  ],
+  "daily_limit_policy": "October 9 and October 12 have separate proposed Tq same-batch quote-source policies, pending independent release review. Neither policy contains numeric future price limits. Each date requires its own fresh exact-contract qualified Q4 quote; the October 8 Q4 bounds are historical facts only.",
+  "quantity_limit_interpretation": "The configured max_daily_open_quantity=1 is currently checked against each proposed order quantity, not cumulative fills or orders across the trading date. The 1-lot simultaneous position cap and daily account drawdown are separately enforced. No daily one-lot total is claimed.",
+  "remaining_review_and_runtime_gates": [
+    "Independent GPT-6 Sol/high or xhigh release review, including v5 installed-content comparison and exact economic field review, before any production rule change.",
+    "Confirm October 9 and October 12 visible actual trading sessions and weekend attribution in the operator calendar; the source policy alone does not create a session.",
+    "At controlled service start, verify the installed v5 October 8 policy and economic hashes against both durable daily-limit facts even while the account is empty.",
+    "Consume a fresh October 9 Q4 quote for AG2612 before any OPEN; owner must validate pause/stop fence, one-lot quantity, current and next-session protection, margin, fees and daily loss.",
+    "Keep AU and October 12 OPEN disabled. With a held lot, roll another reviewed release before October 12's next session or restart recovery will fail closed.",
+    "Do not force a Bot trade, fabricate a fill or count offline tests as the real Bot OPEN-to-review field acceptance."
+  ]
+}

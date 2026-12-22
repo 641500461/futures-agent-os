@@ -1,0 +1,34 @@
+{
+  "state": "DRAFT_NOT_AUTHORIZED",
+  "controller_sha256": "16f8cd43ad0b360d1ee0a0487e9662217b80cae9fe7a3e5e43fd88d31a1f9700",
+  "original_manifest": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/manifest.reviewed.json",
+    "sha256": "25fe634b794b2646dd7c2c0949cb058f045354a4c17596d63e3c2b6b5195e256"
+  },
+  "ownership_attestation": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/release/execution/owned-fence-continuation.json",
+    "sha256": "96341f04b3cb1ab9b0a188a5de110468a617ec889aa3ee8931c2f895cc44241c"
+  },
+  "output_directory": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/startup-recovery/execution",
+  "failed_pids": [
+    44163
+  ],
+  "patch": {
+    "target": "src/futures_agent_os/adapters/pilot_startup_registry.py",
+    "source": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/src/futures_agent_os/adapters/pilot_startup_registry.py",
+    "sha256": "fed1731875e8e2582998c2a792549e1709a9a1799fa5710e0480b9b92602f3db",
+    "old_sha256": "52969a9d5de6d1f79b02c827a5cbf90f563a2cdadd73d507c03551e164aa46b2"
+  },
+  "test_files": [
+    {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/tests/contract/test_arch008_pilot_startup_registry.py",
+      "sha256": "821c1bb1c13df0aa94955c8d99bfe0ff8952e1ba7d05ae2b213477d8d9feacf9"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-release/independent-review/startup-integral-source-review.json",
+      "sha256": "1a9c0ce29980a22af779bb611a362499b4d876340b01cb449cf3db02ef485d06"
+    }
+  ]
+}

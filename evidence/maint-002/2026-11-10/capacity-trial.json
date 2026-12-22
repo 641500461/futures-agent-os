@@ -1,0 +1,14 @@
+{
+  "schema": "maint002-capacity-trial/1",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "NOT_EXPOSED",
+  "date": "2026-11-10",
+  "method": "gzip6 newline original manifest and content bytes separately ordered by instrument/source/as_of, in TemporaryDirectory; sha256 object verification; full line-by-line decompression equality",
+  "limitation": "stream benchmark only, excludes random-access index and runtime backend overhead; no production migration",
+  "outputs": {
+    "fao_twodays_trial.log": "allocated 1363918848 rows 166494\n04SHFE.AG2612 41304 2026-11-03T13:00:20.500000Z 2026-11-04T06:59:59Z 555\ncompressed 3 4177904\ncompressed 4 790326\n04SHFE.AU2612 41295 2026-11-03T13:00:24.500000Z 2026-11-04T06:59:59Z 555\ncompressed 3 4177934\ncompressed 4 775285\n05SHFE.AG2612 41946 2026-11-04T13:00:38.500000Z 2026-11-05T06:59:58Z 518\ncompressed 3 4238142\ncompressed 4 796479\n05SHFE.AU2612 41949 2026-11-04T13:00:43Z 2026-11-05T06:59:59.500002Z 515\ncompressed 3 4240966\ncompressed 4 791927\n",
+    "fao_twodays_derived.log": "allocated 1818279936 rows 221958\n04SHFE.AG2612 55067 2026-11-03T13:00:20.500000Z 2026-11-04T06:59:59Z 555\ncompressed 3 6341651\ncompressed 4 3348002\n04SHFE.AU2612 55055 2026-11-03T13:00:24.500000Z 2026-11-04T06:59:59Z 555\ncompressed 3 6340055\ncompressed 4 3339176\n05SHFE.AG2612 55917 2026-11-04T13:00:38.500000Z 2026-11-05T06:59:58Z 518\ncompressed 3 6436997\ncompressed 4 3395178\n05SHFE.AU2612 55919 2026-11-04T13:00:43Z 2026-11-05T06:59:59.500002Z 515\ncompressed 3 6437689\ncompressed 4 3403655\n",
+    "fao_quote_trial_nov10.log": "allocated 718725120 rows 87735\nSHFE.AG2612 43869 2026-11-05T13:00:03.500000Z 2026-11-06T05:56:40Z 480\ncompressed 3 4426338\ncompressed 4 834663\nSHFE.AU2612 43866 2026-11-05T13:00:02.000002Z 2026-11-06T05:56:41Z 480\ncompressed 3 4430041\ncompressed 4 830697\n",
+    "fao_quote_derived_nov10.log": "allocated 958160896 rows 116963\nSHFE.AG2612 58482 2026-11-05T13:00:03.500000Z 2026-11-06T05:56:40Z 480\ncompressed 3 6726254\ncompressed 4 3558000\nSHFE.AU2612 58481 2026-11-05T13:00:02.000002Z 2026-11-06T05:56:41Z 480\ncompressed 3 6729158\ncompressed 4 3565231\n"
+  }
+}

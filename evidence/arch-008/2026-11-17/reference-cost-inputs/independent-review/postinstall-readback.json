@@ -1,0 +1,186 @@
+{
+  "task": "ARCH-008 bounded postinstall natural input verification",
+  "reviewer_identity": "/root/reference_independent_review",
+  "actual_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "meta": {
+    "cutoff": "2026-11-17 15:14:13.035437+08:00",
+    "database": "fao_maint003_pilot",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "after_actual_resume": "2026-11-17 07:13:25.029440+00:00",
+  "after_actual_process_start": "2026-11-17 07:11:12.790318+00:00",
+  "pid_readback": "79824 Tue Nov 17 15:11:12 2026     /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py --main-config /Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json",
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 7,
+      "state": "ACTIVE",
+      "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-reference-20261117-resume"
+    }
+  ],
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-17 15:11:26.571154+08:00",
+      "heartbeat_at": "2026-11-17 15:11:26.571154+08:00",
+      "last_quote_at": "2026-11-17 14:59:59.923782+08:00"
+    }
+  ],
+  "canonical_resume": [
+    {
+      "request_id": "arch008-reference-20261117-resume",
+      "command": "resume",
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-17 15:13:25.024871+08:00",
+      "processed_at": "2026-11-17 15:13:25.029440+08:00"
+    }
+  ],
+  "schema": [
+    {
+      "version_num": "0037_arch_008_contract_reference"
+    }
+  ],
+  "reviewed_deployed_file_hashes": {
+    "src/futures_agent_os/reference_market_data/proposal_reference.py": true,
+    "src/futures_agent_os/adapters/internal_deployment.py": true,
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": true,
+    "src/futures_agent_os/adapters/main_market_ingress.py": true,
+    "migrations/versions/0037_arch_008_contract_reference.py": true,
+    "tests/contract/test_arch_008_proposal_reference.py": true,
+    "tests/integration/test_arch_008_proposal_reference_postgresql.py": true
+  },
+  "original14_and_authority_file_pins": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": true,
+    "scripts/run_live_event_pilot.py": true,
+    ".runtime/maint004/installed.json": true,
+    ".runtime/maint004/experts.json": true,
+    ".runtime/maint004/full.json": true,
+    ".runtime/maint004/execution-policy.json": true,
+    ".runtime/maint003/rules.json": true
+  },
+  "persisted_references": [
+    {
+      "instrument": "DCE.I2701",
+      "reference_sha256": "ec8335aafa09d08a02f618eff22dcbc110e19631dea05ce436927653b58042bc",
+      "acquired_at": "2026-11-17 14:23:26.841975+08:00",
+      "published_at": null,
+      "recorded_at": "2026-11-17 15:11:03.959478+08:00",
+      "source_url": "https://www.iweiai.com/qihuo/tiekuangshi",
+      "source_updated_text": "2026-11-13 20:33:24",
+      "payload": {
+        "instrument": "DCE.I2701",
+        "parameters": {
+          "fees": {
+            "open": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_today": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_yesterday": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            }
+          },
+          "tick_size": "0.5",
+          "multiplier": "100",
+          "margin_long_rate": "0.08",
+          "margin_short_rate": "0.08"
+        },
+        "source_ref": "evidence/arch-008/2026-11-17/reference-cost-inputs/sources/tiekuangshi.html",
+        "source_url": "https://www.iweiai.com/qihuo/tiekuangshi",
+        "acquired_at": "2026-11-17T06:23:26.841975+00:00",
+        "published_at": null,
+        "decision_scope": "main-lh-i-simulation",
+        "schema_version": "arch008-contract-reference/1",
+        "source_updated_text": "2026-11-13 20:33:24",
+        "source_content_sha256": "041cf85aea00722ce56f8e107febdfb7d39271d3d476241826270e975d78e87b"
+      }
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "reference_sha256": "aa71d69a38e1ab3bfed5220d31951790e9be168870a0463df87995930f4974a4",
+      "acquired_at": "2026-11-17 14:23:26.643127+08:00",
+      "published_at": null,
+      "recorded_at": "2026-11-17 15:11:03.958513+08:00",
+      "source_url": "https://www.iweiai.com/qihuo/shengzhu",
+      "source_updated_text": "2026-11-13 20:33:24",
+      "payload": {
+        "instrument": "DCE.LH2701",
+        "parameters": {
+          "fees": {
+            "open": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            },
+            "close_today": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0002"
+            },
+            "close_yesterday": {
+              "basis": "NOTIONAL_RATE",
+              "value": "0.0001"
+            }
+          },
+          "tick_size": "5",
+          "multiplier": "16",
+          "margin_long_rate": "0.10",
+          "margin_short_rate": "0.10"
+        },
+        "source_ref": "evidence/arch-008/2026-11-17/reference-cost-inputs/sources/shengzhu.html",
+        "source_url": "https://www.iweiai.com/qihuo/shengzhu",
+        "acquired_at": "2026-11-17T06:23:26.643127+00:00",
+        "published_at": null,
+        "decision_scope": "main-lh-i-simulation",
+        "schema_version": "arch008-contract-reference/1",
+        "source_updated_text": "2026-11-13 20:33:24",
+        "source_content_sha256": "61658501c8236c364d762a5a9d4fb3dbfd8961c726519b7e338655569e8547ae"
+      }
+    }
+  ],
+  "ordinary_runs": [],
+  "completed_strategy_valid_inputs_by_instrument": {},
+  "paused_wiring_valid_strategy_inputs_by_instrument": {},
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "economics_changed_from_preinstall": false,
+  "economics_interpretation": "UNCHANGED_HISTORICAL_12ORDER_12FILL_18LEDGER_0LOT_NOT_NEW_TRADE_PROOF",
+  "status": "PENDING_NEW_APPLICABLE_NATURAL_INPUTS",
+  "limits": [
+    "Actual provider outputs are preserved verbatim, including concrete DEFER/NO_TRADE reasons; costs do not force a candidate",
+    "One per instrument is only bounded input proof; original2+2/full-day/positive trade-and-learning acceptance remains separately pending",
+    "No current execution freshness inferred from reference age, historical inputs, or service heartbeats",
+    "No model invocation, control mutation, messaging, order creation or background watcher; all SQL RR READ ONLY; local evidence write only"
+  ]
+}

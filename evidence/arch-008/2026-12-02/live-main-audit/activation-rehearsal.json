@@ -1,0 +1,56 @@
+{
+  "status": "PASS_ISOLATED_TRANSITION_MECHANICS_ONLY",
+  "roadmap": "ARCH-008 IN_PROGRESS",
+  "freeze_sha256": "0895e091f1d328bc03c4fe24aa45811251a60e636560d8ed500995fefe1330b5",
+  "independent_review_sha256": "2bb644b5028bcc40f2897ea2f457ede9c28c04a5e49e5e474d211bd377a18940",
+  "isolated_schema": "0038_arch008_instrument_scope",
+  "baseline_generation": 25,
+  "paused_generation": 26,
+  "active_generation": 27,
+  "mode_binding_versions": [
+    13,
+    14
+  ],
+  "old_generation_rejected_at": [
+    26,
+    27
+  ],
+  "unrelated_pause_rejected": true,
+  "unchanged_account_order_fill_lot_ledger_economic_fingerprints": true,
+  "scope_risk_and_expiry_preserved": true,
+  "existing_profile_objects_preserved": 14,
+  "isolated_sql_cases_passed": 2,
+  "independent_isolated_cases_passed": 2,
+  "empty_exposure_only": true,
+  "production_operations": 0,
+  "real_provider_calls": 0,
+  "production_release": false,
+  "live_readback": {
+    "observed_at": "2026-12-02T15:56:14.626941+08:00",
+    "scope": [
+      "DCE.I2701",
+      "DCE.LH2701"
+    ],
+    "active_mode_binding_version": 13,
+    "authority_expires_at": "2026-12-11T00:00:00+08:00",
+    "candidate_active": false,
+    "working_orders": 0,
+    "lots": 0,
+    "read_only": true
+  },
+  "live_economic_readback": {
+    "observed_at": "2026-12-02T08:06:44.550162+00:00",
+    "read_only": true,
+    "generation": 25,
+    "installed_release_economic_fingerprints_match": [
+      "account",
+      "fill",
+      "ledger",
+      "lot",
+      "order"
+    ],
+    "active_simulation_unpaused_unfenced": true
+  },
+  "actual_coordinator_model": "NOT_EXPOSED",
+  "actual_coordinator_effort": "NOT_EXPOSED"
+}

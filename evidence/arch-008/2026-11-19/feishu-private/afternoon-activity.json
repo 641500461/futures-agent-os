@@ -1,0 +1,45 @@
+{
+  "status": "ACTUAL_ACTIVITY_SUMMARY_VISIBLE_IN_FEISHU_DM",
+  "window": "2026-11-19 13:30–15:00 Asia/Shanghai",
+  "prior_monitor": {
+    "started_at": "2026-11-19T14:17:40.688139+08:00",
+    "ordinary_important_event_projection_count": 0,
+    "end_of_day_readback": "2026-11-19T16:10:43.252130+08:00"
+  },
+  "facts": {
+    "deferred_workflows": 18,
+    "provider_main_selection_failures": 17,
+    "observed_over_existing_cap": 6,
+    "pre_model_source_missing_or_expired": 1,
+    "accepted_simulation_orders": 0,
+    "simulation_fills": 0,
+    "open_lots_at_readback": 0
+  },
+  "live_receipt": {
+    "outbox_id": "1850867c-5ef1-481b-8cae-7f99d1db5fe9",
+    "source_ref": "main-activity:4ea1e365642f8d836e9a60c6aa3ee29e408fc636a88cad2e58cd15fa66847acd",
+    "provider_message_id_sha256": "d6a8457a8ba3f0d15f6326f9a0193cb1734985bec63bcf8d33341b258a12264c",
+    "generated_at": "2026-11-19T16:21:52.927121+08:00",
+    "delivered_at": "2026-11-19T16:22:01.576995+08:00",
+    "delivery_attempts": 2,
+    "recipient": "超人 verified Feishu private chat",
+    "client_visible": true,
+    "source_run_count": 18
+  },
+  "operating_policy": "At most one digest per hour when there are unseen terminal workflows. Immediate material-event push remains independent. One-time explicit catch-up summarizes actual afternoon activity, with no generated test notification or model call.",
+  "validation": {
+    "targeted_tests_passed": 21,
+    "disposable_postgresql_source_fixture": "PASS",
+    "independent_source_review": "PASS; late claimed runs retained across configuration change; real scoped fixture verified"
+  },
+  "models": {
+    "implementation_and_independent_review_requested": "gpt-6.1-sol/medium",
+    "actual_host_profile_and_effort": "NOT_EXPOSED",
+    "digest_provider_calls": 0
+  },
+  "source_sha256": {
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "dd6b4603a319854b3ec9ab615c746d9abf583efb1050575b4b758d7be68664ac",
+    "scripts/run_feishu_main_channel.py": "c447c6d50f49f52cfc287399829fde8dd8e4d8195a02b10d715c8a703fa250e3",
+    "tests/unit/test_feishu_main_activity.py": "389347ca0654776ca0539e0106968d72c6f17797ee9effe6dd9dd80f421afdf2"
+  }
+}

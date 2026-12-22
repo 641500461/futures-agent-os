@@ -1,0 +1,105 @@
+{
+  "task": "ARCH-008",
+  "scope": "Operator visibility and dedicated Grok Bot feedback restoration",
+  "status": "IN_PROGRESS",
+  "database_observed_at": "2026-11-09 14:16:08.978117+08:00",
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-07 00:11:12.593252+08:00",
+      "heartbeat_at": "2026-11-09 14:16:07.119857+08:00",
+      "last_quote_at": "2026-11-09 14:16:07.020190+08:00"
+    }
+  ],
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 20,
+      "state": "ACTIVE",
+      "config_prefix": "cabb18f5b164",
+      "config_match": true
+    }
+  ],
+  "exact_quote": {
+    "snapshot_id": "00000000-0000-7cc3-b07c-8692a60e235c",
+    "instrument": "SHFE.AG2612",
+    "as_of": "2026-11-09 14:16:06.052064+08:00",
+    "source_ref": "tqsdk:quote:v1",
+    "event_time": "2026-11-09 14:16:06+08:00",
+    "available_time": "2026-11-09 14:16:06.052064+08:00",
+    "processed_at": "2026-11-09 14:16:07.052519+08:00"
+  },
+  "run_totals": [
+    {
+      "run_status": "DEFERRED",
+      "count": 64,
+      "first_at": "2026-11-07 00:21:13.968054+08:00",
+      "last_at": "2026-11-09 14:11:18.060421+08:00"
+    }
+  ],
+  "current_lot_count": [
+    {
+      "count": 0
+    }
+  ],
+  "order_states_account_wide": [
+    {
+      "status": "FILLED",
+      "count": 2
+    }
+  ],
+  "channel_totals_binding_wide": [
+    {
+      "delivery_state": "DELIVERED",
+      "receipt_level": "SENT",
+      "count": 134
+    },
+    {
+      "delivery_state": "IN_FLIGHT",
+      "receipt_level": "NO_RECEIPT",
+      "count": 69
+    },
+    {
+      "delivery_state": "PENDING",
+      "receipt_level": "NO_RECEIPT",
+      "count": 584
+    }
+  ],
+  "native_app_observations": {
+    "app_name": "Grok Bot",
+    "bundle_id": "com.anysphere.sand",
+    "dedicated_bot": "futures-agent-os",
+    "same_bot_id_as_existing_channel": true,
+    "last_visible_reply": "2026-11-03 00:23",
+    "old_research_routines": "Both paused; unchanged",
+    "notification_only_routine": "Not present in visible dedicatedBot routine list",
+    "computer": "Initially sleeping; wake requested; later Open computer view available; host CLI connectivity not yet verified"
+  },
+  "browser_observations": {
+    "initial": "ERR_NETWORK_CHANGED",
+    "reload": "Same dedicated Bot history loaded; last visible reply Nov3; browser network error is not sufficient root cause of missing Bot pulls"
+  },
+  "root_cause": {
+    "verified": "No later Bot pull/receipt; local daemon only projects durable sources. App presence alone does not schedule channel consumption.",
+    "limits": "No claimed platform scheduler or remote-host connector failure root; need actual supported connection test.",
+    "worker_diagnosis": "Last pull Nov2 22:33:45 CST; latest local SENT Nov2 22:38:31 CST;69expired inflight;634DEFER summaries+12transitions+7legacyreports unsent as of14:16:50"
+  },
+  "planned_minimal_fix": "Read-only current overview with exact source refs and full Bot totals; separate technical failure/scientific DEFER; no default cash or secrets. Existing business services and old Bot routines unchanged.",
+  "outbound_messages_sent": false,
+  "routines_created": false,
+  "business_mutations": false,
+  "approval_artifacts": [
+    "bot-feedback-request.txt",
+    "bot-feedback-routine-draft.txt"
+  ],
+  "implementation_and_review": {
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "identities": [
+      "/root/feedback_diagnosis",
+      "/root/feedback_review"
+    ],
+    "provider_build": "NOT_EXPOSED"
+  },
+  "coordinator_metadata": "NOT_EXPOSED"
+}

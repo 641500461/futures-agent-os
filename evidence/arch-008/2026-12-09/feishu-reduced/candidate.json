@@ -1,0 +1,60 @@
+{
+  "task": "ARCH-008",
+  "status": "CANDIDATE_TESTED_NOT_DEPLOYED",
+  "implementation": {
+    "requested_model": "GPT-6.1 Sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "delegation_identity": "/root/notice_reduce"
+  },
+  "independent_review": "PENDING_ROOT_ROUTING",
+  "policy": {
+    "daily_recap_shanghai": "15:10",
+    "routine_decisions": false,
+    "same_binding_and_seen_cursor": true,
+    "daily_cutoff_excludes_later_night_records": true,
+    "raw_rule_candidates_separate_from_reviewed_ready": true,
+    "kept_events": [
+      "ESCALATE",
+      "MODEL_FAULT",
+      "MODEL_RECOVERY",
+      "PLAN_RESOLUTION",
+      "ORDER",
+      "FILL",
+      "PROTECTION",
+      "CONTROL",
+      "SERVICE",
+      "PRODUCER",
+      "RISK_CONFIG"
+    ]
+  },
+  "tests": {
+    "command": ".venv/bin/pytest -o addopts='' -q tests/unit/test_feishu_main_activity.py tests/unit/test_feishu_main_push.py tests/unit/test_feishu_main_night.py tests/contract/test_feishu_main_conversation.py",
+    "result": "115 passed; no test message sent",
+    "coverage": [
+      "daily due boundary",
+      "restart and same-day cap",
+      "hourly cursor upgrade",
+      "late commits",
+      "quiet/no activity",
+      "transaction rollback",
+      "concurrent workers",
+      "ten-instrument compact output",
+      "raw rejected candidate",
+      "late evening restart cutoff",
+      "proposal suppression seen cursor",
+      "committed actionable facts"
+    ]
+  },
+  "source_sha256": {
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "d5b551d2734a365a23c391d6337202024802e1dc0a1128a1f085d4fafe83b55f",
+    "src/futures_agent_os/channel_gateway/feishu_main_push.py": "59542f2039ce3cdeb32cf5dc72ff67c8665587b557d724d831d5524b74523fcd",
+    "scripts/run_feishu_main_channel.py": "9c7344844f1ae99f0f2c133be1b7d016c8a6f220de042a67e0eb190f271522c9",
+    "tests/unit/test_feishu_main_activity.py": "58bbff3b0067772d33de90867502be2c4ec3febe5aa64ea80a8f875671d4e824",
+    "tests/unit/test_feishu_main_push.py": "b48aff69f41b74cb8ad70af9f55b7e4c5c91374248df21f0f5511ef6abc9ada7",
+    "docs/runbooks/ARCH008-FEISHU-PRIVATE.md": "4d58e984131a3c01ceefb0a2009190eff3a51c81809c0818212e9ae9106a6b5c"
+  },
+  "source_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "deployment": "Root owns activation; no service or live queue mutation by this subagent."
+}

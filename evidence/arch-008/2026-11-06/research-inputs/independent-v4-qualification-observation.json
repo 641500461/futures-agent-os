@@ -1,0 +1,253 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-11-06T07:01:13.477392+00:00",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "decision": "QUALIFICATION_ARTIFACTS_ACCEPTED_WITH_RECORDED_SYNTHETIC_PREFLIGHT_DEVIATION_ONLY; NO_ACTIVATION_OR_PRODUCTION_GATE",
+  "roles": [
+    {
+      "registry": "expert-profiles.json",
+      "role": "execution_advisor",
+      "profile_sha256_prefix": "4c9f34b",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6540,
+        "outputTokens": 265,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6805
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_select",
+      "profile_sha256_prefix": "de7af95",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 7148,
+        "outputTokens": 282,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 7430
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_synthesize",
+      "profile_sha256_prefix": "b1e729c",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 12575,
+        "outputTokens": 523,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 13098
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "market_regime",
+      "profile_sha256_prefix": "2a030a0",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6548,
+        "outputTokens": 307,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6855
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "portfolio",
+      "profile_sha256_prefix": "7581d89",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6562,
+        "outputTokens": 194,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6756
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "pre_trade_critic",
+      "profile_sha256_prefix": "66027b0",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6618,
+        "outputTokens": 386,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 7004
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "research",
+      "profile_sha256_prefix": "bfb4ac2",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6546,
+        "outputTokens": 323,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6869
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "risk_analyst",
+      "profile_sha256_prefix": "a6339ca",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6570,
+        "outputTokens": 316,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6886
+      },
+      "warnings": []
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "strategy",
+      "profile_sha256_prefix": "9c197e9",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6843,
+        "outputTokens": 326,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 7169
+      },
+      "warnings": []
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "main_plan",
+      "profile_sha256_prefix": "0847626",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6718,
+        "outputTokens": 186,
+        "reasoningOutputTokens": 15,
+        "totalTokens": 6904
+      },
+      "warnings": []
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "portfolio",
+      "profile_sha256_prefix": "f7b4fb3",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6680,
+        "outputTokens": 222,
+        "reasoningOutputTokens": 25,
+        "totalTokens": 6902
+      },
+      "warnings": []
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "pre_trade_critic",
+      "profile_sha256_prefix": "2d929c0",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6684,
+        "outputTokens": 272,
+        "reasoningOutputTokens": 15,
+        "totalTokens": 6956
+      },
+      "warnings": []
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "risk",
+      "profile_sha256_prefix": "556769c",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6694,
+        "outputTokens": 227,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6921
+      },
+      "warnings": []
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "strategy_plan",
+      "profile_sha256_prefix": "c505926",
+      "status": "COMPLETED",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6760,
+        "outputTokens": 161,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6921
+      },
+      "warnings": []
+    }
+  ],
+  "source_input_mismatches": 0,
+  "independent_replay": "All14 role exact input/profile/output/effectivepolicy and native entire qualification record replayPASS withoutprovider",
+  "native": {
+    "profile_sha256_prefix": "d6725fb",
+    "actual_request_sha256_prefix": "3cd02f2",
+    "staged_request_sha256_prefix": "cac9fbb",
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 7806,
+      "outputTokens": 372,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 8178
+    },
+    "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+    "publication_allowed": false,
+    "activation": "INACTIVE_CANDIDATE",
+    "generation": "One synthetic proposed hypothesis only, no actualmarket hypothesis"
+  },
+  "deviation": {
+    "cause": "qualify_research_profile adds known_negative_evidence=[] and negative_scope_policy to synthetic fixture; offline staging omitted those2 observation_evidence fields.",
+    "effect": "Actual request differs from exactrequest preflight; scientific scope unchanged. Actual STARTED/request/passive/final preserved and exactqualifierreplay matches.",
+    "resolution": "Retain original staged/gatedhash and actualhash honestly; no repeatedcall or rewritingpriorgate. Qualification accepted based on originalactual auditedsource and fullrecord replay; correct future staging builder separately."
+  },
+  "pending": [
+    "New reviewed bundle/config/replacementauthority and boundedactivation candidates.",
+    "Independent exact operations gate, fresh process/feed/natural allrole budgetreadiness, researchUNKNOWN sealed.",
+    "No currentwindow scientific thirdcall or fullARCHcompletion."
+  ],
+  "model_calls_by_reviewer": 0,
+  "production_mutations_by_reviewer": 0,
+  "private_full_original_ref": ".runtime/arch008-research-inputs/independent-review-full-originals-20261106/independent-v4-qualification-observation.json",
+  "public_hash_convention": "7-character metadata hash prefixes only; full original review, exact argv and full hash bindings remain in private_full_original_ref. Decision/outcome unchanged; displayed argv paths are abbreviations."
+}

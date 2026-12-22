@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-16T03:45:29.457324+00:00",
+  "status": "CORRECTED_PERMISSION_DIAGNOSIS_PENDING_FINAL_SQL",
+  "actual_production_failure": "First canonical pause failed at command-table SHARE ROW EXCLUSIVE lock under fao_runtime; transaction rolled back. No fence operation was reached.",
+  "prior_overstatement": "Reviewer and ROOT initially inferred all control writes forbidden from has_table_privilege UPDATE=false. This was incorrect.",
+  "source_of_truth": "migrations/versions/0026_grok_007_stop_fence.py grants UPDATE on four named stop columns to fao_runtime; table-wide UPDATE remains false.",
+  "precise_boundary": {
+    "runtime": "Port enqueue/read and specifically four stop-fence columns already authorized by migration0026",
+    "owner": "Command-table lock/processor consumption, paused mutation and canonical account row locks",
+    "new_helper": "Owner domain transaction with temporary runtime identity only for Port enqueue; no GRANT or product permission changes required"
+  },
+  "new_test_failure_classification": "Two initial request_stop/clear_stop runtime negative tests did not raise because those operations are deliberately authorized at column level. Correct tests must verify actual column grants, not rewrite permissions.",
+  "reviewer": {
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  }
+}

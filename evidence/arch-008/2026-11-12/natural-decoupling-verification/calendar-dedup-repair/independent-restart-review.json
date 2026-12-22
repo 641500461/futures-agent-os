@@ -1,0 +1,33 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_OBSERVED_CONTROLLED_RESTART_AND_INITIAL_SAME_SLOT_STABILITY_ONLY",
+  "reviewed_at": "2026-11-12T13:52:20.490446+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "independent_snapshot": "independent-after-restart-snapshot.json",
+  "root_evidence": [
+    "restart.json",
+    "before-pause.json",
+    "after-start-resume.json"
+  ],
+  "observed": [
+    "Canonical pause21:47:19, flat0/working0; old31506 exit and unloaded label recorded; new10725 exact installed command independently read",
+    "Calendar source hash b742b307 and other reviewed source baseline recorded, sameg5ACTIVE/config/binding3/bundle",
+    "Independent21:51:55 READ ONLY/REPEATABLE READ pilot snapshot unpaused/nofence, current RUNNING/heartbeat/quote, 0lot/working",
+    "Before/after ROOT economic five-table fingerprints independently compared equal",
+    "Since21:47:42 source boundary: only one SCHEDULE run for21:50 due, one calendar identity, no five-second re-enqueue observed through21:51:55"
+  ],
+  "economic_before_after_equal": true,
+  "limitations": [
+    "Short first-slot observation, not complete phase or long-term SLA",
+    "21:50 SCHEDULE run created21:50:07 precedes21:50:31 resume; may prove source/dedup but exclude from final postresume ordinary mature sample",
+    "Need >=2 ordinary SCHEDULE/MARKET mature runs created after21:50:31; no forced provider call or followup controls",
+    "Keep original21:40 TransportClosedError and observed later recovery separately; no permanent provider repair claim",
+    "LH next natural day session still pending"
+  ],
+  "overall_ARCH008": "IN_PROGRESS/PENDING"
+}

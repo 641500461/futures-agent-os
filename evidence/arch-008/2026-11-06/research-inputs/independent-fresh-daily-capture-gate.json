@@ -1,0 +1,46 @@
+{
+  "schema_version": "arch008-independent-fresh-daily-capture-gate/1",
+  "reviewed_at": "2026-11-06T03:16:17.255098+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "READY_FOR_ONE_BOUNDED_FRESH_DAILY_CAPTURE_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "plan_ref": ".runtime/arch008-research-bars/daily-history-20261106-plan.json",
+  "plan_sha_prefix7": "60ef2ae",
+  "bounds": {
+    "instrument": "SHFE.AG2612",
+    "native_rows": 61,
+    "duration_seconds": 86400,
+    "outer_timeout_seconds": 30,
+    "no_publish": true,
+    "database_url_present": false,
+    "new_output_root": ".runtime/arch008-research-bars/daily-history-20261106-v1",
+    "output_root_absent_at_review": true
+  },
+  "checks": {
+    "all10_prior_data_source_freeze_prefixes_match": true,
+    "calendar_hash_matches_prior_reviewed_calendar": "3ce3d01",
+    "calendar_coverage": "2026-08-03 through 2026-11-13",
+    "grant_valid_now_until": "2026-12-01T00:00:00+08:00",
+    "grant_backtest_present": true,
+    "grant_simulation_decision_present": true,
+    "grant_sha_prefix7": "897e5a9",
+    "reference_sha_prefix7": "5aa614c",
+    "project_credentials_file_exists_without_reading": true,
+    "prior_actual_61raw_to60native_closed_rows_reviewed": true,
+    "newest_provider_row_always_omitted": true,
+    "no_source_changes_since_prior_tests": true
+  },
+  "limitations": [
+    "One attempt only; actual resulting closed dates and raw/native OHLCV/OI must be independently checked before current40 readiness.",
+    "No SQL publication, staging, model call, experiment, runtime installation, strategy activation or field trading authorization is granted by this gate.",
+    "Existing calendar remains reviewed operator compilation; no new official temporary closure verification claimed.",
+    "Old Nov4-ended data are historical; current latest-completed-day readiness requires actual new output."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

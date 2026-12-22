@@ -1,0 +1,31 @@
+{
+  "status": "FILE_ONLY_GRANT_CANDIDATE_PREPARED_NOT_ACTIVATED",
+  "author_identity": "/root/lh_review",
+  "review_boundary": "This agent prepared these grant artifacts and is not their independent implementation reviewer; parent must review before activation.",
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T06:52:33.943518+00:00",
+  "files_sha256": {
+    "merged-grant-candidate.json": "bf7a339353fe228d70cbc619ac321e614c46f73d93c3e8140524484b854f11ca",
+    "source-use-review.json": "f97e0cfb5051f2723338f635fd34e309edfedda4b2e98432a55f49380f5b9870",
+    "prepare_grants.py": "279b483c5e842b28c8cac262968facd3bc78bb4e261ca355ea749a40f9908787",
+    "test_grants.py": "706ded4b51c0a0aba9401304f975128a3c9078e8da7ec507c0048b0daa07df0d"
+  },
+  "validation": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -q evidence/arch-008/2026-12-09/ten-simulation-source/test_grants.py",
+    "passed": 10,
+    "seconds": 0.98,
+    "ruff": "All checks passed",
+    "provider_calls": 0,
+    "database_writes": 0,
+    "runtime_mutations": 0
+  },
+  "reproduction": "PYTHONPATH=src .venv/bin/python evidence/arch-008/2026-12-09/ten-simulation-source/prepare_grants.py --baseline-grant .runtime/maint003/grant.json --output-directory <candidate-directory> --recorded-at 2026-12-09T06:51:55.151509+00:00",
+  "authority_distinction": {
+    "new_open_cutoff": "2026-12-11T00:00:00+08:00",
+    "source_cutoff": "2026-12-11T09:41:09.486058+08:00",
+    "scope": "Copies existing pair source window to preserve current protection policy; does not extend new opening authority."
+  }
+}

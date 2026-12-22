@@ -1,0 +1,60 @@
+{
+  "task": "ARCH-008",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "decision": "ACCEPT_PAUSED_INSTALL_ONLY",
+  "independent_readonly_observed_at": "2026-11-06 15:26:21.627973+08:00",
+  "private_full_readback": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-budget32-installed-readback.json",
+  "database": "fao_grok_simulation",
+  "read_only": "on",
+  "isolation": "repeatable read",
+  "schema": "0036_arch_008_research_refresh",
+  "generation": 15,
+  "producer_state": "PAUSED_NEW_OPEN",
+  "config_prefix": "273b20d",
+  "bundle_prefix": "8e0c6a7",
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "actual_pids": [
+    41197,
+    41398,
+    41401,
+    41404
+  ],
+  "all4jobs_present": true,
+  "economics": {
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "working": 0,
+    "exact_root_install_readback_equality": true
+  },
+  "research": {
+    "source_publications": 1,
+    "proposals": 0,
+    "experiments": 0,
+    "UNKNOWN_exact_unchanged": true,
+    "model_reservation_retained": true,
+    "source_attempts": 0,
+    "no_third_controlled_origination": true,
+    "new_profile_prefix": "d6725fb",
+    "qualification_replay": "PASS",
+    "newACTIVEfile_exact_candidate": true
+  },
+  "installed_checks": [
+    "Actual bundle recomputed exact; configcandidate exact; all13 sourcehashes unchanged.",
+    "Both14-role activationauthority IDs/config match newinstalled candidate; native qualification accepted by installedadapter.",
+    "Account paused/fenceclear via verifiedcanonicalstartup; no fresh market readiness claimed."
+  ],
+  "limitations": [
+    "MainRECOVERING closedmarket is technicalinstallation only.",
+    "Fresh21:00 naturalnewprocess marketworkflow/quote/budget readiness and separate g16ACTIVE/resume gate remainpending; no automaticresume.",
+    "ARCH008 remainsPENDING actualautonomouswindow and naturaltrade/review/freeze/consumption evidence."
+  ],
+  "model_calls_by_reviewer": 0,
+  "production_mutations_by_reviewer": 0
+}

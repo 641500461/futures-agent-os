@@ -1,0 +1,7 @@
+{
+  "task": "ARCH-007",
+  "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@/fao_arch006_shadow_scope_regression_20261030_root?host=/tmp .venv/bin/pytest -q tests/integration/test_arch_006_grok_channel_postgresql.py",
+  "result": "11 passed; exit0",
+  "log": "/tmp/fao-arch007-channel-regression-corrected-20261030.log",
+  "initial_harness_attempt": "Non-shadow fao_arch006_scope_regression prefix was correctly refused by isolated runtime; rerun on newly created exact fao_arch006_shadow_ prefix; no production fixture use"
+}

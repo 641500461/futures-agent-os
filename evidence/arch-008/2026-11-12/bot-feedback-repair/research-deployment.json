@@ -1,0 +1,114 @@
+{
+  "phase": "RESUMED_NEW_PROCESS_FRESH_LH_I",
+  "old_pid": 57086,
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "config_sha256": "7f1f6bd679521c0471bf2e3407701367b86c34c58f62bc22538ba37415016ce6",
+  "runtime_files": {
+    ".runtime/maint004/installed.json": "7f1f6bd679521c0471bf2e3407701367b86c34c58f62bc22538ba37415016ce6",
+    ".runtime/maint004/experts.json": "4c2bb6b418b9b7cb7a683d8ae0166ae45220da8aa4fb5a1f96b4bcb33d6747ea",
+    ".runtime/maint004/full.json": "f06b70c02fae7ccddf4a1ef2c27ac4cd7ba2986edfe4aea0ff37b5215ad0c130",
+    ".runtime/maint004/execution-policy.json": "14bf4df20857298b658e6f6b52a802c30f21c67543bb5a70f510958a5b235ab4"
+  },
+  "log": "/Users/qiu/work/futures-agent-os/.runtime/maint004/service.log",
+  "log_offset": 1954029,
+  "steps": [],
+  "original_control": {
+    "paused": false,
+    "stop_fence_present": false
+  },
+  "pause": {
+    "request_id": "arch008-bot-research-window-pause-20261112",
+    "status": "COMPLETED",
+    "command": "pause"
+  },
+  "post_pause_flat_check": {
+    "lots": 0,
+    "working_orders": 0,
+    "paused": true
+  },
+  "bootout_returncode": 0,
+  "old_pid_exit_verified": true,
+  "label_unloaded_verified": true,
+  "installed_source_sha256": "2b42183ed57a7de416ff3736d67de73d4e665649f01733846541f53461817baa",
+  "bootstrap_returncode": 0,
+  "new_pid": 64927,
+  "tests": "1665 passed;2 existing skips",
+  "registry_and_config_unchanged": true,
+  "last_startup_observation": "2026-11-12T06:49:50.710050+00:00",
+  "startup_markers": [],
+  "resume": {
+    "request_id": "arch008-bot-research-window-resume-20261112",
+    "status": "COMPLETED",
+    "command": "resume",
+    "processed_at": "2026-11-12 14:53:03.356580+08:00"
+  },
+  "new_process_fresh_source_check": [
+    {
+      "instrument": "DCE.LH2701",
+      "event_time": "2026-11-12T06:52:44.418000+00:00",
+      "available_time": "2026-11-12T06:52:44.531154+00:00",
+      "snapshot_id": "market_snapshot_00000000-0000-7fee-a7cc-95b2bbb41895",
+      "age_seconds": 18.512509
+    },
+    {
+      "instrument": "DCE.I2701",
+      "event_time": "2026-11-12T06:52:51.418000+00:00",
+      "available_time": "2026-11-12T06:52:51.577352+00:00",
+      "snapshot_id": "market_snapshot_00000000-0000-7817-882d-f94fbf809685",
+      "age_seconds": 11.512509
+    }
+  ],
+  "completed_at": "2026-11-12T14:53:03.348453+08:00",
+  "canonical_control_commands": [
+    {
+      "request_id": "arch008-bot-research-window-pause-20261112",
+      "command": "pause",
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-12 14:48:14.732337+08:00",
+      "processed_at": "2026-11-12 14:48:14.739237+08:00"
+    },
+    {
+      "request_id": "arch008-bot-research-window-resume-20261112",
+      "command": "resume",
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-12 14:53:03.352202+08:00",
+      "processed_at": "2026-11-12 14:53:03.356580+08:00"
+    }
+  ],
+  "final_observed_control": [
+    {
+      "paused": false,
+      "stop_fence_present": false
+    }
+  ],
+  "new_process_startup_markers": [
+    {
+      "startup_identity_sources": [
+        {
+          "symbol": "DCE.lh2701",
+          "kind": "FRESH_METADATA_CANDIDATE",
+          "execution_authority": false
+        },
+        {
+          "symbol": "DCE.i2701",
+          "kind": "FRESH_METADATA_CANDIDATE",
+          "execution_authority": false
+        }
+      ]
+    },
+    {
+      "main_runtime": "STARTED",
+      "scope": "main-lh-i-simulation",
+      "instruments": [
+        "DCE.LH2701",
+        "DCE.I2701"
+      ]
+    }
+  ],
+  "observed_stdout_error_transitions_after_start": [
+    {
+      "main_runtime_error": null
+    }
+  ],
+  "stderr_coverage": "NOT_CAPTURED_SEPARATELY; no claim of complete stderr audit"
+}

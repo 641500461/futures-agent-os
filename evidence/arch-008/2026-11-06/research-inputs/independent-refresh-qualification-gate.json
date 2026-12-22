@@ -1,0 +1,76 @@
+{
+  "schema_version": "arch008-independent-refresh-synthetic-qualification-gate/1",
+  "reviewed_at": "2026-11-06T03:58:49.208691+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "READY_FOR_ONE_BOUNDED_SYNTHETIC_RESEARCH_PROFILE_QUALIFICATION_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "exact_argv_ref": ".runtime/arch008-research-inputs/refresh-runtime-input-plan-20261106-v1.json#qualification_argv",
+  "source_freeze_ref": ".runtime/arch008-research-inputs/refresh-source-freeze-20261106-v1.json",
+  "freeze_verified": {
+    "owned_files": 5,
+    "dependencies": 5,
+    "private_inputs": 5,
+    "all15_hashes_match_before_and_after_tests": true,
+    "all26_current_wire_freeze_hashes_match": true
+  },
+  "profile_sha_prefix7": "7a56f87",
+  "request_sha_prefix7": "6610cd5",
+  "synthetic_input_bytes": 8029,
+  "passive_request_recomputed_exact": true,
+  "bounds": {
+    "attempts": 1,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "requested_output_tokens": 4000,
+    "observed_total_token_limit": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "tools": [],
+    "automatic_retry": false,
+    "genuine_decline_allowed": true,
+    "publication_allowed": false
+  },
+  "qualification_output": ".runtime/arch008-research-inputs/refresh-qualification-20261106-v1.json",
+  "attempt_directory": ".runtime/arch008-research-inputs/refresh-qualification-20261106-v1.attempt",
+  "new_output_and_attempt_directory_absent": true,
+  "activation": {
+    "candidate_status": "INACTIVE_CANDIDATE",
+    "runtime_active_file_absent": true,
+    "qualification_does_not_activate": true,
+    "new_explicit_active_file_requires_separate_review": true,
+    "existing14_trading_bundle_unchanged": true
+  },
+  "independent_validation": {
+    "disposable_database": "fao_arch008_refresh_review_20261106",
+    "revision": "0036_arch_008_research_refresh",
+    "command": "FAO_DATABASE_URL=<new explicit disposable review database> FAO_ARCH008_CURRENT_STAGE=<retained Nov6 stage> .venv/bin/pytest -q tests/contract/test_arch_008_research_refresh.py tests/integration/test_arch_008_research_refresh_postgresql.py tests/integration/test_arch_008_current_context_port.py",
+    "result": "32 PASS",
+    "contract": 17,
+    "real_postgresql": 13,
+    "public_context_parity": 2
+  },
+  "reviewed_requirements": [
+    "Window key ignores code/profile/artifact/prose and canonicalizes time-zone equivalent closes",
+    "Atomic model reservation and DB-clock lease/fence prevent duplicate calls; failed/ambiguous outcome UNKNOWN terminal",
+    "Complete immutable original durable outcome recovers only matched reservation/profile/request, with no model call",
+    "Qualifier STARTED/profile/request precede call; passive failure saved before validation, safe failed.json survives; source/profile equality checked aftercall",
+    "Worker origination reservation/request/passive response persists; known semantic REJECT result-only publication avoids retry loop",
+    "All applicable scoped negatives queried without recent100/selected-proposal limit; input budget fail before reservation",
+    "Final result publication checks livelease/fence/currentwindow/rights/profile in same SQL transaction",
+    "Manual failed or replay outcomes consume existingwindow budget; no newautomaticcall",
+    "Public context reconstructs retained real40 stage equal original CLI without DB or script imports"
+  ],
+  "limitations": [
+    "No current-market hypothesis generation/replay, source fetch or deterministic experiment authorized by this gate.",
+    "No SQL publication/migration in production, research activation, worker installation or main/resume authorization.",
+    "Actual qualification success/receipt replay must be independently verified before explicit activation.",
+    "Ongoing production origination and natural field trade/review/learning remain pending; ARCH008 not complete."
+  ],
+  "reviewer_provider_calls": 0,
+  "production_mutations": false
+}

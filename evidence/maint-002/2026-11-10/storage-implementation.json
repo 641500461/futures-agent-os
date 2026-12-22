@@ -1,0 +1,68 @@
+{
+  "schema": "maint002-storage-implementation/1",
+  "task": "MAINT-002",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "model_escalation": false,
+  "candidate_status": "CODE_TESTS_PASS_DEPLOYMENT_PENDING",
+  "scope": "compressed local quote storage only; no live processes restarted, production data migrated or deleted by implementation agent",
+  "design": {
+    "normal_entry": "LocalFileDataStore(root,layer,packed_quotes=True) for new quote capture and Q4 writes; get automatically supports packed and legacy",
+    "manifest_contract": "full immutable original manifest and content bytes retained, original content hashes/object_uri unchanged",
+    "batches": "SQLite FULL synchronous per-record commits; gzip seals at256records or1MiB active payload; incomplete batches immediately durable/readable",
+    "locking": "root-exclusive per put serializes legacy/packed identities, root-shared per get, retention/migration root-exclusive; all file descriptors released per operation",
+    "retention": "same pin index and recursive ancestry closure across both layouts; publication time guard preserves legacy mtime semantics; batches rewritten transactionally and VACUUM reclaims deleted space",
+    "migration": "dry run default, fullnamespace disk reference index, at most limit selected records, apply copies and verifies committed direct packed readback; explicit remove-source only after verification; crash can leave duplicate/orphan originals without dataset loss"
+  },
+  "validation": [
+    {
+      "command": ".venv/bin/pytest tests/contract/test_quote_packs.py tests/contract/test_data_lake_contracts.py tests/contract/test_tq_retention.py tests/contract/test_local_008_tqsdk_pit_dataset.py",
+      "result": "35 passed in4.37s"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/reference_market_data/{quote_packs,quote_pack_migration,data_lake,tq_retention}.py src/futures_agent_os/adapters/tqsdk_{pit_dataset,quote_quality}.py",
+      "result": "Success6sourcefiles"
+    },
+    {
+      "command": "ruff check/format touched source/tests/script",
+      "result": "PASS"
+    }
+  ],
+  "test_coverage": [
+    "sealed and active270record readback through fresh nonoptin store",
+    "32concurrent mixedmode conflicting identity writes one semantic winner",
+    "injected seal failure before commit rolls back whole transaction and idempotent retry",
+    "270record crosslayout ancestry partial batch expiration and repeat",
+    "fresh physical publication protects old-ingested backfill",
+    "migration dryrun/copy and removal preserve shared hash objects",
+    "readback failure leaves original manifest/object intact"
+  ],
+  "limitations": [
+    "Full namespace migration scan lock duration is not bounded by selected record limit; use stopped/paused maintenance only.",
+    "No live switch performed by this agent; parent owns deployment/readiness and actual backend capacity evidence.",
+    "Compression benchmark stream bytes omit dataset index and active pages; parent actual backend pilot must govern capacity projection.",
+    "Source removal is optin and irreversible at original path; packed original bytes remain readable only with the new reader. Rollback to old reader requires export or backup."
+  ],
+  "preexisting_regression_adjustment": "Retention test writer now uses background thread because synchronized maintenance correctly excludes new writers; prior same-thread callback would deadlock under stronger lock contract.",
+  "source_sha256": {
+    "src/futures_agent_os/reference_market_data/data_lake.py": "3d5c3b77805d1aab55db3e98e17e40ce2c187bad7cd8adc21c1befa67e2235e0",
+    "src/futures_agent_os/reference_market_data/quote_packs.py": "e6e27f7b5dc9e6bbe326c6c1deb75ae5742067579722b8133a758eb2e852b9ac",
+    "src/futures_agent_os/reference_market_data/quote_pack_migration.py": "4902d732f2a52563dd409d824015979007f658aa322ec248122ad3d2f8f6a9b5",
+    "src/futures_agent_os/reference_market_data/tq_retention.py": "fec5349db8a8cbe22838e6c7e4e6e6b11e9553761c932495f34ebd4bf4d8690b",
+    "src/futures_agent_os/adapters/tqsdk_pit_dataset.py": "5a9e5173284d3a016efefefb68c93f3db58a4fe7fe4525c2f156c3bb0a92aa8f",
+    "src/futures_agent_os/adapters/tqsdk_quote_quality.py": "21a1973cb2e306f9de975ee3403c8f332cd33c53de6b943cd0d61400593931d4",
+    "scripts/pack_grok_quote_data.py": "6f3292f19e7c9f64af577ba2c590b2da38da6215fd3d06581fa8314b93c628a5",
+    "tests/contract/test_quote_packs.py": "e9d003b96a971b88b8e4ca456e2f44e522c96468cf27079b104aa97541d3ed1b",
+    "tests/contract/test_tq_retention.py": "9714252491a8fe445671268c96f9ac60a75424edcdd74eae81abd83a8a8894b7"
+  },
+  "before_source_install": ".runtime/maint002/before-source-install",
+  "readonly_compatibility_repair": {
+    "finding": "initial shared locks required root write access and nonquote gets joined maintenance lock; packed read connection used rw only",
+    "change": "nonquote put/get bypass maintenance locks; quote shared locks open existing lock O_RDONLY, readonly root without canonical lock allows immutable legacy read after publication recheck; packed read connections fallback to mode=ro when rw open unavailable, keeping rw journal recovery when permitted",
+    "schema_or_lifecycle_change": false,
+    "regressions": "six cases cover all five legacy dataset layers in readonly root both existing readonly lock and absent lock; packed DB444/root555 reopened through normal get",
+    "validation": "41 passed in5.28s; Ruff PASS; mypy4modules PASS",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium"
+  }
+}

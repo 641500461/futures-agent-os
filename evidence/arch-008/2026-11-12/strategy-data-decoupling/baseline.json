@@ -1,0 +1,344 @@
+{
+  "config": {
+    "schema_version": "arch007-installed-runtime/2",
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "decision_scope": "main-lh-i-simulation",
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "instrument": "DCE.LH2701",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "config_version": "41d9e81469ebf7039a3e89fcde84669ce9d1589568dd41bf1877375119018d30",
+    "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+    "binding_version": 2,
+    "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+    "mandate_version": 1,
+    "qualified_run_versions": [
+      "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26"
+    ],
+    "real_routing_enabled": false
+  },
+  "config_sha256": "7f1f6bd679521c0471bf2e3407701367b86c34c58f62bc22538ba37415016ce6",
+  "registries": {
+    "expert_registry": {
+      "path": ".runtime/maint004/experts.json",
+      "sha256": "4c2bb6b418b9b7cb7a683d8ae0166ae45220da8aa4fb5a1f96b4bcb33d6747ea",
+      "profiles": {
+        "execution_advisor": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-execution_advisor",
+            "revision": 4,
+            "role": "execution_advisor",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "4c9f34ba52dcaba08ba209b35d1706d0ca7996e81ca841c7c56d0900ca0a6411"
+        },
+        "main_select": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-main_select",
+            "revision": 5,
+            "role": "main_select",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 120
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "a345ef0497af8302ec591e0f4bd9605dc80c254ab9e23945369988e706dea7e7"
+        },
+        "main_synthesize": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-main_synthesize",
+            "revision": 5,
+            "role": "main_synthesize",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 120
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "eb8cbc4ad2e24b8071665132c986d43e0885539443e7dfd9ad8eb21b4aeb2b9d"
+        },
+        "market_regime": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-market_regime",
+            "revision": 4,
+            "role": "market_regime",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "2a030a0a397c10da275983f6b896890c55a26e2f6a201297f4348fc4b682ab53"
+        },
+        "portfolio": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-portfolio",
+            "revision": 4,
+            "role": "portfolio",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "7581d8972c2b81a454e286b647d6e85d4ffe2eee36d0ed99fee41cfa11ff149b"
+        },
+        "pre_trade_critic": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-pre_trade_critic",
+            "revision": 4,
+            "role": "pre_trade_critic",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "66027b0df93421e8eda8cd6b34fa8fe3fd3398bd1dbbf9a3093f2c0e791d1c24"
+        },
+        "research": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-research",
+            "revision": 4,
+            "role": "research",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "bfb4ac29ba9b26a9630d59de5782f5b9ae8417af0b5621bfa74b1ab09988b4a7"
+        },
+        "risk_analyst": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-risk_analyst",
+            "revision": 4,
+            "role": "risk_analyst",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "a6339ca9826cad57d73a99954b617c5f6cf50989b2a7fb9a39bc930f6a5bac86"
+        },
+        "strategy": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "profile_id": "arch003-strategy",
+            "revision": 4,
+            "role": "strategy",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "9c197e9b0ed8128499f50c4a5e7e8757e3b83ddfea6ad956e410fa99381020ec"
+        }
+      },
+      "activation": {
+        "mode": "SHADOW",
+        "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+        "decision_scope": "main-lh-i-simulation",
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "active_from": "2026-11-11T07:19:14.800880+00:00",
+        "active_until": "2026-12-10T16:00:00+00:00",
+        "profiles_sha256": "71b781081f4dfeaffd5e1bd7bfbcb13d26b4a0e860734b01714f2fadfd980421",
+        "installed_authority": {
+          "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+          "config_version": "41d9e81469ebf7039a3e89fcde84669ce9d1589568dd41bf1877375119018d30",
+          "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+          "mandate_version": 1,
+          "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+          "binding_version": 2,
+          "run_versions_sha256": "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26",
+          "authority_expires_at": "2026-12-11T00:00:00+08:00",
+          "validated_at": "2026-11-11T15:19:14.795924+08:00"
+        }
+      }
+    },
+    "full_phase_registry": {
+      "path": ".runtime/maint004/full.json",
+      "sha256": "f06b70c02fae7ccddf4a1ef2c27ac4cd7ba2986edfe4aea0ff37b5215ad0c130",
+      "profiles": {
+        "main_plan": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "revision": 4,
+            "role": "main_plan",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "084762604c17f9aee14ed0b52ed3a3be69732eef7c69eb6f8cf81747c053293c"
+        },
+        "portfolio": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "revision": 4,
+            "role": "portfolio",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "f7b4fb317c8e96d5cda8e2dc6d8aa7a3fc09dd3125873e371ea065a0fde71765"
+        },
+        "pre_trade_critic": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "revision": 4,
+            "role": "pre_trade_critic",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "2d929c04305f6c5d086ba506d897c5b61aaf2db85035ebf2ddb7efb62af15332"
+        },
+        "risk": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "revision": 4,
+            "role": "risk",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "556769c290c0c60d06c054a7837f5bfeb62073dd4879189d252e1b3212bfc5f3"
+        },
+        "strategy_plan": {
+          "config": {
+            "effort": "low",
+            "max_tokens": 32000,
+            "model": "gpt-6.1-sol",
+            "revision": 4,
+            "role": "strategy_plan",
+            "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+            "timeout_seconds": 60
+          },
+          "status": "COMPLETED",
+          "profile_sha256": "c505926e3ebd448a505eebc88d826a55201eee5dad70338a39f9a880cc0b6817"
+        }
+      },
+      "activation": {
+        "mode": "SIMULATION_PROPOSAL_ONLY",
+        "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+        "decision_scope": "main-lh-i-simulation",
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "active_from": "2026-11-11T07:19:24.413855+00:00",
+        "active_until": "2026-12-10T16:00:00+00:00",
+        "profiles_sha256": "b58ff5691dd4e314fc1cfb58b7ae4df0c0a6ee4a191754a188612a83b4a2aedc",
+        "installed_authority": {
+          "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+          "config_version": "41d9e81469ebf7039a3e89fcde84669ce9d1589568dd41bf1877375119018d30",
+          "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+          "mandate_version": 1,
+          "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+          "binding_version": 2,
+          "run_versions_sha256": "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26",
+          "authority_expires_at": "2026-12-11T00:00:00+08:00",
+          "validated_at": "2026-11-11T15:19:24.406556+08:00"
+        }
+      }
+    },
+    "execution_policy": {
+      "path": ".runtime/maint004/execution-policy.json",
+      "sha256": "14bf4df20857298b658e6f6b52a802c30f21c67543bb5a70f510958a5b235ab4",
+      "profiles": {},
+      "activation": null
+    }
+  },
+  "snapshot": {
+    "cutoff": "2026-11-12 17:40:25.083769+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "producer_strategies": [
+    {
+      "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+      "decision_scope": "main-lh-i-simulation",
+      "strategy_ref": "grok-bot-discretionary-v1"
+    }
+  ],
+  "mode": [
+    {
+      "version": 2,
+      "run_versions_sha256": "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26",
+      "expires_at": "2026-12-11 00:00:00+08:00",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      }
+    }
+  ],
+  "account_protection": [
+    {
+      "lots": 0,
+      "working_orders": 0,
+      "fills": 12,
+      "paused": false,
+      "fenced": false
+    }
+  ],
+  "fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    }
+  }
+}

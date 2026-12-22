@@ -19,6 +19,7 @@ from futures_agent_os.adapters import OfficialCodexAppServerTransport
 from futures_agent_os.reference_market_data import DatasetLayer, LocalFileDataStore
 from futures_agent_os.research_experiment.mvp_r_005 import MvpR005ModelWorkloads
 from futures_agent_os.research_experiment.mvp_r_003 import StructuredModelConfig
+from futures_agent_os.agent_orchestration.arch_model_budget import CURRENT_TOTAL_TOKEN_CAP
 from futures_agent_os.shared_kernel import EntityId, canonical_json_text, canonical_sha256
 from futures_agent_os.shared_kernel.observability import JsonValue
 
@@ -141,9 +142,27 @@ def run(
                     config,
                     result_port,
                     workloads,
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
+                    StructuredModelConfig(
+                        model,
+                        effort,
+                        expected_provider=provider,
+                        timeout_seconds=timeout_seconds,
+                        max_output_tokens=CURRENT_TOTAL_TOKEN_CAP,
+                    ),
+                    StructuredModelConfig(
+                        model,
+                        effort,
+                        expected_provider=provider,
+                        timeout_seconds=timeout_seconds,
+                        max_output_tokens=CURRENT_TOTAL_TOKEN_CAP,
+                    ),
+                    StructuredModelConfig(
+                        model,
+                        effort,
+                        expected_provider=provider,
+                        timeout_seconds=timeout_seconds,
+                        max_output_tokens=CURRENT_TOTAL_TOKEN_CAP,
+                    ),
                 )
             except Exception as error:
                 failure: dict[str, object] = {

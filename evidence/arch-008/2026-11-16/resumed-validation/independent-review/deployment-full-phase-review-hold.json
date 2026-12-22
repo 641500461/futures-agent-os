@@ -1,0 +1,20 @@
+{
+  "status": "PRIOR_ROLE_REPAIR_ACCEPTANCE_INSUFFICIENT_FOR_FULL_PHASE_RECOVERY_HOLD",
+  "at": "2026-11-16T03:51:26.859398+00:00",
+  "actual_state": "Pilot target unloaded, oldPID10725 absent; paused true/committed fence true created2026-11-16T03:47:40.303356Z; flat zero-working; old product hashes, new deadline test absent, no copied source.",
+  "review_omission": "13 isolated SQL tests exercised role/rollback/control mechanisms but did not execute the complete helper state machine, fake launchd outcomes, file copy and startup/clear phases. They do not certify full installer success.",
+  "reasoning": "A RuntimeError28ms after fence commit is inconsistent with the explicit10s old-PID timeout. Immediate launchd unload-status check or economic-guard mismatch remain hypotheses; precise safe failure code was not logged.",
+  "next_acceptance": [
+    "Escalated implementation per policy7",
+    "Reproduce old full-phase failure using actual disposable SQL and fake launcher",
+    "Cover delayed/unverified unload, exact economics, new log boundary, copy hashes, installed tests, start and own-fence clear",
+    "Exact recovery transition must identify the preserved task-owned fence by original request/time/account/scope/producer/economics/service/source state; token only in memory",
+    "No generic unknown-fence adoption, implicit cleanup, production permissions change or simulated provider fieldpass"
+  ],
+  "reviewer": {
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "production_actions": false
+}

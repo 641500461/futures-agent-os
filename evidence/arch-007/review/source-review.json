@@ -1,0 +1,71 @@
+{
+  "task": "ARCH-007",
+  "review_model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "review_role": "Independent from both producer and full-phase implementers; no production writes/service/Bot operations",
+  "verdict_ref": "paused-deployment-verdict.json",
+  "closed_findings": [
+    {
+      "issue": "Installed account could allow unmapped legacy strategy owner",
+      "resolution": "Account-level producer installation rejects any unbound strategy at final owner; independent direct legacy owner probe passes"
+    },
+    {
+      "issue": "Full-phase final ready check permitted changing to another qualified profile during calls",
+      "resolution": "Exact initial role identities compared after calls; independent valid revision swap probe defers"
+    },
+    {
+      "issue": "Internal owner projection inherited shadow zero-side-effects summary",
+      "resolution": "INTERNAL_SIMULATION_EPISODE now records canonical owner IDs/effects and explicit outcome; research_result retained"
+    },
+    {
+      "issue": "Expired workflow could reach owner before later checkpoint rejection",
+      "resolution": "Final workflow fence checked atomically under account lock using DB clock/token/lease before business effects; expired probe passes"
+    },
+    {
+      "issue": "Execution reader could select interleaved wrong instrument or future quote",
+      "resolution": "Exact canonical contract and as_of<=owner evaluation selection"
+    },
+    {
+      "issue": "Installed qualified runtime hash could lack current exact 14-role derivation",
+      "resolution": "Startup reconstructs all 9+5 role qualifications plus execution policy; private config/candidate exact match"
+    },
+    {
+      "issue": "Runtime identity revalidation would repeatedly invoke runner probes inside account locks",
+      "resolution": "Startup full qualification outside locks; final owner checks frozen small registry/policy file hashes"
+    },
+    {
+      "issue": "Lowercase SDK input incompatible with canonical uppercase contract scope",
+      "resolution": "Candidate normalizes SHFE.AG2612; scope and installed config verified"
+    },
+    {
+      "issue": "Internal scheduler startup failure exited protection capture",
+      "resolution": "Startup failure pauses control/generation and emits CRITICAL history then capture continues; actual held-lot hardstop regression passes"
+    }
+  ],
+  "runtime_assembly": [
+    "Existing capture/consume_snapshot independent from scheduler/model/notification work",
+    "Actual003 expert coordinator feeds full intent Strategy, three independent economic reviewers, then Main subject-only approval",
+    "BoundPlanRuntime submits full qualified intent through canonical preflight/sizing/reservation/gates and persistent simulation owner",
+    "Producer stable key account+scope, aliases share same binding and account risk authority, monotonic generation CAS",
+    "Queued legacy proposal claim immutable; stale generations refused at inbox and final owner",
+    "Legacy research revoked while reports/reviews remain deliverable and original records retained",
+    "Rollback pauses NEW_OPEN and cancels unfinished OPEN; filled lots retain hard protection across restart"
+  ],
+  "limits": [
+    "Positive economic chain provider responses are explicit fixtures; actual 14role qualifications do not prove a current positive trade",
+    "Historical003/fullphase candidate source facts remain immutable; no market-bar fabrication",
+    "Local trusted single-user boundary; no multi-user or tamper-hardening scope added",
+    "No real order routing; AG2612-only one lot/risk1000 authority verified; AU authority not added",
+    "ARCH008 full-day/trade-positive field acceptance is outside007"
+  ],
+  "deployment_pending": [
+    "Guarded paused install actual evidence",
+    "Fresh current Q4 and actual internal Main trace",
+    "Installed generation/legacy refusal and inventory preservation",
+    "Protection/rollback operational continuity"
+  ],
+  "source_manifest_ref": "final-freeze-and-config.json"
+}

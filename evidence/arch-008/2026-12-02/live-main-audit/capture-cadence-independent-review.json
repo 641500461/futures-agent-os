@@ -1,0 +1,77 @@
+{
+  "task": "ARCH-008 bounded small-future SDK reread cadence independent review",
+  "status": "ACCEPT",
+  "scope": "V2_PRIVATE_STAGED_CODE_ONLY_NOT_DEPLOYED_NO_RELEASE_APPROVAL",
+  "reviewed_at": "2026-12-02T14:19:42.637770+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "freeze_sha256": "88ee201bbda09637eb25a4d1b70907b3da37c81ed83706aa2233942501c055ec",
+    "patch_sha256": "95fcba4aeee8e57e9a62112cb25e9652c1970c174e082d17f1b137408a8e09bd",
+    "files": {
+      "src/futures_agent_os/adapters/tqsdk_quotes.py": {
+        "staged_sha256": "ad45ec79874ee00644c9bd1d73f38f3ded4b5edbc0af8e54ff6b2a3eb5c3a3da",
+        "baseline_sha256": "12ecafcc8719be3c5d296cd1c0b62bd16d263a9f96f828ee4525308298e69265"
+      },
+      "src/futures_agent_os/adapters/tqsdk_ram_stream.py": {
+        "staged_sha256": "c8103a569d4bce874608634cffac063fde23e90a25ab57935ee0dea1f64eed5c",
+        "baseline_sha256": "c8f263d3395a138e9757fd5fdcb8cf3bc722bf61219c5cb080e48540994499dc"
+      },
+      "scripts/run_live_event_pilot.py": {
+        "staged_sha256": "f2f1343d97d298162175f46ab33c5436767aaaa1e7af4c1c5167559e06e54b31",
+        "baseline_sha256": "ecf647fa5e93f8f77b21630377eb6869fae172c176d77ca3e9343bde0f339ee8"
+      },
+      "tests/contract/test_arch008_small_future_reread.py": {
+        "staged_sha256": "c03e43c09c3548a08d80244d211e0f9b54ac7279bc0f865f1b8b24a7bd723657",
+        "baseline_sha256": null
+      }
+    },
+    "mechanism_evidence_sha256": "847e022d61c1aae1983f2c6f0e92e8f4107a9d55a16437941fef2e8f42e0cfc8",
+    "private_check_sha256": "0ab5a1682993e4ed64310974b2eb40379262f3442180ed3361408feaa98dde86",
+    "input_hashes": {
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/iron-direct-vs-local-q4.json": "daa7b7314010dbda3aeaf9010e2540bb8a48592669d0cead8dd10eb43ab7a64a",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/iron-actual-read-after-source-time.json": "1b978139919465eeeacf343b061dbdbb1bc574d07a61db9e30b68dd75c1253d5"
+    }
+  },
+  "findings": [],
+  "resolved_edges": [
+    "V1capturedlead<=100ms could become>100mswaitrequest after wallclockbackstep; V2 explicitly min100ms and tests no futureadmission",
+    "V1could askSDKfornextqueuedupdate after otherconsumer alreadycrossed pendingtime, skipping nowvalid currentref; V2 duepassed branch performs real currentref reread first with<=1ms anti-spin and duration/stop clip"
+  ],
+  "independent_tests": {
+    "core": "59 passed in1.46s",
+    "core_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/staged/tests/contract/test_arch008_small_future_reread.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_maint003_ram_stream.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_local_005_tqsdk_quotes.py",
+    "adjacent_q4_snapshot_startup": "81 passed in1.55s",
+    "adjacent_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/staged/tests/contract/test_maint003_ram_snapshot.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_pilot_current_q4.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_arch008_pilot_startup_registry.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_legacy_pilot_configured_scope.py",
+    "private_timestamp_replay": "1 passed in1.28s",
+    "private_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/test_private_probe_offsets.py",
+    "additional_optin_invariants": "7PASS: sourcebackward/same-timestampvalue mutation/maincontractrollover stayfatal; crossedbook/missinglimits refused after reread; expiredsourcegrant andstopafterotherconsumer prevent pendingadmission",
+    "static": "Frozen4files/patch/mechanism/privatecheck/allinputhashes exact;3livepreimages unchanged; allother quoteadapterfunctions ASTunchanged, script existingfunction onlymain addskeyword and one newexactscopepredicate",
+    "offline_evidence_recompute": "106unique timestamp cases,105future firstreads with39.659..57.070ms lead independently recomputed"
+  },
+  "verified": [
+    "Allfuture timestamps remain rejected by normalize_tq_quote: age<0 raises TqFutureQuoteError subclassofTqQuoteError with same exact oldstr; stale rejection unchanged. No grace/tolerance/clockoffset or source-time rewriting",
+    "Typed subtype carries only actuallyparsedUTCsource_time/lead; accepted fact construction/price/limits/timezone/contract/source fields unchanged",
+    "Explicitboolean retry option defaultsFalse; script enables only exactcurrent LH/I simulation Main scope with real_routing_enabledFalse; malformed/nonbool optin rejected before connection",
+    "Only0<lead<=100ms shortens requestedSDKwait; earliesttarget across symbols, every symbolprocessed beforewait. Largefuture/stale keep normalwait and oldrefusal, and cannever be admitted while stillfuture",
+    "Everyadmission uses currentSDKreference payload reread with actualfresh per-symboldatetime; no cachedpendingpayload, no acquired_at=source_time fiction; sourcegrant checked again at actualreread",
+    "Duepassed aftercallback rereads currentrefs beforeapplying newerSDKupdate; immediateTrue/False SDKreturns get positive<=1ms anti-spin floor clippedby due/duration/stop; short request stays<=100ms under backstep",
+    "Opt-in eligible smallfuture is boundedpending ratherthanUNAVAILABLE/CURRENT statusflap; no newCURRENT until actualnormalize passes. Defaultoff,largefuture,stale and othererror text/status unchanged",
+    "Payload extraction stays inside original recoverableTqQuoteErrortry; injectedpayloaderrorsrecover onnextpoll foroptinFalse/True withoutmaskingprimary",
+    "Max_age30 caller and all5/30sQ4/snapshot/grant/account/SDK/calendar/rules/chronology/ordertruth requirements unchanged; oneAPI session+originalclose; adapternevercalls ordermethods",
+    "Existing timestamp chronology, same-timevalue immutability and contractrollover guards remain strict afterreread; independentextrasverify them inoptinTrue"
+  ],
+  "evidence_limits": [
+    "Private106timestamp replay uses explicitlysyntheticbook and synthetic testclock, not recoveredrealpackets orproof105actualquotesaccepted; initialfuture rejection remains mandatory",
+    "Rootsupplied separateactualread-after-source-time probe reports69samequoterechecks and sourcevisibleatadmission; no rawbook retained, not independentlyrepeated byreviewer",
+    "Rootreports exactV2fullregression2365pass/2existing skip and30s separateSDKcapture40accepted/38<=5sgaptriples withonlyoneCURRENT. Attributedrootobservations, not thisreviewer sourceconnection orproductionQ4 proof",
+    "Rootreports disjointcombinedoutagegateV2+cadenceV2sandbox2408pass/2skip and14archivedqualificationreplays/0newcalls/samebundle; combineddeployment notcoveredhere",
+    "Separate subscriptions receive differentmessages and installedoriginal ingress timestamps unavailable; mechanismdoesnot establishcauseofeveryproductiongap, productioncontinuity/nextQ4/strategy/ownerreadiness ortradingefficacy",
+    "100ms is requestedshortwait bound, not OS realtime completion guarantee; callbacks/SDK/host may delayactualreread, whose ownactualclock stillgoverns admission",
+    "Concrete futureexception subtype is additive; baseclass andstr compatibility maintained and repositorycatchers usebase. No admission criterion relaxed",
+    "Reviewer used fakeSDK/offlinetests only; no productionDB/provider/account/source/socket/process/service/send operations orlive source/config edits",
+    "Candidate remains private staged, current170budget/modelpolicy unchanged; no deployment orrelease authorization"
+  ]
+}

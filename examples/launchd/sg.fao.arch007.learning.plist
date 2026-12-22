@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/qiu/work/futures-agent-os</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PYTHONUNBUFFERED</key>
+		<string>1</string>
+	</dict>
+	<key>Label</key>
+	<string>sg.fao.arch007.learning</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/qiu/work/futures-agent-os/.venv/bin/python</string>
+		<string>/Users/qiu/work/futures-agent-os/scripts/run_arch007_learning_daemon.py</string>
+		<string>--database-url</string>
+		<string>REPLACE_WITH_EXPLICIT_DATABASE_URL</string>
+		<string>--installed-runtime</string>
+		<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-installed-runtime.json</string>
+		<string>--binding-registry</string>
+		<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-learning-bindings.json</string>
+		<string>--poll-seconds</string>
+		<string>5</string>
+	</array>
+	<key>StandardOutPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-learning.stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/arch007-learning.stderr.log</string>
+</dict>
+</plist>

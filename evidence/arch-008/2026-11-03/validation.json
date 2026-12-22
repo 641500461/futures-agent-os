@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-11-03T03:48:10.322575+00:00",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-03/test_collector.py",
+      "result": "PASS",
+      "count": 5
+    },
+    {
+      "command": ".venv/bin/ruff check evidence/arch-008/2026-11-03/*.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/ruff format --check evidence/arch-008/2026-11-03/*.py",
+      "result": "PASS",
+      "count": 4
+    },
+    {
+      "command": "git diff --check -- docs/HANDOFF.md docs/ROADMAP.md docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md evidence/arch-008",
+      "result": "PASS"
+    },
+    {
+      "method": "default detect_secrets scan_file on all new2026-11-03 scripts/json/jsonl; no exclusions/baseline",
+      "result": "PASS",
+      "findings": []
+    }
+  ],
+  "collector_advance_verified": {
+    "first_daemon_sample": "2026-11-03T11:46:32.949944+08:00",
+    "second_daemon_sample": "2026-11-03T11:47:33.010403+08:00",
+    "total_file_rows_at_verification": 4,
+    "consecutive_errors": 0
+  },
+  "initial_sampling_failure_retained": true,
+  "full_task_acceptance": "PENDING",
+  "runtime_mutation": false
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "maint002-independent-readonly-compatibility-review/1",
+  "at_utc": "2026-11-10T04:39:28.046599+00:00",
+  "decision": "ACCEPT_FINAL_SOURCE_DEPLOYMENT_PENDING",
+  "reviewer": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/storage_review",
+    "independent_of_implementation": true,
+    "model_escalation": false
+  },
+  "prior_review": "independent-review.json",
+  "prior_review_retained_unchanged": true,
+  "scope": "Follow-up read-only legacy/nonquote and packed compatibility fix; no storage format change. No production DB/lifecycle/migration mutations performed by reviewer.",
+  "source_sha256": {
+    "src/futures_agent_os/reference_market_data/quote_packs.py": "e6e27f7b5dc9e6bbe326c6c1deb75ae5742067579722b8133a758eb2e852b9ac",
+    "src/futures_agent_os/reference_market_data/quote_pack_migration.py": "4902d732f2a52563dd409d824015979007f658aa322ec248122ad3d2f8f6a9b5",
+    "src/futures_agent_os/reference_market_data/data_lake.py": "3d5c3b77805d1aab55db3e98e17e40ce2c187bad7cd8adc21c1befa67e2235e0",
+    "src/futures_agent_os/reference_market_data/tq_retention.py": "fec5349db8a8cbe22838e6c7e4e6e6b11e9553761c932495f34ebd4bf4d8690b",
+    "src/futures_agent_os/adapters/tqsdk_pit_dataset.py": "5a9e5173284d3a016efefefb68c93f3db58a4fe7fe4525c2f156c3bb0a92aa8f",
+    "src/futures_agent_os/adapters/tqsdk_quote_quality.py": "21a1973cb2e306f9de975ee3403c8f332cd33c53de6b943cd0d61400593931d4",
+    "scripts/pack_grok_quote_data.py": "6f3292f19e7c9f64af577ba2c590b2da38da6215fd3d06581fa8314b93c628a5",
+    "tests/contract/test_quote_packs.py": "e9d003b96a971b88b8e4ca456e2f44e522c96468cf27079b104aa97541d3ed1b",
+    "tests/contract/test_tq_retention.py": "9714252491a8fe445671268c96f9ac60a75424edcdd74eae81abd83a8a8894b7"
+  },
+  "findings": {
+    "readonly_get_regression": "RESOLVED: public get succeeded for14 independent chmod0555 root cases as uid501, all five layers and both quote layouts, lock absent or read-only existing, packed DB0444. File namespace/content/mtime snapshots unchanged. Nonquote put produced no quote lock.",
+    "crash_recovery": "PASS: prior abrupt os._exit(71) before seal commit followed by read reopens hot journal,255 prior records intact,0 uncommitted batches,integrity_check ok. Writable reader rw preference retained; true readonly copies use ro fallback.",
+    "scope_limit": "Writable legacy quote roots may create a coordination marker on first read; readonly copies without marker use legacy immutable-read fallback. No claim of concurrency against an external writer for immutable readonly roots."
+  },
+  "validation": {
+    "targeted_pytest": {
+      "passed": 103,
+      "exit_code": 0,
+      "command": ".venv/bin/pytest -q tests/contract/test_quote_packs.py tests/contract/test_data_lake_contracts.py tests/contract/test_tq_retention.py tests/contract/test_grok_003_capture_source.py tests/contract/test_local_006_quote_observation.py tests/contract/test_local_005_tqsdk_quotes.py tests/contract/test_grok_003_startup_isolation.py tests/contract/test_grok_006_dynamic_daily_limits.py tests/contract/test_local_008_tqsdk_pit_dataset.py tests/contract/test_local_008_tqsdk_use_admission.py",
+      "elapsed_seconds": 7.64
+    },
+    "ruff": "PASS two changed source modules + new official tests",
+    "mypy": "PASS four storage modules",
+    "independent_probes": [
+      {
+        "command": ".venv/bin/python evidence/maint-002/2026-11-10/independent_readonly_probe.py",
+        "exit_code": 0,
+        "result": {
+          "uid": 501,
+          "cases": [
+            {
+              "layer": "raw",
+              "packed": false,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "raw",
+              "packed": false,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "raw",
+              "packed": true,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "raw",
+              "packed": true,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "normalized_pit",
+              "packed": false,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "normalized_pit",
+              "packed": false,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "normalized_pit",
+              "packed": true,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "normalized_pit",
+              "packed": true,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "features",
+              "packed": false,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "features",
+              "packed": false,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "datasets",
+              "packed": false,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "datasets",
+              "packed": false,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "artifacts",
+              "packed": false,
+              "existing_lock": false,
+              "equal_and_no_file_changes": true
+            },
+            {
+              "layer": "artifacts",
+              "packed": false,
+              "existing_lock": true,
+              "equal_and_no_file_changes": true
+            }
+          ]
+        }
+      },
+      {
+        "command": ".venv/bin/python evidence/maint-002/2026-11-10/independent_identity_probe.py",
+        "exit_code": 0,
+        "result": {
+          "legacy_retry_keeps_representation": true,
+          "packed_retry_via_legacy": true,
+          "shared_content_distinct_ids": true,
+          "full_manifest_hash_preserved": true,
+          "cross_mode_conflicts_rejected": true
+        }
+      },
+      {
+        "command": ".venv/bin/python evidence/maint-002/2026-11-10/independent_retention_probe.py",
+        "exit_code": 0,
+        "result": {
+          "legacy_child_packed_ancestor_batch_rewrite_repeat": {
+            "passed": true,
+            "deleted": 520
+          },
+          "packed_child_legacy_ancestor": {
+            "passed": true,
+            "pinned": 1
+          }
+        }
+      },
+      {
+        "command": ".venv/bin/python evidence/maint-002/2026-11-10/independent_concurrency_probe.py",
+        "exit_code": 0,
+        "result": {
+          "mixed_layout_conflicting_id_one_winner": true,
+          "seal_failure_atomic_rollback_and_retry": true
+        }
+      },
+      {
+        "command": ".venv/bin/python evidence/maint-002/2026-11-10/independent_crash_probe.py",
+        "exit_code": 0,
+        "result": {
+          "abrupt_os_exit_before_seal_commit": true,
+          "reopened_prior_records": 255,
+          "sqlite_integrity": "ok"
+        }
+      }
+    ]
+  },
+  "production_acceptance": "PENDING root-controlled migration/lifecycle and fresh post-start actual Q4 gold/silver storage readback/recovery/resume. Previous source review operational lock-duration limits remain."
+}

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 from dataclasses import dataclass
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 import json
@@ -91,7 +92,15 @@ def _rule_projection(path: Path, contracts: frozenset[str]) -> dict[str, Any]:
     selected = [item for item in raw if item["actual_contract"].upper() in contracts]
     if not selected:
         raise ValueError("no reviewed rule for this exact contract")
-    return {**payload, field: selected}
+    projected = {**payload, field: selected}
+    if schema == TQ_DYNAMIC_RULE_RELEASE_SCHEMA and "simulation_open_grants" in payload:
+        grants = payload["simulation_open_grants"]
+        if not isinstance(grants, list) or any(
+            not isinstance(item, dict) or not isinstance(item.get("actual_contract"), str) for item in grants
+        ):
+            raise ValueError("dynamic release contains an unscoped OPEN grant")
+        projected["simulation_open_grants"] = [item for item in grants if item["actual_contract"].upper() in contracts]
+    return projected
 
 
 @contextmanager
@@ -207,6 +216,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--root", type=Path, required=True)
     result.add_argument("--database-url", default=os.environ.get("FAO_DATABASE_URL"))
     result.add_argument("--duration-seconds", type=int, default=15)
+    result.add_argument("--internal-config", type=Path, help="Explicit installed ARCH007 simulation-only composition")
     return result
 
 
@@ -223,6 +233,15 @@ def subscribed_symbols(configured: tuple[str, ...], actual_contracts: tuple[str,
         if direct not in symbols:
             symbols.append(direct)
     return tuple(symbols)
+
+
+def capture_symbol_candidates(startup: StartupCandidates) -> dict[str, TqContractMetadataCandidate]:
+    """Prebind exact direct aliases from admitted metadata for later durable exposure."""
+    bindings = dict(startup.admitted)
+    for candidate in startup.candidates:
+        direct = subscribed_symbols((), (candidate.actual_contract,))[0]
+        bindings.setdefault(direct, candidate)
+    return bindings
 
 
 def durable_exposure(engine: Engine) -> tuple[str, ...]:
@@ -260,16 +279,21 @@ def validate_recovered_dynamic_authority(
     now: RecordedAt,
     instruments: frozenset[str] | None = None,
 ) -> None:
-    """Keep durable actual-contract exposure under the same reviewed authority after restart."""
+    """Keep durable Q4 anchors and exposure under reviewed authority after restart."""
     with engine.connect() as connection:
         all_lots = (
-            connection.execute(text("""SELECT instrument,multiplier,trading_date FROM fao.grok_simulation_lot"""))
+            connection.execute(
+                text("""SELECT l.instrument,l.multiplier,l.trading_date,o.accepted_at,o.rule_id
+                FROM fao.grok_simulation_lot l
+                JOIN fao.grok_simulation_fill f ON f.fill_id=l.source_fill_id
+                JOIN fao.grok_simulation_order o ON o.order_id=f.order_id""")
+            )
             .mappings()
             .all()
         )
         all_pending = (
             connection.execute(
-                text("""SELECT instrument,multiplier FROM fao.grok_simulation_order
+                text("""SELECT instrument,multiplier,accepted_at,rule_id FROM fao.grok_simulation_order
             WHERE source_ref='local-simulation:grok-002' AND status IN ('WORKING','PARTIALLY_FILLED')""")
             )
             .mappings()
@@ -278,22 +302,71 @@ def validate_recovered_dynamic_authority(
         lots = tuple(row for row in all_lots if instruments is None or row["instrument"] in instruments)
         pending = tuple(row for row in all_pending if instruments is None or row["instrument"] in instruments)
         exposed = {row["instrument"] for row in lots} | {row["instrument"] for row in pending}
-        if not exposed:
-            return
+        fact_instruments = list(instruments if instruments is not None else exposed)
         facts = (
             connection.execute(
-                text("""SELECT instrument,policy_sha256,economic_sha256
+                text("""SELECT instrument,trading_date,fact_sha256,policy_sha256,economic_sha256
             FROM fao.grok_daily_price_limit WHERE instrument = ANY(:instruments)"""),
-                {"instruments": list(exposed)},
+                {"instruments": fact_instruments},
             )
             .mappings()
             .all()
         )
     reviewed = {rule.content_sha256: rule for rule in rules.rules}
     anchored = {row["instrument"] for row in facts}
-    if anchored != exposed or any(
-        row["policy_sha256"] != rules.policy.content_sha256 or row["economic_sha256"] not in reviewed for row in facts
-    ):
+    reviewed_policies = {
+        policy.content_sha256 for policy in (rules.policy, *rules.historical_policies, *rules.future_policies)
+    }
+    if any(row["policy_sha256"] not in reviewed_policies or row["economic_sha256"] not in reviewed for row in facts):
+        raise ValueError("durable daily-limit authority is absent from reviewed history")
+    for fact in facts:
+        date = TradingDate(fact["trading_date"])
+        outcome = registry.resolve(fact["instrument"], now)
+        if isinstance(outcome, Failure):
+            raise ValueError("durable daily-limit exact contract is absent from current registry")
+        try:
+            policy = rules.policy_for(date, now)
+            economic = rules.rule_for(outcome.target, date, now)
+        except ValueError as error:
+            raise ValueError("durable daily-limit authority lacks dated coverage") from error
+        if policy.content_sha256 != fact["policy_sha256"] or economic.content_sha256 != fact["economic_sha256"]:
+            raise ValueError("durable daily-limit authority differs from reviewed dated history")
+    for row in (*lots, *pending):
+        outcome = registry.resolve(row["instrument"], now)
+        if isinstance(outcome, Failure):
+            raise ValueError("durable OPEN exact contract is absent from current registry")
+        accepted = RecordedAt.from_datetime(row["accepted_at"])
+        if "trading_date" in row:
+            accepted_date = TradingDate(row["trading_date"])
+        else:
+            accepted_local = ShanghaiTimestamp.from_iso(
+                accepted.value.astimezone(ZoneInfo("Asia/Shanghai")).isoformat()
+            )
+            resolution = TradingDateService(calendar).resolve(outcome.target.variety, accepted_local, now)
+            if isinstance(resolution, Failure):
+                raise ValueError("durable pending OPEN lacks visible accepted trading date")
+            accepted_date = resolution.trading_date
+        economic = rules.rule_for(outcome.target, accepted_date, now)
+        if economic.offset_rules.open_allowed:
+            continue
+        grant = rules.open_grant_for(outcome.target, accepted)
+        matching_facts = tuple(
+            fact
+            for fact in facts
+            if fact["instrument"] == row["instrument"] and fact["trading_date"] == accepted_date.value
+        )
+        if grant is None or len(matching_facts) != 1:
+            raise ValueError("durable local simulation OPEN grant is absent from reviewed history")
+        fact = matching_facts[0]
+        identity = (
+            f"{row['instrument']}:{accepted_date}:{economic.content_sha256}:"
+            f"{fact['policy_sha256']}:{fact['fact_sha256']}:simulation-open:{grant.content_sha256}"
+        )
+        if row["rule_id"] != EntityId.deterministic("contract_rule", identity).value:
+            raise ValueError("durable OPEN rule differs from reviewed simulation grant")
+    if not exposed:
+        return
+    if not exposed.issubset(anchored):
         raise ValueError("active exposure differs from durable daily-limit authority")
     for row in (*lots, *pending):
         outcome = registry.resolve(row["instrument"], now)
@@ -329,20 +402,48 @@ def validate_recovered_dynamic_authority(
             day = future[0]
         if day > horizon:
             raise ValueError("durable exposure passed reviewed last trading date")
-        # Conservatively require authority on every intervening calendar day.
-        while day <= horizon:
+        visible_sessions = sorted(
+            {
+                schedule.trading_date.value
+                for schedule in calendar.schedules
+                if schedule.variety == outcome.target.variety
+                and schedule.trading_date.value > day
+                and schedule.provenance.is_visible_at(now)
+                and any(
+                    resolved.schedule == schedule and resolved.trading_date == schedule.trading_date
+                    for session in schedule.sessions
+                    for phase in session.phases
+                    if phase.phase is SessionPhase.CONTINUOUS
+                    for resolved in (service.resolve(outcome.target.variety, phase.starts_at, now),)
+                    if not isinstance(resolved, Failure)
+                )
+            }
+        )
+        if not visible_sessions:
+            raise ValueError("durable exposure lacks a visible next trading session")
+        next_day = visible_sessions[0]
+        gap = day + timedelta(days=1)
+        while gap < next_day:
+            if gap.weekday() < 5 and not any(
+                closure.exchange == outcome.target.variety.exchange
+                and closure.calendar_date == gap
+                and closure.provenance.is_visible_at(now)
+                for closure in calendar.closures
+            ):
+                raise ValueError("durable exposure has an unproven calendar gap")
+            gap += timedelta(days=1)
+        for protected_day in (day, next_day):
             try:
-                current = rules.rule_for(outcome.target, TradingDate(day), now)
+                current = rules.rule_for(outcome.target, TradingDate(protected_day), now)
             except ValueError as error:
-                raise ValueError("durable exposure lacks continuous reviewed future authority") from error
+                raise ValueError("durable exposure lacks reviewed active and next-session authority") from error
             if (
-                current.last_trading_date.value < horizon
+                current.last_trading_date.value < protected_day
                 or not current.offset_rules.close_allowed
                 or not current.offset_rules.close_today_allowed
                 or current.multiplier.amount != row["multiplier"]
             ):
-                raise ValueError("durable exposure lacks future close and daily-limit coverage")
-            day += timedelta(days=1)
+                raise ValueError("durable exposure lacks active and next-session close authority")
 
 
 def recovery_blocked_scopes(
@@ -352,9 +453,10 @@ def recovery_blocked_scopes(
     calendar,
     now: RecordedAt,
     exposed_contracts: tuple[str, ...],
+    candidate_contracts: tuple[str, ...] = (),
 ) -> frozenset[str]:
     blocked: set[str] = set()
-    for instrument in exposed_contracts:
+    for instrument in sorted(set(exposed_contracts) | set(candidate_contracts)):
         try:
             validate_recovered_dynamic_authority(engine, rules, registry, calendar, now, frozenset((instrument,)))
         except ValueError:
@@ -425,6 +527,20 @@ class ProtectedCapture:
         self.source.close()
 
 
+def source_replacement_provider(runtime, installed_config, grants):
+    """Bind this instance's accepted immutable config, never reread later disk state."""
+    frozen_config = deepcopy(installed_config)
+
+    def context(symbol):
+        return {
+            **runtime.source_replacement_context(symbol),
+            "installed_runtime": deepcopy(frozen_config),
+            "grants": grants,
+        }
+
+    return context
+
+
 def main() -> int:
     args = parser().parse_args()
     if not args.database_url:
@@ -457,7 +573,7 @@ def main() -> int:
         print(f"grok-simulation: {symbol} startup unavailable ({reason})", file=sys.stderr)
     registry = build_tq_instrument_registry(candidates)
     now = RecordedAt.from_datetime(datetime.now(UTC))
-    admitted = dict(startup.admitted)
+    admitted = capture_symbol_candidates(startup)
 
     def rule_loader(as_of: RecordedAt):
         return _load_scoped_rules(args.rule_file, registry, candidates, as_of)
@@ -557,7 +673,17 @@ def main() -> int:
 
     if isinstance(rules, DynamicRuleRelease):
         calendar = calendar_provider(now)
-        blocked_scopes.update(recovery_blocked_scopes(engine, rules, registry, calendar, now, exposed_contracts))
+        blocked_scopes.update(
+            recovery_blocked_scopes(
+                engine,
+                rules,
+                registry,
+                calendar,
+                now,
+                exposed_contracts,
+                tuple(candidate.actual_contract.upper() for candidate in candidates),
+            )
+        )
     startup_outages = tuple(symbol for symbol, _ in startup.failed) + tuple(
         symbol for symbol in symbols if _scope(symbol) in blocked_scopes
     )
@@ -582,7 +708,7 @@ def main() -> int:
         daily_limit_conflict_handler=record_daily_limit_conflict,
         blocked_scopes=frozenset(blocked_scopes),
         blocked_symbols=frozenset(symbol for symbol, _ in startup.failed),
-        symbol_contracts={symbol: candidate.actual_contract.upper() for symbol, candidate in startup.admitted},
+        symbol_contracts={symbol: candidate.actual_contract.upper() for symbol, candidate in admitted.items()},
         symbol_rule_loader=symbol_rule_loader,
         symbol_calendar_provider=symbol_calendar_provider,
         calendar_provider=calendar_provider,
@@ -604,6 +730,25 @@ def main() -> int:
         operator.snapshot_resolver = runtime.snapshot_for_id
         source.poll_operator = runtime.poll_operator_commands
         source.symbol_failure_handler = runtime.capture_symbol_failed
+        if args.internal_config is not None:
+            from futures_agent_os.adapters.internal_deployment import installed_scheduler, fail_closed_internal_startup
+
+            try:
+                accepted_config_bytes = args.internal_config.read_bytes()
+                accepted_config = json.loads(accepted_config_bytes)
+                internal = installed_scheduler(
+                    engine, args.internal_config, runtime.snapshot_for_instrument, owner_constitution()
+                )
+                if args.internal_config.read_bytes() != accepted_config_bytes:
+                    raise ValueError("installed config changed during runtime startup")
+                operator.source_replacement_context_provider = source_replacement_provider(
+                    runtime, accepted_config, source.grants
+                )
+                internal.start(stopping)
+            except Exception as error:
+                # Only cognition is degraded. Capture, hard protection and the
+                # canonical operator remain on the existing independent owner.
+                print(json.dumps(fail_closed_internal_startup(engine, error)), flush=True)
         runtime.run(stop=stopping, startup_outages=startup_outages)
     finally:
         source.close()

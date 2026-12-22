@@ -1,0 +1,44 @@
+{
+  "schema_version": "arch008-model-input-budget-repair/1",
+  "recorded_at": "2026-11-06T05:48:29.339138+00:00",
+  "status": "FROZEN_AWAIT_INDEPENDENT_REVIEW_CANONICAL_PAUSED_MAIN_RELOAD_AND_ACTUAL_NEW_RECEIPTS",
+  "files": {
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "2fabf60",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "4f88d19",
+    "tests/contract/test_arch_008_research_model_view.py": "e1306c0"
+  },
+  "changed_old_critical_reference_count": 3,
+  "unchanged_old_critical_reference_count": 23,
+  "all15_worker_refs_unchanged": true,
+  "budget_tokens_unchanged": 20000,
+  "graph_budget_unchanged": true,
+  "prompts_schemas_unchanged": true,
+  "main_current_state": "Canonicalstoppedwhileg14PAUSED;other3running;no g15/resume",
+  "archive": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/model-view-budget-source-delta-20261106-v1.tar.gz",
+  "archive_roundtrip_bytes_verified": true,
+  "original_source_archive_ref": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/source-snapshot-20261106-v1.tar.gz",
+  "original_test_source_supplement_ref": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/source-test-helpers-supplement-20261106-v1.tar.gz",
+  "actual_failed_source_preservation": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json",
+  "actual_byte_parity_proof": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/model-view-budget-repair-actual-byte-parity-20261106.json",
+  "tests": {
+    "model_view_actualfixtures_and_callsite": 21,
+    "previous_related_arch003_arch007_targeted_run": "75PASS beforefinaladditionalcallsiteassertion; final21modelview/callsitesPASS",
+    "lint": "PASS",
+    "mypy_twofiles": "PASS"
+  },
+  "new_token_fit": "NOT_OBSERVED_untilfreshpausednewprocessnaturalrequests;bytesarenotatokenfitguarantee",
+  "provider_or_service_actions_by_implementer": false,
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "old_file_sha256_prefixes": {
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "1be30e7",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "b09781d",
+    "tests/contract/test_arch_008_research_model_view.py": "a94637c"
+  },
+  "profiles_before_after_prefixes": {
+    "role_bundle": "658a2ac",
+    "worker_profile": "7a56f87"
+  },
+  "archive_sha256_prefix7": "d2a57c6"
+}

@@ -1,0 +1,507 @@
+{
+  "task": "ARCH-008",
+  "upgrade_status": "DEPLOYED_AND_VERIFIED",
+  "overall_task_status": "IN_PROGRESS",
+  "scope": "main-lh-i-simulation",
+  "target": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low"
+  },
+  "implementation": {
+    "configured_model": "gpt-6.1-sol",
+    "configured_reasoning_effort": "medium",
+    "observed_host_model": "NOT_EXPOSED",
+    "observed_host_reasoning_effort": "NOT_EXPOSED"
+  },
+  "reviewer": {
+    "configured_model": "gpt-6.1-sol",
+    "configured_reasoning_effort": "medium",
+    "observed_host_model": "NOT_EXPOSED",
+    "observed_host_reasoning_effort": "NOT_EXPOSED",
+    "status": "ACCEPT"
+  },
+  "coordinator": {
+    "observed_host_model": "NOT_EXPOSED",
+    "observed_host_reasoning_effort": "NOT_EXPOSED"
+  },
+  "provider_probe": {
+    "status": "completed",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 4808,
+      "outputTokens": 15,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 4823
+    },
+    "model_error": null,
+    "reasoning_effort_error": null,
+    "keys": [
+      "cost_amount",
+      "cost_available",
+      "cost_mode",
+      "dynamic_calls",
+      "final_texts",
+      "item_types",
+      "latencyMs",
+      "model",
+      "model_provider",
+      "provider_environment",
+      "provider_response_observed",
+      "provider_turn_started",
+      "reasoning_effort",
+      "reroutes",
+      "response_id",
+      "server_requests",
+      "status",
+      "timed_out",
+      "usage"
+    ]
+  },
+  "qualification": {
+    "old_bundle": "8544218c4e28841b7459b52ddd33390dec53a654f61135fc48a34f9238a3582a",
+    "new_bundle": "eac789b2fd834e411f0112d2401e25250780ef4da7552ed08ef6cd758801755b",
+    "qualifications": [
+      {
+        "role": "experts:execution_advisor",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6757,
+          "outputTokens": 352,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7109
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:main_select",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 26280,
+          "outputTokens": 1046,
+          "reasoningOutputTokens": 31,
+          "totalTokens": 27326
+        },
+        "budget": {
+          "tokens": null,
+          "wall_seconds": 120,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:main_synthesize",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 32653,
+          "outputTokens": 1196,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 33849
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 120,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:market_regime",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 25402,
+          "outputTokens": 847,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 26249
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:portfolio",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 3968,
+          "inputTokens": 6781,
+          "outputTokens": 306,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7087
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:pre_trade_critic",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6841,
+          "outputTokens": 524,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7365
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:research",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 25400,
+          "outputTokens": 1244,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 26644
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:risk_analyst",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6789,
+          "outputTokens": 432,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7221
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "experts:strategy",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 32040,
+          "outputTokens": 976,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 33016
+        },
+        "budget": {
+          "tokens": 50000,
+          "wall_seconds": 60,
+          "tools": 0
+        }
+      },
+      {
+        "role": "full:main_plan",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 7019,
+          "outputTokens": 224,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7243
+        },
+        "budget": {
+          "tokens": 50000,
+          "tools": 0,
+          "wall_seconds": 60
+        }
+      },
+      {
+        "role": "full:portfolio",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6979,
+          "outputTokens": 208,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7187
+        },
+        "budget": {
+          "tokens": 50000,
+          "tools": 0,
+          "wall_seconds": 60
+        }
+      },
+      {
+        "role": "full:pre_trade_critic",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6983,
+          "outputTokens": 383,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7366
+        },
+        "budget": {
+          "tokens": 50000,
+          "tools": 0,
+          "wall_seconds": 60
+        }
+      },
+      {
+        "role": "full:risk",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 6993,
+          "outputTokens": 272,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7265
+        },
+        "budget": {
+          "tokens": 50000,
+          "tools": 0,
+          "wall_seconds": 60
+        }
+      },
+      {
+        "role": "full:strategy_plan",
+        "status": "COMPLETED",
+        "failure": null,
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 4224,
+          "inputTokens": 7061,
+          "outputTokens": 201,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 7262
+        },
+        "budget": {
+          "tokens": 50000,
+          "tools": 0,
+          "wall_seconds": 60
+        }
+      }
+    ]
+  },
+  "checks": {
+    "status": "PASS_ISOLATED_POSTGRESQL_LIFECYCLE",
+    "postgresql_revision": "0038_arch008_instrument_scope",
+    "production_writes": 0,
+    "fixture_launchd": true,
+    "lifecycle": {
+      "passed": 2,
+      "skipped": 0,
+      "log_sha256": "99db33d5c94c6f7da021687c7391181685cc33299c5435b1c861e2db3be3ec87"
+    },
+    "full_phase": {
+      "passed": 12,
+      "skipped": 0,
+      "log_sha256": "eb27a136c18598aedc0e4f11e6893b614a04335a9faf3ec03433325d777e2663"
+    },
+    "regression": {
+      "passed": 2185,
+      "skipped": 2,
+      "log_sha256": "95934db422e274990edf51417e854539f8e1e71a8bcc8ef7a5844e9d8bc0c9e5"
+    },
+    "independent": [
+      {
+        "command": ".venv/bin/python -m pytest -q tests/contract/test_arch008_model_upgrade.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_007_full_phase.py tests/contract/test_arch008_system_token_floor.py tests/contract/test_arch008_main_select_uncapped.py tests/contract/test_arch008_strategy_budget.py tests/contract/test_arch008_synthesis_budget.py",
+        "result": "PASS",
+        "collected_tests": 231,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python .runtime/arch008-model-62/release/check_candidate.py --experts .runtime/arch008-model-62/candidate/experts.json --full .runtime/arch008-model-62/candidate/full.json --policy .runtime/arch008-model-62/baseline/execution-policy.json",
+        "result": {
+          "bundle": "eac789b2fd834e411f0112d2401e25250780ef4da7552ed08ef6cd758801755b",
+          "roles": 14,
+          "historical_replays": 14
+        },
+        "exit_code": 0
+      }
+    ],
+    "installed_tests": {
+      "passed": 134,
+      "log_sha256": "cdd5f8044579312e034bdc6052e615aa040c644b7651f9a57d496bd75f1ad34a"
+    },
+    "ruff": "six changed files lint and formatting passed"
+  },
+  "cutover": {
+    "local_date": "2026-11-24",
+    "preflight_active_generation": 19,
+    "pause_at": "2026-11-24T02:02:50.736364+00:00",
+    "resume_at": "2026-11-24T02:05:12.749852+00:00",
+    "temporary_readiness_refusals": 9,
+    "preflight_source_phase_end": "2026-11-24 02:15:00+00:00",
+    "resume_sources": [
+      {
+        "instrument": "DCE.I2701",
+        "quality": "Q4_EXECUTION",
+        "event_time": "2026-11-24T02:05:11.134000+00:00"
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "quality": "Q4_EXECUTION",
+        "event_time": "2026-11-24T02:05:09.634000+00:00"
+      }
+    ],
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "status": "COMPLETED",
+      "completed_at": "2026-11-24 10:05:12.746286+08:00"
+    },
+    "producer": {
+      "producer_id": "internal-main",
+      "generation": 21,
+      "state": "ACTIVE",
+      "config_version": "db14fc58c8137779adcce98ea590e7c6a3af4b293b390902c54f1dd5d20f8f96"
+    },
+    "mode_binding_version": 11,
+    "main_pid": 11121,
+    "positions_and_orders": {
+      "open_lots": 0,
+      "working_orders": 0,
+      "orders": 12,
+      "fills": 12,
+      "ledger": 18
+    },
+    "schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    },
+    "real_routing_enabled": false,
+    "authority_scope_and_expiry_preserved": true
+  },
+  "feishu": {
+    "status": "FEISHU_RELOADED",
+    "observed_at": "2026-11-24T02:05:28.260494+00:00",
+    "old_pid": 728,
+    "new_pid": 12906,
+    "source_projection_startup": "NO_DEGRADATION_OBSERVED",
+    "durable_projection_bindings": 3,
+    "routing_file_preserved": true,
+    "direct_messages_sent_by_repair": 0
+  },
+  "natural_model_receipts": {
+    "observed_at": "2026-11-24 02:11:47.855234+00:00",
+    "generation": 21,
+    "complete": true,
+    "roles_by_instrument": {
+      "DCE.LH2701": [
+        "main_select"
+      ],
+      "DCE.I2701": [
+        "main_select"
+      ]
+    },
+    "traces": [
+      {
+        "run_id": "41dd322e-9af3-5585-8e20-1acab863e7a9",
+        "trigger_origin": "SCHEDULE",
+        "created_at": "2026-11-24 10:10:04.296283+08:00",
+        "run_status": "COMPLETED",
+        "instrument": "DCE.I2701",
+        "recorded_at": "2026-11-24 10:10:31.597395+08:00",
+        "role": "main_select",
+        "status": "COMPLETED",
+        "decision": "NO_TRADE",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "total_tokens": "30550"
+      },
+      {
+        "run_id": "a6806d2d-29e8-595c-a538-fddb2c6532b3",
+        "trigger_origin": "SCHEDULE",
+        "created_at": "2026-11-24 10:10:02.470650+08:00",
+        "run_status": "COMPLETED",
+        "instrument": "DCE.LH2701",
+        "recorded_at": "2026-11-24 10:10:32.326591+08:00",
+        "role": "main_select",
+        "status": "COMPLETED",
+        "decision": "NO_TRADE",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "total_tokens": "30648"
+      }
+    ]
+  },
+  "local_reproduction": {
+    "artifacts": "/Users/qiu/work/futures-agent-os/.runtime/arch008-model-62",
+    "receipt_replay": ".venv/bin/python .runtime/arch008-model-62/release/check_candidate.py --experts .runtime/arch008-model-62/candidate/experts.json --full .runtime/arch008-model-62/candidate/full.json --policy .runtime/arch008-model-62/baseline/execution-policy.json",
+    "regression": ".venv/bin/python -m pytest -q tests/contract tests/property tests/unit",
+    "private_qualification_driver_sha256": "5be037cb8256d3aaf4cabfd3e53ff1cc0def14517104a1ca05158a3709fb51df",
+    "private_release_controller_sha256": "a476fbc9a392869049ada7315604bb98c7eb914ba1c1136f12f7d0a128442f0e",
+    "independent_review_sha256": "cc97f97a1eca5dd5a8f4197a92d93e8d583113c998794e50c3b083439ea1d146",
+    "execution_log_sha256": "b75a39db9b7a86ff5348548fccb00fde7e6341df1a548c7575ec7689f46130ac"
+  }
+}

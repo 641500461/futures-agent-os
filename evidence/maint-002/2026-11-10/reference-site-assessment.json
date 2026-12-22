@@ -1,0 +1,27 @@
+{
+  "schema": "maint002-reference-site-assessment/1",
+  "url": "https://www.iweiai.com/",
+  "inspected_on": "2026-11-10",
+  "home_reported_updated": "2026-11-09 20:33:23",
+  "silver_page": "https://www.iweiai.com/qihuo/huyin",
+  "silver_reported_updated": "2026-11-06 20:33:22",
+  "fields": [
+    "contract",
+    "multiplier",
+    "long/short margin rates",
+    "fee fixed/proportional unit",
+    "open",
+    "close today",
+    "close yesterday",
+    "price tick monetary value"
+  ],
+  "attribution": "site states previous trading day exchange settlement standard, broker additions separate",
+  "findings": [
+    "homepage and variety pages differ in update dates",
+    "same variety different maturity contracts have different rates",
+    "website prices/margin monetary estimates are derived and dated",
+    "linked EasyFut advertises TqSdk quotes/trading API; fee data API not established"
+  ],
+  "use": "candidate research/reference source with captured publication/acquisition time and contract identity; adopted rule facts require primary exchange cross-check",
+  "automatic_fee_adoption": false
+}

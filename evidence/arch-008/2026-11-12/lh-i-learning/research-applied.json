@@ -1,0 +1,64 @@
+[
+  {
+    "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+    "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+    "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+    "result": {
+      "contract": "lh-i-persistence-followup/v1",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "instrument": "DCE.I2701",
+      "decision_scope": "main-lh-i-simulation",
+      "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+      "assessed_at": "2026-11-11T17:19:02.046838+00:00",
+      "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+      "verdict": "NEED_MORE_DATA",
+      "data_gaps": [
+        "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+        "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+        "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+        "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+      ],
+      "observed_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+      "development_closed_rounds": 3,
+      "tested_future_opportunities": 0,
+      "strategy_backtest_completed": false,
+      "hypothesis_supported": false,
+      "activation_allowed": false,
+      "qualification_changed": false,
+      "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+      "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3"
+    },
+    "published": true
+  },
+  {
+    "freeze_event_ref": "lh-i-followup-freeze:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+    "result_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+    "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+    "result": {
+      "contract": "lh-i-persistence-followup/v1",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "instrument": "DCE.LH2701",
+      "decision_scope": "main-lh-i-simulation",
+      "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+      "assessed_at": "2026-11-11T17:19:02.057024+00:00",
+      "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+      "verdict": "NEED_MORE_DATA",
+      "data_gaps": [
+        "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+        "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+        "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+        "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+      ],
+      "observed_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+      "development_closed_rounds": 3,
+      "tested_future_opportunities": 0,
+      "strategy_backtest_completed": false,
+      "hypothesis_supported": false,
+      "activation_allowed": false,
+      "qualification_changed": false,
+      "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+      "result_sha256": "dac6e9a2c5a345eec2524c701d26c0e2baea2c9dc1d98d462c838505ca4838b4"
+    },
+    "published": true
+  }
+]

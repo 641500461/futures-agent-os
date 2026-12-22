@@ -1,0 +1,22 @@
+{
+  "contract": "DCE.LH2701",
+  "source": "tqsdk:TqApi.get_kline_serial:DCE.lh2701:60:10000",
+  "signal": "Completed aligned five-minute trade bars, same continuous session",
+  "context_bars": 6,
+  "phase_intervals_shanghai": [["09:00", "10:15"], ["10:30", "11:30"], ["13:30", "15:00"]],
+  "families": {
+    "breakout": "Close beyond the prior six-bar high or low, crossing from a reference-contained prior close",
+    "failed_breakout": "Trade beyond an outer boundary and finish back inside with a directional candle, discarding bars probing both sides"
+  },
+  "entry": "Next minute open, adverse-price adjusted. Skip if outside stop, more than half the signal-close-to-stop distance adverse from the signal close, or one-lot risk exceeds 1000 CNY under modeled costs",
+  "stop": "One tick outside the signal five-minute bar's far extreme. For gaps use the less favorable of the stop and minute open; with both levels inside a bar score the stop first",
+  "target": "Two times signal close to stop distance away from the signal close, requiring a trade one tick through the level before granting a target exit",
+  "time_exit": "20 minutes after entry or end of same session, using trade close",
+  "position": "One lot; independent family and cost-arm accounts; no overlapping trades, no same-bar reentry",
+  "minimum_remaining_minutes_at_entry": 5,
+  "price_adjustment": "One tick per side for assumed spread crossing plus 0, 1, or 2 further adverse ticks per side; no spread paid twice",
+  "cost": {"tick": 5, "multiplier": 16, "open_rate": "0.00020", "close_today_rate": "0.00020", "risk_cap_cny": 1000},
+  "fee_source": "Current locally governed LH2701 simulator schedule; used as a constant cost assumption for historical dates",
+  "sample": "Exclude partial or missing whole trading days; first half chronological days describe, final half held out for this fixed rule definition; no parameter adjustment from either half",
+  "decision": "Exploratory minute-bar screening only. For escalation require at least 10 trades in each half, positive net in each half with one adverse tick per side on top of spread, and nonnegative net in each half at two extra ticks. Separate evidence still required for quote execution, controls and forward behavior."
+}

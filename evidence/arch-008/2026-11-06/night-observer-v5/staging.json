@@ -1,0 +1,61 @@
+{
+  "status": "STAGED_NOT_STARTED_REQUIRES_INDEPENDENT_REVIEW_FRESH_READINESS_AND_ACTUAL_G20_RESUME",
+  "scope": "BOUNDED_PARTIAL_NOV6_NIGHT_V5_SEGMENT_NOT_FULL_TRADING_DAY",
+  "script": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-06/night-observer-v5/observer.py",
+  "cadence_seconds": 60,
+  "stop_at": "2026-11-07T02:40:00+08:00",
+  "max_rows": 400,
+  "max_sample_bytes": 67108864,
+  "max_preserved_quote_bytes": 134217728,
+  "max_consecutive_errors": 5,
+  "database_mode": "ENFORCED_SELECT_ONLY_REPEATABLE_READ",
+  "activation_or_provider_calls": false,
+  "since_and_generation": "DYNAMIC_CLI_ARGS_FROM_ACTUAL_POST_READINESS_CANONICAL_G20_ACTIVE_RESUME_COMPLETED_READBACK; forecast is not proof",
+  "command_template": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-06/night-observer-v5/observer.py",
+    "--run",
+    "--generation",
+    "ACTUAL_G20_AFTER_READINESS_AND_RESUME",
+    "--config-version",
+    "ACTUAL_INSTALLED_FULL_CONFIG_VERSION",
+    "--since",
+    "ACTUAL_G20_UPDATED_AT_FROM_READBACK",
+    "--database-env-file",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/refresh-db.env"
+  ],
+  "refs": [
+    "all4launchdlabels/PIDs/state",
+    "exactgen/configproducerpin",
+    "currentnativebarcatalog/proposals/experimentrefs",
+    "MainfullSnapshot/selectedbinding/learninginputrefs",
+    "canonicalownerintents/orders/fills/economics",
+    "REVIEW/FREEZE/results/consumptionrefs",
+    "separateresearchprofile/activation"
+  ],
+  "preservation": "Sample source_ref is often market_snapshot ID, so per-row copy may record unresolved ID. Explicit post-observation --run --preserve-recorded-quotes uses bounded120sec/1millionentries exact deterministic Q4snapshot-ID+asof matching and copies closure locally before7dayTTL; no nearbyquote substitution.128MiBtotalbound. Mustrun once afterobserver or beforeTTL, no falseclaim currentarchivealreadyexists.",
+  "tests": {
+    "offline": 10,
+    "format_lint": "PASS",
+    "live_SQL": "NOT_RUN_STAGING_ONLY",
+    "exact_query_and_job_inventory_comparison": "PASS_IDENTICAL_TO_REVIEWED_G16_OBSERVER",
+    "finite_bounds_comparison": "PASS_IDENTICAL",
+    "source_delta": "EXACTLY_PRIVATE_PATH_SCOPE_DOCSTRING_CONSTANTS_ONLY"
+  },
+  "files": {
+    "evidence/arch-008/2026-11-06/night-observer-v5/observer.py": "6632f14",
+    "evidence/arch-008/2026-11-06/night-observer-v5/test_observer.py": "1338a91"
+  },
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "observer_review_delta": [
+    "Only PRIVATE path, scope and docstring constants differ from reviewed nightobserver. SQL/selectallowlist,exactgeneration/config filters,explicitdynamicCLI,sourceprofilev4config,allfinitebounds unchanged.",
+    "Existingg16segment preservedseparately; v5candidate stagedonly; actualgeneration/since mustcome fromfreshROOTreadback, not staging expectation."
+  ],
+  "expected_generation": 20,
+  "expected_config_prefix": "cabb18f",
+  "research_config": ".runtime/arch008-research-inputs/provider-environment-v4/research-config.json",
+  "prestart_gate": "Fresh independent readiness ACCEPT then actual canonical g20 ACTIVE/configcabb18f and guardedresumeCOMPLETED. Existing g16 observer must end/preserve before generationchange. Distinct v5 privateoutput; neverreuse g16 samples. Root-only one-timewrapper then sequentialarchive; noautomation.",
+  "private_output": ".runtime/arch008-private/2026-11-06/night-observer-v5"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "arch008-initial-bar-probe-diagnosis/1",
+  "recorded_at": "2026-11-04T15:33:36.170139+00:00",
+  "actual_probe_ref": ".runtime/arch008-research-bars/root-probe-result.json",
+  "actual_probe_returncode": 1,
+  "failure_preserved": true,
+  "diagnosis": "Parent CLI strict calendar load failed before worker spawning/credential access/SDK due unrelated SHFE.AU schedules absent from initial acceptance registry.",
+  "offline_reproduction": {
+    "grant": "PASS",
+    "reference": "PASS",
+    "pinned_file_hash": "PASS",
+    "old_full_calendar_loader": "ValueError: calendar schedule variety is not visible: INSTRUMENT_UNKNOWN",
+    "source_varieties": [
+      "SHFE.AG",
+      "SHFE.AU"
+    ],
+    "initial_registry_resolution": {
+      "SHFE.AG": "KNOWN",
+      "SHFE.AU": "UNKNOWN"
+    }
+  },
+  "fix": "Verify complete original pin hash first; scope only AG schedules and SHFE closures/reference-events into private temporary file; reuse strict loader. Original installed pin bytes untouched. Preserve both full source checksum and scoped calendar semantic checksum. Add sanitized CLI stage/error_type without SDK stderr.",
+  "validation": {
+    "targeted_passed": 35,
+    "scoped_actual_installed_pin_load": "PASS (offline, no network/SQL)",
+    "new_multi_variety_scope_regression": "PASS"
+  },
+  "provider_retry_performed": false,
+  "next_gate": "Independent scope/diagnostic delta review before a new bounded capability-only fetch."
+}

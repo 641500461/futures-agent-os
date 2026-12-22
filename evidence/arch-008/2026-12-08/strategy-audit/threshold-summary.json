@@ -1,0 +1,107 @@
+{
+  "method": "LH_TARGET_COST_GATE_SINGLE_FACTOR_V1",
+  "baseline_watches": 39,
+  "variant_watches": 47,
+  "new_watch_branches": 8,
+  "new_watch_runs": 6,
+  "strict_new_branches": {
+    "workflow_finished": {
+      "NO_ENTRY": 7,
+      "UNRESOLVED": 1
+    },
+    "snapshot_plus_180_seconds": {
+      "NO_ENTRY": 7,
+      "UNRESOLVED": 1
+    }
+  },
+  "sparse_new_branches": {
+    "workflow_finished": {
+      "NO_ENTRY": 7,
+      "RESOLVED_HISTORICAL_PATH": 1
+    },
+    "snapshot_plus_180_seconds": {
+      "NO_ENTRY": 7,
+      "RESOLVED_HISTORICAL_PATH": 1
+    }
+  },
+  "newly_observed_post_latency_unique_paths": [
+    {
+      "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+      "direction": "LONG",
+      "entry_at": "2026-12-03T03:13:13.012000+00:00",
+      "exit_at": "2026-12-03T03:17:01.513999+00:00",
+      "displayed_entry": "9785.0",
+      "displayed_exit": "9760.0",
+      "exit_kind": "STOP",
+      "same_path_cost_pair": {
+        "actual_spread_and_fees_net_cny": "-462.544000",
+        "plus_one_adverse_tick_each_leg_net_cny": "-622.544000",
+        "extra_tick_effect_cny": "-160.000000",
+        "retrospective_mark": false
+      }
+    }
+  ],
+  "original_fixed_unique_paths": [
+    {
+      "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+      "direction": "LONG",
+      "entry_at": "2026-12-03T01:44:05.942000+00:00",
+      "exit_at": "2026-12-03T01:45:43.441999+00:00",
+      "displayed_entry": "9850.0",
+      "displayed_exit": "9820.0",
+      "exit_kind": "STOP",
+      "same_path_cost_pair": {
+        "actual_spread_and_fees_net_cny": "-542.944000",
+        "plus_one_adverse_tick_each_leg_net_cny": "-702.944000",
+        "extra_tick_effect_cny": "-160.000000",
+        "retrospective_mark": false
+      }
+    },
+    {
+      "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+      "direction": "SHORT",
+      "entry_at": "2026-12-03T02:11:01.464999+00:00",
+      "exit_at": "2026-12-03T02:14:59.974000+00:00",
+      "displayed_entry": "9785.0",
+      "displayed_exit": "9775.0",
+      "exit_kind": "SESSION_CLOSE_RETROSPECTIVE_MARK",
+      "same_path_cost_pair": {
+        "actual_spread_and_fees_net_cny": "97.408000",
+        "plus_one_adverse_tick_each_leg_net_cny": "-62.592000",
+        "extra_tick_effect_cny": "-160.000000",
+        "retrospective_mark": true
+      }
+    },
+    {
+      "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+      "direction": "LONG",
+      "entry_at": "2026-12-03T06:41:10.620000+00:00",
+      "exit_at": "2026-12-03T06:44:53.620000+00:00",
+      "displayed_entry": "9765.0",
+      "displayed_exit": "9745.0",
+      "exit_kind": "STOP",
+      "same_path_cost_pair": {
+        "actual_spread_and_fees_net_cny": "-382.432000",
+        "plus_one_adverse_tick_each_leg_net_cny": "-542.432000",
+        "extra_tick_effect_cny": "-160.000000",
+        "retrospective_mark": false
+      }
+    },
+    {
+      "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+      "direction": "SHORT",
+      "entry_at": "2026-12-07T01:50:38.816999+00:00",
+      "exit_at": "2026-12-07T02:00:38.828999+00:00",
+      "displayed_entry": "9245.0",
+      "displayed_exit": "9260.0",
+      "exit_kind": "TEN_MINUTE_TIME_EXIT",
+      "same_path_cost_pair": {
+        "actual_spread_and_fees_net_cny": "-299.216000",
+        "plus_one_adverse_tick_each_leg_net_cny": "-459.216000",
+        "extra_tick_effect_cny": "-160.000000",
+        "retrospective_mark": false
+      }
+    }
+  ],
+  "conclusion": "The extra-tick target gate excludes eight additional conditional branches in this frozen sample. Removing only that gate produces one extra sparse witnessed path shared by both latency arms; its fixed stop exit loses with zero or one extra adverse tick per leg. The three original non-retrospective priced paths also lose without extra ticks. The original session-close mark becomes positive without extra ticks but remains retrospective. No strict resolved added path, portfolio, actual fill, expected-return or promotion conclusion."
+}

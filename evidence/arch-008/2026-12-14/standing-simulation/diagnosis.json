@@ -1,0 +1,45 @@
+{
+  "task": "ARCH-008",
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "baseline": {
+    "producer_generation": 29,
+    "producer_state": "ACTIVE",
+    "mandate_version": 2,
+    "mode_version": 15,
+    "mandate_expires_at": "2026-12-11T00:00:00+08:00",
+    "mode_expires_at": "2026-12-11T00:00:00+08:00",
+    "both_model_registry_activations_expires_at": "2026-12-11T00:00:00+08:00",
+    "source_use_record_expires_at": "2026-12-11T09:41:09.486058+08:00",
+    "real_routing_enabled": false,
+    "paused": false,
+    "stop_fenced": false,
+    "open_lots": 0,
+    "working_orders": 0,
+    "pending_control_commands": 0
+  },
+  "main": {
+    "durable_status": "RECOVERING",
+    "enforced_startup_error": "pilot source grant is not effective",
+    "last_successful_main_date_for_all_ten_instruments": "2026-12-10",
+    "fresh_executable_market_data_certified": false
+  },
+  "feishu": {
+    "configured_daily_cutoff": "15:10",
+    "new_eligible_terminal_workflows_at_cutoff": 0,
+    "new_terminal_workflows_after_cutoff_at_readback": 0,
+    "undelivered_nonterminal_queue_items": 0,
+    "last_recap_enqueued_at": "2026-12-11T15:13:06.362361+08:00",
+    "last_recap_delivered_at": "2026-12-11T15:13:09.772175+08:00",
+    "last_recap_provider_receipt_present": true,
+    "service_log_observations": ["callback websocket keepalive timeouts", "intermittent DNS resolution errors"],
+    "public_feishu_endpoint_reachable_at_diagnosis": true,
+    "diagnostic_boundary": "Feishu's receipt proves provider acceptance. Client read status was not observed."
+  },
+  "sources": [
+    "Read-only source account, control and producer state",
+    "Read-only transport cursor, exact conversation outbox and delivery attempts",
+    "Same-recipient Feishu daily activity source query using the installed config, existing cursor and 15:10 Shanghai cutoff",
+    "Installed runtime config, model registry activation metadata, market use grant and pilot startup log"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "task": "ARCH-008",
+  "status": "CANDIDATE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_GUARDED_INSTALL",
+  "observed_at": "2026-11-04T14:31:25.332829+00:00",
+  "production_writes": false,
+  "production_activation": false,
+  "overall_acceptance": "PENDING",
+  "provider_calls_during_prepare": false,
+  "implementation": {
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_metadata": "NOT_EXPOSED",
+    "identity": "/root/arch008_repair"
+  },
+  "checks": {
+    "expert-profiles.json:execution_advisor": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:main_select": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:main_synthesize": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:market_regime": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:portfolio": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:pre_trade_critic": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:research": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:risk_analyst": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "expert-profiles.json:strategy": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "full-phase-profiles.json:main_plan": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "full-phase-profiles.json:portfolio": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "full-phase-profiles.json:pre_trade_critic": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "full-phase-profiles.json:risk": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS",
+    "full-phase-profiles.json:strategy_plan": "EXACT_CURRENT_IDENTITY_AND_REAL_RECEIPT_REPLAY_PASS"
+  },
+  "economic_scope_preserved": {
+    "scope": true,
+    "scope_sha256": true,
+    "risk_ref": true,
+    "risk_sha256": true,
+    "risk_ceiling": true,
+    "expires_at": true,
+    "account_config_sha256": true
+  },
+  "run_versions_sha256": "658a2ac\u2026",
+  "config_version": "ba84f0a\u2026",
+  "expected_generation": 11,
+  "new_profile_revisions": 2,
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "85706c9\u2026",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "ad4d221\u2026",
+    "src/futures_agent_os/agent_orchestration/runner_identity.py": "846514d\u2026"
+  },
+  "candidate_paths": [
+    ".runtime/arch008-repair/producer-candidate.json",
+    ".runtime/arch008-repair/installed-runtime-candidate.json",
+    ".runtime/arch008-repair/qualified-manifest.json",
+    ".runtime/arch008-repair/config-version-material.json"
+  ],
+  "activation_pending": {
+    "active_until": "2026-11-30T16:00:00+00:00",
+    "reason": "Official continuous activation requires matching newly installed SQL authority and producer; no activation before guarded apply."
+  },
+  "historical_failures_preserved": true,
+  "public_digest_format": "Seven hexadecimal characters plus ellipsis; complete values in private raw evidence.",
+  "exact_private_record": ".runtime/arch008-repair/candidate-preparation-raw.json",
+  "exact_runner_lookup": ".runtime/arch008-repair/pinned-runner.json",
+  "reproduce_command": "Read exact_private_record and frozen .runtime/arch008-repair/config-version-material.json; do not rerun prepare after candidate review (new IDs would be generated)."
+}

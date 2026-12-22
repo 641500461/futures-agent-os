@@ -1,0 +1,42 @@
+{
+  "status": "FROZEN_PARTIAL_TAPE_DIAGNOSTIC_PENDING_INDEPENDENT_REVIEW",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "tests_passed": 11,
+  "test_command": "PYTHONPATH=src .venv/bin/python -m pytest -q evidence/arch-008/2026-12-07/structural-holdout/exit_test.py",
+  "replay_command": "PYTHONPATH=src .venv/bin/python evidence/arch-008/2026-12-07/structural-holdout/exit_audit.py",
+  "override_example": "--source .runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv --source <frozen-full-Dec7.csv> --output evidence/arch-008/2026-12-07/structural-holdout/exit-full-result.json",
+  "primary_summary": {
+    "workflow_finished": {
+      "NO_ENTRY": 25,
+      "UNRESOLVED": 14
+    },
+    "snapshot_plus_180_seconds": {
+      "NO_ENTRY": 27,
+      "UNRESOLVED": 12
+    }
+  },
+  "sensitivity_summary": {
+    "workflow_finished": {
+      "NO_ENTRY": 32,
+      "RESOLVED_HISTORICAL_PATH": 2,
+      "RESOLVED_RETROSPECTIVE_CLOSE_MARK": 1,
+      "UNRESOLVED": 4
+    },
+    "snapshot_plus_180_seconds": {
+      "NO_ENTRY": 34,
+      "RESOLVED_HISTORICAL_PATH": 1,
+      "UNRESOLVED": 4
+    }
+  },
+  "interpretation": "Primary yields zero completed payoff paths; unresolved are not losses/zero returns. Sparse sensitivity yields three workflow paths and one overlapping 180s path, no independent portfolio or edge evidence. Session close is retrospective displayed mark. Current Dec7 tape ends09:25:59.799CST, not full morning.",
+  "production_writes": 0,
+  "network_calls": 0,
+  "provider_calls": 0,
+  "model_calls": 0,
+  "candidate_ready": false,
+  "execution_authority": false,
+  "exclusive_phase_end": "Entry at phase_end is rejected explicitly; both primary and sensitivity tested."
+}

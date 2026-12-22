@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SCOPE_COPY_AND_EXACT_PASSIVE_QUALIFICATION",
+  "old_config_path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-config.json",
+  "old_config_sha256": "cdceb67deb4e67e455a655174cd204b514301a837418d6e9aeb274942f9db308",
+  "old_activation_path": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/provider-environment-v4/research-activation-ACTIVE.json",
+  "old_activation_sha256": "e34fa73b0d9d63cdac974ca30e29647d1cdce688541b75030aa668b240baa6ff",
+  "candidate_config_sha256": "4a58f54efedc0a143a2ce56080e9c13b01918ae6c382183168e0ee4033293428",
+  "candidate_activation_sha256": "ba323bd4007abfac69b634067c428c863ab69e95339da664a0edaf65836f8a8d",
+  "candidate_qualification_sha256": "68fb1300a93cc12da636eb796a2e438ab03ab8e52045bf02eeb03f5ab448fe6b",
+  "new_profile_sha256": "a989f3bd7dac6f428dfed366952e8017314ae3db1b359b6de868a9e93e5330df",
+  "scope": {
+    "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+    "instrument": "SHFE.AG2612",
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "decision_scope": "prod-ag2612-simulation",
+    "active_from": "2026-11-18T07:06:22.421625+00:00",
+    "active_until": "2026-12-01T00:00:00+08:00",
+    "scope": "RESEARCH_ONLY_NO_EXECUTION_AUTHORITY"
+  },
+  "total_tokens": 8138,
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "new_provider_calls": 0,
+  "production_writes": 0,
+  "runtime_activation": false,
+  "limits": [
+    "Existing legacy config lacks3 scope keys; explicit candidate adds them from original separately approved activation, no invented defaults.",
+    "Old source-qualified job does not become newly activated by this isolated evidence; shared-tree release/config/qualification needs coordinated cutover."
+  ]
+}

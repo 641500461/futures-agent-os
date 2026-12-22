@@ -1,0 +1,80 @@
+{
+  "task": "ARCH-008 exact trusted outage-ended recovery data pre-gate independent review",
+  "status": "ACCEPT",
+  "scope": "V2_PRIVATE_STAGED_CODE_ONLY_NOT_DEPLOYED_NO_RELEASE_APPROVAL",
+  "reviewed_at": "2026-12-02T13:39:30.126617+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "freeze_sha256": "d5f596f374531c85dab63873bc9b5b7870d495488334791413055dfcdc26744c",
+    "patch_sha256": "757782528eace4dce0f1a7718bfae4358d02c13f4edc585cdd1049763113130e",
+    "files": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+        "staged_sha256": "8a9e99fac1c47b26ffa0dc3871f772727d4bff426a024d556b944eabb61e479b",
+        "baseline_sha256": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f"
+      },
+      "src/futures_agent_os/channel_gateway/feishu_main_activity.py": {
+        "staged_sha256": "fc3d3d946aabce384d140b34fa8b2be130f6cdfbaffd470b8f4595b148521591",
+        "baseline_sha256": "02c244212ef41cb47deb9ee0810cb4f65f016c7f7a50692b1215fbd6c548cfa4"
+      },
+      "tests/contract/test_arch008_recovery_data_gate.py": {
+        "staged_sha256": "044b25d4be046d7f1d80bb12331fde73c8e1b2ce0329080b32ffdaa02171229f",
+        "baseline_sha256": null
+      },
+      "tests/integration/test_arch008_recovery_data_gate_postgresql.py": {
+        "staged_sha256": "f9021e0b82aa61f3df10d8329cb0f9bcab406702b3265e7cedc53441ecd1cfd8",
+        "baseline_sha256": null
+      }
+    },
+    "private_oracle_sha256": "ca3907029773db4c0e606838991133b7312568bf8842fdbc64aa0655696f3301",
+    "private_replay_check_sha256": "18d057da5468a2c8f6378c30c8eff97dce7b6eddeea1553c690d8513896d3559",
+    "previous_v1_freeze_sha256": "919c23595c44f09a026457d54aa9aa2edbebf16a3854056d594cd697def5315d"
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "version": "v1",
+      "issue": "Symbol allowlist accepted DCE.i2701/DCE.lh2701 not emitted by SourceEventReader query and omitted actual KQ.m@DCE.i/lh system aliases",
+      "resolution": "v2 uses exactNone/contract/system_symbol derived exactly asInternalScheduler;14positive/negative symbol cases added and independently passed"
+    }
+  ],
+  "independent_tests": {
+    "contract_feishu": "144 passed in8.46s",
+    "contract_command": "PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch008_recovery_data_gate.py .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch_008_strategy_data_graph.py .runtime/main-recovery-data-gate-20261202/staged/tests/contract/test_arch008_review_budget.py .runtime/main-recovery-data-gate-20261202/staged/tests/unit/test_feishu_main_activity.py",
+    "event_lifecycle_postgresql": "15 passed in2.75s",
+    "postgresql_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_arch003_shadow_arch002_shadow_gate_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch008_recovery_data_gate_postgresql.py .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_003_shadow_postgresql.py .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_002_shadow_postgresql.py",
+    "real_position_hard_stop_postgresql": "1 passed in1.49s",
+    "protection_command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_shadow_recovery_protection_20261202?host=/tmp' PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/staged/tests/integration/test_arch_007_scheduler_events_postgresql.py::test_slow_event_main_does_not_block_real_position_hard_stop",
+    "actual_private_frozen_replay": "1 passed in1.14s; actualSYSTEM everyassessment identical andzero provider; actualSCHEDULE retainsEXPIRED_OR_NO_SOURCE; privateinputunchanged",
+    "private_command": "PYTHONPATH=\"$PWD/.runtime/main-recovery-data-gate-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-recovery-data-gate-20261202/test_private_frozen_replay.py",
+    "additional": "7conservative fallback cases passed: nonmatchingcontractscope/instrument, emptygaps, mismatchedbinding, unregistered/authoritypolicy, nonenumSYSTEMorigin. Initialindependent fakecommand lackedrun_id; addedrequiredfield, no runtimechange.",
+    "static": "Fourfiles/patch/privateoracle/privatecheck hashes exact; livepreimages unchanged; onlyexistingarch function__call__ changed plusnewpurepredicate; run/prompts/profiles/qualification/deadline functions ASTunchanged; Feishu only_activity_kind changes",
+    "isolated_databases_released": [
+      "fao_arch007_arch003_shadow_arch002_shadow_gate_20261202",
+      "fao_arch007_shadow_recovery_protection_20261202"
+    ]
+  },
+  "verified": [
+    "ActualStageCommand SYSTEM+OPPORTUNITY_SCAN required, snapshotSYSTEM consistent, exactcurrent localLH/I scope and version1registered nonauthoritypolicy required",
+    "Exact observed SERVICE_RESTART_GAP ended schema: sixfactkeys,positiveintnonbooloutageid,matchingref/digest/times,awarestarted<=ended<=capture<=now,canonicalrecoveredUUIDv7,reader-exactsymbolset",
+    "Noempty-all shortcut: at leastone exactinstrument+scope registeredcontract; everyactualassessment matchingversion/binding/contracthash and statusBLOCKED withnonemptyrealgaps required",
+    "AnySCHEDULE/healthy/partial-sufficient/unknownstatus/version/malformedassessment/exception/unknownscope/reason/ref/symbol retains originalgraphpath; no generic strategy-selection prefilter",
+    "Result is truthfulDEFER, candidatefalse, authorityfalse, no effects/bindings/modeltraces; providerdispatchNOT_INVOKED marked deterministic; actualallassessments/uniongaps/policyhash retained withoutfakeMainbinding",
+    "UpstreamShadowOwner still validatesdurableeventbudget/sourcefreshness before coordinator; InternalOwner producerpin and scheduler ordering/recovery/finalization/cooldown source untouched",
+    "ActualSQL reservedrecoveryevent terminatesDEFERRED, duplicate/restart reusesartifact, cooldown/outbox eachonce, zeroexperttraces/provider, nextordinarySCHEDULE retainsMain, unreservedbudgetrefuses beforegate",
+    "Feishu adds onlynewfixedfailurecode to existingdata classification; actualgaps remain substantive; unknownfailure stillincomplete, existingmodelfailures precedence preserved; noSQL/routing/send/dedup change",
+    "Independent actualposition hardstop test passes whileeventMain slow; protectiveowner paths and all order/risk/lease/producer gates unchanged"
+  ],
+  "minimal_route_assessment": "Accepted route is narrower than schedulerreordering or droppingSYSTEMevents: it keeps eventreservation+snapshot+truthfulterminalartifact/cooldown/outbox and skips only provenunproductive exactrecovery modeldispatch. No need changeSCHEDULEpriority, sourceTTL, strategyrequirements or authority.",
+  "evidence_limits": [
+    "Scope is exact observedSERVICE_RESTART_GAP class only; legitimate otherrecoveryreasons/absentrecoveredUUID/unknownaliases deliberately keep normalgraph",
+    "Upstream trustedSourceEventReader+ShadowOwner validation supplies eventtrust; helperdoesnot requeryproductionoutagerow or bypass lifecycle",
+    "Blocked includes actual data/source/experimentgaps, not only thinquotes; no manufactured onebucketreason for unrelatedgaps",
+    "Pre-gate removes this blockedrecovery providercall; it doesnot createvalidQ4, remove marketgaps, guarantee nextSCHEDULEfreshness, positiveStrategycandidate or orders",
+    "Root reported fullisolatedV2regression2384passed/2existing skipped; attributedrootcheck, not reviewer rerun. Rootactual21:20/21:30NO_TRADE observations do notestablishfixefficacy",
+    "No productionDB/provider/socket/process/service/send operations or live source/config edits; only isolated test DBs and privateevidence written",
+    "No deployment/release approval; candidate remains staged pending actual observation and separate explicit decision"
+  ]
+}

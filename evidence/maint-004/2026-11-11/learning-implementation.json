@@ -1,0 +1,64 @@
+{
+  "task": "MAINT-004",
+  "subtask": "actual closed-trade review inputs for Main",
+  "implementation_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_reasoning_metadata": "NOT_EXPOSED",
+  "recorded_at": "2026-11-11T07:04:33.083442+00:00",
+  "semantics": [
+    "separate prior experimental trade context from canonical research experiment results",
+    "original orders/fills/ledger stay authoritative; no new canonical intent or experiment verdict invented",
+    "historical derived reviews require explicit publication recorded_at; no knowledge backdating",
+    "Main select and synthesis must cite each supplied exact-account exact-contract closed-trade review",
+    "review facts alone cannot activate strategy or alter current risk checks",
+    "future fullyclosed canonical Main orders publish normal arch_learning_episode review/reflection before any research backend",
+    "worker uses own bounded SQL transaction and existing learning_work arbitration; research checkpoint left FREEZE pending registered experiment",
+    "Main prompt revision4 restored byte-for-byte; review instruction only on revision5 selected new Main profiles"
+  ],
+  "validation": [
+    {
+      "command": "pytest -q tests/contract/test_arch_003_experts.py tests/contract/test_arch_005_learning_consumer.py",
+      "result": "74 passed"
+    },
+    {
+      "command": "pytest -q tests/contract/test_maint004_trade_review_context.py",
+      "result": "7 passed"
+    },
+    {
+      "command": "FAO_DATABASE_URL=isolated-review-test pytest -q tests/integration/test_maint004_trade_review_inputs_postgresql.py",
+      "result": "2 passed"
+    },
+    {
+      "command": "ruff check and mypy3changedmodules",
+      "result": "passed"
+    },
+    {
+      "command": "FAO_DATABASE_URL=disposable-name-compliant pytest -q tests/integration/test_arch_007_owner_research_postgresql.py",
+      "result": "13 passed; normal risk AVAILABLE carries empty trade_review_inputs"
+    },
+    {
+      "command": "pytest -q tests/integration/test_maint004_canonical_review_publisher_postgresql.py on isolated disposableDB",
+      "result": "2 passed"
+    },
+    {
+      "command": "scope-fixed CanonicalReviewPublisher SQL3tests ownisolatedDB",
+      "result": "3 passed including original producer scope missing/other rejection"
+    }
+  ],
+  "scope": "source integration verified; parent must show actual provider Main review consumption and deploy",
+  "sha256": {
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "707960a85dc71364cc49f734514c56add52a43575b66fbba5255799830bdad7b",
+    "src/futures_agent_os/agent_orchestration/owner_research.py": "65e3a801f5b116184a32f113b43191cc63e29c3d00dd7ed03dd455370a578247",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "c89c51dca9504d074bd1b8799c9a5f1e22bb4756c2395053277d049f0cc352f9",
+    "tests/contract/test_maint004_trade_review_context.py": "ce4739678188f0eaf5a12f82b6e7120e54d013d711379dcd899503afc96fe263",
+    "tests/integration/test_maint004_trade_review_inputs_postgresql.py": "b1b9bbe940dda2df131e58477673b693b0aed48d0fdfc60ffd179c376e30e20d",
+    "tests/integration/test_arch_007_owner_research_postgresql.py": "474292b79e4f1896c574fbe288181eb4b89a6b3a62e2a3e9497e45be6dea3a6c",
+    "src/futures_agent_os/learning_review/canonical_trade_reviews.py": "9c9382e500e27100ebaa49ff4fc94234c2618834a728ac546678a81094625cb4",
+    "tests/integration/test_maint004_canonical_review_publisher_postgresql.py": "3e044793e522a2c5927b3496360a9784281b819c450b9a374a86bc00a63b776c"
+  },
+  "corrections": [
+    "Independent review found wrongly inserted early-return indentation in owner projection; restored original normalrisk path and added actual normalAVAILABLE regression.",
+    "First owner regression setup refused nonconforming disposable database name; rerun on compliant separate database passed.",
+    "Independent review rejected derived current scope for historical canonical entries; publisher now verifies and preserves original persisted producer_claim.decision_scope."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": "arch008-independent-g20-observer-closure/1",
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_OBSERVER_SEGMENT_CLOSED",
+  "reviewer": {
+    "identity": "/root/acceptance_audit",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-09T04:04:28.486474+00:00",
+  "scope": "Existing partial g20 observer segment and sampled LOCAL_ONLY recursive source closure only; not ARCH-008 acceptance",
+  "source_directory": ".runtime/arch008-private/2026-11-06/night-observer-v5",
+  "first_sample": "2026-11-07 00:36:01.896679+08:00",
+  "last_sample": "2026-11-07 02:39:26.342426+08:00",
+  "samples": 124,
+  "sampling_errors": 0,
+  "sampling_gaps_seconds": {
+    "minimum": 60.098757,
+    "maximum": 60.827409,
+    "above65": 0
+  },
+  "unique_quote_snapshots": 115,
+  "duplicate_quote_samples": 9,
+  "exact_recursive_closures_preserved": 115,
+  "unmatched": 0,
+  "unique_recursive_manifests_and_objects_verified": 805,
+  "per_target_recursive_manifest_counts": [
+    7
+  ],
+  "deterministic_snapshot_purposes": {
+    "EXECUTION": 115
+  },
+  "termination": {
+    "final_status": {
+      "state": "STOPPED_BOUND_OR_EXIT",
+      "count": 124,
+      "errors": 0,
+      "at": "2026-11-06 18:40:26.592161+00:00",
+      "full_day_claim": false,
+      "task_acceptance": "PENDING"
+    },
+    "observer_exit": {
+      "returncode": 0,
+      "at": "2026-11-06T18:40:26.663422+00:00"
+    },
+    "preservation_exit": {
+      "returncode": 0,
+      "at": "2026-11-06T18:41:30.833328+00:00"
+    },
+    "process_check": {
+      "command": "ps -p 56731,56732 -o pid=,comm=",
+      "returncode": 1,
+      "output_empty": true
+    }
+  },
+  "recorded_invariants": {
+    "all_samples_read_only_repeatable_read": true,
+    "producer": [
+      {
+        "producer_id": "internal-main",
+        "generation": 20,
+        "state": "ACTIVE",
+        "config_prefix": "cabb18f5b164",
+        "config_match": true
+      }
+    ],
+    "sole_producer_all_samples": true,
+    "control": [
+      {
+        "paused": false,
+        "stop_fence_present": false
+      }
+    ],
+    "economics": [
+      {
+        "cash": "999872.61775",
+        "realized_pnl": "-105",
+        "fees": "22.38225",
+        "daily_trading_date": "2026-11-09"
+      }
+    ],
+    "orders": [
+      {
+        "count": 2
+      }
+    ],
+    "lots": [
+      {
+        "count": 0
+      }
+    ],
+    "new_fills_learning_freezes_results_empty_all_samples": true,
+    "four_jobs_constant_running": {
+      "com.qiu.futures-agent-os.simulation": {
+        "present": true,
+        "returncode": 0,
+        "pid": "39531",
+        "state": "running"
+      },
+      "sg.fao.arch007.learning": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43720",
+        "state": "running"
+      },
+      "sg.fao.arch007.delivery": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43723",
+        "state": "running"
+      },
+      "sg.fao.arch008.research-refresh": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43726",
+        "state": "running"
+      }
+    },
+    "refresh_jobs_unchanged_states": [
+      "PUBLISHED",
+      "UNKNOWN"
+    ]
+  },
+  "recorded_service_limits": {
+    "status_counts": {
+      "RUNNING": 114,
+      "RECOVERING": 10
+    },
+    "first_service": [
+      {
+        "status": "RUNNING",
+        "started_at": "2026-11-07 00:11:12.593252+08:00",
+        "heartbeat_at": "2026-11-07 00:36:00.105147+08:00",
+        "last_quote_at": "2026-11-07 00:36:00.044860+08:00"
+      }
+    ],
+    "last_service": [
+      {
+        "status": "RECOVERING",
+        "started_at": "2026-11-07 00:11:12.593252+08:00",
+        "heartbeat_at": "2026-11-07 02:38:51.224695+08:00",
+        "last_quote_at": "2026-11-07 02:30:00.544114+08:00"
+      }
+    ],
+    "samples_with_open_outages": 10,
+    "last_open_outages": [
+      {
+        "started_at": "2026-11-07 02:30:31.431093+08:00",
+        "reason": "CAPTURE_UNAVAILABLE"
+      },
+      {
+        "started_at": "2026-11-07 02:30:15.745624+08:00",
+        "reason": "CAPTURE_UNAVAILABLE"
+      }
+    ],
+    "interpretation": "Retain actual post-02:30 RECOVERING/CAPTURE_UNAVAILABLE records. No claim that these are harmless session closure, no current service health claim."
+  },
+  "verification_method": [
+    "Load all 124 JSONL samples and final-status, observer-exit, preservation-exit, wrapper-process and quote-preservation from source_directory; assert zero errors and exit codes.",
+    "Collect every sampled snapshot_id and aware as_of; require repeated IDs to retain exact same time and target-set equality to all 115 exact_closures.",
+    "For each preserved root dataset, recompute EntityId.deterministic(market_snapshot, tqsdk-q4:{dataset_id}:{EXECUTION|RESEARCH}); require exactly one purpose matching snapshot UUID, Q4_EXECUTION and SHFE.AG2612, and object as_of.recorded_at equal sample time.",
+    "Recursively traverse upstream_manifest_ids solely within preserved raw/normalized_pit manifests; require one manifest per dataset, dataset_id equality, readable JSON, readable content object and ordinary SHA256 content_hash equality; compare complete traversed set and object byte sums with each recorded closure.",
+    "Calculate all consecutive sampling intervals; check all recorded producer/config/control/economic/job/refresh invariants and empty new fill/learning rows; separately retain actual service/outage states.",
+    "Read-only process check ps -p 56731,56732 -o pid=,comm= returned 1 with empty stdout."
+  ],
+  "commands": [
+    ".venv/bin/python - (inline standard-library verifier plus futures_agent_os.shared_kernel.EntityId; verification_method specifies assertions)",
+    "ps -p 56731,56732 -o pid=,comm="
+  ],
+  "reproducibility_inputs": [
+    "samples.jsonl",
+    "final-status.json",
+    "observer-exit.json",
+    "preservation-exit.json",
+    "wrapper-process.json",
+    "quote-preservation.json",
+    "market-preserved/manifests/{raw,normalized_pit}/*.json",
+    "market-preserved/objects/*"
+  ],
+  "limits": [
+    "Local archived files only; no database, credentials, providers, external services, business operations or messages accessed.",
+    "Snapshot sampling and bounded SQL projections do not prove full tickstream retention, all workflow/delivery rows, provider reliability, full trading day, natural trade-learning chain or fault/Bot drills.",
+    "Producer/job/economic claims describe recorded samples; no current runtime readiness, ledger full reconciliation, or authority grant inferred.",
+    "Archive ordinary object integrity checks are preservation QA under trusted local operator boundary.",
+    "ARCH-008 remains IN_PROGRESS/PENDING."
+  ],
+  "side_effects": {
+    "evidence_file_write_only": true,
+    "provider_calls": 0,
+    "database_operations": 0,
+    "business_operations": 0,
+    "external_messages": 0
+  }
+}

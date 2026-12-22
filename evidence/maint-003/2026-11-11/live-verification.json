@@ -1,0 +1,98 @@
+{
+  "state": {
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "initial_cash": "1000000",
+    "cash": "999412.132000",
+    "realized_pnl": "-420.0",
+    "fees": "167.868000",
+    "margin": "23136.000",
+    "positions": [
+      [
+        "DCE.LH2701",
+        "1",
+        "9640.0",
+        "16"
+      ]
+    ],
+    "pending_orders": 0
+  },
+  "fills": [
+    {
+      "instrument": "DCE.LH2701",
+      "count": 5
+    },
+    {
+      "instrument": "DCE.I2701",
+      "count": 2
+    }
+  ],
+  "daily_limit_conflicts": 0,
+  "latest_consumed": "2026-11-11 11:29:51.547000+08:00",
+  "events": 20,
+  "closed_reviews": 3,
+  "task": "MAINT-003",
+  "scope": "shared event-only live-source simulation pilot for LH2701/I2701",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium (delegated) / root NOT_EXPOSED",
+  "test_result": "1596 passed,2 skipped in 21.49s; independent3SQL+34targeted passed; ruff and mypy6modules passed",
+  "review_model": "independent GPT-6.1 Sol medium",
+  "assumptions": {
+    "recorded_at": "2026-11-11T03:14:16.844257+00:00",
+    "scope": "isolated LH2701/I2701 simulation pilot",
+    "metadata_source": "TqSdk current exact-contract metadata, .runtime/maint003/live-metadata.json",
+    "economic_assumptions": {
+      "initial_and_maintenance_margin": "15% for both, local conservative simulation assumption",
+      "LH_all_offset_fees": "0.00020 notional, conservatively same open/close/today",
+      "I_all_offset_fees": "0.00010 notional",
+      "holding_limits": "1 lot, no delivery-month opens"
+    },
+    "secondary_sources": [
+      "https://www.iweiai.com/qihuo/shengzhu",
+      "https://www.iweiai.com/qihuo/tiekuangshi"
+    ],
+    "source_note": "source pages date Nov9/10; direct DCE website timed out; fees/margin above are declared local pilot assumptions, not a claim current broker rates",
+    "valid_date": "2026-11-11",
+    "experimental_strategy": "existing single-top-of-book imbalance baseline20%; performance not validated"
+  },
+  "recovery": {
+    "old_running_PIDs": [
+      75204
+    ],
+    "held_lot_restart": "held LH1lot persisted before restart11:29:25; new owner consumed real quote11:29:51 with same dailyfacts and no conflict",
+    "daily_original_quotes_recovered": "vendor tickserial exact source timestamps + original acquired_at, fields normalized exactly; both original SHA256 matched before seed use",
+    "source_log": ".runtime/maint003/recover-anchor-v3.log",
+    "raw_daily_fact_copy": "only two exact seed quote documents retained, no tickserial download persisted"
+  },
+  "calendar_source": "TqSdk calendar from vendor holiday dataset and SDK calculation, together with fresh observed session; no manual daily trading-time entry",
+  "limits": [
+    "strategy performance not validated",
+    "economic assumptions conservative local pilot values",
+    "day/night source-based mapping verified by tests; overnight natural field run not yet observed",
+    "reusable mechanics implemented; further product enrollment and strategy evidence are separate work"
+  ],
+  "sha256": {
+    "scripts/run_live_event_pilot.py": "dc62529e2e179047cc1e2679c70290bc9982da277d80d7760b23db83ad2ee510",
+    "scripts/review_live_event_pilot.py": "ecc5ce02e3e0901be62cd8e0c5d8e02ea403296d22c03f8998485db42e3ac749",
+    "scripts/arch007_installed_channel.py": "f9f590747a65f6a1ea38a05a6f5ca9236b5db05b23917dd5626be1ef22a23ec9",
+    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+    "src/futures_agent_os/adapters/tqsdk_ram_snapshot.py": "5fad53c478ae003b6fe47183b96d586fb6c279b64f43b203a85d2930f03ae99c",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "e873686fc36a480f4fa74fdd2bbc968046f7f9745d62f7ee3401557111a8c1f2",
+    "src/futures_agent_os/adapters/tqsdk_quotes.py": "12ecafcc8719be3c5d296cd1c0b62bd16d263a9f96f828ee4525308298e69265",
+    "src/futures_agent_os/adapters/tqsdk_pit_dataset.py": "9cb6f76b00cef4d86eeca173c00295c9cd4b8ddc92f55c9c8a6fac3307cbb7dd",
+    "src/futures_agent_os/adapters/tqsdk_quote_quality.py": "90145b9ef080755c7003979fa897700d38cac233ad8023c217ca21209a51025e"
+  },
+  "night_recovery": "explicit persisted TradingDate; Friday-night restart and Monday-day continuation preserve identical sourcefact and derived rule",
+  "review_outcome": "independent Sol/medium ACCEPT common local pilot, no strategy return claim",
+  "run_history": [
+    "early trial rejection of next-session economics and absent consumed daily source resolved",
+    "sourcecontext recovery issue fixed by original sourcehash-verified seed",
+    "night civil date mismatch fixed with explicit persisted trading_date",
+    "legacy snapshot trading_date object SQL path corrected to .value before final deployment"
+  ],
+  "read_only_channel_overview": "normal installed overview actual SQL read includes independent pilot recent5events and current positions; automated Bot delivery not fieldtested this change",
+  "final_process": {
+    "running": true,
+    "pid": 44457,
+    "latest_source": "final source redeployed duringlunch, retains existingLH1lot; only fresh valid quotes can progress trades"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "arch007-packaging-increment/1",
+  "configured_implementation_model": "GPT-6.1 Sol",
+  "configured_implementation_effort": "medium",
+  "actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "comparison_product_model": "gpt-6.1-sol",
+  "comparison_product_effort": "low",
+  "business_source_changed": false,
+  "production_business_writes": false,
+  "comparison_source_transaction": "REPEATABLE READ READ ONLY",
+  "comparison_database": "fao_arch007_compare_20261030_impl",
+  "comparison_actual_legacy_request": "prop-flowtest-ag2612-20261012-codex-v1",
+  "comparison_old": "TRADE",
+  "comparison_new": "DEFER",
+  "comparison_new_orders": 0,
+  "comparison_current_opportunity": false,
+  "comparison_evidence": "historical-shadow-comparison.json",
+  "wrapper_contract_tests": {
+    "passed": 5,
+    "log": "operational-wrapper-tests.log"
+  },
+  "learning_registry_initial_entries": 0,
+  "learning_unmatched": "REVIEW committed, FREEZE NEED_MORE_DATA RETRY; no fabricated freeze/experiment/result",
+  "skill_validation": "quick_validate PASS",
+  "launchd_plist_validation": "plutil PASS",
+  "ruff": "PASS",
+  "source_hashes": "packaging-source-hashes.json",
+  "deployment_owner": "root; templates not installed by implementation agent",
+  "bot_routines": "No new automation; two old research timers remain paused"
+}

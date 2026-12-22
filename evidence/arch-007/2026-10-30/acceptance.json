@@ -1,0 +1,78 @@
+{
+  "task": "ARCH-007",
+  "status": "IN_PROGRESS",
+  "updated_at": "2026-10-30T04:55:18.322313+00:00",
+  "implementation_model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_runtime_metadata": "NOT_EXPOSED"
+  },
+  "independent_review_model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "arch004_review independent from implementations",
+    "provider_runtime_metadata": "NOT_EXPOSED"
+  },
+  "product_main": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low"
+  },
+  "boundary": {
+    "research_and_simulation_only": true,
+    "real_order_routing": false,
+    "instrument": "SHFE.AG2612",
+    "maximum_lots": 1,
+    "risk_budget": "1000",
+    "bot_name": "futures-agent-os",
+    "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f"
+  },
+  "verified": {
+    "source_and_health": "../review/source-review.json; ../review/health-increment-review.json",
+    "unique_producer_and_preserved_business": "../review/paused-deployed-stage-verdict.json",
+    "shadow_paused_rollback": "../review/shadow-rollback-production-readonly.json",
+    "historical_same_source_shadow_comparison": "historical-shadow-comparison.json; ../review/packaging-comparison-review.json",
+    "persistent_independent_workers": "installed-background-workers.json; ../review/installed-workers-and-receipts-readonly.json",
+    "installed_channel_label_fix": "../review/channel-scope-increment-review.json",
+    "actual_bot_first_10_reads": "installed-bot-receipts.json; installed-bot-first10-ax.txt; installed-bot-first10.png",
+    "production_readonly_fence_checks": "production-readonly-fence-probe.json",
+    "actual_bot_installed_reads_and_background_why": "installed-bot-corrected-26-receipts.json; installed-bot-correction-and-why-ax.txt; installed-bot-correction-and-why.png",
+    "channel_regression_after_scope_fix": "channel-scope-regression.json (11 legacy channel tests pass in new disposable DB)",
+    "event_and_recovery_assembly": "scheduler-events-implementation.json; ../review/scheduler-event-increment-review.json; ../review/event-increment-paused-production-readonly.json",
+    "first_current_quote_and_actual_main": "first-current-afternoon-ag-consumed.json; current-afternoon-exact-ag-context.json; current-automatic-market-main-chain.json (before owner-facts projection correction)",
+    "active_rollback_while_account_paused": "transition-g5/6/7-readback.json; ../review/active-rollback-paused-production-readonly.json",
+    "canonical_owner_research_projection": "owner-research-implementation.json; owner-research-source-hashes.json; ../review/owner-research-increment-review.json (50 tests); ownerfacts-new-process-readback.json (new process AVAILABLE facts; startup stale quote did not invoke model)",
+    "jit_research_semantics": "jit-research-semantics-implementation.json; jit-research-semantics-source-hashes.json; ../review/jit-research-semantics-review.json (55 tests); jit-semantics-new-process-readback.json"
+  },
+  "current_field_state": {
+    "producer": "internal-main",
+    "generation": 7,
+    "state": "ACTIVE",
+    "account_paused": true,
+    "open_lots": 0,
+    "working_orders": 0,
+    "main_service_pid": 75231
+  },
+  "pending": [
+    "Final installed JIT-semantics-enabled natural Main input/COMPLETED trace and independent resume-ready",
+    "Current fresh exact-contract CONSUMED Q4 from restarted installed service",
+    "Actual automatically triggered current internal Main traces",
+    "Reviewed ACTIVE transition and canonical guarded resume with field readback",
+    "Final independent field review and final frozen checks"
+  ],
+  "limitations": [
+    "Historical comparison is not a current opportunity or simultaneous dual producer",
+    "Synthetic positive owner tests do not prove a naturally occurring field trade; ARCH008 remains separate",
+    "Empty executable hypothesis registry permits continuous reviews but leaves unmatched experiments NEED_MORE_DATA, without generic r003 substitution",
+    "Channel remains pull-only; RECORDED is not SENT, provider acknowledgement and user-read unobserved",
+    "Original 25 installed notifications had inherited isolated label; preserve content/hash/receipts, explicitly correct label rather than rewriting history",
+    "Role activation max1440minutes has explicit expiry; no legacy fallback or automatic authority extension"
+  ],
+  "task_complete": false,
+  "checks": {
+    "latest_full": "make check exit0; 1275 contract,20 property,1 unit,ruff,mypy,schema,secret scan,health PASS; /tmp/fao-arch007-events-race-fixed-check-20261030.log",
+    "new_event_health_producer_scope_combination": "37 passed; ../review/scheduler-event-increment-review.json",
+    "legacy_channel_regression": "11 passed; channel-scope-regression.json"
+  },
+  "model_capacity_retries": 2,
+  "model_switched": false
+}

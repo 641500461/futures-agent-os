@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-11-06T06:32:20.344900+00:00",
+  "task": "ARCH-008",
+  "supersedes_for_future_qualification": "provider-environment-source-freeze-20261106-v1.json",
+  "qualification_status": "NOT_RUN",
+  "provider_turns": 0,
+  "production_actions": 0,
+  "activation": "EXPLICIT_EXPECTED_PROVIDER_ENVIRONMENT_REQUEST_FIELD_ONLY",
+  "source_sha256_prefixes": {
+    "src/futures_agent_os/adapters/provider_environment.py": "fdd5b2c",
+    "src/futures_agent_os/adapters/codex_app_server.py": "9452fbd",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "9f93f4e",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "73c9d3b",
+    "src/futures_agent_os/agent_orchestration/research_refresh.py": "d73dcfe",
+    "tests/contract/test_arch_008_provider_environment.py": "6c1a1d5",
+    "tests/contract/test_mvp_r_002_capability_probe_contracts.py": "58dea90",
+    "tests/contract/test_arch_002_shadow.py": "a477958",
+    "src/futures_agent_os/adapters/arch008_native_research.py": "7576d8b",
+    "src/futures_agent_os/research_experiment/mvp_r_003/model_workloads.py": "98bbbb3",
+    "tests/contract/test_arch_008_research_proposals.py": "a5cbe0c"
+  },
+  "implementation": {
+    "assigned_model": "GPT-6 Astra",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_model": "NOT_EXPOSED",
+    "actual_provider_reasoning_effort": "NOT_EXPOSED",
+    "escalation": "DEVELOPMENT-MODEL-POLICY rule7: repeated real Main20k acceptance failed after complete formatter rework"
+  },
+  "status": "SOURCE_TESTED_PENDING_INDEPENDENT_REVIEW_AND_REAL_QUALIFICATION",
+  "policy_sha256_prefix": "34c66bb",
+  "checks": {
+    "targeted_pytest": "189 passed in 9.32s",
+    "ruff": "PASS eleven files",
+    "mypy": "PASS seven source files"
+  },
+  "private_full_freeze": ".runtime/arch008-research-inputs/provider-environment-source-freeze-20261106-v2.json",
+  "local_no_turn_readback": ".runtime/arch008-research-inputs/provider-environment-readback-20261106-v2.json",
+  "notes": [
+    "Supersedes v1 blanket empty-tool application. Only explicit expected_provider_environment opts in; legacy absent requests keep existing transport and request fields.",
+    "All14 upgraded roles pass expected binding from their profile. Native workload adds binding before compiled request capture, transport recording and receipt hashing. Generic workload extension defaults empty.",
+    "Nonempty tool contracts plus explicit empty policy fail before SDK startup; stale binding fails before SDK startup.",
+    "Readonly pinned alpha6 config/read confirms same19controls and3MCPdisables; unified_exec backend is not claimed disabled.",
+    "No current-window native call, no new qualification, no production or economic action. Current UNKNOWN job identity unchanged.",
+    "Old qualification remains invalid for upgraded identities. Real20k budget improvement remains unmeasured."
+  ]
+}

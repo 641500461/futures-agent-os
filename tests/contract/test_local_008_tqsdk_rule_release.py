@@ -3,6 +3,7 @@
 from datetime import UTC, datetime
 from decimal import Decimal
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -10,7 +11,9 @@ from futures_agent_os.adapters.tqsdk_contract_metadata import TqContractMetadata
 from futures_agent_os.adapters.tqsdk_instrument_registry import build_tq_instrument_registry
 from futures_agent_os.adapters.tqsdk_rule_release import load_tq_contract_rule_registry, single_rule_capture_map
 from futures_agent_os.adapters.tqsdk_dynamic_rule_release import load_tq_dynamic_rule_release
+from futures_agent_os.adapters.grok_simulation_runtime import TqCaptureSource
 from futures_agent_os.shared_kernel import RecordedAt
+from futures_agent_os.shared_kernel import TradingDate
 
 
 _ACQUIRED = datetime(2026, 9, 18, 7, 0, tzinfo=UTC)
@@ -197,3 +200,107 @@ def test_dynamic_release_separates_reviewed_economics_from_same_day_quote_bounds
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="reviewed Tq quote source"):
         load_tq_dynamic_rule_release(path, instrument_registry=instruments, as_of=_AS_OF)
+
+
+def test_dynamic_policy_roll_retains_exact_history_and_rejects_same_version_drift(tmp_path) -> None:
+    instruments = build_tq_instrument_registry((_candidate(),))
+    economic = _payload()["rules"][0]
+    economic.pop("price_limits")
+    original_policy = {
+        "policy_id": "reviewed-tq-daily-limits",
+        "version": 1,
+        "effective": {"from": "2026-09-18", "until": "2026-09-20"},
+        "protection_until": "2026-09-19",
+        "provenance": economic["provenance"],
+        "source_ref": "tqsdk:quote:v1",
+    }
+    payload = {
+        "schema_version": "tqsdk-economic-daily-limit-release-v1",
+        "release_version": 1,
+        "policy": original_policy,
+        "economic_rules": [economic],
+    }
+    path = tmp_path / "rolling-dynamic.json"
+
+    def load():
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return load_tq_dynamic_rule_release(path, instrument_registry=instruments, as_of=_AS_OF)
+
+    first = load()
+    renewed_policy = json.loads(json.dumps(original_policy))
+    renewed_policy.update(
+        version=2,
+        effective={"from": "2026-09-20", "until": "2026-09-22"},
+        protection_until="2026-09-21",
+    )
+    payload.update(release_version=2, policy=renewed_policy, historical_policies=[original_policy])
+    renewed = load()
+    source = SimpleNamespace(symbol_contracts={"DCE.i2701": "DCE.I2701"})
+    TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, renewed)
+    assert renewed.historical_policies == (first.policy,)
+
+    payload["historical_policies"] = []
+    dropped = load()
+    with pytest.raises(ValueError, match="dropped reviewed history"):
+        TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, dropped)
+
+    payload["historical_policies"] = [original_policy]
+    payload["release_version"] = 1
+    same_version_drift = load()
+    with pytest.raises(ValueError, match="rewrote reviewed history"):
+        TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, same_version_drift)
+
+
+def test_dynamic_policy_can_prepublish_distinct_next_date_and_roll_without_rewriting(tmp_path) -> None:
+    instruments = build_tq_instrument_registry((_candidate(),))
+    economic = _payload()["rules"][0]
+    economic.pop("price_limits")
+    current = {
+        "policy_id": "reviewed-tq-daily-limits",
+        "version": 1,
+        "effective": {"from": "2026-09-18", "until": "2026-09-19"},
+        "protection_until": "2026-09-18",
+        "provenance": economic["provenance"],
+        "source_ref": "tqsdk:quote:v1",
+    }
+    following = json.loads(json.dumps(current))
+    following.update(
+        version=2,
+        effective={"from": "2026-09-19", "until": "2026-09-20"},
+        protection_until="2026-09-19",
+    )
+    payload = {
+        "schema_version": "tqsdk-economic-daily-limit-release-v1",
+        "release_version": 1,
+        "policy": current,
+        "future_policies": [following],
+        "economic_rules": [economic],
+    }
+    path = tmp_path / "prepublished.json"
+
+    def load():
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return load_tq_dynamic_rule_release(path, instrument_registry=instruments, as_of=_AS_OF)
+
+    first = load()
+    assert first.policy_for(TradingDate.parse("2026-09-18"), _AS_OF) == first.policy
+    assert first.policy_for(TradingDate.parse("2026-09-19"), _AS_OF) == first.future_policies[0]
+    with pytest.raises(ValueError, match="policy unavailable"):
+        first.policy_for(TradingDate.parse("2026-09-20"), _AS_OF)
+    source = SimpleNamespace(symbol_contracts={"DCE.i2701": "DCE.I2701"})
+    payload.update(release_version=2, policy=following, historical_policies=[current], future_policies=[])
+    rolled = load()
+    TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, rolled)
+    payload["historical_policies"] = []
+    with pytest.raises(ValueError, match="dropped reviewed history"):
+        TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, load())
+    payload.update(release_version=1, policy=current, historical_policies=[], future_policies=[following])
+    changed_future = json.loads(json.dumps(following))
+    changed_future["version"] = 3
+    payload["future_policies"] = [changed_future]
+    with pytest.raises(ValueError, match="dropped reviewed history"):
+        TqCaptureSource._validate_symbol_rules(source, "DCE.i2701", first, load())
+    payload["future_policies"] = [following]
+    following["effective"] = {"from": "2026-09-18", "until": "2026-09-20"}
+    with pytest.raises(ValueError, match="overlaps"):
+        load()

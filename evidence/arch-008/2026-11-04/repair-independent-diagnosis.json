@@ -1,0 +1,51 @@
+{
+  "schema_version": "arch008-independent-repair-diagnosis/1",
+  "task": "ARCH-008",
+  "observed_at": "2026-11-04T14:19:12.544645+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "readonly_local_provenance": {
+    "qualified_role": "market_regime",
+    "qualified_version": "codex-cli 0.166.0-alpha.5.1",
+    "qualification_started_at": "2026-11-02T14:01:42.196824+00:00",
+    "configured_wrapper_path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+    "wrapper_size": 328,
+    "wrapper_bytes_match_qualification": true,
+    "actual_executable_path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "actual_executable_size": 269004816,
+    "actual_executable_mtime": "2026-11-04T06:27:36.102002+00:00",
+    "actual_version": "codex-cli 0.166.0-alpha.6",
+    "version_command_exit_code": 0
+  },
+  "source_findings": [
+    {
+      "source": "src/futures_agent_os/agent_orchestration/arch_experts.py ExpertProfile.payload",
+      "finding": "Hashes configured wrapper file then executes --version with2second timeout on every payload resolution; mutable real executable behind relative wrapper can change while wrapper hash remains identical."
+    },
+    {
+      "source": "ExpertShadowCoordinator.call/run/validate_result",
+      "finding": "Resolve can throw before an invocation trace; outer handler records exception type only and validation may replace original failure with PROFILE_CHANGED. Diagnostics must preserve cause and distinguish qualification/version probe timeout from actual provider timeout."
+    },
+    {
+      "source": "ExpertRegistry.resolve and PostgresExpertJournal",
+      "finding": "Qualification must match current payload and activation exact set; checkpoint request hash must remain bound to current profile/input. Requalification/pinning must never relabel old provider response or replay stale changed-profile checkpoint as a new call."
+    }
+  ],
+  "historical_failure_interpretation": {
+    "profile_changed": "Actual version mismatch observed after executable mtime14:27CST corroborates14:41 binding failure; wrapper bytes alone remained unchanged. Historical automatic update is a supported inference, not assertion of a logged updater event.",
+    "three_value_errors": "Subsequent generic ValueError classifications are consistent with resolution binding mismatch; precise historical exception messages were not retained, so root diagnosis cannot claim certainty from classification alone.",
+    "timeout_expired": "Can originate in profile --version probe outside provider invoke; exact historical stage/message not retained. Need correct future structured diagnosis and bounded probe handling, never fabricate provider-timeout receipt."
+  },
+  "review_actions": {
+    "production_db_writes": false,
+    "production_activation_or_configuration_changes": false,
+    "provider_calls": false,
+    "external_messages": false,
+    "implementation_edits": false
+  },
+  "status": "DIAGNOSIS_ONLY_PENDING_FROZEN_CANDIDATE_REVIEW"
+}

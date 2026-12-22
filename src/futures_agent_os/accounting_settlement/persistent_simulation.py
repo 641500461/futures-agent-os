@@ -17,10 +17,13 @@ from sqlalchemy import Connection, text
 from futures_agent_os.adapters.tqsdk_owner_gate import (
     GROK_SIM_STRATEGY_VERSION,
     OwnerPlanPolicy,
+    OwnerPlanResult,
     owner_materialize_trade_plan,
 )
 from futures_agent_os.agent_orchestration import StrategyAgentResult
-from futures_agent_os.decision import Fill, Order, OrderStatus, TradeDirection
+from futures_agent_os.decision import Fill, Order, OrderStatus, TradeDirection, TradePlan
+from futures_agent_os.decision.postgres_repository import PostgresAutonomyRepository
+from futures_agent_os.decision.submit_trade_plan import SubmitTradePlanService
 from futures_agent_os.execution_simulation import L1Bar
 from futures_agent_os.execution_simulation.fill_model import FillOrderType, L1FillModel
 from futures_agent_os.portfolio_risk import RiskConstitution, RiskEngine
@@ -202,26 +205,54 @@ class PersistentSimulation:
         connection: Connection,
         *,
         request_key: str,
-        proposal: StrategyAgentResult,
+        proposal: StrategyAgentResult | TradePlan,
         snapshot: MarketSnapshot,
         constitution: RiskConstitution,
         now: RecordedAt,
         strategy_version: str | None = None,
         research_baseline_ref: str | None = None,
+        producer_claim: dict[str, Any] | None = None,
     ) -> Order | None:
         """Owner re-materializes proposal; only an eligible fresh snapshot may create an order."""
         # Serialize every order admission, including direct owner calls, with
         # the service stop guard before touching the account or order tables.
-        stop_token = connection.execute(
-            text("SELECT stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
-        ).scalar_one_or_none()
-        if stop_token is not None:
+        control = (
+            connection.execute(
+                text("SELECT paused,stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if control is not None and control["stop_token"] is not None:
             raise ValueError("service stop fence blocks new simulation risk")
         if not request_key or not isinstance(request_key, str):
             raise ValueError("acceptance requires a stable request key")
-        if not isinstance(proposal, StrategyAgentResult) or not isinstance(snapshot, MarketSnapshot):
+        if not isinstance(snapshot, MarketSnapshot):
+            raise TypeError("acceptance requires a typed snapshot")
+        legacy = cast(StrategyAgentResult, proposal)
+        authorized_order = None
+        full_plan = proposal if isinstance(proposal, TradePlan) else None
+        if full_plan is not None:
+            completed = PostgresAutonomyRepository().load_completed_submission(
+                connection,
+                plan_id=full_plan.plan_id.value,
+                plan_version=full_plan.version,
+                plan_sha256=full_plan.plan_hash,
+            )
+            if completed is None:
+                raise ValueError("full TradePlan requires the durable canonical submission chain")
+            authorized_order = SubmitTradePlanService._recovered_order(completed.order_payload)
+            if (
+                authorized_order.quantity != full_plan.quantity
+                or full_plan.snapshot_ref != "sha256:" + snapshot.expected_content_sha256
+            ):
+                raise ValueError("authorized plan differs from execution facts")
+        elif not isinstance(proposal, StrategyAgentResult) or not isinstance(snapshot, MarketSnapshot):
             raise TypeError("acceptance requires a typed proposal and snapshot")
-        if proposal.draft is not None:
+        if full_plan is not None:
+            if strategy_version is not None or research_baseline_ref is not None:
+                raise ValueError("canonical plan cannot claim legacy Bot lineage")
+        elif legacy.draft is not None:
             if strategy_version != GROK_SIM_STRATEGY_VERSION:
                 raise ValueError("Bot direction draft requires the code-approved simulation strategy version")
         elif strategy_version is not None or research_baseline_ref is not None:
@@ -229,7 +260,7 @@ class PersistentSimulation:
         if research_baseline_ref is not None and not isinstance(research_baseline_ref, str):
             raise TypeError("research baseline reference must be a string")
         digest_input: dict[str, Any] = {
-            "proposal": proposal.content_sha256(),
+            "proposal": full_plan.plan_hash if full_plan else legacy.content_sha256(),
             "snapshot": snapshot.expected_content_sha256,
         }
         if strategy_version is not None or research_baseline_ref is not None:
@@ -256,6 +287,17 @@ class PersistentSimulation:
                 .one()
             )
             return _order(cast(Any, prior_order))
+        if (
+            control is not None
+            and control["paused"]
+            and (
+                full_plan is not None
+                or legacy.draft is not None
+                or legacy.candidate is None
+                or legacy.candidate.decision.value == "TRADE"
+            )
+        ):
+            raise ValueError("simulation pause blocks new opening")
         if research_baseline_ref is not None:
             baseline = (
                 connection.execute(
@@ -278,14 +320,38 @@ class PersistentSimulation:
         if proposal.expires_at.value <= now.value:
             raise ValueError("proposal has expired before owner acceptance")
         account_id = EntityId("simulation_account", row["account_id"])
-        owner = owner_materialize_trade_plan(
-            proposal,
-            snapshot,
-            account_id=account_id,
-            now=now,
-            policy=OwnerPlanPolicy(strategy_ref=strategy_version)
-            if strategy_version is not None
-            else OwnerPlanPolicy(),
+        if full_plan is None:
+            from futures_agent_os.decision.producer_fence import require_producer, LEGACY_PRODUCER
+
+            if producer_claim is None:
+                queued = (
+                    connection.execute(
+                        text("SELECT producer_claim FROM fao.grok_operator_command WHERE request_id=:key"),
+                        {"key": request_key},
+                    )
+                    .mappings()
+                    .one_or_none()
+                )
+                producer_claim = queued["producer_claim"] if queued else None
+            require_producer(
+                connection,
+                account_id.value,
+                strategy_version or OwnerPlanPolicy().strategy_ref,
+                producer_claim,
+                route=LEGACY_PRODUCER,
+            )
+        owner = (
+            OwnerPlanResult(full_plan, "CANONICAL_AUTHORIZED_PLAN", full_plan.plan_hash, full_plan.snapshot_ref)
+            if full_plan
+            else owner_materialize_trade_plan(
+                legacy,
+                snapshot,
+                account_id=account_id,
+                now=now,
+                policy=OwnerPlanPolicy(strategy_ref=strategy_version)
+                if strategy_version is not None
+                else OwnerPlanPolicy(),
+            )
         )
         if owner.plan is None:
             _cancel_expired_orders(connection, row["account_id"], now)
@@ -295,13 +361,30 @@ class PersistentSimulation:
                 digest,
                 snapshot,
                 now,
-                proposal.candidate.decision.value if proposal.candidate else "DEFER",
+                legacy.candidate.decision.value if legacy.candidate else "DEFER",
                 None,
-                strategy_version=strategy_version,
-                research_baseline_ref=research_baseline_ref,
             )
             return None
         plan = owner.plan
+        from futures_agent_os.decision.producer_fence import require_producer, INTERNAL_PRODUCER, LEGACY_PRODUCER
+
+        if producer_claim is None and full_plan is None:
+            queued = (
+                connection.execute(
+                    text("SELECT producer_claim FROM fao.grok_operator_command WHERE request_id=:key"),
+                    {"key": request_key},
+                )
+                .mappings()
+                .one_or_none()
+            )
+            producer_claim = queued["producer_claim"] if queued else None
+        require_producer(
+            connection,
+            account_id.value,
+            plan.strategy_ref,
+            producer_claim,
+            route=INTERNAL_PRODUCER if full_plan else LEGACY_PRODUCER,
+        )
         if plan.expires_at.value <= now.value:
             raise ValueError("proposal expired")
         rule = snapshot.rule_resolution.rule
@@ -313,6 +396,16 @@ class PersistentSimulation:
         trading_date = snapshot.trading_date_resolution.trading_date.value
         if not rule.offset_rules.open_allowed:
             raise ValueError("contract rule forbids opening")
+        context = snapshot.dynamic_price_limit_context
+        if context is not None and not context.economic_rule.offset_rules.open_allowed:
+            grant = context.simulation_open_grant
+            if (
+                grant is None
+                or not grant.active_at(plan.instrument, snapshot.as_of)
+                or not grant.active_at(plan.instrument, now)
+                or plan.quantity > grant.max_per_proposal
+            ):
+                raise ValueError("local simulation OPEN grant is absent or not yet visible")
         if trading_date > rule.last_trading_date.value:
             raise ValueError("contract is beyond its last trading date")
         if trading_date >= rule.delivery_restrictions.close_only_from.value:
@@ -366,6 +459,10 @@ class PersistentSimulation:
         )
         if exposure + plan.quantity > Decimal(str(cfg["maximum_lots_per_contract"])):
             raise ValueError("maximum lots per contract exceeded")
+        if context is not None and not context.economic_rule.offset_rules.open_allowed:
+            assert context.simulation_open_grant is not None
+            if exposure + plan.quantity > context.simulation_open_grant.max_concurrent:
+                raise ValueError("local simulation OPEN grant concurrent lot cap exceeded")
         equity = self._equity(connection, row, snapshot, now)
         if equity is None:
             raise ValueError("fresh complete account equity is unavailable")
@@ -396,11 +493,13 @@ class PersistentSimulation:
             now=now,
             data_quality=Decimal("1"),
             current_margin=used_margin + pending_margin,
+            contract_multiplier=multiplier if full_plan else Decimal("1"),
+            contract_margin_ratio=Decimal(str(rule.margin.initial_ratio.value)) if full_plan else None,
             daily_drawdown=daily_drawdown,
         )
         if decision.outcome.value not in ("APPROVE", "MODIFY") or decision.approved_quantity != plan.quantity:
             raise ValueError("owner risk engine did not approve exact quantity")
-        order = Order(
+        order = authorized_order or Order(
             EntityId.deterministic("order", f"grok:{request_key}"),
             EntityId.deterministic("execution_plan", f"grok:{plan.plan_hash}"),
             plan.instrument,
@@ -450,7 +549,17 @@ class PersistentSimulation:
                 "risk_sha": constitution.content_hash,
                 "version": rule.version,
                 "snapshot": snapshot.expected_content_sha256,
-                "source": order.source_ref,
+                "source": "local-simulation:grok-002",
+            },
+        )
+        connection.execute(
+            text(
+                "UPDATE fao.grok_simulation_order SET execution_plan_id=:execution,producer_claim=CAST(:claim AS jsonb) WHERE order_id=:id"
+            ),
+            {
+                "execution": order.execution_plan_id.value,
+                "id": order.order_id.value,
+                "claim": _json(producer_claim) if producer_claim is not None else None,
             },
         )
         self._record_decision(
@@ -505,7 +614,14 @@ class PersistentSimulation:
         now: RecordedAt,
     ) -> tuple[Fill, ...]:
         """Consume one real Q4 snapshot; crash/retry cannot split cursor from facts."""
-        connection.execute(text("SELECT stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE"))
+        control = (
+            connection.execute(
+                text("SELECT paused,stop_token FROM fao.grok_operator_control WHERE singleton FOR UPDATE")
+            )
+            .mappings()
+            .one_or_none()
+        )
+        opening_paused = control is not None and (control["paused"] or control["stop_token"] is not None)
         self._eligible(snapshot, snapshot.as_of)
         if now.value < snapshot.as_of.value:
             raise ValueError("processing cannot precede snapshot availability")
@@ -592,10 +708,6 @@ class PersistentSimulation:
             side = TradeDirection.SHORT if lot["direction"] == "LONG" else TradeDirection.LONG
             market_price, _ = _quote(snapshot, side)
             available = available_by_side[side]
-            if (lot["direction"] == "LONG" and market_price > lot["stop_price"]) or (
-                lot["direction"] == "SHORT" and market_price < lot["stop_price"]
-            ):
-                continue
             origin = (
                 connection.execute(
                     text("""SELECT * FROM fao.grok_simulation_order
@@ -604,6 +716,38 @@ class PersistentSimulation:
                 )
                 .mappings()
                 .one()
+            )
+            stopped = (lot["direction"] == "LONG" and market_price <= lot["stop_price"]) or (
+                lot["direction"] == "SHORT" and market_price >= lot["stop_price"]
+            )
+            timed_out = origin["time_limit_at"] is not None and now.value >= origin["time_limit_at"]
+            profit_exit = origin["take_profit_price"] is not None and (
+                (lot["direction"] == "LONG" and market_price >= origin["take_profit_price"])
+                or (lot["direction"] == "SHORT" and market_price <= origin["take_profit_price"])
+            )
+            requested_target = lot["exit_target_quantity"]
+            reducing = requested_target is not None and requested_target < lot["quantity"]
+            if not (stopped or timed_out or profit_exit or reducing):
+                continue
+            # Exiting a plan also cancels its remaining OPEN, so this quote
+            # cannot reduce a lot and then refill the invalidated plan.
+            cancellation_reason = (
+                "HARD_STOP_CANCELS_REMAINING_OPEN"
+                if stopped
+                else "TIME_EXIT_CANCELS_REMAINING_OPEN"
+                if timed_out
+                else "TAKE_PROFIT_CANCELS_REMAINING_OPEN"
+                if profit_exit
+                else "RISK_REDUCTION_CANCELS_REMAINING_OPEN"
+            )
+            connection.execute(
+                text("""UPDATE fao.grok_simulation_order SET
+                status='CANCELLED',cancel_reason=:reason
+                WHERE order_id=:id AND status IN ('WORKING','PARTIALLY_FILLED')"""),
+                {"reason": cancellation_reason, "id": origin["order_id"]},
+            )
+            close_quantity = (
+                lot["quantity"] if stopped or timed_out or profit_exit else lot["quantity"] - requested_target
             )
             current_rule = snapshot.rule_resolution.rule
             if (
@@ -623,7 +767,7 @@ class PersistentSimulation:
                 EntityId.deterministic("execution_plan", f"close:{lot['lot_id']}:{snapshot.snapshot_id}"),
                 instrument,
                 side,
-                lot["quantity"],
+                close_quantity,
                 OrderStatus.WORKING,
                 created_at=now,
                 source_ref="local-simulation:protection",
@@ -631,8 +775,8 @@ class PersistentSimulation:
             result = L1FillModel().simulate(
                 close_order,
                 _bar(market_price, available, snapshot),
-                order_type=FillOrderType.STOP,
-                stop_price=lot["stop_price"],
+                order_type=FillOrderType.STOP if stopped else FillOrderType.MARKET,
+                stop_price=lot["stop_price"] if stopped else None,
             )
             if result.price is None or result.filled_quantity <= 0:
                 continue
@@ -688,6 +832,20 @@ class PersistentSimulation:
                     "source": "local-simulation:protection",
                 },
             )
+            if reducing:
+                connection.execute(
+                    text("""UPDATE fao.grok_simulation_order SET reduction_request_key=(
+                    SELECT request_key FROM fao.arch_risk_reduction WHERE outcome='VALIDATED'
+                    AND request->>'position_id'=:position
+                    AND (request->>'target_quantity')::numeric<:quantity
+                    ORDER BY (request->>'expected_position_version')::integer DESC LIMIT 1)
+                    WHERE order_id=:id"""),
+                    {
+                        "position": str(EntityId("position_lot", lot["lot_id"])),
+                        "quantity": lot["quantity"],
+                        "id": close_order.order_id.value,
+                    },
+                )
             pnl_sign = Decimal(1) if lot["direction"] == "LONG" else Decimal(-1)
             pnl = (fill.price - lot["average_price"]) * fill.quantity * pnl_sign * lot["multiplier"]
             self._record_fill(
@@ -695,7 +853,7 @@ class PersistentSimulation:
                 fill,
                 snapshot,
                 {**dict(origin), "rule_id": current_rule.rule_id.value, "rule_version": current_rule.version},
-                "L1_QUOTE_STOP_V1",
+                "L1_QUOTE_STOP_V1" if stopped else "L1_QUOTE_REDUCTION_V1",
                 pnl,
             )
             available_by_side[side] -= fill.quantity
@@ -704,7 +862,7 @@ class PersistentSimulation:
             else:
                 connection.execute(
                     text(
-                        "UPDATE fao.grok_simulation_lot SET quantity=quantity-:quantity,margin=margin-:margin WHERE lot_id=:id"
+                        "UPDATE fao.grok_simulation_lot SET quantity=quantity-:quantity,margin=margin-:margin,position_version=position_version+1 WHERE lot_id=:id"
                     ),
                     {
                         "id": lot["lot_id"],
@@ -715,16 +873,25 @@ class PersistentSimulation:
             fills.append(fill)
         orders = (
             connection.execute(
-                text("""SELECT * FROM fao.grok_simulation_order WHERE account_id=:account
-            AND instrument=:instrument AND status IN ('WORKING','PARTIALLY_FILLED')
-            AND source_ref='local-simulation:grok-002'
-            AND accepted_at < :event ORDER BY accepted_at,order_id"""),
+                text("""SELECT o.*, EXISTS (
+                SELECT 1 FROM fao.arch_trade_intent i WHERE i.order_id=o.order_id
+                AND i.outcome='RESOLVED' AND i.execution_facts->>'screened_quote_entry'='true'
+            ) AS screened_quote_entry FROM fao.grok_simulation_order o WHERE o.account_id=:account
+            AND o.instrument=:instrument AND o.status IN ('WORKING','PARTIALLY_FILLED')
+            AND o.source_ref='local-simulation:grok-002'
+            AND o.accepted_at < :event ORDER BY o.accepted_at,o.order_id"""),
                 {"account": account["account_id"], "instrument": instrument, "event": quote.event_time.value},
             )
             .mappings()
             .all()
         )
         for row in orders:
+            if opening_paused:
+                connection.execute(
+                    text("UPDATE fao.grok_simulation_order SET status='CANCELLED' WHERE order_id=:id"),
+                    {"id": row["order_id"]},
+                )
+                continue
             if row["accepted_at"] >= quote.available_time.value:
                 continue
             if (
@@ -733,10 +900,27 @@ class PersistentSimulation:
                 or row["expires_at"] <= now.value
             ):
                 connection.execute(
-                    text("UPDATE fao.grok_simulation_order SET status='CANCELLED' WHERE order_id=:id"),
-                    {"id": row["order_id"]},
+                    text("""UPDATE fao.grok_simulation_order SET status='CANCELLED',
+                        cancel_reason=CASE WHEN :screened THEN 'QUOTE_REVIEW_EXPIRED' ELSE cancel_reason END
+                        WHERE order_id=:id"""),
+                    {"id": row["order_id"], "screened": row["screened_quote_entry"]},
                 )
                 continue
+            context = snapshot.dynamic_price_limit_context
+            if context is not None and not context.economic_rule.offset_rules.open_allowed:
+                grant = context.simulation_open_grant
+                if (
+                    grant is None
+                    or not grant.active_at(instrument, RecordedAt.from_datetime(quote.event_time.value))
+                    or not grant.active_at(instrument, RecordedAt.from_datetime(quote.available_time.value))
+                    or not grant.active_at(instrument, now)
+                    or row["quantity"] > grant.max_per_proposal
+                ):
+                    connection.execute(
+                        text("UPDATE fao.grok_simulation_order SET status='CANCELLED' WHERE order_id=:id"),
+                        {"id": row["order_id"]},
+                    )
+                    continue
             direction = TradeDirection(row["direction"])
             if (
                 row["rule_id"] != snapshot.rule_resolution.rule.rule_id.value
@@ -763,6 +947,17 @@ class PersistentSimulation:
                 continue
             market_price, _ = _quote(snapshot, direction)
             available = available_by_side[direction]
+            if row["screened_quote_entry"]:
+                screened_cancel = _screened_entry_cancellation(
+                    snapshot, direction, row["stop_price"], row["take_profit_price"], available
+                )
+                if screened_cancel:
+                    connection.execute(
+                        text("""UPDATE fao.grok_simulation_order SET status='CANCELLED',cancel_reason=:reason
+                            WHERE order_id=:id"""),
+                        {"id": row["order_id"], "reason": screened_cancel},
+                    )
+                    continue
             order = _order(cast(Any, row))
             result = L1FillModel().simulate(
                 order, _bar(market_price, available, snapshot), order_type=FillOrderType.MARKET
@@ -798,7 +993,9 @@ class PersistentSimulation:
             actual_loss = stop_distance * row["quantity"] * row["multiplier"]
             config_cap = current_cash * Decimal(str(account["config"]["maximum_single_loss_ratio"]))
             if (
-                stop_distance <= 0
+                (row["entry_lower"] is not None and market_price < row["entry_lower"])
+                or (row["entry_upper"] is not None and market_price > row["entry_upper"])
+                or stop_distance <= 0
                 or actual_loss > min(row["approved_loss_cap"], config_cap)
                 or current_cash - used_margin - remaining_margin - own_remaining < required_margin + fee
             ):
@@ -1271,18 +1468,38 @@ def _require_next_session_protection(snapshot: MarketSnapshot) -> None:
     if not future:
         raise ValueError("contract protection lacks a visible next trading session")
     next_date = future[0]
+    gap = current + timedelta(days=1)
+    while gap < next_date:
+        if gap.weekday() < 5 and not any(
+            closure.exchange == rule.instrument.variety.exchange
+            and closure.calendar_date == gap
+            and closure.provenance.is_visible_at(snapshot.as_of)
+            for closure in snapshot.trading_calendar.closures
+        ):
+            raise ValueError("contract protection has an unproven calendar gap")
+        gap += timedelta(days=1)
     if next_date > rule.last_trading_date.value:
         raise ValueError("contract protection ends before the next trading session")
     context = snapshot.dynamic_price_limit_context
     if context is not None:
-        horizon = context.economic_rule.last_trading_date
+        next_session = TradingDate(next_date)
+        try:
+            next_economic = context.reviewed_rule_for(next_session, snapshot.as_of)
+        except ValueError as error:
+            raise ValueError("dynamic protection lacks approved next-session economics") from error
+        try:
+            context.reviewed_policy_for(next_session, snapshot.as_of)
+        except ValueError as error:
+            raise ValueError("dynamic protection lacks next-session close and limit-source coverage") from error
         if (
-            not context.policy.covers(horizon, snapshot.as_of)
-            or not context.economic_rule.covers(horizon, snapshot.as_of)
-            or not context.economic_rule.offset_rules.close_allowed
-            or context.economic_rule.multiplier != rule.multiplier
+            not context.economic_rule.offset_rules.close_allowed
+            or not context.economic_rule.offset_rules.close_today_allowed
+            or not next_economic.offset_rules.close_allowed
+            or not next_economic.offset_rules.close_today_allowed
+            or next_economic.multiplier != rule.multiplier
+            or next_date > next_economic.last_trading_date.value
         ):
-            raise ValueError("dynamic protection lacks approved economic and limit-source coverage")
+            raise ValueError("dynamic protection lacks next-session close and limit-source coverage")
         return
     if rule.effective.effective_until is None or rule.effective.effective_until.value > next_date:
         return
@@ -1328,7 +1545,9 @@ def _fee(basis: str, value: Decimal, quantity: Decimal, price: Decimal, multipli
 def _order(row: Mapping[str, Any]) -> Order:
     return Order(
         EntityId("order", row["order_id"]),
-        EntityId.deterministic("execution_plan", f"grok:{row['plan_sha256']}"),
+        EntityId("execution_plan", row["execution_plan_id"])
+        if row.get("execution_plan_id") is not None
+        else EntityId.deterministic("execution_plan", f"grok:{row['plan_sha256']}"),
         str(row["instrument"]),
         TradeDirection(str(row["direction"])),
         Decimal(row["quantity"]),
@@ -1345,6 +1564,26 @@ def _quote(snapshot: MarketSnapshot, direction: TradeDirection) -> tuple[Decimal
     size = quote.ask_size if direction is TradeDirection.LONG else quote.bid_size
     assert price is not None and size is not None
     return Decimal(str(price.amount)), Decimal(str(size.amount))
+
+
+def _screened_entry_cancellation(
+    snapshot: MarketSnapshot, direction: TradeDirection, stop: Decimal, target: Decimal | None, available: Decimal
+) -> str | None:
+    """Only a veto. A later good quote cannot revive a failed one-lot setup."""
+    bid, bid_size = _quote(snapshot, TradeDirection.SHORT)
+    ask, ask_size = _quote(snapshot, TradeDirection.LONG)
+    if min(bid_size, ask_size, available) < 1:
+        return "QUOTE_REVIEW_LIQUIDITY"
+    long = direction is TradeDirection.LONG
+    stop_hit = bid <= stop if long else ask >= stop
+    if stop_hit:
+        return "QUOTE_REVIEW_STOP"
+    if target is None or (bid >= target if long else ask <= target):
+        return "QUOTE_REVIEW_TARGET"
+    tick = Decimal(str(snapshot.rule_resolution.rule.tick_size.amount))
+    if not tick <= ask - bid <= 2 * tick:
+        return "QUOTE_REVIEW_SPREAD"
+    return None
 
 
 def _bar(price: Decimal, size: Decimal, snapshot: MarketSnapshot) -> L1Bar:

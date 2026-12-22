@@ -1,0 +1,77 @@
+{
+  "task": "ARCH-008",
+  "status": "ACTUAL_G18_PAUSED_INSTALL_NOT_FRESH_READY",
+  "observed_at": "2026-11-06 22:50:23.649286+08:00",
+  "schema": "0036_arch_008_research_refresh",
+  "producer": {
+    "generation": 18,
+    "state": "PAUSED_NEW_OPEN",
+    "config_prefix": "8063184",
+    "bundle_prefix": "1a5f4ef"
+  },
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-06 22:48:40.457962+08:00",
+      "heartbeat_at": "2026-11-06 22:50:23.182315+08:00",
+      "last_quote_at": "2026-11-06 22:50:23.151226+08:00"
+    }
+  ],
+  "actual_pids": [
+    89350,
+    89925,
+    89928,
+    89931
+  ],
+  "all_four_jobs_present": true,
+  "root_operations": "Canonicalg17->g18PAUSED;14scopedactivationsPASS+3fileinstallPASS;firststartUNVERIFIEDretained;secondcanonicalstartOK;threeindependentworkersbootstrapverified. NoACTIVE/resumeyet.",
+  "native_profile": "d6725fb configunchanged",
+  "economic_rows_exact_unchanged_since_night_baseline": true,
+  "counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0,
+    "arch_learning_result": 0
+  },
+  "source_jobs": [
+    {
+      "job_prefix": "b7bedeb",
+      "state": "PUBLISHED",
+      "model_reserved": true,
+      "source_attempts": 1
+    },
+    {
+      "job_prefix": "a5ed309",
+      "state": "UNKNOWN",
+      "model_reserved": true,
+      "source_attempts": 0
+    }
+  ],
+  "historical_unknown_exact_unchanged": true,
+  "catalog": {
+    "sources": 2,
+    "proposal": 1,
+    "result": 1
+  },
+  "initial_freshness_limitations": [
+    "InitialSCHEDULEexpired/noSource andSYSTEMSTALE_SOURCE beforeprovider, not32k/provider/metricsmeasurement.",
+    "Globalservice.last_quote_atfresh doesnotproveAGfreshness: laterdiagnosisconfirmedhealthyAUadvancement/AGCONSUMEDstill22:27:47; MainRECOVERING. NoREADYclaim.",
+    "WaitactualnaturalpostPIDg18MainSelect6644profile/selectedexperts/Synth complete19742Bmetricsvisible andfreshservice, then independentreadinessbeforecanonicalg19/resume."
+  ],
+  "observer_v5": "STAGED_ONLY6632f14/expectedconfig8063184; oldg16segmentclosedandpreserved; nostartbeforeactualg19resume",
+  "private_readback": ".runtime/arch008-research-inputs/night-20261106/g18-paused-second-readback.json",
+  "private_natural": ".runtime/arch008-research-inputs/night-20261106/g18-paused-second-natural.json",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "provider_calls_by_executor": 0,
+  "production_operations_by_executor": 0,
+  "ARCH008": "IN_PROGRESS_PENDING",
+  "freshness_diagnosis_ref": "evidence/arch-008/2026-11-06/research-inputs/g18-market-data-gap-checkpoint.json"
+}

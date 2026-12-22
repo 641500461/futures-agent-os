@@ -1,0 +1,158 @@
+{
+  "task": "GROK-006",
+  "slice": "Registered FOLLOW hypothesis tested in the official SHFE Q2 NOISE episode",
+  "status": "COMPLETE",
+  "executor": {
+    "identity": "/root/oct12_rules",
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "actual_model_self_report": "NOT_EXPOSED"
+  },
+  "independent_reviewer": {
+    "identity": "/root/oct12_review",
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "high",
+    "actual_model_self_report": "NOT_EXPOSED",
+    "pre_execution_verdict": "ACCEPT",
+    "final_verdict": "ACCEPT",
+    "final_scope": "GROK-006 four task-level Acceptance conditions independently accepted: real Bot OPEN; actual subsequent Q4 entry and protective close; durable Bot review and seven immutable facts; frozen hypothesis experiment with persisted research-only baseline, identical replay, and actual Bot result readback. GROK-007 remains separate.",
+    "checks": "Independent normalized typed hypothesis, plan, result and verdict replay; production read-only exact experiment artifact and baseline URI/digest binding; NULL candidate and no activation; raw official daily closes recalculated; focused wrapper contracts 2/2 and diff check.",
+    "task_level_verdict": "ACCEPT"
+  },
+  "authorization_and_boundary": "The user authorized one reproducible hypothesis experiment using the existing governed runner and official licensed SHFE Q2 daily data. No order, trading parameter, owner restart, new operator endpoint, lesson candidate, trading activation, or change to the existing real Bot review was authorized or performed in this slice. The daily-bar replay does not establish intraday stop correctness or live strategy effectiveness.",
+  "hypothesis": {
+    "id": "r003-ag-noise-follow-uptrend",
+    "parent": "The previously published r003-ag-uptrend FOLLOW HypothesisSpec was matched exactly against evidence/grok-006/official-shfe-experiment-2026-09-23.json; parent hypothesis digest prefix ced65d7f.",
+    "derivation": "Retains the parent's FOLLOW direction, operator, threshold and metric; binds a separate hypothesis identity to the NOISE episode's point-in-time market condition, evidence and cost. The pre-existing NOISE/INVERT template is contextual comparison only and was not judged as FOLLOW.",
+    "hypothesis_digest_prefix": "4cccd7bd",
+    "validator_status": "EXECUTABLE",
+    "plan_digest_prefix": "11ad1559",
+    "source_code_digest_prefix": "354946f9"
+  },
+  "dataset": {
+    "source": "Official SHFE licensed daily futures archive, retrospective Q2 research only",
+    "authorization_expires_on": "2027-09-12",
+    "episode": "r003-ag-noise",
+    "record_count": 40,
+    "market_cutoff": "2026-08-04T07:00:00Z",
+    "manifest_digest_prefix": "7bb35b19"
+  },
+  "artifacts": {
+    "runner": "scripts/run_grok_follow_noise_experiment.py",
+    "freeze": ".runtime/grok-006/r003-ag-noise-follow-freeze-2026-10-12.json",
+    "freeze_file_digest_prefix": "f3d5dae6",
+    "experiment": ".runtime/grok-006/r003-ag-noise-follow-experiment-2026-10-12.json",
+    "experiment_file_digest_prefix": "f5696163",
+    "execution_log": ".runtime/grok-006/r003-ag-noise-follow-execution-log-2026-10-12.json",
+    "execution_log_file_digest_prefix": "3bae2f36",
+    "experiment_content_digest_prefix": "4a72eb25"
+  },
+  "file_digest_replay_comparison": {
+    "algorithm": "SHA-256; prefixes recorded here, full hashes recoverable from the local artifacts",
+    "before_replay": {
+      "freeze": "f3d5dae6",
+      "experiment": "f5696163",
+      "execution_log": "3bae2f36"
+    },
+    "after_replay": {
+      "freeze": "f3d5dae6",
+      "experiment": "f5696163",
+      "execution_log": "3bae2f36"
+    },
+    "full_digests_compared_equal": true
+  },
+  "execution": {
+    "tool_order": [
+      "l0_signal_test",
+      "l1_bar_backtest",
+      "walk_forward_test",
+      "cost_slippage_stress",
+      "counterfactual_test"
+    ],
+    "tool_statuses": [
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS"
+    ],
+    "complete": true,
+    "verdict": "REJECT",
+    "basis": "The registered FOLLOW comparison failed in this NOISE daily-bar episode; deterministic verdict rationale: A registered comparison failed. Signal accuracy 0.44736842, proxy net return -0.01236976, stressed net return -0.02376976 and positive out-of-sample fold ratio 0.33333333. These are research proxies, not executable performance claims.",
+    "candidate_id": null,
+    "promotion_allowed": false
+  },
+  "independent_data_recalculation": {
+    "reviewer": "/root/oct12_review",
+    "source": "The same authorized official SHFE Q2 daily close records, recalculated independently of the wrapper result",
+    "noise_bars": 40,
+    "noise_window_dates": "2026-06-09 through 2026-08-04",
+    "noise_window_digest_prefix": "2d62ae",
+    "first_last_close": [
+      "16458",
+      "14373"
+    ],
+    "follow_signals": 38,
+    "correct_signals": 17,
+    "opposite_signals": 21,
+    "signal_accuracy": "0.44736842",
+    "counterfactual_signal_accuracy": "0.55263158",
+    "cost_per_signal": "0.0003",
+    "gross_proxy_return": "-0.00096975818",
+    "net_proxy_return": "-0.01236975818",
+    "stressed_proxy_return": "-0.02376975818",
+    "cross_check": "These values matched the sealed artifact; the published UP_TREND parent used a different source window and had positive proxy returns, so equal signal counts are not reused results."
+  },
+  "database_verification": {
+    "database": "fao_grok_simulation",
+    "before": {
+      "noise_experiments": 0,
+      "all_experiments": 7,
+      "research_baselines": 1,
+      "lesson_candidates": 0
+    },
+    "after_first_run": {
+      "noise_experiments": 1,
+      "all_experiments": 8,
+      "research_baselines": 2,
+      "lesson_candidates": 0
+    },
+    "after_identical_replay": {
+      "noise_experiments": 1,
+      "all_experiments": 8,
+      "research_baselines": 2,
+      "lesson_candidates": 0
+    },
+    "stored_payload_equals_artifact": true,
+    "stored_candidate_id_is_null": true,
+    "baseline_refs_match_hypothesis_and_plan_identities": true,
+    "baseline_state": "REGISTERED_RESEARCH_ONLY",
+    "baseline_activation_allowed": false,
+    "replay_file_digests_unchanged": true
+  },
+  "commands": {
+    "freeze": "uv run python scripts/run_grok_follow_noise_experiment.py --phase freeze --freeze-output .runtime/grok-006/r003-ag-noise-follow-freeze-2026-10-12.json",
+    "execute_and_replay": "uv run python scripts/run_grok_follow_noise_experiment.py --phase execute --freeze-output .runtime/grok-006/r003-ag-noise-follow-freeze-2026-10-12.json --output .runtime/grok-006/r003-ag-noise-follow-experiment-2026-10-12.json --execution-log .runtime/grok-006/r003-ag-noise-follow-execution-log-2026-10-12.json --database-url <governed local research DB URL>",
+    "focused_tests": "uv run pytest -q tests/contract/test_grok_006_follow_noise_experiment.py: 2 passed",
+    "make_check": "PASS: uv lock, ruff format/check, mypy 200 source files, secret scan, schema 2, unit 1, property 20, contract 1164, health ok",
+    "git_diff_check": "PASS"
+  },
+  "bot_read_only_reporting": {
+    "bot": "futures-agent-os 模拟",
+    "observation_method": "Root observed dedicated Grok Bot native UI through CUA",
+    "frozen_hypothesis_report_at": "2026-10-12T14:27:05+08:00",
+    "final_result_report_at": "2026-10-12T14:31:56+08:00",
+    "matched_reference_prefixes": {
+      "hypothesis": "4cccd7bd",
+      "plan": "11ad1559",
+      "dataset": "7bb35b19",
+      "source_code": "354946f9",
+      "config_cost": "37f7f09b"
+    },
+    "reported_result": "Five tools SUCCESS, complete=true, REJECT. Full-window FOLLOW accuracy 17/38 is not OOS; three walk-forward folds have accuracies 0.4/0.6/0 and profitable-fold ratio 1/3. Daily-close research proxy net return -1.24%, stressed -2.38%, OOS proxy drawdown 13.8%. Opposite direction also has negative net returns. Limited sample, no actual account return or intraday stop effectiveness claim.",
+    "promotion_allowed": false,
+    "new_order_or_candidate_created": false,
+    "existing_review_modified": false
+  },
+  "roadmap_status": "GROK-006 COMPLETE after independent task-level ACCEPT and actual Bot result readback. GROK-007 remains IN_PROGRESS; stable unattended routine and report field acceptance is not claimed."
+}

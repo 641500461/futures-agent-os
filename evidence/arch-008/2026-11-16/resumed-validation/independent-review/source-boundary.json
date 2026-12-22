@@ -1,0 +1,22 @@
+{
+  "src/futures_agent_os/adapters/codex_app_server.py": {
+    "changed_top_level_definitions": [
+      "OfficialCodexAppServerTransport"
+    ],
+    "added_top_level_definitions": [
+      "LocalProviderDeadlineExceeded"
+    ],
+    "candidate_sha256": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1"
+  },
+  "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+    "changed_top_level_definitions": [
+      "invoke",
+      "ExpertShadowCoordinator"
+    ],
+    "added_top_level_definitions": [
+      "RequiredModelDeadlineUnavailable"
+    ],
+    "candidate_sha256": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36"
+  },
+  "qualification_reason": "ExpertProfile, prompt and schema ASTs exactly unchanged; transport runtime/timer and deterministic dispatch changed only. Actual installed 14-profile receipt identity readback remains ROOT installation responsibility."
+}

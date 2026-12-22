@@ -1,0 +1,159 @@
+{
+  "schema_version": "arch008-exact-direct-ag-data-context-field-checkpoint/1",
+  "at": "2026-11-06 23:09:56.448708+08:00",
+  "status": "DATA_AND_CONTEXT_FIX_FIELD_VALIDATED_NOT_GLOBAL_READY",
+  "task_status": "ARCH-008_IN_PROGRESS_OVERALL_PENDING",
+  "actual_state": {
+    "generation": 18,
+    "producer_state": "PAUSED_NEW_OPEN",
+    "config_prefix7": "8063184",
+    "bundle_prefix7": "1a5f4ef",
+    "account_paused": true,
+    "stop_fence_present": false,
+    "service_status": "RECOVERING",
+    "main_pid": 96079,
+    "main_started_at": "2026-11-06 23:06:57.293108+08:00",
+    "other_worker_pids_unchanged": [
+      89925,
+      89928,
+      89931
+    ],
+    "direct_subscription": "SHFE.ag2612",
+    "AU_subscription_unchanged": "KQ.m@SHFE.au"
+  },
+  "actual_exact_AG_quote": {
+    "instrument": "SHFE.AG2612",
+    "as_of": "2026-11-06 23:09:55.157285+08:00",
+    "event_time": "2026-11-06 23:09:55+08:00",
+    "status": "CONSUMED",
+    "processed_at": "2026-11-06 23:09:56.209899+08:00"
+  },
+  "actual_natural_chains": [
+    {
+      "run_id_prefix7": "3d69b52",
+      "trigger_origin": "MARKET",
+      "created_at": "2026-11-06 23:07:02.870231+08:00",
+      "outcome": "DEFERRED"
+    },
+    {
+      "run_id_prefix7": "39de716",
+      "trigger_origin": "SYSTEM",
+      "created_at": "2026-11-06 23:07:02.878080+08:00",
+      "outcome": "DEFERRED"
+    }
+  ],
+  "actual_calls": [
+    {
+      "run_id_prefix7": "3d69b52",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "total_tokens": 21416,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    },
+    {
+      "run_id_prefix7": "3d69b52",
+      "role": "market_regime",
+      "status": "COMPLETED",
+      "total_tokens": 20808,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    },
+    {
+      "run_id_prefix7": "3d69b52",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "total_tokens": 22741,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    },
+    {
+      "run_id_prefix7": "39de716",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "total_tokens": 21516,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    },
+    {
+      "run_id_prefix7": "39de716",
+      "role": "market_regime",
+      "status": "COMPLETED",
+      "total_tokens": 20798,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    },
+    {
+      "run_id_prefix7": "39de716",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "total_tokens": 22813,
+      "warnings": [],
+      "environment": "MATCHED_BEFORE_THREAD_START",
+      "research_evidence": "COMPLETE",
+      "evaluated_folds": 3,
+      "oos_signals": 15,
+      "metric_pairs": 91,
+      "tradable": false,
+      "promotion_allowed": false
+    }
+  ],
+  "economic_counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0
+  },
+  "research_rows": {
+    "agent_checkpoint.research_refresh_job": 2,
+    "fao.research_bar_publication": 2,
+    "agent_shadow.research_proposal": 1,
+    "agent_shadow.research_proposal_experiment": 1
+  },
+  "remaining_blocker": "Historical KQ.m@SHFE.ag outage666 remains open and serviceRECOVERING intentionally. Direct capture does not claim former main recovered. No readiness/resume/ACTIVE/g19/observer-start. Canonical source-resolution port candidate is separate pending review.",
+  "science_boundary": "Retrospective stopped-treatment comparisons retain full measurements/negative evidence and remain nontradable/promotionfalse. No currentedge/strategyqualification or naturaltrade-learning-loop acceptance.",
+  "private_sources": [
+    ".runtime/arch008-research-inputs/ag2612-feed-pin-v1/root-direct-data-natural-traces.json",
+    ".runtime/arch008-research-inputs/ag2612-feed-pin-v1/root-direct-main-verified-readback.json"
+  ],
+  "source_hash_prefix7": {
+    "root-direct-data-natural-traces.json": "0b1babd",
+    "root-direct-main-verified-readback.json": "9e34960"
+  },
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "checkpoint_preparer_provider_calls": 0,
+  "checkpoint_preparer_production_actions": 0
+}

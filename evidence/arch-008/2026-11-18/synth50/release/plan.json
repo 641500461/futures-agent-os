@@ -1,0 +1,77 @@
+{
+  "task": "ARCH-008",
+  "scope": "main_synthesize max_tokens 32000 -> 50000 only; 13 peer profiles and receipts unchanged",
+  "implementation_identity": {
+    "delegation": "/root/release",
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED"
+  },
+  "production_writes": 0,
+  "production_service_actions": 0,
+  "new_provider_calls": 0,
+  "candidate": {
+    "bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+    "config_version": "2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9",
+    "binding_versions": [
+      4,
+      5
+    ],
+    "producer_generations": [
+      7,
+      8,
+      9
+    ],
+    "authority_until": "2026-12-10T16:00:00+00:00"
+  },
+  "execution_interface": {
+    "command": ".venv/bin/python evidence/arch-008/2026-11-18/synth50/release/controller.py --manifest FINAL_REVIEWED_MANIFEST --execute-reviewed-phases",
+    "stdin_phases": [
+      "preflight",
+      "pause",
+      "stop",
+      "install",
+      "verify-installed",
+      "authority",
+      "activate",
+      "active",
+      "start",
+      "clear-stop",
+      "check-sources",
+      "resume"
+    ],
+    "retry": [
+      "check-sources",
+      "resume"
+    ],
+    "session": "Single stdin process retains own stop token. Do not restart controller or adopt unknown stop fence."
+  },
+  "runtime_limits": {
+    "flat_and_zero_working_required": true,
+    "unrelated_pending_commands_forbidden": true,
+    "current_source_max_age_seconds": 30,
+    "heartbeat_max_age_seconds": 10,
+    "SQL_lock_timeout_seconds": 5,
+    "SQL_statement_timeout_seconds": 20,
+    "launch_stop_start_each_seconds": 30,
+    "source_IPC_timeout_seconds": 2,
+    "both_Main_schedulers_alive_without_error": true,
+    "frozen_open_phase": [
+      "2026-11-18T02:30:00+00:00",
+      "2026-11-18T03:30:00+00:00"
+    ],
+    "closed_control_resume_supported": false
+  },
+  "predecessors": [
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/controller.py",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/resume_guard.py",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/source_guard.py"
+  ],
+  "notes": [
+    "Isolated SQL fixtures rebind prior receipts and are not real qualification or field results.",
+    "Actual candidate qualification supplied by root is separately checked against exact registry qualification and 14 passive real receipt replays.",
+    "At any failure pause/fence remains; no automatic rollback/resume.",
+    "Original Mandate risk quantity scope cutoff, execution policy, economy remain exact."
+  ]
+}

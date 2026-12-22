@@ -1,0 +1,45 @@
+{
+  "task": "ARCH-008",
+  "status": "READ_ONLY_OVERVIEW_INSTALLED_ONE_NATIVE_BOT_REPLY_VERIFIED",
+  "observed_at": "2026-11-09 14:27:30.105790+08:00",
+  "installed_sha256": {
+    "src/futures_agent_os/channel_gateway/operator_overview.py": "e35ccec340f07a4340f7c1e15349f6457f40aaf777c57154089aea7eda852783",
+    "scripts/arch007_installed_channel.py": "c7d6ceb302adb6e13dbb296fa3caf434baa9388985930288792629891e7c0cde",
+    "tests/unit/test_arch008_operator_overview.py": "86e4464fc5a36902bc301edf132edec9e01b7f53bafaa7367372474856efa12e",
+    "skills/futures-agent-os-installed-channel/SKILL.md": "080dc7b15d69b2a78d826a69a9a582e57c210641c1a0686225d047177c146af3"
+  },
+  "review_ref": "independent-feedback-overview-review.json",
+  "implementation_model": "GPT-6.1 Sol",
+  "implementation_reasoning_effort": "medium",
+  "coordinator_model_and_effort": "NOT_EXPOSED",
+  "checks": {
+    "installed_hashes": "MATCH_REVIEWED_SOURCE",
+    "command": ".venv/bin/python scripts/arch007_installed_channel.py overview",
+    "actual_rr_read_only": "PASS",
+    "pytest": "15PASS:10new+5existingwrapper",
+    "ruff": "PASS",
+    "mypy": "PASS1source",
+    "installed_review": "ACCEPT_INSTALLED_READ_ONLY_OVERVIEW_ONLY"
+  },
+  "changes": [
+    "new read-only overview module",
+    "installed wrapper overview action",
+    "new focused tests",
+    "installed-channel Skill default current overview"
+  ],
+  "business_services_restarted": false,
+  "business_state_or_runtime_config_changed": false,
+  "model_or_source_api_calls": 0,
+  "messages_sent_to_bot": true,
+  "routines_created": false,
+  "outbox_ack_or_leases_changed": false,
+  "preparation_incident": {
+    "description": "Candidate evidence public test path differed from candidate local test path; backup loop failed at test path after wrapper backup, shell subsequently applied reviewed patch. All installed content later verified against reviewed hashes. Original skill reconstructed into private backup via reverse patch.",
+    "impact": "Evidence packaging/backup preparation only; no business state write or service action.",
+    "backup_directory": ".runtime/arch008-private/2026-11-09/feedback-restoration/before-source-install"
+  },
+  "pending": "Ongoing proactive human-language communication and automatic delivery remain unimplemented/unverified; overallARCH008notcomplete.",
+  "installed_independent_review": "independent-feedback-installed-review.json",
+  "messages_sent_count": 1,
+  "native_bot_verification": "native-bot-status-verification.json"
+}

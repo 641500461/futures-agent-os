@@ -1,0 +1,179 @@
+{
+  "task": "ARCH-008",
+  "status": "ONE_I_NATURAL_RUN_DECOUPLING_CHAIN_VERIFIED_WITH_DETERMINISTIC_DEPENDENCY_DEFECT",
+  "overall": "IN_PROGRESS/PENDING",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-12T13:05:33.149850+00:00",
+  "raw_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5/runs/3347f1dc-10d5-5417-8850-e8c74b607db2/4c5ca9013b33506cc618135f129139c5aec3231b6dc93b0763d192f5ebe8f914.json",
+  "raw_sha256": "4c5ca9013b33506cc618135f129139c5aec3231b6dc93b0763d192f5ebe8f914",
+  "run_id": "3347f1dc-10d5-5417-8850-e8c74b607db2",
+  "created_at": "2026-11-12 21:00:04.280434+08:00",
+  "trigger_origin": "SCHEDULE",
+  "trigger_payload": {
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "calendar_assumption": null,
+    "calendar_sha256": "40850715643ba8d1a9ab2c2bd330a2ebfcaa015909e15ecde187fdc4483c1409",
+    "calendar_source_ref": "tqsdk:quote:observed-day-session:76991aa03a5c2d0d2f7c69aa54962e7f75c52139173db0824a388c7195b10875:tqsdk:api:get_trading_calendar",
+    "calendar_version": 1,
+    "decision_scope": "main-lh-i-simulation",
+    "instrument": "DCE.I2701",
+    "phase_end": "2026-11-12T15:00:00+00:00",
+    "phase_start": "2026-11-12T13:00:00+00:00",
+    "scheduled_for": "2026-11-12T13:00:00+00:00",
+    "session": "provider-observed-night-1",
+    "trading_date": "2026-11-13"
+  },
+  "claim": {
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "decision_scope": "main-lh-i-simulation",
+    "generation": 5,
+    "producer_id": "internal-main"
+  },
+  "window": {
+    "observation_hashes": [
+      "7d76084f582d5de7769775e3ac3fc17cdba8ff7a410f5d0207c0c2481a532a09",
+      "cecac81c91008429bf92d57295cb12fe7e7217074dd98d8a78b7fe5e46abcb48"
+    ],
+    "minute_buckets": [
+      "2026-11-12T13:00:00+00:00",
+      "2026-11-12T13:01:00+00:00"
+    ],
+    "latest_source_age_at_snapshot_seconds": 0.478692,
+    "latest_source_age_at_strategy_start_seconds": 28.962772,
+    "actual_assessment_recomputed_exact_equal": true,
+    "assessment": {
+      "version": "arch008-strategy-data/1",
+      "binding": {
+        "horizon": "intraday",
+        "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+        "scope": {
+          "decision_scope": "main-lh-i-simulation",
+          "instrument": "DCE.I2701"
+        },
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "strategy_version": "intraday-quote-discretionary-v1"
+      },
+      "status": "DATA_SUFFICIENT",
+      "gaps": [],
+      "required_roles": [
+        "strategy",
+        "pre_trade_critic",
+        "portfolio",
+        "risk_analyst"
+      ],
+      "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+      "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY"
+    }
+  },
+  "real_chain": [
+    {
+      "role": "main_select",
+      "status": "COMPLETED",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "source_snapshot_exact_equal": true,
+      "input_assessment_source": "strategy_data_registry[0].assessment",
+      "input_assessment_exact_equal": true,
+      "output_decision": "DEFER",
+      "summary": "Defer pending a protected strategy proposal and independent reviews. The three supplied owner-fill/ledger reviews show CNY 550 realized losses plus CNY 40.905 fees, including one exit beyond its recorded stop. These prior maint003-live-pilot trades, limited to this simulation account and DCE.I2701, warrant caution but do not establish strategy performance. Persistence research still needs complete observations, executable exit paths, an untouched sample and a registered replayer; its background NEED_MORE_DATA does not block the separate current-quote data contract."
+    },
+    {
+      "role": "strategy",
+      "status": "COMPLETED",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "source_snapshot_exact_equal": true,
+      "input_assessment_source": "strategy_data_assessment",
+      "input_assessment_exact_equal": true,
+      "output_decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: the selected data contract is satisfied, but no complete protected directional strategy or required independent specialist support is established."
+    },
+    {
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "source_snapshot_exact_equal": true,
+      "input_assessment_source": "strategy_data_assessment",
+      "input_assessment_exact_equal": true,
+      "output_decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE. Research-only deferral follows Strategy's blocking conclusion and incomplete required reviews; its output has no separate artifact ID. The three prior simulated losses reinforce caution about costs and executable stop exits, but do not establish this target's performance. Those reviews remain limited to the supplied account, DCE.I2701 and source scope maint003-live-pilot. A falsifiable protected thesis and independent reviews still need development. The separate frozen persistence experiment remains NEED_MORE_DATA and needs complete opportunity/exit replay; it does not independently block this current-quote contract."
+    }
+  ],
+  "fan_in": [
+    {
+      "role": "strategy",
+      "status": "DEFERRED",
+      "reason": null,
+      "usage": {
+        "compute_units": 1,
+        "tokens": 24436,
+        "tool_calls": 0,
+        "wall_millis": 25679
+      }
+    },
+    {
+      "role": "pre_trade_critic",
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    },
+    {
+      "role": "portfolio",
+      "status": "FAILED",
+      "reason": "KeyError:'strategy'",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    },
+    {
+      "role": "risk_analyst",
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    }
+  ],
+  "decoupling_conclusion": "All three actual providers consume the same eligible current quote snapshot; Strategy and synthesis explicitly distinguish unrelated frozen persistence NEED_MORE_DATA from current contract eligibility; no global background blocker observed. Lack of directional protected candidate remains legitimate.",
+  "finding": {
+    "id": "NATURAL-DEP-001",
+    "severity": "P2",
+    "observed": "portfolio FAILED KeyError:strategy, zero compute/tokens and no portfolio provider invocation; critic/risk skipped",
+    "root_cause": "StructuredParallelOrchestrator computes blocked once before skip propagation; ready then accepts dependency existence without usable status; portfolio runs after newly skipped critic and tries missing strategy artifact.",
+    "classification": "DETERMINISTIC_DEPENDENCY_HANDLING_FAILURE_NOT_PROVIDER_FAILURE",
+    "required": "Fix propagation and regression; keep Strategy DEFER, required reviews and owner fail-closed intact"
+  },
+  "owner": {
+    "outcome": "DEFER",
+    "reason": "FULL_PLAN_PHASE_REQUIRED"
+  },
+  "limits": [
+    "Only one mature I natural run reviewed; LH absent; at least two distinct mature natural runs per instrument required",
+    "No provider/production actions performed in this review",
+    "No fresh execution readiness, trade, profitability or overall acceptance claim",
+    "Source snapshot is point-in-time research input; no owner Q4 permission inferred"
+  ]
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>多周期 K 线验证 · ARCH-008</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f5;--paper:#fff;--text:#162f36;--muted:#4d626a;--line:#d6e1e1;--tint:#ebf5f4;--teal:#086c69;--down:#ae4438;--up:#15684d;--amber:#895408;--wash:#e6ecec;--quiet:#f7f9f9}
+@media(prefers-color-scheme:dark){:root{--bg:#101c20;--paper:#17282e;--text:#eff6f6;--muted:#b1c5ca;--line:#33494c;--tint:#193f40;--teal:#84d9d1;--down:#ff9784;--up:#89deae;--amber:#f2c477;--wash:#31484c;--quiet:#1e3238}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:40px 26px;margin:auto}
+header{margin-bottom:24px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,37px);line-height:1.4;letter-spacing:.015em;margin:9px 0}
+h2{font-size:21px;line-height:1.45}h3{font-size:16px;margin:19px 0 8px}
+.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--teal)}
+.sub,small{color:var(--muted);font-size:13px}
+main>section,main>details{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:23px 25px;margin:18px 0}
+header b{color:var(--teal)}.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:end}
+label{display:grid;gap:4px;color:var(--muted);font-size:12px}
+button,select{font:inherit;cursor:pointer;color:var(--text)}
+select{padding:6px 8px;background:var(--quiet);border:1px solid var(--line);border-radius:7px;min-height:37px;font-size:14px}
+button{border:0;background:transparent;padding:3px 0;font-weight:600;color:var(--teal);text-align:left}
+button:hover{text-decoration:underline;text-underline-offset:3px}
+button[aria-pressed=true]:before{content:"▸ ";font-size:13px}
+button[aria-pressed=true]{font-weight:750}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.summary{margin-top:14px;padding:11px 14px;background:var(--tint);border-radius:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 10px;vertical-align:middle}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td{border-top:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+tbody tr.current{background:var(--tint)}
+.scroll{overflow-x:auto;margin-top:12px}
+#universe tbody tr{cursor:pointer}
+#universe tbody tr:hover{background:var(--quiet)}
+#universe tbody tr.current:hover{background:var(--tint)}
+#universe button small{margin-left:6px;font-size:12px;font-weight:400}
+.down{color:var(--down)}.up{color:var(--up)}.held{color:var(--amber)}
+.mark{width:19%;padding-right:0}
+.track{display:flex;align-items:center;position:relative;width:100%;height:9px;background:var(--wash)}
+.track:after{content:"";position:absolute;left:50%;height:15px;width:1px;background:var(--muted)}
+.bar{height:100%;position:absolute;background:currentColor}
+#caption{margin-top:11px}
+#detailTitle{color:var(--teal);scroll-margin-top:16px}
+#scopeNote,#source{margin-top:8px}
+#checks{padding:11px 14px;background:var(--quiet);border-left:3px solid var(--amber);font-size:14px;margin:11px 0 8px}
+#checks.pass{border-color:var(--teal)}
+#curve{width:100%;min-height:177px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font:12px system-ui,sans-serif;fill:var(--muted)}
+svg .zero{stroke:var(--muted)}
+svg .guide{stroke:var(--line)}
+svg .line{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#flow{display:grid;grid-template-columns:repeat(7,1fr);background:var(--quiet);border-radius:8px;padding:15px 13px;gap:13px;margin-bottom:7px}
+.flowitem{display:grid;gap:3px}
+.flowitem span{font-size:13px;color:var(--muted)}
+.flowitem strong{font-size:21px;line-height:1.2;font-weight:550}
+.flowitem:last-child strong{color:var(--teal)}
+summary{cursor:pointer;font-weight:600}
+details details,section details{margin-top:20px;border-top:1px solid var(--line);padding-top:13px}
+li+li{margin-top:8px}
+ul{margin:12px 0 0;padding-left:20px}
+footer{padding:8px 2px 22px}
+@media(max-width:930px){
+  .mark{display:none}#flow{grid-template-columns:repeat(4,1fr)}
+  #universe button small{display:block;margin:1px 0 0}th,td{padding:8px}
+}
+@media(max-width:700px){
+  main{padding:20px 10px}main>section,main>details{padding:16px 13px}
+  #universe thead .optional,#universe tbody .optional{display:none}
+  .filters{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  select{font-size:16px;min-height:44px;width:100%;min-width:0}
+  th,td{font-size:12px;padding:8px 6px}
+  #universe button{font-size:14px;min-height:44px}#universe button small{font-size:11px}
+  h2{font-size:19px}#flow{grid-template-columns:repeat(3,1fr)}
+  .summary,#checks{font-size:13px}
+}
+@media(max-width:465px){
+  #universe .compact{display:none}
+  #universe td,#universe th{padding:6px 3px}
+  #universe td.money{font-size:13px}
+  #flow{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  :root{color-scheme:light}
+  main{padding:0}body{font-size:12px;background:white;color:black}
+  main>section,main>details{padding:12px;break-inside:avoid}
+  .scroll{overflow:visible}th,td{font-size:10px;padding:6px}
+  .mark{display:none}.filters{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="row"><span class="tag">ARCH-008 · 本机研究</span><span class="sub">2026.07.01 — 2026.12.21　·　118 个交易日</span></div>
+  <h1>十合约多周期 K 线验证</h1>
+  <p id="headline"></p>
+  <p class="sub" id="source"></p>
+</header>
+<section aria-labelledby="overview">
+  <div class="row">
+    <div><h2 id="overview">样本外结果</h2><p class="sub"><span id="range"></span> · 每单一手 · 人民币元</p></div>
+    <div class="filters">
+      <label>信号后等待<select id="delay"><option value="180">3 分钟</option><option value="60">1 分钟</option><option value="240">4 分钟</option></select></label>
+      <label>开平每边价格摩擦<select id="stress"><option value="1">1 跳</option><option value="0">0 跳</option><option value="2">2 跳</option></select></label>
+    </div>
+  </div>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <div class="scroll">
+    <table id="universe" aria-label="各合约样本外结果">
+      <thead><tr><th>品种与合约</th><th class="optional">选定规则</th><th class="compact">触发</th><th>闭合</th><th>盈利</th><th class="mark">净额相对零点</th><th>净额（元）</th><th class="optional">历史筛选</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="sub" id="caption">选择品种查看下方明细。零跳只扣手续费。每边一跳或两跳合并估算价差及滑点。中断路径缺少退出价，不计作零收益。调整等待会改变实际纳入的路径，历史筛选结论固定按预设规则计算。</p>
+</section>
+<section aria-labelledby="detailTitle">
+  <div class="row"><h2 id="detailTitle"></h2><label>查看合约<select id="instrument"></select></label></div>
+  <p id="scopeNote" class="sub"></p>
+  <p id="checks"></p>
+  <h3 id="scenario"></h3>
+  <div id="flow"></div><p class="sub" id="exits"></p>
+  <h3>样本外累计净额（元）</h3>
+  <div id="curve"></div>
+  <p class="sub" id="curveNote"></p>
+  <h3>按原方案复核</h3>
+  <p class="sub">下表固定等待 3 分钟、开平各多付一跳。另一条规则仅供对照，未参与样本外换选。</p>
+  <div class="scroll">
+    <table aria-label="训练期与样本外两个阶段">
+      <thead><tr><th>阶段</th><th>闭合</th><th>盈利</th><th>净额（元）</th><th>最大回撤（元）</th></tr></thead>
+      <tbody id="periods"></tbody>
+    </table>
+  </div>
+  <p class="sub" id="robustness"></p>
+  <p class="sub" id="paired"></p>
+  <details id="ledgerPanel">
+    <summary id="ledgerTitle">模拟记录</summary>
+    <div class="scroll"><table aria-label="所选情景的样本外已闭合记录">
+      <thead><tr><th>交易日</th><th>触发时刻（北京）</th><th>方向</th><th>等待（分钟）</th><th>退出所在分钟¹</th><th>退出</th><th>净额（元）</th></tr></thead>
+      <tbody id="trades"></tbody></table></div><p class="sub">¹ 以信号分钟为 0。开盘或分钟内触及均按分钟标记。夜盘可能归在下一交易日。</p>
+  </details>
+  <details><summary>原始决策与合约成本</summary><p id="recorded" class="sub"></p><p id="cost" class="sub"></p></details>
+</section>
+<details>
+  <summary>样本、筛选条件与限制</summary>
+  <ul>
+    <li>合约 K 线回放按交易日划分，夜盘归下一交易日。训练期为 7 月 1 日至 9 月 30 日，共 65 日。样本外按 11 月 13 日划分为前 27 日、后 26 日。日盘按三个连续时段分别取样，夜盘只评估至 23 时。生猪只用日盘。</li>
+    <li>1 分钟和日线取自原合约。5 分钟、15 分钟从本时段已收盘分钟线合成。周线用上一完整交易周的日线。日线和周线按交易日归属，均不使用当前周期的收盘价。</li>
+    <li>时段开始后第 30 分钟起每满 10 分钟观察一次，剩余时间须超过 15 分钟。周、日、15 分钟至少两个同向，5 分钟检查回调恢复或区间突破，1 分钟确认。</li>
+    <li>训练期至少闭合 12 笔且没有未退出路径的规则中，选主情景净额较高者，净额还须为正。两者都不够时保留净额较高者供诊断。每个合约每个交易日最多开一次。不追价，入场前触及止损或目标就放弃。</li>
+    <li>主情景以信号后第 3 分钟的开盘价模拟进场，原提案在第 5 分钟失效。第 15 分钟开盘到期退出。开仓后一分钟内同时触及止损和目标，开盘无法区分时按先止损处理。跳空越过止损按开盘价退出。单笔情景预算 998.664087 元，跳空可能造成更多损失。</li>
+    <li>两个样本外分段各至少 10 笔且净额为正。整体还需优于同一入场时刻的反向配对结果，每边两跳及延迟 4 分钟情景均为正。按交易日连续五日循环重采样 10,000 次，日均净额的 0.5% 分位必须大于零。</li>
+    <li>每段至少 90% 交易日有观测。检查区间内源序号与时间连续性、未退出路径、配对完整性、持有期间缺失或无成交的分钟和超预算损失。触发数未经日内开仓上限折减。</li>
+    <li>用已收盘的 K 线做事后验证，费率和风险预算固定为 12 月 22 日项目参数。未重建历史账户、逐日费率、排队成交、涨跌停和实际模型表现。部分日期与既有诊断样本有交集。各品种独立测算，不能作为组合收益或真实成交记录。</li>
+  </ul>
+</details>
+<footer class="sub">仅限项目本地研究和模拟。没有外部模型请求，没有真实交易或路由权限。历史达标后仍需独立复核。</footer>
+</main>
+<script type="application/json" id="data">__VERIFIED_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const f=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=value=>value==null?"—":f.format(Number(value)).replace("-","−");
+const int=n=>n.toLocaleString("zh-CN"),series=data.series;
+const cn=n=>Number(n)<0?"down":Number(n)>0?"up":"";
+const ended=p=>Boolean(p.unresolved||p.halted_dates);
+const net=(p,k)=>ended(p)||!p.closed?null:p.net[k];
+const cash=n=>'<span class="'+cn(n)+'">'+fmt(n)+'</span>';
+const exitName={TIME:"到时",STOP:"止损",TARGET:"目标"};
+let index=0;
+const dateLabel=i=>data.dates[i].slice(5).replace("-","/");
+el("range").textContent=dateLabel(0)+" – "+dateLabel(52);
+el("headline").innerHTML="训练期达标 <b>"+data.train_eligible+" 个</b>，满足全部样本外条件并通过历史筛选 <b>"+data.passed+" 个</b>。当前独立放行 <b>0 个</b>。";
+el("source").textContent="1 分钟确认 · 5 分钟形态 · 15 分钟、日 K 与周 K 定方向。共 "+int(data.minutes)+" 根分钟线，另核对 "+int(data.inputs)+" 轮原始决策。";
+el("instrument").innerHTML=series.map((s,i)=>'<option value="'+i+'">'+s.name+" · "+s.symbol+"</option>").join("");
+function nWins(p,k){return p.ledger.filter(t=>t&&Number(t.net[k])>0).length}
+function render(){
+  const delay=el("delay").value,k=el("stress").value;
+  const entries=series.map(s=>s.paths[delay]);
+  const scale=Math.max(1,...entries.map(p=>Math.abs(Number(net(p,k)))));
+  el("summary").textContent="等待 "+delay/60+" 分钟，每边 "+k+" 跳。"+entries.filter(p=>!ended(p)).length+" 个合约完成检验，其中 "+entries.filter(p=>Number(net(p,k))>0).length+" 个净额为正。"+entries.filter(ended).length+" 个因路径中断无法计算完整净额。";
+  el("rows").innerHTML=series.map((s,i)=>{
+    const p=entries[i],v=Number(net(p,k)),w=50*Math.abs(v)/scale;
+    const bar=ended(p)?'':'<div class="track"><span class="bar '+cn(v)+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></span></div>';
+    return '<tr data-row="'+i+'" class="'+(i===index?'current':'')+'"><td><button type="button" aria-pressed="'+(i===index)+'" aria-controls="detailTitle">'+s.name+'<small>'+s.symbol+'</small></button></td><td class="optional">'+s.strategy+'</td><td class="compact">'+s.candidates+'</td><td>'+p.closed+'</td><td>'+nWins(p,k)+'</td><td class="mark" aria-hidden="true">'+bar+'</td><td class="money">'+(ended(p)?'<span class="held">中断</span>':cash(net(p,k)))+'</td><td class="optional '+(s.reasons.length?'held':'up')+'">'+s.status+'</td></tr>';
+  }).join("");
+  el("instrument").value=String(index);
+  detail(series[index],delay,k);
+}
+function detail(s,delay,k){
+  const p=s.paths[delay],r=p.rejected,a=s.alternate,e=p.exits,m=s.paths["180"];
+  el("detailTitle").textContent=s.name+" · "+s.symbol+"　"+s.strategy;
+  el("scopeNote").textContent="训练期"+(s.eligible?"达标":"未达标，保留规则供诊断")+"。样本外 "+int(s.slots)+" 个观察点中有 "+int(s.ready)+" 个具备判定条件。其中 "+int(s.votes)+" 个方向不足两票，"+int(s.minute)+" 个未获 1 分钟确认，"+int(s.pattern)+" 个不符合 5 分钟形态，"+int(s.cost_misses)+" 个未通过保护或成本检查。多头触发 "+(s.directions.LONG||0)+" 次，空头 "+(s.directions.SHORT||0)+" 次。";
+  el("checks").className=s.reasons.length?"":"pass";
+  el("checks").textContent=s.reasons.length?"未通过。"+s.reasons.join("、")+"。":"历史筛选已通过，待独立复核。";
+  el("scenario").textContent="触发后的去向 · "+delay/60+" 分钟等待";
+  const stats=[["触发",s.candidates],["同日不再开",p.capped],["先触止损",r.STOP_BEFORE_ENTRY||0],["先触目标",r.TARGET_BEFORE_ENTRY||0],["越出区间",r.ENTRY_BAND||0],["缺 K 线或无成交",(r.MISSING_WAIT_BAR||0)+(r.MISSING_ENTRY_BAR||0)],["闭合",p.closed]];
+  el("flow").innerHTML=stats.map(([label,count])=>'<div class="flowitem"><span>'+label+'</span><strong>'+count+'</strong></div>').join("");
+  el("exits").textContent="闭合记录中，止损 "+(e.STOP||0)+" 笔，到达目标 "+(e.TARGET||0)+" 笔，到时退出 "+(e.TIME||0)+" 笔。双触及按先止损计 "+p.ambiguous+" 笔。"+(ended(p)?"另有 "+p.unresolved+" 笔无到期退出价，因中断未计入 "+p.not_scored+" 次后续触发。":"");
+  draw();
+  el("curveNote").innerHTML=ended(p)?"路径中断，不计算完整净额。":"所选情景每边 "+k+" 跳，闭合 "+p.closed+" 笔，盈利 "+nWins(p,k)+" 笔，累计 "+cash(net(p,k))+" 元。虚线划分检验前后两段。";
+  const periods=[["训练期 · "+s.strategy,s.training],[dateLabel(0)+" – "+dateLabel(26),s.first],[dateLabel(27)+" – "+dateLabel(52),s.second],["样本外合计",m],["训练期 · "+a.strategy,a.training],["样本外 · "+a.strategy,a.test]];
+  el("periods").innerHTML=periods.map(([label,x])=>"<tr><td>"+label+"</td><td>"+x.closed+"</td><td>"+x.win+"</td><td>"+(ended(x)?"中断":cash(net(x,"1")))+"</td><td>"+fmt(ended(x)?null:x.drawdown_cny)+"</td></tr>").join("");
+  el("robustness").innerHTML=ended(m)?"主情景中断。首次无法按时退出的信号在 "+s.first_unresolved.slice(0,16).replace("T"," ")+"。补充诊断由样本外首日空仓开始，"+(ended(s.fresh)?"仍有中断。":"闭合 "+s.fresh.closed+" 笔，盈利 "+s.fresh.win+" 笔，主情景成本下净额 "+cash(net(s.fresh,"1"))+" 元。")+"这项事后诊断不参与选取或放行。":"主情景配对 "+m.matched+" / "+m.closed+" 笔，反向净额 "+cash(m.matched===m.closed?m.opposite:null)+" 元。日均净额重采样下界 "+cash(s.lower)+" 元。每边两跳净额 "+cash(m.net["2"])+" 元，等待 4 分钟净额 "+cash(net(s.paths["240"],"1"))+" 元。";
+  const pair=s.same_signal;
+  el("paired").innerHTML=pair.count?"另有 "+pair.count+" 个相同触发时刻、方向且两组均闭合的信号。按每边一跳，等 1 分钟时合计 "+cash(pair.fast)+" 元，等 3 分钟时合计 "+cash(pair.main)+" 元。此项只作事后诊断。":"两组没有同时闭合的相同信号。";
+  el("ledgerTitle").textContent="所选情景模拟记录（"+p.closed+" 笔）";
+  el("trades").innerHTML=p.ledger.map((t,i)=>!t?"":"<tr><td>"+data.dates[i].slice(5)+"</td><td>"+t.time+"</td><td>"+(t.direction==="LONG"?"多":"空")+"</td><td>"+t.delay+"</td><td>"+t.exit_minute+(t.intrabar?" 分钟内":" 开盘")+"</td><td>"+exitName[t.exit]+(t.ambiguous?" · 双触及":"")+(t.gap?" · 有缺口":"")+"</td><td>"+cash(t.net[k])+"</td></tr>").join("")||'<tr><td colspan="7">无闭合记录</td></tr>';
+  const f=s.retained;
+  const z=s.cohort;
+  el("recorded").textContent="原有 "+f.rounds+" 轮决策，最多包含 "+f.most_minutes+" 根 1 分钟线、"+f.most_daily+" 根日线。在第 3 秒及以后且能用历史 K 线按同一分钟事后判断的 "+(z.on_time||0)+" 轮中，原模型有 "+(z.on_time_defer||0)+" 轮策略暂缓，其中 "+(s.cross.DEFER||0)+" 轮对应新触发。历史数据不能证明当时已经发布。";
+  const c=s.economics,fee=x=>x.basis==="CNY_PER_LOT"?x.value+" 元/手":"成交额 × "+x.value;
+  el("cost").textContent="最小变动价位 "+c.tick_size+"，乘数 "+c.multiplier+"，开仓费 "+fee(c.fees.open)+"，平今费 "+fee(c.fees.close_today)+"。源分钟线 "+int(s.minutes)+" 根，无分钟线的预期时段 "+s.missing_phases+" 个。";
+}
+function draw(){
+  const p=series[index].paths[el("delay").value],k=el("stress").value,host=el("curve");
+  if(ended(p) && p.closed===0){host.innerHTML='<div class="summary">中断后无完整的样本外净额曲线。</div>';host.style.minHeight="0";return}
+  host.style.minHeight="";
+  const width=Math.max(235,host.clientWidth),height=196,left=width<420?60:76,right=width-18;
+  const totals=[0];
+  for(const t of p.ledger){if(t===null)break;totals.push(totals.at(-1)+(t?Number(t.net[k]):0))}
+  const max=Math.max(0,...totals),min=Math.min(0,...totals),top=max===min?1:max,bottom=max===min?-1:min;
+  const x=i=>left+(right-left)*i/data.dates.length,y=v=>17+(top-v)/(top-bottom)*141;
+  const marks=[top,bottom];if(y(0)-17>22&&158-y(0)>22)marks.push(0);
+  const label=(a,b,v,align)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'">'+v+'</text>';
+  const line=(y0,c)=>'<path class="'+c+'" d="M'+left+' '+y0+'H'+right+'"/>';
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" role="img" aria-label="累计净额，最后可计金额 '+fmt(p.net[k])+' 元">';
+  for(const v of marks)svg+=line(y(v),"guide")+label(left-7,y(v)+4,Math.round(v).toLocaleString("zh-CN"),"end");
+  svg+=line(y(0),"zero")+'<path class="zero" stroke-dasharray="4 5" d="M'+x(27)+' 11V164"/>';
+  svg+='<path class="line" d="'+totals.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ")+'"/>';
+  svg+=label(x(0),184,dateLabel(0),"start")+label(x(27),184,dateLabel(26),"middle")+label(x(53),184,dateLabel(52),"end");
+  host.innerHTML=svg+"</svg>";
+}
+el("delay").addEventListener("change",render);
+el("stress").addEventListener("change",render);
+el("instrument").addEventListener("change",e=>{index=Number(e.target.value);render()});
+el("rows").addEventListener("click",e=>{
+  const row=e.target.closest("tr");if(!row)return;
+  index=Number(row.dataset.row);
+  render();
+  el("rows").querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
+  el("detailTitle").scrollIntoView({block:"start"});
+});
+window.addEventListener("resize",draw);
+render();
+</script>
+</body>
+</html>

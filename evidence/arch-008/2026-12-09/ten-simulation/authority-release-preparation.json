@@ -1,0 +1,68 @@
+{
+  "status": "INACTIVE_TEN_CANONICAL_RELEASE_PREPARED_AWAITING_INDEPENDENT_LIFECYCLE_REVIEW",
+  "assigned_implementation_model": "GPT-6.1 Sol",
+  "assigned_implementation_effort": "medium",
+  "actual_implementation_model": "NOT_EXPOSED",
+  "actual_implementation_effort": "NOT_EXPOSED",
+  "source_port": "src/futures_agent_os/agent_orchestration/universe_authority.py",
+  "authority_sql_tests": {
+    "passed": 5,
+    "command": "UNIVERSE_AUTHORITY_TEST_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_universe_release_20261209?host=/tmp' PYTHONPATH=src .venv/bin/pytest -q tests/integration/test_universe_authority_postgresql.py"
+  },
+  "controller_lifecycle_sql_passed": 5,
+  "controller_startup_unit_passed": 6,
+  "risk_and_expiry": "Existing account/risk/quantity/session/notification/escalation envelope preserved. Original expiry2026-12-11T00:00:00+08:00. No promise of protection after source/rule eligibility ends.",
+  "expected_transition": {
+    "mandate_versions": [
+      1,
+      2
+    ],
+    "mode_versions": [
+      14,
+      15
+    ],
+    "producer_generations": [
+      27,
+      28,
+      29
+    ],
+    "intermediate_state": "PAUSED_NEW_OPEN"
+  },
+  "before_readonly": {
+    "observed_at": "2026-12-09 07:03:46.416543+00:00",
+    "service": {
+      "label": "com.qiu.futures-agent-os.event-quote-pilot",
+      "loaded": true,
+      "running": true,
+      "pid": 99689
+    },
+    "binding": {
+      "generation": 27,
+      "state": "ACTIVE",
+      "config_version": "b4b37aa74b0357d7e65b75007e20d681f697f3ba2424f65d67f0de8ddae07b65"
+    },
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-lh-dual-entry-20261208-resume"
+    },
+    "operations": {
+      "lots": 0,
+      "working_orders": 0,
+      "pending_commands": 0,
+      "nonterminal_workflows": 0
+    }
+  },
+  "closed_control": "Actual ten-provider metadata acquired14:56; bound15:00\u201320:55 only; no Q4 execution certification.",
+  "actual_ten_key_owner_routing_evidence": "evidence/arch-008/2026-12-09/ten-owner-routing/",
+  "market_inputs": [
+    "rules.json",
+    "grant.json",
+    "identity-date-relations.json"
+  ],
+  "source_files": 12,
+  "historical_strategy_replays": 0,
+  "production_mutations": 0,
+  "source_review": "evidence/arch-008/2026-12-09/ten-simulation/independent-review.json",
+  "pending_manifest_sha256": "4ae718ac7527276bdf09563530cbe8c1fb627ae6dbbf9a37b5362e67057bfdee"
+}

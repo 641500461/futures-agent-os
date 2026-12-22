@@ -1,0 +1,55 @@
+{
+  "status": "INDEPENDENTLY_ACCEPTED_PREPARED_NOT_EXECUTED",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "helper_sha256": "ba76992959078c1e452d77d075fb1ec47048d0aabbcd3682e0c09ed15f7df6a6",
+  "manifest_sha256": "1c984baa262cbb36a4b5331e9c4dcafd58727cf91758ca99f8a9fb9b9bf4a2fa",
+  "actual_role_boundary": "fao_runtime for public OperatorPort.submit only; existing fao_business_owner for exact command lock/Processor consumption and all domain control/account/fence operations; no grants or product changes",
+  "isolated_database": {
+    "database": "fao_arch004_shadow_arch008_deploy_20261116034300",
+    "url": "postgresql+psycopg://qiu@/fao_arch004_shadow_arch008_deploy_20261116034300?host=/tmp",
+    "status": "CREATED_FOR_DISPOSABLE_ROLE_REGRESSION"
+  },
+  "migration": "alembic upgrade head exit0; revision0036_arch_008_research_refresh; migration.log",
+  "tests": "9 passed in 1.65s; sql-regression.log/xml",
+  "coverage": [
+    "Actual runtime SELECT/INSERT command allowed; command UPDATE/DELETE/TRUNCATE false and table lock/consumer denied42501",
+    "Owner table lock and consumer with runtime-only enqueue; exact pause and duplicate idempotency, role identity asserted with actual SQL",
+    "Unrelated pending refused, no other command drained or new command added",
+    "Injected error after actual consumer causes entire pause/control/command/task/outbox transaction rollback",
+    "Runtime canonical account FOR UPDATE denied42501",
+    "Existing migration0026 narrow stop-column grants permit request_stop/clear_stop, but paused write denied42501; table-level UPDATE=false correctly distinguished",
+    "Full helper owner transaction pause->own request_stop fence commit->control/account lock->flat guard->wrong-token clear no effect->own clear leaves paused",
+    "Unpaused request_stop rejected with no changes"
+  ],
+  "retained_failures": [
+    {
+      "artifact": "*.failed-v1 + failure-diary.json",
+      "reason": "Original deployed-helper pause attempted lock/owner consume as runtime, transaction rolled back; original independent static ACCEPT retracted"
+    },
+    {
+      "artifact": "sql-regression-fixture-error.log",
+      "reason": "Test seed omitted required control.request_id; fixture corrected, no helper/product effect"
+    },
+    {
+      "artifact": "sql-regression-column-grant-discovery.log",
+      "reason": "Two test expectations wrongly inferred stop-column denial from table-level UPDATE=false; corrected to actual migration0026 column grants, no permission changes"
+    }
+  ],
+  "actions_excluded": [
+    "Production DB connection/write",
+    "launchd/service action",
+    "model call",
+    "product runtime or permission edit"
+  ],
+  "disposable_database_cleanup": {
+    "database": "fao_arch004_shadow_arch008_deploy_20261116034300",
+    "url": "postgresql+psycopg://qiu@/fao_arch004_shadow_arch008_deploy_20261116034300?host=/tmp",
+    "status": "DROPPED_AFTER_IMPLEMENTATION_AND_INDEPENDENT_REVIEW",
+    "dropped_at": "2026-11-16T03:47:09.324168+00:00",
+    "existence_after": false
+  },
+  "independent_validation": "13 passed: original9 + independent4; independent-review/deployment-sql.log/xml",
+  "independent_review": "../../independent-review/deployment-helper-role-repair-review.json"
+}

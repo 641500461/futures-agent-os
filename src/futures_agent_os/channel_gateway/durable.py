@@ -558,7 +558,15 @@ class PostgresGatewayStore:
             hydrated.append((event, task))
         return tuple(hydrated)
 
-    def complete_task(self, task_id: UUID, worker_id: str, fencing_token: int, *, success: bool = True) -> bool:
+    def complete_task(
+        self,
+        task_id: UUID,
+        worker_id: str,
+        fencing_token: int,
+        *,
+        success: bool = True,
+        notification: OutboundNotification | None = None,
+    ) -> bool:
         state = "COMPLETED" if success else "FAILED"
         with self.engine.begin() as connection:
             changed = connection.execute(
@@ -566,11 +574,20 @@ class PostgresGatewayStore:
                     """UPDATE fao.agent_task t SET task_state=:state,completed_at=clock_timestamp()
                     WHERE t.task_id=:task AND EXISTS (
                       SELECT 1 FROM fao.task_lease l WHERE l.task_id=t.task_id AND l.worker_id=:worker AND l.fencing_token=:token
+                        AND (NOT :with_reply OR l.lease_expires_at > clock_timestamp())
                     )"""
                 ),
-                {"state": state, "task": task_id, "worker": worker_id, "token": fencing_token},
+                {
+                    "state": state,
+                    "task": task_id,
+                    "worker": worker_id,
+                    "token": fencing_token,
+                    "with_reply": notification is not None,
+                },
             ).rowcount
             if changed:
+                if notification is not None:
+                    self.enqueue_notification(notification, connection=connection)
                 connection.execute(
                     text(
                         "DELETE FROM fao.task_lease WHERE task_id=:task AND worker_id=:worker AND fencing_token=:token"
@@ -604,7 +621,15 @@ class PostgresGatewayStore:
                 )
             return changed == 1
 
-    def claim_outbox(self, worker_id: str, *, limit: int = 10, lease_seconds: int = 30) -> tuple[OutboxRecord, ...]:
+    def claim_outbox(
+        self,
+        worker_id: str,
+        *,
+        limit: int = 10,
+        lease_seconds: int = 30,
+        conversation_id: str | None = None,
+        channels: tuple[str, ...] | None = None,
+    ) -> tuple[OutboxRecord, ...]:
         if not worker_id.strip() or limit < 1 or lease_seconds < 1:
             raise ValueError("worker_id, limit, and lease_seconds must be positive")
         now = datetime.now(UTC)
@@ -617,7 +642,12 @@ class PostgresGatewayStore:
                       SELECT outbox_id FROM fao.outbox
                       WHERE delivery_state IN ('PENDING','RETRY') AND available_at <= :now
                         AND (lease_expires_at IS NULL OR lease_expires_at <= :now)
-                      ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT :limit
+                        AND (CAST(:conversation AS TEXT) IS NULL OR conversation_id=:conversation)
+                        AND (CAST(:channels AS TEXT[]) IS NULL OR channel=ANY(CAST(:channels AS TEXT[])))
+                      ORDER BY CASE WHEN CAST(:conversation AS TEXT) IS NOT NULL THEN CASE severity
+                          WHEN 'CRITICAL' THEN 0 WHEN 'RISK' THEN 1 WHEN 'ACTION_REQUIRED' THEN 2
+                          WHEN 'TRADE' THEN 3 ELSE 4 END ELSE 0 END, created_at
+                      FOR UPDATE SKIP LOCKED LIMIT :limit
                     )
                     UPDATE fao.outbox o SET delivery_state='IN_FLIGHT',delivery_attempts=o.delivery_attempts+1,
                       last_attempt_at=:now,lease_owner=:worker,lease_expires_at=:expiry
@@ -625,7 +655,14 @@ class PostgresGatewayStore:
                     RETURNING o.outbox_id,o.channel,o.conversation_id,o.severity,o.payload,o.idempotency_key,
                       o.delivery_key,o.delivery_attempts,o.max_attempts,o.lease_owner"""
                     ),
-                    {"now": now, "limit": limit, "worker": worker_id, "expiry": expiry},
+                    {
+                        "now": now,
+                        "limit": limit,
+                        "worker": worker_id,
+                        "expiry": expiry,
+                        "conversation": conversation_id,
+                        "channels": list(channels) if channels is not None else None,
+                    },
                 )
                 .mappings()
                 .all()
@@ -665,7 +702,7 @@ class PostgresGatewayStore:
                 )
             return tuple(result)
 
-    def mark_delivered(self, outbox_id: UUID, worker_id: str) -> bool:
+    def mark_delivered(self, outbox_id: UUID, worker_id: str, *, provider_message_id: str | None = None) -> bool:
         with self.engine.begin() as connection:
             changed = connection.execute(
                 text("""UPDATE fao.outbox SET delivery_state='DELIVERED',delivered_at=clock_timestamp(),lease_owner=NULL,lease_expires_at=NULL
@@ -673,11 +710,12 @@ class PostgresGatewayStore:
                 {"id": outbox_id, "worker": worker_id},
             ).rowcount
             if changed:
+                receipt_sql = ",provider_message_id=:message_id" if provider_message_id else ""
                 connection.execute(
-                    text("""UPDATE fao.outbox_delivery_attempt a SET attempt_state='DELIVERED',finished_at=clock_timestamp()
+                    text(f"""UPDATE fao.outbox_delivery_attempt a SET attempt_state='DELIVERED',finished_at=clock_timestamp(){receipt_sql}
                     FROM fao.outbox o WHERE a.outbox_id=o.outbox_id AND a.outbox_id=:id
                       AND a.attempt_number=o.delivery_attempts AND a.worker_id=:worker AND a.attempt_state='IN_FLIGHT'"""),
-                    {"id": outbox_id, "worker": worker_id},
+                    {"id": outbox_id, "worker": worker_id, "message_id": provider_message_id},
                 )
             return changed == 1
 
@@ -976,20 +1014,37 @@ class PostgresGatewayStore:
 class OutboxWorker:
     """At-least-once delivery loop with adapter-owned idempotency."""
 
-    def __init__(self, store: PostgresGatewayStore, adapters: Mapping[str, Any], worker_id: str) -> None:
+    def __init__(
+        self,
+        store: PostgresGatewayStore,
+        adapters: Mapping[str, Any],
+        worker_id: str,
+        *,
+        conversation_id: str | None = None,
+        capture_provider_receipt: bool = False,
+    ) -> None:
         self.store = store
         self.adapters = adapters
         self.worker_id = worker_id
+        self.conversation_id = conversation_id
+        self.capture_provider_receipt = capture_provider_receipt
 
     def run_once(self, *, limit: int = 10) -> tuple[str, ...]:
         results: list[str] = []
-        for item in self.store.claim_outbox(self.worker_id, limit=limit):
+        items = (
+            self.store.claim_outbox(self.worker_id, limit=limit)
+            if self.conversation_id is None
+            else self.store.claim_outbox(
+                self.worker_id, limit=limit, conversation_id=self.conversation_id, channels=tuple(self.adapters)
+            )
+        )
+        for item in items:
             adapter = self.adapters.get(item.channel)
             if adapter is None:
                 results.append(self.store.mark_failed(item.outbox_id, self.worker_id, "channel adapter unavailable"))
                 continue
             try:
-                adapter.send(
+                receipt = adapter.send(
                     OutboundNotification(
                         item.channel,
                         item.conversation_id,
@@ -999,6 +1054,8 @@ class OutboxWorker:
                         item.payload.get("payload") if isinstance(item.payload, Mapping) else None,
                     )
                 )
+                if self.capture_provider_receipt and (not isinstance(receipt, str) or not receipt.strip()):
+                    raise RuntimeError("PROVIDER_MESSAGE_ID_MISSING")
             except Exception as exc:  # transport failures are durable retry state
                 # Persist only an exception class. Vendor exceptions may echo
                 # request headers or credential material in their message.
@@ -1006,9 +1063,9 @@ class OutboxWorker:
                     self.store.mark_failed(item.outbox_id, self.worker_id, f"transport:{type(exc).__name__}")
                 )
             else:
-                results.append(
-                    "DELIVERED" if self.store.mark_delivered(item.outbox_id, self.worker_id) else "LOST_LEASE"
-                )
+                options = {"provider_message_id": receipt} if self.capture_provider_receipt else {}
+                delivered = self.store.mark_delivered(item.outbox_id, self.worker_id, **options)
+                results.append("DELIVERED" if delivered else "LOST_LEASE")
         return tuple(results)
 
 

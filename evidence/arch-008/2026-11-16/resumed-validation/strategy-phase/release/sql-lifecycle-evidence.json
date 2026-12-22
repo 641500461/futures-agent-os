@@ -1,0 +1,64 @@
+{
+  "status": "ISOLATED_SQL_VALIDATED_INDEPENDENT_COMPLETE_RELEASE_ACCEPTED",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "actual_sql_url": "postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_20261116061430?host=/tmp",
+  "schema": "alembic head0036, sql-migration.log",
+  "command": "ARCH008_PHASE_SQL_URL=<sql-database.json url> PYTHONPATH=.runtime/arch008-strategy-phase-candidate/src .venv/bin/python -m pytest evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/test_release_sql.py",
+  "result": "9 passed in361.22s; sql-lifecycle.log/xml",
+  "tested_hashes": {
+    "controller.py": "2ec75d53c64ab673260ace593895105f68eb60cb7eda6b59d87e35a632a13b3e",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "check_candidate.py": "791baf10717000aa5a43f3aa220936bb7614c24805fe4e51399c72ae3c532649",
+    "sql_fixture.py": "7ae22ec636b8a0afe1b80087409e60a4711eeb0807a9e5f57216caaeb9c46df9",
+    "test_release_sql.py": "97be19d4d9d438b3cf7fd52277bb3b4fde7b35a46e9673cc362c6a38793fef83"
+  },
+  "synthetic_limits": [
+    "Fake launchd only; no actual service label queried/mutated",
+    "Test-only migrated DB; no production connection/write",
+    "Newr7 SQL fixture uses historical provider receipt with explicit SYNTHETIC_SQL_ONLY responseid/qualification marker; not a real new qualification/model call",
+    "Thirteen other actual historical profile/qualification entries copied unchanged; fourteen receipts passively replayed; actual new production qualification is independently handled by ROOT",
+    "The installed pytest subprocess endpoint uses a tiny isolated fixture; product correctness separately has1773 contract/unit/property pass and frozen compatibility fixture tests"
+  ],
+  "coverage": [
+    "Full exact controller lifecycle with typed ModeBinding3\u21924, original scope/hash/expiry, g5\u2192g6PAUSED_NEW_OPEN\u2192g7ACTIVE; new587bundle matching authority before continuousactivation originalcutoff",
+    "Actual runtime enqueue and business_owner consumer/control/account/typedbinding/producer domain permissions; one advisory session; no GRANT",
+    "Delayed bootout cannot install until label unloaded and oldpid absent; newpid+newSTARTED before ownfence clear; remains paused until paired sourceguard",
+    "Unknownfence and unrelatedpending refused without adoption/drain",
+    "Injected post-consumption exception rolls back command/control/task/outbox",
+    "Injected failure after typedbinding+producertransition within transaction rolls back both",
+    "Premature newbundle activation under oldbinding3 refused; missing newprofile qualification refused",
+    "Same session readonlyRR checks and resume refusals for missingLH/missingI/stalequote/staleheartbeat/openoutage; originalphase remains; fresh paired actualartifact rows then commit resume",
+    "Failure after SQL authority commit before configfile write preserves g6/binding4 and paused/ownfenced/stopped with oldconfig for explicit recovery"
+  ],
+  "retained_failures": [
+    {
+      "file": "sql-lifecycle-fixture-error.log",
+      "reason": "Fixture attribute risk_policy_ref was incorrect; corrected to typed risk_constitution_ref"
+    },
+    {
+      "file": "sql-lifecycle-first-controller-failure.log",
+      "reason": "Real canonical PAUSED_NEW_OPEN transition changes control request_id to arch007:pause-new-open; controller adapted exact self-owned fenced lineage without overwriting canonical control"
+    },
+    {
+      "file": "sql-lifecycle-success-old-proof-assertion.log",
+      "reason": "Complete domain lifecycle succeeded but test still asserted old output filename after controller switched to unique before-write/final proof; assertion adapted, no domain gate bypass"
+    }
+  ],
+  "proof_copy": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/sql-rehearsal-artifacts",
+  "pytest_source_directory": "/var/folders/y3/lb_zdsvj209ghms0n_9lm3jw0000gn/T/pytest-of-qiu/pytest-499",
+  "production_actions": false,
+  "new_real_model_calls": 0,
+  "database_cleanup": {
+    "database": "fao_arch004_shadow_strategy_phase_20261116061430",
+    "url": "postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_20261116061430?host=/tmp",
+    "status": "DROPPED_AFTER_IMPLEMENTATION_AND_INDEPENDENT_REVIEW",
+    "exists_after": false,
+    "dropped_at": "2026-11-16T06:40:15.281028+00:00"
+  },
+  "at": "2026-11-16T06:35:21.261633+00:00",
+  "lint": "PASS sql-test-lint.log",
+  "format": "PASS sql-test-format.log",
+  "independent_validation": "Independent reviewer reported2 full lifecycle probes in own disposable database PASS then cleaned; ROOT has exact review artifact"
+}

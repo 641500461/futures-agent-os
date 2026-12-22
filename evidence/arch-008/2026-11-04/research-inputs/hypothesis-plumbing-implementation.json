@@ -1,0 +1,69 @@
+{
+  "schema_version": "arch008-hypothesis-plumbing-implementation/1",
+  "recorded_at": "2026-11-04T15:21:51.390853+00:00",
+  "status": "SOURCE_CANDIDATE_TESTED_NOT_DEPLOYED",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "provider_reasoning_metadata": "NOT_EXPOSED",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "commit_scope": "BASE_HEAD_ONLY_UNCOMMITTED_WORKTREE_CANDIDATE_FROZEN_BY_FILE_HASHES",
+  "actual_native_provider_call_performed": false,
+  "production_mutations": false,
+  "business_authority_expanded": false,
+  "freeze": {
+    "scripts/prepare_arch008_research_proposals.py": "b79b108",
+    "scripts/run_arch_learning_worker.py": "e030a39",
+    "scripts/run_arch007_learning_daemon.py": "7cd266c",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "32dc10c",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c7b49d",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "7a7ad13",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1e1a53d",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1cdb961",
+    "src/futures_agent_os/learning_review/arch_learning.py": "d0ab29b",
+    "migrations/versions/0035_arch_008_research_proposals.py": "e146d13",
+    "tests/contract/test_arch_008_research_proposals.py": "dfef90a",
+    "tests/integration/test_arch_008_research_proposals_postgresql.py": "6cf14c6",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md": "80bbb59"
+  },
+  "verification": [
+    {
+      "command": "FAO_DATABASE_URL=<disposable fao_arch008_shadow_research_inputs_20261104> .venv/bin/pytest -q tests/contract/test_arch_008_research_proposals.py tests/integration/test_arch_008_research_proposals_postgresql.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_007_operational_wrappers.py tests/contract/test_arch_005_learning_consumer.py tests/contract/test_arch_002_shadow.py tests/contract/test_arch_007_full_phase.py",
+      "result": "PASS",
+      "tests": 117,
+      "new_contract_tests": 22,
+      "new_postgresql_tests": 3
+    },
+    {
+      "command": ".venv/bin/ruff check <candidate source/test files>",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy <six changed source modules>",
+      "result": "PASS"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<same disposable DB> .venv/bin/alembic downgrade 0034_arch_008_research_bars; then .venv/bin/alembic upgrade head",
+      "result": "PASS_0035_ROUNDTRIP_ISOLATED_ONLY"
+    }
+  ],
+  "proven": [
+    "Native HypothesisSpec identity preserved with no template fallback; legacy explicit template remains supported.",
+    "Unsupported FOLLOW/daily-close/market/metric policy semantics fail closed and validation failures are retained.",
+    "Actual PostgreSQL publication before cutoff but commit after snapshot is excluded by MVCC; next snapshot sees exactly one idempotent row.",
+    "Post-decision catalog publication cannot retroactively register original hypothesis even with earlier prepared_at.",
+    "SourceQuoteReader proposal, quote and learning reads share actual RR cutoff while quote flags remain explicitly quote-record-only.",
+    "Minute fields and research-only data rights do not satisfy daily-close executable candidate gate.",
+    "Observed output/total token over-budget responses are retained and rejected; provider hard output cap explicitly NOT_EXPOSED."
+  ],
+  "limitations": [
+    "No actual native hypothesis provider receipt yet; root must coordinate independent pre-call review.",
+    "No production migrations 0034/0035, installed config edits, service restart, registry publication or activation performed.",
+    "No new kline source grant or account entitlement inferred; data-source implementation/evidence is separate.",
+    "Current supported native proposal policy is retrospective daily FOLLOW only, not an intraday AG2612 strategy validator.",
+    "No fieldtrade, close, experiment or later applicable consumption proof; ARCH008 remains PENDING.",
+    "Research strategy-version label is applicability only unless independently qualified; no strategy or lesson activation writer is used."
+  ],
+  "freeze_display": "SHA256_PREFIX7_FULL_LOCAL_ONLY",
+  "full_frozen_evidence_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/hypothesis-source-freeze-v1.json"
+}

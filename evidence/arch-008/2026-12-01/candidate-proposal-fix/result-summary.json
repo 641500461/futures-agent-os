@@ -1,0 +1,2191 @@
+{
+  "status": "QUOTE_WINDOW_FIX_DEPLOYED_RESEARCH_NO_ELIGIBLE_STRATEGY",
+  "arch_008_status": "IN_PROGRESS",
+  "input_sha256": {
+    ".runtime/pork-imbalance-20261201/lh-minute-result.json": "8aa125e5a4ca6b8a745e84c2bf15a1f1a4017dce0adc062ac3d78234f49ae6a4",
+    ".runtime/pork-imbalance-20261201/lh-minute-ablation.json": "f9686f0ea58fbc0800b8b0efbf679d77538cfe6ed99dafd0e2d6273a4d98d405",
+    ".runtime/pork-imbalance-20261201/lh-frozen-tick-result.json": "255ac6bca2d2e609d086ba93d6a6662ff967d22b3445c00487f900c728b1c2c1",
+    ".runtime/pork-imbalance-20261201/lh-protected-result.json": "49ceac3cf48e6f3fe25a903c0027adf3b1bae2558d66182b718f842c89948ef2",
+    ".runtime/main-candidate-fix-20261201/comparison.json": "af69aec33543993559542a69b23c78eb469b24a85cd9aebda6e52dbf2e5464b7"
+  },
+  "production": {
+    "status": "ACCEPT_POST_CUTOVER_CONTROL_ONLY",
+    "pid": 81211,
+    "observed_at": "2026-12-01T18:09:25.881961+08:00",
+    "producer": {
+      "generation": 23,
+      "state": "ACTIVE",
+      "producer_id": "internal-main",
+      "config_version": "24664ef16e3f24398fe930fc71084db504c4a08fab6d899fd1f0fa5ad60ed91e"
+    },
+    "flat": true,
+    "working_orders": 0,
+    "execution_readiness": "NOT_CERTIFIED",
+    "profile_objects_and_qualifications_identical": true,
+    "permitted_installed_diff": [
+      "binding_version",
+      "qualified_run_versions",
+      "config_version"
+    ]
+  },
+  "gate_replay": {
+    "counts": {
+      "BLOCKED -> BLOCKED": 10,
+      "DATA_SUFFICIENT -> DATA_SUFFICIENT": 46,
+      "BLOCKED -> DATA_SUFFICIENT": 2
+    },
+    "historical_quote_projection": {
+      "input_sha256": "3f213e2621b370811479210c14eb9f49d45c64e12874e2dbac404801ebf55719",
+      "total_runs": 663,
+      "excluded_unqualified": 412,
+      "counts": {
+        "BLOCKED -> BLOCKED": 113,
+        "DATA_SUFFICIENT -> DATA_SUFFICIENT": 135,
+        "BLOCKED -> DATA_SUFFICIENT": 3
+      },
+      "changed": [
+        {
+          "run_id": "5797f4bc-9916-5e4a-ae05-2390007ca6fe",
+          "old_status": "BLOCKED",
+          "new_status": "DATA_SUFFICIENT",
+          "sample_times": [
+            "2026-11-18T01:58:00+00:00",
+            "2026-11-18T01:59:00+00:00"
+          ],
+          "latest_at": "2026-11-18T01:59:58.157000+00:00",
+          "latest_age_seconds": 2.435101
+        },
+        {
+          "run_id": "4322b513-0066-5bca-8272-0b7507f75385",
+          "old_status": "BLOCKED",
+          "new_status": "DATA_SUFFICIENT",
+          "sample_times": [
+            "2026-11-19T02:38:00+00:00",
+            "2026-11-19T02:39:00+00:00"
+          ],
+          "latest_at": "2026-11-19T02:39:58.256000+00:00",
+          "latest_age_seconds": 6.787067
+        },
+        {
+          "run_id": "df94e769-6b24-5b57-b926-a913ff3cf78f",
+          "old_status": "BLOCKED",
+          "new_status": "DATA_SUFFICIENT",
+          "sample_times": [
+            "2026-11-24T01:38:00+00:00",
+            "2026-11-24T01:39:00+00:00"
+          ],
+          "latest_at": "2026-11-24T01:39:55.603000+00:00",
+          "latest_age_seconds": 5.283701
+        }
+      ],
+      "limitation": "Compact quote projection only; no full-result or model replay claimed"
+    }
+  },
+  "slot_audit": {
+    "full_sample": {
+      "terminal_rows": 663,
+      "distinct_due_slots": 202,
+      "additional_rows_same_due_slot": 461,
+      "slots_with_repeats": 23,
+      "distinct_calendar_hashes": 503,
+      "expired_rows": 412,
+      "qualified_quote_rows": 251,
+      "slots_with_qualified_quote": 199,
+      "slots_with_select_receipt": 198,
+      "slots_with_completed_select": 172,
+      "select_receipt_states": {
+        "COMPLETED": 224,
+        "NO_RECEIPT": 413,
+        "DEFERRED": 26
+      },
+      "completed_select_decisions": {
+        "DEFER": 205,
+        "NO_TRADE": 19
+      },
+      "select_failures": {
+        "TransportClosedError": 2,
+        "LocalProviderDeadlineExceeded": 8,
+        "ValueError": 16
+      },
+      "graph_row_states": {
+        "other_without_ready_candidate": 69,
+        "expired_before_model": 412,
+        "failure:ValueError": 40,
+        "strategy_data_blocked": 31,
+        "data_sufficient:DEFER": 96,
+        "failure:STALE_SOURCE": 1,
+        "data_sufficient:NO_TRADE": 12,
+        "failure:RuntimeError": 1,
+        "failure:GRAPH_DEADLINE": 1
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    },
+    "after_2026_11_12": {
+      "terminal_rows": 181,
+      "distinct_due_slots": 180,
+      "additional_rows_same_due_slot": 1,
+      "slots_with_repeats": 1,
+      "distinct_calendar_hashes": 27,
+      "expired_rows": 4,
+      "qualified_quote_rows": 177,
+      "slots_with_qualified_quote": 177,
+      "slots_with_select_receipt": 176,
+      "slots_with_completed_select": 150,
+      "select_receipt_states": {
+        "COMPLETED": 150,
+        "DEFERRED": 26,
+        "NO_RECEIPT": 5
+      },
+      "completed_select_decisions": {
+        "DEFER": 136,
+        "NO_TRADE": 14
+      },
+      "select_failures": {
+        "TransportClosedError": 2,
+        "LocalProviderDeadlineExceeded": 8,
+        "ValueError": 16
+      },
+      "graph_row_states": {
+        "strategy_data_blocked": 31,
+        "data_sufficient:DEFER": 96,
+        "failure:ValueError": 35,
+        "expired_before_model": 4,
+        "failure:STALE_SOURCE": 1,
+        "data_sufficient:NO_TRADE": 12,
+        "failure:RuntimeError": 1,
+        "failure:GRAPH_DEADLINE": 1
+      },
+      "candidate_ready_rows": 0,
+      "owner_intent_rows": 0,
+      "owner_order_rows": 0
+    }
+  },
+  "opening_momentum": {
+    "minute/first/14:31/momentum": {
+      "status_counts": {
+        "CLOSED": 21,
+        "ZERO_SIGNAL": 1
+      },
+      "closed": 21,
+      "net_cny": "-7813.66400",
+      "realized_trade_drawdown_cny": "8322.57600",
+      "wins": 5,
+      "exits": {
+        "TIME": 13,
+        "STOP": 8
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "minute/first/14:35/momentum": {
+      "status_counts": {
+        "CLOSED": 21,
+        "ZERO_SIGNAL": 1
+      },
+      "closed": 21,
+      "net_cny": "-8612.92800",
+      "realized_trade_drawdown_cny": "8777.26400",
+      "wins": 5,
+      "exits": {
+        "TIME": 15,
+        "STOP": 6
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "minute/later/14:31/momentum": {
+      "status_counts": {
+        "CLOSED": 22
+      },
+      "closed": 22,
+      "net_cny": "-8157.07200",
+      "realized_trade_drawdown_cny": "8157.07200",
+      "wins": 6,
+      "exits": {
+        "TIME": 13,
+        "STOP": 9
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "minute/later/14:35/momentum": {
+      "status_counts": {
+        "CLOSED": 22
+      },
+      "closed": 22,
+      "net_cny": "-3676.88000",
+      "realized_trade_drawdown_cny": "4110.36800",
+      "wins": 4,
+      "exits": {
+        "TIME": 19,
+        "STOP": 3
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "tick/first/14:31/momentum": {
+      "status_counts": {
+        "CLOSED": 7
+      },
+      "closed": 7,
+      "net_cny": "-912.640000",
+      "realized_trade_drawdown_cny": "1301.664000",
+      "wins": 2,
+      "exits": {
+        "TIME": 6,
+        "STOP": 1
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "tick/first/14:35/momentum": {
+      "status_counts": {
+        "CLOSED": 7
+      },
+      "closed": 7,
+      "net_cny": "-1552.864000",
+      "realized_trade_drawdown_cny": "1552.864000",
+      "wins": 2,
+      "exits": {
+        "TIME": 7
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "tick/later/14:31/momentum": {
+      "status_counts": {
+        "CLOSED": 7
+      },
+      "closed": 7,
+      "net_cny": "-3006.944000",
+      "realized_trade_drawdown_cny": "3742.752000",
+      "wins": 2,
+      "exits": {
+        "TIME": 2,
+        "STOP": 5
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    },
+    "tick/later/14:35/momentum": {
+      "status_counts": {
+        "CLOSED": 7
+      },
+      "closed": 7,
+      "net_cny": "833.472000",
+      "realized_trade_drawdown_cny": "1996.400000",
+      "wins": 4,
+      "exits": {
+        "TIME": 4,
+        "STOP": 3
+      },
+      "unavailable_entry_quotes": 0,
+      "unavailable_exit_quotes": 0
+    }
+  },
+  "actual_price_path_room": {
+    "LONG": {
+      "path_states": {
+        "known_exit": 14,
+        "insufficient_same_phase_horizon": 3
+      },
+      "any_positive_exit_mark_before_stop_or_ten_minutes": 5,
+      "fixed_stop_or_timed_exit_positive": 1
+    },
+    "SHORT": {
+      "path_states": {
+        "known_exit": 14,
+        "insufficient_same_phase_horizon": 3
+      },
+      "any_positive_exit_mark_before_stop_or_ten_minutes": 8,
+      "fixed_stop_or_timed_exit_positive": 6
+    }
+  },
+  "earlier_only_directional_model": {
+    "status": "ACCEPT_NEGATIVE_RESEARCH_DIAGNOSTIC_ONLY",
+    "training_decisions": 1134,
+    "training_outcomes_recomputed": 2268,
+    "evaluation_decisions_recomputed": 616,
+    "max_later_predicted_net_cny": [
+      -49.99799651798382,
+      -59.072383919331735
+    ],
+    "checks": [
+      "source hashes",
+      "prior bar inputs",
+      "independent fee and stop labels",
+      "training-only standardization",
+      "augmented least squares equivalence",
+      "same predictions at greater costs"
+    ],
+    "qualification": false,
+    "production_writes": 0,
+    "reviewer_model": "NOT_EXPOSED",
+    "reviewer_reasoning_effort": "NOT_EXPOSED"
+  },
+  "book_friction_audit": {
+    "fixed_paths": {
+      "LONG": {
+        "trades_with_known_exit": 14,
+        "baseline_positive": 2,
+        "stress_positive": 1,
+        "baseline_net_cny": "-5532.160000",
+        "stress_net_cny": "-7772.160000"
+      },
+      "SHORT": {
+        "trades_with_known_exit": 14,
+        "baseline_positive": 10,
+        "stress_positive": 6,
+        "baseline_net_cny": "1187.776000",
+        "stress_net_cny": "-1052.224000"
+      }
+    },
+    "research": {
+      "status": "ACCEPT_RESEARCH_DIAGNOSTIC_ONLY",
+      "checks": {
+        "original_2ticks": {
+          "training_direction_outcomes_recomputed": 2268,
+          "prediction_peaks_cny": [
+            -49.99799651798382,
+            -59.072383919331735
+          ],
+          "positive_but_rejected": []
+        },
+        "near_1tick": {
+          "training_direction_outcomes_recomputed": 2268,
+          "prediction_peaks_cny": [
+            -191.66346244634894,
+            -58.04447895775273
+          ],
+          "positive_but_rejected": []
+        },
+        "optimistic_0ticks": {
+          "training_direction_outcomes_recomputed": 2268,
+          "prediction_peaks_cny": [
+            -37.9161422553687,
+            23.533499617356025
+          ],
+          "positive_but_rejected": [
+            {
+              "at": "2026-10-27T09:30:00+08:00",
+              "direction": "SHORT",
+              "predicted_cny": 23.533499617356025,
+              "initial_loss_cny": "1502.272000"
+            }
+          ]
+        }
+      },
+      "evaluation_slots_per_fit": 616,
+      "qualification": false,
+      "production_writes": 0,
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    }
+  },
+  "trigger_and_latency": {
+    "cadence": {
+      "status": "ACCEPT_CADENCE_DIAGNOSTIC_ONLY",
+      "occurrences": 541,
+      "phase_10minute_captures": 52,
+      "approval_statuses": {
+        "quick_1s_frozen": {
+          "READY": 464,
+          "PHASE_OPPORTUNITY_EXPIRED": 65,
+          "ENTRY_SPREAD_REJECTED": 12
+        },
+        "main_3m_frozen": {
+          "OPPORTUNITY_EXPIRED": 541
+        },
+        "main_3m_renewed_diagnostic": {
+          "CONDITION_LOST_AT_APPROVAL": 277,
+          "READY": 174,
+          "PHASE_OPPORTUNITY_EXPIRED": 79,
+          "ENTRY_SPREAD_REJECTED": 10,
+          "NO_FRESH_ENTRY_BOOK_BEFORE_WINDOW_EXPIRY": 1
+        }
+      },
+      "account_path_nets_recomputed": 212,
+      "activation_allowed": false,
+      "production_writes": 0,
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    },
+    "archive_timing": {
+      "ALL": {
+        "completed_main_select_runs": 48,
+        "minimum_terminal_sec": 26.676752,
+        "median_terminal_sec": 33.2628505,
+        "maximum_terminal_sec": 148.486798,
+        "terminal_within_30_secs": 11
+      },
+      "DCE.LH2701": {
+        "completed_main_select_runs": 21,
+        "minimum_terminal_sec": 28.96217,
+        "median_terminal_sec": 89.46213,
+        "maximum_terminal_sec": 146.664525,
+        "terminal_within_30_secs": 2
+      },
+      "DCE.I2701": {
+        "completed_main_select_runs": 27,
+        "minimum_terminal_sec": 26.676752,
+        "median_terminal_sec": 31.406928,
+        "maximum_terminal_sec": 148.486798,
+        "terminal_within_30_secs": 9
+      }
+    },
+    "horizon": {
+      "status": "ACCEPT_NEGATIVE_HORIZON_DIAGNOSTIC_ONLY",
+      "common_training_slots": 648,
+      "common_evaluation_slots": 352,
+      "horizons": {
+        "10": {
+          "training_direction_paths": 1296,
+          "training_path_states": {
+            "CLOSED": 874,
+            "WAIT_STOP_INVALIDATED": 374,
+            "CURRENT_STRUCTURE_OR_RISK_REJECTED": 18,
+            "DELAYED_ENTRY_RISK_REJECTED": 30
+          },
+          "peak_predicted_net_cny": [
+            -106.34846830295359,
+            -19.680362048276386
+          ],
+          "positive_predictions": 0
+        },
+        "30": {
+          "training_direction_paths": 1296,
+          "training_path_states": {
+            "CLOSED": 874,
+            "WAIT_STOP_INVALIDATED": 374,
+            "CURRENT_STRUCTURE_OR_RISK_REJECTED": 18,
+            "DELAYED_ENTRY_RISK_REJECTED": 30
+          },
+          "peak_predicted_net_cny": [
+            -145.22664167688248,
+            -14.633866823173118
+          ],
+          "positive_predictions": 0
+        }
+      },
+      "activation_allowed": false,
+      "production_writes": 0,
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    }
+  },
+  "minute_results": {
+    "source_sha256": "f90daf1eaf6c4c6503680f45fb9a1e3f54de7674bb7bf2f8feee65f9e70bf409",
+    "protocol_sha256": "5487b8f640f771953f6a1867d4c947c8f074eb99c872c1debb5494bb37f10254",
+    "periods": {
+      "first": [
+        "2026-09-23",
+        "2026-09-24",
+        "2026-09-28",
+        "2026-09-29",
+        "2026-09-30",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30"
+      ],
+      "later": [
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01"
+      ]
+    },
+    "incomplete_days_missing_minute_counts": {
+      "2026-09-22": 125
+    },
+    "complete_days": 44,
+    "complete_minutes": 9900,
+    "runs": {
+      "breakout/0/first": {
+        "counts": {
+          "signal_short": 55,
+          "one_lot_risk": 16,
+          "near_close": 10,
+          "signal_long": 34,
+          "overlap": 12
+        },
+        "all": {
+          "trades": 51,
+          "net_cny": "-12643.41",
+          "drawdown_cny": "12643.41",
+          "wins": 16,
+          "profit_factor": "0.30",
+          "by_exit": {
+            "time": 26,
+            "stop": 19,
+            "target": 6
+          }
+        },
+        "LONG": {
+          "trades": 16,
+          "net_cny": "-4629.60",
+          "drawdown_cny": "4721.23",
+          "wins": 3,
+          "profit_factor": "0.26",
+          "by_exit": {
+            "time": 8,
+            "target": 2,
+            "stop": 6
+          }
+        },
+        "SHORT": {
+          "trades": 35,
+          "net_cny": "-8013.81",
+          "drawdown_cny": "8707.89",
+          "wins": 13,
+          "profit_factor": "0.32",
+          "by_exit": {
+            "stop": 13,
+            "time": 18,
+            "target": 4
+          }
+        }
+      },
+      "breakout/0/later": {
+        "counts": {
+          "signal_short": 35,
+          "near_close": 8,
+          "overlap": 12,
+          "signal_long": 32,
+          "one_lot_risk": 16
+        },
+        "all": {
+          "trades": 31,
+          "net_cny": "-6065.79",
+          "drawdown_cny": "6611.97",
+          "wins": 10,
+          "profit_factor": "0.31",
+          "by_exit": {
+            "time": 20,
+            "stop": 9,
+            "target": 2
+          }
+        },
+        "LONG": {
+          "trades": 13,
+          "net_cny": "-3049.25",
+          "drawdown_cny": "3049.25",
+          "wins": 4,
+          "profit_factor": "0.33",
+          "by_exit": {
+            "stop": 5,
+            "time": 7,
+            "target": 1
+          }
+        },
+        "SHORT": {
+          "trades": 18,
+          "net_cny": "-3016.54",
+          "drawdown_cny": "3609.58",
+          "wins": 6,
+          "profit_factor": "0.28",
+          "by_exit": {
+            "time": 13,
+            "stop": 4,
+            "target": 1
+          }
+        }
+      },
+      "breakout/1/first": {
+        "counts": {
+          "signal_short": 55,
+          "one_lot_risk": 32,
+          "near_close": 10,
+          "signal_long": 34,
+          "entry_gap_or_cost": 3,
+          "overlap": 5
+        },
+        "all": {
+          "trades": 39,
+          "net_cny": "-17445.04",
+          "drawdown_cny": "17445.04",
+          "wins": 5,
+          "profit_factor": "0.11",
+          "by_exit": {
+            "stop": 17,
+            "time": 18,
+            "target": 4
+          }
+        },
+        "LONG": {
+          "trades": 11,
+          "net_cny": "-6928.11",
+          "drawdown_cny": "6928.11",
+          "wins": 0,
+          "profit_factor": "0.00",
+          "by_exit": {
+            "stop": 6,
+            "time": 5
+          }
+        },
+        "SHORT": {
+          "trades": 28,
+          "net_cny": "-10516.93",
+          "drawdown_cny": "10516.93",
+          "wins": 5,
+          "profit_factor": "0.17",
+          "by_exit": {
+            "stop": 11,
+            "time": 13,
+            "target": 4
+          }
+        }
+      },
+      "breakout/1/later": {
+        "counts": {
+          "signal_short": 35,
+          "near_close": 8,
+          "overlap": 8,
+          "entry_gap_or_cost": 2,
+          "signal_long": 32,
+          "one_lot_risk": 23
+        },
+        "all": {
+          "trades": 26,
+          "net_cny": "-10397.86",
+          "drawdown_cny": "10397.86",
+          "wins": 5,
+          "profit_factor": "0.11",
+          "by_exit": {
+            "time": 15,
+            "stop": 10,
+            "target": 1
+          }
+        },
+        "LONG": {
+          "trades": 11,
+          "net_cny": "-4365.60",
+          "drawdown_cny": "4365.60",
+          "wins": 3,
+          "profit_factor": "0.19",
+          "by_exit": {
+            "stop": 5,
+            "time": 5,
+            "target": 1
+          }
+        },
+        "SHORT": {
+          "trades": 15,
+          "net_cny": "-6032.26",
+          "drawdown_cny": "6305.30",
+          "wins": 2,
+          "profit_factor": "0.04",
+          "by_exit": {
+            "time": 10,
+            "stop": 5
+          }
+        }
+      },
+      "breakout/2/first": {
+        "counts": {
+          "signal_short": 55,
+          "one_lot_risk": 62,
+          "near_close": 10,
+          "signal_long": 34,
+          "entry_gap_or_cost": 17
+        },
+        "all": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "LONG": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "SHORT": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        }
+      },
+      "breakout/2/later": {
+        "counts": {
+          "signal_short": 35,
+          "one_lot_risk": 44,
+          "near_close": 8,
+          "entry_gap_or_cost": 15,
+          "signal_long": 32
+        },
+        "all": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "LONG": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "SHORT": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        }
+      },
+      "failed_breakout/0/first": {
+        "counts": {
+          "signal_long": 13,
+          "signal_short": 16,
+          "near_close": 1,
+          "overlap": 2,
+          "one_lot_risk": 3
+        },
+        "all": {
+          "trades": 23,
+          "net_cny": "-7005.25",
+          "drawdown_cny": "7005.25",
+          "wins": 5,
+          "profit_factor": "0.19",
+          "by_exit": {
+            "stop": 7,
+            "time": 14,
+            "target": 2
+          }
+        },
+        "LONG": {
+          "trades": 12,
+          "net_cny": "-3705.06",
+          "drawdown_cny": "3705.06",
+          "wins": 3,
+          "profit_factor": "0.09",
+          "by_exit": {
+            "stop": 3,
+            "time": 9
+          }
+        },
+        "SHORT": {
+          "trades": 11,
+          "net_cny": "-3300.19",
+          "drawdown_cny": "3795.26",
+          "wins": 2,
+          "profit_factor": "0.28",
+          "by_exit": {
+            "time": 5,
+            "target": 2,
+            "stop": 4
+          }
+        }
+      },
+      "failed_breakout/0/later": {
+        "counts": {
+          "signal_long": 18,
+          "signal_short": 10,
+          "near_close": 4
+        },
+        "all": {
+          "trades": 24,
+          "net_cny": "-8750.10",
+          "drawdown_cny": "9168.88",
+          "wins": 4,
+          "profit_factor": "0.11",
+          "by_exit": {
+            "time": 15,
+            "stop": 9
+          }
+        },
+        "LONG": {
+          "trades": 17,
+          "net_cny": "-6313.57",
+          "drawdown_cny": "6732.35",
+          "wins": 3,
+          "profit_factor": "0.10",
+          "by_exit": {
+            "time": 11,
+            "stop": 6
+          }
+        },
+        "SHORT": {
+          "trades": 7,
+          "net_cny": "-2436.53",
+          "drawdown_cny": "2436.53",
+          "wins": 1,
+          "profit_factor": "0.12",
+          "by_exit": {
+            "time": 4,
+            "stop": 3
+          }
+        }
+      },
+      "failed_breakout/1/first": {
+        "counts": {
+          "signal_long": 13,
+          "signal_short": 16,
+          "near_close": 1,
+          "one_lot_risk": 9,
+          "overlap": 2
+        },
+        "all": {
+          "trades": 17,
+          "net_cny": "-7316.46",
+          "drawdown_cny": "7316.46",
+          "wins": 2,
+          "profit_factor": "0.12",
+          "by_exit": {
+            "stop": 5,
+            "time": 10,
+            "target": 2
+          }
+        },
+        "LONG": {
+          "trades": 10,
+          "net_cny": "-5646.14",
+          "drawdown_cny": "5646.14",
+          "wins": 0,
+          "profit_factor": "0.00",
+          "by_exit": {
+            "stop": 3,
+            "time": 7
+          }
+        },
+        "SHORT": {
+          "trades": 7,
+          "net_cny": "-1670.32",
+          "drawdown_cny": "1845.39",
+          "wins": 2,
+          "profit_factor": "0.37",
+          "by_exit": {
+            "time": 3,
+            "target": 2,
+            "stop": 2
+          }
+        }
+      },
+      "failed_breakout/1/later": {
+        "counts": {
+          "signal_long": 18,
+          "one_lot_risk": 3,
+          "signal_short": 10,
+          "near_close": 4,
+          "entry_gap_or_cost": 1
+        },
+        "all": {
+          "trades": 20,
+          "net_cny": "-10506.21",
+          "drawdown_cny": "10506.21",
+          "wins": 2,
+          "profit_factor": "0.02",
+          "by_exit": {
+            "stop": 7,
+            "time": 13
+          }
+        },
+        "LONG": {
+          "trades": 13,
+          "net_cny": "-6949.68",
+          "drawdown_cny": "6949.68",
+          "wins": 1,
+          "profit_factor": "0.00",
+          "by_exit": {
+            "stop": 4,
+            "time": 9
+          }
+        },
+        "SHORT": {
+          "trades": 7,
+          "net_cny": "-3556.53",
+          "drawdown_cny": "3556.53",
+          "wins": 1,
+          "profit_factor": "0.05",
+          "by_exit": {
+            "time": 4,
+            "stop": 3
+          }
+        }
+      },
+      "failed_breakout/2/first": {
+        "counts": {
+          "signal_long": 13,
+          "entry_gap_or_cost": 10,
+          "one_lot_risk": 18,
+          "signal_short": 16,
+          "near_close": 1
+        },
+        "all": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "LONG": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "SHORT": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        }
+      },
+      "failed_breakout/2/later": {
+        "counts": {
+          "signal_long": 18,
+          "one_lot_risk": 19,
+          "signal_short": 10,
+          "near_close": 4,
+          "entry_gap_or_cost": 5
+        },
+        "all": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "LONG": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        },
+        "SHORT": {
+          "trades": 0,
+          "net_cny": "0.00",
+          "drawdown_cny": "0.00",
+          "wins": 0,
+          "profit_factor": null,
+          "by_exit": {}
+        }
+      }
+    },
+    "meets_escalation_threshold": [],
+    "activation_allowed": false
+  },
+  "minute_ablation": {
+    "status": "RESEARCH_ONLY",
+    "production_policy_changed": false,
+    "protocol_sha256": "5487b8f640f771953f6a1867d4c947c8f074eb99c872c1debb5494bb37f10254",
+    "source_sha256": "f90daf1eaf6c4c6503680f45fb9a1e3f54de7674bb7bf2f8feee65f9e70bf409",
+    "trading_days": 44,
+    "incomplete_days": {
+      "2026-09-22": 125
+    },
+    "results": {
+      "current_cap_and_cost": {
+        "breakout/first": {
+          "trades": 39,
+          "net_cny": "-17445.04",
+          "drawdown_cny": "17445.04",
+          "wins": 5,
+          "profit_factor": "0.11",
+          "by_exit": {
+            "stop": 17,
+            "time": 18,
+            "target": 4
+          },
+          "counts": {
+            "signal_short": 55,
+            "one_lot_risk": 32,
+            "near_close": 10,
+            "signal_long": 34,
+            "entry_gap_or_cost": 3,
+            "overlap": 5
+          }
+        },
+        "failed_breakout/first": {
+          "trades": 17,
+          "net_cny": "-7316.46",
+          "drawdown_cny": "7316.46",
+          "wins": 2,
+          "profit_factor": "0.12",
+          "by_exit": {
+            "stop": 5,
+            "time": 10,
+            "target": 2
+          },
+          "counts": {
+            "signal_long": 13,
+            "signal_short": 16,
+            "near_close": 1,
+            "one_lot_risk": 9,
+            "overlap": 2
+          }
+        },
+        "breakout/later": {
+          "trades": 26,
+          "net_cny": "-10397.86",
+          "drawdown_cny": "10397.86",
+          "wins": 5,
+          "profit_factor": "0.11",
+          "by_exit": {
+            "time": 15,
+            "stop": 10,
+            "target": 1
+          },
+          "counts": {
+            "signal_short": 35,
+            "near_close": 8,
+            "overlap": 8,
+            "entry_gap_or_cost": 2,
+            "signal_long": 32,
+            "one_lot_risk": 23
+          }
+        },
+        "failed_breakout/later": {
+          "trades": 20,
+          "net_cny": "-10506.21",
+          "drawdown_cny": "10506.21",
+          "wins": 2,
+          "profit_factor": "0.02",
+          "by_exit": {
+            "stop": 7,
+            "time": 13
+          },
+          "counts": {
+            "signal_long": 18,
+            "one_lot_risk": 3,
+            "signal_short": 10,
+            "near_close": 4,
+            "entry_gap_or_cost": 1
+          }
+        }
+      },
+      "unlimited_cap_same_cost": {
+        "breakout/first": {
+          "trades": 62,
+          "net_cny": "-27527.42",
+          "drawdown_cny": "27527.42",
+          "wins": 9,
+          "profit_factor": "0.13",
+          "by_exit": {
+            "time": 36,
+            "stop": 21,
+            "target": 5
+          },
+          "counts": {
+            "signal_short": 55,
+            "near_close": 10,
+            "signal_long": 34,
+            "entry_gap_or_cost": 3,
+            "overlap": 14
+          }
+        },
+        "failed_breakout/first": {
+          "trades": 26,
+          "net_cny": "-12157.25",
+          "drawdown_cny": "12157.25",
+          "wins": 4,
+          "profit_factor": "0.10",
+          "by_exit": {
+            "stop": 8,
+            "time": 16,
+            "target": 2
+          },
+          "counts": {
+            "signal_long": 13,
+            "signal_short": 16,
+            "near_close": 1,
+            "overlap": 2
+          }
+        },
+        "breakout/later": {
+          "trades": 43,
+          "net_cny": "-15776.45",
+          "drawdown_cny": "15776.45",
+          "wins": 11,
+          "profit_factor": "0.13",
+          "by_exit": {
+            "time": 30,
+            "stop": 12,
+            "target": 1
+          },
+          "counts": {
+            "signal_short": 35,
+            "near_close": 8,
+            "overlap": 14,
+            "entry_gap_or_cost": 2,
+            "signal_long": 32
+          }
+        },
+        "failed_breakout/later": {
+          "trades": 23,
+          "net_cny": "-11970.18",
+          "drawdown_cny": "12228.96",
+          "wins": 3,
+          "profit_factor": "0.04",
+          "by_exit": {
+            "time": 15,
+            "stop": 8
+          },
+          "counts": {
+            "signal_long": 18,
+            "signal_short": 10,
+            "near_close": 4,
+            "entry_gap_or_cost": 1
+          }
+        }
+      },
+      "current_cap_no_cost": {
+        "breakout/first": {
+          "trades": 58,
+          "net_cny": "-1520.00",
+          "drawdown_cny": "5120.00",
+          "wins": 24,
+          "profit_factor": "0.87",
+          "by_exit": {
+            "time": 33,
+            "stop": 19,
+            "target": 6
+          },
+          "counts": {
+            "signal_short": 55,
+            "near_close": 10,
+            "signal_long": 34,
+            "overlap": 14,
+            "one_lot_risk": 7
+          }
+        },
+        "failed_breakout/first": {
+          "trades": 25,
+          "net_cny": "-2000.00",
+          "drawdown_cny": "3200.00",
+          "wins": 7,
+          "profit_factor": "0.64",
+          "by_exit": {
+            "stop": 8,
+            "time": 15,
+            "target": 2
+          },
+          "counts": {
+            "signal_long": 13,
+            "signal_short": 16,
+            "near_close": 1,
+            "overlap": 2,
+            "one_lot_risk": 1
+          }
+        },
+        "breakout/later": {
+          "trades": 40,
+          "net_cny": "720.00",
+          "drawdown_cny": "2160.00",
+          "wins": 21,
+          "profit_factor": "1.10",
+          "by_exit": {
+            "time": 27,
+            "stop": 11,
+            "target": 2
+          },
+          "counts": {
+            "signal_short": 35,
+            "near_close": 8,
+            "overlap": 15,
+            "signal_long": 32,
+            "one_lot_risk": 4
+          }
+        },
+        "failed_breakout/later": {
+          "trades": 24,
+          "net_cny": "-3440.00",
+          "drawdown_cny": "4160.00",
+          "wins": 6,
+          "profit_factor": "0.38",
+          "by_exit": {
+            "time": 15,
+            "stop": 9
+          },
+          "counts": {
+            "signal_long": 18,
+            "signal_short": 10,
+            "near_close": 4
+          }
+        }
+      },
+      "unlimited_cap_no_cost": {
+        "breakout/first": {
+          "trades": 63,
+          "net_cny": "-2400.00",
+          "drawdown_cny": "6080.00",
+          "wins": 26,
+          "profit_factor": "0.82",
+          "by_exit": {
+            "time": 37,
+            "stop": 20,
+            "target": 6
+          },
+          "counts": {
+            "signal_short": 55,
+            "near_close": 10,
+            "signal_long": 34,
+            "overlap": 16
+          }
+        },
+        "failed_breakout/first": {
+          "trades": 26,
+          "net_cny": "-2080.00",
+          "drawdown_cny": "3280.00",
+          "wins": 7,
+          "profit_factor": "0.63",
+          "by_exit": {
+            "stop": 8,
+            "time": 16,
+            "target": 2
+          },
+          "counts": {
+            "signal_long": 13,
+            "signal_short": 16,
+            "near_close": 1,
+            "overlap": 2
+          }
+        },
+        "breakout/later": {
+          "trades": 44,
+          "net_cny": "1680.00",
+          "drawdown_cny": "2160.00",
+          "wins": 24,
+          "profit_factor": "1.23",
+          "by_exit": {
+            "time": 31,
+            "stop": 11,
+            "target": 2
+          },
+          "counts": {
+            "signal_short": 35,
+            "near_close": 8,
+            "overlap": 15,
+            "signal_long": 32
+          }
+        },
+        "failed_breakout/later": {
+          "trades": 24,
+          "net_cny": "-3440.00",
+          "drawdown_cny": "4160.00",
+          "wins": 6,
+          "profit_factor": "0.38",
+          "by_exit": {
+            "time": 15,
+            "stop": 9
+          },
+          "counts": {
+            "signal_long": 18,
+            "signal_short": 10,
+            "near_close": 4
+          }
+        }
+      }
+    }
+  },
+  "frozen_tick_results": {
+    "kind": "INCOMPLETE_LH_ONLY_PATH_DIAGNOSTIC",
+    "activation_allowed": false,
+    "minimum_days_frozen": 20,
+    "days_observed": 14,
+    "source_rows_used": 325089,
+    "inputs": {
+      "ticks": "5c7720f1899ffe36dab7623f688bdd20fec8d6d151ec1c547d6ea9e53c367f98",
+      "minute_bars": "f90daf1eaf6c4c6503680f45fb9a1e3f54de7674bb7bf2f8feee65f9e70bf409",
+      "frozen": "3f213e2621b370811479210c14eb9f49d45c64e12874e2dbac404801ebf55719"
+    },
+    "coverage": {
+      "minute_boundaries": 3150,
+      "eligible_boundaries": 3090
+    },
+    "invalid": {
+      "non_decimal_or_unavailable": 2206
+    },
+    "phases": [
+      {
+        "start_utc": "2026-11-12T01:00:00+00:00",
+        "valid_quotes": 8622,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-12T02:30:00+00:00",
+        "valid_quotes": 5745,
+        "maximum_event_gap_seconds": 7.0
+      },
+      {
+        "start_utc": "2026-11-12T05:30:00+00:00",
+        "valid_quotes": 8824,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-13T01:00:00+00:00",
+        "valid_quotes": 8709,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-13T02:30:00+00:00",
+        "valid_quotes": 6761,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-13T05:30:00+00:00",
+        "valid_quotes": 10193,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-16T01:00:00+00:00",
+        "valid_quotes": 8523,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-16T02:30:00+00:00",
+        "valid_quotes": 6372,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-16T05:30:00+00:00",
+        "valid_quotes": 9138,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-17T01:00:00+00:00",
+        "valid_quotes": 8303,
+        "maximum_event_gap_seconds": 8.0
+      },
+      {
+        "start_utc": "2026-11-17T02:30:00+00:00",
+        "valid_quotes": 6210,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-17T05:30:00+00:00",
+        "valid_quotes": 9358,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-18T01:00:00+00:00",
+        "valid_quotes": 8452,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-18T02:30:00+00:00",
+        "valid_quotes": 6214,
+        "maximum_event_gap_seconds": 3.500000256
+      },
+      {
+        "start_utc": "2026-11-18T05:30:00+00:00",
+        "valid_quotes": 10216,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-19T01:00:00+00:00",
+        "valid_quotes": 8613,
+        "maximum_event_gap_seconds": 2.0
+      },
+      {
+        "start_utc": "2026-11-19T02:30:00+00:00",
+        "valid_quotes": 6050,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-19T05:30:00+00:00",
+        "valid_quotes": 9683,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-20T01:00:00+00:00",
+        "valid_quotes": 8031,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-20T02:30:00+00:00",
+        "valid_quotes": 6134,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-20T05:30:00+00:00",
+        "valid_quotes": 8857,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-23T01:00:00+00:00",
+        "valid_quotes": 8207,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-23T02:30:00+00:00",
+        "valid_quotes": 5605,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-23T05:30:00+00:00",
+        "valid_quotes": 8150,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-24T01:00:00+00:00",
+        "valid_quotes": 8542,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-24T02:30:00+00:00",
+        "valid_quotes": 6570,
+        "maximum_event_gap_seconds": 5.500000256
+      },
+      {
+        "start_utc": "2026-11-24T05:30:00+00:00",
+        "valid_quotes": 10534,
+        "maximum_event_gap_seconds": 2.0
+      },
+      {
+        "start_utc": "2026-11-25T01:00:00+00:00",
+        "valid_quotes": 8477,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-25T02:30:00+00:00",
+        "valid_quotes": 6730,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-25T05:30:00+00:00",
+        "valid_quotes": 8851,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-26T01:00:00+00:00",
+        "valid_quotes": 8010,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-26T02:30:00+00:00",
+        "valid_quotes": 5838,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-26T05:30:00+00:00",
+        "valid_quotes": 8770,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-27T01:00:00+00:00",
+        "valid_quotes": 7724,
+        "maximum_event_gap_seconds": 6.0
+      },
+      {
+        "start_utc": "2026-11-27T02:30:00+00:00",
+        "valid_quotes": 5504,
+        "maximum_event_gap_seconds": 6.5
+      },
+      {
+        "start_utc": "2026-11-27T05:30:00+00:00",
+        "valid_quotes": 8595,
+        "maximum_event_gap_seconds": 9.0
+      },
+      {
+        "start_utc": "2026-11-30T01:00:00+00:00",
+        "valid_quotes": 7438,
+        "maximum_event_gap_seconds": 6.0
+      },
+      {
+        "start_utc": "2026-11-30T02:30:00+00:00",
+        "valid_quotes": 5537,
+        "maximum_event_gap_seconds": 7.0
+      },
+      {
+        "start_utc": "2026-11-30T05:30:00+00:00",
+        "valid_quotes": 8177,
+        "maximum_event_gap_seconds": 5.500000256
+      },
+      {
+        "start_utc": "2026-12-01T01:00:00+00:00",
+        "valid_quotes": 6961,
+        "maximum_event_gap_seconds": 5.5
+      },
+      {
+        "start_utc": "2026-12-01T02:30:00+00:00",
+        "valid_quotes": 5213,
+        "maximum_event_gap_seconds": 8.0
+      },
+      {
+        "start_utc": "2026-12-01T05:30:00+00:00",
+        "valid_quotes": 6648,
+        "maximum_event_gap_seconds": 8.5
+      }
+    ],
+    "arms": {
+      "one_observation": {
+        "counts": {
+          "signals_short": 1126,
+          "accepted_entries": 142,
+          "signals_long": 1156,
+          "position_open": 2140
+        },
+        "unclosed": null,
+        "performance": {
+          "1": {
+            "realized_cny": "-33713.31200",
+            "max_realized_trade_drawdown_cny": "33713.31200",
+            "wins": 0
+          },
+          "2": {
+            "realized_cny": "-42626.62400",
+            "max_realized_trade_drawdown_cny": "42626.62400",
+            "wins": 0
+          }
+        }
+      },
+      "two_consecutive": {
+        "counts": {
+          "signals_long": 280,
+          "accepted_entries": 159,
+          "signals_short": 261,
+          "position_open": 382
+        },
+        "unclosed": {
+          "signal_ns": 1796088060000000000,
+          "side": "SHORT",
+          "open_ns": 1796088060552000000,
+          "entry": 9975,
+          "stop": 9985,
+          "exit_ns": null,
+          "exit": null
+        },
+        "performance": {
+          "1": {
+            "realized_cny": "-38300.36800",
+            "max_realized_trade_drawdown_cny": "38300.36800",
+            "wins": 0
+          },
+          "2": {
+            "realized_cny": "-48200.73600",
+            "max_realized_trade_drawdown_cny": "48200.73600",
+            "wins": 0
+          }
+        }
+      }
+    },
+    "stress_realized_difference_cny_per_control_entry": "-39.25430985915492957746478873",
+    "limits": [
+      "Provider replay event times stand in for actual local availability; the feed is not original retention.",
+      "Executable side quotes simulate displayed one-lot liquidity; no actual orders or fills.",
+      "Realized trade-equity drawdown excludes mark-to-market; no claim to meet frozen drawdown gate.",
+      "Research mechanics only; current owner limits, runtime latency and instrument release outside this replay.",
+      "Fewer than 20 complete trading dates and missing I arm; no completion of registered hypothesis."
+    ]
+  },
+  "protected_tick_results": {
+    "status": "RESEARCH_ONLY",
+    "activation_allowed": false,
+    "protocol_sha256": "430d5b6c982f69580564c66b27ebe232787c0118462982ffecd0ad3399d991ee",
+    "tick_sha256": "5c7720f1899ffe36dab7623f688bdd20fec8d6d151ec1c547d6ea9e53c367f98",
+    "dates": {
+      "first": [
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20"
+      ],
+      "later": [
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01"
+      ]
+    },
+    "availability_assumption": "provider event time and fixed one second latency",
+    "phases": [
+      {
+        "start_utc": "2026-11-12T01:00:00+00:00",
+        "valid_quotes": 8622,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-12T02:30:00+00:00",
+        "valid_quotes": 5745,
+        "maximum_event_gap_seconds": 7.0
+      },
+      {
+        "start_utc": "2026-11-12T05:30:00+00:00",
+        "valid_quotes": 8824,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-13T01:00:00+00:00",
+        "valid_quotes": 8709,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-13T02:30:00+00:00",
+        "valid_quotes": 6761,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-13T05:30:00+00:00",
+        "valid_quotes": 10193,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-16T01:00:00+00:00",
+        "valid_quotes": 8523,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-16T02:30:00+00:00",
+        "valid_quotes": 6372,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-16T05:30:00+00:00",
+        "valid_quotes": 9138,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-17T01:00:00+00:00",
+        "valid_quotes": 8303,
+        "maximum_event_gap_seconds": 8.0
+      },
+      {
+        "start_utc": "2026-11-17T02:30:00+00:00",
+        "valid_quotes": 6210,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-17T05:30:00+00:00",
+        "valid_quotes": 9358,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-18T01:00:00+00:00",
+        "valid_quotes": 8452,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-18T02:30:00+00:00",
+        "valid_quotes": 6214,
+        "maximum_event_gap_seconds": 3.500000256
+      },
+      {
+        "start_utc": "2026-11-18T05:30:00+00:00",
+        "valid_quotes": 10216,
+        "maximum_event_gap_seconds": 2.5
+      },
+      {
+        "start_utc": "2026-11-19T01:00:00+00:00",
+        "valid_quotes": 8613,
+        "maximum_event_gap_seconds": 2.0
+      },
+      {
+        "start_utc": "2026-11-19T02:30:00+00:00",
+        "valid_quotes": 6050,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-19T05:30:00+00:00",
+        "valid_quotes": 9683,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-20T01:00:00+00:00",
+        "valid_quotes": 8031,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-20T02:30:00+00:00",
+        "valid_quotes": 6134,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-20T05:30:00+00:00",
+        "valid_quotes": 8857,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-23T01:00:00+00:00",
+        "valid_quotes": 8207,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-23T02:30:00+00:00",
+        "valid_quotes": 5605,
+        "maximum_event_gap_seconds": 5.0
+      },
+      {
+        "start_utc": "2026-11-23T05:30:00+00:00",
+        "valid_quotes": 8150,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-24T01:00:00+00:00",
+        "valid_quotes": 8542,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-24T02:30:00+00:00",
+        "valid_quotes": 6570,
+        "maximum_event_gap_seconds": 5.500000256
+      },
+      {
+        "start_utc": "2026-11-24T05:30:00+00:00",
+        "valid_quotes": 10534,
+        "maximum_event_gap_seconds": 2.0
+      },
+      {
+        "start_utc": "2026-11-25T01:00:00+00:00",
+        "valid_quotes": 8477,
+        "maximum_event_gap_seconds": 3.0
+      },
+      {
+        "start_utc": "2026-11-25T02:30:00+00:00",
+        "valid_quotes": 6730,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-25T05:30:00+00:00",
+        "valid_quotes": 8851,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-26T01:00:00+00:00",
+        "valid_quotes": 8010,
+        "maximum_event_gap_seconds": 4.0
+      },
+      {
+        "start_utc": "2026-11-26T02:30:00+00:00",
+        "valid_quotes": 5838,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-26T05:30:00+00:00",
+        "valid_quotes": 8770,
+        "maximum_event_gap_seconds": 4.5
+      },
+      {
+        "start_utc": "2026-11-27T01:00:00+00:00",
+        "valid_quotes": 7724,
+        "maximum_event_gap_seconds": 6.0
+      },
+      {
+        "start_utc": "2026-11-27T02:30:00+00:00",
+        "valid_quotes": 5504,
+        "maximum_event_gap_seconds": 6.5
+      },
+      {
+        "start_utc": "2026-11-27T05:30:00+00:00",
+        "valid_quotes": 8595,
+        "maximum_event_gap_seconds": 9.0
+      },
+      {
+        "start_utc": "2026-11-30T01:00:00+00:00",
+        "valid_quotes": 7438,
+        "maximum_event_gap_seconds": 6.0
+      },
+      {
+        "start_utc": "2026-11-30T02:30:00+00:00",
+        "valid_quotes": 5537,
+        "maximum_event_gap_seconds": 7.0
+      },
+      {
+        "start_utc": "2026-11-30T05:30:00+00:00",
+        "valid_quotes": 8177,
+        "maximum_event_gap_seconds": 5.500000256
+      },
+      {
+        "start_utc": "2026-12-01T01:00:00+00:00",
+        "valid_quotes": 6961,
+        "maximum_event_gap_seconds": 5.5
+      },
+      {
+        "start_utc": "2026-12-01T02:30:00+00:00",
+        "valid_quotes": 5213,
+        "maximum_event_gap_seconds": 8.0
+      },
+      {
+        "start_utc": "2026-12-01T05:30:00+00:00",
+        "valid_quotes": 6648,
+        "maximum_event_gap_seconds": 8.5
+      }
+    ],
+    "invalid": {
+      "non_decimal_or_unavailable": 2206
+    },
+    "possible_forward_study": [],
+    "results": {
+      "first/follow/0": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1554
+        },
+        "skipped": {
+          "one_position_limit": 91,
+          "session_end": 28,
+          "initial_spread": 1
+        },
+        "closed": 137,
+        "exit_counts": {
+          "STOP": 69,
+          "TARGET": 17,
+          "TIME": 51
+        },
+        "all": {
+          "realized_cny": "-14312.04800",
+          "max_realized_trade_drawdown_cny": "14749.56800",
+          "wins": 51
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-8093.92000",
+            "max_realized_trade_drawdown_cny": "8788.84800",
+            "wins": 29
+          },
+          "SHORT": {
+            "realized_cny": "-6218.12800",
+            "max_realized_trade_drawdown_cny": "6414.57600",
+            "wins": 22
+          }
+        }
+      },
+      "first/follow/1": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1554
+        },
+        "skipped": {
+          "one_position_limit": 71,
+          "session_end": 28,
+          "initial_spread": 2
+        },
+        "closed": 156,
+        "exit_counts": {
+          "STOP": 105,
+          "TIME": 40,
+          "TARGET": 11
+        },
+        "all": {
+          "realized_cny": "-45095.76000",
+          "max_realized_trade_drawdown_cny": "45095.76000",
+          "wins": 27
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-24925.93600",
+            "max_realized_trade_drawdown_cny": "24925.93600",
+            "wins": 13
+          },
+          "SHORT": {
+            "realized_cny": "-20169.82400",
+            "max_realized_trade_drawdown_cny": "20169.82400",
+            "wins": 14
+          }
+        }
+      },
+      "first/fade/0": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1554
+        },
+        "skipped": {
+          "one_position_limit": 70,
+          "session_end": 28,
+          "initial_spread": 2
+        },
+        "closed": 157,
+        "exit_counts": {
+          "STOP": 98,
+          "TARGET": 20,
+          "TIME": 39
+        },
+        "all": {
+          "realized_cny": "-27070.28800",
+          "max_realized_trade_drawdown_cny": "27561.23200",
+          "wins": 36
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-12397.45600",
+            "max_realized_trade_drawdown_cny": "12975.56800",
+            "wins": 19
+          },
+          "SHORT": {
+            "realized_cny": "-14672.83200",
+            "max_realized_trade_drawdown_cny": "14869.18400",
+            "wins": 17
+          }
+        }
+      },
+      "first/fade/1": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1554
+        },
+        "skipped": {
+          "one_position_limit": 53,
+          "session_end": 28,
+          "initial_spread": 3
+        },
+        "closed": 173,
+        "exit_counts": {
+          "STOP": 132,
+          "TARGET": 14,
+          "TIME": 27
+        },
+        "all": {
+          "realized_cny": "-57099.20000",
+          "max_realized_trade_drawdown_cny": "57135.36000",
+          "wins": 24
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-24279.07200",
+            "max_realized_trade_drawdown_cny": "24777.16800",
+            "wins": 12
+          },
+          "SHORT": {
+            "realized_cny": "-32820.12800",
+            "max_realized_trade_drawdown_cny": "32820.12800",
+            "wins": 12
+          }
+        }
+      },
+      "later/follow/0": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1536
+        },
+        "skipped": {
+          "one_position_limit": 13,
+          "session_end": 3,
+          "unresolved_position": 1
+        },
+        "closed": 21,
+        "exit_counts": {
+          "STOP": 16,
+          "TIME": 4,
+          "TARGET": 1
+        },
+        "all": {
+          "realized_cny": "-5566.06400",
+          "max_realized_trade_drawdown_cny": "5566.06400",
+          "wins": 3
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-2486.04800",
+            "max_realized_trade_drawdown_cny": "3062.17600",
+            "wins": 1
+          },
+          "SHORT": {
+            "realized_cny": "-3080.01600",
+            "max_realized_trade_drawdown_cny": "3080.01600",
+            "wins": 2
+          }
+        }
+      },
+      "later/follow/1": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1536
+        },
+        "skipped": {
+          "one_position_limit": 10,
+          "session_end": 3,
+          "unresolved_position": 1
+        },
+        "closed": 24,
+        "exit_counts": {
+          "STOP": 20,
+          "TIME": 3,
+          "TARGET": 1
+        },
+        "all": {
+          "realized_cny": "-9115.50400",
+          "max_realized_trade_drawdown_cny": "9115.50400",
+          "wins": 2
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-2886.22400",
+            "max_realized_trade_drawdown_cny": "3382.33600",
+            "wins": 1
+          },
+          "SHORT": {
+            "realized_cny": "-6229.28000",
+            "max_realized_trade_drawdown_cny": "6229.28000",
+            "wins": 1
+          }
+        }
+      },
+      "later/fade/0": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1536
+        },
+        "skipped": {
+          "one_position_limit": 17,
+          "session_end": 3,
+          "unresolved_position": 1
+        },
+        "closed": 16,
+        "exit_counts": {
+          "STOP": 7,
+          "TIME": 8,
+          "TARGET": 1
+        },
+        "all": {
+          "realized_cny": "-1490.88000",
+          "max_realized_trade_drawdown_cny": "2419.20000",
+          "wins": 7
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-346.36800",
+            "max_realized_trade_drawdown_cny": "1178.46400",
+            "wins": 4
+          },
+          "SHORT": {
+            "realized_cny": "-1144.51200",
+            "max_realized_trade_drawdown_cny": "1240.73600",
+            "wins": 3
+          }
+        }
+      },
+      "later/fade/1": {
+        "minutes": {
+          "minute_boundaries": 1575,
+          "eligible_boundaries": 1536
+        },
+        "skipped": {
+          "one_position_limit": 10,
+          "session_end": 3,
+          "unresolved_position": 1
+        },
+        "closed": 23,
+        "exit_counts": {
+          "STOP": 17,
+          "TARGET": 1,
+          "TIME": 5
+        },
+        "all": {
+          "realized_cny": "-7850.97600",
+          "max_realized_trade_drawdown_cny": "7850.97600",
+          "wins": 3
+        },
+        "by_side": {
+          "LONG": {
+            "realized_cny": "-4438.04800",
+            "max_realized_trade_drawdown_cny": "4438.04800",
+            "wins": 1
+          },
+          "SHORT": {
+            "realized_cny": "-3412.92800",
+            "max_realized_trade_drawdown_cny": "3412.92800",
+            "wins": 2
+          }
+        }
+      }
+    }
+  },
+  "model_comparison": {
+    "calls": 11,
+    "completed_no_trade": 9,
+    "failed": 2,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "candidate_revision_deployed": false
+  },
+  "review_budget_production": {
+    "status": "DEPLOYED_CONTROL_RESTORED_PENDING_NATURAL_VERIFICATION",
+    "local_resume_at": "2026-12-01T18:29:31.277033+08:00",
+    "generation": 25,
+    "binding_version": 13,
+    "main_pid": 35051,
+    "current_review_budget_mode": "BOUNDED_170_WITH_SYNTHESIS_RESERVE",
+    "quote_window_boundary_mode": "FRESH_PREVIOUS_PAIR_ON_ROLLOVER",
+    "profiles_identical": true,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "same_frozen_input_provider_trials": 2,
+    "successful_trials": 2,
+    "checked_installation_contract_tests": 113,
+    "full_contract_regression_passed": 2301,
+    "existing_skips": 2,
+    "architecture_status": "IN_PROGRESS",
+    "execution_readiness": "NOT_CERTIFIED",
+    "natural_readback": {
+      "observed_at": "2026-12-01 10:29:53.676312+00:00",
+      "generation": 25,
+      "resume": "2026-12-01 18:29:31.271269+08:00",
+      "producer_state": "ACTIVE",
+      "terminal_runs_by_instrument": {},
+      "candidates": 0,
+      "owner_intents": 0,
+      "simulated_orders": 0,
+      "runs": [],
+      "read_only": true,
+      "rows_capped_at": 200
+    },
+    "independent_production_review": {
+      "file": "review-budget-independent-production.json",
+      "sha256": "24a6a0f2fa0587761d34a4489f6e4845831bf0c09ef07493d74a3b5f0a0ec6c0"
+    },
+    "source_revision_base": "ed076e5",
+    "coordinating_model_exact": "NOT_EXPOSED",
+    "coordinating_effort": "NOT_EXPOSED"
+  }
+}

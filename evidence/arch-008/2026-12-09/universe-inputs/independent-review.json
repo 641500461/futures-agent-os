@@ -1,0 +1,50 @@
+{
+  "status": "ACCEPT_LOCAL_RESEARCH_WATCH_ONLY",
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T06:31:32.308646+00:00",
+  "source_sha256": {
+    "src/futures_agent_os/adapters/research_market_monitor.py": "5e986000b3feda2157a64952443f705aecb59b27940aaac9048234ee37e13e60",
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": "b29dbb9f2d7928708e4b67a98baba673f222363ae97a5365af40565aa2bc6521",
+    "scripts/run_research_market_monitor.py": "5fbb3a7988ddaea5d19c352c6ddf740a7df4a599bbe700b675f007ccb497655a",
+    "tests/contract/test_research_market_monitor.py": "e8277cb80432bc03ed2e32d5803440122af850e82a78c5effad93a7d1a57a8f5",
+    "evidence/arch-008/2026-12-09/universe-inputs/research-only-grant.json": "b089995db9c6109a454404c6ee584feebe796fcd19675a196fdbf0ff7023c493",
+    "evidence/arch-008/2026-12-09/universe-inputs/source-use-evidence.json": "4097d8d8895e20c336eadf8940aad45e939f34de26e1f3651de05bffbd89c025",
+    "evidence/arch-008/2026-12-09/universe-inputs/provider-probe.json": "5eee4327950a2a282804db72b4bce4ebf8e2b613a0170945ad2b71aee4dfa97e",
+    ".runtime/arch008-ten-scope-20261209/watch-allocations.json": "d8999fe3e45c75e3e33ff8b1d6c57d127891ed891cd39287b7585f03ab3ba7dc",
+    ".runtime/arch008-ten-scope-20261209/com.qiu.futures-agent-os.research-market-monitor.plist": "c54de5e338827ee5b571f9e6ced9fff672ededf410b8bd1b90f0a33df6545fb4"
+  },
+  "validation": {
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_research_market_monitor.py tests/contract/test_maint003_ram_stream.py tests/contract/test_maint003_ram_snapshot.py",
+    "passed": 20,
+    "new_provider_calls": 0,
+    "runtime_mutations": 0,
+    "raw_retention": false
+  },
+  "public_sources_verified": [
+    "https://www.shinnytech.com/products/tqsdk",
+    "https://doc.shinnytech.com/tqsdk2/master/usage/mddatas.html"
+  ],
+  "confirmed": [
+    "Exactly8 pinned new exact contracts; LH/I existing simulation config and mandate are not modified.",
+    "Only local RESEARCH source grant, matching exact evidence SHA, expiry2027-01-01T00:00+08:00; no simulation or external-report/redistribution uses.",
+    "Source normalized in RAM only; derived journal and health exclude bid/ask/last/volume/OI/price limits and use bounded retention.",
+    "Research imbalance is unvalidated observation, explicitly DEFER without owner authority; no model/order/simulation/ledger path.",
+    "Process lock prevents competing state writers; RLock serializes quote/status/coarse10s heartbeat writes.",
+    "CLI exits quiet window before loading credentials or provider; pins current civil-day23:00 absolute cutoff.",
+    "Weekday gate excludes weekend even with RunAtLoad; launchd Mon–Fri09:00 start, successful quiet exit does not restart."
+  ],
+  "finding_resolved": "Added weekend gate because RunAtLoad could otherwise connect on weekend despite weekday calendar schedule.",
+  "scope_limitations": [
+    "This is local derived research watch, not8 additional Main/Strategy/review/owner execution scopes.",
+    "No Main mandate/risk/mode/bundle modification or simulation execution is accepted by this review.",
+    "Live process health, eight subscriptions and observed derived updates require post-start readback.",
+    "Watch window is weekday09:00–23:00; no exchange holiday/session closure certification is asserted.",
+    "ARCH-008 remains IN_PROGRESS; no strategy promotion/profitability claim."
+  ]
+}

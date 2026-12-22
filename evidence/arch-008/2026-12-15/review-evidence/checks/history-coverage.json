@@ -1,0 +1,591 @@
+{
+  "kind": "LOCAL_DESCRIPTIVE_ONLY_NO_ORDER_NO_PNL_BACKTEST",
+  "start": "2026-12-09 15:20:00+08:00",
+  "end_exclusive": "2026-12-15 15:00:00+08:00",
+  "window": "historical",
+  "planned_primary_comparison_seconds": 180,
+  "endpoint_seconds": 600,
+  "cases": 779,
+  "exclusions_and_eligible": {
+    "NO_STRATEGY": 142,
+    "SAME_DIRECTION": 159,
+    "INVALID_OR_ROLLOVER_WINDOW": 15,
+    "NO_SAME_DIRECTION": 401,
+    "CURRENT_BOOK_NOT_VERIFIED": 8,
+    "SPARSE_WINDOW": 54
+  },
+  "format_errors": 32,
+  "format_error_coverage": {
+    "SAME_DIRECTION": 27,
+    "INVALID_OR_ROLLOVER_WINDOW": 1,
+    "NO_SAME_DIRECTION": 1,
+    "SPARSE_WINDOW": 2,
+    "CURRENT_BOOK_NOT_VERIFIED": 1
+  },
+  "comparison": {
+    "all": {
+      "eligible": 159,
+      "by_delay": {
+        "0": {
+          "n": 130,
+          "positive": 54,
+          "stressed_positive": 43
+        },
+        "120": {
+          "n": 130,
+          "positive": 52,
+          "stressed_positive": 44
+        },
+        "180": {
+          "n": 130,
+          "positive": 53,
+          "stressed_positive": 40
+        },
+        "240": {
+          "n": 130,
+          "positive": 54,
+          "stressed_positive": 39
+        }
+      },
+      "common": {
+        "0": {
+          "n": 130,
+          "positive": 54,
+          "stressed_positive": 43
+        },
+        "120": {
+          "n": 130,
+          "positive": 52,
+          "stressed_positive": 44
+        },
+        "180": {
+          "n": 130,
+          "positive": 53,
+          "stressed_positive": 40
+        },
+        "240": {
+          "n": 130,
+          "positive": 54,
+          "stressed_positive": 39
+        }
+      }
+    },
+    "format_failed": {
+      "eligible": 27,
+      "by_delay": {
+        "0": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 10
+        },
+        "120": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 11
+        },
+        "180": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 11
+        },
+        "240": {
+          "n": 23,
+          "positive": 12,
+          "stressed_positive": 9
+        }
+      },
+      "common": {
+        "0": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 10
+        },
+        "120": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 11
+        },
+        "180": {
+          "n": 23,
+          "positive": 13,
+          "stressed_positive": 11
+        },
+        "240": {
+          "n": 23,
+          "positive": 12,
+          "stressed_positive": 9
+        }
+      }
+    },
+    "DCE.M2701": {
+      "eligible": 15,
+      "by_delay": {
+        "0": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 2
+        },
+        "180": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        },
+        "240": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        }
+      },
+      "common": {
+        "0": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 2
+        },
+        "180": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        },
+        "240": {
+          "n": 12,
+          "positive": 4,
+          "stressed_positive": 1
+        }
+      }
+    },
+    "NO_TRADE": {
+      "eligible": 118,
+      "by_delay": {
+        "0": {
+          "n": 94,
+          "positive": 33,
+          "stressed_positive": 26
+        },
+        "120": {
+          "n": 94,
+          "positive": 33,
+          "stressed_positive": 28
+        },
+        "180": {
+          "n": 94,
+          "positive": 34,
+          "stressed_positive": 25
+        },
+        "240": {
+          "n": 94,
+          "positive": 35,
+          "stressed_positive": 26
+        }
+      },
+      "common": {
+        "0": {
+          "n": 94,
+          "positive": 33,
+          "stressed_positive": 26
+        },
+        "120": {
+          "n": 94,
+          "positive": 33,
+          "stressed_positive": 28
+        },
+        "180": {
+          "n": 94,
+          "positive": 34,
+          "stressed_positive": 25
+        },
+        "240": {
+          "n": 94,
+          "positive": 35,
+          "stressed_positive": 26
+        }
+      }
+    },
+    "DCE.PP2701": {
+      "eligible": 24,
+      "by_delay": {
+        "0": {
+          "n": 19,
+          "positive": 14,
+          "stressed_positive": 11
+        },
+        "120": {
+          "n": 19,
+          "positive": 10,
+          "stressed_positive": 9
+        },
+        "180": {
+          "n": 19,
+          "positive": 12,
+          "stressed_positive": 10
+        },
+        "240": {
+          "n": 19,
+          "positive": 11,
+          "stressed_positive": 10
+        }
+      },
+      "common": {
+        "0": {
+          "n": 19,
+          "positive": 14,
+          "stressed_positive": 11
+        },
+        "120": {
+          "n": 19,
+          "positive": 10,
+          "stressed_positive": 9
+        },
+        "180": {
+          "n": 19,
+          "positive": 12,
+          "stressed_positive": 10
+        },
+        "240": {
+          "n": 19,
+          "positive": 11,
+          "stressed_positive": 10
+        }
+      }
+    },
+    "CZCE.CF701": {
+      "eligible": 16,
+      "by_delay": {
+        "0": {
+          "n": 14,
+          "positive": 3,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 14,
+          "positive": 3,
+          "stressed_positive": 2
+        },
+        "180": {
+          "n": 14,
+          "positive": 4,
+          "stressed_positive": 2
+        },
+        "240": {
+          "n": 14,
+          "positive": 4,
+          "stressed_positive": 1
+        }
+      },
+      "common": {
+        "0": {
+          "n": 14,
+          "positive": 3,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 14,
+          "positive": 3,
+          "stressed_positive": 2
+        },
+        "180": {
+          "n": 14,
+          "positive": 4,
+          "stressed_positive": 2
+        },
+        "240": {
+          "n": 14,
+          "positive": 4,
+          "stressed_positive": 1
+        }
+      }
+    },
+    "SHFE.FU2701": {
+      "eligible": 21,
+      "by_delay": {
+        "0": {
+          "n": 14,
+          "positive": 5,
+          "stressed_positive": 4
+        },
+        "120": {
+          "n": 14,
+          "positive": 6,
+          "stressed_positive": 4
+        },
+        "180": {
+          "n": 14,
+          "positive": 5,
+          "stressed_positive": 5
+        },
+        "240": {
+          "n": 14,
+          "positive": 6,
+          "stressed_positive": 5
+        }
+      },
+      "common": {
+        "0": {
+          "n": 14,
+          "positive": 5,
+          "stressed_positive": 4
+        },
+        "120": {
+          "n": 14,
+          "positive": 6,
+          "stressed_positive": 4
+        },
+        "180": {
+          "n": 14,
+          "positive": 5,
+          "stressed_positive": 5
+        },
+        "240": {
+          "n": 14,
+          "positive": 6,
+          "stressed_positive": 5
+        }
+      }
+    },
+    "DCE.Y2705": {
+      "eligible": 21,
+      "by_delay": {
+        "0": {
+          "n": 18,
+          "positive": 7,
+          "stressed_positive": 6
+        },
+        "120": {
+          "n": 18,
+          "positive": 9,
+          "stressed_positive": 8
+        },
+        "180": {
+          "n": 18,
+          "positive": 9,
+          "stressed_positive": 8
+        },
+        "240": {
+          "n": 18,
+          "positive": 8,
+          "stressed_positive": 6
+        }
+      },
+      "common": {
+        "0": {
+          "n": 18,
+          "positive": 7,
+          "stressed_positive": 6
+        },
+        "120": {
+          "n": 18,
+          "positive": 9,
+          "stressed_positive": 8
+        },
+        "180": {
+          "n": 18,
+          "positive": 9,
+          "stressed_positive": 8
+        },
+        "240": {
+          "n": 18,
+          "positive": 8,
+          "stressed_positive": 6
+        }
+      }
+    },
+    "SHFE.AU2702": {
+      "eligible": 27,
+      "by_delay": {
+        "0": {
+          "n": 22,
+          "positive": 9,
+          "stressed_positive": 9
+        },
+        "120": {
+          "n": 22,
+          "positive": 12,
+          "stressed_positive": 12
+        },
+        "180": {
+          "n": 22,
+          "positive": 9,
+          "stressed_positive": 9
+        },
+        "240": {
+          "n": 22,
+          "positive": 11,
+          "stressed_positive": 10
+        }
+      },
+      "common": {
+        "0": {
+          "n": 22,
+          "positive": 9,
+          "stressed_positive": 9
+        },
+        "120": {
+          "n": 22,
+          "positive": 12,
+          "stressed_positive": 12
+        },
+        "180": {
+          "n": 22,
+          "positive": 9,
+          "stressed_positive": 9
+        },
+        "240": {
+          "n": 22,
+          "positive": 11,
+          "stressed_positive": 10
+        }
+      }
+    },
+    "SHFE.CU2701": {
+      "eligible": 25,
+      "by_delay": {
+        "0": {
+          "n": 23,
+          "positive": 11,
+          "stressed_positive": 11
+        },
+        "120": {
+          "n": 23,
+          "positive": 8,
+          "stressed_positive": 7
+        },
+        "180": {
+          "n": 23,
+          "positive": 10,
+          "stressed_positive": 5
+        },
+        "240": {
+          "n": 23,
+          "positive": 10,
+          "stressed_positive": 6
+        }
+      },
+      "common": {
+        "0": {
+          "n": 23,
+          "positive": 11,
+          "stressed_positive": 11
+        },
+        "120": {
+          "n": 23,
+          "positive": 8,
+          "stressed_positive": 7
+        },
+        "180": {
+          "n": 23,
+          "positive": 10,
+          "stressed_positive": 5
+        },
+        "240": {
+          "n": 23,
+          "positive": 10,
+          "stressed_positive": 6
+        }
+      }
+    },
+    "DCE.C2701": {
+      "eligible": 10,
+      "by_delay": {
+        "0": {
+          "n": 8,
+          "positive": 1,
+          "stressed_positive": 0
+        },
+        "120": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        },
+        "180": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        },
+        "240": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        }
+      },
+      "common": {
+        "0": {
+          "n": 8,
+          "positive": 1,
+          "stressed_positive": 0
+        },
+        "120": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        },
+        "180": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        },
+        "240": {
+          "n": 8,
+          "positive": 0,
+          "stressed_positive": 0
+        }
+      }
+    },
+    "DEFER": {
+      "eligible": 5,
+      "by_delay": {
+        "0": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "180": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "240": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        }
+      },
+      "common": {
+        "0": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "120": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "180": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        },
+        "240": {
+          "n": 5,
+          "positive": 2,
+          "stressed_positive": 1
+        }
+      }
+    }
+  }
+}

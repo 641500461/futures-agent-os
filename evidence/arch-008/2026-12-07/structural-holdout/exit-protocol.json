@@ -1,0 +1,18 @@
+{
+  "method": "LH_FIXED_STRUCTURE_OUTCOME_DIAGNOSTIC_V1",
+  "registered_at": "2026-12-07T09:54:09+08:00",
+  "status": "TEMPORAL_HOLDOUT_EXPLORATORY",
+  "instrument": "DCE.LH2701",
+  "generation_rule": "structural-range-reversal/1 as frozen on Dec 1",
+  "arms": ["workflow_finished", "snapshot_plus_180_seconds"],
+  "decision_latency": "reject an already reached first trigger; check all invalidations from original snapshot through executable trigger; never extend structural five-minute expiry",
+  "entry": "first fully witnessed within-limit trigger at or after selected latency; take actual ask for long or bid for short, with the same one adverse tick per leg used by the original setup estimates",
+  "exit": "first executable stop or original target, or first eligible executable quote at ten minutes from entry or at continuous session close if earlier; stop precedes target and elapsed hold on the same event",
+  "session_close": "if the timed threshold is at the exclusive phase end, use the last valid displayed quote within five seconds before that end; unresolved if absent or covered path is incomplete",
+  "initial_loss": "recompute the original governed one-lot stressed stop estimate on entry before counting a path",
+  "missing_data": "mark unresolved for missing event sequence, off-grid or invalid top of book, or gaps greater than five seconds before the first terminal event; nil or one-sided quotes never provide a fill",
+  "fees": "original snapshot rule binding for open and close-today; original contract tick, multiplier and applicable fees",
+  "overlap": "each eligible branch has a separate historical path; paths may overlap and must never be reported as portfolio results",
+  "boundary": "source event time and displayed depth are research inputs; no estimate of actual queue fills, independent review or owner admission",
+  "tuning": "no parameter search and no strategy activation from this diagnostic"
+}

@@ -1,0 +1,63 @@
+{
+  "task": "ARCH-007",
+  "verdict": "ACCEPT_OWNER_RESEARCH_INCREMENT_READY_FOR_GUARDED_PAUSED_RESTART",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "source_hashes": {
+    "src/futures_agent_os/agent_orchestration/owner_research.py": "4c928b580b0e05bb28f159da5a37c90d421e8d20c34cba950342c128c38b38d2",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "8e45711f552cad138b746678557eb77c50b21152f7f6d520be9610d363c2aaa8",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "91b563590d7777de3dfa2d970dd78294cdf17e5b45f47a8360752bf533204f37",
+    "src/futures_agent_os/adapters/internal_deployment.py": "ef3f269dab0dcc8ac7fa590d5d3e9a1175fdd754bb0c0b0181adc4b8fe6d56c5",
+    "scripts/probe_arch007_owner_research.py": "ec26e60ae809e57fd47b636ed3f41f91d7de22defa999120efc47c098ff8717a",
+    "tests/integration/test_arch_007_owner_research_postgresql.py": "92e13a7700f2d233fba3392fbe04cd466b6af8a543fe6fca2d80592ac06014b5",
+    "tests/integration/test_arch_007_producer_postgresql.py": "4e0b130d02f7f73c61ddf8f304e370421fa3da3439d6024ca3e57843d809ce6f",
+    "docs/runbooks/ARCH007-OWNER-RESEARCH-PROJECTION.md": "7f226492c2214b7fb7196f51cd3783b9aa75f043a2fcbcff2d340785b8522854"
+  },
+  "all_35_current_frozen_hashes_match": true,
+  "tests": {
+    "final_after_declared_freeze": "50 passed in10.26s",
+    "composition": "owner research11 + independent owner research2 + producer12 + health12 + scope2 + scheduler7 + independent scheduler4",
+    "log": "owner-research-related-final.log",
+    "independent_probe_sha256": "4460ac7f75cd844d4886a2ce3a5dd4466c83dda0505e1e88473fab7cd21c0b72"
+  },
+  "closed_findings": [
+    {
+      "issue": "Real installed reader had no required portfolio_facts/risk_facts; positive path only synthetic owner facts",
+      "resolution": "Installed scheduler now supplies deterministic read-only OwnerResearchProjection; original positive fullplan integration injects only labelled synthetic market fields and consumes actual SQL portfolio/risk facts"
+    },
+    {
+      "issue": "Initial projection treated canonical valuation_basis as flat list",
+      "resolution": "Uses authoritative valuation_basis.lots, matching current lots/cash/quantity/basis/multiplier and exact fresh consumed marks; no positions equity=cash fallback"
+    },
+    {
+      "issue": "Initial partial-fill pending margin double counted full original reserve",
+      "resolution": "Exact canonical remaining-fraction formula; independent actual4lot accepted\u21921filled+3pending verifies it"
+    }
+  ],
+  "verified": [
+    "One READONLY REPEATABLE READ cutoff/MVCC snapshot for market/learning/account/positions/pending/risk; snapshot_at explicitly advances, original trigger time/ref/hash retained",
+    "Canonical source account cash conservation, fees/PnL/config/position versions/protection and nonfuture marks are explicit",
+    "Risk authority constitution ref/version/hash exact; active HELD only and CONSUMED not counted twice; no new budget allocated",
+    "Independent actual domain issue_mandate_basis/reserve_risk_budget creates valid HELD165\u2192available835; natural3secondexpiry yieldsheld0\u2192available1000, no fake reservation inserts or clock changes",
+    "Independent actual partial fill projects real equity/fees and remaining margin, no fake risk/order/fill/ledger substitutes",
+    "Missing/future/stale/inconsistent/scope-mismatched owner truth omits affected facts and DEFERs",
+    "APPROVE is explicitly computable research capacity with execution_authorityfalse; control/producer/JIT health separate; canonical owner rechecks all execution facts",
+    "Stop fence token not passed to model facts",
+    "Unprojected/historical comparison reader unchanged; no current account/PnL leaked into old replay",
+    "Independent production READONLY preview11checks matches actualcash999872.61775 andavailable999.87261775; not a production test, no workflow/model/owner submit"
+  ],
+  "actual_readonly_preview": "owner-research-actual-config-readonly-preview.json",
+  "safe_next_step": "Root guardedstop/start under g7ACTIVE producer with accountcontrol stillpaused, verify newprocess/config/economics/legacywork; then wait natural new run with portfolio/risk facts present and actual completed Main provider receipts. Preview/older3trace do not prove new reader is installed.",
+  "unclosed_source_findings": [],
+  "pending_field_evidence": [
+    "New actual deployedprocess snapshot contains owner facts at declared RR cutoff",
+    "Current Q4/service/authority/uniqueproducer and actualMain trace after deployment",
+    "Final operator resume and readback only after field ready review"
+  ],
+  "resume_permission": false,
+  "task_complete": false,
+  "reviewer_production_writes": false
+}

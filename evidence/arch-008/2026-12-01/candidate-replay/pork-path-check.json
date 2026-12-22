@@ -1,0 +1,1414 @@
+{
+  "instrument": "DCE.LH2701",
+  "cohort": [
+    "2026-11-30T11:27:56+08:00",
+    "2026-12-01T11:39:27.534824+08:00"
+  ],
+  "method": {
+    "entry": "first preserved two-sided quote with event timestamp at or after workflow completion",
+    "exit": "first preserved quote event at or after entry as_of plus fixed interval",
+    "max_wait_seconds": 90,
+    "horizons_minutes": [
+      5,
+      10,
+      15
+    ],
+    "same_continuous_phase": true,
+    "cost": "governed open and same-day close fees, cross bid/ask; stress is 1 extra adverse tick per leg",
+    "interpretation": "Ex-post signed price room for both directions on each input, not a signal, order or strategy expectancy. No stop/target, no intra-minute path. Overlapping windows are not independent; missing legs are excluded."
+  },
+  "summary": {
+    "all": {
+      "run_count": 23,
+      "by_horizon": {
+        "5": {
+          "observed": 18,
+          "positive": {
+            "long": 4,
+            "short": 7,
+            "long_stress": 0,
+            "short_stress": 4
+          }
+        },
+        "10": {
+          "observed": 16,
+          "positive": {
+            "long": 4,
+            "short": 10,
+            "long_stress": 3,
+            "short_stress": 7
+          }
+        },
+        "15": {
+          "observed": 15,
+          "positive": {
+            "long": 2,
+            "short": 10,
+            "long_stress": 2,
+            "short_stress": 8
+          }
+        }
+      }
+    },
+    "data_sufficient_no_trade_or_defer": {
+      "run_count": 17,
+      "by_horizon": {
+        "5": {
+          "observed": 13,
+          "positive": {
+            "long": 3,
+            "short": 5,
+            "long_stress": 0,
+            "short_stress": 3
+          }
+        },
+        "10": {
+          "observed": 12,
+          "positive": {
+            "long": 1,
+            "short": 9,
+            "long_stress": 1,
+            "short_stress": 6
+          }
+        },
+        "15": {
+          "observed": 11,
+          "positive": {
+            "long": 1,
+            "short": 7,
+            "long_stress": 1,
+            "short_stress": 6
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "run_id": "c9d7d75b-958d-54f0-83a5-55b84f9fd191",
+      "decision_at": "2026-11-30T13:30:36.376389+08:00",
+      "stage": "data_gate",
+      "verdict": "DEFER",
+      "paths": {}
+    },
+    {
+      "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+      "decision_at": "2026-11-30T13:41:45.380115+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T05:47:44.209494+00:00",
+          "long": {
+            "entry": "10055.0",
+            "exit": "10015.0",
+            "net": "-704.224000"
+          },
+          "short": {
+            "entry": "10050.0",
+            "exit": "10020.0",
+            "net": "415.776000"
+          },
+          "long_stress": {
+            "entry": "10060.0",
+            "exit": "10010.0",
+            "net": "-864.224000"
+          },
+          "short_stress": {
+            "entry": "10045.0",
+            "exit": "10025.0",
+            "net": "255.776000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-11-30T05:51:58.932322+00:00",
+          "long": {
+            "entry": "10055.0",
+            "exit": "10030.0",
+            "net": "-464.272000"
+          },
+          "short": {
+            "entry": "10050.0",
+            "exit": "10035.0",
+            "net": "175.728000"
+          },
+          "long_stress": {
+            "entry": "10060.0",
+            "exit": "10025.0",
+            "net": "-624.272000"
+          },
+          "short_stress": {
+            "entry": "10045.0",
+            "exit": "10040.0",
+            "net": "15.728000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T05:57:59.939825+00:00",
+          "long": {
+            "entry": "10055.0",
+            "exit": "9995.0",
+            "net": "-1024.160000"
+          },
+          "short": {
+            "entry": "10050.0",
+            "exit": "10000.0",
+            "net": "735.840000"
+          },
+          "long_stress": {
+            "entry": "10060.0",
+            "exit": "9990.0",
+            "net": "-1184.160000"
+          },
+          "short_stress": {
+            "entry": "10045.0",
+            "exit": "10005.0",
+            "net": "575.840000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T05:41:56.638634+00:00"
+    },
+    {
+      "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+      "decision_at": "2026-11-30T13:51:32.621072+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T05:57:59.939825+00:00",
+          "long": {
+            "entry": "10035.0",
+            "exit": "9995.0",
+            "net": "-704.096000"
+          },
+          "short": {
+            "entry": "10030.0",
+            "exit": "10000.0",
+            "net": "415.904000"
+          },
+          "long_stress": {
+            "entry": "10040.0",
+            "exit": "9990.0",
+            "net": "-864.096000"
+          },
+          "short_stress": {
+            "entry": "10025.0",
+            "exit": "10005.0",
+            "net": "255.904000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-11-30T06:02:47.973769+00:00",
+          "long": {
+            "entry": "10035.0",
+            "exit": "10015.0",
+            "net": "-384.160000"
+          },
+          "short": {
+            "entry": "10030.0",
+            "exit": "10020.0",
+            "net": "95.840000"
+          },
+          "long_stress": {
+            "entry": "10040.0",
+            "exit": "10010.0",
+            "net": "-544.160000"
+          },
+          "short_stress": {
+            "entry": "10025.0",
+            "exit": "10025.0",
+            "net": "-64.160000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T06:06:59.940989+00:00",
+          "long": {
+            "entry": "10035.0",
+            "exit": "10020.0",
+            "net": "-304.176000"
+          },
+          "short": {
+            "entry": "10030.0",
+            "exit": "10025.0",
+            "net": "15.824000"
+          },
+          "long_stress": {
+            "entry": "10040.0",
+            "exit": "10015.0",
+            "net": "-464.176000"
+          },
+          "short_stress": {
+            "entry": "10025.0",
+            "exit": "10030.0",
+            "net": "-144.176000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T05:51:58.932322+00:00"
+    },
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "decision_at": "2026-11-30T14:01:41.169103+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T06:06:59.940989+00:00",
+          "long": {
+            "entry": "10015.0",
+            "exit": "10020.0",
+            "net": "15.888000"
+          },
+          "short": {
+            "entry": "10010.0",
+            "exit": "10025.0",
+            "net": "-304.112000"
+          },
+          "long_stress": {
+            "entry": "10020.0",
+            "exit": "10015.0",
+            "net": "-144.112000"
+          },
+          "short_stress": {
+            "entry": "10005.0",
+            "exit": "10030.0",
+            "net": "-464.112000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-11-30T06:11:58.945189+00:00",
+          "long": {
+            "entry": "10015.0",
+            "exit": "10005.0",
+            "net": "-224.064000"
+          },
+          "short": {
+            "entry": "10010.0",
+            "exit": "10010.0",
+            "net": "-64.064000"
+          },
+          "long_stress": {
+            "entry": "10020.0",
+            "exit": "10000.0",
+            "net": "-384.064000"
+          },
+          "short_stress": {
+            "entry": "10005.0",
+            "exit": "10015.0",
+            "net": "-224.064000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T06:16:59.464257+00:00",
+          "long": {
+            "entry": "10015.0",
+            "exit": "10010.0",
+            "net": "-144.080000"
+          },
+          "short": {
+            "entry": "10010.0",
+            "exit": "10015.0",
+            "net": "-144.080000"
+          },
+          "long_stress": {
+            "entry": "10020.0",
+            "exit": "10005.0",
+            "net": "-304.080000"
+          },
+          "short_stress": {
+            "entry": "10005.0",
+            "exit": "10020.0",
+            "net": "-304.080000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T06:01:57.448018+00:00"
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "decision_at": "2026-11-30T14:10:33.125878+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T06:16:59.464257+00:00",
+          "long": {
+            "entry": "10020.0",
+            "exit": "10010.0",
+            "net": "-224.096000"
+          },
+          "short": {
+            "entry": "10015.0",
+            "exit": "10015.0",
+            "net": "-64.096000"
+          },
+          "long_stress": {
+            "entry": "10025.0",
+            "exit": "10005.0",
+            "net": "-384.096000"
+          },
+          "short_stress": {
+            "entry": "10010.0",
+            "exit": "10020.0",
+            "net": "-224.096000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-11-30T06:21:56.958698+00:00",
+          "long": {
+            "entry": "10020.0",
+            "exit": "10000.0",
+            "net": "-384.064000"
+          },
+          "short": {
+            "entry": "10015.0",
+            "exit": "10005.0",
+            "net": "95.936000"
+          },
+          "long_stress": {
+            "entry": "10025.0",
+            "exit": "9995.0",
+            "net": "-544.064000"
+          },
+          "short_stress": {
+            "entry": "10010.0",
+            "exit": "10010.0",
+            "net": "-64.064000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T06:27:27.549935+00:00",
+          "long": {
+            "entry": "10020.0",
+            "exit": "9965.0",
+            "net": "-943.952000"
+          },
+          "short": {
+            "entry": "10015.0",
+            "exit": "9970.0",
+            "net": "656.048000"
+          },
+          "long_stress": {
+            "entry": "10025.0",
+            "exit": "9960.0",
+            "net": "-1103.952000"
+          },
+          "short_stress": {
+            "entry": "10010.0",
+            "exit": "9975.0",
+            "net": "496.048000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T06:10:58.946469+00:00"
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "decision_at": "2026-11-30T14:20:37.010927+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {
+        "10": {
+          "exit_quote_at": "2026-11-30T06:30:57.570466+00:00",
+          "long": {
+            "entry": "10015.0",
+            "exit": "9965.0",
+            "net": "-863.936000"
+          },
+          "short": {
+            "entry": "10010.0",
+            "exit": "9970.0",
+            "net": "576.064000"
+          },
+          "long_stress": {
+            "entry": "10020.0",
+            "exit": "9960.0",
+            "net": "-1023.936000"
+          },
+          "short_stress": {
+            "entry": "10005.0",
+            "exit": "9975.0",
+            "net": "416.064000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T06:35:57.489889+00:00",
+          "long": {
+            "entry": "10015.0",
+            "exit": "9975.0",
+            "net": "-703.968000"
+          },
+          "short": {
+            "entry": "10010.0",
+            "exit": "9980.0",
+            "net": "416.032000"
+          },
+          "long_stress": {
+            "entry": "10020.0",
+            "exit": "9970.0",
+            "net": "-863.968000"
+          },
+          "short_stress": {
+            "entry": "10005.0",
+            "exit": "9985.0",
+            "net": "256.032000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T06:20:55.470875+00:00"
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "decision_at": "2026-11-30T14:31:44.366621+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T06:37:26.958966+00:00",
+          "long": {
+            "entry": "9980.0",
+            "exit": "9965.0",
+            "net": "-303.824000"
+          },
+          "short": {
+            "entry": "9975.0",
+            "exit": "9970.0",
+            "net": "16.176000"
+          },
+          "long_stress": {
+            "entry": "9985.0",
+            "exit": "9960.0",
+            "net": "-463.824000"
+          },
+          "short_stress": {
+            "entry": "9970.0",
+            "exit": "9975.0",
+            "net": "-143.824000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-11-30T06:42:29.446671+00:00",
+          "long": {
+            "entry": "9980.0",
+            "exit": "9940.0",
+            "net": "-703.744000"
+          },
+          "short": {
+            "entry": "9975.0",
+            "exit": "9945.0",
+            "net": "416.256000"
+          },
+          "long_stress": {
+            "entry": "9985.0",
+            "exit": "9935.0",
+            "net": "-863.744000"
+          },
+          "short_stress": {
+            "entry": "9970.0",
+            "exit": "9950.0",
+            "net": "256.256000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-11-30T06:47:58.905087+00:00",
+          "long": {
+            "entry": "9980.0",
+            "exit": "9945.0",
+            "net": "-623.760000"
+          },
+          "short": {
+            "entry": "9975.0",
+            "exit": "9950.0",
+            "net": "336.240000"
+          },
+          "long_stress": {
+            "entry": "9985.0",
+            "exit": "9940.0",
+            "net": "-783.760000"
+          },
+          "short_stress": {
+            "entry": "9970.0",
+            "exit": "9955.0",
+            "net": "176.240000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T06:31:59.451943+00:00"
+    },
+    {
+      "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+      "decision_at": "2026-11-30T14:42:15.162950+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-11-30T06:47:58.905087+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9945.0",
+            "net": "-63.648000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9950.0",
+            "net": "-223.648000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9940.0",
+            "net": "-223.648000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9955.0",
+            "net": "-383.648000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-11-30T06:42:29.446671+00:00"
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "decision_at": "2026-11-30T14:51:51.215903+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {}
+    },
+    {
+      "run_id": "4a8a13d8-55aa-5fe3-8044-ecd245aced3d",
+      "decision_at": "2026-12-01T09:09:16.513380+08:00",
+      "stage": "runtime_error_without_receipt",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:15:52.018183+00:00",
+          "long": {
+            "entry": "9950.0",
+            "exit": "9945.0",
+            "net": "-143.664000"
+          },
+          "short": {
+            "entry": "9945.0",
+            "exit": "9955.0",
+            "net": "-223.680000"
+          },
+          "long_stress": {
+            "entry": "9955.0",
+            "exit": "9940.0",
+            "net": "-303.664000"
+          },
+          "short_stress": {
+            "entry": "9940.0",
+            "exit": "9960.0",
+            "net": "-383.680000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T01:20:58.698834+00:00",
+          "long": {
+            "entry": "9950.0",
+            "exit": "9975.0",
+            "net": "336.240000"
+          },
+          "short": {
+            "entry": "9945.0",
+            "exit": "9980.0",
+            "net": "-623.760000"
+          },
+          "long_stress": {
+            "entry": "9955.0",
+            "exit": "9970.0",
+            "net": "176.240000"
+          },
+          "short_stress": {
+            "entry": "9940.0",
+            "exit": "9985.0",
+            "net": "-783.760000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T01:25:41.562553+00:00",
+          "long": {
+            "entry": "9950.0",
+            "exit": "9930.0",
+            "net": "-383.616000"
+          },
+          "short": {
+            "entry": "9945.0",
+            "exit": "9935.0",
+            "net": "96.384000"
+          },
+          "long_stress": {
+            "entry": "9955.0",
+            "exit": "9925.0",
+            "net": "-543.616000"
+          },
+          "short_stress": {
+            "entry": "9940.0",
+            "exit": "9940.0",
+            "net": "-63.616000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:10:13.061416+00:00"
+    },
+    {
+      "run_id": "32408da3-62a1-5137-8066-07fe3dd27195",
+      "decision_at": "2026-12-01T09:12:17.180568+08:00",
+      "stage": "model_failure",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:17:59.999122+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9945.0",
+            "net": "-63.648000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9950.0",
+            "net": "-223.648000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9940.0",
+            "net": "-223.648000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9955.0",
+            "net": "-383.648000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T01:22:59.071900+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9950.0",
+            "net": "16.336000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9955.0",
+            "net": "-303.664000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9945.0",
+            "net": "-143.664000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9960.0",
+            "net": "-463.664000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T01:28:55.071455+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9895.0",
+            "net": "-863.488000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9900.0",
+            "net": "576.512000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9890.0",
+            "net": "-1023.488000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9905.0",
+            "net": "416.512000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:12:57.094206+00:00"
+    },
+    {
+      "run_id": "bcf19928-0275-51d9-955f-17b0709d2f5e",
+      "decision_at": "2026-12-01T09:22:31.403039+08:00",
+      "stage": "model_failure",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:28:55.071455+00:00",
+          "long": {
+            "entry": "9955.0",
+            "exit": "9895.0",
+            "net": "-1023.520000"
+          },
+          "short": {
+            "entry": "9950.0",
+            "exit": "9900.0",
+            "net": "736.480000"
+          },
+          "long_stress": {
+            "entry": "9960.0",
+            "exit": "9890.0",
+            "net": "-1183.520000"
+          },
+          "short_stress": {
+            "entry": "9945.0",
+            "exit": "9905.0",
+            "net": "576.480000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T01:33:59.592388+00:00",
+          "long": {
+            "entry": "9955.0",
+            "exit": "9920.0",
+            "net": "-623.600000"
+          },
+          "short": {
+            "entry": "9950.0",
+            "exit": "9925.0",
+            "net": "336.400000"
+          },
+          "long_stress": {
+            "entry": "9960.0",
+            "exit": "9915.0",
+            "net": "-783.600000"
+          },
+          "short_stress": {
+            "entry": "9945.0",
+            "exit": "9930.0",
+            "net": "176.400000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T01:38:41.115030+00:00",
+          "long": {
+            "entry": "9955.0",
+            "exit": "9890.0",
+            "net": "-1103.504000"
+          },
+          "short": {
+            "entry": "9950.0",
+            "exit": "9895.0",
+            "net": "816.496000"
+          },
+          "long_stress": {
+            "entry": "9960.0",
+            "exit": "9885.0",
+            "net": "-1263.504000"
+          },
+          "short_stress": {
+            "entry": "9945.0",
+            "exit": "9900.0",
+            "net": "656.496000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:22:59.071900+00:00"
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "decision_at": "2026-12-01T09:31:46.707982+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:36:58.108146+00:00",
+          "long": {
+            "entry": "9915.0",
+            "exit": "9920.0",
+            "net": "16.528000"
+          },
+          "short": {
+            "entry": "9910.0",
+            "exit": "9925.0",
+            "net": "-303.472000"
+          },
+          "long_stress": {
+            "entry": "9920.0",
+            "exit": "9915.0",
+            "net": "-143.472000"
+          },
+          "short_stress": {
+            "entry": "9905.0",
+            "exit": "9930.0",
+            "net": "-463.472000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T01:42:57.037726+00:00",
+          "long": {
+            "entry": "9915.0",
+            "exit": "9900.0",
+            "net": "-303.408000"
+          },
+          "short": {
+            "entry": "9910.0",
+            "exit": "9905.0",
+            "net": "16.592000"
+          },
+          "long_stress": {
+            "entry": "9920.0",
+            "exit": "9895.0",
+            "net": "-463.408000"
+          },
+          "short_stress": {
+            "entry": "9905.0",
+            "exit": "9910.0",
+            "net": "-143.408000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T01:46:58.536701+00:00",
+          "long": {
+            "entry": "9915.0",
+            "exit": "9905.0",
+            "net": "-223.424000"
+          },
+          "short": {
+            "entry": "9910.0",
+            "exit": "9910.0",
+            "net": "-63.424000"
+          },
+          "long_stress": {
+            "entry": "9920.0",
+            "exit": "9900.0",
+            "net": "-383.424000"
+          },
+          "short_stress": {
+            "entry": "9905.0",
+            "exit": "9915.0",
+            "net": "-223.424000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:31:54.518336+00:00"
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "decision_at": "2026-12-01T09:40:37.475995+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:45:59.039965+00:00",
+          "long": {
+            "entry": "9900.0",
+            "exit": "9910.0",
+            "net": "96.608000"
+          },
+          "short": {
+            "entry": "9895.0",
+            "exit": "9915.0",
+            "net": "-383.392000"
+          },
+          "long_stress": {
+            "entry": "9905.0",
+            "exit": "9905.0",
+            "net": "-63.392000"
+          },
+          "short_stress": {
+            "entry": "9890.0",
+            "exit": "9920.0",
+            "net": "-543.392000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T01:51:57.553834+00:00",
+          "long": {
+            "entry": "9900.0",
+            "exit": "9900.0",
+            "net": "-63.360000"
+          },
+          "short": {
+            "entry": "9895.0",
+            "exit": "9905.0",
+            "net": "-223.360000"
+          },
+          "long_stress": {
+            "entry": "9905.0",
+            "exit": "9895.0",
+            "net": "-223.360000"
+          },
+          "short_stress": {
+            "entry": "9890.0",
+            "exit": "9910.0",
+            "net": "-383.360000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T01:56:50.559040+00:00",
+          "long": {
+            "entry": "9900.0",
+            "exit": "9895.0",
+            "net": "-143.344000"
+          },
+          "short": {
+            "entry": "9895.0",
+            "exit": "9900.0",
+            "net": "-143.344000"
+          },
+          "long_stress": {
+            "entry": "9905.0",
+            "exit": "9890.0",
+            "net": "-303.344000"
+          },
+          "short_stress": {
+            "entry": "9890.0",
+            "exit": "9905.0",
+            "net": "-303.344000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:40:58.523684+00:00"
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "decision_at": "2026-12-01T09:50:29.049335+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T01:55:58.168976+00:00",
+          "long": {
+            "entry": "9895.0",
+            "exit": "9895.0",
+            "net": "-63.328000"
+          },
+          "short": {
+            "entry": "9890.0",
+            "exit": "9900.0",
+            "net": "-223.328000"
+          },
+          "long_stress": {
+            "entry": "9900.0",
+            "exit": "9890.0",
+            "net": "-223.328000"
+          },
+          "short_stress": {
+            "entry": "9885.0",
+            "exit": "9905.0",
+            "net": "-383.328000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T02:00:59.560919+00:00",
+          "long": {
+            "entry": "9895.0",
+            "exit": "9930.0",
+            "net": "496.560000"
+          },
+          "short": {
+            "entry": "9890.0",
+            "exit": "9935.0",
+            "net": "-783.440000"
+          },
+          "long_stress": {
+            "entry": "9900.0",
+            "exit": "9925.0",
+            "net": "336.560000"
+          },
+          "short_stress": {
+            "entry": "9885.0",
+            "exit": "9940.0",
+            "net": "-943.440000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T02:05:57.507620+00:00",
+          "long": {
+            "entry": "9895.0",
+            "exit": "9935.0",
+            "net": "576.544000"
+          },
+          "short": {
+            "entry": "9890.0",
+            "exit": "9940.0",
+            "net": "-863.456000"
+          },
+          "long_stress": {
+            "entry": "9900.0",
+            "exit": "9930.0",
+            "net": "416.544000"
+          },
+          "short_stress": {
+            "entry": "9885.0",
+            "exit": "9945.0",
+            "net": "-1023.456000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T01:50:55.052060+00:00"
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "decision_at": "2026-12-01T10:00:31.355019+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T02:06:49.507142+00:00",
+          "long": {
+            "entry": "9935.0",
+            "exit": "9925.0",
+            "net": "-223.552000"
+          },
+          "short": {
+            "entry": "9930.0",
+            "exit": "9930.0",
+            "net": "-63.552000"
+          },
+          "long_stress": {
+            "entry": "9940.0",
+            "exit": "9920.0",
+            "net": "-383.552000"
+          },
+          "short_stress": {
+            "entry": "9925.0",
+            "exit": "9935.0",
+            "net": "-223.552000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T02:00:59.560919+00:00"
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "decision_at": "2026-12-01T10:10:35.048350+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {}
+    },
+    {
+      "run_id": "39205ee2-d3c0-5cb0-83e7-20bb10f3b07e",
+      "decision_at": "2026-12-01T10:30:35.310327+08:00",
+      "stage": "data_gate",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T02:35:53.505755+00:00",
+          "long": {
+            "entry": "9905.0",
+            "exit": "9915.0",
+            "net": "96.576000"
+          },
+          "short": {
+            "entry": "9900.0",
+            "exit": "9920.0",
+            "net": "-383.424000"
+          },
+          "long_stress": {
+            "entry": "9910.0",
+            "exit": "9910.0",
+            "net": "-63.424000"
+          },
+          "short_stress": {
+            "entry": "9895.0",
+            "exit": "9925.0",
+            "net": "-543.424000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T02:41:17.506625+00:00",
+          "long": {
+            "entry": "9905.0",
+            "exit": "9930.0",
+            "net": "336.528000"
+          },
+          "short": {
+            "entry": "9900.0",
+            "exit": "9935.0",
+            "net": "-623.472000"
+          },
+          "long_stress": {
+            "entry": "9910.0",
+            "exit": "9925.0",
+            "net": "176.528000"
+          },
+          "short_stress": {
+            "entry": "9895.0",
+            "exit": "9940.0",
+            "net": "-783.472000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T02:45:55.495490+00:00",
+          "long": {
+            "entry": "9905.0",
+            "exit": "9955.0",
+            "net": "736.448000"
+          },
+          "short": {
+            "entry": "9900.0",
+            "exit": "9960.0",
+            "net": "-1023.552000"
+          },
+          "long_stress": {
+            "entry": "9910.0",
+            "exit": "9950.0",
+            "net": "576.448000"
+          },
+          "short_stress": {
+            "entry": "9895.0",
+            "exit": "9965.0",
+            "net": "-1183.552000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T02:30:49.030074+00:00"
+    },
+    {
+      "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+      "decision_at": "2026-12-01T10:41:53.127799+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T02:47:48.001029+00:00",
+          "long": {
+            "entry": "9960.0",
+            "exit": "9955.0",
+            "net": "-143.728000"
+          },
+          "short": {
+            "entry": "9955.0",
+            "exit": "9960.0",
+            "net": "-143.728000"
+          },
+          "long_stress": {
+            "entry": "9965.0",
+            "exit": "9950.0",
+            "net": "-303.728000"
+          },
+          "short_stress": {
+            "entry": "9950.0",
+            "exit": "9965.0",
+            "net": "-303.728000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T02:52:50.452880+00:00",
+          "long": {
+            "entry": "9960.0",
+            "exit": "9935.0",
+            "net": "-463.664000"
+          },
+          "short": {
+            "entry": "9955.0",
+            "exit": "9940.0",
+            "net": "176.336000"
+          },
+          "long_stress": {
+            "entry": "9965.0",
+            "exit": "9930.0",
+            "net": "-623.664000"
+          },
+          "short_stress": {
+            "entry": "9950.0",
+            "exit": "9945.0",
+            "net": "16.336000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T02:57:57.948736+00:00",
+          "long": {
+            "entry": "9960.0",
+            "exit": "9925.0",
+            "net": "-623.632000"
+          },
+          "short": {
+            "entry": "9955.0",
+            "exit": "9930.0",
+            "net": "336.368000"
+          },
+          "long_stress": {
+            "entry": "9965.0",
+            "exit": "9920.0",
+            "net": "-783.632000"
+          },
+          "short_stress": {
+            "entry": "9950.0",
+            "exit": "9935.0",
+            "net": "176.368000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T02:42:28.000639+00:00"
+    },
+    {
+      "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+      "decision_at": "2026-12-01T10:51:41.728363+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T02:57:57.948736+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9925.0",
+            "net": "-383.584000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9930.0",
+            "net": "96.416000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9920.0",
+            "net": "-543.584000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9935.0",
+            "net": "-63.584000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T03:02:02.953250+00:00",
+          "long": {
+            "entry": "9945.0",
+            "exit": "9910.0",
+            "net": "-623.536000"
+          },
+          "short": {
+            "entry": "9940.0",
+            "exit": "9915.0",
+            "net": "336.464000"
+          },
+          "long_stress": {
+            "entry": "9950.0",
+            "exit": "9905.0",
+            "net": "-783.536000"
+          },
+          "short_stress": {
+            "entry": "9935.0",
+            "exit": "9920.0",
+            "net": "176.464000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T02:51:59.954366+00:00"
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "decision_at": "2026-12-01T11:00:34.026378+08:00",
+      "stage": "data_pass_no_trade",
+      "verdict": "NO_TRADE",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T03:05:53.445222+00:00",
+          "long": {
+            "entry": "9925.0",
+            "exit": "9885.0",
+            "net": "-703.392000"
+          },
+          "short": {
+            "entry": "9920.0",
+            "exit": "9890.0",
+            "net": "416.608000"
+          },
+          "long_stress": {
+            "entry": "9930.0",
+            "exit": "9880.0",
+            "net": "-863.392000"
+          },
+          "short_stress": {
+            "entry": "9915.0",
+            "exit": "9895.0",
+            "net": "256.608000"
+          }
+        },
+        "10": {
+          "exit_quote_at": "2026-12-01T03:11:59.935514+00:00",
+          "long": {
+            "entry": "9925.0",
+            "exit": "9870.0",
+            "net": "-943.344000"
+          },
+          "short": {
+            "entry": "9920.0",
+            "exit": "9875.0",
+            "net": "656.656000"
+          },
+          "long_stress": {
+            "entry": "9930.0",
+            "exit": "9865.0",
+            "net": "-1103.344000"
+          },
+          "short_stress": {
+            "entry": "9915.0",
+            "exit": "9880.0",
+            "net": "496.656000"
+          }
+        },
+        "15": {
+          "exit_quote_at": "2026-12-01T03:16:59.432345+00:00",
+          "long": {
+            "entry": "9925.0",
+            "exit": "9845.0",
+            "net": "-1343.264000"
+          },
+          "short": {
+            "entry": "9920.0",
+            "exit": "9855.0",
+            "net": "976.720000"
+          },
+          "long_stress": {
+            "entry": "9930.0",
+            "exit": "9840.0",
+            "net": "-1503.264000"
+          },
+          "short_stress": {
+            "entry": "9915.0",
+            "exit": "9860.0",
+            "net": "816.720000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T03:00:42.450354+00:00"
+    },
+    {
+      "run_id": "d50083b3-cb65-50d7-af55-207b1111f385",
+      "decision_at": "2026-12-01T11:10:51.869519+08:00",
+      "stage": "data_gate",
+      "verdict": "DEFER",
+      "paths": {
+        "5": {
+          "exit_quote_at": "2026-12-01T03:17:58.437868+00:00",
+          "long": {
+            "entry": "9875.0",
+            "exit": "9855.0",
+            "net": "-383.136000"
+          },
+          "short": {
+            "entry": "9870.0",
+            "exit": "9860.0",
+            "net": "96.864000"
+          },
+          "long_stress": {
+            "entry": "9880.0",
+            "exit": "9850.0",
+            "net": "-543.136000"
+          },
+          "short_stress": {
+            "entry": "9865.0",
+            "exit": "9865.0",
+            "net": "-63.136000"
+          }
+        }
+      },
+      "entry_quote_at": "2026-12-01T03:11:59.935514+00:00"
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "decision_at": "2026-12-01T11:21:52.733259+08:00",
+      "stage": "data_pass_defer",
+      "verdict": "DEFER",
+      "paths": {}
+    }
+  ]
+}

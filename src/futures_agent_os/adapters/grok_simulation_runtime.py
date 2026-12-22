@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 import sys
 import time
 from threading import Event
@@ -106,11 +107,44 @@ class SimulationRuntime:
         self.reconnect_delays = reconnect_delays
         self.simulation = PersistentSimulation()
         self.operator = operator
+        self._source_started_at: datetime | None = None
+        self._consumed_source_snapshots: dict[str, MarketSnapshot] = {}
         self._live_snapshot: MarketSnapshot | None = None
         self._live_snapshots: dict[str, MarketSnapshot] = {}
 
+    def _revoke_consumed_source(self, symbol: str | None) -> None:
+        if symbol is None:
+            self._consumed_source_snapshots.clear()
+            return
+        family = _identity(symbol)[:2]
+        self._consumed_source_snapshots = {
+            alias: snapshot
+            for alias, snapshot in self._consumed_source_snapshots.items()
+            if _identity(snapshot.rule_resolution.rule.instrument.reference_id)[:2] != family
+        }
+
+    def source_replacement_context(self, symbol: str) -> dict[str, Any]:
+        """Current instance and committed consumed source facts, never a caller quote."""
+        failed = getattr(self.capture, "failed_symbols", ())
+        return {
+            "configured_symbols": tuple(getattr(self.capture, "configured", ())),
+            "started_at": self._source_started_at,
+            "snapshot": None if symbol in failed else self._consumed_source_snapshots.get(symbol),
+        }
+
     def current_snapshot(self) -> MarketSnapshot | None:
         return self._live_snapshot
+
+    def snapshot_for_instrument(self, instrument: str, as_of: RecordedAt) -> MarketSnapshot | None:
+        """Exact contract current Q4, independent of last interleaved symbol."""
+        candidates = tuple(self._live_snapshots.values())
+        exact = [
+            snapshot
+            for snapshot in candidates
+            if snapshot.rule_resolution.rule.instrument.reference_id == instrument
+            and snapshot.as_of.value <= as_of.value
+        ]
+        return max(exact, key=lambda snapshot: snapshot.as_of.value, default=None)
 
     def snapshot_for_id(self, snapshot_id: str) -> MarketSnapshot | None:
         return self._live_snapshots.get(snapshot_id)
@@ -129,6 +163,11 @@ class SimulationRuntime:
             self._live_snapshots = {
                 key: snapshot
                 for key, snapshot in self._live_snapshots.items()
+                if _identity(snapshot.rule_resolution.rule.instrument.reference_id)[:2] != family
+            }
+            self._consumed_source_snapshots = {
+                alias: snapshot
+                for alias, snapshot in self._consumed_source_snapshots.items()
                 if _identity(snapshot.rule_resolution.rule.instrument.reference_id)[:2] != family
             }
             if (
@@ -174,7 +213,8 @@ class SimulationRuntime:
                     if self.operator is not None:
                         self._process_operator_in_transaction(connection, self.clock())
                     recovered = self.recover(connection)
-                    self._start(connection, self._now())
+                    self._source_started_at = self._now().value
+                    self._start(connection, RecordedAt.from_datetime(self._source_started_at))
                     for symbol in dict.fromkeys(startup_outages):
                         self._open_outage(connection, self._now(), "CAPTURE_UNAVAILABLE", symbol)
                 failures = 0
@@ -192,8 +232,10 @@ class SimulationRuntime:
                         failed_symbols = getattr(self.capture, "failed_symbols", ())
                         if failed_symbols:
                             for symbol in failed_symbols:
+                                self._revoke_consumed_source(symbol)
                                 self._mark_outage("CAPTURE_UNAVAILABLE", symbol)
                         else:
+                            self._revoke_consumed_source(None)
                             self._mark_outage("CAPTURE_UNAVAILABLE")
                         self._process_operator()
                         failures += 1
@@ -202,10 +244,12 @@ class SimulationRuntime:
                     if stopper.is_set():
                         break
                     for symbol in getattr(self.capture, "failed_symbols", ()):
+                        self._revoke_consumed_source(symbol)
                         self._live_snapshot = None
                         self._live_snapshots.clear()
                         self._mark_outage("CAPTURE_UNAVAILABLE", symbol)
                     if not snapshots:
+                        self._revoke_consumed_source(None)
                         self._live_snapshot = None
                         self._live_snapshots.clear()
                         self._mark_outage("NO_QUALIFIED_SNAPSHOT")
@@ -215,6 +259,7 @@ class SimulationRuntime:
                         continue
                     failures = 0
                     for snapshot in snapshots:
+                        committed_source: str | None = None
                         if stopper.is_set():
                             break
                         try:
@@ -226,6 +271,7 @@ class SimulationRuntime:
                                     snapshot.snapshot_id.value
                                 )
                             else:
+                                self._revoke_consumed_source(None)
                                 self._live_snapshot = None
                                 self._live_snapshots.clear()
                                 snapshot_symbol = None
@@ -273,6 +319,7 @@ class SimulationRuntime:
                                     snapshot.snapshot_id.value
                                 )
                                 self._recovered_quote(connection, snapshot, now, snapshot_symbol)
+                                committed_source = snapshot_symbol
                             elif (
                                 previously_consumed
                                 and market_status == "CONSUMED"
@@ -300,6 +347,15 @@ class SimulationRuntime:
                             self._heartbeat(connection, now)
                             if self.operator is not None and self._live_snapshot is snapshot:
                                 self._process_operator_in_transaction(connection, now.value)
+                        # Publish alias provenance only after the owner transaction
+                        # has committed. SQL verification also rejects old epochs.
+                        if committed_source is not None:
+                            self._consumed_source_snapshots = {
+                                symbol: value
+                                for symbol, value in self._consumed_source_snapshots.items()
+                                if (now.value - value.as_of.value).total_seconds() <= 30
+                            }
+                            self._consumed_source_snapshots[committed_source] = snapshot
                     if stopper.is_set():
                         break
                     self._process_operator()
@@ -333,6 +389,7 @@ class SimulationRuntime:
 
     def _forget_snapshot_family(self, snapshot: MarketSnapshot) -> None:
         instrument = snapshot.rule_resolution.rule.instrument.reference_id
+        self._revoke_consumed_source(instrument)
         family = _identity(instrument)[:2]
         if (
             self._live_snapshot is not None
@@ -479,6 +536,39 @@ class _RetainedApi:
         pass
 
 
+def _validate_dynamic_policy_roll(
+    previous: DynamicRuleRelease, updated: DynamicRuleRelease, *, contract: str | None = None
+) -> None:
+    """A policy renewal must retain every earlier immutable policy authority."""
+    old = {
+        policy.content_sha256: policy
+        for policy in (previous.policy, *previous.historical_policies, *previous.future_policies)
+    }
+    new = {
+        policy.content_sha256: policy
+        for policy in (updated.policy, *updated.historical_policies, *updated.future_policies)
+    }
+    if any(new.get(digest) != policy for digest, policy in old.items()):
+        raise ValueError("dynamic daily-limit policy rewrote or dropped reviewed history")
+    if updated.policy != previous.policy and (
+        previous.policy not in updated.historical_policies
+        or updated.policy.effective.effective_from.value <= previous.policy.protection_until.value
+    ):
+        raise ValueError("dynamic daily-limit policy renewal overlaps current authority")
+    previous_grants = {
+        grant.content_sha256: grant
+        for grant in previous.simulation_open_grants
+        if contract is None or grant.instrument == contract
+    }
+    updated_grants = {
+        grant.content_sha256: grant
+        for grant in updated.simulation_open_grants
+        if contract is None or grant.instrument == contract
+    }
+    if any(updated_grants.get(digest) != grant for digest, grant in previous_grants.items()):
+        raise ValueError("local simulation OPEN grant rewrote or dropped reviewed history")
+
+
 class TqCaptureSource:
     """Retained read-only TqSdk session plus exact Q4/PIT snapshot gates."""
 
@@ -563,8 +653,7 @@ class TqCaptureSource:
                 dynamic_previous = {rule.content_sha256 for rule in self.rule_registry.rules}
                 if not dynamic_previous.issubset({rule.content_sha256 for rule in updated.rules}):
                     raise ValueError("dynamic economic release rewrote reviewed history")
-                if updated.policy.content_sha256 != self.rule_registry.policy.content_sha256:
-                    raise ValueError("dynamic daily-limit source policy changed during service operation")
+                _validate_dynamic_policy_roll(self.rule_registry, updated)
             else:
                 raise ValueError("contract rule regime changed without a service restart")
             self.rule_registry = updated
@@ -598,7 +687,9 @@ class TqCaptureSource:
                     now = RecordedAt.from_datetime(self.clock())
                     updated = self.symbol_rule_loader(symbol, now)
                     prior_rules = self._symbol_rules.get(symbol, self._startup_rules)
-                    self._validate_symbol_rules(symbol, prior_rules, updated)
+                    self._validate_symbol_rules(
+                        symbol, prior_rules, updated, initial_projection=symbol not in self._symbol_rules
+                    )
                     self._capture_calendar = (
                         self.symbol_calendar_provider(symbol, now)
                         if self.symbol_calendar_provider is not None
@@ -606,9 +697,16 @@ class TqCaptureSource:
                     )
                     self._symbol_rules[symbol] = updated
                     self.rule_registry = updated
-                except ValueError, TypeError, OSError, KeyError:
+                except (ValueError, TypeError, OSError, KeyError) as error:
                     # A failed authority refresh cannot silently re-enter a
                     # later cycle without a fresh startup validation.
+                    detail = str(error).replace(self.account, "[redacted]")
+                    if self.password:
+                        detail = detail.replace(self.password, "[redacted]")
+                    print(
+                        f"grok-simulation: {symbol} authority refresh failed ({type(error).__name__}: {detail[:200]})",
+                        file=sys.stderr,
+                    )
                     self.blocked_symbols = self.blocked_symbols | frozenset((symbol,))
                     failed.append(symbol)
                     if self.symbol_failure_handler is not None:
@@ -642,8 +740,15 @@ class TqCaptureSource:
                     self.snapshot_symbols[snapshot.snapshot_id.value] = symbol
             except OperatorPollError:
                 raise
-            except Exception:
+            except Exception as error:
                 failed.append(symbol)
+                detail = str(error).replace(self.account, "[redacted]")
+                if self.password:
+                    detail = detail.replace(self.password, "[redacted]")
+                print(
+                    f"grok-simulation: {symbol} capture failed ({type(error).__name__}: {detail[:200]})",
+                    file=sys.stderr,
+                )
                 self.close()
                 if self.symbol_failure_handler is not None:
                     self.symbol_failure_handler(symbol)
@@ -660,6 +765,8 @@ class TqCaptureSource:
         symbol: str,
         previous: ContractRuleRegistry | DynamicRuleRelease,
         updated: ContractRuleRegistry | DynamicRuleRelease,
+        *,
+        initial_projection: bool = False,
     ) -> None:
         contract = self.symbol_contracts.get(symbol)
         if contract is None or type(previous) is not type(updated):
@@ -670,8 +777,19 @@ class TqCaptureSource:
             dynamic_old_rules = tuple(rule for rule in previous.rules if rule.instrument.reference_id == contract)
             if not dynamic_old_rules:
                 raise ValueError("initial exact-contract rule unavailable")
-            if previous.policy.content_sha256 != updated.policy.content_sha256:
-                raise ValueError("dynamic daily-limit source policy changed during service operation")
+            _validate_dynamic_policy_roll(previous, updated, contract=contract)
+            if (
+                initial_projection
+                and updated.release_version == previous.release_version
+                and (
+                    updated.policy != previous.policy
+                    or updated.historical_policies != previous.historical_policies
+                    or updated.future_policies != previous.future_policies
+                    or tuple(grant for grant in updated.simulation_open_grants if grant.instrument == contract)
+                    != tuple(grant for grant in previous.simulation_open_grants if grant.instrument == contract)
+                )
+            ):
+                raise ValueError("contract rule release rewrote reviewed history")
             old = {rule.content_sha256 for rule in dynamic_old_rules}
             new = {rule.content_sha256 for rule in updated.rules}
         elif isinstance(previous, ContractRuleRegistry) and isinstance(updated, ContractRuleRegistry):
@@ -682,7 +800,13 @@ class TqCaptureSource:
             new = {contract_rule_content_sha256(rule) for rule in updated.rules}
         else:
             raise ValueError("contract rule regime changed without a service restart")
-        if not old.issubset(new) or (updated.release_version == previous.release_version and old != new):
+        if not old.issubset(new) or (
+            updated.release_version == previous.release_version
+            and (
+                old != new
+                or (not initial_projection and updated.expected_content_sha256 != previous.expected_content_sha256)
+            )
+        ):
             raise ValueError("contract rule release rewrote reviewed history")
 
     def _require_current_grant(self, symbol: str) -> None:
@@ -754,6 +878,7 @@ class TqCaptureSource:
         if isinstance(self.rule_registry, DynamicRuleRelease):
             release = self.rule_registry
             economic = release.rule_for(reference.target, date.trading_date, as_of)
+            policy = release.policy_for(date.trading_date, as_of)
             if fact.lower_limit is None or fact.upper_limit is None or fact.price_tick is None:
                 raise ValueError("same-batch exact quote is missing daily limits")
             if fact.price_tick != economic.tick_size.amount:
@@ -776,7 +901,7 @@ class TqCaptureSource:
                 acquired_at=as_of,
                 source_quote_sha256=canonical_sha256(fact.to_dict()),
                 source_ref=fact.source_ref,
-                policy_sha256=release.policy.content_sha256,
+                policy_sha256=policy.content_sha256,
                 economic_sha256=economic.content_sha256,
             )
             if accepted is not None:
@@ -792,7 +917,25 @@ class TqCaptureSource:
             else:
                 accepted = candidate
             self._cycle_daily_facts[key] = accepted
-            context = DynamicPriceLimitContext(release.policy, economic, accepted)
+            context = DynamicPriceLimitContext(
+                policy,
+                economic,
+                accepted,
+                future_economic_rules=tuple(
+                    rule for rule in release.rules if rule.instrument == economic.instrument and rule is not economic
+                ),
+                future_policies=tuple(
+                    item for item in (release.policy, *release.future_policies) if item is not policy
+                ),
+                simulation_open_grant=(
+                    release.open_grant_for(reference.target, as_of)
+                    if not economic.offset_rules.open_allowed
+                    and date.trading_date.value < economic.delivery_restrictions.new_open_forbidden_from.value
+                    and date.trading_date.value < economic.delivery_restrictions.close_only_from.value
+                    and date.trading_date.value <= economic.last_trading_date.value
+                    else None
+                ),
+            )
             return DatedRuleSelection(context.derived_rule(), context)
         if not isinstance(self.rule_registry, ContractRuleRegistry):
             raise ValueError("static rule registry unavailable")

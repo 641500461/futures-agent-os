@@ -1,0 +1,55 @@
+{
+  "schema_version": "arch008-independent-provider-availability-classification/1",
+  "reviewed_at": "2026-11-06T04:33:45.994838+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "scope": "NOV6_PREINSTALL_NATURAL_MAIN_REGIME_SYNTHESIS_TRACE_SUMMARY_ONLY",
+  "private_sources": [
+    ".runtime/arch008-research-inputs/root-today-provider-readonly-summary-20261106.json",
+    ".runtime/arch008-research-inputs/root-today-provider-deferred-summary-20261106.json"
+  ],
+  "classification": "RESIDUAL_INTERMITTENT_PROVIDER_OR_BOUNDED_DEADLINE_UNAVAILABILITY_RECOVERED_LATER_NOT_GLOBAL_OUTAGE_OR_PROVEN_ROOT_CAUSE",
+  "facts": {
+    "producer_claim_runs": 60,
+    "completed_role_traces": 174,
+    "completed_by_role": {
+      "main_select": 59,
+      "market_regime": 58,
+      "main_synthesize": 57
+    },
+    "deferred_role_traces": 3,
+    "affected_workflows": 2,
+    "failure_code": "TransportClosedError",
+    "retained_completed_provider_receipt_for_failures": false,
+    "elapsed_observations": [
+      {
+        "role": "main_select",
+        "seconds": 60.165977
+      },
+      {
+        "role": "main_synthesize",
+        "seconds": 8.050271
+      },
+      {
+        "role": "market_regime",
+        "seconds": 60.11655
+      }
+    ],
+    "stored_timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+    "latest_natural_run_all_three_completed": "2026-11-06 11:21:04.543693+08:00"
+  },
+  "interpretation": [
+    "The two ~60-second roles and later ~8-second synthesis are consistent with role watchdog and remaining graph deadline; this is elapsed-time/control-flow inference, not a recovered provider error.",
+    "Later genuine COMPLETED receipts establish observed recovery; these summaries do not prove uninterrupted availability, a global outage, or an exact network/provider root cause.",
+    "No new PROFILE_CHANGED/qualification-drift failure is recorded in this supplied summary; do not invent drift from TransportClosedError.",
+    "Keep all failures in history. Original five technical repairs do not imply zero subsequent transient errors.",
+    "Safe DEFER remains correct; no budget relaxation, profile switch, forced retries or code change is justified by these facts alone.",
+    "New installed-version fresh natural Main/Q4 readiness still requires separate observation."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

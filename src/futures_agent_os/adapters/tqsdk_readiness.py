@@ -63,17 +63,20 @@ class TqVarietyReadiness:
 
 @dataclass(frozen=True, slots=True)
 class TqThreeVarietyReadiness:
-    """Aggregate readiness for the RB/I/MA diagnostic universe."""
+    """Aggregate readiness for an explicitly selected diagnostic universe."""
 
     varieties: tuple[TqVarietyReadiness, ...]
     missing_varieties: tuple[str, ...]
     duplicate_varieties: tuple[str, ...]
     registry_id: str
     registry_content_sha256: str
+    required_varieties: tuple[str, ...]
 
     @property
     def identity_ready(self) -> bool:
-        return not self.missing_varieties and all(item.identity_ready for item in self.varieties)
+        return not (self.missing_varieties or self.duplicate_varieties) and all(
+            item.identity_ready for item in self.varieties
+        )
 
     @property
     def source_use_grant_present(self) -> bool:
@@ -109,7 +112,7 @@ class TqThreeVarietyReadiness:
             blockers.extend(f"{item.variety}:{blocker}" for blocker in item.blockers)
         return {
             "status": "READINESS_READY" if self.ready else "READINESS_FAIL_CLOSED",
-            "required_varieties": list(REQUIRED_VARIETIES),
+            "required_varieties": list(self.required_varieties),
             "identity_ready": self.identity_ready,
             "source_use_grant_present": self.source_use_grant_present,
             "rules_eligible": self.rules_eligible,
@@ -238,12 +241,14 @@ def apply_tq_reference_releases(
         report.duplicate_varieties,
         report.registry_id,
         report.registry_content_sha256,
+        report.required_varieties,
     )
 
 
-def build_tq_three_variety_readiness(
+def build_tq_readiness(
     candidates: tuple[TqContractMetadataCandidate, ...],
     *,
+    required_varieties: tuple[str, ...],
     registry_id: str,
     registry_content_sha256: str,
     grants: tuple[TqSourceUseGrant, ...] = (),
@@ -259,13 +264,22 @@ def build_tq_three_variety_readiness(
         raise ValueError("readiness requires a registry id")
     if not isinstance(registry_content_sha256, str) or len(registry_content_sha256) != 64:
         raise ValueError("readiness requires a registry content hash")
+    if not required_varieties or len(set(required_varieties)) != len(required_varieties):
+        raise ValueError("readiness requires unique explicit varieties")
     reports = tuple(assess_tq_variety_readiness(item, grants=grants, as_of=as_of) for item in candidates)
     by_variety: dict[str, list[TqVarietyReadiness]] = {}
     for report in reports:
         by_variety.setdefault(report.variety, []).append(report)
-    missing = tuple(variety for variety in REQUIRED_VARIETIES if variety not in by_variety)
+    missing = tuple(variety for variety in required_varieties if variety not in by_variety)
     duplicates = tuple(sorted(variety for variety, items in by_variety.items() if len(items) > 1))
-    return TqThreeVarietyReadiness(reports, missing, duplicates, registry_id, registry_content_sha256)
+    return TqThreeVarietyReadiness(
+        reports, missing, duplicates, registry_id, registry_content_sha256, required_varieties
+    )
+
+
+def build_tq_three_variety_readiness(candidates, **kwargs) -> TqThreeVarietyReadiness:
+    """Reproduce the original LOCAL-008 three-variety acceptance probe."""
+    return build_tq_readiness(candidates, required_varieties=REQUIRED_VARIETIES, **kwargs)
 
 
 def load_tq_source_use_grants(path: Path) -> tuple[TqSourceUseGrant, ...]:
@@ -345,6 +359,7 @@ __all__ = [
     "assess_tq_variety_readiness",
     "apply_tq_reference_release",
     "apply_tq_reference_releases",
+    "build_tq_readiness",
     "build_tq_three_variety_readiness",
     "load_tq_source_use_grants",
 ]

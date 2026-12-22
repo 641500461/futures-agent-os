@@ -1,0 +1,53 @@
+{
+  "status": "FROZEN_PAIRED_SINGLE_FACTOR_RETROSPECTIVE_DIAGNOSTIC",
+  "replay_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python evidence/arch-008/2026-12-08/strategy-audit/cost_gate_audit.py",
+  "tests_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -o addopts='' -q -p no:cacheprovider evidence/arch-008/2026-12-08/strategy-audit/cost_gate_test.py",
+  "tests_passed": 6,
+  "ruff": "All checks passed; formatting passed.",
+  "input_sha256": "9ea0ddc61c288be3d0b3f2368ec17e933550d30545224d76d08c86f4703d0685",
+  "source_metadata": [
+    {
+      "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+      "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+      "rows": 50599,
+      "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+      "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+      "invalid_rows": 3,
+      "id_discontinuities": 0
+    },
+    {
+      "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+      "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+      "rows": 5231,
+      "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+      "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+      "invalid_rows": 0,
+      "id_discontinuities": 0
+    }
+  ],
+  "original_source_sha256": {
+    "evidence/arch-008/2026-12-07/structural-holdout/audit.py": "bf68f2def41285ad220d64fac877b1d49b4d8249b332389ecc1814c21d10ce80",
+    "evidence/arch-008/2026-12-07/structural-holdout/path_audit.py": "ad4d8fe3ab397abb5fe558b7de6464dd30c83887f273cddb386baccb8fcba5df",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit_audit.py": "8d4471bcd6ade4cf8f152318eed02c73f1993294de59226f2a542ec596fcb7b9",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-protocol.json": "522b77e8773fbdf676ae3a9b0f90ea1b5bb6b4d4d7f968bdab951200b3cd4b68",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-sensitivity-protocol.json": "a34adbc0330dd1433b14d9ab486b3b9d991386a6634dbbdddccadc389c89f8c1",
+    "evidence/arch-008/2026-12-01/candidate-proposal-fix/shortlist.py": "a87201715364810d97a4e6e8ae7bb918fcb2b798e5822dfa82cbf3f3e3f29052",
+    "evidence/arch-008/2026-12-01/candidate-replay/economics.py": "d93815d89e49cf4332a20984a01fba11786a83602d0833efce4791d97b4cee0e"
+  },
+  "sha256": {
+    "threshold-protocol.json": "7ada5ff04bfbeede81d6e54e0fd2689aa733fae0451ce5382fd6bf4d9190e1bd",
+    "cost_gate_audit.py": "7a5137b7f1559da713c0a67952dc1db3a06c4c6ab172d13b460baf6b5a682aed",
+    "cost_gate_test.py": "b88b19761389afe50bf16131948687206309b1a20f2ba3bb0f82f05820c84187",
+    "threshold-result.json": "41a3b2764556aa451aaa2910cf01f3850259e239391cd1c3cf4f2a9e22f4ef25",
+    "threshold-summary.json": "e39e281140b3d2f68f210c00026d5c988252ac574376649ab97a21481ce95758"
+  },
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "provider_calls": 0,
+  "model_calls": 0,
+  "database_calls": 0,
+  "production_writes": 0,
+  "independent_review": "PENDING"
+}

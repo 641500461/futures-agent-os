@@ -1,0 +1,668 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "production_writes": false,
+  "provider_calls": 0,
+  "registries": {
+    "expert": {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch007-expert-profiles.json",
+      "activation": {
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "active_from": "2026-10-30T04:24:41.993619+00:00",
+        "active_until": "2026-10-31T04:24:41.993619+00:00",
+        "decision_scope": "prod-ag2612-simulation",
+        "mode": "SHADOW",
+        "profiles_sha256": "77319bb1c0f1989cd9a9866415018ac18f5519e0810367a30e0f24e5ffebd522"
+      },
+      "activation_expired": true,
+      "roles": {
+        "execution_advisor": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "main_select": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "main_synthesize": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "market_regime": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "portfolio": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "pre_trade_critic": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "research": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "risk_analyst": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "strategy": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        }
+      },
+      "profiles_sha256": "470ec3944691a893d10d1efbc32844afb53640420affcebb076fa2b4e2908380"
+    },
+    "full_phase": {
+      "path": "/Users/qiu/work/futures-agent-os/.runtime/arch007-full-phase-profiles.json",
+      "activation": {
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "active_from": "2026-10-30T04:24:53.477114+00:00",
+        "active_until": "2026-10-31T04:24:53.477114+00:00",
+        "decision_scope": "prod-ag2612-simulation",
+        "mode": "SIMULATION_PROPOSAL_ONLY",
+        "profiles_sha256": "a21183c09e1a01bebe484583d42e7e89a15df1a1f2181e4f6326fc837671a233",
+        "strategy_ref": "grok-bot-discretionary-v1"
+      },
+      "activation_expired": true,
+      "roles": {
+        "main_plan": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "portfolio": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "pre_trade_critic": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "risk": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        },
+        "strategy_plan": {
+          "qualification_status": "COMPLETED",
+          "identity_diff": {
+            "runner_version": {
+              "qualified": "codex-cli 0.165.0-alpha.1.2",
+              "current": "codex-cli 0.166.0-alpha.5.1"
+            }
+          },
+          "matches_current": false
+        }
+      },
+      "profiles_sha256": "a15cb5434ebf496cc1cc8e9f4a262fffe6b439b55055a592a44766f78b5485f6"
+    }
+  },
+  "read_only": "on",
+  "observed_at": "2026-11-02 22:00:46.640036+08:00",
+  "latest_runs": [
+    {
+      "run_id": "d6d910e6-f94b-556d-9dcf-b2bf6d115a08",
+      "trigger_origin": "MARKET",
+      "run_status": "DEFERRED",
+      "created_at": "2026-11-02 22:00:05.771927+08:00",
+      "traces": [
+        {
+          "task_key": "arch007:producer-claim",
+          "status": null,
+          "failure_code": null
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "OPPORTUNITY_SCAN",
+          "content": {
+            "usage": {
+              "new_provider_turns": 0,
+              "tokens_new_observed": 0,
+              "reused_provider_turns": 0,
+              "unknown_usage_receipts": [],
+              "tokens_including_checkpoint_receipts": 0
+            },
+            "traces": {},
+            "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:d6d910e6-f94b-556d-9dcf-b2bf6d115a08; order=None",
+            "bindings": {},
+            "decision": "DEFER",
+            "started_at": "2026-11-02T14:00:06.042193+00:00",
+            "finished_at": "2026-11-02T14:00:06.049693+00:00",
+            "failure_code": "ValueError",
+            "graph_budget": {
+              "max_tools": 0,
+              "main_turns": 2,
+              "max_tokens": 180000,
+              "max_model_calls": 9,
+              "max_wall_seconds": 120,
+              "specialist_wall_seconds": 65
+            },
+            "side_effects": [],
+            "producer_claim": {
+              "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+              "generation": 7,
+              "producer_id": "internal-main",
+              "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+              "decision_scope": "prod-ag2612-simulation"
+            },
+            "candidate_ready": false,
+            "catalog_version": "1.6",
+            "research_result": {
+              "usage": {
+                "new_provider_turns": 0,
+                "tokens_new_observed": 0,
+                "reused_provider_turns": 0,
+                "unknown_usage_receipts": [],
+                "tokens_including_checkpoint_receipts": 0
+              },
+              "traces": {},
+              "summary": "Required specialist evidence unavailable",
+              "bindings": {},
+              "decision": "DEFER",
+              "started_at": "2026-11-02T14:00:06.042193+00:00",
+              "finished_at": "2026-11-02T14:00:06.049693+00:00",
+              "failure_code": "ValueError",
+              "graph_budget": {
+                "max_tools": 0,
+                "main_turns": 2,
+                "max_tokens": 180000,
+                "max_model_calls": 9,
+                "max_wall_seconds": 120,
+                "specialist_wall_seconds": 65
+              },
+              "side_effects": [],
+              "candidate_ready": false,
+              "catalog_version": "1.6",
+              "snapshot_sha256": "7e1a8684bdd06647e38d38b1fbfee4cd8e19a730ab9312e5e3f560005a619819",
+              "contract_version": "arch-003.expert-shadow.v1",
+              "execution_authority": false,
+              "learning_limitations": [],
+              "learning_input_selection": {
+                "total": 0,
+                "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+                "selected": 0,
+                "limitations": [],
+                "omitted_count": 0
+              }
+            },
+            "snapshot_sha256": "7e1a8684bdd06647e38d38b1fbfee4cd8e19a730ab9312e5e3f560005a619819",
+            "contract_version": "arch-003.expert-shadow.v1",
+            "internal_runtime": {
+              "reason": "FULL_PLAN_PHASE_REQUIRED",
+              "outcome": "DEFER"
+            },
+            "execution_authority": false,
+            "learning_limitations": [],
+            "learning_input_selection": {
+              "total": 0,
+              "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+              "selected": 0,
+              "limitations": [],
+              "omitted_count": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "b19488d7-b7be-58b0-b36b-89037c61aeef",
+      "trigger_origin": "SCHEDULE",
+      "run_status": "DEFERRED",
+      "created_at": "2026-11-02 21:51:03.241303+08:00",
+      "traces": [
+        {
+          "task_key": "arch007:producer-claim",
+          "status": null,
+          "failure_code": null
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "OPPORTUNITY_SCAN",
+          "content": {
+            "usage": {
+              "new_provider_turns": 0,
+              "tokens_new_observed": 0,
+              "reused_provider_turns": 0,
+              "unknown_usage_receipts": [],
+              "tokens_including_checkpoint_receipts": 0
+            },
+            "traces": {},
+            "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:b19488d7-b7be-58b0-b36b-89037c61aeef; order=None",
+            "bindings": {},
+            "decision": "DEFER",
+            "started_at": "2026-11-02T13:51:03.469404+00:00",
+            "finished_at": "2026-11-02T13:51:03.478100+00:00",
+            "failure_code": "ValueError",
+            "graph_budget": {
+              "max_tools": 0,
+              "main_turns": 2,
+              "max_tokens": 180000,
+              "max_model_calls": 9,
+              "max_wall_seconds": 120,
+              "specialist_wall_seconds": 65
+            },
+            "side_effects": [],
+            "producer_claim": {
+              "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+              "generation": 7,
+              "producer_id": "internal-main",
+              "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+              "decision_scope": "prod-ag2612-simulation"
+            },
+            "candidate_ready": false,
+            "catalog_version": "1.6",
+            "research_result": {
+              "usage": {
+                "new_provider_turns": 0,
+                "tokens_new_observed": 0,
+                "reused_provider_turns": 0,
+                "unknown_usage_receipts": [],
+                "tokens_including_checkpoint_receipts": 0
+              },
+              "traces": {},
+              "summary": "Required specialist evidence unavailable",
+              "bindings": {},
+              "decision": "DEFER",
+              "started_at": "2026-11-02T13:51:03.469404+00:00",
+              "finished_at": "2026-11-02T13:51:03.478100+00:00",
+              "failure_code": "ValueError",
+              "graph_budget": {
+                "max_tools": 0,
+                "main_turns": 2,
+                "max_tokens": 180000,
+                "max_model_calls": 9,
+                "max_wall_seconds": 120,
+                "specialist_wall_seconds": 65
+              },
+              "side_effects": [],
+              "candidate_ready": false,
+              "catalog_version": "1.6",
+              "snapshot_sha256": "318f4162260587cd65068eeea0cdfc949862c29edbddf011dc84ffb857143359",
+              "contract_version": "arch-003.expert-shadow.v1",
+              "execution_authority": false,
+              "learning_limitations": [],
+              "learning_input_selection": {
+                "total": 0,
+                "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+                "selected": 0,
+                "limitations": [],
+                "omitted_count": 0
+              }
+            },
+            "snapshot_sha256": "318f4162260587cd65068eeea0cdfc949862c29edbddf011dc84ffb857143359",
+            "contract_version": "arch-003.expert-shadow.v1",
+            "internal_runtime": {
+              "reason": "FULL_PLAN_PHASE_REQUIRED",
+              "outcome": "DEFER"
+            },
+            "execution_authority": false,
+            "learning_limitations": [],
+            "learning_input_selection": {
+              "total": 0,
+              "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+              "selected": 0,
+              "limitations": [],
+              "omitted_count": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "52b62d89-2eaa-5e68-9334-bcc1053f5002",
+      "trigger_origin": "MARKET",
+      "run_status": "DEFERRED",
+      "created_at": "2026-11-02 21:50:06.072194+08:00",
+      "traces": [
+        {
+          "task_key": "arch007:producer-claim",
+          "status": null,
+          "failure_code": null
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "OPPORTUNITY_SCAN",
+          "content": {
+            "usage": {
+              "new_provider_turns": 0,
+              "tokens_new_observed": 0,
+              "reused_provider_turns": 0,
+              "unknown_usage_receipts": [],
+              "tokens_including_checkpoint_receipts": 0
+            },
+            "traces": {},
+            "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:52b62d89-2eaa-5e68-9334-bcc1053f5002; order=None",
+            "bindings": {},
+            "decision": "DEFER",
+            "started_at": "2026-11-02T13:50:06.441729+00:00",
+            "finished_at": "2026-11-02T13:50:06.455145+00:00",
+            "failure_code": "ValueError",
+            "graph_budget": {
+              "max_tools": 0,
+              "main_turns": 2,
+              "max_tokens": 180000,
+              "max_model_calls": 9,
+              "max_wall_seconds": 120,
+              "specialist_wall_seconds": 65
+            },
+            "side_effects": [],
+            "producer_claim": {
+              "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+              "generation": 7,
+              "producer_id": "internal-main",
+              "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+              "decision_scope": "prod-ag2612-simulation"
+            },
+            "candidate_ready": false,
+            "catalog_version": "1.6",
+            "research_result": {
+              "usage": {
+                "new_provider_turns": 0,
+                "tokens_new_observed": 0,
+                "reused_provider_turns": 0,
+                "unknown_usage_receipts": [],
+                "tokens_including_checkpoint_receipts": 0
+              },
+              "traces": {},
+              "summary": "Required specialist evidence unavailable",
+              "bindings": {},
+              "decision": "DEFER",
+              "started_at": "2026-11-02T13:50:06.441729+00:00",
+              "finished_at": "2026-11-02T13:50:06.455145+00:00",
+              "failure_code": "ValueError",
+              "graph_budget": {
+                "max_tools": 0,
+                "main_turns": 2,
+                "max_tokens": 180000,
+                "max_model_calls": 9,
+                "max_wall_seconds": 120,
+                "specialist_wall_seconds": 65
+              },
+              "side_effects": [],
+              "candidate_ready": false,
+              "catalog_version": "1.6",
+              "snapshot_sha256": "99af9c822f1d8ae5d40c0768f94255bdf4eb7c45a0e115b3805e46dd34b3e832",
+              "contract_version": "arch-003.expert-shadow.v1",
+              "execution_authority": false,
+              "learning_limitations": [],
+              "learning_input_selection": {
+                "total": 0,
+                "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+                "selected": 0,
+                "limitations": [],
+                "omitted_count": 0
+              }
+            },
+            "snapshot_sha256": "99af9c822f1d8ae5d40c0768f94255bdf4eb7c45a0e115b3805e46dd34b3e832",
+            "contract_version": "arch-003.expert-shadow.v1",
+            "internal_runtime": {
+              "reason": "FULL_PLAN_PHASE_REQUIRED",
+              "outcome": "DEFER"
+            },
+            "execution_authority": false,
+            "learning_limitations": [],
+            "learning_input_selection": {
+              "total": 0,
+              "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+              "selected": 0,
+              "limitations": [],
+              "omitted_count": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "4ffe3c3d-776b-5e62-ae57-ba3a1a976051",
+      "trigger_origin": "SCHEDULE",
+      "run_status": "DEFERRED",
+      "created_at": "2026-11-02 21:41:04.824687+08:00",
+      "traces": [
+        {
+          "task_key": "arch007:producer-claim",
+          "status": null,
+          "failure_code": null
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "OPPORTUNITY_SCAN",
+          "content": {
+            "usage": {
+              "new_provider_turns": 0,
+              "tokens_new_observed": 0,
+              "reused_provider_turns": 0,
+              "unknown_usage_receipts": [],
+              "tokens_including_checkpoint_receipts": 0
+            },
+            "traces": {},
+            "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:4ffe3c3d-776b-5e62-ae57-ba3a1a976051; order=None",
+            "bindings": {},
+            "decision": "DEFER",
+            "started_at": "2026-11-02T13:41:05.008871+00:00",
+            "finished_at": "2026-11-02T13:41:05.016942+00:00",
+            "failure_code": "ValueError",
+            "graph_budget": {
+              "max_tools": 0,
+              "main_turns": 2,
+              "max_tokens": 180000,
+              "max_model_calls": 9,
+              "max_wall_seconds": 120,
+              "specialist_wall_seconds": 65
+            },
+            "side_effects": [],
+            "producer_claim": {
+              "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+              "generation": 7,
+              "producer_id": "internal-main",
+              "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+              "decision_scope": "prod-ag2612-simulation"
+            },
+            "candidate_ready": false,
+            "catalog_version": "1.6",
+            "research_result": {
+              "usage": {
+                "new_provider_turns": 0,
+                "tokens_new_observed": 0,
+                "reused_provider_turns": 0,
+                "unknown_usage_receipts": [],
+                "tokens_including_checkpoint_receipts": 0
+              },
+              "traces": {},
+              "summary": "Required specialist evidence unavailable",
+              "bindings": {},
+              "decision": "DEFER",
+              "started_at": "2026-11-02T13:41:05.008871+00:00",
+              "finished_at": "2026-11-02T13:41:05.016942+00:00",
+              "failure_code": "ValueError",
+              "graph_budget": {
+                "max_tools": 0,
+                "main_turns": 2,
+                "max_tokens": 180000,
+                "max_model_calls": 9,
+                "max_wall_seconds": 120,
+                "specialist_wall_seconds": 65
+              },
+              "side_effects": [],
+              "candidate_ready": false,
+              "catalog_version": "1.6",
+              "snapshot_sha256": "ad0477d53cc44dd77a80c9ed62d07937b57a9f213b6b250261ebf071db006b07",
+              "contract_version": "arch-003.expert-shadow.v1",
+              "execution_authority": false,
+              "learning_limitations": [],
+              "learning_input_selection": {
+                "total": 0,
+                "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+                "selected": 0,
+                "limitations": [],
+                "omitted_count": 0
+              }
+            },
+            "snapshot_sha256": "ad0477d53cc44dd77a80c9ed62d07937b57a9f213b6b250261ebf071db006b07",
+            "contract_version": "arch-003.expert-shadow.v1",
+            "internal_runtime": {
+              "reason": "FULL_PLAN_PHASE_REQUIRED",
+              "outcome": "DEFER"
+            },
+            "execution_authority": false,
+            "learning_limitations": [],
+            "learning_input_selection": {
+              "total": 0,
+              "policy": "MOST_RECENT_100_BY_RECORDED_AT_AND_RESULT_REF",
+              "selected": 0,
+              "limitations": [],
+              "omitted_count": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "target_run_id": "775e07d1-80a7-5831-bb91-bfd65173c618",
+  "target_traces": [
+    {
+      "role": "arch007:producer-claim",
+      "status": null,
+      "failure_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "deadline_exceeded": null,
+      "timeout_classification": null,
+      "provider_receipt": null
+    },
+    {
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-10-30T06:30:02.773239+00:00",
+      "finished_at": "2026-10-30T06:30:14.224583+00:00",
+      "deadline_exceeded": null,
+      "timeout_classification": null,
+      "provider_receipt": null
+    },
+    {
+      "role": "market_regime",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-10-30T06:30:14.253216+00:00",
+      "finished_at": "2026-10-30T06:30:32.301474+00:00",
+      "deadline_exceeded": null,
+      "timeout_classification": null,
+      "provider_receipt": null
+    },
+    {
+      "role": "main_synthesize",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "started_at": "2026-10-30T06:30:32.340107+00:00",
+      "finished_at": "2026-10-30T06:30:37.658273+00:00",
+      "deadline_exceeded": false,
+      "timeout_classification": "PROVIDER_ERROR",
+      "provider_receipt": {
+        "model": "gpt-6.1-sol",
+        "usage": null,
+        "status": "failed",
+        "reroutes": [],
+        "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+        "latencyMs": 5287,
+        "timed_out": false,
+        "item_types": [
+          "userMessage"
+        ],
+        "cost_amount": null,
+        "final_texts": [],
+        "response_id": "01a18b80-bdda-7db1-bdb8-c38f189c75c3",
+        "dynamic_calls": [],
+        "cost_available": false,
+        "model_provider": "openai",
+        "server_requests": [],
+        "reasoning_effort": "low",
+        "provider_turn_started": true,
+        "provider_response_observed": true
+      }
+    }
+  ],
+  "conclusion": "Current identity mismatch requires legitimate current-runner qualification or exact previous identity restoration before activation. Historical synth provider failure has no error details; do not infer rate/capacity cause. Activation-only candidate is NOT_READY."
+}

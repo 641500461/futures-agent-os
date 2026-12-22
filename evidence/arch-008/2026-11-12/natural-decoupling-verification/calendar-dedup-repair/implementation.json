@@ -1,0 +1,55 @@
+{
+  "task": "ARCH-008",
+  "status": "CANDIDATE_TESTED_PENDING_INDEPENDENT_REVIEW_NOT_DEPLOYED",
+  "recorded_at": "2026-11-12T13:45:54.567291+00:00",
+  "implementation": {
+    "identity": "/root/lh_i_natural_observer",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "source": {
+    "path": "src/futures_agent_os/adapters/tqsdk_session_status.py",
+    "before_sha256": "e873686fc36a480f4fa74fdd2bbc968046f7f9745d62f7ee3401557111a8c1f2",
+    "after_sha256": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "backup": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/tqsdk_session_status.before.py",
+    "reverse_patch": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/tqsdk_session_status.reverse.patch"
+  },
+  "diagnosis": "Existing observed_open_calendar source_ref hashed the full changing quote. Existing MainMarketIngress.events identity source embedded that ref, and CalendarEvent.key embedded the derived calendar_sha. Same 10-min slot repeatedly queued each fresh quote; expired-source rejection was correct and is unchanged.",
+  "historical_origin": {
+    "conclusion": "PREEXISTING_NOV11_DEFECT_NOT_INTRODUCED_BY_STARTUP_OR_DEPENDENCY_REPAIR",
+    "helper_before_matches": "evidence/maint-003/2026-11-11/live-verification.json source hash e873686fc36a480f4fa74fdd2bbc968046f7f9745d62f7ee3401557111a8c1f2",
+    "ingress_before_matches": "evidence/maint-004/2026-11-11/main-integration-source.json hash3da2415cfe54ace2c8fcddf33eb1bf7e5eb0ee80bb107a44ce261574d51829c7; .runtime/arch008-bot-feedback-backup contains same source-in-identity implementation"
+  },
+  "independent_diagnosis": "../scheduler-calendar-identity-repair/independent-diagnosis.json",
+  "change": "Only observed_open_calendar helper changes: stable versioned source-period identity includes exact contract/variety/source kind/source period templates/actual dated day and observed night periods/provider dated rows+source. Quote price/observation/fetch clocks do not mint a calendar release. Exact quote SHA is retained per-observation source_revision, true acquired_at remains and unknown calendar source_published_at is None. Day dates normalize to attributed trading day so cross-midnight same observed phase retains identity.",
+  "preserved": [
+    "Global CalendarEvent.key and ingress scheduler topology remain unchanged",
+    "Fresh-source observation assessment, PIT visibility, Q4 freshness, 30s ingress current gate, owner max_lateness and expired-source rejection remain",
+    "No future night occurrence invented from templates; no prior session quote revived",
+    "No prompt/profile/model/budget/strategy/policy/economic authorization changes",
+    "Original failed raw runs preserved unchanged"
+  ],
+  "tests": {
+    "new_regressions": 10,
+    "red": "red.log: four expected failures before source change; stablekey/dedup/expiry-loop/provenance failures",
+    "targeted": "46 PASS in green.log (calendar identity/source session/RAM window/ARCH002)",
+    "full_command": ".venv/bin/python -m pytest -o addopts= -q tests/contract tests/unit tests/property --junitxml=evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/full-tests.xml",
+    "full_result": "1741 PASS, 2 preexisting skips; 26.53s; exit0",
+    "mypy": "PASS: no issues found in 1 source file",
+    "ruff": "PASS",
+    "format": "PASS: 2 files already formatted"
+  },
+  "production_changes": false,
+  "provider_calls": 0,
+  "db_calls": 0,
+  "runtime_identity": {
+    "evidence": "runtime-identity.json",
+    "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "matches_existing_14_profiles_and_policy": true,
+    "new_qualification_needed": false,
+    "new_economic_bundle_needed": false,
+    "source_installation_audit_hash_required": true
+  },
+  "overall_arch008": "IN_PROGRESS/PENDING"
+}

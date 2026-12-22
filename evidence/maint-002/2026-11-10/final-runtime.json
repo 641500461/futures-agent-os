@@ -1,0 +1,48 @@
+{
+  "cutoff": "2026-11-10 13:31:28.064879+08:00",
+  "producer": [
+    {
+      "config_version": "cabb18f5b164e828ebb92ee945d0516cd98cb589d887723561916b618305a8bc",
+      "generation": 20,
+      "producer_id": "internal-main",
+      "state": "ACTIVE",
+      "updated_at": "2026-11-07 00:20:18.526575+08:00"
+    }
+  ],
+  "service": [
+    {
+      "heartbeat_at": "2026-11-10 13:31:26.676754+08:00",
+      "last_quote_at": "2026-11-10 13:31:26.596167+08:00",
+      "started_at": "2026-11-10 13:21:20.198650+08:00",
+      "status": "RUNNING"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "request_id": "maint002-resume-20261110",
+      "stop_fence_present": false,
+      "updated_at": "2026-11-10 13:30:51.911151+08:00"
+    }
+  ],
+  "open_outages": [],
+  "historical_fill_count": 2,
+  "open_lots": 0,
+  "working_orders": 0,
+  "fill_total_before": 2,
+  "new_feed_readback": "live-packed-verification.json",
+  "resume_result": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": "maint002-resume-20261110",
+    "result": {
+      "command": "resume",
+      "created_at": "2026-11-10T05:30:51.575176+00:00",
+      "effective_at": "2026-11-10T05:30:51.911151+00:00",
+      "paused": false,
+      "task_id": "operator_task_00000000-0000-747c-854f-0e36a579e8e0",
+      "updated_at": "2026-11-10T05:30:51.911151+00:00"
+    },
+    "status": "COMPLETED"
+  }
+}

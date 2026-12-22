@@ -1,0 +1,1056 @@
+{
+  "schema_version": "tqsdk-contract-rule-release-v1",
+  "release_version": 1,
+  "rules": [
+    {
+      "actual_contract": "SHFE.au2702",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "official-exchange-fee-basis-with-conservative-local-margin"
+      },
+      "multiplier": {
+        "amount": "1000",
+        "unit": "gram/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "0.02",
+        "unit": "CNY/gram",
+        "scale": 2,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20",
+            "scale": 0,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20",
+            "scale": 0,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "0",
+            "scale": 0,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "697.20",
+          "unit": "CNY/gram",
+          "scale": 2,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "924.22",
+          "unit": "CNY/gram",
+          "scale": 2,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2027-02-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.cu2701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "official-exchange-fee-basis-with-conservative-local-margin"
+      },
+      "multiplier": {
+        "amount": "5",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "10.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00010",
+            "scale": 5
+          }
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "85590",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "102520",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "01:00:00"
+        }
+      ],
+      "last_trading_date": "2027-01-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.fu2701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "official-exchange-fee-basis-with-conservative-local-margin"
+      },
+      "multiplier": {
+        "amount": "10",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0",
+            "scale": 0
+          }
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "3176",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "4571",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2026-12-31",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-28",
+        "close_only_from": "2026-12-30"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "DCE.pp2701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "documented-provider-model"
+      },
+      "multiplier": {
+        "amount": "5",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.0",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.0",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.0",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "8707",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "9817",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2027-01-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "DCE.m2701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "documented-provider-model"
+      },
+      "multiplier": {
+        "amount": "10",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "2967",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "3345",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2027-01-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "DCE.y2705",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "documented-provider-model"
+      },
+      "multiplier": {
+        "amount": "10",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "2.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "2.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "2.5",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "7794",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "8788",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2027-05-19",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "DCE.c2701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "documented-provider-model"
+      },
+      "multiplier": {
+        "amount": "10",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.2",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.2",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "1.2",
+            "scale": 1,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "2011",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "2267",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2027-01-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "CZCE.CF701",
+      "version": 1,
+      "effective": {
+        "from": "2026-12-09",
+        "until": "2027-01-01"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ten-diversified-economics-20261209-v1",
+        "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+        "source_published_at": null,
+        "source_revision": "official-exchange-fee-basis-with-conservative-local-margin"
+      },
+      "multiplier": {
+        "amount": "5",
+        "unit": "tonne/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "5.0",
+        "unit": "CNY/tonne",
+        "scale": 1,
+        "currency": "CNY"
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.20",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.20",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "4.30",
+            "scale": 2,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "4.30",
+            "scale": 2,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "0",
+            "scale": 0,
+            "currency": "CNY"
+          },
+          "notional_rate": null
+        }
+      },
+      "price_limits": {
+        "lower": {
+          "amount": "14595",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        },
+        "upper": {
+          "amount": "16465",
+          "unit": "CNY/tonne",
+          "scale": 0,
+          "currency": "CNY"
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY0",
+          "opens_at": "09:00:00",
+          "closes_at": "10:15:00"
+        },
+        {
+          "name": "DAY1",
+          "opens_at": "10:30:00",
+          "closes_at": "11:30:00"
+        },
+        {
+          "name": "DAY2",
+          "opens_at": "13:30:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT3",
+          "opens_at": "21:00:00",
+          "closes_at": "23:00:00"
+        }
+      ],
+      "last_trading_date": "2027-01-14",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-31",
+        "close_only_from": "2026-12-31"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    }
+  ]
+}

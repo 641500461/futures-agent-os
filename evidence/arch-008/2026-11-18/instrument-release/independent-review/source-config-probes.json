@@ -1,0 +1,120 @@
+{
+  "status": "PASS_LOCAL_CAPTURES_CONFIG_AND_ACTUAL_RESEARCH_ONLY_DELIVERY",
+  "config_hashes": {
+    "pilot-config.json": "2cab0365fc2533676ba7cede7a4e99833d9bd1b54fef3943481b43ed3b372fdf",
+    "worker-config.json": "0e7d465c259d8d7a7d99fea8849556c0862f2b75531992a8c3f905f59bce72b0",
+    "calendar.json": "45eeb5ea88bf1b9b1eaa9b71b549581fe2c9178d1d164f99066539924116871e",
+    "source-calendar-metadata.json": "b6da946ab8db794b953a7c7410dd71315bbdcfdda446b3263f31770da80dba17",
+    "source-use.json": "fa21de43b78bd211c6ac3ffafecb341cfbe535da3f152f8addd74a9e3a878d1e"
+  },
+  "datasets": [
+    {
+      "dataset_id": "dataset_00000000-0000-7906-9b1a-b66c2abdfa65",
+      "instrument": "DCE.I2701",
+      "cadence": 60,
+      "rows": 80,
+      "last_end": "2026-11-18T06:59:00+00:00",
+      "acquired_at": "2026-11-18T12:04:26.222365+00:00",
+      "manifest_file_sha256": "2183eab71bf92d84d33aecb215dac271e85e0223d77c9f378b6da7a8d339f515",
+      "source": "tqsdk:kline:v1",
+      "tick_retention": false
+    },
+    {
+      "dataset_id": "dataset_00000000-0000-79ec-ab32-31a6682fe480",
+      "instrument": "DCE.LH2701",
+      "cadence": 300,
+      "rows": 80,
+      "last_end": "2026-11-18T06:55:00+00:00",
+      "acquired_at": "2026-11-18T12:04:08.527606+00:00",
+      "manifest_file_sha256": "622c2780189fe00b94f9eb9f732a52a2a3ad1a428f1d418504ef780af4cf4625",
+      "source": "tqsdk:kline:v1",
+      "tick_retention": false
+    },
+    {
+      "dataset_id": "dataset_00000000-0000-7af0-8a73-cb5f44d3e751",
+      "instrument": "DCE.I2701",
+      "cadence": 300,
+      "rows": 80,
+      "last_end": "2026-11-18T06:55:00+00:00",
+      "acquired_at": "2026-11-18T12:04:42.723882+00:00",
+      "manifest_file_sha256": "098f5885e82ae996b13a844112339a57c7ec6cfe292b934168d463658931aa60",
+      "source": "tqsdk:kline:v1",
+      "tick_retention": false
+    },
+    {
+      "dataset_id": "dataset_00000000-0000-7d5e-8f27-658d2dd01085",
+      "instrument": "DCE.LH2701",
+      "cadence": 60,
+      "rows": 80,
+      "last_end": "2026-11-18T06:59:00+00:00",
+      "acquired_at": "2026-11-18T12:03:53.588236+00:00",
+      "manifest_file_sha256": "dfc3aa89f7dee19598d7e6245752465f53c56a8e4467d5d936880e6d9730a095",
+      "source": "tqsdk:kline:v1",
+      "tick_retention": false
+    }
+  ],
+  "provider_delivery_receipts": [
+    {
+      "instrument": "DCE.LH2701",
+      "receipt_sha256": "8b5c7046dc4fbbcfd7351d2cd37671d316308a6b3a380c1af7803842c86e620c",
+      "input_sha256": "c9c5c6fb0d22c9b308a23ed87c28dcebe5eb0e69353c2c28f6faaffa6a3e74d8",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 6144,
+        "inputTokens": 30393,
+        "outputTokens": 633,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 31026
+      },
+      "decision": "DEFER",
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "scope": {
+        "bar_catalog_cutoff": "2026-11-18T12:11:33.565386+00:00",
+        "can_create_orders_or_plans": false,
+        "mode": "CLOSED_SOURCE_PHASE_RESEARCH_ONLY",
+        "prior_quote_account_risk_snapshot_as_of": "2026-11-18T06:50:04.135701+00:00",
+        "prior_run_id": "1ead2057-ca5f-5b49-91f0-281126c09d78",
+        "scope": "Earlier real quote and owner facts are historical. Bar availability begins at actual post-session acquisition and publication. Verify data delivery from completed market phase only."
+      },
+      "source_bar_latest_end": {
+        "300": "2026-11-18T06:55:00+00:00",
+        "60": "2026-11-18T06:59:00+00:00"
+      },
+      "natural_run": false
+    },
+    {
+      "instrument": "DCE.I2701",
+      "receipt_sha256": "8deef9aa31f5eaeca9cb4837f50d621266b55c9eee09b866c98d042818ad7dbe",
+      "input_sha256": "5ee9bb61f79b99a8ef731f6fe99a4c5b547b2f7beff5b01d5f96797bdccdcfd5",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30077,
+        "outputTokens": 652,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30729
+      },
+      "decision": "DEFER",
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "scope": {
+        "bar_catalog_cutoff": "2026-11-18T12:12:04.311258+00:00",
+        "can_create_orders_or_plans": false,
+        "mode": "CLOSED_SOURCE_PHASE_RESEARCH_ONLY",
+        "prior_quote_account_risk_snapshot_as_of": "2026-11-18T06:50:04.714545+00:00",
+        "prior_run_id": "b8e8b9f5-55ae-5764-8b6b-b7b02157a876",
+        "scope": "Earlier real quote and owner facts are historical. Bar availability begins at actual post-session acquisition and publication. Verify data delivery from completed market phase only."
+      },
+      "source_bar_latest_end": {
+        "300": "2026-11-18T06:55:00+00:00",
+        "60": "2026-11-18T06:59:00+00:00"
+      },
+      "natural_run": false
+    }
+  ],
+  "new_provider_calls": 0,
+  "SQL_calls": 0,
+  "process_control": 0,
+  "production_writes": 0
+}

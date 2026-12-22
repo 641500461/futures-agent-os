@@ -20,6 +20,7 @@ from futures_agent_os.reference_market_data import (
     DataQualityLevel,
     DatasetLayer,
     DatasetManifest,
+    DatasetStore,
     DatasetRecordRef,
     LocalFileDataStore,
     MarketObservation,
@@ -143,6 +144,8 @@ def certify_tq_quote_window(
     root: Path,
     as_of: RecordedAt,
     policy: TqQuoteWindowQualityPolicy = LOCAL_SIMULATION_Q4_POLICY_V1,
+    stores: tuple[DatasetStore, DatasetStore] | None = None,
+    source_context: tuple[TqQuoteDataset, ...] = (),
 ) -> TqCertifiedQuoteWindow:
     """Create a Q4 immutable window after all source and storage checks pass."""
 
@@ -156,8 +159,10 @@ def certify_tq_quote_window(
         raise ValueError("quote window has too few samples for Q4")
 
     ordered = tuple(sorted(datasets, key=lambda item: item.observation.event_time.value))
-    raw_store = LocalFileDataStore(root, DatasetLayer.RAW)
-    normalized_store = LocalFileDataStore(root, DatasetLayer.NORMALIZED_PIT)
+    raw_store, normalized_store = stores or (
+        LocalFileDataStore(root, DatasetLayer.RAW, packed_quotes=True),
+        LocalFileDataStore(root, DatasetLayer.NORMALIZED_PIT, packed_quotes=True),
+    )
     payloads: list[dict[str, JsonValue]] = []
     observations = tuple(item.observation for item in ordered)
     first = ordered[0]
@@ -256,16 +261,36 @@ def certify_tq_quote_window(
         "as_of": as_of.to_dict(),
         "samples": tuple(cast(JsonValue, payload) for payload in payloads),
     }
+    if source_context:
+        window["source_context_manifest_ids"] = tuple(
+            str(item.normalized_manifest.dataset_id) for item in source_context
+        )
+        window["source_context_role"] = "retained daily metadata; not execution samples or observation continuity"
     content = canonical_json_text(window).encode("utf-8")
     content_hash = sha256_digest(content)
+    for context in source_context:
+        if context.observation.reference != instrument or context.normalized_manifest.license != license_terms:
+            raise ValueError("Q4 context differs from exact instrument or source-use authority")
+        if (
+            raw_store.get(context.raw_manifest.dataset_id).manifest != context.raw_manifest
+            or normalized_store.get(context.normalized_manifest.dataset_id).manifest != context.normalized_manifest
+        ):
+            raise ValueError("Q4 context lineage is absent from immutable source stores")
+        if context.observation.ingested_at.value > as_of.value:
+            raise ValueError("Q4 context was not available at as_of")
+    upstream_ids = tuple(dict.fromkeys(item.normalized_manifest.dataset_id for item in (*ordered, *source_context)))
+    context_identity = ":".join(str(item) for item in upstream_ids) if source_context else ""
     manifest = DatasetManifest(
-        EntityId.deterministic("dataset", f"q4-window:{content_hash}:{policy.policy_id}"),
+        EntityId.deterministic("dataset", f"q4-window:{content_hash}:{policy.policy_id}" + context_identity),
         DatasetLayer.NORMALIZED_PIT,
         f"local://tqsdk/q4-window/{content_hash}",
         content_hash,
         "tqsdk_quote_q4_window",
         first.normalized_manifest.schema_version,
-        TimeCoverage(observations[0].event_time, observations[-1].event_time),
+        TimeCoverage(
+            min((item.observation.event_time for item in (*ordered, *source_context)), key=lambda at: at.value),
+            observations[-1].event_time,
+        ),
         (observations[-1].reference_id,),
         SourceProvenance("tqsdk", "tqsdk://quote/q4-window", as_of, observations[-1].event_time, policy.policy_id),
         license_terms,
@@ -278,7 +303,7 @@ def certify_tq_quote_window(
         ),
         RevisionInfo(1, "initial Q4 local-simulation quote window", as_of),
         generated_by=policy.policy_id,
-        upstream_manifest_ids=tuple(item.normalized_manifest.dataset_id for item in ordered),
+        upstream_manifest_ids=upstream_ids,
     )
     records = tuple(
         PointInTimeRecord(observation.event_time, observation.available_time, cast(dict[str, object], payload))

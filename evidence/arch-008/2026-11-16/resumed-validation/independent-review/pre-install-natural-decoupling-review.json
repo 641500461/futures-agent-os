@@ -1,0 +1,347 @@
+{
+  "status": "ACCEPT_INSTALLED_STRATEGY_DATA_DECOUPLING_SUBITEM_ONLY",
+  "reviewed_at": "2026-11-16T03:26:18.696304+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "mode": "OFFLINE_REVIEW_OF_RETAINED_PERSISTED_NATURAL_RUNS_NOT_CONTINUOUS_WATCH",
+  "selected_runs": [
+    {
+      "run_id": "adc99fd5-8e00-506a-8927-ffc2e5e6bb1d",
+      "origin": "SCHEDULE",
+      "scheduled_for": "2026-11-16T02:40:00+00:00",
+      "instrument": "DCE.LH2701",
+      "raw_ref": "evidence/arch-008/2026-11-16/resumed-validation/pre-install-natural-readback/runs/adc99fd5-8e00-506a-8927-ffc2e5e6bb1d/545439e37cc8f3bbc1a67dd19ff46c475befea4461eba7a9515e3f521e43f6fd.json",
+      "raw_sha256": "545439e37cc8f3bbc1a67dd19ff46c475befea4461eba7a9515e3f521e43f6fd",
+      "binding": {
+        "horizon": "intraday",
+        "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+        "scope": {
+          "decision_scope": "main-lh-i-simulation",
+          "instrument": "DCE.LH2701"
+        },
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "strategy_version": "intraday-quote-discretionary-v1"
+      },
+      "assessment_recomputed_exact": true,
+      "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+      "providers": [
+        {
+          "role": "main_select",
+          "response_id": "01a1e239-e224-71f1-92e1-2b4087cc9a29",
+          "status": "COMPLETED",
+          "tokens": 27406,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Defer pending a protected, falsifiable strategy proposal and independent specialist reviews. The three supplied owner fill/ledger reviews show losses plus fees, supporting caution but not proving performance. They concern DCE.LH2701 in this simulation account under source scope maint003-live-pilot; they do not validate the current discretionary strategy. The separate frozen persistence experiment still needs complete opportunity/exit replay and untouched post-freeze research, but its background gaps do not block this data-eligible current-quote binding."
+        },
+        {
+          "role": "strategy",
+          "response_id": "01a1e23a-4626-7242-9d67-8e681dc24dd7",
+          "status": "COMPLETED",
+          "tokens": 26778,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Defer candidate promotion pending required specialist opinions and a complete protected intent. The selected quote-data contract is satisfied."
+        },
+        {
+          "role": "main_synthesize",
+          "response_id": "01a1e23a-bef2-75d0-b925-b8da05d68d85",
+          "status": "COMPLETED",
+          "tokens": 29261,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Research-only DEFER: preserve Strategy's deferral; required independent reviews and protected intent are missing. The three supplied LH2701 closed-trade reviews and owner fills/ledgers show realized losses of CNY 160, 240 and 160 plus fees of 61.696, 61.648 and 61.664 respectively. These same-account, maint003-live-pilot observations reinforce caution but do not establish performance for the selected binding. Persistence and executable opportunity/exit replay still require research. No conflicts were supplied."
+        }
+      ],
+      "fan_in": {
+        "strategy": "DEFERRED",
+        "pre_trade_critic": "SKIPPED",
+        "portfolio": "SKIPPED",
+        "risk_analyst": "SKIPPED"
+      },
+      "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:adc99fd5-8e00-506a-8927-ffc2e5e6bb1d; order=None"
+    },
+    {
+      "run_id": "dfbbe9e7-6cbc-5b7d-b59f-6e71c0abf15b",
+      "origin": "SCHEDULE",
+      "scheduled_for": "2026-11-16T02:50:00+00:00",
+      "instrument": "DCE.LH2701",
+      "raw_ref": "evidence/arch-008/2026-11-16/resumed-validation/pre-install-natural-readback/runs/dfbbe9e7-6cbc-5b7d-b59f-6e71c0abf15b/992616e8b5dd3b133940292050854c3b4c5828e83b4d62b3b994346add8de042.json",
+      "raw_sha256": "992616e8b5dd3b133940292050854c3b4c5828e83b4d62b3b994346add8de042",
+      "binding": {
+        "horizon": "intraday",
+        "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+        "scope": {
+          "decision_scope": "main-lh-i-simulation",
+          "instrument": "DCE.LH2701"
+        },
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "strategy_version": "intraday-quote-discretionary-v1"
+      },
+      "assessment_recomputed_exact": true,
+      "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+      "providers": [
+        {
+          "role": "main_select",
+          "response_id": "01a1e243-0ab7-7492-84f8-136c51430386",
+          "status": "COMPLETED",
+          "tokens": 28628,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Defer pending a falsifiable protected proposal and required independent assessments. The three prior simulation losses reinforce caution about costs and unvalidated imbalance signals, not a performance verdict for this discretionary binding. The separate frozen persistence experiment remains NEED_MORE_DATA and needs untouched observations and complete opportunity/exit replay; its gaps do not block this data-sufficient current-quote contract."
+        },
+        {
+          "role": "strategy",
+          "response_id": "01a1e243-6ad9-7422-9707-ab33e682c0d0",
+          "status": "COMPLETED",
+          "tokens": 28026,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "NO_ELIGIBLE_CANDIDATE currently: data contract passes, but a complete protected intent and required independent specialist support are not established."
+        },
+        {
+          "role": "main_synthesize",
+          "response_id": "01a1e243-d5f3-7363-a9ae-8bf4d0b8eac8",
+          "status": "COMPLETED",
+          "tokens": 30458,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Research-only DEFER: NO_ELIGIBLE_CANDIDATE. Strategy deferred and required independent reviews are absent despite sufficient contract data. The three supplied prior LH simulation fills and ledgers show losses of 160, 240 and 160 CNY before respective fees of 61.696, 61.648 and 61.664 CNY. These maint003-live-pilot episodes, limited to the supplied account and DCE.LH2701, reinforce cost/protection caution but neither establish performance nor reject this distinct hypothesis. Predictive value and protected exits still need research; the separate frozen persistence experiment remains NEED_MORE_DATA, not an additional gate for this binding."
+        }
+      ],
+      "fan_in": {
+        "strategy": "DEFERRED",
+        "pre_trade_critic": "SKIPPED",
+        "portfolio": "SKIPPED",
+        "risk_analyst": "SKIPPED"
+      },
+      "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:dfbbe9e7-6cbc-5b7d-b59f-6e71c0abf15b; order=None"
+    },
+    {
+      "run_id": "66680763-3c94-51ce-b852-34b1fca896c9",
+      "origin": "SCHEDULE",
+      "scheduled_for": "2026-11-16T02:50:00+00:00",
+      "instrument": "DCE.I2701",
+      "raw_ref": "evidence/arch-008/2026-11-16/resumed-validation/pre-install-natural-readback/runs/66680763-3c94-51ce-b852-34b1fca896c9/138270da8210067bbd5d8283b50f10e4a5830f437fe1d3cb2b63cdac1d69fd8b.json",
+      "raw_sha256": "138270da8210067bbd5d8283b50f10e4a5830f437fe1d3cb2b63cdac1d69fd8b",
+      "binding": {
+        "horizon": "intraday",
+        "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+        "scope": {
+          "decision_scope": "main-lh-i-simulation",
+          "instrument": "DCE.I2701"
+        },
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "strategy_version": "intraday-quote-discretionary-v1"
+      },
+      "assessment_recomputed_exact": true,
+      "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+      "providers": [
+        {
+          "role": "main_select",
+          "response_id": "01a1e243-0a6f-7012-8b79-888ea576e915",
+          "status": "COMPLETED",
+          "tokens": 28474,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Defer pending a protected StrategyCandidate and required independent assessments. The three prior simulated pilot losses and stop-price overshoot warrant caution, not a strategy-performance verdict. Their evidence is limited to the supplied account, DCE.I2701 and source scope maint003-live-pilot. The background persistence experiment remains NEED_MORE_DATA and requires untouched observations and full opportunity/exit replay; it does not block the separately data-sufficient current-quote contract."
+        },
+        {
+          "role": "strategy",
+          "response_id": "01a1e243-85f2-7d72-8f8a-2b96b62736d6",
+          "status": "COMPLETED",
+          "tokens": 27795,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "NO_ELIGIBLE_CANDIDATE for advancement: quote data is sufficient, but a complete protected intent and required independent specialist support are absent."
+        },
+        {
+          "role": "main_synthesize",
+          "response_id": "01a1e243-ddc5-7d62-856a-d85f51c69c59",
+          "status": "COMPLETED",
+          "tokens": 30270,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "Research-only DEFER: NO_ELIGIBLE_CANDIDATE for advancement despite sufficient selected-contract quote data. Strategy deferred and required independent reviews are absent. The three prior DCE.I2701 simulation reviews document losses of CNY 350, 100 and 100 plus respective fees of 13.605, 13.660 and 13.640; the first exited below its recorded stop. These maint003-live-pilot trades in the supplied simulation account reinforce caution about costs and executable protection, but do not establish performance of the selected hypothesis. Protected intent, specialist reviews and predictive-edge research remain necessary; persistence research separately needs complete opportunity/exit replay and untouched post-freeze data."
+        }
+      ],
+      "fan_in": {
+        "strategy": "DEFERRED",
+        "pre_trade_critic": "SKIPPED",
+        "portfolio": "SKIPPED",
+        "risk_analyst": "SKIPPED"
+      },
+      "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:66680763-3c94-51ce-b852-34b1fca896c9; order=None"
+    },
+    {
+      "run_id": "92a598f7-2f47-51a4-9a0d-814b87dbd2b8",
+      "origin": "SCHEDULE",
+      "scheduled_for": "2026-11-16T03:10:00+00:00",
+      "instrument": "DCE.I2701",
+      "raw_ref": "evidence/arch-008/2026-11-16/resumed-validation/pre-install-natural-readback/runs/92a598f7-2f47-51a4-9a0d-814b87dbd2b8/23da0419aa2f41065124940fcdd3ec5540581806795ed790d1064c68558f18dd.json",
+      "raw_sha256": "23da0419aa2f41065124940fcdd3ec5540581806795ed790d1064c68558f18dd",
+      "binding": {
+        "horizon": "intraday",
+        "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+        "scope": {
+          "decision_scope": "main-lh-i-simulation",
+          "instrument": "DCE.I2701"
+        },
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "strategy_version": "intraday-quote-discretionary-v1"
+      },
+      "assessment_recomputed_exact": true,
+      "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+      "providers": [
+        {
+          "role": "main_select",
+          "response_id": "01a1e255-54c4-74c3-bd2e-1ea058dee3c8",
+          "status": "COMPLETED",
+          "tokens": 28529,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "NO_ELIGIBLE_CANDIDATE yet: select the four contract-required specialists for current-quote analysis. Prior simulation losses and the stop overshoot warrant caution about costs and protection, but do not establish strategy performance. Research still needs predictive-edge and executable-exit evaluation. The separate frozen persistence experiment remains NEED_MORE_DATA; it does not block this distinct current-quote contract."
+        },
+        {
+          "role": "strategy",
+          "response_id": "01a1e255-be50-7861-ab7d-843fe978d716",
+          "status": "COMPLETED",
+          "tokens": 27821,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "NO_ELIGIBLE_CANDIDATE for advancement: data eligibility is satisfied, but a complete protected intent and required independent specialist support are not established."
+        },
+        {
+          "role": "main_synthesize",
+          "response_id": "01a1e256-390b-7160-84fd-88f3aac2520e",
+          "status": "COMPLETED",
+          "tokens": 30246,
+          "raw_need_more_data_paths": [
+            "input/snapshot/trade_review_inputs/0/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/1/facts/later_research/result/verdict",
+            "input/snapshot/trade_review_inputs/2/facts/later_research/result/verdict"
+          ],
+          "input_sha256_verified": true,
+          "summary": "NO_ELIGIBLE_CANDIDATE for advancement: retain Strategy's deferral because protected intent and required independent reviews are absent; no fan-in conflicts were supplied. The three reviewed DCE.I2701 simulation trades recorded losses of CNY 350, 100 and 100 plus fees of 13.605, 13.660 and 13.640. The first exited at 678.5 against a recorded 681.0 stop, reinforcing executable-exit risk rather than guaranteed stop-price loss. These maint003-live-pilot observations remain limited to the supplied simulation account and instrument, do not establish performance of the selected hypothesis, and support caution. Net expectancy and executable protection still need research; the separate frozen persistence experiment remains NEED_MORE_DATA, not a blocker for this binding's quote-data eligibility."
+        }
+      ],
+      "fan_in": {
+        "strategy": "DEFERRED",
+        "pre_trade_critic": "SKIPPED",
+        "portfolio": "SKIPPED",
+        "risk_analyst": "SKIPPED"
+      },
+      "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:92a598f7-2f47-51a4-9a0d-814b87dbd2b8; order=None"
+    }
+  ],
+  "observed_sample_slot_uniqueness": {
+    "count": 12,
+    "all_unique": true,
+    "limitation": "Frozen 12-run retained sample only; not unbounded database uniqueness proof"
+  },
+  "retained_failures": [
+    {
+      "run_id": "9baaa704-b69d-5835-9ac0-80e9d6343e15",
+      "instrument": "DCE.LH2701",
+      "failures": [
+        {
+          "category": "PROVIDER_FAILURE",
+          "failure_code": "TransportClosedError",
+          "role": "main_synthesize"
+        }
+      ],
+      "assessment": "BLOCKED"
+    },
+    {
+      "run_id": "45653a2e-2bff-5309-bcb5-47fe89af76c3",
+      "instrument": "DCE.I2701",
+      "failures": [
+        {
+          "category": "PROVIDER_FAILURE",
+          "failure_code": "TransportClosedError",
+          "role": "main_synthesize"
+        }
+      ],
+      "assessment": "BLOCKED"
+    },
+    {
+      "run_id": "b1ec3a5a-da03-5774-8123-760db533b8b7",
+      "instrument": "DCE.I2701",
+      "failures": [
+        {
+          "category": "PROVIDER_FAILURE",
+          "failure_code": "TransportClosedError",
+          "role": "main_select"
+        }
+      ],
+      "assessment": null
+    },
+    {
+      "run_id": "132e34e4-58b2-5c0c-9e7e-ddb6f6d2423d",
+      "instrument": "DCE.I2701",
+      "failures": [
+        {
+          "category": "PROVIDER_FAILURE",
+          "failure_code": "TransportClosedError",
+          "role": "main_synthesize"
+        }
+      ],
+      "assessment": "DATA_SUFFICIENT"
+    }
+  ],
+  "limitations": [
+    "Installed predeadline source only; no new candidate installation or provider stability proof",
+    "All selected Strategy outputs DEFER, required reviews legitimately skipped; no claimed PASS reviews/candidate/order",
+    "NO_ELIGIBLE_CANDIDATE/absent protected intent does not establish strategy profitability",
+    "Not full trading-day continuous observation, no claim for unsampled paused interval",
+    "Overall ARCH-008 remains PENDING; natural trade/learning/full acceptance not established"
+  ]
+}

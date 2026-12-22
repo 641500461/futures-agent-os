@@ -1,0 +1,802 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "baseline": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree": "Existing local uncommitted changes preserved. No commit or external publication.",
+  "simulation_only": true,
+  "real_routing": false,
+  "routing": {
+    "coordinator": {
+      "identity": "/root",
+      "model_in_previous_host_record": "gpt-6.3-astra",
+      "current_host_family": "GPT-6",
+      "exact_profile_if_not_exposed": "NOT_EXPOSED",
+      "reasoning_effort": "NOT_EXPOSED",
+      "budget": "NOT_EXPOSED",
+      "work": "integration, local diagnostics, reproducible evaluation, controlled rollout and readback"
+    },
+    "implementation": [
+      "/root/plan_contract",
+      "/root/review_facts"
+    ],
+    "independent_reviewer": "/root/release_review",
+    "requested_implementation_and_independent_review": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "rule": "ARCH override 2026-10-25"
+    },
+    "worker_and_reviewer_host_reported": {
+      "family": "GPT-6",
+      "exact_profile": "NOT_EXPOSED",
+      "reasoning_effort": "NOT_EXPOSED",
+      "budget": "NOT_EXPOSED"
+    },
+    "model_escalated": false,
+    "product_role_bindings": {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "tools": 0,
+      "roles": 14,
+      "profiles_changed": false
+    }
+  },
+  "work_package": "Separate connection availability from trading judgments and recap reporting. Active ten-contract local simulation only.",
+  "fixed_scope_sha256": "0dd834a746e6704143c185f5d8f69a9f9795d9fa84107f95bbeeafc85e7697a1",
+  "retrospective_protocol_sha256": "b509d31bdbc918182a67fa06bbd4b2fb71a53670c7ec9fd3fba0c2bd975eba57",
+  "prior_release_and_research": "../review-evidence/outcome.json",
+  "previous_outcome_sha256": "8db36aa06f3e06226b7f010fa4b085ab1f76da46cd3da2c2388d03b4468990e0",
+  "user_requested_immediate_maintenance": "2026-12-16T00:18:02+08:00",
+  "boundaries": [
+    "This operator reported deliberate disconnection. No timeout-only automatic determination of cause.",
+    "Preserve per-event idempotency, mandatory review, evidence, market freshness, authority, risk and order protections. New events are evaluated independently. No retries for old decisions.",
+    "Mandatory unavailable role leaves no executable candidate. Keep prior independent work as evidence. Background outages are excluded only from scoped, registered candidate synthesis.",
+    "Authentication, quota, invalid request, provider binding and tool-policy errors have priority over transient network indications. No changes to model bindings, cost assumptions or decision thresholds.",
+    "The 09:00 to 23:00 new-open policy is unchanged. AU and CU were trading during this specific maintenance outside that policy. Control status never certifies execution.",
+    "Unchanged daily private recap channel. No manual send, replay or alteration of delivery records."
+  ],
+  "implementation_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "6b9e32dc2e937b8ee9e0c97a1addfd95113914c3faddd38fc7e2a175788baa63",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "2a43694b54021248a1214f8eca14694a09f893de78bea5ee34bc52181fcc8c1a",
+    "src/futures_agent_os/agent_orchestration/simulation_window_evidence.py": "37542ffbca9b84d98ce3e669d471612e3605e6ac13e9e01e7bb0311fe8c64e6e",
+    "src/futures_agent_os/agent_orchestration/simulation_review_facts.py": "14f3d1dbaf17cca74fdc6857a77d9fa843023f274401df7cf39f55718b5d81c1",
+    "tests/contract/test_arch_008_full_plan_contract.py": "d80449b0ac33861c9fdf195837f9ab0ff6658cc05feace9cb0e744feb5c44ee6",
+    "tests/contract/test_simulation_review_facts.py": "a195d4a09985bef53a5e09189761f5a5cb524d818a644d2c234cc8045642ccdc",
+    "tests/contract/test_simulation_window_evidence.py": "1ab213fa4d186ce515457668587f4d573aa52e4ecc499e0814735db0b354c198",
+    "tests/contract/test_ten_simulation_strategy.py": "8f14e8e7f5d2b666175cb2cb580e060284b6a0f9e7628b735035c01f06dc6b55",
+    "tests/integration/test_ten_simulation_full_phase_postgresql.py": "b303dbfbe3c8c89dc7641434e7cde9ec9da2da10c105c040c879f734ed75abf2",
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "20b42b9308d04a30cbd96bb35108b1c4da03e1a0df07ba527c496a47d4ed333b",
+    "tests/unit/test_activity_nomination.py": "90193fbc527a30734219110de56f4c90bb4377092863fa47c97aa5e1c16682bf",
+    "src/futures_agent_os/adapters/codex_app_server.py": "1db6196eb4def9d5c3e65f8ad017db1ddf7bf20a4c4f57cb6b78a948b0de4b38",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "79732f5ca8ab6c299978009f94eeca4458ac4a6b5537bb9b9107bd37be9a2cdc",
+    "tests/contract/test_arch008_connection_isolation.py": "ae5c5a14665c6971a3f9c3e598de710bbe81e646c018cd011cb380eb4d2fcb17",
+    "tests/unit/test_activity_availability.py": "74fece47db76100de2935e898a4b831d4f9b15c516c3fb42f3f680981fe40d63",
+    "tests/integration/test_arch_007_scheduler_events_postgresql.py": "6b6076d29f897485ce9f5a31dd9827433b55c31654de3063433785e92391b6b2"
+  },
+  "deployed_main_delta": {
+    "src/futures_agent_os/adapters/codex_app_server.py": {
+      "before": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+      "after": "1db6196eb4def9d5c3e65f8ad017db1ddf7bf20a4c4f57cb6b78a948b0de4b38"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": {
+      "before": "cea59cf08a8f47fd6da04ae665abd6dab7d594a8c5757d0a4594347c2e53b19a",
+      "after": "79732f5ca8ab6c299978009f94eeca4458ac4a6b5537bb9b9107bd37be9a2cdc"
+    },
+    "tests/contract/test_arch008_connection_isolation.py": {
+      "before": null,
+      "after": "ae5c5a14665c6971a3f9c3e598de710bbe81e646c018cd011cb380eb4d2fcb17"
+    }
+  },
+  "deployed_manifest_sha256": "d980b04bfbcce6ff987daeb8256c03b37a010a052893a2fa31e231b0c4539462",
+  "calendar_test_fixture": {
+    "before": "fa90857b83b059afc8041bce7d53e28b7b3fcd418f8c2ea9c0c77b6dd35a9484",
+    "after": "6b6076d29f897485ce9f5a31dd9827433b55c31654de3063433785e92391b6b2",
+    "changed_runtime": false,
+    "original_and_proposed_failed_midnight": true,
+    "diagnosis": "Test used UTC calendar date, one day behind Shanghai synthetic owner snapshot. Fixture now reads that snapshot's trading date. Production calendar and freshness checks unchanged."
+  },
+  "controls": {
+    "events": [
+      {
+        "event": "paused_and_fenced",
+        "observed_at": "2026-12-15 16:21:39.861706+00:00",
+        "generation": 31
+      },
+      {
+        "event": "stopped",
+        "observed_at": "2026-12-15 16:21:45.135535+00:00",
+        "previous_pid": 25114,
+        "generation": 31
+      },
+      {
+        "event": "canonical_resume_committed",
+        "observed_at": "2026-12-15 16:26:21.063204+00:00",
+        "pid": 97185,
+        "generation": 31
+      }
+    ],
+    "start_attempt": {
+      "started_after": "2026-12-15T16:21:47.981571+00:00",
+      "pid": 97185,
+      "release_mode": "installed"
+    },
+    "resume_readback": {
+      "observed_at": "2026-12-16 00:26:34.850175+08:00",
+      "pid": 97185,
+      "minutes_worker_pid": 70949,
+      "logon_state": {
+        "started_at": "2026-12-16 00:22:00.581587+08:00",
+        "status": "RUNNING",
+        "heartbeat_at": "2026-12-16 00:26:34.518512+08:00",
+        "last_quote_at": "2026-12-16 00:26:34.518512+08:00"
+      },
+      "producer_generation": 31,
+      "producer": "ACTIVE",
+      "mandate_version": 3,
+      "mode_version": 16,
+      "real_routing_enabled": false,
+      "schedulers_healthy": 10,
+      "paused": false,
+      "stop_fence": false,
+      "same_config": true,
+      "same_economics": true,
+      "registries": {
+        "expert_registry": 9,
+        "full_phase_registry": 5
+      },
+      "configuration_version": "44afa4fa35039093ad655f77a3fd427e5347e03fd6f965e2cbd5b18328a930eb",
+      "exact_committed_files": 3,
+      "flat_and_drained_verified": true,
+      "execution_readiness": "NOT_CERTIFIED"
+    },
+    "quote_recovery": {
+      "started_at": "2026-12-16 00:22:00.581587+08:00",
+      "status": "RUNNING",
+      "heartbeat_at": "2026-12-16 00:26:34.518512+08:00",
+      "last_quote_at": "2026-12-16 00:26:34.518512+08:00",
+      "observed_at": "2026-12-16 00:26:34.823531+08:00",
+      "pid": 97185,
+      "schedulers": 10,
+      "restart_interval": {
+        "started_at": "2026-12-16 00:21:38.389901+08:00",
+        "ended_at": "2026-12-16 00:26:25.528307+08:00",
+        "reason": "SERVICE_RESTART_GAP",
+        "recovery_recorded": true,
+        "gap_seconds": "287.138"
+      },
+      "execution_readiness": "NOT_CERTIFIED_BY_CONTROL",
+      "baseline_economics_equal": true,
+      "seconds_from_last_received_quote": 0.305
+    },
+    "second_readback": {
+      "started_at": "2026-12-16 00:22:00.581587+08:00",
+      "status": "RUNNING",
+      "heartbeat_at": "2026-12-16 00:30:24.016169+08:00",
+      "last_quote_at": "2026-12-16 00:30:24.016169+08:00",
+      "observed_at": "2026-12-16 00:30:24.229721+08:00",
+      "pid": 97185,
+      "schedulers": 10,
+      "restart_interval": {
+        "started_at": "2026-12-16 00:21:38.389901+08:00",
+        "ended_at": "2026-12-16 00:26:25.528307+08:00",
+        "reason": "SERVICE_RESTART_GAP",
+        "recovery_recorded": true,
+        "gap_seconds": "287.138"
+      },
+      "execution_readiness": "NOT_CERTIFIED_BY_CONTROL",
+      "baseline_economics_equal": true,
+      "seconds_from_last_received_quote": 0.214
+    },
+    "post_first_new_slot": {
+      "observed_at": "2026-12-16 00:30:13.130130+08:00",
+      "pid": 97185,
+      "minutes_worker_pid": 70949,
+      "logon_state": {
+        "started_at": "2026-12-16 00:22:00.581587+08:00",
+        "status": "RUNNING",
+        "heartbeat_at": "2026-12-16 00:30:13.018787+08:00",
+        "last_quote_at": "2026-12-16 00:30:13.018787+08:00"
+      },
+      "producer_generation": 31,
+      "producer": "ACTIVE",
+      "mandate_version": 3,
+      "mode_version": 16,
+      "real_routing_enabled": false,
+      "schedulers_healthy": 10,
+      "paused": false,
+      "stop_fence": false,
+      "same_config": true,
+      "same_economics": true,
+      "registries": {
+        "expert_registry": 9,
+        "full_phase_registry": 5
+      },
+      "configuration_version": "44afa4fa35039093ad655f77a3fd427e5347e03fd6f965e2cbd5b18328a930eb",
+      "exact_committed_files": 3,
+      "flat_and_drained_verified": true,
+      "execution_readiness": "NOT_CERTIFIED"
+    },
+    "preexisting_feishu_delivery": {
+      "window": "previous",
+      "cutoff": "2026-12-15T15:10:00+08:00",
+      "fresh_read_display_sha256": "4f7ec503b090e79abaeeb5936fd8a5cfbd21763a647a4cabe7c14101e085b363",
+      "terminal_workflows": 372,
+      "computed_states": {
+        "data": 66,
+        "unavailable": 36,
+        "completed": 230,
+        "unknown": 15,
+        "closed": 25
+      },
+      "current_cursor_at_cutoff_date": true,
+      "cursor_same_run_set_if_current": true,
+      "summary_rows_after_cutoff_same_date": 1,
+      "exact_bound_outbox_rows": 1,
+      "delivery": [
+        {
+          "delivery_state": "DELIVERED",
+          "delivery_attempts": 1,
+          "created_at": "2026-12-15T15:10:29.876356+08:00",
+          "delivered_at": "2026-12-15T15:10:35.705064+08:00",
+          "exact_text": false,
+          "exact_ref": true,
+          "receipts": 1
+        }
+      ],
+      "provider_acknowledged_single_summary": true,
+      "text_is_expected_to_match_current_module": false,
+      "read_only": true,
+      "recipient_read_status": "NOT_OBSERVED"
+    },
+    "initial_availability_classification_reload": {
+      "status": "FEISHU_SINGLE_MODULE_RELOADED",
+      "observed_at": "2026-12-15T15:36:13.238728+00:00",
+      "before_sha256": "ae6fb3f8ea4425a7f0122d34aab5e3b7990da874e8de8dc13e012902d01be394",
+      "installed_sha256": "4f7ec503b090e79abaeeb5936fd8a5cfbd21763a647a4cabe7c14101e085b363",
+      "old_pid": 6520,
+      "new_pid": 22244,
+      "main_pid_before": 25114,
+      "main_pid_after": 25114,
+      "installed_runtime_sha256": "9a5ad939b191f308ff2459acb13f390c21981f59730cb6bb69c46923e32cd6e3",
+      "durable_bindings": 3,
+      "routing_preserved": true,
+      "plist_preserved": true,
+      "manual_messages_sent": 0,
+      "natural_delivery": "No helper send/replay/enqueue calls; unchanged existing worker policy resumes naturally."
+    },
+    "final_detail_precedence_reload": {
+      "status": "FEISHU_SINGLE_MODULE_RELOADED",
+      "observed_at": "2026-12-15T16:20:52.310986+00:00",
+      "before_sha256": "4f7ec503b090e79abaeeb5936fd8a5cfbd21763a647a4cabe7c14101e085b363",
+      "installed_sha256": "20b42b9308d04a30cbd96bb35108b1c4da03e1a0df07ba527c496a47d4ed333b",
+      "old_pid": 22244,
+      "new_pid": 82434,
+      "main_pid_before": 25114,
+      "main_pid_after": 25114,
+      "installed_runtime_sha256": "9a5ad939b191f308ff2459acb13f390c21981f59730cb6bb69c46923e32cd6e3",
+      "durable_bindings": 3,
+      "routing_preserved": true,
+      "plist_preserved": true,
+      "manual_messages_sent": 0,
+      "natural_delivery": "No helper send/replay/enqueue calls; unchanged existing worker policy resumes naturally."
+    }
+  },
+  "qualification": {
+    "as_of": "2026-12-15T16:24:05.068025+00:00",
+    "remote_calls": 0,
+    "matched": 14,
+    "role_bindings": [
+      {
+        "registry": "expert_registry",
+        "role": "execution_advisor",
+        "profile_sha256": "637dafcc86194ab084123184c41690dd7f2528de6b48ee691c0cae15a4063011",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "main_select",
+        "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "main_synthesize",
+        "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "market_regime",
+        "profile_sha256": "84c750e5de3f4d1e7f90e68ac1d14f2588c9b61f5bd5b7ecc81ac592975279be",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "portfolio",
+        "profile_sha256": "b0aa17b0884cd8f3f7e76968af252d45b6e211a4df22a394288b8b5aba79bb9b",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "pre_trade_critic",
+        "profile_sha256": "b1912ae5293d7aed87c04839b20ad7b558ab9de20eb9ad0c1c85204deef257e0",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "research",
+        "profile_sha256": "9478fad2294a8c46b4e676be0e6de70957a9b1feecfffd79299bc47115098ae6",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "risk_analyst",
+        "profile_sha256": "35c7ac6de681db41bc69430daf62c8c9ae40544f79eb40290bb308fb0f2294be",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "expert_registry",
+        "role": "strategy",
+        "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "full_phase_registry",
+        "role": "main_plan",
+        "profile_sha256": "86ab71e5332cfcf760f28728e908f94bffa72e30e4132c46efb7fb0e31fd3a7c",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "full_phase_registry",
+        "role": "portfolio",
+        "profile_sha256": "7c29593f25574ff3b3752d79780e37fe46c6b19fdb3f162ee8bf7133806b2a30",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "full_phase_registry",
+        "role": "pre_trade_critic",
+        "profile_sha256": "dbf525abb4150013a9f4cca31ac0bb0d3053f686db52726bbd2b790066d60b02",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "full_phase_registry",
+        "role": "risk",
+        "profile_sha256": "8f82debff732278d6727c368c4a3889626d392f35a111b57916752cee65d303a",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      },
+      {
+        "registry": "full_phase_registry",
+        "role": "strategy_plan",
+        "profile_sha256": "ba4d75c6fcd8f7ae98088da9d3d41d43557f27c91953d3805aac5c1a8f72c4b0",
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "receipt_match": true
+      }
+    ]
+  },
+  "presentation": {
+    "fixed_windows": {
+      "night": {
+        "selected_terminal_runs": 117,
+        "module_sha256": "20b42b9308d04a30cbd96bb35108b1c4da03e1a0df07ba527c496a47d4ed333b",
+        "source": "HISTORICAL_READ_ONLY_NOT_INBOX_OR_CURSOR",
+        "manual_sends": 0,
+        "queue_writes": 0,
+        "same_text_as_staged_and_before_conflict_fix": true,
+        "rendered_text_sha256": "34ac3d092cb1d137ffa92007bcad957c21e19d2c912d4fdeb65d9456345c515a"
+      },
+      "previous": {
+        "selected_terminal_runs": 372,
+        "module_sha256": "20b42b9308d04a30cbd96bb35108b1c4da03e1a0df07ba527c496a47d4ed333b",
+        "source": "HISTORICAL_READ_ONLY_NOT_INBOX_OR_CURSOR",
+        "manual_sends": 0,
+        "queue_writes": 0,
+        "same_text_as_staged_and_before_conflict_fix": true,
+        "rendered_text_sha256": "c7fd3e0669eb7721f5c2791a5e6cdc7347ffbfea7a5b9aa2b6c3a2b7a12ae523"
+      }
+    },
+    "earlier_projection_optimization": {
+      "baseline": "a282cd415410a31c32269f1f34e7241e662eed5f888694429c84636cd7171dfa",
+      "candidate": "4f7ec503b090e79abaeeb5936fd8a5cfbd21763a647a4cabe7c14101e085b363",
+      "scope": "src/futures_agent_os/channel_gateway/feishu_main_activity.py",
+      "all_projected_fields_equal": true,
+      "exact_message_equal": true,
+      "message_sha256": "62e9bde16d73b7b995c6089f92532ebf2a78063dba6e176ffde87a7890430cb0",
+      "workflow_count": 489,
+      "selected_calls": 641,
+      "selected_results": 489,
+      "baseline_local_diagnostic_limit_seconds": 60,
+      "unchanged_product_limit_seconds": 10,
+      "baseline_sql": {
+        "binding": {
+          "ms": 6,
+          "rows": 1
+        },
+        "strategy": {
+          "ms": 3,
+          "rows": 1
+        },
+        "account": {
+          "ms": 1,
+          "rows": 1
+        },
+        "runs": {
+          "ms": 219,
+          "rows": 3406
+        },
+        "calls": {
+          "ms": 3016,
+          "rows": 641
+        },
+        "results": {
+          "ms": 8672,
+          "rows": 497
+        },
+        "snapshots": {
+          "ms": 834,
+          "rows": 497
+        },
+        "orders": {
+          "ms": 49,
+          "rows": 0
+        },
+        "fills": {
+          "ms": 1,
+          "rows": 0
+        }
+      },
+      "candidate_sql": {
+        "binding": {
+          "ms": 3,
+          "rows": 1
+        },
+        "strategy": {
+          "ms": 1,
+          "rows": 1
+        },
+        "account": {
+          "ms": 2,
+          "rows": 1
+        },
+        "runs": {
+          "ms": 85,
+          "rows": 3406
+        },
+        "calls": {
+          "ms": 685,
+          "rows": 641
+        },
+        "results": {
+          "ms": 2623,
+          "rows": 497
+        },
+        "snapshots": {
+          "ms": 474,
+          "rows": 497
+        },
+        "orders": {
+          "ms": 22,
+          "rows": 0
+        },
+        "fills": {
+          "ms": 0,
+          "rows": 0
+        }
+      },
+      "limitations": "Fixed workflows, timings are a separate local observation per query, not a service-level guarantee.",
+      "manual_sends": 0
+    },
+    "production_15_10_delivery": "PENDING_AS_OF_DEPLOYMENT"
+  },
+  "real_isolated_connectivity_rechecks": [
+    {
+      "role": "strategy",
+      "symbol": "DCE.M2701",
+      "input_sha256": "51cc79338487feb985333626d3abb438ff04483aa744979af36b4c7293ee1948",
+      "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+      "start": "2026-12-15T15:18:24.587629+00:00",
+      "end": "2026-12-15T15:18:54.855148+00:00",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "status": "COMPLETED",
+      "latency_ms": 30255,
+      "decision": "DEFER",
+      "tool_calls": 0,
+      "owner_calls": 0,
+      "side_effects": []
+    },
+    {
+      "role": "main_select",
+      "symbol": "DCE.I2701",
+      "input_sha256": "b91cad66518844ed3762b4896c57915619f8984067d30bef9ec6d8dd76512072",
+      "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+      "start": "2026-12-15T15:18:43.486467+00:00",
+      "end": "2026-12-15T15:19:15.880276+00:00",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "status": "COMPLETED",
+      "latency_ms": 32368,
+      "decision": "DEFER",
+      "tool_calls": 0,
+      "owner_calls": 0,
+      "side_effects": []
+    }
+  ],
+  "as_of_first_new_slots": {
+    "as_of": "2026-12-16 00:30:12.253885+08:00",
+    "scope_counts": {
+      "cohort_intent_links_as_of_end": 0,
+      "cohort_intent_links_recorded_before_start": 0,
+      "workflow_runs": 143,
+      "expert_traces": 111,
+      "full_plan_reviews": 0,
+      "intent_records": 0,
+      "resolved_intents": 0,
+      "deferred_intents": 0,
+      "rejected_intents": 0,
+      "linked_direct_orders_as_of_end": 0,
+      "direct_orders": 0,
+      "protection_orders": 0,
+      "ambiguous_protection_orders": 0,
+      "direct_fills": 0,
+      "protection_fills": 0,
+      "ledger_entries": 0,
+      "learning_reviews": 0,
+      "learning_freezes": 0,
+      "learning_results": 0,
+      "account_context_orders_not_cohort": 0
+    },
+    "fixed_schedule": {
+      "nominal_slots": 128,
+      "observed_slots": 128,
+      "missing_enqueues": 0,
+      "open_slot_unobserved": 0,
+      "warmup_not_due": 0,
+      "duplicate_enqueues": 2,
+      "records": 130,
+      "unexpected_records": 0,
+      "repeated_input_rows": 0,
+      "late_enqueue_records": 0,
+      "inside_09_23": {
+        "nominal_slots": 108,
+        "observed_slots": 108,
+        "missing_enqueues": 0,
+        "open_slot_unobserved": 0,
+        "warmup_not_due": 0,
+        "duplicate_enqueues": 0
+      },
+      "outside_09_23": {
+        "nominal_slots": 20,
+        "observed_slots": 20,
+        "missing_enqueues": 0,
+        "open_slot_unobserved": 0,
+        "warmup_not_due": 0,
+        "duplicate_enqueues": 2
+      },
+      "enqueue_time_policy_counts": {
+        "inside_09_23": 108,
+        "outside_09_23": 22
+      },
+      "missing_samples": [],
+      "unexpected_samples": []
+    }
+  },
+  "verification": {
+    "full": ".venv/bin/python -m pytest -q -o addopts='' tests/unit tests/property tests/contract",
+    "trial": "2851 passed, 2 skipped in 110.51s (0:01:50)",
+    "installed": "2851 passed, 2 skipped in 56.12s",
+    "opt_in_private_contexts": "2 passed, 22 deselected in 0.38s",
+    "full_installed_with_private_contexts": "2853 passed in 54.25s",
+    "private_context_command": "F=.runtime/arch008-research-inputs\nFAO_ARCH008_MODEL_VIEW_CAPTURE=\"$F/actual-main-budget-overflow-source-20261106.json\" \\\nFAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$F/model-view-budget-repair-existing-role-contexts-20261106.json\" \\\n.venv/bin/python -m pytest -q -o addopts='' --tb=no --show-capture=no tests/unit tests/property tests/contract",
+    "historical_evidence_and_window_counts": "123 passed in 1.00s",
+    "six_review_regressions": "6 passed in 1.66s",
+    "control_tools": "86 passed in 2.04s",
+    "recap_installed": "208 passed in 1.07s",
+    "ephemeral_recap": [
+      "3 passed, 1 warning in 0.23s",
+      "Extra SQL-to-recap and conflicting-receipt checks passed."
+    ],
+    "isolated_groups": [
+      {
+        "group": "disconnect",
+        "result": "20 passed in 8.08s",
+        "exit_code": 0
+      },
+      {
+        "group": "review",
+        "result": "22 passed in 10.21s",
+        "exit_code": 0
+      },
+      {
+        "group": "events",
+        "result": "22 passed in 4.69s",
+        "exit_code": 0
+      },
+      {
+        "group": "learning",
+        "result": "3 passed in 1.19s",
+        "exit_code": 0
+      },
+      {
+        "group": "clockpair",
+        "result": "1 passed in 1.09s",
+        "exit_code": 0
+      }
+    ],
+    "isolated_owner_tests": [
+      {
+        "test": "test_ten_market_owner_routing_postgresql",
+        "result": "10 passed in 1.71s"
+      },
+      {
+        "test": "test_arch_008_strategy_data_owner_postgresql",
+        "result": "4 passed in 2.19s"
+      },
+      {
+        "test": "test_arch_007_owner_research_postgresql",
+        "result": "13 passed in 1.41s"
+      },
+      {
+        "test": "test_arch_004_plan_owner_postgresql",
+        "result": "27 passed in 1.89s"
+      }
+    ],
+    "isolated_owner_roundtrips": {
+      "synthetic_instruments": [
+        "CZCE.CF701",
+        "DCE.C2701",
+        "DCE.I2701",
+        "DCE.LH2701",
+        "DCE.M2701",
+        "DCE.PP2701",
+        "DCE.Y2705",
+        "SHFE.AU2702",
+        "SHFE.CU2701",
+        "SHFE.FU2701"
+      ],
+      "flat": 10,
+      "orders": 20,
+      "fills": 20,
+      "ledger_entries": 30,
+      "zero_residual": 10,
+      "real_routes": 0,
+      "provider_calls": 0
+    },
+    "reproduction": "Commands in report.md. Counts from overlapping suites must not be added. All PostgreSQL write tests on disposable clusters only.",
+    "changed_static_checks": [
+      "All checks passed!",
+      "29 files already formatted",
+      "Success: no issues found in 7 source files"
+    ],
+    "static_commands": "set -eo pipefail\nD=evidence/arch-008/2026-12-15/connection-isolation\n.venv/bin/ruff check src/futures_agent_os/agent_orchestration/arch_full_phase.py src/futures_agent_os/agent_orchestration/research_model_view.py src/futures_agent_os/agent_orchestration/simulation_window_evidence.py src/futures_agent_os/agent_orchestration/simulation_review_facts.py tests/contract/test_arch_008_full_plan_contract.py tests/contract/test_simulation_review_facts.py tests/contract/test_simulation_window_evidence.py tests/contract/test_ten_simulation_strategy.py tests/integration/test_ten_simulation_full_phase_postgresql.py src/futures_agent_os/channel_gateway/feishu_main_activity.py tests/unit/test_activity_nomination.py src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_experts.py tests/contract/test_arch008_connection_isolation.py tests/unit/test_activity_availability.py tests/integration/test_arch_007_scheduler_events_postgresql.py \"$D\"\n.venv/bin/ruff format --check src/futures_agent_os/agent_orchestration/arch_full_phase.py src/futures_agent_os/agent_orchestration/research_model_view.py src/futures_agent_os/agent_orchestration/simulation_window_evidence.py src/futures_agent_os/agent_orchestration/simulation_review_facts.py tests/contract/test_arch_008_full_plan_contract.py tests/contract/test_simulation_review_facts.py tests/contract/test_simulation_window_evidence.py tests/contract/test_ten_simulation_strategy.py tests/integration/test_ten_simulation_full_phase_postgresql.py src/futures_agent_os/channel_gateway/feishu_main_activity.py tests/unit/test_activity_nomination.py src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_experts.py tests/contract/test_arch008_connection_isolation.py tests/unit/test_activity_availability.py tests/integration/test_arch_007_scheduler_events_postgresql.py \"$D\"\n.venv/bin/mypy --follow-imports=silent src/futures_agent_os/agent_orchestration/arch_full_phase.py src/futures_agent_os/agent_orchestration/research_model_view.py src/futures_agent_os/agent_orchestration/simulation_window_evidence.py src/futures_agent_os/agent_orchestration/simulation_review_facts.py src/futures_agent_os/channel_gateway/feishu_main_activity.py src/futures_agent_os/adapters/codex_app_server.py src/futures_agent_os/agent_orchestration/arch_experts.py",
+    "whole_repo_mypy": [
+      "src/futures_agent_os/adapters/tqsdk_quote_capture.py:340: error: Argument 1 to \"canonical_json_text\" has incompatible type \"dict[str, object]\"; expected \"JsonValue\"  [arg-type]",
+      "src/futures_agent_os/adapters/grok_simulation_runtime.py:902: error: Argument 1 to \"canonical_sha256\" has incompatible type \"dict[str, object]\"; expected \"JsonValue\"  [arg-type]",
+      "Found 2 errors in 2 files (checked 267 source files)"
+    ],
+    "identical_existing_type_errors": true,
+    "preserved_earlier_failures": [
+      "Rejected v1 transient failures vs final provider error and receipt binding priority",
+      "Rejected v2 historical timeout marker took priority over profile rejection on re-read",
+      "Original and staged UTC-vs-Shanghai calendar fixture failure at local midnight",
+      "Whole-file comparison includes nonpersistent rotating logs. Database-only reproduction matches the durable section exactly."
+    ]
+  },
+  "independent_review": {
+    "original/main-controller-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "PASS_FOR_MAIN_CONTROL_TOOLS_ONLY",
+      "sha256_of_local_review": "b5be569475dc9d0fe71f0587ab7b2394c2eb3f17436dcd67e5ea1f90f93e67f2"
+    },
+    "original/main-integration-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "ACCEPT_FOR_GUARDED_DEPLOYMENT",
+      "sha256_of_local_review": "a051aee91293e103ab9a2d6bea1be7b6546942f5460a3cae3c96c82d83d83af7"
+    },
+    "original/main-source-review-v2": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "BLOCKED",
+      "sha256_of_local_review": "b6b796f554726192098f2f5cffb95f864025fd8cf37f4f2e6a2d65eee976dbfb"
+    },
+    "original/main-source-review-v3": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider revision/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "SOURCE_ACCEPTED_DEPLOYMENT_PENDING_INTEGRATION_FAILURE_REVIEW",
+      "sha256_of_local_review": "6450362cd7256198fb89dd4b2d88f64e2f61a6429bdc753ddf429d6c139d3791"
+    },
+    "original/main-source-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "BLOCKED",
+      "sha256_of_local_review": "a1ca95940ea94864659e915f1baadf27979398bb78f1b7f5e9d8a8ce8ab78762"
+    },
+    "original/recap-release-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; exact provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "ACCEPT",
+      "sha256_of_local_review": "fe15ce98268542510a222ef5bf6a80ddbbe02b7965e6a843329231d8a63b5316"
+    },
+    "recap_conflict/recap-release-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "ACCEPT",
+      "sha256_of_local_review": "0bcf4a6d2b66db3dbec908f9bb4a96c4cfc41596a798b3c0d970d8f8275dc2cf"
+    },
+    "watch/watch-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "ACCEPT",
+      "sha256_of_local_review": "da35eb2c5ac1f889d937edcfabaf577b0b893445160c99648c43dc2aba7e8eff"
+    },
+    "watch_recap/recap-release-review": {
+      "reviewer_identity": "/root/release_review",
+      "actual_model": "Codex; system GPT-6; precise provider model/profile NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED",
+      "status": "ACCEPT",
+      "sha256_of_local_review": "2c599ec56c09feb60c786421cf75bd52f043d841b9093c304e922b8005b1cb3f"
+    }
+  },
+  "evidence_program_sha256": {
+    "check_owners.py": "647aefa6ab777fd1b5f3cbcd78a2822e389dc965a2233b79e4eb55b0ba99b5f3",
+    "check_postgres.py": "552af7edb0370fb7dd8afd382958a250775a95c227ecc74d56d29a1ae2d81ab7",
+    "connection_window.py": "008b9059bf2d9cc136e0c27cad379fc8edd47d938221ea7e64425ed03ceb416a",
+    "isolation_replay.py": "34b40abb6b922d4608807e044b5b4f414ecbc54e24de7d37e6f006dc3a0a1a7c",
+    "offline_burst.py": "4e3c9b4eb704ade05621bb207aaa807bc6064f63494c5820e9b120301fb40a30",
+    "recap_readback.py": "1bd67f35613ba763ad4189f6cb7c19f62c79721f139a9830b745c4d2b5bacd25",
+    "reconnection_pg.py": "d3b8a16be7ef5bc41c11436e4c6b1e958bc10938a40e62c6224582d2da8d64a0",
+    "restart_slots.py": "9adc27fcf82cedf7e96d831533759f3cc08194bb9449435039a5ae3896103d24",
+    "test_window_counts.py": "595cbbc72daaed6690a557bb46b6ddc3efdba6e29a6ccd6228b3be55aafb2c5b",
+    "trading_date_pg.py": "5a3fc1caf4b6975f4f39f21731ee2da7978d38a892ba80817d70f2532c09b04e",
+    "window_counts.py": "0272c78b02be3f7a677e1472a9e7343dd259fc8df72eb24b0d00316099cd9a98"
+  },
+  "evidence_sha256": {
+    "by-symbol-night.json": "b7404adbf129f8ef236390961cdbfd54fa2e9c642e8660c6663aef366ab8d48d",
+    "by-symbol-previous.json": "8c7a621354eccf3294770260ba8a6b9458c6cf25ca7ae306a0dc0dca1e90cba5",
+    "night.json": "9713e58491578bbfb6abfebe03c6729e206524239ef82fa189d2602b731d9512",
+    "offline-replay.json": "c20505a23b57733a4c64079912dbac57c89d0037e8eb116559ec27731ec87071",
+    "paired-requests.json": "218a65344fe39fe6426664d89dfbde54b40f9d0ea6e921ed83dcf186d2181ba1",
+    "restart-calendar.json": "5e8e76293be7e4ca8e38ef1e4ac1ed070e3fabe5e583586043f151ceeca36d6a",
+    "restart-slots.json": "613d45129cccf0cb0cf99c0a6fc6fa9f7c18d7f71845216f570cf15aaf428785"
+  },
+  "pending_at_restart": [
+    "Fresh eligible trading judgments on the next natural session",
+    "Check the scheduled daily recap after its normal emission",
+    "Natural candidate, plan, simulated order/fill, accounting, protection and post-trade review remain subject to observed events."
+  ]
+}

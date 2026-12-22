@@ -1,0 +1,165 @@
+{
+  "checks": [
+    {
+      "check": "all final runbook local link paths exist",
+      "result": "PASS",
+      "detail": [
+        "../SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md#3-\u4ea7\u54c1\u5951\u7ea6\u4e0e\u5b89\u5168\u4e0d\u53d8\u91cf",
+        "ARCH007-PRODUCER-CUTOVER.md",
+        "ARCH007-SOURCE-EVENT-RECOVERY.md",
+        "ARCH007-OWNER-RESEARCH-PROJECTION.md",
+        "../ARCH-006-GROK-CHANNEL-RUNBOOK.md",
+        "../ARCH-005-LEARNING-RUNBOOK.md",
+        "../../evidence/arch-008/session-template.json",
+        "../../evidence/arch-008/preparation.json",
+        "../../evidence/arch-007/2026-11-03/acceptance.json",
+        "../../evidence/arch-008/preparation-readback.json",
+        "../../evidence/maint-001/retention-2026-10-22.json"
+      ]
+    },
+    {
+      "check": "template remains unexecuted",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "check": "all 12 acceptance rows pending without evidence",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "check": "all drills unexecuted and unauthorized",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "check": "calendar window unselected",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "check": "preservation not falsely completed",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator status --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator service status --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator account status --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator account positions --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator market context --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator review pending --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator lessons query --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator market history --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator report daily --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/futures-agent-os operator review context --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/python scripts/arch007_installed_channel.py --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "supported help: .venv/bin/python scripts/probe_arch007_owner_research.py --help",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "production_connected": false
+      }
+    },
+    {
+      "check": "final focused whitespace diff",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    {
+      "check": "final saved coordinator snapshot explicitly preparation only",
+      "result": "PASS",
+      "detail": {
+        "observed_at": "2026-11-03 02:28:07.903598+08:00",
+        "source": "evidence/arch-008/preparation-readback.json"
+      }
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "runtime_connected": false,
+  "runtime_writes": false,
+  "external_messages": false,
+  "link_count": 11,
+  "validation_timing": "12 CLI help probes completed successfully on frozen prep interfaces before metadata-only snapshot/verdict wiring; same CLI source unchanged. Final links, snapshot limitations and focused diff rechecked after wiring. Redundant full CLI rerun cancelled under concurrent global scan CPU load; no failure observed."
+}

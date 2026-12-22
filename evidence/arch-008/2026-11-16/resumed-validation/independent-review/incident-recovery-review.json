@@ -1,0 +1,71 @@
+{
+  "status": "ACCEPT_EXACT_INCIDENT_CONTINUATION_ONLY_AFTER_COMPLETE_ISOLATED_PHASE_REPLAY",
+  "reviewed_at": "2026-11-16T03:58:26.986182+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_escalated_implementation": true
+  },
+  "implementation_route": "Policy7 escalation to independent Astra/medium implementation; reviewer Sol/medium",
+  "frozen_files": {
+    "recover.py": "da38e39b2e3e219e4587d0fc5ac70846407243b5598c8b4d39b3099d094b4cec",
+    "test_recovery.py": "cd911f9f8548e41e277a10e4f605bace84b7b3b23d6f9a05cc09177f97ce7423",
+    "fixture.sql": "fc13f631101c65e8f5cba3686262ab00246910fa0cdd2d051d584a05b84f710b",
+    "check.sh": "cfd8c97dde37ef7f6855997300b5bacf2d6f456958feb7470ad55cf37db21a41"
+  },
+  "prior_helper_sha256_required": "ba76992959078c1e452d77d075fb1ec47048d0aabbcd3682e0c09ed15f7df6a6",
+  "manifest_sha256_required": "1c984baa262cbb36a4b5331e9c4dcafd58727cf91758ca99f8a9fb9b9bf4a2fa",
+  "prior_review_limits": "Initial static helper ACCEPT missed SQL roles; repaired SQL-only ACCEPT then lacked full phase coverage. Both failures/holds and corrections preserved. This acceptance replaces only installer recovery boundary, not field/task acceptance.",
+  "stop_failure_diagnosis": {
+    "reproduced_failure": "Original helper preflight/pause/stop-install raises exact SERVICE_NOT_UNLOADED when real LaunchdServiceControl.stop receives fake bootout0 followed by transient terminating/loaded state, then later unloaded. SQL fence stays committed, old product bytes remain untouched.",
+    "actual_ambiguity": "Original journal rendered only RuntimeError, so actual code was not directly retained.28ms timing excludes explicit10s PID-wait timeout; exact readonly economic fingerprints remained unchanged; reconstructed SERVICE_NOT_UNLOADED is supported by complete original-path replay and incident state, not a recovered raw exception string.",
+    "repair": "Does not attempt another stop or general retry. One-incident continuation requires actual target unloaded, oldPIDabsent, exact paused/fence incident before reading token into memory.",
+    "failure_logging": "New fixed Gate codes emitted; arbitrary SQL/exception chains/params never rendered."
+  },
+  "recovery_boundary_verified": [
+    "Exact original request_id, stop_requested_at11:47:40.303356CST and pause command processed_at11:47:35.636895CST/status, paused flag, no ACK and no pending commands.",
+    "Exact account/scope/internal-main ACTIVE generation5/config, fixed plist/args/source/config/14profile/policy identities and all five economic-table fingerprints.",
+    "Session CONTROL_LOCK_KEY and control->account locks maintained. Token may only be acquired under those exact gates and remains in process memory; any later token change refuses.",
+    "Target actually unloaded/oldPID absent and old four-file byte state required before install; no arbitrary existing-fence adoption, fake ACK or bare clear.",
+    "Real backups/copy/hash verification and actual installed test subprocess resolve both modules under this ROOT/src; exact120 provider-fixture tests pass.",
+    "Same pilot starts with a new runningPID, launchd first-run counter1 and fresh log boundary. Only a complete exact-scope STARTED line after captured inode/size permits own-token clear; old line keeps token+phase for same-session retry.",
+    "Clear remains paused and flat; no resume phase, no authority/risk/profile/policy expansion."
+  ],
+  "independent_complete_validation": {
+    "command": "PYTHONPATH=evidence/arch-008/2026-11-16/resumed-validation/deployment/escalation sh evidence/arch-008/2026-11-16/resumed-validation/deployment/escalation/check.sh -q /Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/independent-review/test_independent_recovery_edges.py --junitxml=/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/independent-review/recovery-full-phases-final.xml",
+    "result": "11 passed / zero failures/errors/skips",
+    "implementation_cases": 7,
+    "new_independent_cases": 4,
+    "sql": "Each check creates a fresh fao_arch004_shadow_arch008_incident_* database, migrates0036, real SQL/roles then trap drops it; zero production connections.",
+    "filesystem": "Isolated complete repo copies, actual source/test installation and real nested pytest run; production files not mutated.",
+    "service": "Fake launchd uses real LaunchdServiceControl parser, with original delayed bootout reproduced and new asynchronous bootstrap. No actual launchctl invocation.",
+    "nested_installed_result": "120 passed, one harmless pytest rewrite warning; both imports verified as isolated installed ROOT/src. Copied log recovery-installed-targeted.log.",
+    "extra_guards": [
+      "Loaded target refuses before adoption",
+      "Changed original source refuses before adoption",
+      "Old STARTED alone retains pause/fence, fresh later line clears within same session",
+      "Crash/relaunch runs2 refuses clear"
+    ],
+    "earlier_failed_replay": "First1FAIL/6PASS due temporary tree omitted public scripts capability probe;112passed8FileNotFoundError nested tests. Fixture scripts copy repaired; original logs retained."
+  },
+  "production_execution_conditions": [
+    "Run only exact frozen recover.py with --continue-114740 from repository in one persistent stdin session; phases recover/install/verify-installed/start/clear-stop/exit.",
+    "Inspect every phase result. Awaiting-started allows only same-session clear-stop retry after genuine new STARTED; do not restart to regain an unknown/new fence.",
+    "Any mismatch leaves paused/fenced; stop and preserve state for explicit inspection. Do not clear directly or fabricate ACK.",
+    "ROOT must read back installed source/new PID/config/14profile/policy/economic facts; current market readiness and canonical resume are separate afternoon gates."
+  ],
+  "remaining_scope": [
+    "No real provider availability/recovery guarantee or post-install natural analysis proved.",
+    "Old pre-install successful natural runs cannot validate this candidate deployment.",
+    "ARCH-008 overall remains PENDING; live trading prohibited and original simulation authority unchanged."
+  ],
+  "reviewer_actions": {
+    "production_database_connections": 0,
+    "production_mutations": 0,
+    "real_launchd_calls": 0,
+    "real_model_calls": 0,
+    "disposable_SQL_and_filesystem_tests": true
+  }
+}

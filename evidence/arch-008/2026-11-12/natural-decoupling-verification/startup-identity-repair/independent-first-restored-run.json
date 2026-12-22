@@ -1,0 +1,129 @@
+{
+  "run_id": "c2adbecd-0628-5cb1-931d-d450e9df6afc",
+  "created_at": "2026-11-12 21:30:37.279181+08:00",
+  "trigger_origin": "SCHEDULE",
+  "trigger_payload": {
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "calendar_assumption": null,
+    "calendar_sha256": "e19930527398b2730bb87a0de9383376894c278f4a6c10a6999b82e2a1f793a9",
+    "calendar_source_ref": "tqsdk:quote:observed-day-session:8bfbdd8c508861ee8baefd3512a3ba20e314c94d332a9f1a81b47d0f68036036:tqsdk:api:get_trading_calendar",
+    "calendar_version": 1,
+    "decision_scope": "main-lh-i-simulation",
+    "instrument": "DCE.I2701",
+    "phase_end": "2026-11-12T15:00:00+00:00",
+    "phase_start": "2026-11-12T13:00:00+00:00",
+    "scheduled_for": "2026-11-12T13:30:00+00:00",
+    "session": "provider-observed-night-1",
+    "trading_date": "2026-11-13"
+  },
+  "claim": {
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "decision_scope": "main-lh-i-simulation",
+    "generation": 5,
+    "producer_id": "internal-main"
+  },
+  "source_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/c2adbecd-0628-5cb1-931d-d450e9df6afc/6403effe4508691382a073099b69e663b003ce4178164f14bb3d9303eb425d16.json",
+  "assessment": {
+    "version": "arch008-strategy-data/1",
+    "binding": {
+      "horizon": "intraday",
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "scope": {
+        "decision_scope": "main-lh-i-simulation",
+        "instrument": "DCE.I2701"
+      },
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1"
+    },
+    "status": "DATA_SUFFICIENT",
+    "gaps": [],
+    "required_roles": [
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst"
+    ],
+    "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+    "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+    "source": "qualified_ram_q4_bid_ask_quotes",
+    "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY"
+  },
+  "window_buckets": [
+    "2026-11-12T13:30:00+00:00",
+    "2026-11-12T13:31:00+00:00"
+  ],
+  "raw_three_provider_inputs_exact_equal_to_stored_snapshot_and_assessment": true,
+  "chain": [
+    {
+      "role": "main_select",
+      "status": "COMPLETED",
+      "summary": "Defer the registered current-quote hypothesis pending Strategy and independent Critic, Portfolio and Risk assessment. The three reviewed DCE.I2701 simulation trades from source scope maint003-live-pilot lost CNY 550 plus CNY 40.905 fees; one protective exit filled below its recorded stop. These account-specific observations warrant caution about costs and stop execution, but neither establish performance nor reject the separate current-quote hypothesis. The frozen persistence experiment still needs untouched observations and complete opportunity/exit replay; its background NEED_MORE_DATA does not block this separate data-sufficient contract.",
+      "decision": "DEFER"
+    },
+    {
+      "role": "strategy",
+      "status": "COMPLETED",
+      "summary": "Data eligibility is satisfied, but displayed depth alone does not establish a protected directional opportunity. Defer pending a complete falsifiable intent and required independent reviews.",
+      "decision": "DEFER"
+    },
+    {
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "summary": "NO_ELIGIBLE_CANDIDATE. Data eligibility passes, but Strategy defers and required independent reviews are absent. The three supplied closed DCE.I2701 simulation trades recorded losses of CNY 350, 100 and 100, plus fees of 13.605, 13.660 and 13.640 respectively. The first exited at 678.5 despite a recorded 681.0 stop, reinforcing executable-exit uncertainty. These maint003-live-pilot trades, limited to the supplied account and instrument, motivate caution rather than prove performance of the selected hypothesis. A protected falsifiable intent and independent reviews remain necessary; separate frozen persistence research still needs complete opportunity/exit replay and untouched post-freeze evidence.",
+      "decision": "DEFER"
+    }
+  ],
+  "fan_in": [
+    {
+      "role": "strategy",
+      "status": "DEFERRED",
+      "reason": null,
+      "usage": {
+        "compute_units": 1,
+        "tokens": 24484,
+        "tool_calls": 0,
+        "wall_millis": 31687
+      }
+    },
+    {
+      "role": "pre_trade_critic",
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    },
+    {
+      "role": "portfolio",
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    },
+    {
+      "role": "risk_analyst",
+      "status": "SKIPPED",
+      "reason": "dependency did not produce a usable artifact",
+      "usage": {
+        "compute_units": 0,
+        "tokens": 0,
+        "tool_calls": 0,
+        "wall_millis": 0
+      }
+    }
+  ],
+  "owner": {
+    "outcome": "DEFER",
+    "reason": "FULL_PLAN_PHASE_REQUIRED"
+  },
+  "interpretation": "POST_SOURCE_INSTALL_PRE_RESUME_FIRST_PROOF_ONLY; exclude from >=2 created-after-resume I samples",
+  "overall": "IN_PROGRESS/PENDING"
+}

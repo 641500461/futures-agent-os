@@ -1,0 +1,69 @@
+{
+  "schema_version": "arch008-native-generation-alignment/2",
+  "recorded_at": "2026-11-04T15:29:32.956056+00:00",
+  "status": "SOURCE_DELTA_TESTED_AWAITING_INDEPENDENT_PRECALL_REVIEW",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "provider_reasoning_metadata": "NOT_EXPOSED",
+  "actual_v2_provider_call_performed": false,
+  "production_mutations": false,
+  "generic_mvp_or_main_contract_changed": false,
+  "contract": "arch008-native-supported-proposals/2",
+  "delta_files": [
+    "scripts/prepare_arch008_research_proposals.py",
+    "tests/contract/test_arch_008_research_proposals.py",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md"
+  ],
+  "freeze_display": "SHA256_PREFIX7_FULL_LOCAL_ONLY",
+  "freeze": {
+    "scripts/prepare_arch008_research_proposals.py": "4a0475a",
+    "scripts/run_arch_learning_worker.py": "e030a39",
+    "scripts/run_arch007_learning_daemon.py": "7cd266c",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "32dc10c",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c7b49d",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "7a7ad13",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1e1a53d",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1cdb961",
+    "src/futures_agent_os/learning_review/arch_learning.py": "d0ab29b",
+    "migrations/versions/0035_arch_008_research_proposals.py": "e146d13",
+    "tests/contract/test_arch_008_research_proposals.py": "dd2c7e3",
+    "tests/integration/test_arch_008_research_proposals_postgresql.py": "6cf14c6",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md": "48ebe56"
+  },
+  "full_source_freeze_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/hypothesis-source-freeze-v2.json",
+  "retained_v1": "Original actual two proposals/zero accepted outputs remain private and unchanged; no text repair, template fallback, automatic retry or outcome forcing.",
+  "new_contract": [
+    "Compiler FOLLOW/daily-close/exact market state/signal_accuracy/frozen threshold policy and fixed comparison scope supplied BEFORE native generation and request hashing.",
+    "DECLINE_NO_SUPPORTED_HYPOTHESIS with [] is legitimate; PROPOSED contains 1 to 3 distinct supported ideas.",
+    "Generic MVP/Main prompts/schemas unchanged.",
+    "No new claim of alpha, current edge, strategy qualification or activation.",
+    "Unsupported semantic proposal failures and scientific decline are distinct from missing data."
+  ],
+  "tests": {
+    "proposal_contract_tests": 29,
+    "added_alignment_tests": 7,
+    "new_alignment_coverage": [
+      "actual request carries compiler subset before hash; exact request matches receipt hash",
+      "generic schema unchanged",
+      "explicit zero-hypothesis decline without forced count",
+      "INVERT, other metric, other condition rejected",
+      "empty PROPOSED and nonempty DECLINE rejected",
+      "one invocation only, no implicit retry"
+    ]
+  },
+  "verification": [
+    {
+      "command": ".venv/bin/pytest -o addopts= -q tests/contract/test_arch_008_research_proposals.py tests/contract/test_arch_007_operational_wrappers.py tests/contract/test_arch_005_learning_consumer.py",
+      "result": "59 PASS"
+    },
+    {
+      "command": ".venv/bin/ruff format --check <two delta Python files>; .venv/bin/ruff check <two delta Python files>",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src",
+      "result": "PASS_224_SOURCE_FILES"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "status": "ACCEPT_SOURCE_AND_ISOLATED_TEN_SIMULATION_MECHANISM",
+  "task": "ARCH-008",
+  "qualification_scope": "CURRENT_SIMULATION_DATA_CONTRACT_AND_IMPLEMENTATION_ONLY_NOT_STRATEGY_PROMOTION_OR_NATURAL_TRADING_ACCEPTANCE",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_runtime_implementation": true,
+  "grant_authorship_boundary": "Reviewer prepared source grant candidate at parent request; parent independently checked/accepted that candidate. No claim this reviewer independently reviewed their own grant generator.",
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T07:07:19.369382+00:00",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "source_sha256": {
+    "scripts/prepare_simulation_universe.py": "7d1a0068953e0a920408a92f9069e3864add143fb2455bffea558fb883a4cabe",
+    "scripts/run_live_event_pilot.py": "8e8fa3ec2c34f91d79a5713af1b37ebdb869f3a66b4a1993aa456ba89ded6a88",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1a322e0109d4e0a73e1dca0d0f63c4f3cf5d596c291e80e25676750949cf1ea7",
+    "src/futures_agent_os/adapters/main_market_evidence.py": "7c2b5d01cdfdfa8b4082ca642f7adf9eee35e46744dec776fbf4f4fe134945cf",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "4e6ee3fc61109d18e3285fc91e1a3d387edbec1e10a473c43080fb2f49142276",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "0c328b0df563231e5f1e6db5e5af500bb0df05b88ef787a397740584467742ef",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "bd776b26b31011a4986e559059d0be5d1f28a990ff4e4fdb940ac78bc456bae4",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "ce6468216ef601c158065b42d3c936295900cc87e0c3d4188b066b5ff342fd39",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "29425b7b2a4742e0b1e9e7e49a48757f387aaac300f7040df6670ce7a55233c6",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "c62c9f9146a369b27fb3892eb7867ccfd6d06a106b1b8af60f9b3da7999e1b16",
+    "src/futures_agent_os/agent_orchestration/simulation_watch_window.py": "9675f09527043e0d69db485a35a7a3df958e8b1c9ac33caf6cede58838ae6c6b",
+    "src/futures_agent_os/agent_orchestration/universe_authority.py": "84f3e1c81bd04eaf6128b5a228d5f10cd60d3bf89a0bee8780efdfecc7de5ab7",
+    "src/futures_agent_os/channel_gateway/main_on_demand.py": "26a550e94016f5f8e7f8dc98040651af7d5bd397157cb32c245141cc6df3de2c",
+    "tests/contract/test_ten_simulation_strategy.py": "912122dd53c9d3d5339d2bfd4e5eebec698710bb6dda4c1c6891ad150f8ff50b",
+    "tests/integration/test_ten_simulation_full_phase_postgresql.py": "302c314806af8c4a184f9164a1b9b8982b05b52edf204daf48bb144d91eb915c"
+  },
+  "market_rule_sha256": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3",
+  "runtime_artifacts_sha256": {
+    ".runtime/ten-simulation-20261209/candidate/installed.json": "ad49c0af6a936c514fd816cb6f677827c630e3cb4c75bc44b412b34aa02ce404",
+    ".runtime/ten-simulation-20261209/candidate/execution-policy.json": "4eea6bcb673c37777dc4ac95c82ba7b82af06a7022f5a825795c1cae70935c41",
+    ".runtime/ten-simulation-20261209/market-inputs/grant.json": "bf7a339353fe228d70cbc619ac321e614c46f73d93c3e8140524484b854f11ca",
+    ".runtime/ten-simulation-20261209/market-inputs/identity-date-relations.json": "5beaff9594af16f0b782dc51f59e8877497e16c228135a08cfbb1af3ae7198aa"
+  },
+  "independent_tests": [
+    {
+      "scope": "Direct8 graph, compact views, existing expert/data graph, runtime/boundary contracts",
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -q tests/contract/test_ten_simulation_strategy.py tests/contract/test_ten_market_runtime.py tests/contract/test_arch_008_research_model_view.py tests/contract/test_arch_008_model_view_callsites.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_main_research_window.py tests/contract/test_legacy_pilot_configured_scope.py",
+      "passed": 123,
+      "skipped": 2,
+      "seconds": 13.13
+    },
+    {
+      "scope": "Bulk identity/startup and opening-hours/legacy path",
+      "passed": 103,
+      "seconds": 1.47,
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_ten_market_runtime.py tests/contract/test_legacy_pilot_configured_scope.py tests/contract/test_main_research_window.py"
+    },
+    {
+      "scope": "Disposable PostgreSQL typed authority append",
+      "passed": 5,
+      "seconds": 1.44,
+      "database": "fao_arch004_shadow_universe_release_20261209"
+    },
+    {
+      "scope": "Disposable PostgreSQL derived full-plan reviews",
+      "passed": 3,
+      "seconds": 3.64,
+      "database": "fao_arch007_shadow_budget_activation_20261202"
+    },
+    {
+      "scope": "Disposable PostgreSQL exact10 accepted plan→order→fill→protect→ledger conservation",
+      "passed": 10,
+      "seconds": 2.15,
+      "database": "fao_arch004_shadow_ten_owner_runtime_20261209",
+      "rules_sha256": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3"
+    }
+  ],
+  "confirmed": [
+    "New8 dispatch Strategy from qualified data directly; mandatory independent Critic/Portfolio/Risk and complete plan/owner remain.",
+    "Additional-market model views contain derived market features/economics and own proposed plans; raw quote rows/windows remain local. Full plan and on-demand research use derived source view.",
+    "LH deterministic scanner and I existing route remain under their original contracts; new data contracts exact instrument/version/hypothesis.",
+    "Per-market lineage cache reserves3 source windows each; busy contracts cannot evict another current market.",
+    "New opening operator window09:00–23:00 checked at analysis start and immediately before owner submit; protection consumption remains separate.",
+    "Bulk static identity validates one exact row per requested contract with no missing/duplicate/wrong symbol; legacy pair path unchanged. Static catalog identity never certifies current execution quote.",
+    "Typed single-account Mandate1→2, Mode14→15 and producer fence preserve risk/actions/quantity/cutoff; no second owner account or real routing.",
+    "Narrow pair delivery correction matches prior written no-delivery-month-open local policy: LH1→2,I2→3; only Jan1 open cutoff/provenance/new effective start/version differ; fees/margin/limits/offset/effective-until preserved. Prior Dec1 rejection evidence remains."
+  ],
+  "evidence_limits": [
+    "ten-q4-readback.json transparently transcribes successful terminal contract list after probe file overwrite; individual snapshot IDs were not preserved. This reviewer did not independently recollect live Q4 and does not certify postrelease Q4.",
+    "Source rule/catalog evidence and synthetic owner paths cannot substitute natural model→order/fill/ledger/review outcomes.",
+    "Closed-session deployment controller acceptance is separate and pending.",
+    "Rule validity is separate from source grant lifetime: pair rules expire at TradingDate2026-12-11; source grant09:41 protection buffer alone does not certify valid Q4/protection across expired rule date. Existing exposure must remain within valid rule/calendar/source availability.",
+    "ARCH-008 overall remains IN_PROGRESS; no performance or strategy-promotion claim."
+  ],
+  "production_mutations_by_reviewer": 0,
+  "new_provider_calls_by_reviewer": 0
+}

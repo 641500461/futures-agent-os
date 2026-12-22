@@ -1,0 +1,204 @@
+{
+  "observed_at": "2026-11-04 22:42:43.731788+08:00",
+  "readonly_repeatable_read": true,
+  "resume": {
+    "status": "COMPLETED",
+    "processed_at": "2026-11-04 22:41:35.151159+08:00",
+    "error_code": null
+  },
+  "producer": {
+    "producer_id": "internal-main",
+    "generation": 13,
+    "state": "ACTIVE",
+    "installed_config_match": true
+  },
+  "control": {
+    "paused": false,
+    "stop_fence_present": false
+  },
+  "service": {
+    "status": "RUNNING",
+    "started_at": "2026-11-04 22:38:23.267897+08:00",
+    "heartbeat_at": "2026-11-04 22:42:43.573329+08:00",
+    "last_quote_at": "2026-11-04 22:42:43.509664+08:00"
+  },
+  "heartbeat_age_seconds": 0.158459,
+  "exact_ag_context": {
+    "quality": "Q4_EXECUTION",
+    "expires_at": "2026-11-04T14:43:13.142869+00:00",
+    "fresh": true
+  },
+  "open_outages": 0,
+  "canonical_sql_authority_scope_bundle_original_cutoff_pass": true,
+  "business_comparisons": {
+    "grok_simulation_account": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_simulation_order": {
+      "before": 2,
+      "after": 2,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_simulation_fill": {
+      "before": 2,
+      "after": 2,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_simulation_lot": {
+      "before": 0,
+      "after": 0,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_simulation_ledger": {
+      "before": 3,
+      "after": 3,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_learning_trade_review": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_operator_review": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_operator_daily_report": {
+      "before": 20,
+      "after": 20,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_operator_weekly_report": {
+      "before": 6,
+      "after": 6,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_operator_work": {
+      "before": 2233,
+      "after": 2233,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "grok_channel_receipt": {
+      "before": 134,
+      "after": 134,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 0
+    },
+    "arch_legacy_work_transfer": {
+      "before": 1502,
+      "after": 1504,
+      "old_rows_exactly_retained": true,
+      "changed_or_missing_old": 0,
+      "new": 2
+    }
+  },
+  "postresume_runs": [
+    {
+      "run_id": "123e88c3-5f58-58ce-bba0-03e91a2391b8",
+      "trigger_origin": "ACCOUNT",
+      "created_at": "2026-11-04 22:42:40.611588+08:00",
+      "run_status": "DEFERRED",
+      "current_stage": "OPPORTUNITY_SCAN"
+    }
+  ],
+  "postresume_traces": [
+    {
+      "task_key": "arch007:producer-claim",
+      "recorded_at": "2026-11-04 22:42:40.842060+08:00",
+      "status": null,
+      "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE",
+      "provider_started_at": null,
+      "provider_status": null,
+      "response_id": null,
+      "model": null,
+      "effort": null,
+      "runner": null,
+      "decision": null,
+      "producer_generation": null
+    },
+    {
+      "task_key": "main_select",
+      "recorded_at": "2026-11-04 22:43:09.306092+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:42:41.196482+00:00",
+      "provider_status": "completed",
+      "response_id": "01a1a703-1d41-7a13-ab7b-96a0832ec1f2",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER",
+      "producer_generation": null
+    },
+    {
+      "task_key": "market_regime",
+      "recorded_at": "2026-11-04 22:43:28.615218+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:43:09.639548+00:00",
+      "provider_status": "completed",
+      "response_id": "01a1a703-8c55-7223-b6c4-5f1a79eaea65",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER",
+      "producer_generation": null
+    },
+    {
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-04 22:43:47.773986+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:43:28.961116+00:00",
+      "provider_status": "completed",
+      "response_id": "01a1a703-d7af-7623-bf9b-b4d4ef70c4f4",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER",
+      "producer_generation": null
+    }
+  ],
+  "postresume_artifacts": [
+    {
+      "run_id": "123e88c3-5f58-58ce-bba0-03e91a2391b8",
+      "failure_code": null,
+      "research_failure_code": null,
+      "internal_runtime": {
+        "reason": "FULL_PLAN_PHASE_REQUIRED",
+        "outcome": "DEFER"
+      }
+    }
+  ],
+  "provider_runner_matches_current_pinned": true,
+  "provider_calls_by_reviewer": false,
+  "production_writes": false,
+  "collection_restarted_by_reviewer": false,
+  "postresume_actual_provider_trace_count": 3,
+  "postresume_provider_followup_at": "2026-11-04 22:44:37.405365+08:00",
+  "all_three_provider_receipts_unique_new_after_resume_and_not_reused_paused_run": true
+}

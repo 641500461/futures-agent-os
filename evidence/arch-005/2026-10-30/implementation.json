@@ -1,0 +1,111 @@
+{
+  "task": "ARCH-005",
+  "status": "IMPLEMENTATION_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_MAIN_CONSUMER_ACCEPTANCE",
+  "recorded_at": "2026-10-30T02:19:01.880032+00:00",
+  "implementation_model": {
+    "assigned_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_reported_identity": "NOT_EXPOSED"
+  },
+  "product_main": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "changed": false
+  },
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "dirty_checkout_preserved": true,
+  "isolated_database": "fao_arch005_shadow_20261030_impl",
+  "production_service_database_bot_authorization_changed": false,
+  "tests": [
+    {
+      "command": "FAO_DATABASE_URL=<isolated> FAO_ARCH005_GOVERNED_EVIDENCE_DIR=evidence/arch-005/2026-10-30 .venv/bin/pytest tests/integration/test_arch_005_learning_postgresql.py",
+      "result": "10 passed before the additional reader-window test",
+      "log": "implementation-pg-tests.log",
+      "fresh_governed_five_tool_execution": true
+    },
+    {
+      "command": "FAO_DATABASE_URL=<isolated> .venv/bin/pytest tests/integration/test_arch_005_learning_postgresql.py tests/integration/test_arch_004_plan_owner_postgresql.py",
+      "result": "37 passed, 1 explicit governed experiment skip",
+      "log": "combined-owner-learning-tests.log"
+    },
+    {
+      "command": "alembic downgrade 0030_arch_004_plan_owner && alembic upgrade head (isolated only)",
+      "result": "PASS",
+      "log": "migration-roundtrip.log"
+    },
+    {
+      "command": "scripts/run_arch_learning_worker.py --registration evidence/arch-005/2026-10-30/registration.json --steps 1 --poll-seconds 0 (isolated only)",
+      "result": "PASS, no pending source closes, work=null",
+      "log": "worker-entrypoint.log"
+    },
+    {
+      "command": "ruff check (worker, CLI and integration test) && mypy (worker)",
+      "result": "PASS"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<isolated> FAO_ARCH005_GOVERNED_EVIDENCE_DIR=evidence/arch-005/2026-10-30/final-format .venv/bin/pytest tests/integration/test_arch_005_learning_postgresql.py tests/integration/test_arch_004_plan_owner_postgresql.py",
+      "result": "......................................                                   [100%]\n38 passed in 2.88s",
+      "log": "final-format/combined-owner-learning-tests.log"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<isolated> .venv/bin/pytest tests/integration/test_arch_005_learning_postgresql.py tests/integration/test_arch_004_plan_owner_postgresql.py",
+      "result": ".........s............................                                   [100%]\n37 passed, 1 skipped in 2.79s",
+      "log": "final-format/final-adapter-tests.log",
+      "scope": "final modified ARCH004 adapter formatting revalidation; governed experiment already passed separately"
+    }
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/learning_review/arch_learning.py": "085715c0130d09aec985c69e9a5a8304fdc1099715d678be2a9e897c3d52d784",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "1d67aaef4465af15fcb4b7a01be96df37fca7b69f0bfd8107c24aac74ced5c04",
+    "migrations/versions/0031_arch_005_learning.py": "fd61b00f50f71193198e07f0af1de4c1be520030a9a71484ea89b7dbe7dced24",
+    "scripts/run_arch_learning_worker.py": "0fa55e084cd878b022828de03309e997aa94c7fa0091f9c43c99274f8c72eac9",
+    "tests/integration/test_arch_005_learning_postgresql.py": "77bccc3cf8a8675128461ead41bbe64d070f2e6cb364cc14e2d7ba51bf542ce0",
+    "docs/ARCH-005-LEARNING-RUNBOOK.md": "ef52d1f959d04cf5d9b881b7675d6681a3c5ebcce98ee6fdc61f0792c0593d30"
+  },
+  "evidence_sha256": {
+    "canonical-learning-chain.json": "f3f300125e5613d87c3e698e4c888431a49fc51e9f1cbdeb42fd796c1018e476"
+  },
+  "scope": {
+    "canonical_trade": "synthetic current-time Q4 into actual isolated ARCH004 SubmitTradePlanService/PersistentSimulation owners",
+    "review": "existing deterministic PostTradeReviewer, source facts only; process/outcome/execution judgments UNKNOWN, causal explanation unvalidated",
+    "experiment": "new actual governed historical SHFE PIT five-tool deterministic execution, original frozen hypothesis/plan unchanged; replayed same result",
+    "memory_governance": "existing MemoryCurator, assess_linked_experiment/LessonValidationService and GovernanceAgent.inspect; proposal-only",
+    "result_verdict": "REJECT",
+    "causal_or_profit_claim": false,
+    "natural_field_trade_or_deployment_claim": false
+  },
+  "limitations": [
+    "This is mechanism acceptance on disposable databases, not ARCH007 production switch or ARCH008 full field observation.",
+    "GROK006 historical data are retrospective sealed Q2 daily research, not current quote execution data or a forward test.",
+    "Strategy version is an explicit frozen research registration mapping, distinct from the canonical TradePlan version.",
+    "No model generated the review or experiment result. Actual Main result consumption evidence is produced separately by the consumer task.",
+    "SQL leases can repeat deterministic tools after a crash; generation fences and primary keys admit one result artifact.",
+    "A missing or expired registered dataset leaves pending retry work, never fabricated experiments."
+  ],
+  "pre_format_source_sha256": {
+    "src/futures_agent_os/learning_review/arch_learning.py": "2147d30d75d31d2725cbfe9ea70ef93f8ebe5e7f5c2dde8cfc6984c9bd9fcfc7",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "f548cd8d7c4c1c2cf71fbf7e915df23f83c57ef04181c667f3c86bd5cb9df7b1",
+    "migrations/versions/0031_arch_005_learning.py": "7b0ffb31cf278fea6dbd249501148855862019ddc0289e6954f40f2524b9f749",
+    "scripts/run_arch_learning_worker.py": "4091cba99e5b32c354b14b271cd3d437ae840b10f40bb27a52b4bd80bc013f1e",
+    "tests/integration/test_arch_005_learning_postgresql.py": "e7231c851093dd47af8840a9aab9cd70611f8d8bcc8b433cbee15ee69631fe65",
+    "docs/ARCH-005-LEARNING-RUNBOOK.md": "ef52d1f959d04cf5d9b881b7675d6681a3c5ebcce98ee6fdc61f0792c0593d30"
+  },
+  "format_revalidation": {
+    "recorded_at": "2026-10-30T02:21:55.081077+00:00",
+    "change": "ruff format only for worker, CLI, PG tests, migration and modified ARCH004 adapter",
+    "checks": [
+      "ruff format --check",
+      "ruff check",
+      "mypy worker"
+    ],
+    "canonical_chain_before_format": "canonical-learning-chain.json",
+    "canonical_chain_final_format": "final-format/canonical-learning-chain.json",
+    "final_chain_sha256": "f3b11fa38ce831b683787ec24975ed14beda2889a576abafa7afaf207bfae231",
+    "final_script_sha256": "0fa55e084cd878b022828de03309e997aa94c7fa0091f9c43c99274f8c72eac9",
+    "fresh_governed_run": true,
+    "payload_byte_equivalent_after_json_normalization": true,
+    "experiment_sha256_unchanged": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+    "boundary": "Earlier canonical chain remains a historical frozen run under its pre-format source digest; current code is not claimed to first generate that earlier source digest.",
+    "all_owned_python_format_check": "PASS: 5 files already formatted"
+  }
+}

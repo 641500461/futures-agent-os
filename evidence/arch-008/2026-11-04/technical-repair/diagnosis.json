@@ -1,0 +1,163 @@
+{
+  "task": "ARCH-008",
+  "repair_status": "SOURCE_TESTED_REVIEW_AND_INSTALL_PENDING",
+  "overall_acceptance": "PENDING",
+  "historical_faults_preserved": true,
+  "implementation": {
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "identity": "/root/arch008_repair"
+  },
+  "observed_at": "2026-11-04T14:21:39.664420+00:00",
+  "production_writes": false,
+  "provider_calls": false,
+  "runner": {
+    "qualified_version": "codex-cli 0.166.0-alpha.5.1",
+    "qualified_launcher_sha256": "50ab38b\u2026",
+    "current_version": "codex-cli 0.166.0-alpha.6",
+    "current_launcher_sha256": "50ab38b\u2026",
+    "launcher_bytes": 328,
+    "effective_path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "effective_sha256": "508388d\u2026",
+    "effective_bytes": 269004816,
+    "effective_mtime_utc": "2026-11-04T06:27:36.102002+00:00",
+    "mechanism": "The unchanged shell launcher execs a mutable relative Mach-O. Exact version comparison correctly rejected changed runtime; wrapper hash alone did not identify delegated executable."
+  },
+  "failures": [
+    {
+      "run_id": "e5fd1a9e-ccbc-5c3b-bea8-69e119550d31",
+      "recorded_at": "2026-11-04 09:01:06.387391+08:00",
+      "failure_code": "TimeoutExpired",
+      "research_failure_code": "TimeoutExpired",
+      "specialist_execution_failures": [],
+      "started_at": "2026-11-04T01:01:04.319770+00:00",
+      "finished_at": "2026-11-04T01:01:06.385236+00:00",
+      "stored_roles": [],
+      "binding_roles": [],
+      "stored_runner_versions": {},
+      "cause": "PRE_PROVIDER_RUNNER_VERSION_PROBE_TIMEOUT",
+      "confidence": "CONTROL_FLOW_INFERENCE",
+      "repair": "One bounded retry for TimeoutExpired only; persistent failure records RUNNER_VERSION_PROBE_TIMEOUT and role/stage, no provider call."
+    },
+    {
+      "run_id": "5b2667ec-d851-5e67-af00-855b58a8622c",
+      "recorded_at": "2026-11-04 14:41:18.139145+08:00",
+      "failure_code": "PROFILE_CHANGED",
+      "research_failure_code": "PROFILE_CHANGED",
+      "specialist_execution_failures": [
+        {
+          "task_key": "market_regime",
+          "status": "FAILED",
+          "reason": "ValueError:expert qualification binding changed"
+        },
+        {
+          "task_key": "research",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        }
+      ],
+      "started_at": "2026-11-04T06:41:04.708525+00:00",
+      "finished_at": "2026-11-04T06:41:18.105682+00:00",
+      "stored_roles": [
+        "main_select"
+      ],
+      "binding_roles": [
+        "main_select"
+      ],
+      "stored_runner_versions": {
+        "main_select": "codex-cli 0.166.0-alpha.5.1"
+      },
+      "cause": "EXACT_QUALIFICATION_DRIFT_AFTER_MAIN_BEFORE_REGIME",
+      "confidence": "EXPLICIT_SPECIALIST_ERROR_AND_STORED_MAIN_BINDING",
+      "repair": "Preserve first role-specific qualification failure; bind effective executable bytes as well as version. Reject drift until new exact qualification and activation."
+    },
+    {
+      "run_id": "ff3ba5fd-9269-57bb-b01c-3238da7fe710",
+      "recorded_at": "2026-11-04 14:41:42.671934+08:00",
+      "failure_code": "ValueError",
+      "research_failure_code": "ValueError",
+      "specialist_execution_failures": [],
+      "started_at": "2026-11-04T06:41:42.522988+00:00",
+      "finished_at": "2026-11-04T06:41:42.667061+00:00",
+      "stored_roles": [],
+      "binding_roles": [],
+      "stored_runner_versions": {},
+      "cause": "PRE_PROVIDER_MAIN_QUALIFICATION_DRIFT",
+      "confidence": "CONTROL_FLOW_AND_CONTINUING_DRIFT_INFERENCE",
+      "repair": "Typed EXPERT_QUALIFICATION_CHANGED before provider, with role/stage. Fresh exact qualifications and pinned runner required for live recovery."
+    },
+    {
+      "run_id": "75b0ca4e-e9b5-5442-ae49-1aba16c0ef93",
+      "recorded_at": "2026-11-04 14:50:06.970077+08:00",
+      "failure_code": "ValueError",
+      "research_failure_code": "ValueError",
+      "specialist_execution_failures": [],
+      "started_at": "2026-11-04T06:50:06.927359+00:00",
+      "finished_at": "2026-11-04T06:50:06.968337+00:00",
+      "stored_roles": [],
+      "binding_roles": [],
+      "stored_runner_versions": {},
+      "cause": "PRE_PROVIDER_MAIN_QUALIFICATION_DRIFT",
+      "confidence": "CONTROL_FLOW_AND_CONTINUING_DRIFT_INFERENCE",
+      "repair": "Typed EXPERT_QUALIFICATION_CHANGED before provider, with role/stage. Fresh exact qualifications and pinned runner required for live recovery."
+    },
+    {
+      "run_id": "a3432379-9acb-516e-b75e-ee849e5c1d90",
+      "recorded_at": "2026-11-04 14:51:04.797589+08:00",
+      "failure_code": "ValueError",
+      "research_failure_code": "ValueError",
+      "specialist_execution_failures": [],
+      "started_at": "2026-11-04T06:51:04.767610+00:00",
+      "finished_at": "2026-11-04T06:51:04.796176+00:00",
+      "stored_roles": [],
+      "binding_roles": [],
+      "stored_runner_versions": {},
+      "cause": "PRE_PROVIDER_MAIN_QUALIFICATION_DRIFT",
+      "confidence": "CONTROL_FLOW_AND_CONTINUING_DRIFT_INFERENCE",
+      "repair": "Typed EXPERT_QUALIFICATION_CHANGED before provider, with role/stage. Fresh exact qualifications and pinned runner required for live recovery."
+    }
+  ],
+  "limitations": [
+    "Historical exceptions omitted messages and stack frames; precise historical exception stage is inferred from stored artifacts and frozen control flow, not recovered from a stack trace.",
+    "The 09:01 pre-provider TimeoutExpired has no saved command/stderr. The only TimeoutExpired-producing subprocess on the zero-trace path is the 2-second runner --version probe. No evidence supports calling it an LLM generation timeout.",
+    "The three zero-trace ValueErrors omit their text. Qualification mismatch is strongly supported by the same Main binding, persistent changed runner version, timing after the explicit regime mismatch, and offline reproduction; it is not a recovered historical message.",
+    "Source tests do not repair historical records, requalify runtime, or prove field trade/learning acceptance."
+  ],
+  "current_readback": {
+    "read_only": "on",
+    "producer": [
+      {
+        "producer_id": "internal-main",
+        "generation": 11,
+        "state": "ACTIVE",
+        "config_version": "4323e4e\u2026"
+      }
+    ],
+    "control": [
+      {
+        "paused": false,
+        "stop_fence_present": false
+      }
+    ],
+    "service": [
+      {
+        "status": "RUNNING",
+        "heartbeat_at": "2026-11-04 22:21:39.835383+08:00",
+        "last_quote_at": "2026-11-04 22:21:39.748287+08:00"
+      }
+    ],
+    "economics": [
+      {
+        "cash": "999872.61775",
+        "realized_pnl": "-105",
+        "fees": "22.38225",
+        "daily_trading_date": "2026-11-05"
+      }
+    ]
+  },
+  "public_digest_format": "Seven hexadecimal characters plus ellipsis; complete values in private raw evidence.",
+  "exact_private_record": ".runtime/arch008-repair/diagnosis-raw.json",
+  "exact_runner_lookup": ".runtime/arch008-repair/pinned-runner.json",
+  "reproduce_command": ".venv/bin/python evidence/arch-008/2026-11-04/technical-repair/diagnose.py"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "maint003-event-retention-core/1",
+  "task": "MAINT-003",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "scope": "DCE LH/I exact-contract RAM-only ordinary quotes and selected durable event evidence; no production mutation or order routing",
+  "status": "CORE_TESTS_PASS_ADAPTER_AND_DEPLOYMENT_ACCEPTANCE_SEPARATE",
+  "design": {
+    "normal_quotes": "QuoteSample->RollingQuoteBuffer.observe never accesses filesystem. Per exact contract count/bytes/time limits, boundedcontractcount, dedup, timestamp-conflict/outoforder rejection.",
+    "event_selection": "Owner/adapter explicitly calls EventQuoteJournal.freeze at decision/order/fill event; journal stores references and does not invent or execute business facts.",
+    "event_snapshot": "Complete reasoning basis and ownerlinks plus pre-event observedquote window; excludes quotes availableafter event; gaps label pre-process, count/time/byte eviction and unobserved intervals; no exchange completeness claim.",
+    "durability": "Lazy SQLite creation on firstevent only, FULL synchronous commits, gzip immutable payload. BEGINIMMEDIATE serializes sameID retries/conflicts. Sameevent request afterrestart returns original committedwindow even newRAM unavailable.",
+    "recovery": "Reader rw-first supports SQLite hotjournal recovery, rofallback permits immutablecopies. Eventlisting indexed newest event_at descending,id descending."
+  },
+  "validation": [
+    {
+      "command": ".venv/bin/pytest tests/contract/test_event_quote_retention.py tests/contract/test_quote_packs.py tests/contract/test_tq_retention.py tests/contract/test_data_lake_contracts.py",
+      "result": "37passed in1.44s, including10newcoretests"
+    },
+    {
+      "command": ".venv/bin/ruff check/format event_quote_retention.py test_event_quote_retention.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/reference_market_data/event_quote_retention.py",
+      "result": "PASS"
+    }
+  ],
+  "reproduced_failures_and_fixes": [
+    "Initial20concurrentfirsteventtest exposed fileexists before schema created; fixed earlyread missingevents-table fallback and retained transactionalarbitration.",
+    "Independent static review identified ro-only journal reader hotjournal recovery risk; rw-first recovery plus official abruptos._exit23 test now passes."
+  ],
+  "limitations": [
+    "No strategy eligibility, account/risk/order/fill authority created. Links reference owners; source-right admission and actual owner existence remain adapter/owner responsibilities.",
+    "Only observed pre-eventwindow retained. Processrestart or boundedbuffer eviction cannot recover ordinary lostquotes and is reported as gaps.",
+    "No production installation or livecapture performed by coreimplementation agent."
+  ],
+  "sha256": {
+    "src/futures_agent_os/reference_market_data/event_quote_retention.py": "4493703c5daea2bab16e3e9134ecea88ef98e4b4dbf3a663cfd9f51f9658d6d7",
+    "tests/contract/test_event_quote_retention.py": "19be2831aa15e3ed3bfa768065468eb8bece3a37fef95c139b9bac696c125ef0"
+  }
+}

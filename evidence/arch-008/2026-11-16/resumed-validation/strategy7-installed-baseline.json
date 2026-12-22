@@ -1,0 +1,97 @@
+{
+  "task": "ARCH-008",
+  "status": "G7_STRATEGY7_INSTALLED_PAUSED_READINESS_CADENCE_BLOCKED",
+  "overall": "IN_PROGRESS/PENDING",
+  "implementation": {
+    "identity": "ROOT reused reviewed observer wrapper",
+    "model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "baseline": {
+    "database": "fao_maint003_pilot",
+    "account": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "scope": "main-lh-i-simulation",
+    "decision_scope": "main-lh-i-simulation",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+    "producer_id": "internal-main",
+    "generation": 7,
+    "binding_version": 4,
+    "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+    "bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+    "mandatory_roles": [
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst"
+    ],
+    "strategy_binding": {
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1",
+      "horizon": "intraday"
+    },
+    "source_release": {
+      "pid": 61463,
+      "code_segment": "NOV16_STRATEGY7_INSTALLED_READINESS_ARTIFACT_CADENCE_BLOCKED",
+      "installed_at": "2026-11-16T06:45:33.226124+00:00"
+    }
+  },
+  "hard_stop_utc": "2026-11-16T07:10:00+00:00",
+  "poll_seconds": 60,
+  "statement_timeout_ms": 10000,
+  "candidate_sessions": {
+    "DCE.LH2701": "2026-11-16 next afternoon phase: actual fresh source must confirm dated 13:30–15:00 CST",
+    "DCE.I2701": "2026-11-16 next afternoon phase: actual fresh source must confirm dated 13:30–15:00 CST"
+  },
+  "goal": "Retain new-Strategy7 raw natural and maintenance runs separately. No post-resume ordinary count until a real new canonical resume; older g5 2+2 never relabeled.",
+  "limits": [
+    "No model calls, owner or service commands, writes to DB, new orders, notifications or full stream retention",
+    "Closed-session stale heartbeat/RECOVERING is not failure",
+    "No eligible source/run 5-10 min after independently confirmed active window requires ROOT review, not automatic mutation",
+    "Keyword classification is triage only; original trace is final review evidence",
+    "Each baseline/version change requires explicit new baseline, session ID and output; no follow-latest",
+    "Normal fills change economic state; compare invariants, preserve owner source, do not require frozen fingerprints",
+    "Local evidence potentially includes licensed research sequences; LOCAL_ONLY"
+  ],
+  "pending_root_checks": [
+    "Independent dated phase/source qualification",
+    "Review no-run/stale gap after actual expected-active window",
+    "Independent trace binding, required roles, NO_TRADE reasons and data sufficiency",
+    "Review source/trade origin and exact plan/protection invariants if natural trade occurs"
+  ],
+  "validation": {
+    "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-12/natural-decoupling-verification/test_observer.py",
+    "result": "30 PASS (offline/mock only)",
+    "ruff": "check and format PASS",
+    "production_reads_performed_by_implementation_agent": false,
+    "watch_started_by_implementation_agent": false,
+    "files": {
+      "observer.py": "ef1b94990adc54ba451838e161208a161accc0d99be5357b7345b4d839749eee",
+      "test_observer.py": "1c9ddd2f61e6f4aca8db1300325e3ba264b8bea2e41d9bd0be0e26b698158b96"
+    }
+  },
+  "source_release": {
+    "source_hashes": {
+      "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+      "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+      "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+      "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+      ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+      "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f"
+    },
+    "pid": 61463,
+    "mode_binding_version": 3,
+    "runtime_bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "rule_release_version": 2,
+    "not_execution_readiness": "CURRENTLY_LUNCH_PAUSED_NO_FENCE_WAIT_FOR_ACTUAL_FRESH_BOTH_CONTRACTS",
+    "code_segment": "NOV16_STRATEGY7_INSTALLED_READINESS_ARTIFACT_CADENCE_BLOCKED",
+    "installed_at": "2026-11-16T06:45:33.226124+00:00"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "arch-002-independent-review-v1",
+  "reviewed_at_utc": "2026-10-16T09:50:09.908505+00:00",
+  "task": "ARCH-002",
+  "reviewer": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "role": "independent final review",
+    "not_implementation_lead": true
+  },
+  "implementation_assignment": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "xhigh",
+    "source": "task delegation from coordinator"
+  },
+  "verdict": "ACCEPT",
+  "review_scope": "Current ARCH-002 research-only shadow source, isolated recovery and event ingress, and historical field evidence; no ARCH-003 work or production activation",
+  "acceptance_findings": {
+    "source_and_shadow_split": "SourceQuoteReader and SourceEventReader use SET TRANSACTION READ ONLY; workflow checkpoints, artifacts, profile bindings, and RECORDED outbox are in dedicated shadow DB. CLI requires source and shadow database names to differ.",
+    "no_trading_authority": "ShadowOwner permits only SNAPSHOT and OPPORTUNITY_SCAN stages; the workflow terminates at OPPORTUNITY_SCAN. Main schema permits only NO_TRADE/DEFER, and the reviewed shadow DB has no order/fill actions from tests.",
+    "provider_profile": "Qualification and activation bind exact profile, prompt/schema/toolset SHA, runner binary SHA/version, model, effort, and activation generation. Reroutes, tools, unsupported item types, invalid tokens, and mismatched output fail to DEFER; no fallback was found.",
+    "calendar_and_events": "Pinned dated calendar handles night crossing midnight, closure/future/supersession and bounded replay. MARKET, ACCOUNT, SYSTEM read-only ingress has explicit source alias, point-in-time constraints and atomic cooldown; heartbeat has no direct model call.",
+    "recovery": "Fenced artifact writes, immutable reuse after interruption, one terminal outbox record, unique worker IDs and same-profile reactivation fencing passed isolated tests.",
+    "real_main_field": "Two historical autonomous SCHEDULE runs on 2026-10-13 made real gpt-6.1-sol/low openai provider turns, each NO_TRADE with empty tool/reroute lists, explicit usage, source context and RECORDED summary; daemon exited 0."
+  },
+  "verification": [
+    {
+      "command": "createdb fao_arch002_review_20261016_final",
+      "result": "PASS",
+      "database": "disposable review database"
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch002_review_20261016_final uv run alembic upgrade head",
+      "result": "PASS",
+      "head": "0028_arch_002_shadow_events"
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch002_review_20261016_final uv run pytest -q tests/contract/test_arch_002_shadow.py tests/integration/test_arch_002_shadow_postgresql.py tests/contract/test_arch_001_interface_contract.py tests/contract/test_mvp_r_002_capability_probe_contracts.py tests/contract/test_v3_002_autonomy_workflow.py tests/integration/test_v3_002_autonomy_workflow_postgresql.py tests/contract/test_mvp_r_pivot_contracts.py tests/contract/test_mvp_r_002_runtime_adapter_contracts.py tests/contract/test_mvp_r_002_phase0_contracts.py",
+      "result": "PASS",
+      "tests_passed": 137
+    },
+    {
+      "command": "uv run ruff check [ARCH-002 source and tests]",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run mypy [ARCH-002 and Codex source]",
+      "result": "PASS",
+      "source_files": 5
+    },
+    {
+      "command": "jsonschema validate both exported historical SHADOW_DECISION records against schemas/architecture-restoration-v1.json",
+      "result": "PASS",
+      "records": 2
+    },
+    {
+      "command": "SELECT count(*) FROM fao.grok_simulation_order, fao.grok_simulation_fill on disposable review DB",
+      "result": "PASS",
+      "orders": 0,
+      "fills": 0
+    },
+    {
+      "command": "uv run ruff format --check [ARCH-002 source and tests]",
+      "result": "PASS",
+      "files_formatted": 7
+    }
+  ],
+  "field_evidence": {
+    "records": [
+      "evidence/arch-002/autonomous-field-run-2026-10-13.json",
+      "evidence/arch-002/field-verification-2026-10-16.json"
+    ],
+    "daemon_status": "PROCESS_COMPLETED",
+    "daemon_exit_code": 0,
+    "real_main_runs": 2,
+    "isolated_shadow_orders": 0,
+    "isolated_shadow_fills": 0,
+    "source_hashes_at_field_launch": {
+      "scripts/run_arch_shadow_service.py": "d5c83c0dc24a1f6b006a7f3f09d870499515175894649b84f685f9db140c452f",
+      "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0f2e4082b419bd99b547e6e9f9536afca132c0237bd7daec4b0a4f2d7bea4fa6",
+      "src/futures_agent_os/agent_orchestration/v3_durable.py": "7e4b2ab1e6a3e1680b2fd23bbeda201259247fe6f9ffc0d523506b5a650b4cb2",
+      "src/futures_agent_os/adapters/codex_app_server.py": "7ee50c16fd4e694fd799fdd533d2bc7273674d3bd2017d086759ebb338c87a70"
+    },
+    "current_source_differs_from_field_launch": {
+      "scripts/run_arch_shadow_service.py": true,
+      "src/futures_agent_os/agent_orchestration/arch_shadow.py": true,
+      "src/futures_agent_os/agent_orchestration/v3_durable.py": true,
+      "src/futures_agent_os/adapters/codex_app_server.py": true
+    },
+    "qualification_and_binding_historical": true,
+    "current_running_deployment_proven": false
+  },
+  "limitations": [
+    "The October 13 field daemon used archived source hashes. Later event adapter, receipt and timeout changes were independently checked in a disposable database but were not re-field-tested with live provider calls.",
+    "RECORDED means the local shadow outbox committed; Grok delivery and user receipt belong to later Roadmap tasks.",
+    "ARCH-002 qualifies research shadow only. Expert analysis, trade planning, autonomous simulated orders, and current production service state are outside this verdict.",
+    "The fake SDK timeout tests show close wakes startup/initialize/notification waits; a real provider hang was not induced in this review."
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "f913c6d36deb60536277d33204972dd3ee2e26b0bec7b97f5542197801beec0a",
+    "src/futures_agent_os/agent_orchestration/arch_shadow_events.py": "b1738bb961b735832ea48e87fac6ebf9b6b70ceef92d1a07f319117404eb7c2b",
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": "0816be5b2e2c3143f7dd2df40a35ac3db5eeb6c2676f69bd2dfe1f842057ed2a",
+    "src/futures_agent_os/adapters/codex_app_server.py": "1b01a40133d3c6a480f82c12ba1d7c85d2b5028ea0121a60e7425410cabb0117",
+    "scripts/run_arch_shadow_service.py": "65a4cdfe15a0dc2164855bf1865645cffc111baa6693c2ffda39aa7a99427db4",
+    "migrations/versions/0027_arch_002_shadow.py": "4461d5fee376a687adcc126df8253031ef6a84f96bce1ac5f9afc965b15f132a",
+    "migrations/versions/0028_arch_002_shadow_events.py": "2f84136473bd63c4b6b165757246721c4df64bda760f62a18b62adee8c3dbce3",
+    "schemas/architecture-restoration-v1.json": "f02900b01d553c5134b13a2cfb71f5717bae03963508b5b9d5f2342a85f91d0a",
+    "tests/contract/test_arch_002_shadow.py": "b27bf2b0da568dabc48336717bb4afc23e739ca926646b938d3bef6175b19d37",
+    "tests/integration/test_arch_002_shadow_postgresql.py": "c98c8977de788c7cb5ee4a030424bc06d8c3270dcb6747f75c60c2070bc769fa",
+    "docs/ARCH-002-SHADOW-RUNBOOK.md": "87dd1a33e8a52b5f68ea2beaa332ee4e4222fd6b9323c34ece5fcc22e1938820"
+  },
+  "production_mutations": false,
+  "provider_calls_in_review": 0,
+  "model_escalation": null
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "FIXTURE_ONLY_QUALIFICATION_RUNTIME_BUDGET_SEMANTICS",
+  "qualification_profile_timeout_seconds": 60,
+  "runtime_request_timeout_seconds": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "runtime_trace_budget_seconds": {
+    "main_select": 20,
+    "main_synthesize": 20,
+    "market_regime": 20,
+    "portfolio": 20,
+    "pre_trade_critic": 20,
+    "research": 20,
+    "risk_analyst": 20,
+    "strategy": 20
+  },
+  "runtime_trace_profile_timeout_seconds": {
+    "main_select": 60,
+    "main_synthesize": 60,
+    "market_regime": 60,
+    "portfolio": 60,
+    "pre_trade_critic": 60,
+    "research": 60,
+    "risk_analyst": 60,
+    "strategy": 60
+  },
+  "verdict": "PASS",
+  "actual_provider_calls": false,
+  "limitation": "Qualification with a 60s profile does not prove completion within runtime 20s cap; trace preserves configured and effective budgets separately."
+}

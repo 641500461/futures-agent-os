@@ -1,0 +1,290 @@
+{
+  "type": "HISTORICAL_ANNOTATION_NO_EXECUTION",
+  "rows": [
+    {
+      "run_id": "05a5fa82-8e0a-5bf7-99df-3ba40dc0390b",
+      "instrument": "DCE.PP2701",
+      "as_of": "2026-12-15T10:00:01.265490+08:00",
+      "strategy_intent_sha256": "a06b14f812b2455ab8e5cd385abd2c6497bf1742d4ae55be38b0d25c80a22824",
+      "input_sha256": "31c280cd120ce66f573e189cffe42dbca1fee80266751325a4e6cbc5f615f087",
+      "provider_ms": {
+        "main_synthesize": 27576,
+        "pre_trade_critic": 23366,
+        "strategy": 27323
+      },
+      "max_remaining_specialist_budget_ms": 39311,
+      "original_window_seconds": 300.0,
+      "price_in_band_at_snapshot": false,
+      "in_band_and_book_at_snapshot": false,
+      "delayed_sample_counts": {
+        "strategy_critic_only": {
+          "delay_ms": 50689,
+          "samples": 5,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "observed_stopped_path": {
+          "delay_ms": 78265,
+          "samples": 4,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_120s": {
+          "delay_ms": 120000,
+          "samples": 3,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_180s": {
+          "delay_ms": 180000,
+          "samples": 2,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_240s": {
+          "delay_ms": 240000,
+          "samples": 1,
+          "in_band": 0,
+          "in_band_and_book": 0
+        }
+      },
+      "requires_future_sequence": false,
+      "requires_future_book_bias_and_spread": true,
+      "observed_samples": 5,
+      "price_in_proposed_band": 0,
+      "price_and_contemporaneous_book": 0,
+      "all_sampled_prerequisites": 0,
+      "with_snapshot_as_possible_prior_or_abort": 0
+    },
+    {
+      "run_id": "50c5e4d7-ffdb-58dc-9201-458ff4036511",
+      "instrument": "DCE.Y2705",
+      "as_of": "2026-12-15T09:30:04.194113+08:00",
+      "strategy_intent_sha256": "7a9b5cbe852e1ad5461ffe7c1281dfc675ef7b6bc75d08e2a042f25387616d32",
+      "input_sha256": "bb2a81cee5fecf70a655534b66e006c2b2373306140bc878caf8ce0be79f736b",
+      "provider_ms": {
+        "main_synthesize": 25887,
+        "pre_trade_critic": 24148,
+        "strategy": 29411
+      },
+      "max_remaining_specialist_budget_ms": 36441,
+      "original_window_seconds": 300.0,
+      "price_in_band_at_snapshot": false,
+      "in_band_and_book_at_snapshot": false,
+      "delayed_sample_counts": {
+        "strategy_critic_only": {
+          "delay_ms": 53559,
+          "samples": 5,
+          "in_band": 1,
+          "in_band_and_book": 0
+        },
+        "observed_stopped_path": {
+          "delay_ms": 79446,
+          "samples": 4,
+          "in_band": 1,
+          "in_band_and_book": 0
+        },
+        "scenario_120s": {
+          "delay_ms": 120000,
+          "samples": 3,
+          "in_band": 1,
+          "in_band_and_book": 0
+        },
+        "scenario_180s": {
+          "delay_ms": 180000,
+          "samples": 2,
+          "in_band": 1,
+          "in_band_and_book": 0
+        },
+        "scenario_240s": {
+          "delay_ms": 240000,
+          "samples": 1,
+          "in_band": 0,
+          "in_band_and_book": 0
+        }
+      },
+      "requires_future_sequence": true,
+      "requires_future_book_bias_and_spread": true,
+      "observed_samples": 5,
+      "price_in_proposed_band": 1,
+      "price_and_contemporaneous_book": 0,
+      "all_sampled_prerequisites": 0,
+      "with_snapshot_as_possible_prior_or_abort": 0
+    },
+    {
+      "run_id": "8b03c7bf-7c92-5694-bff3-a26399393aa0",
+      "instrument": "DCE.PP2701",
+      "as_of": "2026-12-15T14:50:00.497067+08:00",
+      "strategy_intent_sha256": "09e7dbe05c169aaf42882b92b57adeca339ee19c6203e814b6fb83aa51aebb7a",
+      "input_sha256": "5c87c3c9c5c4421c1753ca689baf96df48b21568306cf3d8e6ee77c34576d344",
+      "provider_ms": {
+        "main_synthesize": 25678,
+        "pre_trade_critic": 19862,
+        "strategy": 27853
+      },
+      "max_remaining_specialist_budget_ms": 42285,
+      "original_window_seconds": 300.0,
+      "price_in_band_at_snapshot": true,
+      "in_band_and_book_at_snapshot": true,
+      "delayed_sample_counts": {
+        "strategy_critic_only": {
+          "delay_ms": 47715,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "observed_stopped_path": {
+          "delay_ms": 73393,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_120s": {
+          "delay_ms": 120000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_180s": {
+          "delay_ms": 180000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_240s": {
+          "delay_ms": 240000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        }
+      },
+      "requires_future_sequence": false,
+      "requires_future_book_bias_and_spread": true,
+      "observed_samples": 0,
+      "price_in_proposed_band": 0,
+      "price_and_contemporaneous_book": 0,
+      "all_sampled_prerequisites": 0,
+      "with_snapshot_as_possible_prior_or_abort": 0
+    },
+    {
+      "run_id": "8cbed20e-36bc-509e-b94b-f2711470df70",
+      "instrument": "DCE.PP2701",
+      "as_of": "2026-12-15T10:10:02.672865+08:00",
+      "strategy_intent_sha256": "ce214d1ba39c0b2a575215187ca7c8c863888cbb4eb6077039d090c1b2ccda6e",
+      "input_sha256": "d65765cdbbc5fcbaad967a0caec1ab5ad4e25051ffd35b24222e36c6b007617b",
+      "provider_ms": {
+        "main_synthesize": 25531,
+        "pre_trade_critic": 19755,
+        "strategy": 30319
+      },
+      "max_remaining_specialist_budget_ms": 39926,
+      "original_window_seconds": 297.327135,
+      "price_in_band_at_snapshot": false,
+      "in_band_and_book_at_snapshot": false,
+      "delayed_sample_counts": {
+        "strategy_critic_only": {
+          "delay_ms": 50074,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "observed_stopped_path": {
+          "delay_ms": 75605,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_120s": {
+          "delay_ms": 120000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_180s": {
+          "delay_ms": 180000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_240s": {
+          "delay_ms": 240000,
+          "samples": 0,
+          "in_band": 0,
+          "in_band_and_book": 0
+        }
+      },
+      "requires_future_sequence": true,
+      "requires_future_book_bias_and_spread": true,
+      "observed_samples": 0,
+      "price_in_proposed_band": 0,
+      "price_and_contemporaneous_book": 0,
+      "all_sampled_prerequisites": 0,
+      "with_snapshot_as_possible_prior_or_abort": 0
+    },
+    {
+      "run_id": "edf65908-321a-52f8-9948-22d17133d6c4",
+      "instrument": "SHFE.FU2701",
+      "as_of": "2026-12-15T14:40:05.457840+08:00",
+      "strategy_intent_sha256": "c124bdac9417b9a4cac424cd86c58856ace97470215104036025d71e1b4b4398",
+      "input_sha256": "58177b763a881aab86805e16017c928cc7a0bfcaa658d4454d42f65bb82ea2ca",
+      "provider_ms": {
+        "main_synthesize": 24604,
+        "pre_trade_critic": 18853,
+        "strategy": 27822
+      },
+      "max_remaining_specialist_budget_ms": 43325,
+      "original_window_seconds": 300.0,
+      "price_in_band_at_snapshot": false,
+      "in_band_and_book_at_snapshot": false,
+      "delayed_sample_counts": {
+        "strategy_critic_only": {
+          "delay_ms": 46675,
+          "samples": 5,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "observed_stopped_path": {
+          "delay_ms": 71279,
+          "samples": 4,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_120s": {
+          "delay_ms": 120000,
+          "samples": 3,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_180s": {
+          "delay_ms": 180000,
+          "samples": 2,
+          "in_band": 0,
+          "in_band_and_book": 0
+        },
+        "scenario_240s": {
+          "delay_ms": 240000,
+          "samples": 1,
+          "in_band": 0,
+          "in_band_and_book": 0
+        }
+      },
+      "requires_future_sequence": true,
+      "requires_future_book_bias_and_spread": true,
+      "observed_samples": 5,
+      "price_in_proposed_band": 0,
+      "price_and_contemporaneous_book": 0,
+      "all_sampled_prerequisites": 0,
+      "with_snapshot_as_possible_prior_or_abort": 0
+    }
+  ],
+  "limitations": [
+    "Only observed minute book samples during the original open five-minute interval within one phase are counted.",
+    "Some intervals are missing; an observed match is not a fill, and a missing match is not proof of absence.",
+    "Annotations are necessary conditions only. No continuous path, intraminute order, approval time or profit is assumed.",
+    "Subsequent observations are excluded from every strategy and review request.",
+    "Primary sequence counts use strictly post-snapshot samples. An alternative also allows the original book to count toward prior or abort conditions.",
+    "Provider times are from isolated format-only replays. Stop-path synthesis is not a trade approval.",
+    "90 s minus two sequential observed calls is an upper bound, excluding all orchestration cost. Remaining mandatory stages were never reached.",
+    "Fixed 120/180/240 s delays are sensitivity scenarios, not actual time to submit a plan."
+  ]
+}

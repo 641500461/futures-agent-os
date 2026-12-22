@@ -22,6 +22,7 @@ from typing import Callable, Mapping, Protocol
 from zoneinfo import ZoneInfo
 
 from futures_agent_os.reference_market_data import Exchange
+from futures_agent_os.shared_kernel.observability import JsonValue
 
 
 _SHANGHAI = ZoneInfo("Asia/Shanghai")
@@ -32,6 +33,15 @@ _DELIVERY_LENGTH = {Exchange.CZCE: 3, Exchange.SHFE: 4, Exchange.DCE: 4, Exchang
 
 class TqQuoteError(ValueError):
     """A source fact cannot be safely admitted even for a read-only probe."""
+
+
+class TqFutureQuoteError(TqQuoteError):
+    """Same rejection, with parsed time available to a bounded reread scheduler."""
+
+    def __init__(self, source_time: datetime, acquired_at: datetime) -> None:
+        super().__init__("quote is future-dated or stale")
+        self.source_time = source_time
+        self.lead_seconds = (source_time - acquired_at).total_seconds()
 
 
 def load_tq_credentials(path: Path) -> tuple[str, str]:
@@ -71,9 +81,10 @@ class TqQuoteFact:
     lower_limit: Decimal | None = None
     upper_limit: Decimal | None = None
     price_tick: Decimal | None = None
+    trading_time: Mapping[str, tuple[tuple[str, str], ...]] | None = None
 
-    def to_dict(self) -> dict[str, str]:
-        payload = {
+    def to_dict(self) -> dict[str, JsonValue]:
+        payload: dict[str, JsonValue] = {
             "requested_symbol": self.requested_symbol,
             "actual_contract": self.actual_contract,
             "variety": self.variety,
@@ -90,6 +101,8 @@ class TqQuoteFact:
             payload.update(
                 lower_limit=str(self.lower_limit), upper_limit=str(self.upper_limit), price_tick=str(self.price_tick)
             )
+        if self.trading_time is not None:
+            payload["trading_time"] = {name: tuple(periods) for name, periods in self.trading_time.items()}
         return payload
 
 
@@ -194,7 +207,9 @@ def normalize_tq_quote(
     source_time = source_time.astimezone(UTC)
     acquired = acquired_at.astimezone(UTC)
     age = (acquired - source_time).total_seconds()
-    if age < 0 or age > max_age_seconds:
+    if age < 0:
+        raise TqFutureQuoteError(source_time, acquired)
+    if age > max_age_seconds:
         raise TqQuoteError("quote is future-dated or stale")
     last = _decimal(raw.get("last_price"), "last_price", positive=True)
     bid = _decimal(raw.get("bid_price1"), "bid_price1", positive=True)
@@ -230,6 +245,7 @@ def normalize_tq_quote(
         lower_limit=parsed_bounds[0],
         upper_limit=parsed_bounds[1],
         price_tick=parsed_bounds[2],
+        trading_time=_trading_time_payload(raw.get("trading_time")),
     )
 
 
@@ -272,6 +288,12 @@ def _quote_payload(ref: _QuoteRef, *, include_daily_limits: bool = False) -> dic
         "bid_volume1": ref.bid_volume1,
         "ask_volume1": ref.ask_volume1,
     }
+    source_times = getattr(ref, "trading_time", None)
+    if source_times is not None:
+        payload["trading_time"] = {
+            name: source_times.get(name) if isinstance(source_times, Mapping) else getattr(source_times, name, None)
+            for name in ("day", "night")
+        }
     if include_daily_limits:
         payload.update(
             lower_limit=getattr(ref, "lower_limit", None),
@@ -279,6 +301,26 @@ def _quote_payload(ref: _QuoteRef, *, include_daily_limits: bool = False) -> dic
             price_tick=getattr(ref, "price_tick", None),
         )
     return payload
+
+
+def _trading_time_payload(value: object) -> Mapping[str, tuple[tuple[str, str], ...]] | None:
+    """Copy optional source metadata without guessing missing sessions."""
+    if value is None:
+        return None
+    if not isinstance(value, Mapping) or set(value) != {"day", "night"}:
+        raise TqQuoteError("trading time requires day and night source periods")
+    result = {}
+    for name in ("day", "night"):
+        periods = value[name]
+        if not isinstance(periods, (tuple, list)) or len(periods) > 32:
+            raise TqQuoteError("trading time source periods are malformed")
+        copied = []
+        for pair in periods:
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2 or any(not isinstance(item, str) for item in pair):
+                raise TqQuoteError("trading time source interval is malformed")
+            copied.append((pair[0], pair[1]))
+        result[name] = tuple(copied)
+    return result
 
 
 def _credentials(account: str | None, password: str | None) -> tuple[str, str]:

@@ -407,6 +407,10 @@ class MvpR003ModelWorkloads:
             tradable=False,
         )
 
+    def _request_extensions(self) -> Mapping[str, object]:
+        """Versioned workload subclasses may bind additional request metadata."""
+        return {}
+
     def _invoke(
         self,
         workload: str,
@@ -430,6 +434,10 @@ class MvpR003ModelWorkloads:
             "timeout_seconds": config.timeout_seconds,
             "max_output_tokens": config.max_output_tokens,
         }
+        extensions = self._request_extensions()
+        if set(extensions).intersection(request):
+            raise ValueError("workload request extensions cannot replace contract fields")
+        request.update(extensions)
         response = self._transport(request)
         response_id = _text(response.get("response_id"), "response id")
         reasons = _observation_failure_reasons(response, config)

@@ -1,0 +1,74 @@
+{
+  "status": "ISOLATED_CANDIDATE_VALIDATED_PENDING_INDEPENDENT_FINAL_REVIEW_NOT_INSTALLED",
+  "at": "2026-11-16T03:29:44.343719+00:00",
+  "roadmap_task": "ARCH-008",
+  "scope": {
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "decision_scope": "main-lh-i-simulation",
+    "simulation_only": true
+  },
+  "implementation": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "identity": "/root/resume_deadline_impl",
+    "escalation": false
+  },
+  "changes": [
+    "Restore sealed deadline candidate only in isolated source/tests copy",
+    "Record explicit local timer provenance while preserving underlying error type; elapsed-only failures remain inference",
+    "Freeze completed receipts and primary failures under a deadline lock; late callbacks do not close a finalized invocation; cleanup cannot replace primary outcomes",
+    "Only exact binding required-role local deadline without usable artifact deterministically DEFERs and skips synthesis; optional background failures remain non-gating"
+  ],
+  "unchanged": [
+    "product src/tests runtime",
+    "profile/model/effort/prompt/schema/toolset/budgets/provider input",
+    "qualification/activation/config/lease/risk/owner boundaries",
+    "Bot observation quiet policy 23:00 to 09:00"
+  ],
+  "qualification": {
+    "new_real_calls_required": false,
+    "basis": "ExpertProfile/prompt/schema AST equal; no model-input, role eligibility, bundle policy or budget change; only local timeout observation/failure path and deterministic no-artifact dispatch",
+    "independent_final_confirmation": "PENDING"
+  },
+  "validation": {
+    "targeted": "120 passed in 29.19s; targeted-isolated.log",
+    "contract_unit_property": "1759 passed, 2 skipped in 55.64s; full-final-tests.log/xml",
+    "lint": "PASS; candidate all 250 sources + 2 changed tests",
+    "format": "PASS; 252 files",
+    "mypy_changed_sources": "PASS; 2 source files",
+    "mypy_full_source": "BASELINE_FAILURE_UNCHANGED; original and candidate both 2 existing JsonValue arg-type errors at tqsdk_quote_capture.py:340 and grok_simulation_runtime.py:902; no added errors"
+  },
+  "failed_attempts": [
+    {
+      "log": "full-tests.log",
+      "result": "53 failed, 1706 passed, 2 skipped",
+      "cause": "Mixed original test-root and candidate source-root; missing public prompt/dataset/doc fixture paths and repository-owned research root mismatch; not accepted as behavioral regression result"
+    },
+    {
+      "log": "full-isolated-tests.log",
+      "result": "7 failed, 1752 passed, 2 skipped",
+      "cause": "Seven legacy tests referenced missing explicit historical evidence fixture files; fixed only by per-file readonly references, no source/test changes"
+    },
+    {
+      "log": "fixture-retry.log",
+      "result": "2 failed, 22 passed",
+      "cause": "Additional nested historical evidence fixture references; provided individual fixture links before final full pass"
+    }
+  ],
+  "limits": {
+    "installation": false,
+    "service_restart": false,
+    "real_model_call": false,
+    "database_action": false,
+    "outbound_message": false,
+    "field_acceptance": false,
+    "overall_arch008_complete": false
+  },
+  "product_source_hashes_unchanged": true,
+  "candidate_hashes_still_frozen": true,
+  "reproduction": "commands.sh; isolation-and-identity.json records fixture links; candidate-frozen-hashes.json records exact candidate"
+}

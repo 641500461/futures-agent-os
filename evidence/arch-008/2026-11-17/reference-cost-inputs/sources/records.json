@@ -1,0 +1,64 @@
+[
+  {
+    "schema_version": "arch008-contract-reference/1",
+    "instrument": "DCE.LH2701",
+    "decision_scope": "main-lh-i-simulation",
+    "source_url": "https://www.iweiai.com/qihuo/shengzhu",
+    "source_ref": "evidence/arch-008/2026-11-17/reference-cost-inputs/sources/shengzhu.html",
+    "source_content_sha256": "61658501c8236c364d762a5a9d4fb3dbfd8961c726519b7e338655569e8547ae",
+    "acquired_at": "2026-11-17T06:23:26.643127+00:00",
+    "published_at": null,
+    "source_updated_text": "2026-11-13 20:33:24",
+    "parameters": {
+      "tick_size": "5",
+      "multiplier": "16",
+      "margin_long_rate": "0.10",
+      "margin_short_rate": "0.10",
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0001"
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0002"
+        },
+        "close_yesterday": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0001"
+        }
+      }
+    }
+  },
+  {
+    "schema_version": "arch008-contract-reference/1",
+    "instrument": "DCE.I2701",
+    "decision_scope": "main-lh-i-simulation",
+    "source_url": "https://www.iweiai.com/qihuo/tiekuangshi",
+    "source_ref": "evidence/arch-008/2026-11-17/reference-cost-inputs/sources/tiekuangshi.html",
+    "source_content_sha256": "041cf85aea00722ce56f8e107febdfb7d39271d3d476241826270e975d78e87b",
+    "acquired_at": "2026-11-17T06:23:26.841975+00:00",
+    "published_at": null,
+    "source_updated_text": "2026-11-13 20:33:24",
+    "parameters": {
+      "tick_size": "0.5",
+      "multiplier": "100",
+      "margin_long_rate": "0.08",
+      "margin_short_rate": "0.08",
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0001"
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0001"
+        },
+        "close_yesterday": {
+          "basis": "NOTIONAL_RATE",
+          "value": "0.0001"
+        }
+      }
+    }
+  }
+]

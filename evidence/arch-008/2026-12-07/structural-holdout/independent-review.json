@@ -1,0 +1,118 @@
+{
+  "status": "ACCEPT",
+  "scope": "Independent research evidence review only; not release, qualification or execution approval",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "bindings": {
+    "evidence/arch-008/2026-12-07/structural-holdout/verification.json": "a87a3427b23cf5c72311a51d21488554d1a571b240b6c1983263c43431d88ff4",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-freeze.json": "097df976438b972c464f87520f5dbd481bc41db9c2a5b45b1c7c19b1a3df83eb",
+    "evidence/arch-008/2026-12-07/structural-holdout/generation-audit.json": "6c2a72b0ac90e610ad94692c0e89723c596128ced8318076b321e34012d07eaa",
+    "evidence/arch-008/2026-12-07/structural-holdout/event-path-audit.json": "d44f77214ed7db255ec435ae84f1b96bae60bbb31aad745d60381927d9b0e81d",
+    "evidence/arch-008/2026-12-07/structural-holdout/event-path-morning-covered.json": "9baab496e99b2c80129996378b0e95afa370a3b01bcd714797181dc084e2c68d",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-result.json": "e3db24f4759f92878ed83e4f167799eac643f2d735932c889e05c2729c53a56a",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-full-result.json": "f4554843816832f54ecd991764ba7d10ae2c3b9bf1e09c9a1494fba964acdfce",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-independent-full-result.json": "f4554843816832f54ecd991764ba7d10ae2c3b9bf1e09c9a1494fba964acdfce",
+    "evidence/arch-008/2026-12-07/post-release/natural-readback.json": "7cb9c813d421c5cd304d28cae8c43005e1216303af540ec289f9cd4b90cfb037",
+    "evidence/arch-008/2026-12-07/post-release/strategy-selection-readback.json": "00929f5363390d1bff791943bd8b3f8baa0b6b8e476cb9ea01c476645e4089e7",
+    "evidence/arch-008/2026-12-07/post-release/feishu-readback.json": "7f950b039aa7a4e64afb7aaaa0966d812589bc63e75ee6ddaa303fac16760bc0",
+    "evidence/arch-008/2026-12-07/post-release/pork-0910-path.json": "04d818c0e324779105b843136e11282bded5c42118c91d11bded7102791fff0e",
+    ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548"
+  },
+  "checks": {
+    "frozen_shortlist": "Original Dec1 seal, rule and input hashes match. Same exact generation thresholds, phase/purpose/PIT bars, fees/ticks/lot/risk cap, strict required source assessment and five-minute expiry. Full regenerated generation rows and summary equal frozen output.",
+    "original_event_path": "Both partial and fuller morning event-path rows and summaries exactly regenerated. Independent 18,750-case LONG/SHORT comparison confirms stop/spread/crossed-gap override ternaries; no changed threshold.",
+    "post_release": {
+      "regular_terminal_runs": 22,
+      "qualified": 19,
+      "classified_data_stop": 3,
+      "receipt_decisions": {
+        "NO_TRADE": 14,
+        "DEFER": 8
+      },
+      "main_selected_strategy": 4,
+      "actually_called_strategy": 4,
+      "selected_without_call": 0,
+      "all_strategy_results": "NO_TRADE",
+      "candidates": 0,
+      "owner_intents": 0,
+      "orders": 0,
+      "fills": 0,
+      "technical_failures": 0,
+      "other_failure": "One EXPIRED_OR_NO_SOURCE; must not call all22 failures null. Recovery SYSTEM event is separate from regular schedule count."
+    },
+    "phase_and_routing": "Archived regular run IDs independently cross-matched with all19 scoped qualified Main role-selection records and actual role traces. No selected-without-call in this sample. Empty-role Main NO_TRADE/DEFER is not a Strategy transport failure. Feishu provider receipts evidence delivery only; English fallback remains visible in samples. Pork09:10 path is a counterfactual bid/ask capacity diagnostic, not an actual Strategy candidate.",
+    "historical_coverage": {
+      "scoped_runs": 73,
+      "data_sufficient": 51,
+      "blocked": 3,
+      "without_original_assessment": 19,
+      "setup_runs": 34,
+      "watches": 39,
+      "missing_eligible_bars": 17,
+      "historical_result_failure_codes": {
+        "none": 44,
+        "REQUIRED_MODEL_LOCAL_DEADLINE": 3,
+        "GRAPH_DEADLINE": 5,
+        "ValueError": 20,
+        "RUNNER_VERSION_PROBE_TIMEOUT": 1
+      },
+      "notes": "Includes original technical failures rather than filtering successful runs. Original missing assessment is never promoted using later evidence. Partial Dec7 source left4 paths inconclusive; replacement morning handle resolves coverage only within its finite09:00–10:06 interval."
+    },
+    "exit_reproduction": "49 tests passed independently (38 original generation/path/shortlist +11 exit). Partial strict and sensitivity rows exactly regenerate. Independent full CLI output equals root exit-full-result JSON exactly. Frozen partial files untouched.",
+    "full_primary": {
+      "workflow_finished": {
+        "NO_ENTRY": 28,
+        "UNRESOLVED": 11
+      },
+      "snapshot_plus_180_seconds": {
+        "NO_ENTRY": 31,
+        "UNRESOLVED": 8
+      }
+    },
+    "full_sparse_sensitivity": {
+      "workflow_finished": {
+        "NO_ENTRY": 35,
+        "RESOLVED_HISTORICAL_PATH": 3,
+        "RESOLVED_RETROSPECTIVE_CLOSE_MARK": 1
+      },
+      "snapshot_plus_180_seconds": {
+        "NO_ENTRY": 38,
+        "RESOLVED_HISTORICAL_PATH": 1
+      }
+    },
+    "full_sparse_workflow_net_cny": [
+      "-702.944000",
+      "-62.592000",
+      "-542.432000",
+      "-459.216000"
+    ],
+    "sparse_notes": "Recent3 trigger quotes strictly increase source timestamps and each adjacent gap<=5s; this is not a <=5s total triple span nor historical local-receipt Q4. Global >5s gaps relaxed only in separately labeled sensitivity; IDs/validity/tick checks retained. Three historical exits plus one retrospective close mark are four separate overlapping workflow paths; the180s loss overlaps one. No aggregate portfolio return."
+  },
+  "observations": [
+    {
+      "severity": "DOCUMENTATION_CLARIFICATION",
+      "location": "exit-protocol.json entry",
+      "detail": "Entry text says at or after selected latency, while code consistently rejects a first trigger at or before latency. Conservative strict-after interpretation matches decision_latency clause. No exact-equality case exists in full frozen sample; no output impact. Clarify wording in any next version, without changing this frozen rule."
+    }
+  ],
+  "limitations": [
+    "Generation rule is temporal holdout from Dec1; Dec7 exit protocol is exploratory retrospective methodology, not prospective out-of-sample payoff validation.",
+    "Strict5s primary resolves zero payoff paths: unresolved is neither zero return nor loss. Tiny sparse sensitivity losses provide no fill/edge/qualification evidence.",
+    "Source event-time path and displayed size do not establish historical local availability, owner admission, executable queue fills or a market performance claim.",
+    "Fuller morning source replaces only the partial Dec7 handle, never joins missing handles or inherits overnight phase. Results are bounded by archived inputs, not completeDec7 coverage."
+  ],
+  "commands": [
+    "PYTHONPATH=src .venv/bin/python -m pytest -o addopts='' -q -p no:cacheprovider evidence/arch-008/2026-12-07/structural-holdout/test_path_audit.py evidence/arch-008/2026-12-07/structural-holdout/test_audit.py evidence/arch-008/2026-12-01/candidate-proposal-fix/test_shortlist.py evidence/arch-008/2026-12-07/structural-holdout/exit_test.py",
+    "PYTHONPATH=src .venv/bin/python evidence/arch-008/2026-12-07/structural-holdout/exit_audit.py --source .runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv --source .runtime/main-postrelease-20261207/lh-morning-source-quotes.csv --output evidence/arch-008/2026-12-07/structural-holdout/exit-independent-full-result.json"
+  ],
+  "no_operations": {
+    "network_calls": 0,
+    "provider_calls": 0,
+    "model_calls": 0,
+    "database_access": 0,
+    "production_writes": 0,
+    "source_or_process_mutations": 0
+  }
+}

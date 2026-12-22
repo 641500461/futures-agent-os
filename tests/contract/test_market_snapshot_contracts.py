@@ -1525,3 +1525,214 @@ def test_v1_010_snapshot_validation_diagnostics_and_critic_are_replayable_and_fa
     serialized["artifact"]["warnings"] = ["tampered"]
     with pytest.raises(ValueError, match="content hash|deterministic replay"):
         V1_010ResearchCriticAgent().recover(serialized, task, sources, producer_run)
+
+
+@pytest.mark.parametrize("variety_code", ("I", "LH"))
+def test_maint003_controlled_owner_simulation_freezes_actual_order_fill_links(
+    tmp_path, monkeypatch, variety_code
+) -> None:
+    """SCENARIO ONLY: synthetic DCE inputs, never current LH/I authority."""
+    import sys
+    from futures_agent_os.reference_market_data.trading_calendar import trading_calendar_content_sha256
+
+    target = Instrument(Variety(Exchange.DCE, variety_code, "controlled synthetic scenario"), "2606")
+    original_calendar = initial_acceptance_trading_calendar()
+    schedules = tuple(
+        replace(item, variety=target.variety)
+        for item in original_calendar.schedules
+        if item.variety.exchange is Exchange.DCE
+    )
+    synthetic_calendar = replace(
+        original_calendar,
+        schedules=schedules,
+        closures=(),
+        reference_events=(),
+        expected_content_sha256=trading_calendar_content_sha256(schedules, (), ()),
+    )
+    monkeypatch.setattr(sys.modules[__name__], "instrument", lambda: target)
+    monkeypatch.setattr(sys.modules[__name__], "initial_acceptance_trading_calendar", lambda: synthetic_calendar)
+    from futures_agent_os.reference_market_data.event_quote_retention import (
+        EventQuoteJournal,
+        QuoteSample,
+        RollingQuoteBuffer,
+    )
+
+    market = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    contract = market.rule_resolution.rule.instrument.reference_id
+    buffer = RollingQuoteBuffer(started_at=market.as_of.value - timedelta(minutes=1))
+    buffer.observe(
+        QuoteSample(
+            actual_contract=contract,
+            source_at=market.as_of.value,
+            available_at=market.as_of.value,
+            values={"last_price": "6001", "fixture": "CONTROLLED_SYNTHETIC_DCE_SCENARIO"},
+            source_ref="test-fixture:market_snapshot_contracts",
+        )
+    )
+    from futures_agent_os.adapters.ram_research_pilot import (
+        freeze_owner_simulation_result,
+        SelectedSimulationEvidenceSink,
+    )
+
+    journal = EventQuoteJournal(tmp_path / "scenario.sqlite3")
+    sink = SelectedSimulationEvidenceSink(
+        journal=journal,
+        buffer=buffer,
+        account=account,
+        event_id="maint003-controlled-owner-cycle",
+        event_at=market.as_of.value,
+        actual_contract=contract,
+    )
+    from concurrent.futures import ThreadPoolExecutor
+    from copy import deepcopy
+
+    decision_journal = DecisionJournal(EntityId.new("decision_journal"))
+
+    def invoke(selected_sink):
+        return run_tq_simulation_cycle(
+            market,
+            account_id=account_id,
+            constitution=RiskConstitution(
+                "maint003-scenario", 1, "c" * 64, Decimal("500"), Decimal("10000"), Decimal("10"), Decimal("0.2")
+            ),
+            account=account,
+            open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+            exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+            journal=decision_journal,
+            now=market.as_of,
+            evidence_sink=selected_sink,
+        )
+
+    initial_account = deepcopy(account.snapshot())
+    initial_journal = decision_journal.entries
+    staged_aliases = []
+
+    class FailingSink:
+        def preflight(self, snapshot, account):
+            sink.preflight(snapshot, account)
+
+        def persist(self, result, staged_account):
+            assert result.simulation.report.open_result.fill is not None
+            staged_account._instrument_multipliers["DCE.I2606"] = Decimal("999")
+            raise OSError("injected durable evidence failure")
+
+    with pytest.raises(OSError, match="injected"):
+        invoke(FailingSink())
+    assert account.snapshot() == initial_account
+    assert decision_journal.entries == initial_journal
+    assert not journal.list_events()
+
+    class CapturingSink:
+        def preflight(self, snapshot, account):
+            sink.preflight(snapshot, account)
+
+        def persist(self, result, staged_account):
+            staged_aliases.append(staged_account)
+            sink.persist(result, staged_account)
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [executor.submit(invoke, CapturingSink()) for _ in range(2)]
+        outcomes = []
+        for future in futures:
+            try:
+                outcomes.append(future.result())
+            except ValueError as error:
+                assert "already exists" in str(error)
+    assert len(outcomes) == 1
+    cycle = outcomes[0]
+    assert len(decision_journal.entries) == 3
+    after_publish = deepcopy(account.snapshot())
+    staged_aliases[0]._instrument_multipliers["DCE.I2606"] = Decimal("999")
+    staged_aliases[0]._applied_fills.clear()
+    assert account.snapshot() == after_publish
+    assert cycle.status == "SIMULATION_REVIEWED"
+    assert cycle.simulation is not None and cycle.simulation.order is not None
+    report = cycle.simulation.report
+    assert report is not None and report.open_result.fill is not None and report.exit_fill is not None
+    assert report.settlement is not None and cycle.review is not None
+    account.assert_conservation()
+    assert not account.state.lots
+    restored = EventQuoteJournal(tmp_path / "scenario.sqlite3").get("maint003-controlled-owner-cycle")
+    assert restored is not None
+    assert str(report.open_result.fill.fill_id) in json.dumps(restored)
+    assert str(report.settlement.settlement_id) in json.dumps(restored)
+    assert "CONTROLLED_SYNTHETIC_SCENARIO_ONLY" in json.dumps(restored)
+    basis = restored["reasoning_basis"]
+    assert "入场" in basis["explanation"] and "风控" in basis["explanation"]
+    assert basis["owner_fact_copies"]["fills"][0]["price"] == str(report.open_result.fill.price)
+    wrong_contract = "DCE.LH2606" if variety_code == "I" else "DCE.I2606"
+    wrong_account = SimulationAccount(
+        Decimal("10000"), contract_multiplier=Decimal("15"), account_id=EntityId.new("simulation_account")
+    )
+    with pytest.raises(ValueError, match="account"):
+        freeze_owner_simulation_result(
+            journal=journal,
+            buffer=buffer,
+            cycle=cycle,
+            account=wrong_account,
+            event_id="wrong-account",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+        )
+    malformed = (
+        replace(cycle, owner=replace(cycle.owner, plan=replace(cycle.owner.plan, instrument=wrong_contract))),
+        replace(
+            cycle,
+            simulation=replace(cycle.simulation, order=replace(cycle.simulation.order, instrument=wrong_contract)),
+        ),
+        replace(
+            cycle,
+            simulation=replace(
+                cycle.simulation,
+                report=replace(
+                    report,
+                    open_result=replace(
+                        report.open_result, fill=replace(report.open_result.fill, instrument=wrong_contract)
+                    ),
+                ),
+            ),
+        ),
+        replace(
+            cycle,
+            simulation=replace(
+                cycle.simulation, report=replace(report, exit_fill=replace(report.exit_fill, instrument=wrong_contract))
+            ),
+        ),
+    )
+    for invalid_cycle in malformed:
+        with pytest.raises(ValueError, match="contract"):
+            freeze_owner_simulation_result(
+                journal=journal,
+                buffer=buffer,
+                cycle=invalid_cycle,
+                account=account,
+                event_id="cross-contract",
+                event_at=market.as_of.value,
+                actual_contract=contract,
+            )
+    assert len(journal.list_events()) == 1
+    before_retry = account.snapshot()
+    with pytest.raises(ValueError, match="already exists"):
+        sink.preflight(market, account)
+    assert account.snapshot() == before_retry
+    with pytest.raises(ValueError, match="account"):
+        SelectedSimulationEvidenceSink(
+            journal=journal,
+            buffer=buffer,
+            account=wrong_account,
+            event_id="preflight-wrong-account",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+        ).preflight(market, account)
+    with pytest.raises(ValueError, match="authority"):
+        SelectedSimulationEvidenceSink(
+            journal=journal,
+            buffer=buffer,
+            account=account,
+            event_id="missing-authority",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+            mode="AUTHORIZED_LOCAL_SIMULATION",
+        )

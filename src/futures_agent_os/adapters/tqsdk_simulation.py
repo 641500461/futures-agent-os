@@ -5,6 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import timedelta
 from decimal import Decimal
+from typing import Protocol
+from copy import deepcopy
+from threading import RLock
 
 from futures_agent_os.accounting_settlement import SimulationAccount
 from futures_agent_os.decision import (
@@ -74,6 +77,16 @@ class TqSimulationCycleResult:
     status: str
 
 
+class SimulationEvidenceSink(Protocol):
+    """Explicit optional event evidence; does not grant execution authority."""
+
+    def preflight(self, snapshot: MarketSnapshot, account: SimulationAccount) -> None: ...
+    def persist(self, cycle: TqSimulationCycleResult, staged_account: SimulationAccount) -> None: ...
+
+
+_SELECTED_CYCLE_LOCK = RLock()
+
+
 def run_tq_simulation_cycle(
     snapshot: MarketSnapshot,
     *,
@@ -86,6 +99,7 @@ def run_tq_simulation_cycle(
     now: RecordedAt,
     strategy_policy: TqQuoteStrategyPolicy = TqQuoteStrategyPolicy(),
     owner_policy: OwnerPlanPolicy = OwnerPlanPolicy(),
+    evidence_sink: SimulationEvidenceSink | None = None,
 ) -> TqSimulationCycleResult:
     """Run the deterministic Agent-owner-simulation-review handoff.
 
@@ -109,6 +123,38 @@ def run_tq_simulation_cycle(
         raise TypeError("TqSdk simulation cycle requires L1 bars")
     if not isinstance(journal, DecisionJournal) or not isinstance(now, RecordedAt):
         raise TypeError("TqSdk simulation cycle requires a journal and RecordedAt")
+
+    if evidence_sink is not None:
+        # This opt-in path is limited to isolated in-memory owners. A single
+        # process lock serializes all enabled entry calls, including same IDs.
+        # No provider/production account adapter is accepted.
+        if type(account) is not SimulationAccount or type(journal) is not DecisionJournal:
+            raise TypeError("selected evidence supports exact isolated in-memory owners only")
+        with _SELECTED_CYCLE_LOCK, account._lock, journal._lock:
+            evidence_sink.preflight(snapshot, account)
+            staged_account = SimulationAccount.restore(deepcopy(account.snapshot()))
+            staged_journal = DecisionJournal(journal.journal_id, journal.projection_version)
+            staged_journal.__dict__.update(deepcopy({k: v for k, v in journal.__dict__.items() if k != "_lock"}))
+            result = run_tq_simulation_cycle(
+                snapshot,
+                account_id=account_id,
+                constitution=constitution,
+                account=staged_account,
+                open_bar=open_bar,
+                exit_bar=exit_bar,
+                journal=staged_journal,
+                now=now,
+                strategy_policy=strategy_policy,
+                owner_policy=owner_policy,
+            )
+            # Prepare detached publication before I/O, so copy failures cannot
+            # leave durable evidence followed by a normal publication error.
+            account_publication = deepcopy({k: v for k, v in staged_account.__dict__.items() if k != "_lock"})
+            journal_publication = deepcopy({k: v for k, v in staged_journal.__dict__.items() if k != "_lock"})
+            evidence_sink.persist(result, staged_account)
+            account.__dict__.update(account_publication)
+            journal.__dict__.update(journal_publication)
+            return result
 
     evidence = snapshot_artifact_ref(snapshot)
     cycle_key = f"tqsdk-cycle:{snapshot.snapshot_id}:{now.value.isoformat()}"

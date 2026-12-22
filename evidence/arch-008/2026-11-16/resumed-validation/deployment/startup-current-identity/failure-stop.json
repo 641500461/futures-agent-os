@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-16T04:02:54.622235+00:00",
+  "reason": "STOP_FAILED_STATIC_IDENTITY_STARTUP_RETRIES_KEEP_EXISTING_FENCE",
+  "guard": {
+    "action": "stop",
+    "allowed": true,
+    "blocking": [],
+    "facts": {
+      "service_status": "RUNNING",
+      "heartbeat_at": "2026-11-16T03:29:59.636883Z",
+      "last_quote_at": "2026-11-16T03:29:59.636883Z",
+      "paused": true,
+      "stop_requested": true,
+      "stop_acknowledged": false,
+      "open_lots": 0,
+      "working_orders": 0
+    }
+  },
+  "stop": {
+    "before": {
+      "label": "com.qiu.futures-agent-os.event-quote-pilot",
+      "loaded": true,
+      "running": false,
+      "pid": null
+    },
+    "after": {
+      "label": "com.qiu.futures-agent-os.event-quote-pilot",
+      "loaded": false,
+      "running": false,
+      "pid": null
+    }
+  },
+  "after": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": false,
+    "running": false,
+    "pid": null
+  },
+  "fence_cleared": false
+}

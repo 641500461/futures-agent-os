@@ -9,12 +9,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
+from typing import cast
 
 from futures_agent_os.reference_market_data import (
     ContractRuleVersion,
     DataQualityLevel,
     DatasetLayer,
     DatasetManifest,
+    DatasetStore,
     DatasetRecordRef,
     LicenseTerms,
     LocalFileDataStore,
@@ -54,6 +56,7 @@ def store_tq_quote_dataset(
     rule: ContractRuleVersion,
     root: Path,
     ingested_at: RecordedAt,
+    stores: tuple[DatasetStore, DatasetStore] | None = None,
 ) -> TqQuoteDataset:
     """Write exactly one admitted actual-contract quote to immutable local layers."""
 
@@ -103,7 +106,7 @@ def store_tq_quote_dataset(
     provenance = SourceProvenance("tqsdk", "tqsdk://quote", available_time, source_time, grant.evidence_sha256)
     quality = QualityReport(DataQualityLevel.Q2_RESEARCH, "normalized source quote; Q3/Q4 not assessed", ingested_at)
     revision = RevisionInfo(1, "initial source quote", ingested_at)
-    raw_bytes = canonical_json_text(fact.to_dict()).encode("utf-8")
+    raw_bytes = canonical_json_text(cast(JsonValue, fact.to_dict())).encode("utf-8")
     raw_hash = sha256_digest(raw_bytes)
     raw_manifest = DatasetManifest(
         EntityId.deterministic("dataset", f"raw:{raw_hash}:{grant.content_sha256}"),
@@ -185,8 +188,10 @@ def store_tq_quote_dataset(
         bid_size=Quantity(str(fact.bid_size), "lot", 0),
         ask_size=Quantity(str(fact.ask_size), "lot", 0),
     )
-    raw_store = LocalFileDataStore(root, DatasetLayer.RAW)
-    normalized_store = LocalFileDataStore(root, DatasetLayer.NORMALIZED_PIT)
+    raw_store, normalized_store = stores or (
+        LocalFileDataStore(root, DatasetLayer.RAW, packed_quotes=True),
+        LocalFileDataStore(root, DatasetLayer.NORMALIZED_PIT, packed_quotes=True),
+    )
     raw_store.put(StoredDataset(raw_manifest, raw_bytes))
     normalized_store.put(StoredDataset(normalized_manifest, normalized_bytes))
     return TqQuoteDataset(raw_manifest, normalized_manifest, observation)

@@ -1,0 +1,7 @@
+# User-authorized reusable contract references
+
+Source: [LH](https://www.iweiai.com/qihuo/shengzhu) and [I](https://www.iweiai.com/qihuo/tiekuangshi), obtained at the actual timestamps in `fetch.json`. The original HTML is retained and `records.json` transcribes only the exact LH2701/I2701 reference rule parameters. The page update string is `2026-11-13 20:33:24`; its timezone is not declared, so no `published_at` is inferred.
+
+The user explicitly permits older values to remain usable after subsequent website updates. These are proposal-analysis references retained until replaced, without an age-expiry gate. The page describes exchange-standard costs; broker extras and realized slippage are not established by it. Unknown slippage stays explicit. No webpage quotation is used as execution market data and no reference record replaces canonical simulation owner rules, live quote checks, protection checks, or account/risk authority.
+
+Ratios are decimals: one ten-thousandth is `0.0001`. LH: tick `5`, multiplier `16`, long/short margin reference `0.10`, open/close-yesterday fee `0.0001`, close-today `0.0002`. I: tick `0.5`, multiplier `100`, long/short margin reference `0.08`, open/close-today/close-yesterday fee `0.0001`. Each fee is a rate of notional. Therefore tick value per lot is CNY80 and CNY50 respectively. Quoted fee amounts on the webpage are examples at the page's displayed prices, not fixed per-lot fees.

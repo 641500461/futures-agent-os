@@ -1,0 +1,47 @@
+{
+  "status": "ACCEPT_QUEUE_TIME_CORRECTED_FROZEN_CANONICAL_RESUME_HELPER_ONLY",
+  "reviewed_at": "2026-11-16T04:47:34.759238+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "supersedes": "canonical-resume-helper-review.json helper-f60e acceptance; replace it with newab6d0763 version, retaining original review findings/actualSQL proof where unchanged.",
+  "frozen_files": {
+    "canonical_resume.py": "ab6d07637cbefb2c2fce9d4edd6299b628c3e845d319eec4a60e5ed3f55a873f",
+    "resume-manifest.json": "f4942ecbe0fb7646c185eb08f178c9647f1918479546976d4fb0beeb61723521",
+    "test_canonical_resume.py": "8125aa34d78e87a7a0912e7e1ae2aa2d397ce1a224b5ca4abefa36f16cafda1f"
+  },
+  "issue_corrected": "Run created_at records queue creation, not data observation. Requiring it<=30s could falsely block a valid queued ordinary run whose actual productSNAPSHOT/quote was just materialized under original owner max_lateness. Prior review did not flag this falseblock.",
+  "exact_delta": "Only one require: STARTED<=fresh(created_at,now) becomes STARTED<=stamp(created_at)<=now. Existing created_at<=freshsnapshotcutoff<=freshrecordedAt still required.",
+  "unchanged_guards": [
+    "All actual source times, snapshotcutoff/materializedAt/recordedAt/event/as_of/available/processed remain<=30s and nonfuture",
+    "New process lower bound, actual active afternoonphase/date, ordinarySCHEDULE/MARKET, exactsource/claim/account/scope, Q4 and expiredfalse",
+    "Original product lateness/ownerJIT semantics untouched; helper performs no product policy change",
+    "Complete typedauthority/flatcontrol/PID/hash guards, sourcequery/roles/locks/enqueue/consume/replay/rollback all AST-identical"
+  ],
+  "independent_validation": {
+    "new_combined_tests": "53 passed /0 errors/failures/skips",
+    "worker_regressions_reexecuted": 47,
+    "new_independent_cases": 6,
+    "xml": "resume-queue-guard.xml",
+    "log": "resume-queue-guard.log",
+    "independent_probes": [
+      "Both LH/I ordinary queued>120s but newly materialized source accepted",
+      "Previous-process createdAt refused",
+      "Future createdAt refused",
+      "createdAt later than actualsnapshotcutoff refused",
+      "Truly old productsource still refused"
+    ],
+    "actual_SQL_role_evidence": "Prior5 real migrated PostgreSQL role/query/locking/consumer/rollback tests remain applicable; AST verifies no change outside validate_source. No unnecessary whole-suite/SQL repeat."
+  },
+  "execution_scope": "Only reviewedhelper; no production check, sourcefreshness certification or resume executed by reviewer. ROOT must obtain actual two-contract fresh productsource proofs then explicit reviewedresume; follow final conditions in canonical-resume-helper-review.json with these updated bytes.",
+  "final_field_filter": "Each contract two distinct ordinary SCHEDULE/MARKET runs created>=actualresume; maintenance/pre-resume runs excluded. ARCH-008 remains PENDING.",
+  "reviewer_actions": {
+    "production_connections": 0,
+    "production_mutations": 0,
+    "real_service_calls": 0,
+    "real_model_calls": 0
+  }
+}

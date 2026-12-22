@@ -1,0 +1,81 @@
+{
+  "frozen_sha256": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+  "legacy_assessments_match_archived": true,
+  "counts": {
+    "BLOCKED -> BLOCKED": 10,
+    "DATA_SUFFICIENT -> DATA_SUFFICIENT": 46,
+    "BLOCKED -> DATA_SUFFICIENT": 2
+  },
+  "changed": [
+    {
+      "run_id": "f22f653e-fb46-58d4-a0eb-b74765b91460",
+      "old_status": "BLOCKED",
+      "new_status": "DATA_SUFFICIENT",
+      "sample_times": [
+        "2026-11-30T14:48:00+00:00",
+        "2026-11-30T14:49:00+00:00"
+      ],
+      "latest_at": "2026-11-30T14:49:49.787000+00:00",
+      "latest_age_seconds": 13.323038
+    },
+    {
+      "run_id": "75ca4dfb-a4fc-548f-b2ab-16d0a70ac18d",
+      "old_status": "BLOCKED",
+      "new_status": "DATA_SUFFICIENT",
+      "sample_times": [
+        "2026-12-01T01:38:00+00:00",
+        "2026-12-01T01:39:00+00:00"
+      ],
+      "latest_at": "2026-12-01T01:39:55.584000+00:00",
+      "latest_age_seconds": 5.496801
+    }
+  ],
+  "input_unchanged": true,
+  "scope": "QUOTE_GATE_ONLY_NO_PROVIDER_CALLS_OR_ORDER_AUTHORITY",
+  "historical_quote_projection": {
+    "input_sha256": "3f213e2621b370811479210c14eb9f49d45c64e12874e2dbac404801ebf55719",
+    "total_runs": 663,
+    "excluded_unqualified": 412,
+    "counts": {
+      "BLOCKED -> BLOCKED": 113,
+      "DATA_SUFFICIENT -> DATA_SUFFICIENT": 135,
+      "BLOCKED -> DATA_SUFFICIENT": 3
+    },
+    "changed": [
+      {
+        "run_id": "5797f4bc-9916-5e4a-ae05-2390007ca6fe",
+        "old_status": "BLOCKED",
+        "new_status": "DATA_SUFFICIENT",
+        "sample_times": [
+          "2026-11-18T01:58:00+00:00",
+          "2026-11-18T01:59:00+00:00"
+        ],
+        "latest_at": "2026-11-18T01:59:58.157000+00:00",
+        "latest_age_seconds": 2.435101
+      },
+      {
+        "run_id": "4322b513-0066-5bca-8272-0b7507f75385",
+        "old_status": "BLOCKED",
+        "new_status": "DATA_SUFFICIENT",
+        "sample_times": [
+          "2026-11-19T02:38:00+00:00",
+          "2026-11-19T02:39:00+00:00"
+        ],
+        "latest_at": "2026-11-19T02:39:58.256000+00:00",
+        "latest_age_seconds": 6.787067
+      },
+      {
+        "run_id": "df94e769-6b24-5b57-b926-a913ff3cf78f",
+        "old_status": "BLOCKED",
+        "new_status": "DATA_SUFFICIENT",
+        "sample_times": [
+          "2026-11-24T01:38:00+00:00",
+          "2026-11-24T01:39:00+00:00"
+        ],
+        "latest_at": "2026-11-24T01:39:55.603000+00:00",
+        "latest_age_seconds": 5.283701
+      }
+    ],
+    "limitation": "Compact quote projection only; no full-result or model replay claimed"
+  }
+}

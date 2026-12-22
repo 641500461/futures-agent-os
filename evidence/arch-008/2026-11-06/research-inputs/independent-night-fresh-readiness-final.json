@@ -1,0 +1,139 @@
+{
+  "schema_version": "arch008-independent-fresh-paused-readiness-final/1",
+  "verdict": "ACCEPT_FRESH_PAUSED_READINESS",
+  "observed_at": "2026-11-06 21:13:27.501990+08:00",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "time_scoped": true,
+  "initial_hold_preserved": "independent-night-paused-readiness.json",
+  "reassessment_basis": "Two later legitimate natural MARKET/SCHEDULE chains selected MainSelect/Regime/Synth and all six actual calls COMPLETED with no technical failures. Scientific DEFER and dependent-role SKIP are lawful fail-closed outcomes, not evidence of an active provider outage. Step7 requires current selected-chain readiness, not individual fresh success for every previously failed role. Initial same-Risk-role recovery demand was conservative reviewer inference, not an explicit existing gate; it is withdrawn to avoid adding unauthorized scope.",
+  "latest_actual_calls": [
+    {
+      "run": "e75cd38",
+      "role": "main_select",
+      "total_tokens": 14390,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    },
+    {
+      "run": "e75cd38",
+      "role": "market_regime",
+      "total_tokens": 13952,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    },
+    {
+      "run": "e75cd38",
+      "role": "main_synthesize",
+      "total_tokens": 15633,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    },
+    {
+      "run": "82b8921",
+      "role": "main_select",
+      "total_tokens": 14078,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    },
+    {
+      "run": "82b8921",
+      "role": "market_regime",
+      "total_tokens": 13568,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    },
+    {
+      "run": "82b8921",
+      "role": "main_synthesize",
+      "total_tokens": 15358,
+      "status": "COMPLETED",
+      "warning": [],
+      "empty_environment": "MATCHED_BEFORE_THREAD_START"
+    }
+  ],
+  "actual_state": {
+    "schema": "0036",
+    "producer": "sole internal-main/g15/PAUSED_NEW_OPEN",
+    "config": "273b20d",
+    "paused": true,
+    "stop_fence": false,
+    "service": "RUNNING",
+    "heartbeat": "2026-11-06 21:13:26.148525+08:00",
+    "last_quote": "2026-11-06 21:13:26.060357+08:00",
+    "fresh_consumed_AG_Q4": "2026-11-06 21:13:25.143689+08:00",
+    "jobs": 4,
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "cash": "999872.61775"
+  },
+  "preserved_failures": {
+    "runs": [
+      "d1d3c11",
+      "d790089"
+    ],
+    "roles": [
+      "risk_analyst",
+      "market_regime"
+    ],
+    "failure": "TransportClosedError",
+    "elapsed_seconds_about": 60,
+    "usage": "UNKNOWN",
+    "root_cause": "NOT_OBSERVED",
+    "deadline": "ELAPSED_DEADLINE_INFERENCE",
+    "risk_specific_recovery": "NOT_OBSERVED; not claimed and not a new mandatory same-role-call gate"
+  },
+  "source_and_authority_checks": "Frozen bytes,14 current profiles,runtime bundle,native actual-qualification replay and scoped SQL cutoffDec1 all matched at21:09; current fullsnapshots40bars/newproposal/result/bindings/ownerfactsexact consumed by latest natural chains. StandingAG1lot/risk1000/Dec1,realroutingfalse unchanged.",
+  "native": "Distinct successorNov9window:10047total/output749<=4000;5toolsSUCCESS;ACCEPT RETROSPECTIVE_SEALED_REPLAY/tradablefalse,no currentedge/qualification/activation. OriginalNov6 UNKNOWN preserved/no3rdcall.",
+  "authorization": "Readiness review permits ROOT to execute reviewed canonical step8 only after a fresh g15 CAS readback. This review itself performs no transition/resume/service/provider/trigger action.",
+  "observer_verdict": "ACCEPT_PRESTART_CONDITIONAL_ONLY",
+  "observer_conditions": [
+    "Actual ROOT canonical g16ACTIVE plus guardedresumeCOMPLETED and fresh readback before start; use exact actualgeneration/config/since.",
+    "New night path only; stopNov7 02:40/max400/64MiB/128MiB preserved/error5; partialnight notfulltradingday.",
+    "Current v4 research-config; inherited exact21SELECT/RRreadonly allowlist unchanged. Sample rejects generation/config mismatch; observer does not certify readiness.",
+    "Q4archive exact ID matching and unresolved refs retained; post-observation preserve beforeTTL still required."
+  ],
+  "observer_code_prefix": "581faea",
+  "limitations": [
+    "ARCH008overallPENDING; no naturaltrade/close-review/learningloop or fault/Botdrills proven.",
+    "No providerhardstop guarantee;32k/4k are locally observed acceptance.",
+    "No risk-specific outage rootcause or individual recovery claim."
+  ],
+  "production_writes": false,
+  "provider_calls": 0,
+  "forced_triggers": 0,
+  "private_evidence": [
+    {
+      "path": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-night-natural-final-v4.json",
+      "sha256_prefix": "2305b6e",
+      "mode": "0o600"
+    },
+    {
+      "path": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-night-readiness-final-20261106-v2-readback.json",
+      "sha256_prefix": "1ccf361",
+      "mode": "0o600"
+    }
+  ],
+  "observer_verification": {
+    "independent_command": ".venv/bin/pytest -q evidence/arch-008/2026-11-06/night-observer/test_observer.py",
+    "result": "10 PASS",
+    "minimal_delta_review": "Only nightdates/stop/rowbound/newprivatepath/currentv4researchconfig; inherited21SQLallowlist unchanged"
+  },
+  "observer_wrapper_review": {
+    "verdict": "ACCEPT_CONDITIONAL_AFTER_ACTUAL_G16_GUARDED_RESUME",
+    "sequence": "Run bounded observer with actualg16/config/since/dbfile; after exit run sameargv plus --preserve-recorded-quotes. Record both exitstatus, archive counts and unmatched IDs; no claim preservationcomplete before copy.",
+    "limits": "No periodicautomation, only current bounded sequential capture/local closurecopy; STOPNov7 02:40; archive120sec/1millionentries/128MiB existingbound.",
+    "status": "REVIEW_ONLY_NOT_STARTED_BY_REVIEWER"
+  }
+}

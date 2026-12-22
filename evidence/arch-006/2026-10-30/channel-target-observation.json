@@ -1,0 +1,25 @@
+{
+  "scope": "UI observation, no business state query or mutation",
+  "correct_bot": {
+    "name": "futures-agent-os",
+    "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+    "url": "https://grok.com/bot/8315d4a6-5a65-4035-9b0b-80bde801988f",
+    "identity_source": "User correction and observed Grok sidebar/header"
+  },
+  "excluded_initial_diagnostic": {
+    "wrong_bot": "bro · 期货 调度",
+    "bot_id": "8e935682-695d-44a6-9242-6e141b71dbcf",
+    "actions": "Only read-only pwd/file existence connectivity test; no business/service/routine mutations",
+    "not_acceptance_evidence": true
+  },
+  "prior_user_instruction_observed": "Project Bot historical conversation shows both old routines paused at user request during architecture restoration. Keep paused.",
+  "native_application_observation": "Grok Bot desktop opened and showed Updating Grok Bot 86%; no settings changed.",
+  "acceptance": "PENDING correct-Bot actual command/outbox result verification",
+  "correct_bot_readonly_connectivity": {
+    "result": "Bot visibly reported actual qius-mac command success",
+    "pwd": "/Users/qiu",
+    "project_file": "pyproject.toml exists, 1490 bytes, Sep23 04:10 modification",
+    "routines": "Bot stated both remain paused",
+    "evidence_level": "Observed Grok conversation response, not provider delivery ACK or current account-state query"
+  }
+}

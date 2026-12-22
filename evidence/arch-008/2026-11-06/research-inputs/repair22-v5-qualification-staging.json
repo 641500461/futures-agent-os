@@ -1,0 +1,24 @@
+{
+  "status": "STAGED_AWAIT_INDEPENDENT_ROOT_GATE_NO_CALLS",
+  "task": "ARCH-008",
+  "task_status_changed": false,
+  "candidate_source_files": 2,
+  "changed_profile": "main_select prompt_sha256 only; existing profile revision preserved",
+  "unchanged_role_receipts": "13 exact actual receipt/payload/passive replays PASS; original entries retained",
+  "native_profile": "d6725fb exact unchanged; entire original qualification replay PASS; no new origination or qualification call",
+  "two_pending_real_technical_calls": [
+    "Fresh MainSelect qualification using captured actual-metrics augmented input; new request 701a7c6, 42683 input bytes",
+    "Separate MainSynth headroom measurement using same captured current-window actual metrics; unchanged profile, new request 5e2dbf1, 46964 input bytes; historical qualification retained"
+  ],
+  "contexts": "Exact captured natural SCHEDULE source augmented solely with matching SQL experiment metrics; full original snapshots/role inputs, projected views and provenance frozen. No historical fan-in merge or synthetic market facts.",
+  "private_plan": ".runtime/arch008-research-inputs/provider-environment-v5/qualification-plan-final.json",
+  "private_gate_freeze": ".runtime/arch008-research-inputs/provider-environment-v5/gate-inputs-final-freeze.json",
+  "gate_freeze_sha256_prefix7": "5fc8a04",
+  "operational_guard": "New pure offline guard preserves exact two terminal jobs UNKNOWN/PUBLISHED, two source publications, one proposal and one experiment; canonical paused/fenced/all-four-off CAS checks; 3 offline tests PASS.",
+  "future_candidate": "New bundle/config and replacement authority identities remain pending actual MainSelect qualification and fresh current CAS. No installed changes or pause are required for isolated technical calls. Normal real-root native qualification must pass after any actual install.",
+  "provider_calls_by_preparer": 0,
+  "production_actions_by_preparer": 0,
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED"
+}

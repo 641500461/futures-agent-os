@@ -1,0 +1,185 @@
+{
+  "schema_version": "arch-001-source-audit-v1",
+  "task": "ARCH-001",
+  "date": "2026-10-13",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "checkout": "pre-existing dirty checkout preserved; only docs/ARCH-001-CAPABILITY-AUDIT.md, schemas/architecture-restoration-v1.json, tests/contract/test_arch_001_interface_contract.py and this evidence added by audit worker",
+  "implementation": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "scope": "source audit, interface schema, contract validation"
+  },
+  "review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "status": "ACCEPT",
+    "evidence_ref": "evidence/arch-001/independent-review-2026-10-13.json"
+  },
+  "source_observations": [
+    {
+      "id": "production_service_composition",
+      "status": "WIRED",
+      "evidence": [
+        "scripts/run_grok_simulation_service.py:686-721",
+        "src/futures_agent_os/adapters/grok_simulation_runtime.py:159-323"
+      ],
+      "finding": "Tq quote capture, OperatorProcessor and SimulationRuntime compose current service; no Main/workflow/provider instantiation in this entrypoint"
+    },
+    {
+      "id": "internal_main_workflow",
+      "status": "IMPLEMENTED_NOT_WIRED",
+      "evidence": [
+        "src/futures_agent_os/agent_orchestration/v3_durable.py:263-407",
+        "src/futures_agent_os/agent_orchestration/v3_cycle.py:64-108",
+        "migrations/versions/0009_v3_002_autonomy_workflow.py:18-63"
+      ],
+      "finding": "durable contracts and callback cycle exist; no product trigger/owner assembly observed in current service entrypoint"
+    },
+    {
+      "id": "old_bot_proposal_owner",
+      "status": "WIRED",
+      "evidence": [
+        "src/futures_agent_os/adapters/grok_operator.py:1325-1423",
+        "src/futures_agent_os/accounting_settlement/persistent_simulation.py:200-330",
+        "src/futures_agent_os/adapters/tqsdk_owner_gate.py:57-153"
+      ],
+      "finding": "Bot proposal route invokes deterministic owner; fixed two tick stop recomputation remains"
+    },
+    {
+      "id": "quote_history",
+      "status": "WIRED",
+      "evidence": [
+        "src/futures_agent_os/adapters/grok_quote_history.py:33-155"
+      ],
+      "finding": "consumed bid/ask quote midpoint samples, not trade OHLCV/volume/open interest"
+    },
+    {
+      "id": "offline_model_transport",
+      "status": "WIRED",
+      "evidence": [
+        "src/futures_agent_os/adapters/codex_app_server.py:73-148",
+        "src/futures_agent_os/adapters/openai_responses.py:27-45",
+        "scripts/run_mvp_r_replay.py:276"
+      ],
+      "finding": "concrete headless Codex transport and Responses SDK adapter exist; Codex used by offline MVP-R runner"
+    },
+    {
+      "id": "main_product_profile",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "src/futures_agent_os/research_experiment/model_routing.py:164-235",
+        "src/futures_agent_os/research_experiment/model_routing.py:1120-1200",
+        "docs/LLM-SCENARIO-AND-MODEL-ROUTING.md:3"
+      ],
+      "finding": "qualification and activation contracts exist, but this audit has no active Main workload binding or successful product invocation"
+    },
+    {
+      "id": "grok_local_poll",
+      "status": "WIRED",
+      "evidence": [
+        "src/futures_agent_os/adapters/grok_operator.py:615-702",
+        "src/futures_agent_os/adapters/grok_operator.py:1267-1323",
+        "src/futures_agent_os/cli.py:921"
+      ],
+      "finding": "local command submission and result lookup available"
+    },
+    {
+      "id": "grok_delivery",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "src/futures_agent_os/channel_gateway/runtime.py:34-75",
+        "src/futures_agent_os/channel_gateway/durable.py:976-1011"
+      ],
+      "finding": "generic outbox is composed with Feishu; no verified Grok push, bridge, provider acknowledgement or Bot polling delivery receipt"
+    }
+  ],
+  "runtime_observation_ref": "evidence/arch-001/runtime-observation-2026-10-13.json",
+  "runtime_snapshot_inference": "RUNNING/paused/flat at one observed instant; catalog and account metadata do not prove model inference, qualification, or activation",
+  "contract": {
+    "schema": "schemas/architecture-restoration-v1.json",
+    "status": "PROPOSED_NOT_WIRED",
+    "producer_key": [
+      "account_id",
+      "decision_scope"
+    ],
+    "shadow_side_effects": "empty array",
+    "delivery_semantics": [
+      "RECORDED",
+      "ATTEMPTED",
+      "SENT",
+      "PROVIDER_ACK",
+      "USER_READ"
+    ]
+  },
+  "checks": [
+    {
+      "command": "uv run pytest -q tests/contract/test_arch_001_interface_contract.py",
+      "result": "4 passed",
+      "scope": "schema validity; provenance and aware time; no shadow effects; proposal ref for TRADE; receipt claims"
+    },
+    {
+      "command": "uv run ruff check tests/contract/test_arch_001_interface_contract.py",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run ruff format --check tests/contract/test_arch_001_interface_contract.py",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run mypy tests/contract/test_arch_001_interface_contract.py",
+      "result": "PASS"
+    }
+  ],
+  "not_done": [
+    "no service, database, Bot, provider purchase or profile activation mutation",
+    "no claim that future shadow or Grok delivery is implemented",
+    "no Roadmap/Handoff status update by audit worker"
+  ],
+  "observed_at_utc": "2026-10-12T17:47:11.230652+00:00",
+  "source_file_sha256": {
+    "scripts/run_grok_simulation_service.py": "9462c90787016d0d27a444b1c68c91847505c950bbdc707a218a541252390e3d",
+    "src/futures_agent_os/adapters/grok_simulation_runtime.py": "305987b64485fee6ad6a9adb589949ee4367393002ce37d1f2829b599e910b75",
+    "src/futures_agent_os/adapters/grok_operator.py": "9767cbea097f0485881a542f451443b87e712681143b8c7ae032156bc7031cc7",
+    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "3b110e015eee4d2dd8606e93463be6556bfebcd839aaa8105b0f8b595258dd71",
+    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+    "src/futures_agent_os/adapters/grok_quote_history.py": "486910988b8991d5f806f32d1affcb1dfb839461b631388c04f33593e08f4821",
+    "src/futures_agent_os/adapters/codex_app_server.py": "6b221ed3d6cc76abb766cd06bd09f306daeeaf7eb53a8d001cd6d1f94c1e9214",
+    "src/futures_agent_os/adapters/openai_responses.py": "a9530cad803d2f43fe76d9681edbcca0ab5312f9aace587e62f402daf424f50c",
+    "src/futures_agent_os/agent_orchestration/v3_cycle.py": "bb11d7df11d728015ac041b6f0984c14229f81a6ab0fdb399391f9b58232478a",
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": "58e40fdb570a94f4781bead5301020be4e494ad8c6c0a55e00340eddb2b5d39d",
+    "src/futures_agent_os/reference_market_data/market_snapshots.py": "39484292e24f8ef387bbb116c9b16194cd7779a62e5e4f2f2704fb41f822d730",
+    "src/futures_agent_os/research_experiment/model_routing.py": "d44a7b0bc540b88e3b9bddfcbd761478e07a477cb378cc9898bb038eabb7b3ef",
+    "src/futures_agent_os/channel_gateway/runtime.py": "871ca8d2d39141d53fe32e6a9e403bda8b1a224d88576db910b34a2feff49486",
+    "src/futures_agent_os/channel_gateway/durable.py": "69959c076fbd63b59da4e2447f9b2209b040cb7c537de46746419ef84e7f0f15"
+  },
+  "live_read_only_evidence": {
+    "runtime": "evidence/arch-001/runtime-observation-2026-10-13.json",
+    "inventory": "evidence/arch-001/local-inventory-2026-10-13.json",
+    "gpt_6_sol_probe": "evidence/arch-001/provider-probe-2026-10-13.json",
+    "gpt_5_6_terra_probe": "evidence/arch-001/provider-catalog-probe-2026-10-13.json"
+  },
+  "provider_probe_conclusion": {
+    "gpt-6-sol/medium": "FAILED_PROVIDER_TURN_NO_USAGE",
+    "gpt-5.6-terra/medium": "COMPLETED_CONNECTIVITY_ONLY_NO_TOOLS",
+    "product_main_qualification": "UNVERIFIED",
+    "product_main_activation": "UNVERIFIED",
+    "cost_amount": "UNAVAILABLE",
+    "note": "Connectivity of one no-tool turn does not authorize a Main profile or shadow runtime; model catalog is discovery only."
+  },
+  "database_inventory_conclusion": {
+    "schema_version": "0026_grok_007_stop_fence",
+    "selected_fao_agent_task_decision_episode_journal_outbox_rows": 0,
+    "grok_operator_command_rows": 303,
+    "grok_operator_outbox_rows": 303,
+    "grok_simulation_decision_rows": 18,
+    "agent_checkpoint_rows": "NOT_QUERIED",
+    "note": "Selected fao counts are a point-in-time observation; not proof of global model history."
+  },
+  "coordinator_checks": {
+    "focused_checks": "PASS 4 contract tests, Ruff, mypy; independent review ACCEPT",
+    "first_full_make_check": "blocked on public commit/source SHA entropy findings in planning/audit evidence",
+    "public_hash_findings": "17 verified non-secret Git/source hashes audited in baseline; existing entries preserved",
+    "later_full_make_check": "pending stable ARCH-002 source; latest attempt saw in-progress new file formatting",
+    "runtime_mutations": false
+  }
+}

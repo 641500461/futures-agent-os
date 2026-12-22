@@ -1,0 +1,31 @@
+{
+  "task": "ARCH-004",
+  "status": "COMPLETE",
+  "date": "2026-10-28",
+  "implementation_configured_model": "gpt-6.1-sol",
+  "implementation_reasoning_effort": "medium",
+  "review_configured_model": "gpt-6.1-sol",
+  "review_reasoning_effort": "medium",
+  "runtime_provider_identity_observed": "NOT_EXPOSED",
+  "evidence_scope": "Synthetic fixtures and real canonical PostgreSQL simulation owners in disposable databases; no production deployment or real-money routing.",
+  "verification": {
+    "make_check_exit_code": 0,
+    "contract_tests": 1239,
+    "implementation_owner_tests": 27,
+    "implementation_existing_postgresql_regression": 61,
+    "implementation_contract_regression": 36,
+    "independent_suite_tests": 85,
+    "independent_probes_included": 11,
+    "migration_roundtrip": "PASS"
+  },
+  "independent_review": "evidence/arch-004/independent-review-2026-10-28.json",
+  "public_hash_scan_audit": {
+    "audited_new_findings": 54,
+    "reason": "Only explicit public content/plan/source/commit hashes or evidence-ref array hashes matched exact detector fingerprints. Source hashes and HEAD verified. No scan exclusions added."
+  },
+  "remaining_boundaries": [
+    "Production cutover remains ARCH-007.",
+    "Complete trading-day field proof remains ARCH-008.",
+    "ARCH-003 candidate alone is not an authorized FullTradeIntent; independent full-plan review artifacts remain required."
+  ]
+}

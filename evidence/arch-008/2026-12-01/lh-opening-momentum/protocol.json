@@ -1,0 +1,20 @@
+{
+  "version": "lh-opening-momentum/1",
+  "status": "PREDECLARED_EXPLORATORY_OFFLINE_ONLY",
+  "paper": {"doi": "10.1002/fut.22084", "title": "Intraday time-series momentum: Evidence from China", "journal_year": 2020, "scope": "Copper, steel, soybean, soybean meal; no LH evidence claimed", "primary_url": "https://onlinelibrary.wiley.com/doi/10.1002/fut.22084"},
+  "instrument": "DCE.LH2701",
+  "direction": "sign(09:29 minute close minus 09:00 minute open); zero skips. Only those completed opening bars are features; no thresholds or fits.",
+  "decision_shanghai": "14:30",
+  "entry_times_shanghai": ["14:31", "14:35"],
+  "time_exit_shanghai": "14:59",
+  "minute_model": "Entry at requested minute open plus/minus two ticks (one assumed crossing tick plus one adverse tick), exit at14:59 minute open with same two ticks. Stop first on each held minute, gap at worse of stop and open. At14:59 inspect open only, stop-gap before time; do not inspect that minute high/low. Uses finalized historical bars assuming timely availability, not actual live publication proof.",
+  "tick_model": "Entry at first two-sided tick at or after requested time+one second and no later than requested time+30seconds, actual side of book plus one adverse tick; one lot requires positive size. After entry evaluate every raw quote on liquidation side only, preserving one-sided usable exits. Stop on liquidation quote crossing stop, then time exit at first liquidation-side quote at/after14:59 and before15:00. Extra one adverse tick on exit. No synthetic stop/target/last-price fill. Missing liquidation side waits; if no priced exit by15:00 leave unresolved and halt account for remaining sample. Report unavailable sides, first missing exit and any next fresh exit explicitly.",
+  "risk": "Fixed1000 CNY research governance assumption. Stop at largest positive integer tick distance from actual modeled entry whose initial stop liquidation plus exit penalty and exact open/close_today notional fees fits1000. No stop tuning from outcomes. Stops do not guarantee1000 worst actual loss under gaps. Runtime owners not consulted or overridden.",
+  "cost": {"tick": 5, "multiplier": 16, "open_rate": "0.00020", "close_today_rate": "0.00020", "risk_cap_cny": "1000", "minute_crossing_ticks_each_leg": 1, "adverse_ticks_each_leg": 1},
+  "cost_source": "Same current locally governed frozen LH2701 simulator schedule as prior diagnostics; constant historical fee assumption, not reconstructed historical fee availability.",
+  "sample": "Exactly44 minute-grid-complete observed dates from existing fixed1m archive (22/22 chronological); L1 existing14 dates (7/7). No exchange-calendar whole-span claim. Tick halves start independent flat accounts; unresolved prevents continuation within its own half. Later half is chronological validation, not blind heldout proof.",
+  "benchmarks": ["momentum", "always_long", "always_short"],
+  "benchmark_role": "Sign-neutral controls only; no choosing side or variant after results.",
+  "escalation": "Only momentum considered: both entry delays must have >=5 closed priced trades in each L1 half, no unresolved or skipped-unavailable entries/exits, positive net in both minute halves and both L1 halves. Even if met only request new independently predeclared forward validation, never qualify/activate on these inspected dates.",
+  "authorization": "Research/simulation only; no product model calls, orders, service writes or production modules. No parameter changes after metrics."
+}

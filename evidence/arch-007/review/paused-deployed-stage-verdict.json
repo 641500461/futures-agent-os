@@ -1,0 +1,34 @@
+{
+  "task": "ARCH-007",
+  "stage": "PAUSED_DEPLOYED",
+  "verdict": "ACCEPT_PAUSED_DEPLOYMENT_STAGE_ONLY",
+  "model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "production_access": "SELECT/COPY TO STDOUT only, connection default_transaction_read_only=on; read local plist/process; no writes, service operations, or Bot calls",
+  "verified": [
+    "Schema0033 with unique account+scope internal-main generation1 PAUSED_NEW_OPEN",
+    "Exact SQL mandate/binding/risk hashes and AG2612only one-lot scope match reviewed candidate",
+    "Actual running PID76971 and plist include reviewed --internal-config; complete configdigest/current14role manifest match",
+    "Control pausedtrue and stopfence clear; healthfalse",
+    "1489 original pending research work IDs all EXPIRED;10 nonresearch pending work records unchanged in every original field",
+    "Historical account/order/fill/ledger/16dailyreport/5weeklyreport/1learningreview COPY original columns exact byte comparison to private precutover backup",
+    "Filled historical orders2, working orders0, lots0, fills2, ledger3; no synthetic positive field trade claimed"
+  ],
+  "not_yet_verified": [
+    "Fresh current owner Q4 after13:30",
+    "Actual internal Main trace on qualified current source facts",
+    "Controlled SHADOW/ACTIVE and guarded owner resume",
+    "Field rollback/readback and final protection continuity"
+  ],
+  "observed_limit": "Service RECOVERING, old lastquote; heartbeat at12:32:15 was25s old at12:32:41 read. Does not establish current healthy state or Main execution.11 workflow/22artifact idle/DEFER counts are not accepted as live Main proof.",
+  "evidence": [
+    "paused-production-readonly.json",
+    "paused-economics-exact-copy-comparison.json",
+    "paused-authority-and-process.json"
+  ],
+  "task_complete": false,
+  "resume_or_active_permission": false
+}

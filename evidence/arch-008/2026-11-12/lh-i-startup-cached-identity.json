@@ -1,0 +1,88 @@
+{
+  "task": "ARCH-008 LH/I startup exact identity fallback",
+  "recorded_at": "2026-11-11T17:28:22.044511+00:00",
+  "status": "SOURCE_CANDIDATE_TESTED_NOT_DEPLOYED",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "reviewer": "PENDING_INDEPENDENT_REVIEW",
+  "change": "Only pilot metadata subscription timeout permits direct local-cache InstrumentRegistry aliases. No TqContractMetadataCandidate fabricated, no quote or historical daily limits restored by fallback. Live normalizers and execution eligibility gates unchanged.",
+  "checks": {
+    "symbol_scope": [
+      "DCE.lh2701",
+      "DCE.i2701"
+    ],
+    "cache_max_source_age_seconds": 86400,
+    "identity_validity": "original source expiry, separate from execution quote freshness",
+    "pinned_rule_release": 1,
+    "rule_alignment": [
+      "tick",
+      "multiplier",
+      "minimum_order_quantity",
+      "historical lower/upper bounds"
+    ],
+    "provenance": [
+      "local cache path",
+      "file sha256",
+      "read cutoff",
+      "original source datetime",
+      "reviewed rule source ref"
+    ]
+  },
+  "read_only_actual_cache_rule_load": {
+    "result": "PASS",
+    "rule_count": 2,
+    "observations": [
+      {
+        "symbol": "DCE.lh2701",
+        "kind": "CACHED_IDENTITY_ONLY",
+        "cache_path": "/Users/qiu/work/futures-agent-os/.runtime/maint003/live-metadata.json",
+        "cache_sha256": "718c993a8690c227517d5f82a711d144e37bddda8fac5a4d165523af936d0853",
+        "cache_read_at": "2026-11-11T17:28:22.044511+00:00",
+        "original_source_at": "2026-11-11T03:13:19.541000+00:00",
+        "source_age_seconds": 51302.503511,
+        "identity_valid_until": "2027-01-26T07:00:00+00:00",
+        "execution_quote": false,
+        "execution_authority": false,
+        "daily_limits_restored": false,
+        "fresh_metadata_status": "SUBSCRIPTION_TIMED_OUT"
+      },
+      {
+        "symbol": "DCE.i2701",
+        "kind": "CACHED_IDENTITY_ONLY",
+        "cache_path": "/Users/qiu/work/futures-agent-os/.runtime/maint003/live-metadata.json",
+        "cache_sha256": "718c993a8690c227517d5f82a711d144e37bddda8fac5a4d165523af936d0853",
+        "cache_read_at": "2026-11-11T17:28:22.044511+00:00",
+        "original_source_at": "2026-11-11T03:13:19.541000+00:00",
+        "source_age_seconds": 51302.503511,
+        "identity_valid_until": "2027-01-14T07:00:00+00:00",
+        "execution_quote": false,
+        "execution_authority": false,
+        "daily_limits_restored": false,
+        "fresh_metadata_status": "SUBSCRIPTION_TIMED_OUT"
+      }
+    ],
+    "provider_calls": 0,
+    "runtime_mutations": 0
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_local_007_contract_metadata.py",
+      "result": "42 PASSED (12 new cached identity +30 metadata)"
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/adapters/pilot_startup_registry.py scripts/run_live_event_pilot.py tests/contract/test_arch008_pilot_startup_registry.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/adapters/pilot_startup_registry.py",
+      "result": "PASS"
+    }
+  ],
+  "files": {
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+    "scripts/run_live_event_pilot.py": "bba5388ab2872808e9513393a7b601e30e1befd2bd62a36da34d363bec63222d",
+    "tests/contract/test_arch008_pilot_startup_registry.py": "cc0d68b4c103a06036eb0399129548283b10886725741c6a531a061b0608f9d1"
+  },
+  "limitation": "No field restart or live quote eligibility claimed. Cache older than24h at a later startup fails closed. Existing stream must provide fresh qualifying source quotes before execution."
+}

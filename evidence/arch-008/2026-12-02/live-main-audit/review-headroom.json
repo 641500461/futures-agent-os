@@ -1,0 +1,136 @@
+{
+  "status": "COUNTERFACTUAL_HEADROOM_ONLY",
+  "run_count": 6,
+  "production_changes": 0,
+  "provider_calls": 0,
+  "source_hashes": {
+    "evidence/arch-008/2026-12-02/live-main-audit/pork-strategy-dispatch.json": "c8b288380de7d0bf5a2bda14330dd46e7bb1c95d4a2aa1ad4d8e7eb413c516a6",
+    ".runtime/maint004/experts.json": "581d83c378aad6eefd9671f5bba0724d054c409e0584bce53e2cc70c1f7544b1",
+    ".runtime/maint004/full.json": "cc6f3ca599cbfe21ef5caed7f58c2c76736eeaa90960695daa8fdc4d47cb5de8",
+    ".runtime/maint004/execution-policy.json": "a0c34dd848695851c9c4025e83a297c21e8a8597fd3f807128fd5a6bdfce734b"
+  },
+  "shadow_role_qualification_seconds": {
+    "pre_trade_critic": "14.457602",
+    "portfolio": "9.809555",
+    "risk_analyst": "12.356887"
+  },
+  "shadow_serial_qualification_seconds": "36.624044",
+  "shadow_parallel_critic_and_portfolio_qualification_seconds": "26.814489",
+  "separately_qualified_full_phase_role_seconds": {
+    "pre_trade_critic": "11.232423",
+    "portfolio": "7.711867",
+    "risk": "8.901214",
+    "strategy_plan": "7.291278",
+    "main_plan": "8.380817"
+  },
+  "full_phase_qualification_critical_path_seconds": "26.904518",
+  "observed_most_post_strategy_headroom": "22.806",
+  "baseline_serial_fit": 0,
+  "baseline_serial_fit_with_measured_planning_sensitivity": 0,
+  "baseline_partial_parallel_fit_with_measured_planning_sensitivity": 0,
+  "serial_fit_by_hypothetical_review_endpoint_seconds": {
+    "120": 0,
+    "135": 1,
+    "145": 3,
+    "155": 6,
+    "165": 6
+  },
+  "isolated_calibration": {
+    "graph_wall_seconds": 215,
+    "review_endpoint_seconds": 165,
+    "smallest_serial_margin_seconds": "10.615956",
+    "smallest_post_graph_source_headroom_seconds": "79.085"
+  },
+  "limitations": [
+    "Observed Strategy responses were NO_TRADE. No actual downstream review or canonical owner decision occurred.",
+    "Each review timing is one synthetic profile qualification, with no live dispatch, validation or database overhead.",
+    "The endpoint comparison changes one cutoff only and does not establish whole-graph feasibility, plan validity or a release setting.",
+    "The three-second saving is a local planning sensitivity, not measured improvement on these old runs."
+  ],
+  "cases": [
+    {
+      "slot": "2026-12-02T10:00:00+08:00",
+      "strategy_finished_from_graph_start": "107.262",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "12.738",
+      "source_seconds_left_after_strategy": "190.297",
+      "source_seconds_left_after_isolated_graph_wall": "82.559",
+      "isolated_review_endpoint_margin": "21.113956",
+      "serial_extra_seconds_needed": "23.886044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    },
+    {
+      "slot": "2026-12-02T10:10:00+08:00",
+      "strategy_finished_from_graph_start": "116.697",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "3.303",
+      "source_seconds_left_after_strategy": "177.388",
+      "source_seconds_left_after_isolated_graph_wall": "79.085",
+      "isolated_review_endpoint_margin": "11.678956",
+      "serial_extra_seconds_needed": "33.321044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    },
+    {
+      "slot": "2026-12-02T10:50:00+08:00",
+      "strategy_finished_from_graph_start": "97.194",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "22.806",
+      "source_seconds_left_after_strategy": "200.522",
+      "source_seconds_left_after_isolated_graph_wall": "82.716",
+      "isolated_review_endpoint_margin": "31.181956",
+      "serial_extra_seconds_needed": "13.818044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    },
+    {
+      "slot": "2026-12-02T11:10:00+08:00",
+      "strategy_finished_from_graph_start": "117.76",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "2.24",
+      "source_seconds_left_after_strategy": "179.834",
+      "source_seconds_left_after_isolated_graph_wall": "82.594",
+      "isolated_review_endpoint_margin": "10.615956",
+      "serial_extra_seconds_needed": "34.384044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    },
+    {
+      "slot": "2026-12-02T11:20:00+08:00",
+      "strategy_finished_from_graph_start": "108.326",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "11.674",
+      "source_seconds_left_after_strategy": "189.335",
+      "source_seconds_left_after_isolated_graph_wall": "82.661",
+      "isolated_review_endpoint_margin": "20.049956",
+      "serial_extra_seconds_needed": "24.950044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    },
+    {
+      "slot": "2026-12-02T13:40:00+08:00",
+      "strategy_finished_from_graph_start": "110.383",
+      "pre_synthesis_cutoff": "120.0",
+      "pre_synthesis_seconds_left": "9.617",
+      "source_seconds_left_after_strategy": "187.507",
+      "source_seconds_left_after_isolated_graph_wall": "82.89",
+      "isolated_review_endpoint_margin": "17.992956",
+      "serial_extra_seconds_needed": "27.007044",
+      "serial_fit": false,
+      "serial_fit_if_planning_saved_3_021_seconds": false,
+      "parallel_critic_and_portfolio_fit": false,
+      "parallel_fit_if_planning_saved_3_021_seconds": false
+    }
+  ]
+}

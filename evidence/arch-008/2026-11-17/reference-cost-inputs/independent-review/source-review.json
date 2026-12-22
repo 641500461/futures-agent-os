@@ -1,0 +1,49 @@
+{
+  "verdict": "ACCEPT_BOUNDED_SOURCE_REPAIR_ONLY",
+  "reviewer_identity": "/root/reference_independent_review",
+  "actual_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_calls": 0,
+  "production_mutations": 0,
+  "reviewed_files": {
+    "src/futures_agent_os/reference_market_data/proposal_reference.py": "01c6e772ece3b00429758a9a468346ec4aafca58d8f2f8142286052c6e21a55b",
+    "src/futures_agent_os/adapters/internal_deployment.py": "b4c376bbe03586cfde45c0906afa24db7d999283cb1662834c5914f1f953b192",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "4b10dedbcc8f33b8b653834497fea39635e9f94f0c8eb21c24a41033d18c1633",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "426d70b5b67105552e1b0b404bddc5eb085c97350d606685a373fe86531f83d6",
+    "migrations/versions/0037_arch_008_contract_reference.py": "d2446588596a9f87f7aadce09d07797dbbf31bc8a4644195adf421de5572b944",
+    "tests/contract/test_arch_008_proposal_reference.py": "0599dbf7cf8ca6aefc6d1dfa228d8fb719f909aa5cc4e83dd6971f8779f68080",
+    "tests/integration/test_arch_008_proposal_reference_postgresql.py": "1ada0a758e1cb89730e22ac515d82de0077edc95461d66e65f30e1dabd06ada2"
+  },
+  "unchanged_pins": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+    "scripts/run_live_event_pilot.py": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2",
+    ".runtime/maint004/installed.json": "008a38b061aa94d5077a42a142af0b621180790e1a7732e1f694c662d51d3a47",
+    ".runtime/maint004/experts.json": "9e092fc5c9c00120c51b5af0c887c790136666d2b296d34191683850531ea58e",
+    ".runtime/maint004/full.json": "0b03fe34c599cf42d06432319686ef1b94e014d08634c6605836b235590e651c",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4"
+  },
+  "tests": {
+    "targeted_source": 39,
+    "independent_source_arithmetic": 3,
+    "passive_stored_provider_replay": 14,
+    "disposable_postgresql": "fresh full alembic0037/import-idempotency/actual SELECT roles/PIT/no age TTL/downgrade0036/up0037/reimport PASS"
+  },
+  "findings": [],
+  "checked": [
+    "Raw pages hashes and exact contract transcriptions; publication unknown retained as null, source updated text preserved without invented zone",
+    "Persistent parameters no age expiry; acquired/recorded/publication PIT visibility",
+    "installed_scheduler exact LH/I scope enablement; final SourceQuoteReader after RAM merge computes estimates",
+    "Snapshot-bound governed simulator economics primary; vendor baseline distinct; actual execution registry unchanged",
+    "Decimal one-lot tick/multiplier/fees/margins; close-today distinct; spread once; explicit unknown slippage and illustrative sensitivity",
+    "Protection capability matches current full-intent owner protocol; gross price stop risk excludes fees/slippage and is no fill guarantee",
+    "Snapshot projection remains in lossless model view and trace input persistence; existing empty tool model can receive facts",
+    "Exact14 passive receipt replay; unchanged prompts/schema/toolset/model/profile/runtime authority"
+  ],
+  "limits": [
+    "Release lifecycle helper separately pending final frozen rehearsal review",
+    "No production install or natural new model input proven by this source-only review",
+    "No guarantee of positive proposal/trade; direction and structural stop still require strategy evidence",
+    "Overall ARCH008 remains IN_PROGRESS/PENDING"
+  ]
+}

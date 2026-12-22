@@ -1,0 +1,50 @@
+{
+  "task": "ARCH-008",
+  "decision": "ACCEPT_CONTINGENT_OFFLINE_REPLAY_300_SECOND_HELPER_DELTA_ONLY",
+  "reviewer_identity": "/root/review",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "reviewed_at": "2026-11-18T12:29:35.277825+00:00",
+  "findings": [],
+  "original_controller_sha256": "b147012774774b68246be2180bd0bd1782b7ae26076ef62a40ea75ddc9d4c411",
+  "alternate_controller_sha256": "020f9ce06cdf390422e9fff04d303fccf3ca4b2ea1cbb65b86eecc9c81de3502",
+  "alternate_draft_manifest_sha256": "09fbeffdddd07451579b8e23f1f1cb40b9b5edcfa99363ea12f1a1396b9738d2",
+  "exact_changes": [
+    {
+      "method": "candidate_validate",
+      "before": 120,
+      "after": 300
+    },
+    {
+      "method": "replay",
+      "before": 120,
+      "after": 300
+    }
+  ],
+  "evidence_basis": [
+    "Independent complete AST equality after normalizing only two literal timeout values120→300.",
+    "All other four helper files and four baseline registries/config/policy byte-identical.",
+    "Manifest core identical; only helper hash, isolated output directory and pending evidence/state pointers differ.",
+    "Existing source review and original complete release review remain applicable to unchanged product/core lifecycle; no new SQL rehearsal claimed or needed for two offline wall-time constants."
+  ],
+  "safety_scope": [
+    "candidate_validate performs offline profile/receipt/runtime replay before canonical pause; extending wrapper timeout does not perform providers, mutations or grant authority. If it times out, no pause phase occurs.",
+    "installed replay remains while pilot is unloaded/stopped with this session own fence; failure still rejects advancement and preserves pause/fence.300 seconds is a finite verification wrapper timeout only.",
+    "No model wall/token limit, required role,14 qualification identity, synthetic/actual input, source freshness bound, expiry, migration control, economics, account lock, canonical command, producer/Mode scope, stop/start/own-clear or pre/post resume guard changed.",
+    "Exact original closed interval still Nov18 15:00≤now<20:55 CST, NOT_CERTIFIED/empty execution instruments; longer verification can consume remaining window but cannot extend it.",
+    "Exactly one controller session may proceed; original advisory lock, expected oldPID/g9/Mode5/preimages remain. Never start alternate after another controller has progressed, adopt an unknown fence or override any failed precondition."
+  ],
+  "use_conditions": [
+    "Contingent alternative only if root elects to use it after original exact retry. If original passes and proceeds, alternate stays unused.",
+    "Before use root must populate REVIEWED_READY alternate manifest with original source/SQL evidence plus this narrow review as supplemental complete-release evidence, verify all exact helper/core hashes, and use dedicated execution-replay300 directory.",
+    "Do not start if remaining approved closed interval is insufficient; on late failure preserve paused/fenced state and obtain correct next source/readiness path rather than extending cutoff.",
+    "No production action or retry success is certified by this artifact; baseline/prod status comes from independent/root actual readbacks."
+  ],
+  "prior_review_sha256": "318d155ae9ea29f247635e529373f57866eb1a552a77fd43bf91713a5d052ed2",
+  "source_review_sha256": "47d62126bf6f255365fb732b15523d180ef0f4070981539b640b5066cb5fab79",
+  "production_writes": 0,
+  "provider_calls": 0,
+  "network_access": 0,
+  "process_control": 0
+}

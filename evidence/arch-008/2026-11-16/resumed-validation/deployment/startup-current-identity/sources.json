@@ -1,0 +1,22 @@
+{
+  "scope": "ARCH-008 local simulation only",
+  "read_completed_at": "2026-11-16T04:04:32.271773+00:00",
+  "catalog": "source-current.json",
+  "quote_and_calendar": "source-corroboration.json",
+  "source_publication_time": null,
+  "old_iron_date": "2027-01-14",
+  "current_iron_date": "2027-01-15",
+  "provider_calendar_method": "TqApi.get_trading_calendar Jan 1\u201315; 10 marked trading days through Jan 15.",
+  "exchange_contract_clause": {
+    "publisher": "Dalian Commodity Exchange",
+    "document": "Iron Ore Futures Investor Education Material, Annex 1",
+    "url": "https://www.dce.com.cn/dceg/file/2025-05-25/1748165285051ff8080819701ddb3518019706c554bb21f7.pdf",
+    "rule": "10th trading day of the delivery month"
+  },
+  "state_council_schedule": {
+    "url": "https://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/content/202611/content_7085101.htm",
+    "new_year_closure": "2027-01-01 through 2027-01-03"
+  },
+  "conclusion": "Two current TqSdk views and the exchange month rule applied to the provider calendar support Jan 15. This does not establish why or when the provider changed, nor a DCE publication naming this individual contract.",
+  "economics": "All unrelated terms inherited unchanged from archived before/rules-v1.json; no new margin, fee, price limits, grant, expiry or cache authority."
+}

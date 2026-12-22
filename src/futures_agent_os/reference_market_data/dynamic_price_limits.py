@@ -67,6 +67,23 @@ class ReviewedEconomicRule:
 
 
 @dataclass(frozen=True, slots=True)
+class SimulationOpenGrant:
+    """Persistent local permission layered over immutable dated economics."""
+
+    grant_id: str
+    version: int
+    source_ref: str
+    instrument: str
+    acquired_at: RecordedAt
+    max_per_proposal: Decimal
+    max_concurrent: Decimal
+    content_sha256: str
+
+    def active_at(self, instrument: str, at: RecordedAt) -> bool:
+        return self.instrument == instrument and self.acquired_at.value <= at.value
+
+
+@dataclass(frozen=True, slots=True)
 class DailyPriceLimitFact:
     instrument: str
     trading_date: TradingDate
@@ -181,6 +198,26 @@ class DynamicPriceLimitContext:
     economic_rule: ReviewedEconomicRule
     fact: DailyPriceLimitFact
     quote_lineage: DailyQuoteLineage | None = None
+    future_economic_rules: tuple[ReviewedEconomicRule, ...] = ()
+    future_policies: tuple[DynamicPriceLimitPolicy, ...] = ()
+    simulation_open_grant: SimulationOpenGrant | None = None
+
+    def reviewed_policy_for(self, trading_date: TradingDate, as_of: RecordedAt) -> DynamicPriceLimitPolicy:
+        matches = tuple(policy for policy in (self.policy, *self.future_policies) if policy.covers(trading_date, as_of))
+        if len(matches) != 1:
+            raise ValueError("dynamic protection lacks reviewed next-session limit source")
+        return matches[0]
+
+    def reviewed_rule_for(self, trading_date: TradingDate, as_of: RecordedAt) -> ReviewedEconomicRule:
+        """Select exactly one visible, reviewed economic rule for a dated close."""
+        matches = tuple(
+            rule
+            for rule in (self.economic_rule, *self.future_economic_rules)
+            if rule.instrument == self.economic_rule.instrument and rule.covers(trading_date, as_of)
+        )
+        if len(matches) != 1:
+            raise ValueError("dynamic protection lacks reviewed next-session economics")
+        return matches[0]
 
     def validate_quote_window(self, q4_manifest: DatasetManifest) -> None:
         lineage = self.quote_lineage
@@ -217,6 +254,14 @@ class DynamicPriceLimitContext:
             raise ValueError("daily limit fact belongs to another exact contract")
         if fact.economic_sha256 != economic.content_sha256 or fact.policy_sha256 != policy.content_sha256:
             raise ValueError("daily limit fact references different reviewed authorities")
+        grant = self.simulation_open_grant
+        if grant is not None and (
+            grant.instrument != fact.instrument
+            or economic.offset_rules.open_allowed
+            or grant.max_per_proposal > Decimal(str(economic.limits.max_daily_open_quantity.amount))
+            or grant.max_concurrent > Decimal(str(economic.limits.max_open_position.amount))
+        ):
+            raise ValueError("simulation OPEN grant differs from immutable daily-limit economics")
         if not economic.covers(fact.trading_date, fact.acquired_at) or not policy.covers(
             fact.trading_date, fact.acquired_at
         ):
@@ -240,7 +285,20 @@ class DynamicPriceLimitContext:
             None,
             fact.content_sha256,
         )
+        grant_allows_open = (
+            grant is not None
+            and all(
+                fact.trading_date.value < cutoff.value
+                for cutoff in (
+                    economic.delivery_restrictions.new_open_forbidden_from,
+                    economic.delivery_restrictions.close_only_from,
+                )
+            )
+            and fact.trading_date.value <= economic.last_trading_date.value
+        )
         identity = f"{fact.instrument}:{fact.trading_date}:{economic.content_sha256}:{policy.content_sha256}:{fact.content_sha256}"
+        if grant_allows_open and grant is not None:
+            identity += f":simulation-open:{grant.content_sha256}"
         return ContractRuleVersion(
             EntityId.deterministic("contract_rule", identity),
             economic.instrument,
@@ -257,5 +315,7 @@ class DynamicPriceLimitContext:
             economic.last_trading_date,
             economic.delivery_restrictions,
             economic.limits,
-            economic.offset_rules,
+            OffsetRules(True, economic.offset_rules.close_allowed, economic.offset_rules.close_today_allowed)
+            if grant_allows_open
+            else economic.offset_rules,
         )

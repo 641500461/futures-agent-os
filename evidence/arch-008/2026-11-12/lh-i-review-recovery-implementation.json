@@ -1,0 +1,80 @@
+{
+  "task": "ARCH-008 LH/I missing legacy review recovery",
+  "status": "IMPLEMENTED_ISOLATED_TESTED_NOT_DEPLOYED",
+  "recorded_at": "2026-11-11T17:15:29.764248+00:00",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "model_escalation": false,
+  "reviewer": "PENDING_INDEPENDENT_REVIEW",
+  "boundary": {
+    "contracts": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "database": "fao_maint003_pilot",
+    "decision_scope": "main-lh-i-simulation",
+    "runtime_writes": false,
+    "service_restarts": false,
+    "business_state_mutation": false,
+    "canonical_main_relabeling": false
+  },
+  "diagnosis": {
+    "final_plan": "00000000-0000-7337-8efd-6c7136cbb67e",
+    "original_entry_request": "maint003:market_snapshot_00000000-0000-7067-b7a1-2d6fc37bb2b9",
+    "original_order_source": "local-simulation:grok-002",
+    "original_fill_source": "local-simulation:quote",
+    "original_producer_claim": null,
+    "cause": "Main takeover stops synchronous LivePilotSimulation review hook. CanonicalReviewPublisher requires RESOLVED Main arch_trade_intent and bound producer scope, which this legacy entry never had. Protection still committed to canonical fill/ledger and maint004_market_evidence.",
+    "read_only_source_validation": {
+      "status": "PASS",
+      "executions": 2,
+      "ledger": 3,
+      "retained_event_refs": [
+        "maint003_event_evidence:maint003:market_snapshot_00000000-0000-7743-bf84-e535da134458",
+        "maint004_market_evidence:06796088561e289e44a2d876b6e64163ec6995197b90d0b1137982ab18ecda7c"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch008_legacy_review_20261112?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py tests/integration/test_maint004_trade_review_inputs_postgresql.py tests/contract/test_maint004_trade_review_context.py",
+      "result": "22 PASSED"
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/learning_review/legacy_pilot_reviews.py scripts/recover_legacy_pilot_reviews.py scripts/run_live_event_pilot.py tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/learning_review/legacy_pilot_reviews.py",
+      "result": "PASS"
+    },
+    {
+      "command": "createdb -h /tmp fao_arch005_shadow_lh_i_review_20261112 && FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch005_shadow_lh_i_review_20261112?host=/tmp' .venv/bin/alembic upgrade head",
+      "result": "PASS; brand-new disposable database migrated to 0036; no runtime databases changed"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch005_shadow_lh_i_review_20261112?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py tests/integration/test_maint004_trade_review_inputs_postgresql.py tests/integration/test_maint004_canonical_review_publisher_postgresql.py",
+      "result": "18 PASSED (13 legacy recovery + 2 reader + 3 canonical publisher regression cases)",
+      "recorded_at": "2026-11-11T17:21:31.463997+00:00"
+    }
+  ],
+  "test_limitations": [
+    "Earlier combined canonical publisher regression attempt produced three setup errors because existing IsolatedPlanRuntime allows only fao_arch004/005/006/007_shadow_* database names, rejecting disposable fao_arch008_*; no runtime guard was changed.",
+    "Initial fixture failures uncovered order source_ref vs fill source_ref distinction and required decision evidence references; corrected before passing final suite.",
+    "Resolved fixture naming issue by creating a brand-new fao_arch005_shadow_lh_i_review_20261112 database and rerunning all three SQL modules; all 18 passed. Existing runtime guard unchanged."
+  ],
+  "files": {
+    "src/futures_agent_os/learning_review/legacy_pilot_reviews.py": "2820cad99d79a0ca889f1877e5a7975467753f2fa2d6ca47004e35b98179e597",
+    "scripts/recover_legacy_pilot_reviews.py": "0eca174f370b5c8e4b0437d33b19931789eba410c743744f21bd1ec23b10263b",
+    "scripts/run_live_event_pilot.py": "dc3351a26694c044ed7a6392d037e4ede52d832f304f3d713996224308966eb9",
+    "tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py": "6dbd452cf9ae5a58ce33d77dc2e8ea13cf23220af62aeeac3b5e5885c34b229b"
+  },
+  "recovery_proposal": [
+    "Independent source review first.",
+    "Run .venv/bin/python scripts/recover_legacy_pilot_reviews.py for rolled-back preview; validate exactly one final I episode pending and no deferred source errors.",
+    "Run same command with --apply to append review artifact using actual publication time, then read through read_live_trade_reviews and reconcile unchanged owner facts.",
+    "Deploy updated run_live_event_pilot.py and new module through existing controlled runtime deployment after independent review; do not force trades or relax qualification.",
+    "ARCH-008 remains PENDING until root verifies actual Main consumption/research and all outstanding Acceptance."
+  ]
+}

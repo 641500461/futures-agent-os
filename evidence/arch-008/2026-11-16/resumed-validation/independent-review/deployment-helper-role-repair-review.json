@@ -1,0 +1,55 @@
+{
+  "status": "ACCEPT_ROLE_REPAIRED_PILOT_FLAT_ONLY_INSTALL_HELPER_AFTER_REAL_SQL_REVIEW",
+  "reviewed_at": "2026-11-16T03:46:41.536461+00:00",
+  "supersedes": "deployment-helper-review.json static ACCEPT explicitly retracted in deployment-helper-review-retraction.json",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "helper_sha256": "ba76992959078c1e452d77d075fb1ec47048d0aabbcd3682e0c09ed15f7df6a6",
+  "manifest_sha256": "1c984baa262cbb36a4b5331e9c4dcafd58727cf91758ca99f8a9fb9b9bf4a2fa",
+  "actual_failure_preserved": "V1 canonical pause command-table lock under fao_runtime failed; transaction entirely rolled back, no pause/fence/command or source install, oldPID10725 continued. This was an implementation and independent static-review omission, not provider/research failure.",
+  "exact_permission_correction": "Table-wide UPDATE=false does not deny all column UPDATE. Migration0026 already authorizes runtime UPDATE of stop_token/stop_requested_at/stop_ack_token/stop_ack_at. Actual SQL proves that narrow allowance and paused mutation denial. Command lock/processor and account FOR UPDATE require owner. No production permissions or grants changed.",
+  "repair_review": "Helper transaction uses existing fao_business_owner for domain locks/control/fence/consumer; only public OperatorPort.submit temporarily uses fao_runtime. Exception before role reset aborts the enclosing transaction; transaction-local roles do not leak. No other helper behavior changed from reviewed V1 (exact diff checked).",
+  "real_postgresql_evidence": {
+    "database": "fao_arch004_shadow_arch008_deploy_20261116034300",
+    "migrated_revision": "0036_arch_008_research_refresh",
+    "reviewer_run": "13 passed / 0 failed / 0 skipped",
+    "worker_cases_reexecuted": 9,
+    "new_independent_cases": 4,
+    "xml": "deployment-sql.xml",
+    "log": "deployment-sql.log",
+    "command": "ARCH008_DEPLOYMENT_TEST_DB_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_arch008_deploy_20261116034300?host=/tmp' PYTHONPATH=src:evidence/arch-008/2026-11-16/resumed-validation/deployment/permission-repair .venv/bin/python -m pytest -q evidence/arch-008/2026-11-16/resumed-validation/deployment/permission-repair/test_deployment_owner_permissions.py evidence/arch-008/2026-11-16/resumed-validation/independent-review/test_independent_deployment_permissions.py --junitxml=evidence/arch-008/2026-11-16/resumed-validation/independent-review/deployment-sql.xml",
+    "launcher_behavior": "start/stop replaced with pytest.fail bombs; neither called"
+  },
+  "verified": [
+    "Runtime command lock and consumer denied42501; runtime Port enqueue permitted; real current_user asserts enqueue runtime and consumer owner.",
+    "Canonical exact pause commits, repeated same request creates no duplicates; unrelated pending command refuses without draining or new effects.",
+    "Injection after actual consumer rolls back pause/command/task/outbox atomically.",
+    "Owner pause->fence commit->control/account lock->flat guard->wrong-token clear no effect->own-token clear stays paused.",
+    "Injection before fence commit rolls back without phantom fence; injection after clear before commit retains committed own fence and paused state.",
+    "Two real SQL connections prove control lock excludes competing request_stop with lock_timeout55P03.",
+    "Actual five-table broad UPDATE privileges remain false; four stop-column grants true and paused-column UPDATE false."
+  ],
+  "installation_conditions": [
+    "Use only these frozen helper/manifest bytes; exact pilot label, sourceDB/config/account/scope and frozen candidate byte checks retained.",
+    "Canonical pause, committed own new fence, same lock order and final flat/zero-working through unloaded+oldpidexit; no unknown-fence clear or fabricated ACK.",
+    "Preserve config/policy/14qualification identities; installed targeted checks before start, new process STARTED bounded after prestart log size; clear only own fence while paused/flat.",
+    "No helper resume. ROOT must independently prove actual fresh current data for both contracts and existing canonical admission guard before afternoon resume.",
+    "If any phase fails, preserve current pause/fence state and inspect, no implicit rerun recovery."
+  ],
+  "limitations": [
+    "13 tests prove domain SQL role/rollback/locking mechanisms only, no real launchd deployment or actual post-install Main/provider success.",
+    "No new product code/permissions changed by role repair; no broader ACK bypass or position-bearing stop authorized.",
+    "ARCH-008 remains PENDING."
+  ],
+  "reviewer_actions": {
+    "production_connections": 0,
+    "production_mutations": 0,
+    "launchd_calls": 0,
+    "real_model_calls": 0,
+    "isolated_database_test_mutations": true
+  }
+}

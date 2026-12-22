@@ -466,6 +466,10 @@ class MarketSnapshot:
                 or context.derived_registry() != self.contract_rule_registry
                 or context.fact.trading_date != self.trading_date_resolution.trading_date
                 or context.fact.acquired_at.value > self.as_of.value
+                or (
+                    context.simulation_open_grant is not None
+                    and not context.simulation_open_grant.active_at(context.fact.instrument, self.as_of)
+                )
             ):
                 raise ValueError("dynamic daily-limit authority differs from the exact dated snapshot")
             context.validate_quote_window(self.dataset_manifest)
@@ -871,6 +875,21 @@ def market_snapshot_content_sha256(
             "fact": dynamic_price_limit_context.fact.to_dict(),
             "policy_sha256": dynamic_price_limit_context.policy.content_sha256,
             "economic_sha256": dynamic_price_limit_context.economic_rule.content_sha256,
+            "future_economic_sha256": tuple(
+                rule.content_sha256 for rule in dynamic_price_limit_context.future_economic_rules
+            ),
+            "future_policy_sha256": tuple(
+                policy.content_sha256
+                for policy in sorted(
+                    dynamic_price_limit_context.future_policies,
+                    key=lambda item: (item.effective.effective_from.value, item.content_sha256),
+                )
+            ),
+            **(
+                {"simulation_open_grant_sha256": dynamic_price_limit_context.simulation_open_grant.content_sha256}
+                if dynamic_price_limit_context.simulation_open_grant is not None
+                else {}
+            ),
         }
     return canonical_sha256(cast("JsonValue", payload))
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>com.qiu.futures-agent-os.event-quote-pilot</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/qiu/work/futures-agent-os/.venv/bin/python</string>
+		<string>-u</string>
+		<string>/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/maint003/live-service.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/qiu/work/futures-agent-os/.runtime/maint003/live-service.log</string>
+	<key>ThrottleInterval</key>
+	<integer>60</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/qiu/work/futures-agent-os</string>
+</dict>
+</plist>

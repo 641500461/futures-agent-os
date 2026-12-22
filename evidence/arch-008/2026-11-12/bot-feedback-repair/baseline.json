@@ -1,0 +1,49 @@
+{
+  "snapshot": {
+    "cutoff": "2026-11-12 14:36:48.993912+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "fao.arch_producer_binding": {
+      "n": 1,
+      "fingerprint": "d06c6d5f85ca3b9991f7594255445815"
+    },
+    "fao.arch_producer_strategy": {
+      "n": 1,
+      "fingerprint": "bbb30660fe9991d6ed3fdaa98ed2b01d"
+    }
+  },
+  "control": [
+    {
+      "paused": false,
+      "stop_fence_present": false
+    }
+  ],
+  "before_files": {
+    "scripts/arch007_installed_channel.py": "b8ba49809835001742bc23fdc9b924877f34077dedc9916409cb12eb277aa2cf",
+    "skills/futures-agent-os-installed-channel/SKILL.md": "0e7969ba6a3f129913497f34394dc5ef50b2a4e24edecede9d794d180359007a",
+    "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md": "b8bd63d6976e62709040d87ec73dab23f9e5bd9bb745e01cfb22c8b481af7549"
+  },
+  "runtime_config_sha256": "7f1f6bd679521c0471bf2e3407701367b86c34c58f62bc22538ba37415016ce6"
+}

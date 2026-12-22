@@ -1,0 +1,35 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-14T15:44:24.791894+08:00",
+  "decision": "Prepared successor of the existing local-only quote-use review for the unchanged ten varieties.",
+  "operator_authority_source": "2026-12-14 user instruction for continuous ten-contract local simulation.",
+  "prior_source_use_review": "evidence/arch-008/2026-12-09/ten-simulation-source/source-use-review.json",
+  "provider_terms": "https://www.shinnytech.com/products/tqsdk",
+  "provider_simulation_reference": "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.sim.html",
+  "current_provider_evidence": "provider-metadata.json",
+  "current_provider_evidence_sha256": "eabd4ddbf9255d59be78f0bdc4509934c6f75b9c51ac7f1a1e576b62e478249b",
+  "instruments": [
+    "CZCE.CF701",
+    "DCE.C2701",
+    "DCE.I2701",
+    "DCE.LH2701",
+    "DCE.M2701",
+    "DCE.PP2701",
+    "DCE.Y2705",
+    "SHFE.AU2702",
+    "SHFE.CU2701",
+    "SHFE.FU2701"
+  ],
+  "allowed_uses": [
+    "RESEARCH",
+    "SIMULATION_DECISION",
+    "SIMULATION_EXECUTION",
+    "LOCAL_RAW_RETENTION"
+  ],
+  "environment": "LOCAL_ONLY",
+  "redistribution_allowed": false,
+  "same_use_boundary": "Research and deterministic local simulation. Keep only selected audit inputs under the original pilot treatment. No bulk raw archive or external raw quote report.",
+  "effective_until": "2027-01-01T00:00:00+08:00",
+  "effective_until_basis": "Local conditions review at the end of the existing December contract rule releases. It is independent of the standing simulation mandate and makes no claim of an underlying vendor expiry.",
+  "source_grant_preimage_sha256": "bf7a339353fe228d70cbc619ac321e614c46f73d93c3e8140524484b854f11ca"
+}

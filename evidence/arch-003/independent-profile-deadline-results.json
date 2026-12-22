@@ -1,0 +1,28 @@
+{
+  "kind": "FIXTURE_ONLY_POST_CAP_FIX",
+  "verdict": "PASS",
+  "actual_provider_calls": false,
+  "qualification_profile_seconds": 60,
+  "runtime_request_seconds": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "specialist_task_limit_millis": {
+    "market_regime": 65000,
+    "research": 65000,
+    "strategy": 65000,
+    "pre_trade_critic": 65000,
+    "portfolio": 65000,
+    "risk_analyst": 65000
+  },
+  "graph_limit_seconds": 120,
+  "workflow_lease_seconds": 180,
+  "replay_new_provider_turns": 0,
+  "replay_reused_provider_turns": 8
+}

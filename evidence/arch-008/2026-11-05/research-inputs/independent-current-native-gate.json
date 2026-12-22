@@ -1,0 +1,65 @@
+{
+  "schema_version": "arch008-independent-current-native-gate/1",
+  "reviewed_at": "2026-11-04T16:29:01.776769+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ONE_CURRENT_NATIVE_HYPOTHESIS_CALL_READY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "scope": "ONE_BOUNDED_NATIVE_PROPOSAL_ONLY_NO_CURRENT_TOOLS_NO_PRODUCTION_PUBLICATION",
+  "candidate_ref": "evidence/arch-008/2026-11-05/research-inputs/current-research-candidate.json",
+  "exact_command_private_ref": ".runtime/arch008-research-inputs/current-native-command.json",
+  "stage_private_ref": ".runtime/arch008-research-inputs/current-stage-v3/stage.json",
+  "checks": {
+    "all21_frozen_source_hashes_match": true,
+    "stage_hash_matches_exact_command": true,
+    "pinned_runner_actual_hash_matches_pinned_path": true,
+    "new_output_and_run_record_absent": true,
+    "actual_40_record_stage_and_typed_data_authority_independently_reconstructed": true,
+    "source_authority_new_native_tq_normalizer_not_historical_official": true,
+    "BACKTEST_rights_actual_availability_and_isolated_SQL_MVCC_preserved": true,
+    "canonical_calendar_last_close_and_future_advisory_horizon_bound": true,
+    "existing_discretionary_version_attribution_not_new_strategy_activation": true,
+    "new_stopped_fold_policy_declared_before_generation_and_request_hash": true,
+    "DECLINE_legitimate_no_auto_retry_or_desired_verdict": true,
+    "known_applicable_semantic_REJECT_never_truncated_by_recent100": true
+  },
+  "independent_tests": {
+    "current_contracts": {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch_008_current_daily.py",
+      "passed": 14
+    },
+    "old_negative_and_alias_actual_disposable_PG": {
+      "database": "fao_arch008_shadow_current_20261105",
+      "command": "PYTHONPATH=tests/contract:scripts:src FAO_DATABASE_URL=<explicit disposable test DB> .venv/bin/pytest -q tests/integration/test_arch_008_research_proposals_postgresql.py -k preexisting_proposal_stays_rejected_beyond_recent_history_limit",
+      "passed": 2
+    },
+    "retained_actual_stage_without_DB_client": {
+      "command": "FAO_ARCH008_CURRENT_STAGE=<stage-v3> .venv/bin/pytest -q tests/integration/test_arch_008_current_daily_replay.py",
+      "passed": 1
+    },
+    "initial_PG_collection_attempt": "Missing tests/contract import path, no test execution; corrected with explicit PYTHONPATH."
+  },
+  "call_bounds": {
+    "attempts": 1,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "requested_output_tokens": 4000,
+    "locally_observed_total_rejection_limit": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "tools": [],
+    "expires_at": "2026-11-05T15:00:00+08:00"
+  },
+  "limitations": [
+    "Next actual deterministic experiment requires a separate exact frozen-plan gate.",
+    "Internal walk-forward comparisons are retrospective research, not untouched model holdout, forward qualification, free-text hypothesis truth or strategy activation.",
+    "Historical v1/v2 outputs and limited raw-comparison REJECT remain immutable.",
+    "No production migrations, publication, source installation, owner action or acceptance restart authorized by this gate."
+  ],
+  "reviewer_model_or_market_provider_calls": 0,
+  "reviewer_production_mutations": false
+}

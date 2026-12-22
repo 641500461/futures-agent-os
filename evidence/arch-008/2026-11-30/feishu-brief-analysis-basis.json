@@ -1,0 +1,96 @@
+{
+  "status": "DEPLOYED",
+  "implementation": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "observed_model": "NOT_EXPOSED",
+    "observed_effort": "NOT_EXPOSED"
+  },
+  "review": {
+    "status": "ACCEPT_SOURCE_PRESENTATION_ONLY",
+    "scope": "ARCH-008 Feishu Main compact digest: 看了什么、为什么",
+    "reviewer": {
+      "identity": "/root/basis_review",
+      "implementation_author": false,
+      "requested_model": "GPT-6.1 Sol",
+      "requested_reasoning_effort": "medium",
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    },
+    "reviewed_sha256": {
+      "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "80a9a473de3acede7350ff1d6ba05adfbeec7a909ccd3764b085a024e0a75f94",
+      "tests/unit/test_feishu_main_activity.py": "b95fab54976240a066161eb117690d5e97fcb87760849380c3635544ea44329b",
+      "tests/integration/test_feishu_main_activity_postgresql.py": "1f02d93b629eccfd094d62554b8c7b086904932a755ee4ad079bd1f3769e3888"
+    },
+    "checks": [
+      {
+        "command": ".venv/bin/python -m pytest tests/unit/test_feishu_main_activity.py tests/unit/test_feishu_main_push.py tests/unit/test_feishu_main_night.py tests/contract/test_feishu_main_conversation.py",
+        "result": "73 passed in 1.22s (final delta refresh)"
+      },
+      {
+        "command": ".venv/bin/ruff check src/futures_agent_os/channel_gateway/feishu_main_activity.py tests/unit/test_feishu_main_activity.py tests/integration/test_feishu_main_activity_postgresql.py",
+        "result": "All checks passed"
+      },
+      {
+        "command": "independent local Python semantic probes",
+        "result": "4 passed: sparse actual-style quote + explicit rationale; richer sample/bar counts and cost/stop; legacy absent snapshot; historical/resolved negatives"
+      },
+      {
+        "command": "final literal matcher source review",
+        "result": "Three actual recorded findings translated literally; matched only current summary before historical suffix; 3 new regression cases cover both specific translation and historical non-attribution"
+      }
+    ],
+    "findings_resolved": [
+      "Quote gap alone no longer attributes cost/persistence rationale; explicit actual summary required",
+      "Prior/resolved mixed-signal text no longer becomes current conflict rationale"
+    ],
+    "invariants": [
+      "SNAPSHOT details restricted to already scoped exact run identities, compact SQL extraction, REPEATABLE READ / READ ONLY unchanged",
+      "Latest material and reason both selected from same latest run per category",
+      "Account/run-linked economic attribution and missing/failed-analysis precedence preserved",
+      "No new model invocation, hourly cadence change, trading authority, Main model profile or source business writes"
+    ],
+    "limitations": [
+      "No live database access or production writes/reload performed by independent reviewer",
+      "Root live SQL replay and disposable PostgreSQL evidence reviewed by root, not independently rerun here",
+      "Acceptance limited to this presentation follow-up; ARCH-008 overall remains IN_PROGRESS"
+    ]
+  },
+  "cutover": {
+    "status": "FEISHU_RELOADED",
+    "observed_at": "2026-11-30T06:41:22.578394+00:00",
+    "old_pid": 52229,
+    "new_pid": 9031,
+    "source_projection_startup": "NO_DEGRADATION_OBSERVED",
+    "durable_projection_bindings": 3,
+    "routing_file_preserved": true,
+    "direct_messages_sent_by_repair": 0
+  },
+  "main_pid": 33719,
+  "regression": {
+    "passed": 2211,
+    "skipped": 2,
+    "source_sql_integration_passed": 1
+  },
+  "actual_source_replays": {
+    "morning_restart": {
+      "run_count": 6,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 11:28—11:30（北京时间）\n\n生猪：新增3轮分析。\n• 暂缓2轮；最近11:30。\n  看了什么：盘口采样2次；买一9995（80手）／卖一10000（70手）；1分钟K线24根；5分钟K线11根。\n  为什么：未找到符合条件的交易机会；报价没有变，挂单量的偏向在反转，未找到能覆盖成本的退出位置和有依据的止损。\n• 数据不足或过期1轮；最近11:28。\n  看了什么：本轮未记录可展示的具体分析输入。\n  为什么：当时缺少可用行情或资料，未作判断。\n\n铁矿石：新增3轮分析。\n• 主动不交易1轮；最近11:28。\n  看了什么：盘口采样2次；买一667（350手）／卖一667.5（377手）；1分钟K线24根；5分钟K线11根。\n  为什么：未找到符合条件的交易机会；尚未证明扣除手续费和滑点后仍有足够优势。\n• 暂缓1轮；最近11:28。\n  看了什么：盘口采样1次；买一666.5（522手）／卖一667（106手）；1分钟K线24根；5分钟K线11根。\n  为什么：未找到符合条件的交易机会；只有1次盘口快照，样本不足，无法判断挂单差异能否持续。\n• 数据不足或过期1轮；最近11:28。\n  看了什么：本轮未记录可展示的具体分析输入。\n  为什么：当时缺少可用行情或资料，未作判断。"
+    },
+    "original_unreadable_brief": {
+      "run_count": 1,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 13:30（北京时间）\n\n生猪：新增1轮分析。\n• 暂缓1轮；最近13:30。\n  看了什么：盘口采样1次；买一10035（5手）／卖一10040（45手）；1分钟K线0根；5分钟K线0根。\n  为什么：未找到符合条件的交易机会；只有1次盘口快照，样本不足，无法判断挂单差异能否持续或在扣除成本后形成交易机会。"
+    },
+    "afternoon_mixed": {
+      "run_count": 12,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 13:30—14:20（北京时间）\n\n生猪：新增6轮分析。\n• 主动不交易2轮；最近14:20。\n  看了什么：盘口采样16次；买一10005（43手）／卖一10010（29手）；1分钟K线24根；5分钟K线9根。\n  为什么：未找到符合条件的交易机会；现有研究尚未支持有目标、退出和止损依据且可覆盖成本的方向判断。\n• 暂缓4轮；最近14:01。\n  看了什么：盘口采样15次；买一10005（37手）／卖一10010（12手）；1分钟K线24根；5分钟K线5根。\n  为什么：未找到符合条件的交易机会；多空两边都缺少明确入场区间、有依据的止损和能覆盖交易成本的退出位置。\n\n铁矿石：新增6轮分析。\n• 主动不交易4轮；最近14:20。\n  看了什么：盘口采样16次；买一667.5（314手）／卖一668（1522手）；1分钟K线24根；5分钟K线9根。\n  为什么：未找到符合条件的交易机会；现有研究尚未支持有目标、退出和止损依据且可覆盖成本的方向判断。\n• 暂缓2轮；最近14:01。\n  看了什么：盘口采样16次；买一666.5（457手）／卖一667（420手）；1分钟K线24根；5分钟K线5根。\n  为什么：未找到符合条件的交易机会；多空两边都缺少扣除成本后仍合理的退出位置。"
+    }
+  },
+  "natural_delivery": "PENDING_NEXT_SCHEDULED_DIGEST"
+}

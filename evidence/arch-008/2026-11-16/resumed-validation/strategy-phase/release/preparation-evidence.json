@@ -1,0 +1,45 @@
+{
+  "task": "ARCH-008",
+  "status": "FINAL_CONTROLLER_SQL_SUITE_PASS_PENDING_COMPLETE_INDEPENDENT_RELEASE_REVIEW",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "preparer": "/root/strategy_phase_release",
+  "reviewer": null,
+  "production_writes": 0,
+  "real_model_calls": 0,
+  "service_actions": 0,
+  "tests": [
+    {
+      "command": ".venv/bin/pytest -q evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/test_check_candidate.py",
+      "result": "6 passed",
+      "boundary": "offline negative guards including incomplete production manifest and production-DB rehearsal refusal"
+    },
+    {
+      "command": "PYTHONPATH=.runtime/arch008-strategy-phase-candidate/src .venv/bin/python check_candidate.py --experts .runtime/arch008-strategy-phase-release/experts.candidate.json --full .runtime/maint004/full.json --policy .runtime/maint004/execution-policy.json",
+      "result": "14 passive replays COMPLETED; exact new bundle58743a60; no provider calls",
+      "boundary": "offline compatibility only"
+    },
+    {
+      "command": "ARCH008_PHASE_SQL_URL=<disposable-fao_arch004_shadow_strategy_phase-database> PYTHONPATH=.runtime/arch008-strategy-phase-candidate/src .venv/bin/pytest -q evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/release/test_release_sql.py",
+      "result": "9 passed in 361.22s",
+      "boundary": "real migrated disposable PostgreSQL and roles; fake launchd and synthetic product sources; no field installation or actual service readiness proved",
+      "evidence": [
+        "sql-lifecycle.log",
+        "sql-lifecycle.xml"
+      ]
+    }
+  ],
+  "baseline_semantics": "read-only filesystem copies from current installed registries/config/policy; not new frozen transactional DB baseline",
+  "unchanged_other_profiles": 13,
+  "qualification_pending": false,
+  "upgrade": false,
+  "qualification_only_review": "evidence/arch-008/2026-11-16/resumed-validation/independent-review/strategy7-real-qualification-review.json",
+  "controller_first_sql_failure": {
+    "code": "OWN_FENCE_CHANGED",
+    "cause": "existing producer_fence.transition PAUSED_NEW_OPEN changes request_id to arch007:pause-new-open",
+    "repair": "phase-specific expected sentinel plus original completed pause command and same own token; no control row rewriting",
+    "evidence": "sql-lifecycle.log/xml",
+    "full_rerun": "PASS_9_TESTS_361_22_SECONDS"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN_PRIVATE_CANDIDATE_NOT_DEPLOYED",
+  "frozen_at": "2026-12-02T14:14:25.656559+00:00",
+  "files": {
+    "src/futures_agent_os/adapters/tqsdk_quotes.py": {
+      "staged_sha256": "ad45ec79874ee00644c9bd1d73f38f3ded4b5edbc0af8e54ff6b2a3eb5c3a3da",
+      "baseline_sha256": "12ecafcc8719be3c5d296cd1c0b62bd16d263a9f96f828ee4525308298e69265"
+    },
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": {
+      "staged_sha256": "c8103a569d4bce874608634cffac063fde23e90a25ab57935ee0dea1f64eed5c",
+      "baseline_sha256": "c8f263d3395a138e9757fd5fdcb8cf3bc722bf61219c5cb080e48540994499dc"
+    },
+    "scripts/run_live_event_pilot.py": {
+      "staged_sha256": "f2f1343d97d298162175f46ab33c5436767aaaa1e7af4c1c5167559e06e54b31",
+      "baseline_sha256": "ecf647fa5e93f8f77b21630377eb6869fae172c176d77ca3e9343bde0f339ee8"
+    },
+    "tests/contract/test_arch008_small_future_reread.py": {
+      "staged_sha256": "c03e43c09c3548a08d80244d211e0f9b54ac7279bc0f865f1b8b24a7bd723657",
+      "baseline_sha256": null
+    }
+  },
+  "patch_sha256": "95fcba4aeee8e57e9a62112cb25e9652c1970c174e082d17f1b137408a8e09bd",
+  "tests": {
+    "stream_normalizer_and_new_passed": 59,
+    "main_log_sha256": "a61b9f1ee9134b5ed35fb4f37a6e5f2da5180a8d3f18c2ebbe26e4ef4e64f77a",
+    "adjacent_q4_snapshot_startup_passed": 81,
+    "adjacent_log_sha256": "766080739508959a1be56d692dc1d6e52768d2c794459693f3253e55b46407e3",
+    "private_observed_offset_replay_passed": 1,
+    "private_log_sha256": "c6dfde3f9bcc0d41df6a577e59abe1633603cb8f3e01b81b8a9ad8e61bb6442c",
+    "mypy": "Success: no issues found in 2 source files",
+    "ruff": "PASS4files",
+    "main_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/staged/tests/contract/test_arch008_small_future_reread.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_maint003_ram_stream.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_local_005_tqsdk_quotes.py",
+    "adjacent_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/staged/tests/contract/test_maint003_ram_snapshot.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_pilot_current_q4.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_arch008_pilot_startup_registry.py .runtime/main-capture-cadence-20261202/staged/tests/contract/test_legacy_pilot_configured_scope.py",
+    "private_command": "PYTHONPATH=\"$PWD/.runtime/main-capture-cadence-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-capture-cadence-20261202/test_private_probe_offsets.py"
+  },
+  "bounds": [
+    "explicitbool defaultFalse, actualpilot only exactcurrentLH/I simulation Main scope",
+    "normalizer rejects allfuture andstale with unchangedtext/TqQuoteErrorbase; typedfuture exposesparsedUTCtime only",
+    "smallfuture0<lead<=100ms changes waitdeadline only; everyadmission reads currentSDKref andactualnewclock",
+    "earliesttarget acrossall symbols; allsymbols processedbeforewait; nocachedpendingpayload",
+    "positiveSDKwait capped100ms; bounded<=1msfloor clipsduration/stop; earlyreturnalso clipsdue; alreadypastduerereads currentref beforeSDK",
+    "all5/30s,Q4,grant,chronology,shutdown,owner limits unchanged; largefuture/stale keepnormalwait/refusal"
+  ],
+  "mechanism_evidence_sha256": "847e022d61c1aae1983f2c6f0e92e8f4107a9d55a16437941fef2e8f42e0cfc8",
+  "private_test_sha256": "0ab5a1682993e4ed64310974b2eb40379262f3442180ed3361408feaa98dde86",
+  "no_production_changes_or_connections": true,
+  "no_credentials_or_provider_calls": true,
+  "no_models_or_orders": true,
+  "live_source_preimages_unchanged": true,
+  "independent_review": "PENDING",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "initial_fixture_failure": "initial-fixture-missing-identity.log retained; fakeSDK lacked underlying_symbol, correctedfixture only",
+  "fixture_clock_note": "fakeSDK models1microsecond returnoverhead afterdeadline; epochfloatprecision cannot cause a fixed fakeclock loop",
+  "version": 2,
+  "previous_freeze_sha256": "8984194cbfead28104460f2f3a58e71816c6452287a0ae6f0511345266619494",
+  "version2_changes": [
+    "requestedSDKshortwait capped100ms underwallclockbackstep",
+    "alreadypastdue usescurrentref rereadbeforeSDKupdate withbounded1msfloor",
+    "opt-in shortpending doesnotoscillateUNAVAILABLE/CURRENT; actualnormalizationrequiredforCURRENT; legacy/nonretryerrorstatus unchanged"
+  ]
+}

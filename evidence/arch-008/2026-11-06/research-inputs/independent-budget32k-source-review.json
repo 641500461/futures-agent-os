@@ -1,0 +1,38 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-11-06T06:48:11.406917+00:00",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "implementation_model": "GPT-6 Astra",
+  "implementation_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "source_freeze": ".runtime/arch008-research-inputs/provider-environment-budget-source-freeze-20261106-v3.json",
+  "verified_files": 13,
+  "mismatches": 0,
+  "independent_tests": {
+    "command": "uv run pytest -q tests/contract/test_arch_008_model_budget.py tests/contract/test_arch_008_provider_environment.py tests/contract/test_arch_008_research_proposals.py",
+    "passed": 80,
+    "exit_code": 0
+  },
+  "approved_semantics": {
+    "total_token_cap_inclusive": 32000,
+    "warning_threshold_inclusive": 28000,
+    "warning_nonblocking": true,
+    "native_output_cap_inclusive": 4000,
+    "specialist_static_reservations": 224000,
+    "full_graph_capacity": 288000,
+    "aggregate_decision": "EXPLICIT_ROOT_DERIVED_ALLOCATION_FROM_EXISTING_7_SPECIALISTS_PLUS_2_MAIN; user32k uniform per-call request",
+    "unchanged": "parallel3,wall120/65,tools0,maxcalls9,no genericv3 change"
+  },
+  "observations": [
+    "Expert, full-phase and native paths independently pass27999/28000/32000/32001 boundary checks; all14 roles additionally accept28000 and32000.",
+    "Malformed/negative/boolean/missing usage cannot produce success or warning; original failed passive observations retained.",
+    "Warnings contain role, exact usage and deterministic input/field byte sizes, no input values.",
+    "Six/seven-specialist fan-in at32k each constructs and completes with all40 rows, negatives and owner/risk facts retained.",
+    "Policy binds all14 profiles and native requests before hashing plus refresh profile; old qualifications cannot be relabeled.",
+    "Per-call cap remains observed-response rejection, no unexposed provider hard cap claim."
+  ],
+  "decision": "SOURCE_ACCEPTED_ONLY; await v4 exact qualification staging before call gate",
+  "model_calls_by_reviewer": 0,
+  "production_mutations_by_reviewer": 0
+}

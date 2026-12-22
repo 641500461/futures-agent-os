@@ -34,6 +34,62 @@ def test_operator_schema_has_active_root_and_rejects_unversioned_responses():
     assert not validator.is_valid(dict(accepted, status="TRADE"))
 
 
+def test_market_history_contract_names_quote_proxy_and_excludes_trade_facts():
+    validator = _validator("marketHistoryResult")
+    result = {
+        "instrument": "SHFE.AG2612",
+        "trading_date": "2026-10-09",
+        "window": {"start_exclusive": "2026-10-08T13:00:00+00:00", "as_of_inclusive": "2026-10-08T13:05:00+00:00"},
+        "source": "consumed_q4_bid_ask_marks",
+        "aggregation": "sampled_quote_midpoint_ohlc_proxy",
+        "is_trade_bar": False,
+        "has_volume_or_open_interest": False,
+        "sample_count": 1,
+        "first_as_of": "2026-10-08T13:01:00+00:00",
+        "last_as_of": "2026-10-08T13:01:00+00:00",
+        "coverage": {
+            "five_minute_buckets": 1,
+            "observed_buckets": 1,
+            "empty_buckets": 0,
+            "empty_bucket_starts": [],
+            "max_sample_gap_seconds": None,
+            "last_sample_age_seconds_at_cutoff": 240,
+            "last_sample_over_30_seconds_old": True,
+        },
+        "five_minute_midpoint_proxy": [
+            {
+                "start_at": "2026-10-08T13:00:00+00:00",
+                "sample_count": 1,
+                "partial_window": False,
+                "first_as_of": "2026-10-08T13:01:00+00:00",
+                "last_as_of": "2026-10-08T13:01:00+00:00",
+                "midpoint_open": "101",
+                "midpoint_high": "101",
+                "midpoint_low": "101",
+                "midpoint_close": "101",
+            }
+        ],
+        "records": [
+            {
+                "snapshot_id": "market_snapshot_00000000-0000-7000-8000-000000000000",
+                "as_of": "2026-10-08T13:01:00+00:00",
+                "bid_price": "100",
+                "ask_price": "102",
+                "midpoint": "101",
+            }
+        ],
+        "records_truncated": False,
+        "execution_authority": False,
+    }
+    validator.validate(result)
+    assert not validator.is_valid(dict(result, aggregation="trade_ohlcv"))
+    assert not validator.is_valid(dict(result, execution_authority=True))
+    assert not validator.is_valid(dict(result, volume="100"))
+    assert not validator.is_valid(
+        dict(result, five_minute_midpoint_proxy=[dict(result["five_minute_midpoint_proxy"][0], volume="100")])
+    )
+
+
 def test_proposal_schema_rejects_extra_authority_and_noncanonical_decimals():
     validator = _validator("proposalSubmit")
     proposal = {

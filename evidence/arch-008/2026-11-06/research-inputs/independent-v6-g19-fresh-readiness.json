@@ -1,0 +1,98 @@
+{
+  "schema_version": "arch008-independent-v6-g19-fresh-paused-readiness/1",
+  "verdict": "ACCEPT_FRESH_PAUSED_READINESS",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "latest_exact_AG_observed_at": "2026-11-07 00:17:44.227937+08:00",
+  "actual_state": "soleg19PAUSED/configcabb18f/bundle1a5f4ef/accountpaused/nofence/Main39531start00:11:12.593252/3workers43720,43723,43726/all4present/RUNNING/openoutages0",
+  "current_exact_consumed_AG": {
+    "snapshot_id": "00000000-0000-712e-99fb-95151b894ace",
+    "instrument": "SHFE.AG2612",
+    "as_of": "2026-11-07 00:17:41.650106+08:00",
+    "status": "CONSUMED",
+    "event_time": "2026-11-07 00:17:41.500000+08:00",
+    "available_time": "2026-11-07 00:17:41.650106+08:00",
+    "processed_at": "2026-11-07 00:17:42.682692+08:00",
+    "source_ref": "tqsdk:quote:v1"
+  },
+  "canonical_source_resolution": {
+    "request_id": "arch008-source-replacement-666-v6-20261107",
+    "status": "COMPLETED",
+    "one_task_one_outbox": true,
+    "outage_id": 666,
+    "old_symbol": "KQ.m@SHFE.ag",
+    "old_reason": "CAPTURE_UNAVAILABLE",
+    "old_started_at": "2026-11-06T22:27:50.678197+08:00",
+    "ended_at": "2026-11-07T00:15:09.308463+08:00",
+    "resolution_kind": "SOURCE_REPLACEMENT",
+    "vendor_old_source_recovered": false,
+    "service_health_write": false,
+    "resume_performed": false,
+    "current_epoch_snapshot_times_hash_source_authority": "MATCHED; freshpoststartAGCONSUMED snapshot00:15:06/processed00:15:07 within30sofresolved00:15:09.308463",
+    "ordinary_capture_status": "RUNNING observed00:16:02/00:16:56 andfreshAG00:17:41aftercommand;no commandhealthwrite"
+  },
+  "actual_new_process_calls": [
+    {
+      "run": "a3e07ba",
+      "role": "main_select",
+      "tokens": 21607,
+      "status": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run": "a3e07ba",
+      "role": "market_regime",
+      "tokens": 20888,
+      "status": "COMPLETED",
+      "decision": "DEFER"
+    },
+    {
+      "run": "a3e07ba",
+      "role": "main_synthesize",
+      "tokens": 22830,
+      "status": "COMPLETED",
+      "decision": "DEFER"
+    },
+    {
+      "run": "22cb9b7",
+      "role": "main_select",
+      "tokens": 21392,
+      "status": "COMPLETED",
+      "decision": "NO_TRADE"
+    },
+    {
+      "run": "22cb9b7",
+      "role": "market_regime",
+      "tokens": 20759,
+      "status": "COMPLETED",
+      "decision": "DEFER"
+    },
+    {
+      "run": "22cb9b7",
+      "role": "main_synthesize",
+      "tokens": 22788,
+      "status": "COMPLETED",
+      "decision": "DEFER"
+    }
+  ],
+  "timing_disclosure": "Bothnaturalcompleteg19chains a3e07ba/22cb9b7 occurredafternewPIDstartup butbeforecanonicalsource-resolution. TheyproveactualsamePID/config/source/model/fullmetrics path; currentpostresolutionordinaryRUNNING/freshAGseparatelyverified. No claimpostresolutionmodelchain andnoaddedrequirementforcedextra/newall14/samefailedrolecalls.",
+  "input_proof": "All6actualinputs fullCOMPLETE19742B/40D1/3fold15OOS91metricpairs/rawfullwindownegativevsstoppedpositive,nontradable/nopromotion/fullbinding/ownerfacts;inputhashesmatched;warnings[]/emptyenvMATCHED/20759–22830tokens. ScientificRegimeDEFER→legaldependentSKIP, no currentedge/strategyqualification implied.",
+  "invariants": "Ownexacteconomicrowsand2datedjobsUNKNOWN/PUBLISHED+2source1proposal1resultmatchedprestopbaseline;orders2fills2ledger3flat/cash999872.61775/realized-105/fees22.38225;originalUNKNOWN/modelreservationuntouched/no3rdcall. Legitnewauthorityhistory/command/task/outbox/outageclosure separatelyrecorded.",
+  "history": "Startup3pre-providerSTALE_SOURCE/EXPIRED events andallolderprovider/budgetfailurespreserved;notrewrittenPASS/notclaimedzeroerrorsever.",
+  "next_authorized_gate": "ROOT mayfreshCAS19canonicalACTIVE→nominal20 thenexistingguardedresume/pollactualtaskCOMPLETED/readback. Thisreviewperformsno transition/resume.",
+  "observer_prestart": {
+    "verdict": "ACCEPT_CONDITIONAL_CODE_STAGING_ONLY",
+    "code_prefix": "6632f14",
+    "tests": "10independentofflinePASS previously;codebytesunchanged",
+    "stage_expected": "20/cabb18f",
+    "conditions": "Actual20ACTIVE/guardedresumeCOMPLETED/freshall4Q4readback first;newprivatepath/readers/actualgen-config-since,no g16reuse;finiteNov7 02:40/max400/64MiB/128MiB/errors5 unchanged;sequentialexactQ4archivebeforeTTL;no periodicfutureautomation."
+  },
+  "limits": "ARCH008overallPENDING;partialnightonly,no naturaltrade/close-review/learningexperimentloop/faultdrill/fulltradingdayacceptance.",
+  "production_actions_by_reviewer": 0,
+  "provider_calls_by_reviewer": 0,
+  "feed_fetches_by_reviewer": 0
+}

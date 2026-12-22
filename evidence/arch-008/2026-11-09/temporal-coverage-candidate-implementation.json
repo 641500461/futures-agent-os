@@ -1,0 +1,43 @@
+{
+  "task": "ARCH-008",
+  "status": "ISOLATED_CANDIDATE_ONLY_NOT_INSTALLED",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "candidate_root": "/Users/qiu/work/futures-agent-os/.runtime/arch008-private/2026-11-09/freshness-candidate",
+  "candidate_hashes": {
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "d9f9987fa70dbcfdbda07a5520b3a745df1b4994767b49d6511a41140a396aea",
+    "src/futures_agent_os/agent_orchestration/research_temporal_coverage.py": "063006f7656eb2022d141b632e2cd00a9c8364fd8e900794099f98ade7e9eac9",
+    "tests/test_temporal_coverage.py": "2d089ca189d49f41486db8d5563f184beb612b1f413cdb60578e792c2fc10d38",
+    "tests/fixtures/synthetic-calendar.json": "9392c43b9bc3d54e8942c4c8c4345bf03d404390e8a5165096e98dc153465e0e"
+  },
+  "patch_sha256": "b92f5ba2696a6dc485cd685d1c62e6ebe2f2e537df182b5033da9807966f890d",
+  "tests": {
+    "passed": 82,
+    "skipped": 2,
+    "focused": 25,
+    "skip_reason": "Two existing retained private model-context fixtures absent"
+  },
+  "typecheck": "mypy project settings: Success no issues found in 2 source files",
+  "ruff": "format and lint passed",
+  "test_command": "PYTHONPATH=.runtime/arch008-private/2026-11-09/freshness-candidate/src .venv/bin/pytest -q tests/contract/test_arch_008_research_proposals.py tests/contract/test_arch_008_research_model_view.py tests/contract/test_arch_008_experiment_research_evidence.py .runtime/arch008-private/2026-11-09/freshness-candidate/tests/test_temporal_coverage.py",
+  "passive_replay": ".runtime/arch008-private/2026-11-09/freshness-candidate/passive-replay.json",
+  "passive_replay_result": "DATA_COMPLETE_FOR_FROZEN_ADVISORY_WINDOW; all scientific/authority flags false; no current Nov9 completed bar required before15",
+  "provider_calls": 0,
+  "source_calls": 0,
+  "business_writes": 0,
+  "production_src_changes_by_candidate": 0,
+  "initial_failures": "5 initial synthetic setup/helper construction failures fixed; initial mypy object.append annotation fixed; review identified adjusted calendar/split date cases now explicitly fail closed",
+  "limitations": [
+    "Pure temporal completeness, no market-freshness or strategy qualification assertion.",
+    "Calendar revisions/adjustments/closures touching selected dates fail incomplete rather than implementing new policy.",
+    "Actual snapshot not independently rerun by reviewer; script/result reviewed.",
+    "Initial whole-source baseline was not recorded before copy; final guard covers final packaging interval, other unchanged candidate copies match production."
+  ],
+  "production_source_final_packaging_guard": {
+    "files": 231,
+    "unchanged": true,
+    "before_sha256": "1337914c835e72de105b32485b20cd395aad754f19478ab22c50eac4b0b48cf3",
+    "after_sha256": "1337914c835e72de105b32485b20cd395aad754f19478ab22c50eac4b0b48cf3"
+  },
+  "public_patch_replay": "patch applied cleanly to isolated source copy; 25 focused tests passed"
+}

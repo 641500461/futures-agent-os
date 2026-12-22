@@ -1,0 +1,93 @@
+{
+  "task": "ARCH-008",
+  "subtask": "LH/I next natural-session strategy-data decoupling validation",
+  "status": "FROZEN_ACCEPTANCE_NOT_FIELD_PASS",
+  "frozen_at": "2026-11-12T10:26:58.426522+00:00",
+  "reviewer": {
+    "role": "independent reviewer",
+    "delegation_identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "runtime_exact_model_metadata": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "scope": {
+    "database": "fao_maint003_pilot",
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "decision_scope": "main-lh-i-simulation",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "boundary": "RESEARCH_AND_LOCAL_SIMULATION_ONLY"
+  },
+  "installed_baseline": {
+    "producer_generation": 5,
+    "producer_state": "ACTIVE",
+    "mode_binding_version": 3,
+    "config_sha256": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "bundle_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "pid": 12559,
+    "control": "unpaused/no fence; closed-window RECOVERING and last day quote are not incident evidence"
+  },
+  "required_evidence": [
+    {
+      "id": "N01",
+      "criterion": "For each actual instrument retain at least two different natural run_ids created under current config/generation/binding in the next applicable natural trading session. A single run sampled twice does not count.",
+      "proof": "source/calendar/account event -> trigger -> run -> real invocation trace; record event/session/trading-date identity and times; distinguish manual review/probe and collector times"
+    },
+    {
+      "id": "N02",
+      "criterion": "Each counted mature run has exact trusted current-quote contract DATA_SUFFICIENT, not model self-assertion.",
+      "proof": "raw invocation input assessment with exact hypothesis/strategy/version/scope/horizon/policy hash; two distinct observations in adjacent minute buckets, same actual instrument/trading date/continuous session, latest eligible research source <=90 seconds, nonfuture/PIT eligible. Quote data cannot stand for OHLCV/volume/OI."
+    },
+    {
+      "id": "N03",
+      "criterion": "Actual Main selection, Strategy and Main synthesis provider invocations complete and consume the mature current data.",
+      "proof": "raw inputs, selected role/dispatch trace, outputs, fan-in background and required outcomes, OPPORTUNITY_SCAN artifact and final workflow summary cross-linked by exact run/task/refs; deterministic short-circuit is not a real provider run"
+    },
+    {
+      "id": "N04",
+      "criterion": "Unrelated frozen-study missing data is not a candidate-global blocker.",
+      "proof": "read actual assessment/gaps, selected strategy binding, fan-in role requirements and final rationale; retain background NEED_MORE_DATA/DEFER as true facts. A verbal not-global assertion alone does not pass."
+    },
+    {
+      "id": "N05",
+      "criterion": "Legitimate NO_TRADE/DEFER and required reviews remain intact.",
+      "proof": "Strategy may lack defensible protected candidate; Critic/Portfolio/Risk and registered Advisor or applicable Regime/Research remain mandatory where required. Missing real required data or failed required review cannot be waived to pass."
+    },
+    {
+      "id": "N06",
+      "criterion": "Latest provider-free short-circuit and latest actual Main are separately visible.",
+      "proof": "latest run retained without backfill; latest actual Main/synthesis reference surfaced separately; do not replace failed or absent latest assessment with older success; count mature historical current-session runs independently."
+    },
+    {
+      "id": "N07",
+      "criterion": "Read-only collection and scope are maintained.",
+      "proof": "read-only transaction, repeatable-read coherent snapshot, bounded SQL account/scope/config filters, no secrets/DSN output, no mutation APIs, no model invocation, no service/control/notification calls, bounded runtime/file sizes; observer cannot manufacture market facts or trigger."
+    },
+    {
+      "id": "N08",
+      "criterion": "If natural orders occur retain owner authority, protection and ledger proof.",
+      "proof": "requested complete plan and independent exact-subject reviews -> current owner Q4<=30 sec/account/rules/authorization/risk/fence -> canonical order/fill/lot/protection/exit/fees/ledger invariants; legitimate finance changes are not tamper. No trade is required for this decoupling-only conclusion."
+    }
+  ],
+  "failure_policy": "Preserve early immature sources, provider failures, missing evidence and recovery chronology. Report identified problems promptly; no forced trigger, artificial trade, weakened data/review/risk gate or refreshed old quote.",
+  "acceptance_levels": {
+    "possible_subtask_verdict": "ACCEPT_NATURAL_STRATEGY_DATA_DECOUPLING_ONLY if N01-N07 demonstrated for both instruments; N08 conditional on natural trading",
+    "still_pending": "ARCH-008 overall full qualified day/trade/learning/recovery acceptance, strategy profitability and frozen experiment completion",
+    "not_equivalent": "Source/fixture tests or historical real-provider probes are not next-session field proof"
+  },
+  "sources": [
+    "AGENTS.md",
+    "docs/DEVELOPMENT-MODEL-POLICY.md",
+    "docs/HANDOFF.md",
+    "docs/ROADMAP.md",
+    "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md sections 3-5",
+    "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md",
+    "docs/ARCH-003-EXPERT-SHADOW.md strategy-specific data applicability",
+    "docs/ARCH-004-OWNER-RUNBOOK.md",
+    "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json"
+  ]
+}

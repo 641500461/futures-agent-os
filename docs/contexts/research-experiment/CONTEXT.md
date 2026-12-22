@@ -4,6 +4,32 @@
 
 ## Language
 
+### Current exact-contract research stage (ARCH008 candidate)
+
+`ResearchWindowEpisodeIssuer` issues a single-instrument, non-evaluation
+retrospective research view from exactly 40 authorized native AG daily records.
+The historical event window ends at the last completed trading-day close;
+availability remains actual acquisition/publication observed now. It does not
+create a balanced evaluation roster, future reveal, model holdout, forward proof
+or strategy qualification. The new dataset authority uses reviewed native Tq
+source-use/BACKTEST evidence and its own normalizer/authority identity.
+
+`Current advisory horizon` binds the visible dated calendar's next trading-day
+close and target trading date. It limits current candidate use; the data may
+remain retrospective research history after this horizon expires. It does not
+change Q4 execution freshness or the installed execution calendar.
+
+`Standalone research experiment` is checkpoint research evidence, separate from
+a closed canonical trade and `fao.arch_learning_result`. A scoped known REJECT
+must remain visible and exclude its compiled hypothesis even if newer unrelated
+research pushes it beyond the recent-history limit. It cannot be reintroduced
+as independent evidence through changes in prose or evidence-reference labels.
+
+The new current stopped-comparison policy freezes fold stopping, minimum retained
+fold/signal counts, matching control bounds and cost stress before generation.
+Its judgments use only retained OOS fold metrics. Those folds are retrospective
+comparisons after the model-visible regime/window, never untouched model holdout.
+
 ### Questions and hypotheses
 
 **Research Question**:

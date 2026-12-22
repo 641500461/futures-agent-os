@@ -1,0 +1,36 @@
+{
+  "learning": {
+    "launchd": [
+      "state = running",
+      "program = /Users/qiu/work/futures-agent-os/.venv/bin/python",
+      "pid = 89636",
+      "last exit code = (never exited)",
+      "state = active",
+      "state = active"
+    ],
+    "last_logs": {
+      "stdout": [
+        "{\"step\": 1, \"work\": null, \"boundary\": \"LEARNING_ONLY_NO_TRADING_AUTHORITY\"}",
+        "{\"step\": 2, \"work\": null, \"boundary\": \"LEARNING_ONLY_NO_TRADING_AUTHORITY\"}"
+      ],
+      "stderr": []
+    }
+  },
+  "delivery": {
+    "launchd": [
+      "state = running",
+      "program = /Users/qiu/work/futures-agent-os/.venv/bin/python",
+      "pid = 89638",
+      "last exit code = (never exited)",
+      "state = active",
+      "state = active"
+    ],
+    "last_logs": {
+      "stdout": [
+        "{\"schema\": \"arch006.channel-worker.v1\", \"step\": 1, \"result\": {\"recorded\": 25, \"processed\": 0, \"escalations\": 0, \"delivery_level\": \"RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK\"}}",
+        "{\"schema\": \"arch006.channel-worker.v1\", \"step\": 2, \"result\": {\"recorded\": 0, \"processed\": 0, \"escalations\": 0, \"delivery_level\": \"RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK\"}}"
+      ],
+      "stderr": []
+    }
+  }
+}

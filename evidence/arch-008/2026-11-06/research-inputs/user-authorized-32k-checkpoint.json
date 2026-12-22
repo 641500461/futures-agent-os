@@ -1,0 +1,41 @@
+{
+  "schema_version": "arch008-user-authorized-budget32-checkpoint/1",
+  "observed_at": "2026-11-06 14:40:19.096197+08:00",
+  "status": "USER_AUTHORIZED32K_SOURCE_QUALIFICATION_PENDING_ALL4_STOPPED",
+  "budget": {
+    "single_call_tokens": 32000,
+    "warning_tokens": 28000,
+    "warning_behavior": "NONBLOCKING",
+    "native_output_tokens": 4000,
+    "effort": "low",
+    "wall_seconds": 60,
+    "parent_graph_budgets": "AUDIT_REPORT_ONLY_NO_SILENT_INCREASE"
+  },
+  "actual_state": {
+    "schema": "0036_arch_008_research_refresh",
+    "generation": 14,
+    "producer_state": "PAUSED_NEW_OPEN",
+    "control": {
+      "paused": true,
+      "stop_fence_present": true
+    },
+    "all4jobs_proven_absent": true,
+    "counts": {
+      "grok_simulation_order": 2,
+      "grok_simulation_fill": 2,
+      "grok_simulation_lot": 0,
+      "grok_simulation_ledger": 3,
+      "arch_learning_result": 0
+    },
+    "current_native_window": "UNKNOWN_TWO_FAILED_ATTEMPTS_NO_THIRD"
+  },
+  "old_v3_qualification_inputs": "UNCHANGED_NOT_EXECUTED; empty14registries/no researchqualification, noactivation",
+  "next": "AFTERAstra32kcentralpolicyfreeze newv4staging; FIRSTrealretainedlargeSynthprofile32k; independent28kwarning/32klimit/identitytests; thenremaining13+separatenativesynthetic; explicitreplacementauthority/ops gates",
+  "parent_graph_budgets": "Audit/report only, no silent/unbounded increase",
+  "historical_20k_failures": "Preserved as failed underthen-effective20k, neverretroactivelyrelabelledPASS",
+  "private_audit_ref": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/interruption-resume-32k-readonly-audit-20261106.json",
+  "production_or_provider_actions_by_implementer": false,
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED"
+}

@@ -1,0 +1,144 @@
+{
+  "db": "fao_maint003_pilot",
+  "mode": "CLOSED_MARKET_RESEARCH_RECEIPTS_FROM_INSTALLED_PRODUCTION_CONFIG",
+  "production_sql_bars": true,
+  "source_publication_sha256": "2df4cc226dcfb41bd8b21670a0ae7dc5cd69f120b223b067a09f13ff7c1af635",
+  "input_bytes_and_provider_usage_observed": true,
+  "provider_reads_bounded_to_two_official_strategy_calls": true,
+  "natural_scheduler": false,
+  "business_mutations": false,
+  "series_and_receipts": [
+    {
+      "as_of": "2026-11-18T12:35:22.704590+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-79ec-ab32-31a6682fe480"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7d5e-8f27-658d2dd01085"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62957,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:35:43.632039+00:00",
+      "full_snapshot_sha256": "5c384a2344919802d7e10c063f851ae69811c88349945ffbc4681d43faa8e0de",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.135701+00:00",
+      "historical_snapshot_run_id": "1ead2057-ca5f-5b49-91f0-281126c09d78",
+      "input_sha256": "81dafa677439dfa0f0cacbac64f311ffeec59fdada7416a259560b98eea8e9c9",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.LH2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66385,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30596,
+        "outputTokens": 724,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 31320
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30384,
+        "outputTokens": 495,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30879
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:35:23.070513+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000,
+      "private_artifact_sha256": {
+        "receipt": "22468800b03f3c9c9ebd00ea4c0abfba85685b6a7f7817658d38b87c5d21dac1",
+        "full_snapshot": "2e3cbc89db2fc6e8ebd88320bf34527e38af5cfe92c194f25df6736bbfbf7012"
+      }
+    },
+    {
+      "as_of": "2026-11-18T12:35:44.758449+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7af0-8a73-cb5f44d3e751"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7906-9b1a-b66c2abdfa65"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62814,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:36:01.624039+00:00",
+      "full_snapshot_sha256": "55c8a352afdb44880c56036a11f91d2b9da2eebb6362256e9e4938ff04376788",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.714545+00:00",
+      "historical_snapshot_run_id": "b8e8b9f5-55ae-5764-8b6b-b7b02157a876",
+      "input_sha256": "317fe3879aa477f9182e4f6f82f01668e666dc608f9d118a75cf13025a9afd8e",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.I2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66380,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30402,
+        "outputTokens": 861,
+        "reasoningOutputTokens": 56,
+        "totalTokens": 31263
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30090,
+        "outputTokens": 579,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30669
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:35:45.101257+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000,
+      "private_artifact_sha256": {
+        "receipt": "30c3c80d165d8c884cede34917f4c41b4d6bf54385e03d533fa1e76056cea6a8",
+        "full_snapshot": "97db78dc284b237bd7957682b7427a7389cecd524c0a52fabff57f59bed18313"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "durable": {
+    "start": "2026-12-15T20:55:00+08:00",
+    "end_exclusive": "2026-12-15T23:00:00+08:00",
+    "counts": {
+      "workflows": 117,
+      "distinct_workflows": 117,
+      "with_snapshot": 117,
+      "empty_learning_inputs": 117,
+      "no_trade_review_inputs": 104,
+      "unique_nonempty_review_arrays": 1,
+      "historical_episodes": 3,
+      "new_or_unsafe_review_entries": 0,
+      "latest_review_time": "2026-11-12T01:19:02.047022+08:00",
+      "ready": 0,
+      "workflows_with_calls": 107,
+      "safely_unadvanced": 107,
+      "active_no_trade": 0,
+      "redundant_synthesis_after_failed_strategy": 4,
+      "iron_main_incomplete": 12,
+      "completed_model_calls": 0,
+      "calls_with_output": 0,
+      "calls_without_learning": 111,
+      "with_tools": 0,
+      "linked_trade_intents": 0,
+      "full_plan_reviews": 0
+    },
+    "roles": [
+      {
+        "task_key": "main_select",
+        "status": "DEFERRED",
+        "failure": "LocalProviderDeadlineExceeded",
+        "timer": "LOCAL_TRANSPORT_TIMER",
+        "stage": "turn_notification",
+        "provider_status": null,
+        "backend": null,
+        "n": 10
+      },
+      {
+        "task_key": "main_select",
+        "status": "DEFERRED",
+        "failure": "ValueError",
+        "timer": null,
+        "stage": null,
+        "provider_status": "failed",
+        "backend": "other",
+        "n": 2
+      },
+      {
+        "task_key": "main_synthesize",
+        "status": "DEFERRED",
+        "failure": "LocalProviderDeadlineExceeded",
+        "timer": "LOCAL_TRANSPORT_TIMER",
+        "stage": "turn_notification",
+        "provider_status": null,
+        "backend": null,
+        "n": 4
+      },
+      {
+        "task_key": "strategy",
+        "status": "DEFERRED",
+        "failure": "LocalProviderDeadlineExceeded",
+        "timer": "LOCAL_TRANSPORT_TIMER",
+        "stage": "turn_notification",
+        "provider_status": null,
+        "backend": null,
+        "n": 91
+      },
+      {
+        "task_key": "strategy",
+        "status": "DEFERRED",
+        "failure": "ValueError",
+        "timer": null,
+        "stage": null,
+        "provider_status": "failed",
+        "backend": "other",
+        "n": 4
+      }
+    ],
+    "call_categories": {
+      "waiting_for_turn_at_deadline": 105,
+      "explicit_failed_replies": 6
+    }
+  },
+  "rotating_worker_logs": {
+    "scheduled": {
+      "start": "2026-12-15T20:55:00+08:00",
+      "end_exclusive": "2026-12-15T23:00:00+08:00",
+      "workers": 111,
+      "sampling_retry_records": 269,
+      "workspace_discovery_timeout_records": 162,
+      "workspace_discovery_failure_records": 107,
+      "workers_with_discovery_issue": 111,
+      "workers_with_both_types": 18,
+      "workers_with_model_list_timeout": 111
+    },
+    "isolated_pair": {
+      "start": "2026-12-15T23:18:16+08:00",
+      "end_exclusive": "2026-12-15T23:19:45+08:00",
+      "workers": 2,
+      "sampling_retry_records": 0,
+      "workspace_discovery_timeout_records": 0,
+      "workspace_discovery_failure_records": 0,
+      "workers_with_discovery_issue": 0,
+      "workers_with_both_types": 0,
+      "workers_with_model_list_timeout": 1
+    },
+    "limits": "Aggregate within time windows for the temporary project SDK workers. Not a one-to-one process-to-role mapping. Zero after log rotation is not evidence of absence."
+  }
+}

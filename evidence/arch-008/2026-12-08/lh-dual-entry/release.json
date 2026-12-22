@@ -1,0 +1,68 @@
+{
+  "status": "DEPLOYED_CONTROL_RESUMED_AWAITING_NATURAL_VERIFICATION",
+  "canonical_resume_at": "2026-12-08T04:05:27.800527+00:00",
+  "verified_at": "2026-12-08 04:05:48.330783+00:00",
+  "old_pid": 90737,
+  "new_pid": 99689,
+  "producer_generation": 27,
+  "mode_version": 14,
+  "config_version": "b4b37aa74b0357d7e65b75007e20d681f697f3ba2424f65d67f0de8ddae07b65",
+  "runtime_bundle": "d8e636196daac5b0d17953a451de28db3423a2581b5d1f273120d14677804dd1",
+  "products": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "new_policy_scope": "DCE.LH2701/main-lh-i-simulation",
+  "research_binding": {
+    "hypothesis_ref": "arch008:lh-structural-range-reversal-v1",
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "strategy_version": "lh-structural-range-reversal-v1",
+    "horizon": "intraday",
+    "scope": {
+      "instrument": "DCE.LH2701",
+      "decision_scope": "main-lh-i-simulation"
+    }
+  },
+  "source_files": {
+    "src/futures_agent_os/agent_orchestration/lh_deterministic_entry.py": "700aaaacc9be504f86856ef88d184bb3637eae344cdb17e3b80b3c02fb692eb5",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1eab533830d944ca754f80b0aac982cf53399da80651b2c2044a68834a2ec172",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "035f3abb7fe44cabd5345293a2aea50d9a65ff603c3a7d02f8714125dcd3f489"
+  },
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-lh-dual-entry-20261208-resume"
+  },
+  "scheduler_health": {
+    "DCE.LH2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.I2701": {
+      "thread_alive": true,
+      "error_present": false
+    }
+  },
+  "economic_fingerprints_identical": true,
+  "original_authority_expiry": "2026-12-11 00:00:00+08:00",
+  "runtime_model_profiles": "Unchanged fourteen qualified profiles; GPT-6.2 Sol/low",
+  "installed_targeted_tests_passed": 122,
+  "passive_qualification_compatibility_profiles": 14,
+  "new_provider_calls_in_qualification_checks": 0,
+  "historical_strategy_replays": 0,
+  "independent_isolated_release_checks": 14,
+  "execution_readiness": "NOT_CERTIFIED_DURING_LUNCH",
+  "natural_signal_model_review_orders": "PENDING",
+  "real_routing_enabled": false,
+  "assigned_implementation_model": "GPT-6.1 Sol",
+  "assigned_implementation_effort": "medium",
+  "actual_implementation_model": "NOT_EXPOSED",
+  "actual_implementation_effort": "NOT_EXPOSED",
+  "independent_release_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-08/lh-dual-entry/independent-release-review.json",
+    "sha256": "84b4d32dd41187174d760a457ae986cb40960421609eb02ca9b47c6a8c41ca8a"
+  },
+  "source_preimage_note": "Candidate sources already exist on shared workspace disk before install; preimage hashes bind actual disk bytes, not prior process in-memory code.",
+  "raw_release_manifest": "/Users/qiu/work/futures-agent-os/.runtime/lh-dual-entry-release-20261208/controller/manifest.ready.json",
+  "post_release_readback": "/Users/qiu/work/futures-agent-os/.runtime/lh-dual-entry-release-20261208/controller/post-release.json"
+}

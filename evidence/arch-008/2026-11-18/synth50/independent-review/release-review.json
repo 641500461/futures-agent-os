@@ -1,0 +1,70 @@
+{
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/review",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "reviewed_at": "2026-11-18T02:58:10.936428+00:00",
+  "decision": "REVIEWED_READY_EXACT_SOURCE_QUALIFICATION_AND_CONTROLLED_RELEASE_ONLY",
+  "production_writes": 0,
+  "helper_hashes": {
+    "controller.py": "e94a04169d14afc12c05a61fd66049a7c95a6264e5c71dfe18b8aa524fa2bc41",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a",
+    "check_candidate.py": "a21c486adf8b4e0605800528944456abdbcf3ea7df3762f36dd7510ef5848136",
+    "prepare_manifest.py": "bc6f29c4cd6146f3b781f729a9185ee0bd8254f876408a883700a3b217af3159",
+    "sql_fixture.py": "5314ec028c816a1c15287c4eb79d0fb7d12bc558efa68b2f09198dcf877b79eb",
+    "test_release_sql.py": "ef18cf2d8583751dd71bbbcdf6c27c85d20a74cb0d597f2d575d825cd046f361",
+    "test_source_guard.py": "ad9d639ffe3b62fd3021cb615af32197956a070c150393db78052a4b721303e1"
+  },
+  "manifest_semantics_reviewed": "manifest.candidate.json PREPARED; final REVIEWED_READY must fill exact hashed evidence pointers; core targets/preimages/unchanged pins checked independently.",
+  "findings_resolved": [
+    {
+      "issue": "Frozen release lower boundary and exact source phase initially absent in production paired path. Upper cutoff already indirectly enforced by authority_cutoff.",
+      "resolution": "Final controller explicitly enforces phase_start<=now<phase_end and exact reply source phase. Independent lower/upper/wrong-phase tests passed."
+    }
+  ],
+  "checks": [
+    "Compared full controller against Strategy7 predecessor; resume_guard exact unchanged. source_guard exact copied November17 tested paired maintenance guard.",
+    "Mode4→5 inserts typed same Mandate/account/scope_snapshot/quantity/risk/expiry/policies, only run bundle/version/audit refs change. Producer g7 ACTIVE→g8 PAUSED_NEW_OPEN→g9 ACTIVE. Installed config delta only binding_version/qualified_run_versions/config_version. Original December11 CST cutoff retained.",
+    "Preflight expected old PID/config/plist/runtime pins/economics checked. Canonical pause consumed under account lock, safe stop guard/flat zero working required, new own fence committed before stopping old job. No kill fallback; confirmed unloaded and old PID absent before installing.",
+    "Controller token only in memory, exact own-token fence checked at each phase, first new launch and real Main STARTED required; same session clears only its own fence. No token logged.",
+    "Installed exact postimages, passive14 receipt replay and82 installed tests gate authority/start; continuous activation verifies new installed SQL authority. Failure before/after authority config write leaves paused fenced stopped state.",
+    "Resume requires current on-demand same PID paired Q4 exact symbols/scope/account/config, actual source calendar phase and post-start ingestion, <=30s actual quote age, both Main threads alive/noerror, current RUNNING heartbeat<=10s and no outages.",
+    "DB clock is reacquired after source fetch; repeated freshness/service/identity gates before canonical resume write and after write within same account-locked transaction; late failure rolls back. Exact resume command only; unrelated pending requests refuse.",
+    "Independent16 guard tests passed in3.58s; independent10 production-method probes passed: valid after materialization, dead/error/missing Main, wrongPID, pre-materialization clock, stale postwrite, window lower/upper and wrong phase.",
+    "Read verify_runtime.py: forced read-only RR with ordinary SCHEDULE/MARKET and current config/generation/scope filtering; cap/profile checks. Empty results are allowed and must remain PENDING; no natural success inferred."
+  ],
+  "evidence": [
+    "source-review.json",
+    "release-probes.py",
+    "release-probes.json",
+    "release-guard-tests.txt",
+    "../release/rehearsal-evidence.json",
+    "../release/frozen-ipc-lifecycle/execution.jsonl",
+    "../release/frozen-ipc-lifecycle/resume-attempt-20261118T025631491002-before-write.json",
+    "../release/frozen-ipc-lifecycle/resume-attempt-20261118T025631491002.json"
+  ],
+  "limits": [
+    "Readiness is for frozen cap-only bundlef43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168/config2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9 and frozen10:30–11:30 CST phase only.",
+    "Root must attach this immutable review, real qualification, source review and SQL summary hashes to final REVIEWED_READY manifest and create pristine execution directory. No helper/source/test edits after review.",
+    "All SQL lifecycle sources/service/launchd synthetic in dedicated disposable DB; no production state or natural behavior certified. Production current identity, safe stop/install/authority/activation/launch/own-clear/source/resume/economics require actual readback.",
+    "Natural postrelease calls remain PENDING until actual ordinary postresume rows. No full ARCH008/positive candidate/transaction/learning completion claim."
+  ],
+  "findings": [],
+  "rehearsal_evidence": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/rehearsal-evidence.json",
+    "sha256": "3a004fac14756f9f1ff52b0e0ed526b5a1a8158050836a97b4037cfa45dc5b5a"
+  },
+  "evidence_split": {
+    "prior_SQL": "Nine real isolated SQL transactional/lifecycle boundary tests exit0. First import predates final frozen phase checks; explicitly not claimed exact final controller replay. Remaining core transitions unchanged and reviewed against predecessor.",
+    "exact_frozen_SQL_IPC": "One exact final helper/source full lifecycle exit0 with --basetemp=/tmp/s5p. Actual Unix S socket source fetch; synthetic reply cutoff02:56:31.500931 is after initial DB clock02:56:31.491842, before post-fetch DB clock02:56:31.501539. Prewrite/postwrite checks true; final phase resume after commit records g9/unpaused/nofence.",
+    "final_new_boundaries": "Reviewer independently ran16 final guard tests and10 production-method source/clock/Main health/window probes; exact helper hashes checked. This covers final changed code not in earlier SQL import.",
+    "optional_repeat": "Repeated complete final10 suite still running; no result or completion inferred. Root expressly accepted combined proof as sufficient; optional suite not used to assert readiness."
+  },
+  "fixture_attempts_retained": [
+    "stale helper hash during preparation: refused",
+    "long-temp suite interrupted after partial passes: not final evidence",
+    "IPC AF_UNIX path-too-long after clear-stop: never canonical resumed; short /tmp/s5p rerun passed"
+  ]
+}

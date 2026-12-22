@@ -1,0 +1,46 @@
+{
+  "task": "ARCH-008 A10",
+  "reviewed_at": "2026-11-09T06:56:25.152231+00:00",
+  "reviewer": {
+    "identity": "/root/feedback_review",
+    "actual_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "verdict": "ACCEPT_CONVERSATION_POLICY_PROSE_ONLY",
+  "reviewed_sha256": {
+    "skills/futures-agent-os-installed-channel/SKILL.md": "0e7969ba6a3f129913497f34394dc5ef50b2a4e24edecede9d794d180359007a",
+    "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md": "b8bd63d6976e62709040d87ec73dab23f9e5bd9bb745e01cfb22c8b481af7549"
+  },
+  "findings": [
+    "Bot is explicitly the primary daily conversational and communication-coordination entry point; it can understand questions, choose relevant facts, explain changes and decide what merits communication.",
+    "Main research judgment and deterministic account/risk/order/fill/ledger authority remain separate; Bot interpretation/advice does not become trading permission or owner action.",
+    "Proactive communication covers important opportunities/plans/trades/exits/risk changes, impactful failures, substantive research changes and prolonged unexplained lack of progress. Repetitive unchanged deferrals should be combined.",
+    "Natural Chinese, usually2-4shortsentences, is a flexible default with detail on request. Matter/impact/next step guide selection without mandatory six fields or blank templates. Technical identifiers and dumps are omitted by default, with precise internal provenance retained.",
+    "Questions are reserved for material authorization, choice or missing preference. The closed gateway QUESTION protocol is distinguished from Bot free conversation; it cannot be used to forbid natural evidence-based answers.",
+    "Market uncertainty, missing research inputs and technical call failures stay distinct; absent unfinished current-day D1 before the close is not automatically treated as data failure.",
+    "Policy does not start Bot, polling, routines or messaging. Cadence/digest promises require an actually configured and verified sending arrangement; existing external-message authorization scope is not expanded.",
+    "Example replies retain simulation/historical boundaries and distinguish planned analysis, order submission and actual fill. Examples are explicitly paraphrases of parent-provided14:50 observation, not new queries or messages."
+  ],
+  "verification": {
+    "implementation_prose_hashes": "Both match implementation evidence",
+    "skill_command_fences": "Unchanged against independently reviewed pre-policy candidate skill",
+    "helper_wrapper_tests": "Installed source hashes unchanged against independent-feedback-installed-review.json",
+    "local_markdown_links": "2existing targets validated relative to runbook",
+    "tests": "Not added or rerun: prose-only low-impact update. Semantic review, command-boundary comparison and source identity checks are appropriate."
+  },
+  "resolved_baseline_ambiguities": [
+    "Removed passive Bot-only receiver framing.",
+    "Clarified gateway open-question DEFER does not constrain Bot natural dialogue.",
+    "Live query time is required only for claims about live facts; quote age/gates are explained only where relevant."
+  ],
+  "limits": [
+    "Reviewer did not independently reproduce parent native Bot14:50 observation; examples provenance is attributed.",
+    "A prose policy does not prove Bot has loaded it, behavioral compliance in live replies, future proactive cadence, completed transport, providerACK or user-read.",
+    "Prior helper/wrapper/test acceptance remains unchanged; skill policy SHA is now intentionally superseded by the reviewed current hash.",
+    "No external messages/UI actions/routines/runtime or business operations performed by reviewer.",
+    "ARCH-008 overall remains IN_PROGRESS/PENDING; no final A10 field acceptance or completed proactive feedback claim."
+  ],
+  "changes_by_reviewer": "Only this independent-conversation-policy-review.json evidence file written."
+}

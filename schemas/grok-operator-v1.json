@@ -20,6 +20,70 @@
       "type": "object",
       "additionalProperties": false
     },
+    "marketHistoryResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instrument", "trading_date", "window", "source", "aggregation", "is_trade_bar", "has_volume_or_open_interest", "sample_count", "first_as_of", "last_as_of", "coverage", "five_minute_midpoint_proxy", "records", "records_truncated", "execution_authority"],
+      "properties": {
+        "instrument": {"type": "string", "pattern": "^[A-Z]+\\.[A-Z]{1,3}[0-9]{3,4}$"},
+        "trading_date": {"type": ["string", "null"], "format": "date"},
+        "window": {
+          "type": "object", "additionalProperties": false,
+          "required": ["start_exclusive", "as_of_inclusive"],
+          "properties": {"start_exclusive": {"type": "string", "format": "date-time"}, "as_of_inclusive": {"type": "string", "format": "date-time"}}
+        },
+        "source": {"const": "consumed_q4_bid_ask_marks"},
+        "aggregation": {"const": "sampled_quote_midpoint_ohlc_proxy"},
+        "is_trade_bar": {"const": false},
+        "has_volume_or_open_interest": {"const": false},
+        "sample_count": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "first_as_of": {"type": ["string", "null"], "format": "date-time"},
+        "last_as_of": {"type": ["string", "null"], "format": "date-time"},
+        "coverage": {
+          "type": "object", "additionalProperties": false,
+          "required": ["five_minute_buckets", "observed_buckets", "empty_buckets", "empty_bucket_starts", "max_sample_gap_seconds", "last_sample_age_seconds_at_cutoff", "last_sample_over_30_seconds_old"],
+          "properties": {
+            "five_minute_buckets": {"type": "integer", "minimum": 1, "maximum": 73},
+            "observed_buckets": {"type": "integer", "minimum": 0, "maximum": 73},
+            "empty_buckets": {"type": "integer", "minimum": 0, "maximum": 73},
+            "empty_bucket_starts": {"type": "array", "maxItems": 73, "items": {"type": "string", "format": "date-time"}},
+            "max_sample_gap_seconds": {"type": ["integer", "null"], "minimum": 0},
+            "last_sample_age_seconds_at_cutoff": {"type": ["number", "null"], "minimum": 0},
+            "last_sample_over_30_seconds_old": {"type": ["boolean", "null"]}
+          }
+        },
+        "five_minute_midpoint_proxy": {"type": "array", "maxItems": 73, "items": {"$ref": "#/$defs/midpointProxyBucket"}},
+        "records": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/quoteHistoryRecord"}},
+        "records_truncated": {"type": "boolean"},
+        "execution_authority": {"const": false}
+      }
+    },
+    "midpointProxyBucket": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_at", "sample_count", "partial_window", "first_as_of", "last_as_of", "midpoint_open", "midpoint_high", "midpoint_low", "midpoint_close"],
+      "properties": {
+        "start_at": {"type": "string", "format": "date-time"},
+        "sample_count": {"type": "integer", "minimum": 1},
+        "partial_window": {"type": "boolean"},
+        "first_as_of": {"type": "string", "format": "date-time"},
+        "last_as_of": {"type": "string", "format": "date-time"},
+        "midpoint_open": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_high": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_low": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_close": {"$ref": "#/$defs/positiveDecimal"}
+      }
+    },
+    "quoteHistoryRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["snapshot_id", "as_of", "bid_price", "ask_price", "midpoint"],
+      "properties": {
+        "snapshot_id": {"type": "string", "pattern": "^market_snapshot_[0-9a-f-]+$"},
+        "as_of": {"type": "string", "format": "date-time"},
+        "bid_price": {"$ref": "#/$defs/positiveDecimal"},
+        "ask_price": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint": {"$ref": "#/$defs/positiveDecimal"}
+      }
+    },
     "proposalSubmit": {
       "oneOf": [
         {"$ref": "#/$defs/proposalOpen"},

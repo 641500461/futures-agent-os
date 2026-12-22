@@ -208,9 +208,12 @@ def dataset_manifest_sha256(manifest: DatasetManifest) -> str:
 class LocalFileDataStore:
     """Append-only local store with separately immutable objects and manifests."""
 
-    def __init__(self, root: Path, layer: DatasetLayer) -> None:
+    def __init__(self, root: Path, layer: DatasetLayer, *, packed_quotes: bool = False) -> None:
         self._root = root.resolve()
         self._layer = layer
+        if packed_quotes and layer not in {DatasetLayer.RAW, DatasetLayer.NORMALIZED_PIT}:
+            raise ValueError("quote packs support only raw and normalized_pit")
+        self._packed_quotes = packed_quotes
 
     def put(self, dataset: StoredDataset) -> DatasetManifest:
         manifest = dataset.manifest
@@ -218,6 +221,36 @@ class LocalFileDataStore:
             raise ValueError("dataset layer does not match this store")
         if sha256_digest(dataset.content) != manifest.content_hash:
             raise ValueError("dataset content does not match manifest content_hash")
+        if self._layer not in {DatasetLayer.RAW, DatasetLayer.NORMALIZED_PIT}:
+            return self._put_unlocked(dataset)
+        from .quote_packs import quote_storage_lock
+
+        with quote_storage_lock(self._root, exclusive=True):
+            return self._put_unlocked(dataset)
+
+    def _put_unlocked(self, dataset: StoredDataset) -> DatasetManifest:
+        manifest = dataset.manifest
+        if self._packed_quotes:
+            from .quote_packs import put_packed
+
+            # Legacy identities keep their original representation on retry.
+            if self._manifest_path(manifest.dataset_id).exists():
+                if self._get_unlocked(manifest.dataset_id) != dataset:
+                    raise ValueError("immutable dataset_id already has a different manifest")
+                return manifest
+            return put_packed(self._root, dataset, locked=True)
+        # A legacy-configured writer can encounter a previously packed ID.
+        # Enforce immutability across both physical representations.
+        from .quote_packs import get_packed
+
+        try:
+            existing = get_packed(self._root, self._layer.value, str(manifest.dataset_id))
+        except FileNotFoundError:
+            pass
+        else:
+            if existing != dataset:
+                raise ValueError("immutable dataset_id already has a different manifest")
+            return manifest
         object_path = self._object_path(manifest.content_hash)
         manifest_path = self._manifest_path(manifest.dataset_id)
         object_path.parent.mkdir(parents=True, exist_ok=True)
@@ -238,8 +271,24 @@ class LocalFileDataStore:
         return manifest
 
     def get(self, dataset_id: EntityId) -> StoredDataset:
+        if self._layer not in {DatasetLayer.RAW, DatasetLayer.NORMALIZED_PIT}:
+            return self._get_unlocked(dataset_id)
+        from .quote_packs import quote_storage_lock
+
+        with quote_storage_lock(self._root):
+            return self._get_unlocked(dataset_id)
+
+    def _get_unlocked(self, dataset_id: EntityId) -> StoredDataset:
         manifest_path = self._manifest_path(dataset_id)
-        manifest = _manifest_from_json(manifest_path.read_bytes())
+        try:
+            manifest_bytes = manifest_path.read_bytes()
+        except FileNotFoundError:
+            if self._layer not in {DatasetLayer.RAW, DatasetLayer.NORMALIZED_PIT}:
+                raise
+            from .quote_packs import get_packed
+
+            return get_packed(self._root, self._layer.value, str(dataset_id))
+        manifest = _manifest_from_json(manifest_bytes)
         if manifest.dataset_id != dataset_id or manifest.layer != self._layer:
             raise ValueError("stored dataset manifest does not match identity or store layer")
         object_path = self._object_path(manifest.content_hash)

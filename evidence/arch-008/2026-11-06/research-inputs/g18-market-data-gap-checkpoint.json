@@ -1,0 +1,108 @@
+{
+  "task": "ARCH-008",
+  "status": "HOLD_FRESH_AG_Q4_ADMISSION_MAPPING_GAP",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "actual_database_observed_at": "2026-11-06 22:52:02.256345+08:00",
+  "generation": 18,
+  "producer_state": "PAUSED_NEW_OPEN",
+  "config_prefix": "8063184",
+  "scope_unchanged": "OnlySHFE.AG2612/1lot/risk1000/Dec1/simulationonly. NoAG2702fallback.",
+  "global_service_timestamp_correction": "Globalservice.last_quote_at advanceswithhealthyAU; it didnotproveAGQ4fresh. ActualCONSUMEDAGQ4last22:27:47.580481beforestop. Earlierpausedinstallwordingcorrected.",
+  "actual_AG_statuses": [
+    {
+      "status": "CONSUMED",
+      "count": 216139,
+      "last_event": "2026-11-06 22:27:47.500000+08:00",
+      "last_available": "2026-11-06 22:27:47.580481+08:00",
+      "last_processed": "2026-11-06 22:27:48.732247+08:00"
+    },
+    {
+      "status": "SKIPPED_STALE",
+      "count": 33,
+      "last_event": "2026-11-05 09:04:36+08:00",
+      "last_available": "2026-11-05 09:04:36.156087+08:00",
+      "last_processed": "2026-11-05 09:10:08.360535+08:00"
+    }
+  ],
+  "new_postPID_runs": [
+    {
+      "run_id": "b0f23ef0-f9f0-5de0-a74e-1dfe41fcdd61",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "failure_code": "STALE_SOURCE",
+      "actual_provider_trace_count": 0
+    },
+    {
+      "run_id": "1134e3eb-4d6b-5385-a512-a0b5c16f41e5",
+      "origin": "SYSTEM",
+      "status": "DEFERRED",
+      "failure_code": "STALE_SOURCE",
+      "actual_provider_trace_count": 0
+    },
+    {
+      "run_id": "67dd2930-2db0-5285-b846-0e9f51c38582",
+      "origin": "SCHEDULE",
+      "status": "DEFERRED",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "actual_provider_trace_count": 0
+    }
+  ],
+  "actual_capture_error": "KQ.m@SHFE.ag capture failed (TqQuoteError: quote admission failed: identifier has no mapping visible at as_of)",
+  "error_location": "admit_tq_quote resolves normalizedfact.actual_contract in currentfrozeninstrumentregistry beforeRAW/Q2storage, notdominantaliasTTL.",
+  "metadata_probe": {
+    "authorized": "OneboundedreadonlyAGdiagnostic; existinghelperopenedtwo shortAPI sessions forconfiguredmainalias+exactauthorizeddirectcontract, eachclosed/no retry; noorderAPI.",
+    "at": "2026-11-06T14:54:17.491302+00:00",
+    "results": [
+      {
+        "requested": "KQ.m@SHFE.ag",
+        "status": "READ",
+        "actual_contract": "SHFE.ag2702",
+        "source_time": "2026-11-06T14:54:19+00:00",
+        "acquired_at": "2026-11-06T14:54:19.271217+00:00",
+        "positive_bid_ask_depth_checked_by_existing_normalizer": true
+      },
+      {
+        "requested": "SHFE.ag2612",
+        "status": "READ",
+        "actual_contract": "SHFE.ag2612",
+        "source_time": "2026-11-06T14:54:19.500000+00:00",
+        "acquired_at": "2026-11-06T14:54:19.877584+00:00",
+        "positive_bid_ask_depth_checked_by_existing_normalizer": true
+      }
+    ],
+    "raw_prices_or_credentials_printed": false,
+    "full_metadata_private": ".runtime/arch008-research-inputs/night-20261106/g18-actual-ag-metadata.json"
+  },
+  "causal_scope": {
+    "observed": "CurrentmainaliasnowSHFE.ag2702 butauthorizeddirectAG2612fresh. Runningmaincapturefailsactualcontractregistrymapping, nofreshAGconsumed.",
+    "inferred": "ReviewedrulesonlyAG2612/AU2612 andstartupgates implyfrozenAGregistrybuiltfromauthorizedAG2612; exactstartupmetadatacandidatenotretained incheckedlogs.",
+    "not_observed": "Exacttime/vendorcauseofmainunderlyingroll; whetherAGstop22:27coincidedwithroll isnotproven.",
+    "direct_subscription_gap": "ConfiguredAGmainonly; ProtectedCaptureaddsactualdirectonlyfordurableexposure, accountflatsoauthorizedpinnedAG2612notactivelycaptured."
+  },
+  "bounded_manifest_scan": {
+    "private": ".runtime/arch008-research-inputs/night-20261106/g18-manifest-scan.json",
+    "each_layer_budget_seconds": 25,
+    "both_scans_incomplete": true,
+    "interpretation": "Scannedsubsets showAGlast22:27/noobservednewAG andAUfreshpostrestart; notafullfilesystemabsenceproof."
+  },
+  "canonical_recovery_caveat": "runtime._recovered_quote closesonlyexactsource symbol(orNULL). SimplyswitchingtodirectAG2612doesnotcloseexistingmainaliasoutageandkeepingfailedmainreopensit. Needreviewedsource-substitution/outagelineage semantics, neverrawhealth/outagewrite orpretendag2702mainrecovered.",
+  "next_scope": "ROOTreviewminimalconfiguredexactAG2612subscription/requiredfeedrepairandcanonicaloutagehandling beforeanysourceedit/restart. Noag2702instrumentpermission, calendar/freshnessrulechange, fakeevents/modelcall orUNKNOWNretry.",
+  "private_diagnostics": [
+    ".runtime/arch008-research-inputs/night-20261106/g18-paused-third-readback.json",
+    ".runtime/arch008-research-inputs/night-20261106/g18-paused-third-natural.json",
+    ".runtime/arch008-research-inputs/night-20261106/g18-consumption-diagnostic.json",
+    ".runtime/arch008-research-inputs/night-20261106/g18-stderr-tail-private.log"
+  ],
+  "observer_v5": "NOT_STARTED",
+  "readiness": "NOT_ACCEPTED_NO_G19_OR_RESUME",
+  "executor_actions": {
+    "SQL": "READ_ONLY_RR_SELECT",
+    "metadata": "READ_ONLY_TWO_SHORT_SDK_READS_ONE_DIAGNOSTIC",
+    "model_calls": 0,
+    "production_mutations": 0,
+    "orders": 0
+  },
+  "overall": "ARCH008_IN_PROGRESS_PENDING"
+}

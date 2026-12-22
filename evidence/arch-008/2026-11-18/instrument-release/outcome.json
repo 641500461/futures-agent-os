@@ -1,0 +1,267 @@
+{
+  "task": "ARCH-008",
+  "status": "PRODUCTION_DEPLOYED_AND_STRATEGY_DELIVERY_VERIFIED",
+  "overall_arch008": "IN_PROGRESS_PENDING_FULL_TRADING_DAY",
+  "verified_at": "2026-11-18T12:48:27.371273+00:00",
+  "scope": "RESEARCH_AND_SIMULATION",
+  "config_driven_instruments_and_cadences": true,
+  "instruments": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "durations_seconds": [
+    60,
+    300
+  ],
+  "initial_source_verified_native_bars_per_series": 80,
+  "strategy_receipts": [
+    {
+      "as_of": "2026-11-18T12:35:22.704590+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-79ec-ab32-31a6682fe480"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7d5e-8f27-658d2dd01085"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62957,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:35:43.632039+00:00",
+      "full_snapshot_sha256": "5c384a2344919802d7e10c063f851ae69811c88349945ffbc4681d43faa8e0de",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.135701+00:00",
+      "historical_snapshot_run_id": "1ead2057-ca5f-5b49-91f0-281126c09d78",
+      "input_sha256": "81dafa677439dfa0f0cacbac64f311ffeec59fdada7416a259560b98eea8e9c9",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.LH2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66385,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30596,
+        "outputTokens": 724,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 31320
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30384,
+        "outputTokens": 495,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30879
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:35:23.070513+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000,
+      "private_artifact_sha256": {
+        "receipt": "22468800b03f3c9c9ebd00ea4c0abfba85685b6a7f7817658d38b87c5d21dac1",
+        "full_snapshot": "2e3cbc89db2fc6e8ebd88320bf34527e38af5cfe92c194f25df6736bbfbf7012"
+      }
+    },
+    {
+      "as_of": "2026-11-18T12:35:44.758449+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7af0-8a73-cb5f44d3e751"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7906-9b1a-b66c2abdfa65"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62814,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:36:01.624039+00:00",
+      "full_snapshot_sha256": "55c8a352afdb44880c56036a11f91d2b9da2eebb6362256e9e4938ff04376788",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.714545+00:00",
+      "historical_snapshot_run_id": "b8e8b9f5-55ae-5764-8b6b-b7b02157a876",
+      "input_sha256": "317fe3879aa477f9182e4f6f82f01668e666dc608f9d118a75cf13025a9afd8e",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.I2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66380,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30402,
+        "outputTokens": 861,
+        "reasoningOutputTokens": 56,
+        "totalTokens": 31263
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30090,
+        "outputTokens": 579,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30669
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:35:45.101257+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000,
+      "private_artifact_sha256": {
+        "receipt": "30c3c80d165d8c884cede34917f4c41b4d6bf54385e03d533fa1e76056cea6a8",
+        "full_snapshot": "97db78dc284b237bd7957682b7427a7389cecd524c0a52fabff57f59bed18313"
+      }
+    }
+  ],
+  "runtime": {
+    "pids": {
+      "pilot": 54367,
+      "bar_worker": 28156,
+      "previous_ag_main": 799,
+      "previous_ag_refresh": 30544
+    },
+    "schema": "0038_arch008_instrument_scope",
+    "config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+    "mode_binding_version": 6,
+    "producer_generation": 11,
+    "original_qualified_bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+    "canonical_resume": {
+      "command": "resume",
+      "status": "COMPLETED",
+      "processed_at": "2026-11-18 20:46:22.634902+08:00"
+    },
+    "two_schedulers_healthy": true,
+    "active_tick_retention": false,
+    "io_route": "SIMULATION_ONLY",
+    "closed_execution_readiness": "NOT_CERTIFIED",
+    "business_economics_unchanged_through_cutover": true
+  },
+  "qualification_and_verification": {
+    "closed_provider_receipts_completed": 2,
+    "natural_strategy_runs_observed_at_closed_cutoff": 0,
+    "full_candidate_regression_passed": 1901,
+    "optional_skips": 2,
+    "independent_opted_in_compaction_regression_passed": 24,
+    "final_installed_subset_passed": 101,
+    "closed_sql_lifecycle_passed": true,
+    "schema_only_migration_sql_rehearsal_passed": true,
+    "handoff_sql_checks_passed": 2,
+    "startup_identity_regression_checks_passed": 61,
+    "production_projection_reads": "Same installed projector/Strategy profile and production SQL; retrospective closed phase, no order or planning owner"
+  },
+  "release_recovery": {
+    "first_preflight": "Local passive receipt replay timed out while isolated rehearsal competed for I/O; no production writes. Same reviewed controller single-run retry passed; timeout override unused.",
+    "first_start_failure": "Real TqSdk catalog supplied integral floats for delivery year/month. Generic startup rejected both under strict int check.",
+    "repair": "Accept finite integral int/float deliveries, using exact symbol/expiry/contracts/rules. Replay of both actual catalog rows and independent tests passed. Same known owned fence resumed at original generation and mode.",
+    "failed_pid": 44163,
+    "resumed_pid": 54367,
+    "final_source_hashes": {
+      "src/futures_agent_os/adapters/pilot_startup_registry.py": "fed1731875e8e2582998c2a792549e1709a9a1799fa5710e0480b9b92602f3db",
+      "tests/contract/test_arch008_pilot_startup_registry.py": "821c1bb1c13df0aa94955c8d99bfe0ff8952e1ba7d05ae2b213477d8d9feacf9"
+    }
+  },
+  "implementation": {
+    "coordinator": {
+      "configured_model": "gpt-6.2-sol",
+      "reasoning_effort": "NOT_EXPOSED"
+    },
+    "implementation_and_independent_review": {
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "medium",
+      "actual_host_metadata": "NOT_EXPOSED"
+    },
+    "observed_product_strategy": {
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    }
+  },
+  "evidence": [
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/source-and-predeploy-strategy.json",
+      "sha256": "e81869221730394fea20cc5c2d5f8e6f7ad05f8d116ec937ddebfea37167c10c"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/production-strategy-readback.json",
+      "sha256": "1760af354ed0255f8348cc558a20a45d0c92ab985da10931702c98294d3306bd"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/production-control-readback.json",
+      "sha256": "e4acd9b407bad714d63d5e03b65457d3bd71d12cc5b8479400ca651a4c1c5163"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/production-natural-readback-at-close.json",
+      "sha256": "755302fde3b4631bb94cf3db72e167564602dd3f37564e7ebdab2ecf4ebd5062"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/release/execution/worker-publication-readback.json",
+      "sha256": "2df4cc226dcfb41bd8b21670a0ae7dc5cd69f120b223b067a09f13ff7c1af635"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/release/execution/execution.jsonl",
+      "sha256": "0d3df359683c1882cf6c75b326adea1ce2c7dd20a3036df6149d707981c14192"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/startup-recovery/execution/execution.jsonl",
+      "sha256": "c4e82aaeef5dda1fb457d29c82f1af49a595739c6dc3cd9a3a72e1a9b1e4bb10"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/independent-review/source-review.json",
+      "sha256": "47d62126bf6f255365fb732b15523d180ef0f4070981539b640b5066cb5fab79"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/independent-review/release-review.json",
+      "sha256": "318d155ae9ea29f247635e529373f57866eb1a552a77fd43bf91713a5d052ed2"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/independent-review/startup-integral-source-review.json",
+      "sha256": "1a9c0ce29980a22af779bb611a362499b4d876340b01cb449cf3db02ef485d06"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/independent-review/startup-recovery-review.json",
+      "sha256": "b57deacb0a2ef9604cdca16b24e2e6ee2e70905514709e7ed5a793a760182a3c"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/final-candidate-regression.log",
+      "sha256": "c967a4b0417203ecd91cc3492b2c4ee6be6f25ddcfe48fac08f28059155021b9"
+    },
+    {
+      "path": "evidence/arch-008/2026-11-18/instrument-release/final-installed-regression.log",
+      "sha256": "ac3eb7bf1975b5894c39204d840f32b43c00e919cd37feb9cf1d379fb662456c"
+    }
+  ]
+}

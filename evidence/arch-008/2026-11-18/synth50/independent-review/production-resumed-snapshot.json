@@ -1,0 +1,113 @@
+{
+  "status": "PASS_PRODUCTION_RESUMED_SNAPSHOT",
+  "cutoff": "2026-11-18 11:05:42.486022+08:00",
+  "settings": {
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "manifest_sha256": "8831a4fbc2a1f96104cd09d9c58ea206e66721d59ed00cf500b7ddf1a9bc0695",
+  "config_version": "2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9",
+  "bundle": "f43b29bf60369f458e8e1f0dca6397dbbbb8b4438ae6f68309b2a4f125a7a168",
+  "preserved13": [
+    "experts:execution_advisor",
+    "experts:main_select",
+    "experts:market_regime",
+    "experts:portfolio",
+    "experts:pre_trade_critic",
+    "experts:research",
+    "experts:risk_analyst",
+    "experts:strategy",
+    "full:main_plan",
+    "full:portfolio",
+    "full:pre_trade_critic",
+    "full:risk",
+    "full:strategy_plan"
+  ],
+  "mode_changed_fields": [
+    "binding_sha256",
+    "evidence_ref",
+    "qualified_artifact_ref",
+    "recorded_at",
+    "run_versions_sha256",
+    "transition_reason",
+    "version"
+  ],
+  "original_scope_snapshot_sha256": "b5ac02d4c9fe26c69d75dced2c09a8b169eda61632179118fcbb56cdcfc81a3b",
+  "authority_expires_at": "2026-12-11 00:00:00+08:00",
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-synth50-20261118-resume",
+    "updated_at": "2026-11-18 11:04:45.158697+08:00"
+  },
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 9,
+      "state": "ACTIVE",
+      "config_version": "2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9"
+    }
+  ],
+  "commands": [
+    {
+      "request_id": "arch008-synth50-20261118-pause",
+      "command": "pause",
+      "payload": {},
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-18 10:59:53.527710+08:00",
+      "processed_at": "2026-11-18 10:59:53.538217+08:00",
+      "error_code": null
+    },
+    {
+      "request_id": "arch008-synth50-20261118-resume",
+      "command": "resume",
+      "payload": {},
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-18 11:04:45.155340+08:00",
+      "processed_at": "2026-11-18 11:04:45.158697+08:00",
+      "error_code": null
+    }
+  ],
+  "service_launch": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": true,
+    "running": true,
+    "pid": 73549
+  },
+  "service_health": [
+    {
+      "status": "RUNNING",
+      "heartbeat_at": "2026-11-18 11:05:42.330489+08:00"
+    }
+  ],
+  "open_outages": 0,
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "economics_exact_before": true,
+  "resumed_at": "2026-11-18 11:04:45.158697+08:00",
+  "ordinary_current_generation_calls": [],
+  "ordinary_postresume_calls": [],
+  "natural_synthesis_postresume": 0,
+  "production_writes": 0,
+  "new_provider_calls": 0
+}

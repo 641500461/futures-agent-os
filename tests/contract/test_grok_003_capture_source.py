@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from futures_agent_os.adapters import grok_simulation_runtime as runtime
+from futures_agent_os.adapters.tqsdk_dynamic_rule_release import DynamicRuleRelease
 from futures_agent_os.adapters.tqsdk_quotes import TqQuoteFact
 from futures_agent_os.adapters.tqsdk_use_admission import TqUse
 from futures_agent_os.reference_market_data import (
@@ -129,6 +130,31 @@ def test_successful_symbols_reuse_one_read_only_session(monkeypatch):
     assert created[0].closed is False
     source.close()
     assert created[0].closed is True
+
+
+def test_initial_symbol_projection_accepts_global_to_scoped_digest(monkeypatch):
+    source = _source(monkeypatch, lambda *_args, **_kwargs: None)
+    symbol = "SHFE.ag2610"
+    source.symbol_contracts = {symbol: "SHFE.ag2610"}
+    policy = SimpleNamespace(content_sha256="policy", effective=None)
+    ag = SimpleNamespace(instrument=SimpleNamespace(reference_id="SHFE.ag2610"), content_sha256="ag")
+    au = SimpleNamespace(instrument=SimpleNamespace(reference_id="SHFE.au2610"), content_sha256="au")
+    global_release = DynamicRuleRelease(5, policy, (ag, au), "global")
+    scoped_release = DynamicRuleRelease(5, policy, (ag,), "scoped")
+
+    source._validate_symbol_rules(symbol, global_release, scoped_release, initial_projection=True)
+    with pytest.raises(ValueError, match="rewrote reviewed history"):
+        source._validate_symbol_rules(symbol, global_release, scoped_release)
+
+    next_policy = SimpleNamespace(
+        content_sha256="next-policy",
+        effective=SimpleNamespace(effective_from=SimpleNamespace(value=TradingDate.parse("2026-09-24").value)),
+    )
+    policy = SimpleNamespace(content_sha256="policy", protection_until=TradingDate.parse("2026-09-23"))
+    old_with_policy = replace(global_release, policy=policy)
+    same_version_policy_roll = replace(scoped_release, policy=next_policy, historical_policies=(policy,))
+    with pytest.raises(ValueError, match="rewrote reviewed history"):
+        source._validate_symbol_rules(symbol, old_with_policy, same_version_policy_roll, initial_projection=True)
 
 
 def test_reviewed_rule_release_refreshes_between_capture_cycles_and_rejects_rewrites(monkeypatch):

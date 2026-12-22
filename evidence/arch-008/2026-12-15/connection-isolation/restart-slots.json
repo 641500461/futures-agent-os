@@ -1,0 +1,77 @@
+{
+  "from_inclusive": "2026-11-15T15:00:00+08:00",
+  "to_exclusive": "2026-12-16T00:31:00+08:00",
+  "schedule_records": 1738,
+  "nominal_keys_observed": 1734,
+  "nominal_keys_with_multiple_records": 4,
+  "repeated_registrations_with_nonclaim_traces": 0,
+  "same_slot_different_date_sources": {
+    "SHFE.AU2702": {
+      "same_session_new_date_range_reconstructed": true,
+      "source_dates": [
+        [
+          "2026-12-15",
+          "2026-12-25"
+        ],
+        [
+          "2026-12-16",
+          "2026-12-26"
+        ]
+      ],
+      "old_slot": [
+        {
+          "created": "2026-12-16T00:20:01.022711+08:00",
+          "market": "qualified_ram_q4_bid_ask_quotes",
+          "failure": "OPERATOR_NEW_OPEN_WATCH_WINDOW_CLOSED",
+          "role_traces": 0
+        },
+        {
+          "created": "2026-12-16T00:26:25.999622+08:00",
+          "market": "expired_event",
+          "failure": "OPERATOR_NEW_OPEN_WATCH_WINDOW_CLOSED",
+          "role_traces": 0
+        }
+      ],
+      "following_slot": {
+        "created": "2026-12-16T00:30:02.094463+08:00",
+        "market": "qualified_ram_q4_bid_ask_quotes",
+        "role_traces": 0,
+        "registrations": 1
+      }
+    },
+    "SHFE.CU2701": {
+      "same_session_new_date_range_reconstructed": true,
+      "source_dates": [
+        [
+          "2026-12-15",
+          "2026-12-25"
+        ],
+        [
+          "2026-12-16",
+          "2026-12-26"
+        ]
+      ],
+      "old_slot": [
+        {
+          "created": "2026-12-16T00:20:03.551251+08:00",
+          "market": "qualified_ram_q4_bid_ask_quotes",
+          "failure": "OPERATOR_NEW_OPEN_WATCH_WINDOW_CLOSED",
+          "role_traces": 0
+        },
+        {
+          "created": "2026-12-16T00:26:25.998961+08:00",
+          "market": "expired_event",
+          "failure": "OPERATOR_NEW_OPEN_WATCH_WINDOW_CLOSED",
+          "role_traces": 0
+        }
+      ],
+      "following_slot": {
+        "created": "2026-12-16T00:30:02.094915+08:00",
+        "market": "qualified_ram_q4_bid_ask_quotes",
+        "role_traces": 0,
+        "registrations": 1
+      }
+    }
+  },
+  "scope_note": "SCHEDULE only, grouped by account, scope, instrument, trading date, session, phase and slot. The date-window reconstruction covers only the two December pairs."
+}

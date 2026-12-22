@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
+import re
 from typing import cast
 
 from futures_agent_os.reference_market_data import (
@@ -21,6 +23,7 @@ from futures_agent_os.reference_market_data import (
 from futures_agent_os.reference_market_data.dynamic_price_limits import (
     DynamicPriceLimitPolicy,
     ReviewedEconomicRule,
+    SimulationOpenGrant,
 )
 from futures_agent_os.shared_kernel import Failure, RecordedAt, TradingDate, canonical_sha256
 from futures_agent_os.shared_kernel.observability import JsonValue
@@ -49,12 +52,34 @@ class DynamicRuleRelease:
     policy: DynamicPriceLimitPolicy
     rules: tuple[ReviewedEconomicRule, ...]
     expected_content_sha256: str
+    historical_policies: tuple[DynamicPriceLimitPolicy, ...] = ()
+    future_policies: tuple[DynamicPriceLimitPolicy, ...] = ()
+    simulation_open_grants: tuple[SimulationOpenGrant, ...] = ()
+
+    def policy_for(self, date: TradingDate, as_of: RecordedAt) -> DynamicPriceLimitPolicy:
+        matches = tuple(
+            policy
+            for policy in (self.policy, *self.historical_policies, *self.future_policies)
+            if policy.covers(date, as_of)
+        )
+        if len(matches) != 1:
+            raise ValueError("reviewed dynamic daily-limit policy unavailable")
+        return matches[0]
 
     def rule_for(self, instrument: Instrument, date: TradingDate, as_of: RecordedAt) -> ReviewedEconomicRule:
         matches = tuple(rule for rule in self.rules if rule.instrument == instrument and rule.covers(date, as_of))
-        if len(matches) != 1 or not self.policy.covers(date, as_of):
+        if len(matches) != 1:
             raise ValueError("reviewed economics or dynamic daily-limit policy unavailable")
+        self.policy_for(date, as_of)
         return matches[0]
+
+    def open_grant_for(self, instrument: Instrument, as_of: RecordedAt) -> SimulationOpenGrant | None:
+        matches = tuple(
+            grant for grant in self.simulation_open_grants if grant.active_at(instrument.reference_id, as_of)
+        )
+        if len(matches) > 1:
+            raise ValueError("overlapping local simulation OPEN grants")
+        return matches[0] if matches else None
 
 
 def load_tq_dynamic_rule_release(
@@ -64,7 +89,19 @@ def load_tq_dynamic_rule_release(
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise ValueError("dynamic Tq rule release is unreadable JSON") from error
-    root = _object(payload, {"schema_version", "release_version", "policy", "economic_rules"}, "dynamic release")
+    if not isinstance(payload, dict):
+        raise ValueError("dynamic release must be an object")
+    historical_raw = payload.get("historical_policies", [])
+    future_raw = payload.get("future_policies", [])
+    grants_raw = payload.get("simulation_open_grants", [])
+    root = _object(
+        payload,
+        {"schema_version", "release_version", "policy", "economic_rules"}
+        | ({"historical_policies"} if "historical_policies" in payload else set())
+        | ({"future_policies"} if "future_policies" in payload else set())
+        | ({"simulation_open_grants"} if "simulation_open_grants" in payload else set()),
+        "dynamic release",
+    )
     if root["schema_version"] != TQ_DYNAMIC_RULE_RELEASE_SCHEMA:
         raise ValueError("dynamic Tq rule release schema is unsupported")
     release_version = _positive_int(root["release_version"], "release_version")
@@ -84,6 +121,27 @@ def load_tq_dynamic_rule_release(
     )
     if policy.source_ref != "tqsdk:quote:v1":
         raise ValueError("dynamic daily limits require the reviewed Tq quote source")
+    if not isinstance(historical_raw, list):
+        raise ValueError("historical_policies must be a list")
+    historical_policies = tuple(_policy(item, as_of) for item in historical_raw)
+    if not isinstance(future_raw, list):
+        raise ValueError("future_policies must be a list")
+    future_policies = tuple(_policy(item, as_of) for item in future_raw)
+    all_policies = (policy, *historical_policies, *future_policies)
+    if len({item.content_sha256 for item in all_policies}) != len(all_policies):
+        raise ValueError("dynamic policies contain duplicate authority")
+    if any(item.protection_until.value < item.effective.effective_from.value for item in all_policies):
+        raise ValueError("daily-limit policy has no covered trading date")
+    if any(item.protection_until.value >= policy.effective.effective_from.value for item in historical_policies):
+        raise ValueError("historical daily-limit policy overlaps current authority")
+    if any(item.effective.effective_from.value <= policy.protection_until.value for item in future_policies):
+        raise ValueError("future daily-limit policy overlaps current authority")
+    ordered_policies = sorted(all_policies, key=lambda item: item.effective.effective_from.value)
+    if any(
+        earlier.protection_until.value >= later.effective.effective_from.value
+        for earlier, later in zip(ordered_policies, ordered_policies[1:])
+    ):
+        raise ValueError("daily-limit policies overlap")
     raw_rules = root["economic_rules"]
     if not isinstance(raw_rules, list) or not raw_rules:
         raise ValueError("dynamic release requires economic_rules")
@@ -98,7 +156,100 @@ def load_tq_dynamic_rule_release(
                 or a.effective.effective_until.value > b.effective.effective_from.value
             ):
                 raise ValueError("reviewed economics have overlapping exact-contract dates")
-    return DynamicRuleRelease(release_version, policy, rules, canonical_sha256(_immutable_json(root)))
+    if not isinstance(grants_raw, list):
+        raise ValueError("simulation_open_grants must be a list")
+    grants = tuple(_simulation_open_grant(item, as_of) for item in grants_raw)
+    if len({grant.instrument for grant in grants}) != len(grants):
+        raise ValueError("overlapping local simulation OPEN grants")
+    by_contract = {rule.instrument.reference_id: rule.instrument for rule in rules}
+    for grant in grants:
+        instrument = by_contract.get(grant.instrument)
+        if instrument is None:
+            raise ValueError("local simulation OPEN grant lacks exact-contract economics")
+        matching_rules = tuple(rule for rule in rules if rule.instrument == instrument)
+        if not matching_rules or any(
+            not rule.offset_rules.close_allowed
+            or not rule.offset_rules.close_today_allowed
+            or grant.max_per_proposal > Decimal(str(rule.limits.max_daily_open_quantity.amount))
+            or grant.max_concurrent > Decimal(str(rule.limits.max_open_position.amount))
+            for rule in matching_rules
+        ):
+            raise ValueError("local simulation OPEN grant differs from immutable dated authority")
+    return DynamicRuleRelease(
+        release_version,
+        policy,
+        rules,
+        canonical_sha256(_immutable_json(root)),
+        historical_policies,
+        future_policies,
+        grants,
+    )
+
+
+def _simulation_open_grant(value: object, as_of: RecordedAt) -> SimulationOpenGrant:
+    raw = _object(
+        value,
+        {
+            "grant_id",
+            "version",
+            "source_ref",
+            "purpose",
+            "actual_contract",
+            "acquired_at",
+            "max_per_proposal",
+            "max_concurrent",
+        },
+        "simulation OPEN grant",
+    )
+    grant_id = _text(raw["grant_id"], "grant_id")
+    source_ref = _text(raw["source_ref"], "grant source_ref")
+    instrument = _text(raw["actual_contract"], "grant actual_contract")
+    if (
+        raw["purpose"] != "LOCAL_SIMULATION_ONLY"
+        or not source_ref.startswith("operator-simulation:")
+        or not re.fullmatch(r"SHFE\.[a-z]{2}\d{4}", instrument)
+    ):
+        raise ValueError("OPEN grant is restricted to exact local simulation authority")
+    acquired = RecordedAt.parse(_text(raw["acquired_at"], "grant acquired_at"))
+    if acquired.value > as_of.value:
+        raise ValueError("OPEN grant is not yet visible")
+    try:
+        per_proposal = Decimal(_text(raw["max_per_proposal"], "grant max_per_proposal"))
+        concurrent = Decimal(_text(raw["max_concurrent"], "grant max_concurrent"))
+    except InvalidOperation as error:
+        raise ValueError("OPEN grant quantity is invalid") from error
+    if not all(item.is_finite() and item == Decimal(1) for item in (per_proposal, concurrent)):
+        raise ValueError("OPEN grant must be limited to one lot per proposal and concurrently")
+    return SimulationOpenGrant(
+        grant_id,
+        _positive_int(raw["version"], "grant version"),
+        source_ref,
+        instrument.upper(),
+        acquired,
+        per_proposal,
+        concurrent,
+        canonical_sha256(_immutable_json(raw)),
+    )
+
+
+def _policy(value: object, as_of: RecordedAt) -> DynamicPriceLimitPolicy:
+    raw = _object(
+        value,
+        {"policy_id", "version", "effective", "protection_until", "provenance", "source_ref"},
+        "historical daily limit policy",
+    )
+    policy = DynamicPriceLimitPolicy(
+        _text(raw["policy_id"], "policy_id"),
+        _positive_int(raw["version"], "policy version"),
+        _interval(raw["effective"]),
+        TradingDate.parse(_text(raw["protection_until"], "protection_until")),
+        _provenance(raw["provenance"], as_of),
+        _text(raw["source_ref"], "policy source_ref"),
+        canonical_sha256(_immutable_json(raw)),
+    )
+    if policy.source_ref != "tqsdk:quote:v1":
+        raise ValueError("historical daily limits require the reviewed Tq quote source")
+    return policy
 
 
 def _economic_rule(

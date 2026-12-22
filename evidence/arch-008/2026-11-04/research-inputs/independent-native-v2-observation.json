@@ -1,0 +1,72 @@
+{
+  "schema_version": "arch008-independent-native-v2-observation/1",
+  "task": "ARCH-008",
+  "observed_at": "2026-11-04T15:40:22.360484+00:00",
+  "verdict": "ACCEPT_REAL_NATIVE_SUPPORTED_PROPOSAL_ONLY",
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "private_source_ref": ".runtime/arch008-research-inputs/native-proposals-v2/catalog.run.json",
+  "actual_receipt_id": "01a1a731-954d-73b2-8894-30718a935657",
+  "provider_status": "completed",
+  "provider_turn_and_response_observed": true,
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "actual_usage": {
+    "cacheWriteInputTokens": 0,
+    "cachedInputTokens": 0,
+    "inputTokens": 14854,
+    "outputTokens": 567,
+    "reasoningOutputTokens": 81,
+    "totalTokens": 15421
+  },
+  "latency_ms": 18770,
+  "request_hash_independently_matches_actual_recorded_policy_schema_input": true,
+  "passive_only_no_dynamic_server_reroute": true,
+  "compiler_constraints_declared_before_generation": true,
+  "generation_status": "PROPOSED",
+  "generated_hypotheses": 1,
+  "eligible_nontrading_proposals": 1,
+  "validation_failures": 0,
+  "exact_prepared_hypothesis_identity_and_binding_validation_pass": true,
+  "research_binding_summary": {
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "strategy_version": "arch008-research-only-proposal-v1",
+    "scope": {
+      "decision_scope": "prod-ag2612-simulation",
+      "instrument": "SHFE.AG2612"
+    },
+    "horizon": "daily-close"
+  },
+  "hypothesis_compiled_language": {
+    "family": "MOMENTUM_CONTINUATION",
+    "market_condition": "UP_TREND",
+    "parameters": [
+      [
+        "direction",
+        "FOLLOW"
+      ],
+      [
+        "threshold",
+        "0.00010000"
+      ]
+    ],
+    "primary_metric": "signal_accuracy"
+  },
+  "criterion_policy": "mvp-r003-relative-comparisons/v1",
+  "verdict_scope": "REGISTERED_RELATIVE_COMPARISONS_NOT_FREE_TEXT_HYPOTHESIS_TRUTH",
+  "historical_scope": "EXISTING_REPOSITORY_GOVERNED_SHFE_DOMINANT_DAILY_RETROSPECTIVE_ONLY",
+  "current_kline_data_not_substituted": true,
+  "scientific_or_strategy_validation_claimed": false,
+  "tradable": false,
+  "promotion_allowed": false,
+  "experiment_executed": false,
+  "sql_publication_or_activation": false,
+  "v1_two_unsupported_original_outputs_retained": true,
+  "next_gate": "Independent frozenexactfive-toolresearchrun review; existingQ2dailygrant only, nointraday/substitution/currenttradequalification",
+  "reviewer_provider_calls_or_mutations": false
+}

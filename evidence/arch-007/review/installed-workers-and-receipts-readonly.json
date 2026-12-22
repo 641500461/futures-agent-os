@@ -1,0 +1,299 @@
+{
+  "scope": "Read-only installed independent worker and exact receipt verification",
+  "workers": {
+    "learning": {
+      "pid": 89636,
+      "label": "sg.fao.arch007.learning",
+      "checks": {
+        "pid_running": true,
+        "actual_script_matches_plist": true,
+        "keepalive": true,
+        "throttle_at_least_30": true,
+        "no_placeholders": true,
+        "prod_database": true,
+        "at_least_two_rounds": true,
+        "installed_config": true,
+        "exact_registry_empty": true,
+        "learning_only": true,
+        "no_failed_work": true
+      },
+      "rounds": 42,
+      "first_two": [
+        {
+          "step": 1,
+          "work": null,
+          "boundary": "LEARNING_ONLY_NO_TRADING_AUTHORITY"
+        },
+        {
+          "step": 2,
+          "work": null,
+          "boundary": "LEARNING_ONLY_NO_TRADING_AUTHORITY"
+        }
+      ],
+      "last_two": [
+        {
+          "step": 41,
+          "work": null,
+          "boundary": "LEARNING_ONLY_NO_TRADING_AUTHORITY"
+        },
+        {
+          "step": 42,
+          "work": null,
+          "boundary": "LEARNING_ONLY_NO_TRADING_AUTHORITY"
+        }
+      ],
+      "stderr_bytes": 0,
+      "plist_sha256": "896e9fcbb3d0011f56255cbe1430b357e004b0e5fa1c05b6866a2c9536326d40"
+    },
+    "delivery": {
+      "pid": 89638,
+      "label": "sg.fao.arch007.delivery",
+      "checks": {
+        "pid_running": true,
+        "actual_script_matches_plist": true,
+        "keepalive": true,
+        "throttle_at_least_30": true,
+        "no_placeholders": true,
+        "prod_database": true,
+        "at_least_two_rounds": true,
+        "correct_bot": true,
+        "correct_conversation": true,
+        "correct_scope": true,
+        "exact_version": true,
+        "first25_then_zero": true,
+        "no_inbox_processing": true
+      },
+      "rounds": 41,
+      "first_two": [
+        {
+          "schema": "arch006.channel-worker.v1",
+          "step": 1,
+          "result": {
+            "recorded": 25,
+            "processed": 0,
+            "escalations": 0,
+            "delivery_level": "RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK"
+          }
+        },
+        {
+          "schema": "arch006.channel-worker.v1",
+          "step": 2,
+          "result": {
+            "recorded": 0,
+            "processed": 0,
+            "escalations": 0,
+            "delivery_level": "RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK"
+          }
+        }
+      ],
+      "last_two": [
+        {
+          "schema": "arch006.channel-worker.v1",
+          "step": 40,
+          "result": {
+            "recorded": 0,
+            "processed": 0,
+            "escalations": 0,
+            "delivery_level": "RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK"
+          }
+        },
+        {
+          "schema": "arch006.channel-worker.v1",
+          "step": 41,
+          "result": {
+            "recorded": 0,
+            "processed": 0,
+            "escalations": 0,
+            "delivery_level": "RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK"
+          }
+        }
+      ],
+      "stderr_bytes": 0,
+      "plist_sha256": "54d7b9567b58e04fefe706f25b63e233dc0313e8a2c2817b6ee2c593349609c6"
+    }
+  },
+  "receipts": [
+    {
+      "outbox_id": "1c64fd66-521c-428d-8a46-63b347e46a17",
+      "source_ref": "producer-transition:00000000-0000-7ab7-8a7f-87706400befa:prod-ag2612-simulation:4",
+      "source_kind": "PRODUCER_TRANSITION",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-1",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "5219d17e-807a-47cf-9cdb-7754ab164414",
+      "source_ref": "producer-transition:00000000-0000-7ab7-8a7f-87706400befa:prod-ag2612-simulation:1",
+      "source_kind": "PRODUCER_TRANSITION",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-2",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "70347d5c-022d-453d-9ba9-76a885e70129",
+      "source_ref": "producer-transition:00000000-0000-7ab7-8a7f-87706400befa:prod-ag2612-simulation:2",
+      "source_kind": "PRODUCER_TRANSITION",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-3",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "7b535e9c-de5c-427b-ac1f-64e2cdd7ddab",
+      "source_ref": "producer-transition:00000000-0000-7ab7-8a7f-87706400befa:prod-ag2612-simulation:3",
+      "source_kind": "PRODUCER_TRANSITION",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-4",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "031bd473-733d-4315-ba35-7b6be015fd16",
+      "source_ref": "legacy-work:00000000-0000-793d-8f08-598a6afa520e",
+      "source_kind": "LEGACY_PENDING_REVIEW_REPORT",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-5",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "0696f06d-37c3-4a40-b887-bd40d8903edd",
+      "source_ref": "arch-summary:912b35f5-c500-583f-ad78-79d3b8f568b6",
+      "source_kind": "MAIN_SUMMARY",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-6",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "0a03fd53-974a-45ba-8501-c675fd15c79c",
+      "source_ref": "arch-summary:07aff1ec-13e1-5c86-b44b-7290937964d2",
+      "source_kind": "MAIN_SUMMARY",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-7",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "0d9cecc1-fb39-4dfc-84dd-b3fee94ea9b5",
+      "source_ref": "arch-summary:bb610fb2-8c68-5d22-9ffe-50989d8ddd5d",
+      "source_kind": "MAIN_SUMMARY",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-8",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "104a00e1-1781-4064-a163-7dee97bf2548",
+      "source_ref": "legacy-work:00000000-0000-7111-87c8-2ec883c83b08",
+      "source_kind": "LEGACY_PENDING_REVIEW_REPORT",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-9",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    },
+    {
+      "outbox_id": "2be19f13-d334-466e-8c9b-e1729d45e9a9",
+      "source_ref": "legacy-work:00000000-0000-7927-9b52-21323fc78dd6",
+      "source_kind": "LEGACY_PENDING_REVIEW_REPORT",
+      "attempt": 1,
+      "receipt_ref": "grok-bot-read:arch007-installed-20261030-10",
+      "checks": {
+        "exact_attempt_worker_hash_ref": true,
+        "payloadhash_matches": true,
+        "delivered_sent": true,
+        "correct_bot_binding": true,
+        "correct_conversation": true,
+        "no_provider_or_human_read": true
+      }
+    }
+  ],
+  "receipt_count": 10,
+  "duplicate_delivery_keys": 0,
+  "main_service_pid76971_still_running": true,
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "producer": {
+    "generation": 4,
+    "state": "SHADOW",
+    "producer_id": "internal-main"
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225"
+  },
+  "preserved_pending_work": 10,
+  "highest_confirmed_delivery": "SENT_BOT_READ_CONFIRMATION_ONLY; no provider ACK/user read inferred",
+  "ui_confirmation": "root actual AX artifact still pending at this review; SQL receipts verified here",
+  "economics_match_baseline": true,
+  "business_counts": {
+    "lot": 0,
+    "fill": 2,
+    "ledger": 3
+  },
+  "all_10_legacy_work_original_fields_match": true,
+  "legacy_work_mismatches": [],
+  "verdict": "ACCEPT_INSTALLED_INDEPENDENT_WORKERS_AND_SQL_SENT_RECEIPTS_STAGE_ONLY",
+  "task_complete": false,
+  "active_resume_permission": false,
+  "material_label_limitation": "Root identified installed notifications carried default ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH label. Historical10 SENT hashes/receipts remain valid exact delivery facts; they do not establish correct installed scope labeling. Source normalization/corrective notification pending independent review. No historical payload/hash rewriting allowed."
+}

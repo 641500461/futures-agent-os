@@ -1,0 +1,40 @@
+{
+  "classification": "SOURCE_TIMESTAMP_LEAD_IDENTIFIED_IN_PARALLEL_READ_ONLY_SUBSCRIPTION",
+  "original_night_first_ten_minutes_with_two_sided_quotes": 1181,
+  "original_2139_provider_two_sided_quotes": 107,
+  "direct_duration_seconds": 75,
+  "direct_first_read_updates": 106,
+  "direct_early_timestamp_refusals": 105,
+  "lead_seconds": {
+    "min": 0.039659,
+    "median": 0.051497,
+    "max": 0.05707
+  },
+  "concurrent_installed_output_checks": 38,
+  "concurrent_installed_distinct_qualified_snapshots": 8,
+  "actual_same_quote_reread": {
+    "classification": "READ_ONLY_SOURCE_RETRY_TECHNICAL_PROBE",
+    "observed_from": "2026-12-02T21:50:37.147071+08:00",
+    "observed_until": "2026-12-02T21:51:22.150094+08:00",
+    "counts": {
+      "first_read_accepted": 1,
+      "small_future_at_first_read": 69,
+      "admitted_after_rechecking_same_quote": 69
+    },
+    "source_already_visible_at_admission": true,
+    "total_unchanged_normalization_passes": 70,
+    "aged_no_more_than_5s": 70,
+    "maximum_admitted_age_seconds": 0.071123,
+    "min_initial_small_lead_seconds": 0.040235,
+    "max_initial_small_lead_seconds": 0.054431,
+    "triple_windows_with_each_source_gap_max_5s": 68,
+    "limitations": "Separate Tq subscription; unchanged read-time normalization only, not production Q4 or a simulator input.",
+    "production_operations": 0,
+    "model_calls": 0,
+    "raw_quotes_saved": false
+  },
+  "counterpart_scope": "DCE.I2701",
+  "production_operations": 0,
+  "model_calls": 0,
+  "limitation": "These are separate provider subscriptions. The installed original raw-arrival run was not archived; the shown mechanism is observed directly but its historical frequency in the installed connection is unknown."
+}

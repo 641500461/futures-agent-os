@@ -1,0 +1,719 @@
+{
+  "task": "ARCH-007",
+  "scope": "Historical g9 unpaused stage before24h activation continuity fix; cannot replace subsequent changed-source deployment proof",
+  "production_writes": false,
+  "new_provider_calls": false,
+  "task_complete": false,
+  "activation_continuity_gap_still_blocking": true,
+  "runs": [
+    {
+      "workflow": {
+        "run_id": "002309a6-4278-5d4d-b234-ccd082d60012",
+        "trigger_origin": "ACCOUNT",
+        "run_status": "DEFERRED",
+        "created_at": "2026-11-02 22:45:47.557074+08:00"
+      },
+      "producer_pin": {
+        "producer_claim": {
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "producer_id": "internal-main",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE"
+      },
+      "snapshot_risk_facts": {
+        "as_of": "2026-11-02T14:45:48.112090+00:00",
+        "owner": "deterministic_domain",
+        "limits": {
+          "max_margin": "1000000",
+          "kill_switch": false,
+          "max_quantity": "1",
+          "account_config": {
+            "version": 1,
+            "initial_cash": "1000000",
+            "maximum_daily_loss_ratio": "0.01",
+            "maximum_lots_per_contract": "1",
+            "maximum_single_loss_ratio": "0.001",
+            "maximum_distinct_contracts": 2
+          },
+          "max_single_loss": "1000",
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "authority_ceiling": "1000",
+          "max_daily_drawdown": "10000",
+          "single_request_cap": "999.87261775",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "control": {
+          "paused": false,
+          "request_id": "arch007-internal-resume-20261102-v1",
+          "updated_at": "2026-11-02 22:45:43.065115+08:00",
+          "stop_fence_present": false
+        },
+        "producer": {
+          "state": "ACTIVE",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "updated_at": "2026-11-02 22:43:20.807468+08:00",
+          "producer_id": "internal-main",
+          "evidence_ref": "evidence:arch007-20261102-role-refresh",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "authority": {
+          "ceiling": "1000",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "updated_at": "2026-10-30 12:28:40.948233+08:00",
+          "state_version": 1,
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "source_ref": "owner:risk:77b564bf8b62da63c31674168d5af1bbd6b0be27b69617e707205c78a2c08938",
+        "risk_status": "APPROVE",
+        "available_at": "2026-11-02T14:45:48.112090+00:00",
+        "reservations": [],
+        "reserved_risk": "0",
+        "available_risk": "999.87261775",
+        "decision_scope": "prod-ag2612-simulation",
+        "schema_version": "owner-research-snapshot-v1",
+        "execution_checks": "NOT_EVALUATED; mandate/mode/health/current market/rules/reviews/sizing/finalgate are re-read by canonical owner",
+        "execution_authority": false,
+        "risk_status_semantics": "RESEARCH_CAPACITY_FACTS_COMPUTABLE_NOT_TRADE_APPROVAL",
+        "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+        "reservation_state_refs": [],
+        "last_admission_evaluation": {
+          "semantics": "Historical admission state only. Research may propose a complete intent without inferring current execution permission from this stored row. Canonical owner must reevaluate current inputs and may reject.",
+          "record_type": "LAST_ADMISSION_EVALUATION",
+          "evaluation_mode": "JIT_ON_COMPLETE_INTENT",
+          "stored_health_permit": {
+            "permits": false,
+            "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+            "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+            "state_version": 1,
+            "valid_until_at": "2026-12-01 00:00:00+08:00",
+            "environment_policy_ref": "environment://simulation-only"
+          },
+          "current_intent_health": "NOT_EVALUATED"
+        },
+        "position_stop_risk_at_basis": "0",
+        "pending_open_approved_risk_cap": "0"
+      },
+      "execution_authority": false,
+      "actual_provider_traces": {
+        "main_select": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cb9-685b-7c40-ac55-a2abf820dcdf",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "research"
+            ],
+            "claims": [
+              {
+                "scope": "SHFE.AG2612 / prod-ag2612-simulation",
+                "value": "Three sampled bid/ask observations do not establish a falsifiable trading edge; no hypothesis or protected StrategyCandidate is supplied.",
+                "subject": "research sufficiency"
+              },
+              {
+                "scope": "prod-ag2612-simulation",
+                "value": "Available research risk capacity is 999.87261775, but this is not trade approval and execution checks remain unevaluated.",
+                "subject": "risk capacity"
+              }
+            ],
+            "summary": "Defer: the supplied quote marks and capacity facts are insufficient to support a trading hypothesis or protected candidate.",
+            "decision": "DEFER",
+            "severity": "LOW",
+            "unknowns": [
+              "Trading hypothesis, strategy version and horizon.",
+              "Trade-bar history, volume, open interest and evidence of an edge.",
+              "Falsifiable invalidation, exit conditions and loss protection."
+            ],
+            "warnings": [
+              "Sampled quotes are not trade bars or OHLCV; older observations exceed the 30-second quote-age limit at snapshot time.",
+              "Available capacity and unpaused controls do not confer execution permission.",
+              "Research inference only; no candidate routing to an owner or live trading is permitted."
+            ],
+            "confidence": "0.75",
+            "evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ]
+          }
+        },
+        "main_synthesize": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cba-451e-70e2-ad41-dd1e5e8b2b09",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "market_regime"
+            ],
+            "claims": [
+              {
+                "scope": "market_regime",
+                "value": "The supplied market_regime assessment is DEFERRED: upward quote repricing followed by partial retreat establishes neither continuation nor reversal. The flagged conflict remains unresolved.",
+                "subject": "SHFE.AG2612"
+              },
+              {
+                "scope": "research_readiness",
+                "value": "Research was skipped because market_regime produced no usable artifact. No complete protected StrategyCandidate or Critic PASS is supplied; the upstream blocker is binding.",
+                "subject": "SHFE.AG2612"
+              },
+              {
+                "scope": "risk_capacity",
+                "value": "The snapshot reports no positions or pending orders and available research risk of 999.87261775. These capacity facts do not establish strategy merit or execution permission.",
+                "subject": "prod-ag2612-simulation"
+              }
+            ],
+            "summary": "Research-only DEFER. Preserve the market_regime blocker and unresolved continuation/reversal alternatives; insufficient evidence supports a protected candidate.",
+            "decision": "DEFER",
+            "severity": "HIGH",
+            "unknowns": [
+              "Trend persistence, volatility regime, trading range and transition likelihood.",
+              "Trade-bar history, volume, open interest and market depth.",
+              "A falsifiable hypothesis and complete protected StrategyCandidate, including invalidation, risk limits and exit conditions.",
+              "Independent research and required specialist reviews, including Critic PASS."
+            ],
+            "warnings": [
+              "The supplied market_regime output has no separate artifact ID; only its supplied snapshot evidence ID is cited. Research was skipped, and missing specialists are not represented as having reviewed.",
+              "Sampled bid/ask quotes are not trade bars, OHLCV, volume or open interest; older observations are not current quotes.",
+              "Simulation calendar assumptions do not independently verify exchange-session status.",
+              "Research capacity, Q4 labeling, registered policy and historical admission records confer no execution authority. Current execution checks were not evaluated.",
+              "Inference only; no live trading or executable TradePlan is authorized."
+            ],
+            "confidence": "0.25",
+            "evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ]
+          }
+        },
+        "market_regime": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cb9-be49-73f1-b699-8f679886f5f7",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "market_regime"
+            ],
+            "claims": [
+              {
+                "scope": "market_regime",
+                "value": "The chronological quote samples show an upward repricing followed by a partial retreat. This is insufficient to distinguish sustained trend, range-bound movement, or a transient quote adjustment.",
+                "subject": "SHFE.AG2612"
+              },
+              {
+                "scope": "transition_risk",
+                "value": "Continuation and reversal remain unresolved alternatives; these sparse bid/ask observations cannot establish persistence or a regime transition.",
+                "subject": "SHFE.AG2612"
+              }
+            ],
+            "summary": "Defer regime confirmation: sparse quote samples show mixed directional movement without sufficient context to validate a market state.",
+            "decision": "DEFER",
+            "severity": "LOW",
+            "unknowns": [
+              "Trend persistence, trading range, volatility regime, and transition likelihood.",
+              "Trade-bar history, volume, open interest, and market depth.",
+              "Independent upstream research or a complete protected StrategyCandidate."
+            ],
+            "warnings": [
+              "Sampled bid/ask quotes are not trade bars or OHLCV; older samples must not be treated as current quotes.",
+              "Simulation calendar assumptions do not independently verify exchange-session status.",
+              "Research capacity and historical admission facts do not confer execution permission.",
+              "Assessment is inference only; no trade direction or live execution is authorized."
+            ],
+            "confidence": "0.25",
+            "evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-71d6-989f-305dabe179b8"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "workflow": {
+        "run_id": "a445f809-82b9-5c52-9098-4bd526552b30",
+        "trigger_origin": "MARKET",
+        "run_status": "DEFERRED",
+        "created_at": "2026-11-02 22:50:12.647959+08:00"
+      },
+      "producer_pin": {
+        "producer_claim": {
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "producer_id": "internal-main",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE"
+      },
+      "snapshot_risk_facts": {
+        "as_of": "2026-11-02T14:50:12.811539+00:00",
+        "owner": "deterministic_domain",
+        "limits": {
+          "max_margin": "1000000",
+          "kill_switch": false,
+          "max_quantity": "1",
+          "account_config": {
+            "version": 1,
+            "initial_cash": "1000000",
+            "maximum_daily_loss_ratio": "0.01",
+            "maximum_lots_per_contract": "1",
+            "maximum_single_loss_ratio": "0.001",
+            "maximum_distinct_contracts": 2
+          },
+          "max_single_loss": "1000",
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "authority_ceiling": "1000",
+          "max_daily_drawdown": "10000",
+          "single_request_cap": "999.87261775",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "control": {
+          "paused": false,
+          "request_id": "arch007-internal-resume-20261102-v1",
+          "updated_at": "2026-11-02 22:45:43.065115+08:00",
+          "stop_fence_present": false
+        },
+        "producer": {
+          "state": "ACTIVE",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "updated_at": "2026-11-02 22:43:20.807468+08:00",
+          "producer_id": "internal-main",
+          "evidence_ref": "evidence:arch007-20261102-role-refresh",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "authority": {
+          "ceiling": "1000",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "updated_at": "2026-10-30 12:28:40.948233+08:00",
+          "state_version": 1,
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "source_ref": "owner:risk:525ddc5fefbd31183390bb6372e38863f083b1904f4390d60610b770e981a4ca",
+        "risk_status": "APPROVE",
+        "available_at": "2026-11-02T14:50:12.811539+00:00",
+        "reservations": [],
+        "reserved_risk": "0",
+        "available_risk": "999.87261775",
+        "decision_scope": "prod-ag2612-simulation",
+        "schema_version": "owner-research-snapshot-v1",
+        "execution_checks": "NOT_EVALUATED; mandate/mode/health/current market/rules/reviews/sizing/finalgate are re-read by canonical owner",
+        "execution_authority": false,
+        "risk_status_semantics": "RESEARCH_CAPACITY_FACTS_COMPUTABLE_NOT_TRADE_APPROVAL",
+        "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+        "reservation_state_refs": [],
+        "last_admission_evaluation": {
+          "semantics": "Historical admission state only. Research may propose a complete intent without inferring current execution permission from this stored row. Canonical owner must reevaluate current inputs and may reject.",
+          "record_type": "LAST_ADMISSION_EVALUATION",
+          "evaluation_mode": "JIT_ON_COMPLETE_INTENT",
+          "stored_health_permit": {
+            "permits": false,
+            "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+            "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+            "state_version": 1,
+            "valid_until_at": "2026-12-01 00:00:00+08:00",
+            "environment_policy_ref": "environment://simulation-only"
+          },
+          "current_intent_health": "NOT_EVALUATED"
+        },
+        "position_stop_risk_at_basis": "0",
+        "pending_open_approved_risk_cap": "0"
+      },
+      "execution_authority": false,
+      "actual_provider_traces": {
+        "main_select": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cbd-7187-7d63-a6ef-72c3b274c92f",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "research"
+            ],
+            "claims": [
+              {
+                "scope": "SHFE.AG2612 / prod-ag2612-simulation",
+                "value": "Three sampled bid/ask observations do not establish a falsifiable trading edge; no hypothesis or protected StrategyCandidate is supplied.",
+                "subject": "research sufficiency"
+              },
+              {
+                "scope": "prod-ag2612-simulation",
+                "value": "Available research risk capacity is 999.87261775, but this is not trade approval or execution permission.",
+                "subject": "risk capacity"
+              }
+            ],
+            "summary": "Defer: supplied quotes and capacity facts are insufficient to support a potential trade. No candidate is forwarded to an owner.",
+            "decision": "DEFER",
+            "severity": "LOW",
+            "unknowns": [
+              "Validated hypothesis, strategy version and research horizon.",
+              "Trade-bar history, volume, open interest and evidence of an edge.",
+              "Falsifiable invalidation, protected exit, stop condition and quantified maximum loss."
+            ],
+            "warnings": [
+              "Sampled bid/ask quotes are not OHLCV or trade bars.",
+              "Flat positions and available capacity do not establish a trading opportunity.",
+              "Execution authority is false; historical admission state does not establish current permission.",
+              "Simulation calendar is an assumption. Conclusions are research inferences, not business authority; no live trading."
+            ],
+            "confidence": "0.75",
+            "evidence_refs": [
+              "artifact_00000000-0000-7c36-b3fc-8a6d3c39e7f3"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": []
+          }
+        },
+        "main_synthesize": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cbe-5c70-7050-9681-a4143cbe31f7",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [],
+            "claims": [
+              {
+                "scope": "expert_fan_in",
+                "value": "Market-regime execution failed on a timeout; research was skipped because its dependency produced no usable artifact. No expert artifacts or conflicts were supplied, so specialist support cannot be im",
+                "subject": "specialist coverage"
+              }
+            ],
+            "summary": "Research-only DEFER: failed specialist fan-in blocks a candidate. No complete falsifiable protected strategy or hypothesis was supplied.",
+            "decision": "DEFER",
+            "severity": "HIGH",
+            "unknowns": [
+              "Usable market-regime and research assessments.",
+              "A defined hypothesis, strategy version, horizon, thesis, invalidation, exit intent, stop condition and maximum loss.",
+              "Current execution eligibility, which was not evaluated."
+            ],
+            "warnings": [
+              "No expert artifact IDs exist to cite; missing specialists are not replaced by this synthesis.",
+              "Sampled bid/ask quotes are not trade bars, OHLCV, volume or open interest and cannot establish a validated strategy edge.",
+              "Available research risk capacity and the registered deterministic policy confer no execution authority.",
+              "The historical health denial is not a current eligibility assessment; canonical-owner reevaluation remains required.",
+              "Research inference only; no live trading or executable TradePlan."
+            ],
+            "confidence": "1",
+            "evidence_refs": [
+              "artifact_00000000-0000-7c36-b3fc-8a6d3c39e7f3"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-7c36-b3fc-8a6d3c39e7f3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "workflow": {
+        "run_id": "52171cee-45f3-5740-bf64-f7c4a6786187",
+        "trigger_origin": "SCHEDULE",
+        "run_status": "DEFERRED",
+        "created_at": "2026-11-02 22:52:22.979108+08:00"
+      },
+      "producer_pin": {
+        "producer_claim": {
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "producer_id": "internal-main",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE"
+      },
+      "snapshot_risk_facts": {
+        "as_of": "2026-11-02T14:52:23.043546+00:00",
+        "owner": "deterministic_domain",
+        "limits": {
+          "max_margin": "1000000",
+          "kill_switch": false,
+          "max_quantity": "1",
+          "account_config": {
+            "version": 1,
+            "initial_cash": "1000000",
+            "maximum_daily_loss_ratio": "0.01",
+            "maximum_lots_per_contract": "1",
+            "maximum_single_loss_ratio": "0.001",
+            "maximum_distinct_contracts": 2
+          },
+          "max_single_loss": "1000",
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "authority_ceiling": "1000",
+          "max_daily_drawdown": "10000",
+          "single_request_cap": "999.87261775",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "control": {
+          "paused": false,
+          "request_id": "arch007-internal-resume-20261102-v1",
+          "updated_at": "2026-11-02 22:45:43.065115+08:00",
+          "stop_fence_present": false
+        },
+        "producer": {
+          "state": "ACTIVE",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 9,
+          "updated_at": "2026-11-02 22:43:20.807468+08:00",
+          "producer_id": "internal-main",
+          "evidence_ref": "evidence:arch007-20261102-role-refresh",
+          "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+          "decision_scope": "prod-ag2612-simulation"
+        },
+        "authority": {
+          "ceiling": "1000",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "updated_at": "2026-10-30 12:28:40.948233+08:00",
+          "state_version": 1,
+          "constitution_ref": "grok-persistent-simulation-v1",
+          "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+          "constitution_version": 1
+        },
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "source_ref": "owner:risk:947b3f2f478206a344c716f6be90df148f5f9f8bf0936475ca64d71465d80ce5",
+        "risk_status": "APPROVE",
+        "available_at": "2026-11-02T14:52:23.043546+00:00",
+        "reservations": [],
+        "reserved_risk": "0",
+        "available_risk": "999.87261775",
+        "decision_scope": "prod-ag2612-simulation",
+        "schema_version": "owner-research-snapshot-v1",
+        "execution_checks": "NOT_EVALUATED; mandate/mode/health/current market/rules/reviews/sizing/finalgate are re-read by canonical owner",
+        "execution_authority": false,
+        "risk_status_semantics": "RESEARCH_CAPACITY_FACTS_COMPUTABLE_NOT_TRADE_APPROVAL",
+        "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+        "reservation_state_refs": [],
+        "last_admission_evaluation": {
+          "semantics": "Historical admission state only. Research may propose a complete intent without inferring current execution permission from this stored row. Canonical owner must reevaluate current inputs and may reject.",
+          "record_type": "LAST_ADMISSION_EVALUATION",
+          "evaluation_mode": "JIT_ON_COMPLETE_INTENT",
+          "stored_health_permit": {
+            "permits": false,
+            "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+            "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+            "state_version": 1,
+            "valid_until_at": "2026-12-01 00:00:00+08:00",
+            "environment_policy_ref": "environment://simulation-only"
+          },
+          "current_intent_health": "NOT_EVALUATED"
+        },
+        "position_stop_risk_at_basis": "0",
+        "pending_open_approved_risk_cap": "0"
+      },
+      "execution_authority": false,
+      "actual_provider_traces": {
+        "main_select": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cbf-47a3-7fe1-9d01-43b899089706",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "research"
+            ],
+            "claims": [
+              {
+                "scope": "prod-ag2612-simulation",
+                "value": "Three sampled bid/ask observations do not establish a falsifiable trading hypothesis or a protected StrategyCandidate.",
+                "subject": "research_sufficiency"
+              },
+              {
+                "scope": "prod-ag2612-simulation",
+                "value": "Reported available risk is 999.87261775; this is research capacity, not trade approval.",
+                "subject": "risk_capacity"
+              }
+            ],
+            "summary": "Defer: supplied quotes and capacity facts are insufficient to support a potential trade. No hypothesis or complete protected strategy is supplied.",
+            "decision": "DEFER",
+            "severity": "LOW",
+            "unknowns": [
+              "Trading hypothesis, strategy version and horizon.",
+              "Validated signal evidence beyond sampled quotes.",
+              "Thesis, invalidation, target risk, exit intent, stop condition and maximum loss.",
+              "Current execution eligibility, which has not been evaluated."
+            ],
+            "warnings": [
+              "Sampled bid/ask quotes are not trade bars, OHLCV, volume or open interest.",
+              "Fresh quotes, an empty portfolio and available risk do not establish an edge.",
+              "Simulation calendar assumptions are not verified exchange-calendar facts.",
+              "Research inference only; execution authority is false. No candidate may reach an owner in this release; no live trading."
+            ],
+            "confidence": "0.75",
+            "evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ]
+          }
+        },
+        "main_synthesize": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cbf-b9e2-7f41-8add-89e5e386e6fe",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "market_regime",
+              "research"
+            ],
+            "claims": [
+              {
+                "scope": "market_regime",
+                "value": "The supplied market_regime output is DEFERRED: three sampled bid/ask observations cannot establish trend, range, volatility, or directional persistence.",
+                "subject": "SHFE.AG2612"
+              },
+              {
+                "scope": "research",
+                "value": "Research was skipped because its dependency produced no usable artifact. No protected StrategyCandidate or critic PASS is supplied; the upstream deferral blocks candidate status.",
+                "subject": "Specialist coverage"
+              },
+              {
+                "scope": "research",
+                "value": "The snapshot reports no positions or pending orders and available research risk of 999.87261775. These facts do not establish strategy validity or execution permission.",
+                "subject": "Capacity versus permission"
+              }
+            ],
+            "summary": "Research-only DEFER. Honor the market-regime blocker and skipped research dependency; insufficient evidence supports a falsifiable protected candidate. No conflicts were reported. The specialist output has no separate artifact ID; its supplied input artifact is cited.",
+            "decision": "DEFER",
+            "severity": "HIGH",
+            "unknowns": [
+              "Trade-price history, OHLCV, volume, open interest, market depth, and regime persistence are unavailable.",
+              "No selected hypothesis, complete protected StrategyCandidate, or downstream specialist approvals are supplied.",
+              "Current execution admission checks are not evaluated."
+            ],
+            "warnings": [
+              "Sampled bid/ask quotes are not trade bars or evidence of traded volume or liquidity resilience.",
+              "Q4_EXECUTION quality, research risk capacity, and registered deterministic policy do not grant execution authority.",
+              "Consolidation and directional repricing remain plausible competing interpretations.",
+              "Missing specialists are not presumed supportive. Conclusions are point-in-time inference only; no live trading or executable plan is authorized."
+            ],
+            "confidence": "0.25",
+            "evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ],
+            "research_binding": null,
+            "learning_consumption": [],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ]
+          }
+        },
+        "market_regime": {
+          "status": "COMPLETED",
+          "provider_status": "completed",
+          "stored_exact_qualified_identity": true,
+          "input_digest_valid": true,
+          "same_riskfacts": true,
+          "frozen_receipt_replay": "COMPLETED",
+          "response_id": "01a19cbf-8271-7510-9c7f-d9a7facde3fa",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "output": {
+            "roles": [
+              "market_regime"
+            ],
+            "claims": [
+              {
+                "scope": "market_regime",
+                "value": "Regime is indeterminate: the supplied bid/ask observations do not establish a trend, range, or volatility regime.",
+                "subject": "SHFE.AG2612"
+              },
+              {
+                "scope": "market_regime",
+                "value": "Temporary consolidation and directional repricing remain plausible alternatives. The sampled quote reversals do not distinguish them; transition direction and persistence are unknown.",
+                "subject": "Alternatives and transition risk"
+              }
+            ],
+            "summary": "Defer regime confirmation: three sampled bid/ask observations provide insufficient evidence for a falsifiable regime assessment.",
+            "decision": "DEFER",
+            "severity": "LOW",
+            "unknowns": [
+              "Trade-price history, OHLCV, volume and open interest are unavailable.",
+              "Directional persistence, volatility regime, market depth and transition catalysts are unknown.",
+              "No selected research binding or upstream regime evidence is supplied."
+            ],
+            "warnings": [
+              "Sampled bid/ask quotes are not trade bars and cannot establish traded activity or liquidity resilience.",
+              "Q4_EXECUTION quality and available research risk capacity do not constitute execution permission.",
+              "Assessment is point-in-time inference only; no live trading authority is present."
+            ],
+            "confidence": "0.25",
+            "evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ],
+            "counter_evidence_refs": [
+              "artifact_00000000-0000-74df-b6cf-e839cffabb69"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "observed_at": "2026-11-02 22:59:12.556010+08:00"
+}

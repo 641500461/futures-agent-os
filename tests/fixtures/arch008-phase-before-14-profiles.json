@@ -1,0 +1,995 @@
+{
+  "expert": {
+    "execution_advisor": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "profile_id": "arch003-execution_advisor",
+          "revision": 4,
+          "role": "execution_advisor",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch-003.expert-shadow.v1.execution_advisor",
+        "prompt_sha256": "cae2c25ca6f9013c591d85404903448d3d5ccf6cb9387bd92f61dfbd1dce4deb",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "4c9f34ba52dcaba08ba209b35d1706d0ca7996e81ca841c7c56d0900ca0a6411"
+    },
+    "main_select": {
+      "profile": {
+        "config": {
+          "role": "main_select",
+          "profile_id": "arch003-main_select",
+          "revision": 6,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 120,
+          "max_tokens": 32000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-005.learning-consumer.v1.main_select",
+        "prompt_sha256": "b2b37c6c7ef2e3035a7c9b4634d02874b18635b8e5df9f265e18c3e5d131c619",
+        "schema_binding": "arch-005.learning-consumer.v1",
+        "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+        "provider_environment": {
+          "policy": {
+            "version": "codex-empty-tool-environment/1",
+            "config_overrides": {
+              "features.shell_tool": false,
+              "features.apps": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.skill_search": false,
+              "features.browser_use": false,
+              "features.in_app_browser": false,
+              "features.computer_use": false,
+              "features.image_generation": false,
+              "features.code_mode_host": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.view_image": false,
+              "skills.include_instructions": false,
+              "skills.bundled.enabled": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled",
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false
+            },
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "effective_config_check": "BEFORE_THREAD_START",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "model_budget_policy": {
+          "version": "arch-single-call-token-budget/2",
+          "max_total_tokens": 32000,
+          "warning_total_tokens": 28000,
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "native_max_output_tokens": 4000,
+          "specialist_calls": 7,
+          "main_calls": 2,
+          "specialist_aggregate_token_cap": 224000,
+          "graph_aggregate_token_cap": 288000,
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+      },
+      "profile_sha256": "81f4c82d2ba1387fac944389f27e7fd4bfde61614c1281c7d67c8ffdf682d817"
+    },
+    "main_synthesize": {
+      "profile": {
+        "config": {
+          "role": "main_synthesize",
+          "profile_id": "arch003-main_synthesize",
+          "revision": 6,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 120,
+          "max_tokens": 32000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+        "prompt_sha256": "2eeec2d61604cce17059ca1f28773805e4883dd9e00cd4ee55d6a2b5f837f353",
+        "schema_binding": "arch-005.learning-consumer.v1",
+        "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+        "provider_environment": {
+          "policy": {
+            "version": "codex-empty-tool-environment/1",
+            "config_overrides": {
+              "features.shell_tool": false,
+              "features.apps": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.skill_search": false,
+              "features.browser_use": false,
+              "features.in_app_browser": false,
+              "features.computer_use": false,
+              "features.image_generation": false,
+              "features.code_mode_host": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.view_image": false,
+              "skills.include_instructions": false,
+              "skills.bundled.enabled": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled",
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false
+            },
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "effective_config_check": "BEFORE_THREAD_START",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "model_budget_policy": {
+          "version": "arch-single-call-token-budget/2",
+          "max_total_tokens": 32000,
+          "warning_total_tokens": 28000,
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "native_max_output_tokens": 4000,
+          "specialist_calls": 7,
+          "main_calls": 2,
+          "specialist_aggregate_token_cap": 224000,
+          "graph_aggregate_token_cap": 288000,
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+      },
+      "profile_sha256": "38857ea7072eaf01f82c88dca4da6cc8b5280b33d320eaa67cdb39447c93bf9e"
+    },
+    "market_regime": {
+      "profile": {
+        "config": {
+          "role": "market_regime",
+          "profile_id": "arch003-market_regime",
+          "revision": 6,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60,
+          "max_tokens": 32000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-003.expert-shadow.v1.market_regime",
+        "prompt_sha256": "cf383cdf268beb04a977503d52e7355e25bbebd14979d0bbae403d23df5a7166",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+        "provider_environment": {
+          "policy": {
+            "version": "codex-empty-tool-environment/1",
+            "config_overrides": {
+              "features.shell_tool": false,
+              "features.apps": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.skill_search": false,
+              "features.browser_use": false,
+              "features.in_app_browser": false,
+              "features.computer_use": false,
+              "features.image_generation": false,
+              "features.code_mode_host": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.view_image": false,
+              "skills.include_instructions": false,
+              "skills.bundled.enabled": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled",
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false
+            },
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "effective_config_check": "BEFORE_THREAD_START",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "model_budget_policy": {
+          "version": "arch-single-call-token-budget/2",
+          "max_total_tokens": 32000,
+          "warning_total_tokens": 28000,
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "native_max_output_tokens": 4000,
+          "specialist_calls": 7,
+          "main_calls": 2,
+          "specialist_aggregate_token_cap": 224000,
+          "graph_aggregate_token_cap": 288000,
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+      },
+      "profile_sha256": "101e71c81c36195bd3f30b449e6487a66eb8a2566d53094da1c4a970ceb7e032"
+    },
+    "portfolio": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "profile_id": "arch003-portfolio",
+          "revision": 4,
+          "role": "portfolio",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch-003.expert-shadow.v1.portfolio",
+        "prompt_sha256": "b4bd4475c803323763e12d214dd00eff9b2b89b0954e05d73a6d93ab19dcca56",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "7581d8972c2b81a454e286b647d6e85d4ffe2eee36d0ed99fee41cfa11ff149b"
+    },
+    "pre_trade_critic": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "profile_id": "arch003-pre_trade_critic",
+          "revision": 4,
+          "role": "pre_trade_critic",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch-003.expert-shadow.v1.pre_trade_critic",
+        "prompt_sha256": "9036c1c2f3824a8e48df28846787f31ef40ce357aca0d6928379ee23efd4b989",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "1518100facf29fc9053209fdd37d4a4c22e54c31f69139df5a87d4c62622bd7d",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "66027b0df93421e8eda8cd6b34fa8fe3fd3398bd1dbbf9a3093f2c0e791d1c24"
+    },
+    "research": {
+      "profile": {
+        "config": {
+          "role": "research",
+          "profile_id": "arch003-research",
+          "revision": 6,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60,
+          "max_tokens": 32000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-003.expert-shadow.v1.research",
+        "prompt_sha256": "b9aa687dac4b52dd76992811d634caf0eedbfde09a251c0ca93a147b27c2fa20",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+        "provider_environment": {
+          "policy": {
+            "version": "codex-empty-tool-environment/1",
+            "config_overrides": {
+              "features.shell_tool": false,
+              "features.apps": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.skill_search": false,
+              "features.browser_use": false,
+              "features.in_app_browser": false,
+              "features.computer_use": false,
+              "features.image_generation": false,
+              "features.code_mode_host": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.view_image": false,
+              "skills.include_instructions": false,
+              "skills.bundled.enabled": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled",
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false
+            },
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "effective_config_check": "BEFORE_THREAD_START",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "model_budget_policy": {
+          "version": "arch-single-call-token-budget/2",
+          "max_total_tokens": 32000,
+          "warning_total_tokens": 28000,
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "native_max_output_tokens": 4000,
+          "specialist_calls": 7,
+          "main_calls": 2,
+          "specialist_aggregate_token_cap": 224000,
+          "graph_aggregate_token_cap": 288000,
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+      },
+      "profile_sha256": "9da43449471cd9efe276136938408a28088691e70a1502db9a9470c90be19534"
+    },
+    "risk_analyst": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "profile_id": "arch003-risk_analyst",
+          "revision": 4,
+          "role": "risk_analyst",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch-003.expert-shadow.v1.risk_analyst",
+        "prompt_sha256": "e7a48221abdb6226a4cd005f6332699f3e44ef8c5ec66033bd4ca4dc57296e27",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "a6339ca9826cad57d73a99954b617c5f6cf50989b2a7fb9a39bc930f6a5bac86"
+    },
+    "strategy": {
+      "profile": {
+        "config": {
+          "role": "strategy",
+          "profile_id": "arch003-strategy",
+          "revision": 6,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60,
+          "max_tokens": 32000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-005.learning-consumer.v1.strategy",
+        "prompt_sha256": "2d7c93aaa00eaedc90ad2f6e473d9744696ec11bf901c89244739219aec261f0",
+        "schema_binding": "arch-005.learning-consumer.v1",
+        "schema_sha256": "af0bb97fb2b1a2078607432c1eea5c0d6a308c1f7dde47b1fd50bd21ae9a8321",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+        "provider_environment": {
+          "policy": {
+            "version": "codex-empty-tool-environment/1",
+            "config_overrides": {
+              "features.shell_tool": false,
+              "features.apps": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.skill_search": false,
+              "features.browser_use": false,
+              "features.in_app_browser": false,
+              "features.computer_use": false,
+              "features.image_generation": false,
+              "features.code_mode_host": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.view_image": false,
+              "skills.include_instructions": false,
+              "skills.bundled.enabled": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled",
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false
+            },
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "effective_config_check": "BEFORE_THREAD_START",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "model_budget_policy": {
+          "version": "arch-single-call-token-budget/2",
+          "max_total_tokens": 32000,
+          "warning_total_tokens": 28000,
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "native_max_output_tokens": 4000,
+          "specialist_calls": 7,
+          "main_calls": 2,
+          "specialist_aggregate_token_cap": 224000,
+          "graph_aggregate_token_cap": 288000,
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+      },
+      "profile_sha256": "22e616f73d637d18897092f8715cd840513f507739be3b6c4ec36ec04c75ec0b"
+    }
+  },
+  "full_phase": {
+    "main_plan": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "revision": 4,
+          "role": "main_plan",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch007-full-phase/1.main_plan",
+        "prompt_sha256": "a9654ae92ef68b84be9850cd047817df6ad0ee1f0476885e38e46b860175eaaa",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch007-full-phase/1",
+        "schema_sha256": "14ccec23f942ee02469733aec6518ad4350c81784d47c5450c393f092276a8b2",
+        "toolset_binding": "arch007-full-phase/1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "084762604c17f9aee14ed0b52ed3a3be69732eef7c69eb6f8cf81747c053293c"
+    },
+    "portfolio": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "revision": 4,
+          "role": "portfolio",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch007-full-phase/1.portfolio",
+        "prompt_sha256": "bbd3ce859dc6aa07340e09eaaabb546e4967d94a9c540d98151c1419ce2d90a2",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch007-full-phase/1",
+        "schema_sha256": "14ccec23f942ee02469733aec6518ad4350c81784d47c5450c393f092276a8b2",
+        "toolset_binding": "arch007-full-phase/1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "f7b4fb317c8e96d5cda8e2dc6d8aa7a3fc09dd3125873e371ea065a0fde71765"
+    },
+    "pre_trade_critic": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "revision": 4,
+          "role": "pre_trade_critic",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch007-full-phase/1.pre_trade_critic",
+        "prompt_sha256": "f98081fe5989802a8768c03a3376e08da11e6f78df9d592ec6c77eafd5b91857",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch007-full-phase/1",
+        "schema_sha256": "14ccec23f942ee02469733aec6518ad4350c81784d47c5450c393f092276a8b2",
+        "toolset_binding": "arch007-full-phase/1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "2d929c04305f6c5d086ba506d897c5b61aaf2db85035ebf2ddb7efb62af15332"
+    },
+    "risk": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "revision": 4,
+          "role": "risk",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch007-full-phase/1.risk",
+        "prompt_sha256": "3a54c2f11d8f017df2503053c0d7937bba8482888fc1c0bf86ecdd7aab720d9f",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch007-full-phase/1",
+        "schema_sha256": "14ccec23f942ee02469733aec6518ad4350c81784d47c5450c393f092276a8b2",
+        "toolset_binding": "arch007-full-phase/1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "556769c290c0c60d06c054a7837f5bfeb62073dd4879189d252e1b3212bfc5f3"
+    },
+    "strategy_plan": {
+      "profile": {
+        "config": {
+          "effort": "low",
+          "max_tokens": 32000,
+          "model": "gpt-6.1-sol",
+          "revision": 4,
+          "role": "strategy_plan",
+          "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+          "timeout_seconds": 60
+        },
+        "model_budget_policy": {
+          "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+          "graph_aggregate_token_cap": 288000,
+          "main_calls": 2,
+          "max_total_tokens": 32000,
+          "native_max_output_tokens": 4000,
+          "specialist_aggregate_token_cap": 224000,
+          "specialist_calls": 7,
+          "version": "arch-single-call-token-budget/2",
+          "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+          "warning_total_tokens": 28000
+        },
+        "prompt_binding": "arch007-full-phase/1.strategy_plan",
+        "prompt_sha256": "b62362df447ff1559020ddf6199f686ade1b4237508ed2f506dfe4f559d4532b",
+        "provider": "codex_app_server",
+        "provider_environment": {
+          "policy": {
+            "config_overrides": {
+              "features.apps": false,
+              "features.browser_use": false,
+              "features.code_mode_host": false,
+              "features.computer_use": false,
+              "features.goals": false,
+              "features.hooks": false,
+              "features.image_generation": false,
+              "features.in_app_browser": false,
+              "features.multi_agent": false,
+              "features.plugins": false,
+              "features.shell_tool": false,
+              "features.skill_search": false,
+              "features.sleep_tool": false,
+              "features.tool_suggest": false,
+              "features.view_image": false,
+              "mcp_servers.computer-use.enabled": false,
+              "mcp_servers.node_repl.enabled": false,
+              "mcp_servers.rea.enabled": false,
+              "skills.bundled.enabled": false,
+              "skills.include_instructions": false,
+              "skills.max_context_tokens": 1,
+              "web_search": "disabled"
+            },
+            "effective_config_check": "BEFORE_THREAD_START",
+            "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+            "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+            "version": "codex-empty-tool-environment/1"
+          },
+          "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+        },
+        "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+        "runner_version": "codex-cli 0.166.0-alpha.6",
+        "schema_binding": "arch007-full-phase/1",
+        "schema_sha256": "14ccec23f942ee02469733aec6518ad4350c81784d47c5450c393f092276a8b2",
+        "toolset_binding": "arch007-full-phase/1.empty.codex-empty-tool-environment/1",
+        "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc"
+      },
+      "profile_sha256": "c505926e3ebd448a505eebc88d826a55201eee5dad70338a39f9a880cc0b6817"
+    }
+  }
+}

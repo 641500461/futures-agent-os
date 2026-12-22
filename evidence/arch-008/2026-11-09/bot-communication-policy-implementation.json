@@ -1,0 +1,45 @@
+{
+  "task": "ARCH-008 A10",
+  "kind": "COMMUNICATION_POLICY_DOCUMENTATION_ONLY",
+  "recorded_at": "2026-11-09T06:55:29.994488+00:00",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_build_metadata": "NOT_EXPOSED",
+  "files": {
+    "skills/futures-agent-os-installed-channel/SKILL.md": "0e7969ba6a3f129913497f34394dc5ef50b2a4e24edecede9d794d180359007a",
+    "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md": "b8bd63d6976e62709040d87ec73dab23f9e5bd9bb745e01cfb22c8b481af7549"
+  },
+  "reason": "User clarified Bot is primary conversational communicator, chooses relevant things to explain, and uses ordinary Chinese rather than fixed status fields or technical dumps.",
+  "scope": [
+    "Primary user-facing dialogue, explanation and prioritization; internal Main/domain services retain business authority.",
+    "Important events, failures, meaningful judgment changes and unexplained stalled progress warrant communication within actual authorized running channels.",
+    "No cadence promise without actual configured and verified delivery; prose does not create transport.",
+    "Ordinary Chinese, generally2-4shortsentences, event/impact/next step and only genuine user decisions; no mandatory empty fields.",
+    "Distinguish current uncertainty, missing research inputs and engineering failures; incomplete today D1 before close not automatic data fault."
+  ],
+  "examples_provenance": "Parent actual native Bot observation2026-11-09 14:50:59; overview cutoff14:50:44. Examples are paraphrases, not new queries or sent messages.",
+  "verification": {
+    "local_markdown_links": [
+      {
+        "file": "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md",
+        "target": "SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md",
+        "exists": true
+      },
+      {
+        "file": "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md",
+        "target": "../skills/futures-agent-os-installed-channel/SKILL.md",
+        "exists": true
+      }
+    ],
+    "targeted_prose_consistency": "PASS",
+    "tests": "Not added: low-impact prose policy only; no implementation behavior changed."
+  },
+  "runtime_model_prompts_changed": false,
+  "business_source_or_services_changed": false,
+  "messages_sent": 0,
+  "routines_created_or_modified": 0,
+  "roadmap_handoff_changed_by_this_work": false,
+  "automatic_chat_transport": "NOT_IMPLEMENTED_BY_THIS_CHANGE",
+  "review": "ACCEPT_CONVERSATION_POLICY_PROSE_ONLY",
+  "review_ref": "independent-conversation-policy-review.json"
+}

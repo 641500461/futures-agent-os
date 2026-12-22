@@ -1,0 +1,87 @@
+{
+  "task": "ARCH-008",
+  "subtask": "five technical DEFER mechanisms",
+  "status": "SOURCE_TESTED_CANDIDATE_QUALIFIED_INDEPENDENT_DEPLOYMENT_REVIEW_AND_LIVE_INSTALL_PENDING",
+  "overall_acceptance": "PENDING",
+  "implementation": {
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "identity": "/root/arch008_repair"
+  },
+  "baseline": {
+    "command": ".venv/bin/pytest tests/contract/test_arch_008_runtime_failures.py",
+    "result": "5 failed before implementation",
+    "cases": [
+      "transient version probe timeout",
+      "persistent probe exception classification",
+      "qualification drift before first provider",
+      "midgraph drift primary cause masking",
+      "effective executable identity missing"
+    ]
+  },
+  "validation": [
+    {
+      "command": ".venv/bin/pytest tests/contract/test_arch_008_runtime_failures.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_007_full_phase.py tests/contract/test_arch_007_scoped_activation.py",
+      "result": "69 passed",
+      "new_regressions": 9,
+      "provider_calls": false,
+      "business_writes": false
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/agent_orchestration/runner_identity.py src/futures_agent_os/agent_orchestration/arch_experts.py src/futures_agent_os/agent_orchestration/arch_full_phase.py tests/contract/test_arch_008_runtime_failures.py",
+      "result": "All checks passed"
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/agent_orchestration/runner_identity.py src/futures_agent_os/agent_orchestration/arch_experts.py src/futures_agent_os/agent_orchestration/arch_full_phase.py",
+      "result": "Success: no issues found in 3 source files"
+    },
+    {
+      "performed_by": "coordinator /root",
+      "command": "make check (format/lint/type stages) then make schema test-unit test-property test-contract health",
+      "results": {
+        "format_files": 591,
+        "lint": "PASS",
+        "type_source_files": 222,
+        "schema": 2,
+        "unit": 1,
+        "property": 20,
+        "contract": 1289,
+        "health": "PASS_WITH_LEGACY_DEPENDENCY_STATUS_FALSE"
+      },
+      "logs": [
+        ".runtime/arch008-repair/make-check.log",
+        ".runtime/arch008-repair/remaining-checks.log"
+      ],
+      "global_scan": "Prior existing residual in evidence/arch-007/2026-11-03/final-operational-readback.json remains; targeted four changed source/test files findings empty after public fingerprint allowlist annotation."
+    }
+  ],
+  "fixes": [
+    "Runner identity binds launcher and effective executable SHA/path plus version; old qualifications fail closed until freshly qualified.",
+    "One timeout-only retry of bounded 2-second --version probe, no provider retry or fallback, no relaxed graph/owner deadline.",
+    "Sanitized role/stage/code for qualification resolve failures; initial role failure retained through final binding validation.",
+    "Direct frozen official application copy will isolate installed executable from future source application updates; installation pending review."
+  ],
+  "source_paths": [
+    "src/futures_agent_os/agent_orchestration/runner_identity.py",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py"
+  ],
+  "production_restart": false,
+  "production_activation": false,
+  "qualification_performed": true,
+  "historical_failures_erased": false,
+  "pending": [
+    "Independent candidate deployment review",
+    "Same original simulation authority/cutoff-scoped activation and guarded exclusive generation install",
+    "Post-install actual current role resolution and canonical service/economic checks",
+    "Independent final technical repair review"
+  ],
+  "boundaries": [
+    "No new observation window or trades",
+    "No data or strategy scope expansion",
+    "No Bot messages",
+    "No donor dependencies"
+  ],
+  "independent_source_gate": "evidence/arch-008/2026-11-04/technical-repair/independent-source-gate.json"
+}

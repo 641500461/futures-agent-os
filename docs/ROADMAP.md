@@ -1,9 +1,470 @@
+## ARCH-008 十合约多周期 K 线验证与模型评审（2026-12-22）
+
+IN_PROGRESS。已停止逐笔研究，保留[原阶段六合约对照](../evidence/arch-008/2026-12-22/deterministic-review/first-six.md)。十合约只读原生 1 分钟和交易日 K 线，本机合成 5 分钟、15 分钟和上一完整周 K。方向、价格区间、数量、保护和时限由确定性规则给出，模型只能评审同一提案。历史达标和独立复核是进入评审的前置条件。
+
+2026 年 7 月 1 日至 12 月 21 日共 118 个交易日，65 天训练，53 天分两段检验。黄金训练期达标，十合约均未通过完整筛选。黄金和燃料油样本外主情景净额分别为 80 元和 272.71 元，每边两跳后均为负。玉米和沪铜因训练期出现到期无退出价而中断。仅离线准备了全量暂缓的配置，未更改在用模拟、服务和授权。独立复核、自然成交与复盘验收尚未完成。
+
+[分品种结果](../evidence/arch-008/2026-12-22/bar-review/report.md) · [情景明细](../evidence/arch-008/2026-12-22/bar-review/report.html) · [逐次对照](../evidence/arch-008/2026-12-22/bar-review/overlap.md) · [复算说明](../evidence/arch-008/2026-12-22/bar-review/README.md) · [版本与验证](../evidence/arch-008/2026-12-22/bar-review/verification.json)
+
+## ARCH-008 十合约未成交归因（2026-12-22）
+
+12 月 16 日恢复后至 22 日 11:23，1,288 轮中两份生猪规则候选均在交易前评审暂缓，801 次有效模型策略判断无提案。完整计划、交易意图、模拟订单、成交都为零。主样本重放 77 次生猪规则均一致，核对八合约盘口摘要、成本、价区、方向对照及运行中断。未调整运行参数，ARCH-008 保持 IN_PROGRESS，现场成交和复盘仍待自然事件。[只读归因与复现](../evidence/arch-008/2026-12-22/fill-diagnosis/report.md)
+
+## ARCH-008 模型连接中断与判断分开记录（2026-12-16）
+
+十合约模拟 00:26:21 恢复运行。已补充评审材料、保留必需模型中断的未评估状态，并调整日报分类。107 轮历史故障分别按原回执和首次故障回放，未误认交易判断，4 次冗余综合降至零。独立复核拦下的终态错误优先级与重读问题已修正。连续中断后，四组固定回复对照的 17 组角色输入输出一致。带受限样本回归通过 2,853 项，另有 68 项隔离集成及跨日检查、54 项隔离业务检查通过。现场交易和复盘尚待自然事件，ARCH-008 仍为 IN_PROGRESS。 [评审复核](../evidence/arch-008/2026-12-15/review-evidence/report.md) · [断网复核](../evidence/arch-008/2026-12-15/connection-isolation/report.md) · [维护与验证](../evidence/arch-008/2026-12-15/connection-isolation/outcome.json)
+
+## ARCH-008 修复交易前的候选校验与分钟线读取（2026-12-15）
+
+已在十合约本机模拟中部署。32 份原始提案的保护金额格式错误可复现，新增每手金额格式说明和失败分类。恢复生猪、铁矿石分钟线采集并隔离无关过期批次。最近两天 13 份失败样本重放全部通过格式校验，5 份进入评审，均暂缓。2,487 项回归通过、2 项跳过，隔离 PostgreSQL 通过 27 项。15:46 十个调度器健康，授权和风控不变。开市后自然分钟线、完整计划、模拟成交及复盘验收仍待完成，ARCH-008 保持 IN_PROGRESS。 [归因、测试和复核](../evidence/arch-008/2026-12-15/candidate-recovery/report.md) · [结构化证据](../evidence/arch-008/2026-12-15/candidate-recovery/outcome.json)
+
+## ARCH-008 十合约模拟授权取消到期日（2026-12-14）
+
+持续授权子项已上线。16:00:39 规范恢复至 g31，十合约授权 v3 和模式 v16 无截止日。十个调度器健康，空仓、零挂单。隔离 PostgreSQL 验证单笔凭证按期失效、重复请求仅生效一次、暂停及撤销拦截开仓。2475 项单元、属性和契约回归通过，2 项跳过。闭市执行行情、自然交易及复盘仍待现场验证，ARCH-008 仍为 IN_PROGRESS。 [上线读回](../evidence/arch-008/2026-12-14/standing-simulation/release.json) · [测试证据](../evidence/arch-008/2026-12-14/standing-simulation/implementation.json) · [独立复核](../evidence/arch-008/2026-12-14/standing-simulation/independent-review.json)
+
+飞书 15:10 时零新增可汇总轮次，恢复过程产生的三条自动控制通知均获飞书送达回执。 [现场诊断](../evidence/arch-008/2026-12-14/standing-simulation/diagnosis.json) · [送达读回](../evidence/arch-008/2026-12-14/standing-simulation/release.json)
+
+## ARCH-008 十合约模拟交易已上线（2026-12-09）
+
+按用户要求，十个合约全部进入同一 Main 模拟交易链。新增八个在资料合格的每轮直接由 Strategy 判断多空，通过候选、独立评审及账户执行复核后自动挂模拟单。15:20 规范恢复至生产者代次 29、模式 15、授权版本 2，十个调度均健康。生猪与铁矿石的交割月禁开日期已纠正。十合约隔离模拟开平仓、成交与账本验收通过，实盘路由关闭。原授权截止和本机风险额度继续适用。ARCH-008 保持 IN_PROGRESS，自然候选、交易与复盘验收留待开市后的现场回执。 [上线读回](../evidence/arch-008/2026-12-09/ten-simulation/activation-readback.json) · [隔离模拟验收](../evidence/arch-008/2026-12-09/ten-owner-routing/outcome.json) · [独立复核](../evidence/arch-008/2026-12-09/ten-simulation/independent-release-review.json)
+
+独立观察进程已停用。飞书 15:10 合并简报已取得送达回执，合并简报和关键事件通知的范围现含十合约。 [停用读回](../evidence/arch-008/2026-12-09/ten-simulation/observer-retired.json) · [飞书读回](../evidence/arch-008/2026-12-09/ten-simulation/feishu-ten-scope-readback.json)
+
+## 历史记录 · ARCH-008 分散十品种观察范围（2026-12-09）
+
+按用户要求，十品种观察名单减少金属集中度。保留生猪、铁矿石的既有模拟，以及黄金 AU2702、铜 CU2701、豆粕 M2701、玉米 C2701 的本机观察。新加入燃料油 FU2701、聚丙烯 PP2701、豆油 Y2705、棉花 CF701，替换螺纹钢、白银、铝、锌。14:38 已读回八份有效订阅，工作日 09:00–23:00 本机观察政策沿用。Main 与飞书进程和控制均保持。新增品种仍是本机观察，ARCH-008 保持 IN_PROGRESS。 [实际切换与八份行情读回](../evidence/arch-008/2026-12-09/diversified-universe/activation.json)
+
+## ARCH-008 十品种观察与飞书减频（2026-12-09）
+
+用户将观察范围从两品种扩大至十品种。八个实际合约的本机研究观察已启动并读回新鲜数据。生猪和铁矿石沿用现行模拟权限，新增八品种的完整经济规则、执行行情与账户模拟授权待验。飞书每日 15:10 合并，关键事件即时推送，首次自然日简报送达待核验。ARCH-008 整体保持 IN_PROGRESS。 [十品种范围与运行证据](../evidence/arch-008/2026-12-09/universe-inputs/activation.json) · [飞书上线证据](../evidence/arch-008/2026-12-09/feishu-reduced/activation.json)
+
+## ARCH-008 生猪双向候选模拟策略已启用（2026-12-08）
+
+12:05 午休切换完成。生猪 DCE.LH2701 每个分析快照先算多空，符合条件的方向直接形成待审候选，随后模型评审、完整计划和模拟执行各自裁决。铁矿石沿用现行策略。启动读回确认模式 14、代次 27、双调度正常，控制已恢复。新构造的双向样本通过模型接口及隔离 SQL 检查，源码回归 2398 项通过、2 项跳过。未重跑历史策略回放。自然触发及后续订单、成交和复盘仍待现场验证，ARCH-008 保持 IN_PROGRESS。 [策略规则及验证](../evidence/arch-008/2026-12-08/lh-dual-entry/report.md) · [上线读回](../evidence/arch-008/2026-12-08/lh-dual-entry/activation-readback.json)
+
+## ARCH-008 策略门槛单变量复核（2026-12-08）
+
+最新 68 个资料合格轮次均无候选。Main 未派发 Strategy 的有 53 个，15 个实际派发均正常返回观望。冻结生猪结构规则按盘口实际费用重新检查目标空间，多出 8 条条件观察，唯一新增的延迟后逐笔可计价路径在基本成本下仍亏损。策略现场交易验收仍 IN_PROGRESS。 [策略复核](../evidence/arch-008/2026-12-08/strategy-audit/report.md)
+
+## ARCH-008 上线后的行情、派发和飞书验证（2026-12-07）
+
+15:00 收盘读回覆盖上线后 58 轮，其中 53 轮资料合格、10 次选中并完成 Strategy。零候选、送审、模拟挂单及成交。备选结构规则可计价的四条逐笔路径均亏损。建议停止当前试跑，运行控制仍启用，等待用户决定。按现场交易和复盘验收，ARCH-008 保持 IN_PROGRESS。 [收盘结论](../evidence/arch-008/2026-12-07/post-release/report.md)
+
+上线后截至 09:43 完成 22 个常规轮次，19 个资料合格。Main 选中 Strategy 4 次，均正常派发并观望。铁矿石自然恢复轮首次验证只采得一个样本时不调用模型，飞书具体理由取得送达回执。仍无自然候选及模拟订单，ARCH-008 继续 IN_PROGRESS。 [运行和派发](../evidence/arch-008/2026-12-07/post-release/natural-readback.json) · [飞书回执](../evidence/arch-008/2026-12-07/post-release/feishu-readback.json)
+
+生猪后续 73 轮独立重放固定结构规则，有 39 条条件观察，原流程后真实报价出现的 4 条触发在敏感性复算均亏损，严格口径中无完整收益路径。另经独立实时重读证实约 116–169 毫秒时间差的 101 条报价可通过原校验，200 毫秒候选仅完成隔离测试与独审。12 月 7 日日盘收盘复核为本轮决策时点。 [逐笔报告](../evidence/arch-008/2026-12-07/post-release/report.md) · [独立复算](../evidence/arch-008/2026-12-07/structural-holdout/independent-review.json)
+
+## ARCH-008 行情与恢复调度合并修复上线（2026-12-04）
+
+15:02:42 现场完成规范恢复。四文件源码已核对，Main 进程 28849 双品种调度健康，五项模拟经济指纹一致。74 项安装后契约和 14 个旧资格回放通过。报价短等待重读、恢复事件资料阻断已启用。15:04 飞书单模块重载完成，安装版离线重放显示原快照的具体资料缺口。收盘前 115 轮零可推进候选、送审或模拟挂单。ARCH-008 保持 IN_PROGRESS，待上线后的自然验证。 [切换](../evidence/arch-008/2026-12-04/combined-source/main-release.json) · [飞书](../evidence/arch-008/2026-12-04/combined-source/feishu-release.json) · [日盘复算](../evidence/arch-008/2026-12-04/combined-source/day-close-readback.json)
+
+## ARCH-008 双品种开盘实际复核（2026-12-03）
+
+生猪和铁矿石 09:00 调度均入队。两轮因合格盘口分钟不连续止于初筛，天勤逐笔确认缺失分钟有双边报价。09:10 两轮资料合格，生猪实际完成 Strategy 和汇总并观望，铁矿石初筛观望。四轮零候选、送审与模拟订单。两品种当日日盘来源引用均已匹配，正式休市切换仍待实际收盘、控制及健康核验。ARCH-008 保持 IN_PROGRESS。 [开盘读回](../evidence/arch-008/2026-12-03/market-opening/readback.json) · [逐笔连续性](../evidence/arch-008/2026-12-03/market-opening/source-continuity.json) · [日盘来源核验](../evidence/arch-008/2026-12-03/market-opening/dated-source-match-preview.json)
+
+## ARCH-008 Main 角色调度修复与自然候选待验（2026-12-02）
+
+合并修复的休市切换隔离演练已独审通过，核验四个 Main 文件、账户与模拟经济指纹、启动健康检查及回滚。独审发现同一交易日可包含前一晚，已补验真实记录自然日与日盘时段。12 月 3 日正式日盘双来源、现行模拟账户和进程健康仍需读回后才能切换。飞书独立候选离线显示恢复轮具体缺口并通过独审。ARCH-008 保持 IN_PROGRESS，仍需现场验证自然候选进入送审和模拟挂单。 [隔离复核与夜盘记录](../evidence/arch-008/2026-12-02/live-main-audit/combined-release-preparation.json)
+
+夜盘行情源头核对发现，铁矿石历史逐笔 21:39 共 107 条双边报价，本机当时没有该分钟的合格样本。独立实时订阅首次读取 106 条中，105 条因时间戳超前约 40–57 毫秒拒绝；另一短时实测在达到来源时间后原样重读 69 条，均通过原归一化。受控重读方案在隔离验证，未改现场。 [时间戳现场证据](../evidence/arch-008/2026-12-02/live-main-audit/iron-quote-timestamp-diagnosis.json)
+
+不超过 100 毫秒短重读候选通过独审。冻结代码在独立真实 SDK 侧路 30 秒读入 40 条，38 个三报价窗口符合来源间隔，保留原新鲜度等门槛。与恢复事件资料阻断合并回归 2408 项通过、2 项既有跳过，14 个原模型资格重放一致。候选未部署。夜盘 22:00 的真实 Strategy 正常完成不交易，22:10 的 Main 初筛等待模型回执超时；尚无正式模拟候选或订单。ARCH-008 继续 IN_PROGRESS。 [合并候选证据](../evidence/arch-008/2026-12-02/live-main-audit/capture-cadence.json)
+
+夜盘读回确认 21:10 恢复事件和常规时点同批次入队，恢复事件在只有一个合格分钟样本时调用 Main，先占用 63.623 秒。常规轮取快照时最近合格报价已超过 30 秒，当前记录为空。21:20 常规轮六个样本通过，真实 Main 完成观望，分段计时可读，仍零候选和模拟订单。已在隔离环境着手验证恢复事件资料阻断的处理。 [夜盘同批次证据](../evidence/arch-008/2026-12-02/live-main-audit/night-recovery-vs-schedule.json)
+
+仅对精确行情恢复事件的确定性资料阻断候选独立复核通过，2384 项全回归、15 项生命周期 SQL 与硬止损回归通过。冻结实际恢复快照的所有资料判定一致，模型零调用，飞书理由映射到真实缺口。隔离候选未部署。21:30 自然定时轮 12 个样本合格，Main 正常观望。ARCH-008 仍 IN_PROGRESS。 [候选验证](../evidence/arch-008/2026-12-02/live-main-audit/recovery-data-gate.json)
+
+隔离调校初审预算。六个已完成 Strategy 的自然轮次在当前 120 秒初审截止前最多余 22.806 秒，现行三项审查资格耗时合计 36.624 秒。按实测历史返回时间对照，延至 165 秒可容纳六个串行组合；按 215 秒总图估算，原来六个快照到固定有效期最少仍有 79.085 秒。该反事实不证明实际生成候选或交易，现行模式继续运行。 [耗时回放](../evidence/arch-008/2026-12-02/live-main-audit/review-headroom.json)
+
+215 秒候选已完成独立隔离复核。全回归 2352 项、隔离 PostgreSQL 26 项通过；独立复跑 96 项契约和 9 项隔离边界通过。现行模式仍为 170 秒，现场自然计时和候选至模拟订单仍待验证。ARCH-008 保持 IN_PROGRESS。 [候选证据](../evidence/arch-008/2026-12-02/live-main-audit/calibration-verification.json)
+
+候选运行配置已离线复算 14 个原资格和输出。只改预算字段即可生成不同的配置身份，启用仍须受控切换。当前模式与候选在现场同版 0038 隔离库各通过合格提案和四类拒绝测试，共 10 项。现场自然候选及挂单仍待验证。 [配置预览](../evidence/arch-008/2026-12-02/live-main-audit/policy-preview.json) · [隔离挂单验收](../evidence/arch-008/2026-12-02/live-main-audit/owner-roundtrip.json)
+
+同版隔离库完成 215 秒配置的规范暂停、状态迁移及恢复演练。两项实际 SQL 测试和独立复跑通过，陈旧提案与外来暂停被拒绝，空仓账户的五项经济指纹均保持。现场仍启用现行 170 秒版本，下一自然开盘轮次待验。 [空仓切换机制验收](../evidence/arch-008/2026-12-02/live-main-audit/activation-rehearsal.json)
+
+闭市补查生猪收盘 21 轮，Main 选中 Strategy 15 轮且均资料合格。6 轮完成策略判断后观望，3 轮仅分到 3、21、29 秒而本地超时，6 轮协作超时且无 Strategy 回执。分段计时需等已部署版本的自然轮次。 [逐轮复算](../evidence/arch-008/2026-12-02/live-main-audit/pork-strategy-dispatch.json)
+
+状态 IN_PROGRESS。12 月 2 日生猪 21 个自然轮次中，10 个完成后观望、10 个模型或流程中断、1 个资料阻断。零候选、送审、模拟订单及成交。闭市已安装调度额度预读取与分段计时。首次启动健康检查超时后，同一 PID 3884 在 15:20:42 完成规范恢复，g25/mode13 ACTIVE，双品种调度健康，模拟经济指纹一致。全回归 2341 项、隔离调度 19 项、安装 85 项通过。独立复核了发布以及 12 项同进程恢复和回滚用例。实施与复核按 GPT-6.1 Sol/medium 分派，宿主未露出实际元数据。下个实际开市轮次、可执行自然候选、所有者订单和成交仍待核验。 [收盘复算](../evidence/arch-008/2026-12-02/live-main-audit/close-by-instrument.json) · [发布证据](../evidence/arch-008/2026-12-02/live-main-audit/release.json)
+
+## ARCH-008 候选持续为零的诊断及行情缺陷修复（2026-12-01 18:01:53）
+
+ARCH-008 保持 IN_PROGRESS。已修复同一决策快照中原合法相邻报价在跨分钟更新时被误拒的缺陷，原新鲜度、样本数、风控及保护路径继续生效。58 轮回放恢复 2 轮输入，另在 663 轮生猪压缩归档中恢复 3 轮输入。真实闭市发布至 mode12/g23、Main PID81211，原双品种、14 个 GPT-6.2 Sol/low 档案与授权截止保持，空仓、零挂单，规范恢复完成。安装测试 97 项通过，隔离 PostgreSQL 7 项并由独立身份重跑通过，已核实经济指纹与发布后控制。闭市执行行情仍为 NOT_CERTIFIED。实施及独立复核分派 GPT-6.1 Sol/medium，宿主实际元数据未暴露。[回放](../evidence/arch-008/2026-12-01/quote-window-boundary/replay.json) · [现场独审](../evidence/arch-008/2026-12-01/quote-window-boundary/production-independent-review.json)
+
+应用同一冻结输入验证提示词 r8，11 次实际调用中 9 次完成且不交易、2 次本地超时，未启用。LH2701 独立复算 44 天分钟筛查，固定突破及假突破反转在前后两段计费后均亏，离线撤掉仓位风险金额上限仍亏。14 天逐笔行情重放证实冻结盘口试验只有止损退出，增加止盈及到时退出的研究对照亦未达门槛。未验候选保持在研究，合格候选及自然模拟挂单链路仍待验证。[研究报告](../evidence/arch-008/2026-12-01/candidate-proposal-fix/report.html)
+
+18:29:31 第二项受控修复发布，Main 分段时间预算为整体 170 秒、专家最多 90 秒、汇总留 45 秒。相同输入和产品档案的两次真实离线重跑已验证旧 27/31 秒超时在新汇总预算下恢复，原模型判断仍需观望。固定快照和交易时段过期点在完整计划评审前绑定，租约、owner 新鲜行情、限额和权属校验照常生效。隔离 PostgreSQL 46、全套单元属性契约 2301 通过和 2 既有跳过、安装 113 项通过。独立现场确认 mode13/g25 ACTIVE、PID35051、空仓零挂单、原范围/费用/模型资格及截止保持，闭市执行行情 NOT_CERTIFIED。ARCH-008 仍 IN_PROGRESS，后续自然轮次尚未发生。[发布证据](../evidence/arch-008/2026-12-01/candidate-proposal-fix/review-budget-production.json) · [生产独审](../evidence/arch-008/2026-12-01/candidate-proposal-fix/review-budget-independent-production.json)
+
+后续只读复算生猪 663 条历史任务的不同调度时点为 202 个。11 月 12 日旧来源反复变化形成 460 条重复；次日起 180 个不同时点有 150 个 Main 初筛完成，但依然为零候选、零送审及零订单。预冻结早盘到尾盘动量的 44 天分钟和 14 天逐笔诊断未过筛，真实价格路径回放表明观望后依然有成本后正净额的多空路径，缺少事前方向规则。独立复算 114 个动量路径，定向 71 项通过。只读研究，ARCH-008 状态仍 IN_PROGRESS。[历史调度复算](../evidence/arch-008/2026-12-01/candidate-proposal-fix/schedule-slot-audit.json) · [尾盘动量结果](../evidence/arch-008/2026-12-01/lh-opening-momentum/result.json)
+
+同 scope 续测生猪两向线性净额。早期 81 天只用于拟合，后段 44 天用同一系数重放，616 个决策时点无正预测，未晋升。更早天勤逐日核对 18,225 根分钟线；独立复算 2,268 个训练结果及全部 616 个预测。自然读回区分未绑定、行情拦截、失败、观望、完整计划、owner、订单和成交；同一 58 轮 90 条原始回执对账、定向 27 项通过。ARCH-008 仍 IN_PROGRESS，现行 g25 上线后等待首个适用品种自然运行。[策略结果](../evidence/arch-008/2026-12-01/lh-walk-forward-discovery/result.json) · [自然读回](../evidence/arch-008/2026-12-01/candidate-proposal-fix/natural_readback.py)
+
+续核成交摩擦。相同历史短路径按模拟器零额外滑点、实际一档和交易费复算为正，加一跳每腿则转负；这是两日重叠样本。相同特征和风险条件在较早 81 天分别用三组成本拟合，后 44 天较低成本组仍零候选，乐观只计手续费组唯一正预测超 1,000 元风险限额。两种成本下未产生可晋升策略。18 定向测试、独立 6,804 个训练结果及三个成本组各 616 个预测复算通过。无生产变更，ARCH-008 仍 IN_PROGRESS。[成本对照](../evidence/arch-008/2026-12-01/lh-friction-check/report.md)
+
+续核现行空仓分析由十分钟时段事件驱动。14 天固定盘口信号中 52/541 与该网格对齐，旧试验 30 秒入场期限无法覆盖 3 分钟对照，重验时信号多已消失。逐分钟提高覆盖，机械跟随前后半段均仍亏。以已核过去 81 天拟合、相同 352 个后段时点对比 10/30 分钟持有，均未形成正净额预测。独立复算留档，原授权、节奏和策略未变。ARCH-008 仍 IN_PROGRESS，生猪实际机会的自然送审与模拟订单尚待验证。[扫描回放](../evidence/arch-008/2026-12-01/lh-cadence-replay/report.md) · [持有期对照](../evidence/arch-008/2026-12-01/lh-latency-compatible-horizon/result.json)
+
+19:21 核实行情进程闭市两次异常退出后自动恢复。当前两品种调度均健康，g25 ACTIVE；行情业务状态 RECOVERING，现场执行行情未认证，尚无恢复后自然轮次。原异常被通用错误覆盖，退出原因未定。诊断候选仅在隔离环境验证，实施 93 项、独审 71 项通过，保持运行中的版本。ARCH-008 仍 IN_PROGRESS。[生产只读核验](../evidence/arch-008/2026-12-01/candidate-proposal-fix/quote-source-restarts-readback.json) · [诊断候选独审](../evidence/arch-008/2026-12-01/quote-source-diagnostics/independent-review.json)
+
+新定位每个连续时段首轮预热问题。11 月 13 日至 12 月 1 日按原调度槽去重，两品种首轮 3/55 通过策略数据评估，39 个因不足两个报价样本阻断，其中 34 个在首分钟冻结快照；后续槽 258/394 通过。42 个生猪历史开盘按现行谓词复算，5 秒 0 个、90 秒 42 个通过；独立从逐笔重建全部 126 个时点。仅延后该 scope 每个时段首轮日历分析 90 秒的隔离源码已独审，独立 79 项、全回归 2335 项与 2 既有跳过、真实隔离 PostgreSQL 7 项通过。现行 14 个资格回执离线复算一致，现场仍待受控发布。ARCH-008 仍 IN_PROGRESS。[存档复算](../evidence/arch-008/2026-12-01/opening-readiness/historical-slots.json) · [隔离验收](../evidence/arch-008/2026-12-01/opening-readiness/isolated-runtime-validation.json)
+
+20:14 源码已安装、旧进程已停止、新进程已启动，首次恢复检查超时并保留暂停及围栏。20:36:02 在同一 PID 上验证健康、原 token 与闭市证明，原围栏清理及规范恢复已原子提交。独立恢复 13 项 SQL 通过，现场安装测试 71 项通过。g25/mode13、资格与五项经济指纹一致，当前无暂停或围栏。执行行情及自然首轮仍待开盘验证，ARCH-008 仍 IN_PROGRESS。[首轮发布记录](../evidence/arch-008/2026-12-01/opening-readiness/first-release-attempt.json) · [现场恢复](../evidence/arch-008/2026-12-01/opening-readiness/production-release.json)
+
+21:03 现场确认铁矿石夜盘首轮按原 21:00 槽在 21:01:30.778 入队，两桶报价符合原策略数据门槛。21:10 常规槽在 21:10:02.859 入队、11 个样本符合策略数据门槛。两轮均完成 Main 和 Strategy 的自然研究，零候选、owner 意图和模拟订单。该现场证据验证首轮等待、后续时点及行情恢复；生猪日盘、自然正候选的所有者执行及复盘仍待验，ARCH-008 保持 IN_PROGRESS。[夜盘自然轮次](../evidence/arch-008/2026-12-01/opening-readiness/iron-night-first.json)
+
+21:37 简报中的两条实际盘口判断已可从完整原文精确转述为中文，未知原因保留有界摘录。独立 125 项及现场安装后 63 项通过，Feishu 单进程恢复健康，Main 继续同一进程。至 21:38 四次铁矿石自然分析数据均合格、零候选、零模拟订单。ARCH-008 仍 IN_PROGRESS。[简报发布证据](../evidence/arch-008/2026-12-01/feishu-cost-reason/release.json)
+
+12 月 2 日 14:37 前复算 51 个自然轮次，三类结果分别为正常判断 26、模型或流程中断 22、数据阻断 3，零候选。09:01:30 生猪首轮处于系统睡眠段；随后两个生猪开场实际入队延时约 91 秒并均通过两分钟报价门槛。两组同步超时实例证实剩余预算不足，分段历史原因尚未定位。保留自然正候选送 owner 的未验项，ARCH-008 仍 IN_PROGRESS。[生猪与超时核验](../evidence/arch-008/2026-12-02/live-main-audit/report.md)
+
+## ARCH-008 参考成本输入已部署，闭市恢复控制完成（2026-11-17 15:14）
+
+按用户指定唯爱期货两页面，LH2701/I2701的费率、tick、乘数和保证金参考已通过0037实际持久化为两条记录，幂等导入；保留URL、实际取得时间、原更新时间文字与未知发布时间，按用户偏好无TTL过期门槛。每轮提案使用最终RAM报价计算Decimal金额，并以同snapshot绑定的已治理模拟器规则作为模拟成本主依据；网站基准另列，避免较低参考费率掩盖实际模拟费用。显式提供价格止损/止盈/时间退出能力与费用/滑点风险说明，不捏造方向或结构止损、不强迫候选。4源码+迁移+2测试已安装；原14角色/profile/prompt/schema/tools/model、g7/Mode4/config8ed7/bundle58743、原Mandate/1手/1000风险/Dec11截止及执行JIT均保持。
+
+1794单元/属性/契约通过、2既有skip，4真实隔离SQL、独立金额/角色权限/迁移回退和14原receipt被动回放通过。发布完整生命周期先暴露测试基线及schema读角色问题，按policy rule7升级Astra/medium后修正，5边界+修后1完整生命周期、独立12来源边界、闭市6生命周期/3真实CLI分派及独立15边界均通过；失败记录保留，没有带问题试生产。Sol/medium源码实施，Astra/medium发布修复，独立Sol/medium复核，root实际model/effort NOT_EXPOSED。
+
+实际15:10 canonical pause/自建fence停794，安装后45通过，0037和两条参考提交；15:11新PID79824，Main真实STARTED且两线程alive/noerror，15:12:53同session只清本次fence。基于11/17真实14:50 SQL与14:53 RAM来源时段和实际取得的dated calendar重算，独审限定今日15:00–20:55前闭市控制恢复；15:13:25.029440唯一canonical resume COMPLETED，当前unpaused/nofence。执行就绪仍NOT_CERTIFIED/认证品种空，RECOVERING、14:59旧quote、15:11心跳与SERVICE_RESTART_GAP如实保留，不声称闭市行情已新鲜。5经济指纹完全保持：12order/12fill/18ledger/0lot，零新增交易。
+
+15:14独立只读实库验收通过安装/持久化/控制恢复子项；新进程后普通自然run=0，实际Main/Strategy读取新字段仍待下一适用时段，不能将维护H或隔离测试当自然调用/正候选/交易学习闭环。原Bot及23:00–09:00静默不改，没有新自动化/后台watch/对外消息/人工模型触发。状态DEPLOYED_AND_CONTROL_RESTORED_PENDING_NATURAL_INPUT_OBSERVATION，整体ARCH008仍IN_PROGRESS/PENDING。汇总 `evidence/arch-008/2026-11-17/reference-cost-inputs/outcome.json`，最终独审 `independent-review/production-review.json`。
+
+## ARCH-008 参考规则成本输入修复进行中（2026-11-17）
+
+用户本轮明确授权处理提案输入缺口，并指定唯爱期货网址可查询后记库，允许资料更新滞后、沿用已存参数。该偏好适用于研究/提案参考参数：不加年龄过期门槛，不要求模型联网或逐轮重新查询；保留实际取得时间、页面更新时间原文（时区未知）、URL和精确合约。当前从生猪/铁矿石页面保存LH2701与I2701费率、tick、乘数和保证金参考，网页价格不充当行情，手续费由分析报价重新计算。来源 `evidence/arch-008/2026-11-17/reference-cost-inputs/sources/`。
+
+本轮仍仅原ARCH008，状态IN_PROGRESS/PENDING：实施持久参考参数及实际Main/Strategy投影、Decimal成本与保护金额换算测试、独立复核和受控更新；模拟执行规则/JIT风控、原授权范围/数量/期限保持。无候选时不强迫交易，旧研究与新提案资料分开。实施/发布准备按项目policy委派gpt-6.1-sol/medium，独审另身份同档；root实际model/effort NOT_EXPOSED。当前只读预检实际PID794（昨夜已重启，旧70912不可沿用）、RUNNING/unpaused/nofence、g7/config8ed7/Mode4和5经济指纹保持；生产修复尚未发布。整体ARCH008不标完成。
+
+## ARCH-008 重复无候选的只读诊断（2026-11-17）
+
+用户反馈长期无自主下单、反复缺成本与保护依据。本次14:17:38 CST单一REPEATABLE READ READ ONLY快照核实：精确双品种/当前config/g7当日已落库38次Strategy调用均COMPLETED（I：11 DEFER/9 NO_TRADE；LH：11 DEFER/7 NO_TRADE），无CANDIDATE；不把该局部调用集合当完整交易日验收。两份14:11实际Strategy input均DATA_SUFFICIENT，但未提供当前手续费规则、tick、合约乘数或滑点参数，只有累计已付费用与历史复盘；空工具环境也不能另行取得这些事实。报价契约合格不等于成本/保护输入完整。实际输出另有方向冲突和缺乏可解释止损/退出阈值，故不能断言成本输入是零候选唯一原因，也不能保证补齐就会交易。执行端已有规则加载，与提案端未投影区分。
+
+本次只读诊断完成，未实施或部署修复、未改模型/提示/授权/业务、未调用新模型或发Bot消息。后续应在原ARCH008内补精确合约/PIT规则成本及可表达保护能力输入，滑点未知显式保留；须测试金额换算/缺失陈旧错约、独审及资格后受控更新，不强迫候选、不新增经济策略。账户既有12order/12fill/0lot为旧pilot事实，不归作当前Main自然交易。总体仍IN_PROGRESS/PENDING，不宣称自然计划/交易学习闭环通过。复现脚本与报告：`evidence/arch-008/2026-11-17/no-candidate-diagnosis/`；初次fill账户列查询错误已回滚，修正为join canonical order后只读重跑成功。诊断root实际model/effort NOT_EXPOSED，无实施/独审声明。
+
+## ARCH-008 修复已更新并恢复控制，新增版本普通自然验收待后续时段（2026-11-16 15:31）
+
+最终同PID按需只读RAM源口/原子读取、Main两线程健康查询与精确g7接续经1776全量通过/2既有skip、22实库+独立22实库与7边界通过、完整限定独审后安装。4文件源补丁不改14profile/prompt/schema/tools/model/policy，保留Mode4/g7/config8ed7/bundle58743、原scope/Mandate/1手/1000风险/Dec11截止。实际15:26自建新fence停61463，安装后72项通过，新PID70912/Main真实STARTED，同session15:29:30只清该fence，退出部署会话。
+
+闭市元数据证书把15:10:53实际取得的11/16–26日历与既有当日两品种source-period commitments逐一匹配，不回填取得/发布时间、不冒充RAM。仅本日15:00至20:55前控制恢复分支经真实两Main线程alive/noerror、新PID/完整scope和SQL前后双核；15:31:08.787008唯一canonical resumeCOMPLETED，当前unpaused/nofence。闭市service RECOVERING、15:28心跳/14:59旧quote及SERVICE_RESTART_GAP如实保留；执行就绪NOT_CERTIFIED、认证品种空，不把控制恢复当行情新鲜或下单授权。原5经济指纹完全相等：12order/12fill/18ledger/0lot，零新增成交。
+
+现场证据严格分段：g5在13:40恢复后的13:50/14:00两品种各2普通run/12真实回执，旧研究NEED_MORE_DATA和较早分钟缺口保留但新合格suffix能恢复，数据解耦窄PASS；g7/Strategy7在14:50暂停期间两品种各1普通run/6真实回执，数据与先提案后审查语义独审窄PASS，不因缺下游审查而暂缓，但无方向/成本/保护依据的真实NO_TRADE保留。这些不能替代g7在15:31恢复后的2+2：目前0，下一实际适用时段仍待验；没有正候选，真实proposal→review/fullplan/owner/新成交学习闭环也未证。不将ARCH008整体标完成。
+
+两个只读收集器均已结束（旧14:28停止、新15:10硬停exit0），没有新自动化或夜间后台watch；原Bot例程/23:00–09:00静默保持，一次远端临时JSON写入单次允许后实际自然反馈恢复，无新长期权限/无发消息。全部失败与修正/补审、as-of边界和未验收项见 `evidence/arch-008/2026-11-16/resumed-validation/outcome.json`；新恢复读回见 `strategy-phase/resume-current-sources/execution/actual-resumed-readback.json`。实施Sol/medium；关键恢复按policy rule7 Astra/medium；独审独立Sol/medium，ROOT metadata NOT_EXPOSED。状态 DEPLOYED_CONTROL_RESTORED_PENDING_NEW_NATURAL_SESSION；整体ARCH008 IN_PROGRESS/PENDING。
+
+最终生产只读独审已于15:34:51限定PASS：actual70912/4postimages/全部unchangedpin、14profile/Mode4/g7/原Mandate及5经济事实均核；仅一次H检查两Main线程alive无error，S=0/模型=0/生产写=0。实际预写→后guard→commit及唯一canonicalresume已逐一核对，闭市NOT_CERTIFIED和新postresume2+2=0边界保持。证据 `evidence/arch-008/2026-11-16/resumed-validation/independent-review/production-control-restored-review.json`。
+
+
+## ARCH-008 Strategy7已安装启动，当前恢复检查与分析队列耦合待修（2026-11-16）
+
+source/新真实Strategy7资格/13旧保持、1773全量+2skip、安装90项/14replay、真实SQL9+独立2整生命周期和完整限定独审后已受控更新：14:45canonicalpause/ownfence停旧59918，typedMode4/config8ed7/bundle58743、g6PAUSED→原Dec11连续activation→g7ACTIVE；新PID61463 Main真实STARTED，14:50:01同session仅清自身fence。当前paused/nofence，尚未canonicalresume；原Mandate/风险/数量/截止、5经济指纹保持。完整review后的SQL仅清理/审查状态元数据变hash被ROOT安全拒绝，独立补审明确原材料未变才冻结最终manifest，不忽略hash。
+
+恢复检查暴露另一耦合：同一普通14:50 LH snapshot/quote03秒与I32秒相差29秒，双≤30秒窗口仅<1秒。已审guard正确拒旧源；这是用排队Main研究artifact证明当前RAM源的设计耦合，不能归缺研究/模型故障、也不能放宽30秒/强Main/伪quote。既有latest per-instrument context在本pilot空仓路径未发布，无法冒充当前源；共用heartbeat也不证明两合约。按重复关键恢复验收升级Astra/medium，在隔离副本准备同PID ingress.current按需只读IPC和当前适用合约证明；不引入全流落盘/外部Tqprobe/LLM/owner权，不改JIT或14角色输入。须测试Sol独审后再受控安装。夜盘只按实际I新phase及已审LH无夜盘来源判不适用，绝不把LH旧quote声称current或再次globalblock。
+
+旧g5严格2+2数据解耦子项通过仍有效；不能重标成新g7恢复后自然通过。原g5watch14:28停止，新g7原始记录另段收集至原15:10硬截止；当前controller43066仍cleared安全等待，无token值记录。证据 `evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/runtime-readiness-blocker.json`、`strategy-phase/release/execution/`。本轮新阶段恢复及总体ARCH008仍IN_PROGRESS/PENDING。
+
+## ARCH-008 数据解耦现场子项通过，Strategy7新资格通过待发布复核（2026-11-16）
+
+严格resume后普通周期13:50/14:00，LH与I各2轮/共12真实回执，已独立逐输入重算exactDATA_SUFFICIENT；旧冻结NEED_MORE_DATA及较早分钟断档保留，新连续合格后缀恢复，数据解耦现场子项通过。此结论不包括r6后置review措辞歧义、正向交易或完整ARCH008。
+
+仅Strategy r7的阶段说明候选1772全量通过/2既有skip、独立101定向通过，54旧prompt及其余13profile/receipt精确保持。新真实资格以同一历史RESEARCH input、原Sol/low/60秒/32k完成（26775tokens/28.38秒），NO_TRADE有具体无方向成本优势/保护依据理由，明确缺后置reviews不是不提案原因；新stop不是等审批。独审逐字通过，14真实receipt被动重放通过，新bundle58743a60…冻结。尚未安装：产品仍PID59918/g5/binding3/bundle790/configeffe、unpaused/nofence。发布controller、真实既有roles完整隔离SQL和launchd阶段独审待完成，须同scope新binding/config/producer及连续activation原截止一致才受控更新，之后新代自然链另验。
+
+原Bot一次远端临时JSON写入确认已单次放行，随后实际自然反馈已出现，正确说明开段真实资料不足→现在够用；未发消息/改例程/增加长期权限，不能据此声称永久无审批等待或调度SLA通过。证据 `evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/status.json`、`independent-review/final-field-review.json`、`bot-natural-feedback-recovered.json`。本轮新增阶段修复与总体ARCH008仍IN_PROGRESS/PENDING。
+
+## ARCH-008 数据恢复首轮通过，策略提案阶段措辞待修（2026-11-16 下午）
+
+恢复后13:50两普通SCHEDULE均当前DATA_SUFFICIENT，15样本中旧LH13:39/I13:36缺口仍保留，新连续suffix已恢复；6真实回执、每份input中各3个旧冻结NEED_MORE_DATA均保留而不globalgate。精确策略数据解耦子项首轮通过，第二轮待验；不把暂无候选当经济策略或成交验收。
+
+加严完整字段独审发现阶段歧义：LH Strategy stop_condition明文先等所有后置审查再提candidate，但实际这些review只有Strategy提出candidate才调度。两品种同时确有报价混合方向、无净成本优势/完整保护意图的独立暂缓理由，不能声称这两轮只由循环门槛造成，也不能强制candidate。当前runtime mandatory守卫正确；按原“有问题继续修复”授权在隔离副本准备仅Strategy新prompt revision，明确先proposal、后独立reviews、再完整plan/owner，禁止假PASS/跳审、保留无依据时DEFER。须测试、独审、新真实资格后才更新，不能静默改r6或拿r6自然证据冒充新版通过。产品PID59918/g5/config/binding3仍保持、正常只读watch继续。证据 `evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/diagnosis.json`；本轮及总体ARCH008仍IN_PROGRESS/PENDING。
+
+## ARCH-008 下午双品种新鲜来源核实后已恢复（2026-11-16 13:40）
+
+生猪/铁矿石实际产品SNAPSHOT在13:40同时通过原30秒新鲜度、当日实际下午时段、Q4、精确scope/config/g5校验；未用独立探针或午休旧报价。受审canonical helper ab6d0763执行原控制端口，`arch008-deadline-20261116-resume`于13:40:09.829728完成，当前PID59918、unpaused/nofence。14profile/receipt、原bundle/config/binding3、授权数量/风险/截止及既有交易事实保持。此前午休、13:30快照尚不齐与过期拒绝全部保留，不放宽来源守卫。
+
+当前新源码的下一普通自然链待验：仅计resume之后创建的普通SCHEDULE/MARKET，每品种至少两轮；13:30/13:40暂停前创建及维护SYSTEM/ACCOUNT均不计。只读watch原15:10截止保持，不人工触发模型/交易。证据 `evidence/arch-008/2026-11-16/resumed-validation/deployment/canonical-resumed-readback.json`、`post-install-natural/`；修复候选/安装测试与独审通过，现场子项和整体ARCH008仍IN_PROGRESS/PENDING。
+
+## ARCH-008 服务恢复，等待下午真实来源恢复新开仓（2026-11-16 12:18）
+
+经新完整隔离回放与独审后，12:14精确接续部分安装事故，安装版本2规则发布/I规则v2与精确hash loader支持，LH仍v1；旧v1完整归档可历史回放，来源publication未知保null。仅I last trading date校正至当前SDK一致的2027-01-15，规则与Mandate原Dec11截止、Dec1禁止新开/Jan1close-only、tick/乘数/全部经济和风险限制保持。当前目录、quote静态字段、供应商交易日历与官方合约条款相互印证，不声称交易所临时改规则。1760全量通过/2既有skip、独立数据/完整三事故接续/精确拒绝9项通过，安装后165项通过。
+
+12:15:56新PID59918，静态两确约身份读取成功，Main真实STARTED（新log offset3932966），12:18:17仅在同session核实本次自身fence/新PID首启动/flat后clear-stop成功；当前paused/nofence，尚未canonicalresume。5经济表指纹与部署前相等、14profile/receipt/原bundle790f3e/configeffe/g5/mode3保持。午休服务RECOVERING、11:29旧报价均如实，不当执行就绪。已启动同任务有界只读watch（Nov16 15:10 CST硬截止，60秒采样），不人工触发模型/交易；下午两确约实际fresh源后按原guard再canonicalresume，两个普通新源码自然周期/品种与最终独审仍待验。
+
+证据 `evidence/arch-008/2026-11-16/resumed-validation/deployment/restored-paused.json`、`post-install-baseline.json`、`post-install-natural/`。整体ARCH008仍IN_PROGRESS/PENDING，不把今早旧代码成功、午休启动或隔离fixture冒作新现场交易验收。
+
+## ARCH-008 deadline已安装，启动因当前铁矿石资料不一致受阻（2026-11-16）
+
+Astra专项完整回放+独审11项及实际安装120项通过后，已精确接续本次11:47:40自身fence：11:59四目标文件安装、12:00新PID53414启动；新source仍14profile/原receipt、bundle790f3e/config effe70c/g5/mode3/原授权不变。clear-stop12:00:41因NEW_PID_CHANGED正确拒绝，未清fence/未resume。实际stderr表明启动静态身份expiry与原I规则不一致。
+
+有界实际SDK查询证实DCE.i2701当前catalog及quote静态字段为2027-01-15，原Nov11已治理v1记录Jan14；LH仍Jan26一致，tick/乘数/最小量无差异。不能据此声称交易所更改规则。原旧v1保留；Astra正核官方合约/源交易日历并准备有真实PIT出处的版本化数据修正、严格expiry一致性保持，独立Sol重新审。不得放宽缓存/expiry、伪造新鲜行情、改写旧v1或扩大原Mandate期限/风险。
+
+12:02:54按既有domain control→account同锁/flatguard停止KeepAlive失败重试；精确pilot已unloaded、0lot/0working、原paused/fenced保持，候选deadline已安装、元数据与新接续恢复仍未更新。新状态在 `evidence/arch-008/2026-11-16/resumed-validation/deployment/startup-current-identity/`；旧RuntimeError只有类型的边界及异步卸载回放归因保留，不伪原现场错误码。整体ARCH008仍IN_PROGRESS/PENDING，服务恢复后还需下午双品种实际fresh来源和canonicalresume、普通自然链验收。
+
+## ARCH-008 受控部署处于安全暂停，专项接管（2026-11-16 11:48）
+
+已安装旧版本双品种自然解耦子项通过独审：今天4普通SCHEDULE/12真实provider回执，旧研究NEED_MORE_DATA真实保留且不globalblock。新deadline候选1759通过/2既有skip+48独审通过，仍未安装。首次部署pause因runtime生产者角色不能消费命令被事务拒绝，全回滚；修为既有business_owner服务角色，未新增GRANT，13项真实隔离SQL通过。表级UPDATE=false不等于stop列写禁，原列权限误推已纠正保留。
+
+修后11:47:35canonicalpause成功，11:47:40创建自身stop fence后部署helper再次RuntimeError退出。只读实证：精确pilot label已unloaded，旧10725不存在，paused/fenced、0lot/0working；4个产品目标文件仍原hash，尚未复制候选。不能重跑普通helper抢未知fence或假ACK/裸清。已按模型政策rule7升级Astra/medium接管整个phase重现与本次精确自建fence的受限恢复流程，独立Sol/medium重新审；需真实隔离SQL+fake launchd覆盖完整异步停机/恢复，而非只端口片段。午休旧心跳不代表服务仍运行。根因尚在核实，不将部署脚本失败归研究或模型。
+
+证据 `evidence/arch-008/2026-11-16/resumed-validation/deployment/failed-stop-state.json`、`failed-stop-source-and-process.json`、`deployment/escalation/`。本轮授权/风险/14角色/配置/producer仍原范围，整体ARCH008仍IN_PROGRESS/PENDING；修复并经独审后恢复服务，下午新鲜双品种来源及canonicalresume仍单列门禁。
+
+## ARCH-008 恢复既有修复与现场验证（2026-11-16）
+
+用户明确“继续之前的任务”，原 USER_PAUSED 本轮恢复为 IN_PROGRESS，整体ARCH008仍PENDING。范围仍LH2701/I2701共享main-lh-i-simulation、仅研究模拟；Nov13已保存的23:00–09:00观察静默偏好保持，不改Bot例程。11:23只读RR基线核实原PID10725/g5ACTIVE/config effe70c/binding3/bundle790f3e、RUNNING新鲜行情/unpaused/nofence、0lot/0working，12份原历史fill保持；暂停时已安装5份核心源码hash与现场一致，未部署deadline候选。
+
+今天留存自然源记录已回读冻结，两品种均有DATA_SUFFICIENT和真实Main/Strategy/Synthesis完成；仅表示相应已保存自然链，不能追认暂停期间连续采样或完整交易日验收。新独审将逐一核原始input、旧研究真实缺口及required fan-in。封存的本地deadline候选在隔离.runtime副本补Timer/cleanup竞态测试，产品src/tests尚未改动；测试及独审后再受控安装，随后采新版本普通自然链。实施和独审各为独立Sol/medium，ROOT/provider精确build未暴露记NOT_EXPOSED。证据 `evidence/arch-008/2026-11-16/resumed-validation/resume.json`。
+
+## 用户夜盘观察上限：统一23:00（2026-11-13）
+
+用户明确长期偏好：夜盘只看到北京时间23:00，包括原交易到凌晨02:30的品种，宁可减少深夜机会。已保存并回读原Bot反馈例程的全品种观察截止：23:00（含）至次日09:00（不含）静默、零连接/重试/唤醒/overview/例行提醒；迟到或补跑按实际时间。此为用户观察政策，不能改写真实交易所日历。现有周一至周五9/10/11/13/14/21/22点调度、原12月1日截止及生猪/铁矿石范围保持。
+
+状态 SAVED_AND_BOT_READ_BACK / NATURAL_RUN_PENDING；10:02:24原Bot已回复新增原文，UI更新卡可见。本轮只改反馈观察配置，没有部署全品种23点后新开仓禁令，也没有强平或停止确定性持仓保护；未来扩品种/交易策略须落实用户减少深夜参与的偏好，不能把观察截止冒称已部署的交易门禁。原ARCH-008实施/watch仍USER_PAUSED、整体PENDING。实际root/Bot模型及effort未暴露记NOT_EXPOSED；仅协调回读，非独立审查。Evidence：[夜盘观察偏好](../evidence/arch-008/2026-11-13/night-observation-cutoff.json)。
+
+## ARCH-008 Bot 休盘反馈例程修正（2026-11-13）
+
+用户本轮仅授权处理休盘仍检查/提醒。原运行反馈仍全天每15分钟，凌晨02:45/05:00实际断线提醒与口头静默承诺不符。已在原专属Bot例程保存并回读：上海时间周一至周五仅9/10/11/13/14/21/22点的15分钟调度；原截止2026-12-01 00:00保持。执行前按实际时间，先截止检查再交易窗口门禁；午休/小节休息/23点后/周末/已知休市直接静默，禁止连接、重试、唤醒本机或overview。生猪无夜盘；铁矿石仅适用21–23点。回读中发现错误周日夜盘假设已纠正；云端已有日历优先，明确未知/冲突时静默，不为核对连接本机，不冒称完整节假日日历已加载。
+
+状态 CONFIGURATION_SAVED_AND_READ_BACK / NATURAL_CLOSED_SESSION_ZERO_CONNECTION_PENDING。UI更新卡、原例程ON自定义计划及旧两例程OFF已见；调度和prompt为Bot回读，非独立后台导出。23项既有session契约测试通过，离线时点由Bot核对；尚未自然观察新休盘零连接，不冒称长期调度验收。仅修改例程，无交易源码/服务/账户控制变更，原ARCH-008现场修复与watch仍USER_PAUSED、整体PENDING。执行为root/CUA及原Bot配置工具，实际模型/effort宿主未暴露均NOT_EXPOSED，非独立审查。Evidence：[休盘例程配置与验证边界](../evidence/arch-008/2026-11-13/closed-session-feedback-repair.json)。
+
+## ARCH-008 后续现场验证与修复已按用户请求暂停（2026-11-12）
+
+状态 USER_PAUSED / PENDING_NOT_COMPLETE。用户明确要求先暂停、以后继续；停止本轮watch及实施/测试/独审，不新建自动化接着跑任务。进度、自然失败及恢复、原始输入/trace、候选与已通过测试全部保留。已上线依赖跳过、静态身份、日历去重三项修复保持；当前产品模拟服务PID10725继续原g5/config effe70c/binding3/bundle790f3e，控制unpaused/nofence，原Bot15分钟反馈例程不改。暂停任务不是暂停产品服务，本次未作交易控制变更。
+
+最新只读观测22:30:25仍空仓、现金检查无异常；日历按22:00/10/20/30普通slot触发，未再5秒重复；但22:00 Strategy/Synth、22:10/20 MainSelect出现TransportClosedError，后两轮未完成，不冒称普通周期全链验收通过。已定位本地timer close可混淆timeout/transport，纯deadline候选尚未独审/安装，已封存完整候选/测试/diff及既有结果，并逐hash恢复到已安装源码与对应测试，防止服务重启加载未验收候选；此前三项已部署修复hash保持。详见 `provider-deadline-diagnosis/paused-candidate/pause-restoration.json`。旧研究真实NEED_MORE_DATA与当前策略DATA_SUFFICIENT并存的恢复后链已证，但双品种自然子项仍未最终完成。
+
+恢复时先读 `evidence/arch-008/2026-11-12/natural-decoupling-verification/pause-checkpoint.json`、deadline候选停工说明与本节；核对实际服务/源码/账户状态，再继续deadline测试独审、普通I自然全链、生猪下一适用日盘及最终独审。不会把暂停期间未采集的窗口补写成已观察事实，不自动续期或扩大原授权。总体ARCH008保持PENDING。
+
+## ARCH-008 日历去重修复已恢复，常规自然周期待验（2026-11-12 21:52）
+
+夜盘持续观测发现既有日历身份误纳逐报价内容，同21:30slot每5秒新键、触发正确EXPIRED/零模型短路。已改稳定的源时段语义身份，保留每quote hash/source_revision与实际acquired_at、未知calendar发布时间None；真实时段/dated-source变化仍新身份，Q4/30秒/过期门禁保持。1741通过/2既有skip，独立38专项/全量XML及mypy/lint/format核验，profile/policy与bundle790f3e不变，不需再资格。旧故障已追到Nov11源码，不归因本次身份或依赖修复。
+
+21:47:19 canonical pause后再核空仓零挂单；31506卸载退出，21:47:42新PID10725同g5/config effe70c/binding3。静态身份、MainSTARTED与21:49:59铁矿石新鲜源已证，21:50:31resumeCOMPLETED，unpaused/nofence；经济5表保持。独立21:51:55回读同21:50SCHEDULE仅1run/1calendar identity，无5秒重复重建；尚待两个恢复后普通SCHEDULE/MARKET成熟链与下一生猪日盘，不用维护ACCOUNT/SYSTEM事件替代。
+
+另21:40普通run的汇总TransportClosedError保留，数据仍DATA_SUFFICIENT，非研究缺口；21:42/21:44后续真实完整三调用已自然恢复，原因未知/不称provider永久修复。Evidence `evidence/arch-008/2026-11-12/natural-decoupling-verification/calendar-dedup-repair/deployment.json` 与 `provider-recovery-2142-2144.json`。此修复Sol/medium实施及独审，ROOT metadata NOT_EXPOSED；整体ARCH008与双品种自然解耦仍PENDING。
+
+## ARCH-008 两项修复已恢复，夜盘新源码待验（2026-11-12 21:32）
+
+依赖跳过fixed-point修复及静态合约身份初始化已通过测试、独立限定复核后受控恢复。新身份接口真实查询两确约、与原到期日/tick/multiplier/最小量交叉核验；不需要休市报价，不放宽24小时缓存，不恢复报价或当天价限。全部1731通过/2既有skip，独立59身份/metadata及106调度专项通过；全库makecheck仍受旧Evidence脚本format阻断，不称全绿。实施身份专项按rule7 Astra/medium，独立Sol/medium。
+
+21:28:19 bootstrap新PID31506，同g5/config effe70c/binding3/bundle790f3e；两静态identity21:28:43/53实际返回、Main真实STARTED，21:30:34铁矿石来源CURRENT，生猪休市旧报价STALE如实保留。21:31:41 canonical resumeCOMPLETED，实际unpaused/nofence；空仓零挂单与经济事实保持。旧首次依赖错误、启动失败与控制预检拒绝均保留。现场收集分段 `watch-g5-identity-fixed/`，不把旧源码成功混作新源码通过。接下来至少两轮恢复后铁矿石成熟自然链，再验证下一生猪日盘，双品种解耦和整体ARCH008仍PENDING。部署Evidence `evidence/arch-008/2026-11-12/natural-decoupling-verification/startup-identity-repair/deployment.json`。
+
+## ARCH-008 修复重启遇身份资料依赖（2026-11-12 21:19，恢复中）
+
+调度器修复已1714项全量回归通过/2既有skip、106项独审通过，profile/policy/bundle不变；canonical pause21:15:49后空仓零挂单，旧PID12559卸载退出。新进程启动遭休市LH合约metadata超时，既有24小时身份缓存又过期，Main未STARTED、未resume。已保留失败并21:19:02卸载重试，控制仍paused/nofence、空仓零挂单；旧RUNNING heartbeat不能当新进程就绪。该启动问题此前修过后再次卡同验收，按模型政策rule7升级Astra/medium专项修复，Sol/medium独立复核；不得延长旧报价年龄或伪造新来源。证据 `evidence/arch-008/2026-11-12/natural-decoupling-verification/startup-identity-repair/`。依赖修复现场、双品种自然验证及ARCH008整体仍PENDING。
+
+## ARCH-008 夜盘自然验证发现依赖跳过缺陷（2026-11-12 21:07，修复中）
+
+铁矿石首两轮成熟自然分析已实际通过当前数据充分性并完成Main选择、Strategy、Main汇总三次真实provider调用；旧冻结研究缺资料未成为该current-quote binding的全局阻断。Strategy因当前样本无充分方向/保护候选而DEFER。现场同时发现NATURAL-DEP-001：DEFER后Critic正常SKIPPED，Portfolio因调度器未传递跳过而误派发，产生零provider调用的 `KeyError:strategy`；不是模型失败或缺研究数据。原始失败证据保留，最小调度器修复与回归、独立复核进行中，尚未重启更新。生猪下一日盘待验，双品种自然解耦与整体ARCH008仍PENDING。证据 `evidence/arch-008/2026-11-12/natural-decoupling-verification/independent-first-i-run-review.json` 及 `dependency-skip-repair/`。
+
+下一自然时段收集器已通过独立限定复核并于18:32启动：每60秒只读采样，硬截止Nov13 11:40 CST；源交易日历确认Nov13为交易日。当前尚无现场解耦通过结论，证据见 `evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-start.json`。
+
 # 绿地版本路线图与可勾选任务
+
+当前继续授权（2026-11-12）：ARCH-008 双品种下一自然时段解耦验证 IN_PROGRESS / WAITING_NEXT_APPLICABLE_NATURAL_PHASE。当前任务跟进铁矿石下一适用夜盘、生猪下一适用日盘，以源交易日历/新鲜实际报价为准；至少各两个独立自然run核实当前契约资料、Main/Strategy/Synthesis与无关研究适用性，不人工触发模型或制造订单。发现问题继续修复/测试/独审，重大变化及时反馈；不创建替代本次监测的自动化。证据 `evidence/arch-008/2026-11-12/natural-decoupling-verification/`，整体 ARCH-008 仍 IN_PROGRESS/PENDING。
+
+当前追加授权（2026-11-12）：ARCH-008 按策略数据需求解除研究耦合已实现、测试、独审及休市部署，状态 DEPLOYED_PENDING_NATURAL_SESSION。[汇总Evidence](../evidence/arch-008/2026-11-12/strategy-data-decoupling/implementation.json)、[独立限定ACCEPT](../evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json)。可信数据契约决定字段/窗口/Regime与Research适用性；后台缺口/失败不传播至无依赖候选，相关研究、必需审查、执行Q4与owner门禁保留，旧gap后新合格窗口可恢复。当前双品种仅既有提案协议内的报价分析数据契约，不晋升长期实验或新增经济策略。1703全量测试/2既有skip、44隔离SQL、独立123+5探针及5角色真实新资格/9原receipt保持/14重放通过。真实历史组合探针确认DATA_SUFFICIENT→Strategy仍因保护候选依据不足暂缓，无owner端口，不冒充现场交易。UI-001实际产物kind错误已修并补SQL。ModeBinding3/g5ACTIVE、新PID12559，18:09:50原控制链resume；原Mandate/范围/数量/风险/截止、经济事实和旧AG配置保持。原Bot18:12:18只读回复已核。休市service RECOVERING/旧报价、新代自然调用0仍保留，下一新鲜市场时段及完整ARCH-008闭环 PENDING，整体不标COMPLETE。
+
+当前追加授权（2026-11-12）：ARCH-008 双品种 Bot 反馈与研究接线修复 COMPLETE_THIS_REPAIR_ONLY，[独立限定ACCEPT](../evidence/arch-008/2026-11-12/bot-feedback-repair/independent-review.json)、[汇总Evidence](../evidence/arch-008/2026-11-12/bot-feedback-repair/implementation.json)。双品种只读总览/skill测试及独立复核后安装；失败/恢复、科学暂缓与两类研究缺口分开，旧账本金额归属已核实。16分钟/16条上限的RAM分钟抽样窗口实际进入新自然Main/market_regime/synthesize并COMPLETED，不代替冻结实验的完整机会/退出路径、未来样本和回放器。1665测试/2既有skip、29定向、独立隔离SQL及lint/type通过。原profile兼容probe完成；受控pause/flat/停旧PID→64927启动、两合约新来源确认后14:53:03原控制链resume完成；配置/资格/权限/风险/producer/账户事实保持。原Bot14:56:27真实回复验收通过，正确区分研究/调用及账本归属；14:57:04后续简短可见反馈触发未知，不证明长期调度SLA。只发送一次只读验收请求、不改例程、不ACK旧通知。证据目录 `evidence/arch-008/2026-11-12/bot-feedback-repair/`；本轮不新开并行 Roadmap 任务，整体 ARCH-008 仍 IN_PROGRESS/PENDING。
+
+当前范围（2026-11-12 用户再次明确）：只用生猪、铁矿石做实验及 ARCH-008 现场验收，现有实际合约 DCE.LH2701 / DCE.I2701、main-lh-i-simulation。白银历史运行、报错及旧账户通知积压不构成本轮阻断项；不再默认追查或安排白银修复。历史记录保留，任务仍 IN_PROGRESS/PENDING。范围纠正见 [Evidence](../evidence/arch-008/2026-11-12/scope-correction.json)。
+
+当前授权工作（2026-11-12本轮修复验收）：遗留铁矿石复盘已幂等补齐6/6、[六轮报告](../evidence/arch-008/2026-11-12/lh-i-learning/six-round-review.html)已输出、两品种研究先冻结再提交资料检查NEED_MORE_DATA；01:30两次真实Main逐一引用各自3个新复盘/研究容器并说明缺资料，未运行策略收益回测或激活。首次生猪NaN启动失败保留；有界等待及显式本机身份缓存修复后PID57086/Main STARTED，空仓零挂单、配置/业务/权限不变。1645测试通过/2既有skip、18SQL回归、格式/lint/type通过，独立[本轮ACCEPT](../evidence/arch-008/2026-11-12/lh-i-learning/independent-final-review.json)。[汇总Evidence](../evidence/arch-008/2026-11-12/lh-i-learning/implementation.json)；仅本轮修复/研究缺口反馈通过，下一新鲜交易时段及Main新交易学习闭环仍待验，ARCH-008整体仍IN_PROGRESS/PENDING。
+
+## MAINT-004 主 Agent 统筹生猪和铁矿石（2026-11-11）
+
+- [ ] IN_PROGRESS / DEPLOYED_PENDING_NEXT_MARKET_SESSION（2026-11-11 15:32）。Main 共用接入源码、作用域激活与真实复盘判断已完成部署验收，下一自然交易时段的新鲜行情判断和 Main 新交易闭环待现场观察。旧固定盘口开仓已停止，原模拟账户、铁矿石1手及11次历史成交保留。ARCH-008整体仍PENDING。
+- 正常v2部署一个共享账户/范围、两实际合约的Main调度组，沿用Main/专家/完整计划/确定性owner。新Main第5版提示读取真实复盘；原白银第4版提示及资格包精确保持。14角色当前资格验证，两个新Main角色真实重新资格，binding v2/producer internal-main ACTIVE g3/control unpaused。范围1手、原100万元账户、原配置及12月11日截止。
+- 生猪3份、铁矿石2份原始交易复盘已由真实Main逐一引用并给出NO_TRADE及研究建议，review_only任务不能下单。后续canonical关闭交易后台生成原生复盘/反思并返回Main，研究FREEZE等待资料，不伪造实验结果。普通行情继续RAM，重要执行来源与owner事务一起留存。
+- [中文接管记录](../evidence/maint-004/2026-11-11/main-takeover.md)、[实际配置/模型/账户读回](../evidence/maint-004/2026-11-11/takeover.json)。1608项契约/属性/单元通过、2既有skip；82项既有与新接入回归、3项canonical复盘SQL及2项执行来源原子提交测试通过。独立Sol/medium复核通过。运行首轮参数/提示兼容错误均保留修正记录，最新服务STARTED且无Main/复盘线程错误。
+- Acceptance：两个实际合约的新鲜来源进入正常 Main/专家/完整计划与 owner 路径；真实模型判断、理由和拒绝可读回；已有交易复盘可由 Main 读取并影响后续研究；新订单/成交来源绑定实际 Main 计划；账户、并发、恢复及按事件留存保持；现场验证、独立审查后才完成。自然无机会可记录真实判断，但不伪造正向成交。
+- 开发与独立复核 GPT-6.1 Sol/medium。产品 Main 保持原 GPT-6.1 Sol/low。
+
+## MAINT-003 生猪与铁矿石按事件保留行情（2026-11-11）
+
+- 历史实施检查点，2026-11-11 用户授权继续接通共用策略和自动开市检查。当前实施复用 PersistentSimulation 的隔离 PostgreSQL 账户、真实逐次报价成交及事件内交易事实留存。盘口20%条件仅为模拟接线实验，手续费和保证金保守假设明确记录，现场成交验收待实际完成。
+- [x] COMPLETE（2026-11-11 11:34，共用流程与双品种模拟试点验收）。生猪/铁矿石实际实时模拟成交已走通，零行情全流落盘。3轮已关闭交易完成带实际成交、账本引用的复盘，7次成交；午休当前尚有生猪1手模拟持仓，服务保留并等待下次开市推进保护。ARCH-008整体仍按原范围PENDING。
+- 当前阶段采用现有盘口量差20%试验策略，每次最多1手，收益表现未验证。保证金15%、生猪开平统一万分之二、铁矿石万分之一是保守模拟假设。源交易日期和时段自动读取，日夜盘归属及周末/节假日顺延、每日事实重启恢复已验证。持仓重启后实际消费11:29:52新报价，无每日事实冲突。来源遗漏经供应商历史tick中精确报价找回，原始SHA逐一一致。普通行情内存滚动，重要判断与模拟交易资料在同一SQL事务留存。
+- 正常Bot总览已增加双品种独立试点最近判断和持仓，实际只读入口验证成功。夜盘自然现场、长期稳定性与策略收益尚待观察。最终源码与数据读回见 [实时验收](../evidence/maint-003/2026-11-11/live-verification.json) 和 [中文实际复盘](../evidence/maint-003/2026-11-11/live-pilot-review.md)。独立复核Sol/medium通过，包括跨夜事实、SQL回滚、重试及恢复。
+- 历史检查点，2026-11-11 09:51，LH2701 与 I2701 均收到新报价；独立试点每分钟观察一次，仅在方向或判断变化时保存当时的依据。25 秒短测收到 95 次更新，2 条判断，共 20 KiB。按事件写盘与受控模拟的成交、退出、结算、重启读回已验。现场仅观察，尚缺可启用策略及该交易日历，生猪亦缺现场合约规则。原金银运行范围继续沿用。试点授权至 12 月 11 日上午，不自动扩品种。
+- [中文复盘](../evidence/maint-003/2026-11-11/pilot-review.md)、[现场读回](../evidence/maint-003/2026-11-11/field.json)、[验收记录](../evidence/maint-003/2026-11-11/verification.json)。
+
+## 当前优先维护任务（2026-11-10）
+
+- [x] `MAINT-002` 行情压缩存储与运行接入。
+  Status: COMPLETE（2026-11-10）；用户授权的存储任务经独立现场复核通过，ARCH-008 保持 IN_PROGRESS/PENDING。
+  Scope: 复用数据湖合同接入压缩存储、兼容历史小文件、7×24小时保留及引用闭包、实际金银读写与恢复验证。全市场订阅另待现有金银接入验证。
+  Acceptance: 正常入口读写保持内容和清单身份；重试、并发、崩溃恢复一致；历史读取与保留兼容；测试、独立审查、实测容量及生产接入结果可重现。实际运行切换完成前保持未完成。
+  Evidence: [最终验收](../evidence/maint-002/2026-11-10/acceptance.json)、[独立部署 ACCEPT](../evidence/maint-002/2026-11-10/independent-deployment-review.json)。1,167,597 条旧记录全迁移/读回一致，移除原文件分配约9.56GB、新库约0.537GB、净省约9.03GB；SQLite integrity/引用检查通过。实际完整副本清理134,783条过期记录、余1,032,814条可读；每日生产后续运行仍待自然时点。1550通过/2既有skip，格式/lint/type/health通过；全量make check受旧及本轮生成hash扫描提示阻断，本轮精确hash已单独核对，未宣称全绿。最终PID59254，13:30金银新CONSUMED Q4实际匹配压缩读回及各6上游，13:30:51 canonical resume完成、RUNNING/unpaused/nofence、g20/config一致、历史2成交/零lot挂单。原停启即时未确认与重试保留，隔离副本已清理。开发/独立复核Sol/medium，ROOT Sol/effort NOT_EXPOSED。网站可用性评估已记录，费率尚未自动采用；ARCH008仍PENDING并另记13:31SynthValueError。
+
+## 当前优先维护任务（2026-10-22）
+
+- [x] `MAINT-001` 模拟行情滚动保留 7 天与积存清理。
+  Status: COMPLETE（2026-10-23）；用户明确授权的维护任务已验收；ARCH-002 保留原未完成状态，本轮未实施其余任务。
+  Scope: 仅 `.runtime/grok-tq-data` 行情文件生命周期、定期本机清理及运行核验；设计依据为 `GROK-SIMULATION-SERVICE.md`、`contexts/reference-market-data/CONTEXT.md` 与 `reference_market_data/data_lake.py` 的分层对象合同。
+  Acceptance: 最近 7×24 小时行情及其所需引用保留；过期行情安全回收、可预览与重复执行；账户/订单/成交/账本、已完成复盘与源事实保持；自动清理配置实际加载；清理计数和释放空间、定向测试及独立复核写入 Evidence。
+  Evidence: [保留策略、三轮实际回收与独立核验](../evidence/maint-001/retention-2026-10-22.json)。实现指派 GPT-6 Sol/xhigh，源码独立复核指派 GPT-6 Sol/high ACCEPT；后续按用户指定以 GPT-6.1 Sol/low 完成独立现场 ACCEPT（自报未暴露字段均独立记录 NOT_EXPOSED）。三轮实际删除 3,020,190 个文件、12,370,698,240 allocated bytes；最后截止 2026-10-16T10:21:30.889410Z，剩余 580,640 对清单/对象，任务退出码 0。账户/成交/账本/1 份复盘与 7 条源事实前后完全一致；近期样本读取及 hash 校验成功、旧样本已删除。每日 launchd 已实际加载；make check（1183 contract）及 10/23 定向 8 项通过。当前磁盘约可用 47GiB，整体空闲变化含其他活动。
+
+## 当前改造方向：内部量化 PM，Bot 作为交互通道（2026-10-12）
+
+用户要求恢复系统内部 Main/专家/确定性编排流程。实施基线见 [系统架构恢复计划](./SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md)，包含职责图、时序、复用清单、迁移、回滚与逐项验收。下面只登记规划；当前运行服务、Bot 例程、数据库和账户状态未由本次文档工作改变。每次执行一个任务，按顺序推进。
+
+`GROK-006` 保留 COMPLETE 及原验收边界；`GROK-007` 改为 `SUPERSEDED_BY_ARCH-000`，并非完成。其未证明的节奏迁至 ARCH-002/008，Bot 启停/恢复与通知迁至 ARCH-001/006/008；旧报告和服务控制功能作为复用资产。下方有日期的 GROK 进展是历史记录，不能覆盖本段新状态。
+
+- [x] `ARCH-000` 架构恢复规划与路线图。
+  Status: COMPLETE（2026-10-12，仅规划交付；独立终审因模型额度中断，未宣称独立 ACCEPT）。
+  Acceptance: 原始职责、后续已批准调整、八项串行任务及依赖、验收、旧任务迁移、单生产者切换和回滚形成可审查文档；ROADMAP/HANDOFF/旧计划/词汇表口径一致；本地链接与记录格式检查通过。
+  Evidence: [规划检查与执行记录](../evidence/arch-000/plan-2026-10-12.json)。起草 GPT-6 Sol/high；独立 GPT-6 Sol/high 已给初步反馈但未完成终审；协调器完成整合，精确 profile/effort NOT_EXPOSED。未修改运行代码或执行产品测试。
+
+- [x] `ARCH-001` 能力与契约审计。
+  Status: COMPLETE（2026-10-13；源码/现场能力矩阵与接口冻结通过 GPT-6 Sol/high 独立复核 ACCEPT）；Depends: ARCH-000。
+  Scope: 查清实际模型调用、数据字段、Grok 通知能力和当前 owner 接线；冻结缺口与接口合同。
+  Acceptance: 有可复现调用链、数据/模型/渠道能力矩阵及限制；渠道未知不得伪装为已送达。
+  Evidence: [源审计与契约检查](../evidence/arch-001/source-audit-2026-10-13.json)、[独立复核 ACCEPT](../evidence/arch-001/independent-review-2026-10-13.json)、[实际运行快照](../evidence/arch-001/runtime-observation-2026-10-13.json)。4 项契约、Ruff、mypy 已通过；真实 Terra 模型探测完成仅证明通道，未激活 Main 或修改服务。
+
+- [x] `ARCH-002` 内部调度与 Main shadow。
+  Status: COMPLETE（2026-10-24；自主 shadow、隔离恢复与最终检查验收通过）；Depends: ARCH-001。
+  Scope: 接入日历/事件、持久工作流及实际合格的 Main 运行 profile。
+  Acceptance: 无需人工消息即可触发研究并留存 trace；重放不重复，shadow 零订单；provider 或适用 ACTIVE profile 缺失则阻塞。
+  Evidence: `evidence/arch-002/closure-check-2026-10-24.json`、`closure-review-2026-10-24.json` 独立 ACCEPT；make check（1190 contract）、137 项隔离回归及零订单/成交通过。历史两次真实 Main 调用见 field-verification；历史绑定已到期，不代表当前常驻部署。
+
+- [x] `ARCH-003` 专家分析与证据汇聚。
+  Status: COMPLETE（2026-10-28；当前九角色真实资格、自然按需研究图及独立验收通过）；Depends: ARCH-002。
+  Scope: 接入市场、研究、策略、交易前 Critic、组合与风险专家；执行顾问按注册政策调用或明确降级。
+  Acceptance: 模型调用及产物可追溯；必需专家缺失或冲突不能静默绕过；保留 MVP-R-005 研究 Critic 非阻断调整。
+  Evidence: `evidence/arch-003/2026-10-28/acceptance.json`、`completion-evidence.json` 与 `evidence/arch-003/independent-review-2026-10-28.json`。九角色精确资格全部通过，真实研究图三次调用完成、上游数据不足 DEFER 后 Research 依赖跳过可追溯；102 项架构回归、17 项研究回归、6 项边界探针及 make check（1239 contract）通过，隔离零订单/成交。仅历史研究证据；未宣称完整六专家交易候选正链或生产部署完成。
+
+- [x] `ARCH-004` 完整交易计划与模拟 owner。
+  Status: COMPLETE（2026-10-28；完整计划与确定性模拟 owner 隔离验收通过）；Depends: ARCH-003。
+  Scope: 把入场、退出、止损和风险意图接到确定性授权、仓位、风险、执行与 Thesis Watch。
+  Acceptance: 计划原拟值与最终值/拒绝理由可解释；不静默替换结构止损；幂等、并发、恢复及既有持仓保护通过隔离证据。
+  Evidence: `evidence/arch-004/2026-10-28/acceptance.json`、`implementation.json`、`canonical-owner-chain.json` 及 `evidence/arch-004/independent-review-2026-10-28.json`。27 项新增 owner 集成、61 项既有 PostgreSQL 回归、36 项契约回归及独立 85 项（含 11 探针）通过，迁移往返与 make check（1239 contract）通过。结构止损保留，完整计划审查不可绕过，partial 退出取消源 OPEN 余量，授权/执行计划/订单/成交/账本来源一致；仅隔离模拟，未切换生产。
+
+- [x] `ARCH-005` 复盘、实验与验证式学习。
+  Status: COMPLETE（2026-10-30；平仓复盘、冻结实验、治理与后续判断链隔离验收通过）；Depends: ARCH-004。
+  Scope: 平仓驱动复盘、冻结实验与经验治理，结果进入后续研究。
+  Acceptance: 成交至后续判断来源链完整；REJECT 按假设范围使用；不自动激活策略、模型或经验。
+  Evidence: `evidence/arch-005/2026-10-30/acceptance.json`、`implementation.json`、`consumer-implementation.json`、`provider-learning-consumption.json` 与 `evidence/arch-005/independent-review-2026-10-30.json`。独立122项组合、11项旧shadow PG、4项边界探针及单独真实五工具重放通过；双Main共8次真实调用证实无结果DEFER→匹配REJECT NO_TRADE→不同版本DEFER；make check（1264 contract）通过。结果只在精确范围内使用，无自动激活；仅隔离模拟和历史研究，未切换生产。
+
+- [x] `ARCH-006` Grok Bot 交互与通知。
+  Status: COMPLETE（2026-10-30；正确项目 Bot 真实 pull/ACK、问答/报告/隔离控制与独立验收通过）；Depends: ARCH-005。
+  Scope: 接通消息入箱、通知出箱、证据问答、报告及受控暂停/恢复。
+  Acceptance: 真实 Grok 对话可核验送达级别；断线不停止系统研究与保护，重连补送；无支持通道则保留阻塞。
+  Evidence: `evidence/arch-006/2026-10-30/acceptance.json`、`implementation.json`、正确 Bot 实际 AX/截图/SQL 回执与 `evidence/arch-006/independent-review-2026-10-30.json`。专属 futures-agent-os（8315d4a6…）实际8条SENT，证据问答/报告/隔离PAUSE→RESUME读回；11项实施PG、原10+7独立组合及新增硬保护故障单项、57项回归与迁移往返通过；make check（1264 contract）通过。最高SENT，不推断providerACK/USERREAD；仅手动pull，旧例程仍暂停、未切生产。初始bro只读误目标诊断明确排除。
+
+- [x] `ARCH-007` 受控切换至内部自治模拟。
+  Status: COMPLETE（2026-11-03；持续角色激活、受控切换与最终独立现场验收通过）；Depends: ARCH-006。
+  Scope: 完成 shadow 对照、稳定账户/决策范围的跨版本单生产者围栏、旧任务处理和配置切换。
+  Acceptance: 旧租约和排队提案被围栏拒绝；无重复开仓、无丢失复盘/报告、保护不中断；回滚默认暂停新开仓。
+  Evidence: [最终验收](../evidence/arch-007/2026-11-03/acceptance.json)、[独立任务 ACCEPT](../evidence/arch-007/2026-11-03/independent-final-task-review.json)、[最终检查](../evidence/arch-007/2026-11-03/final-checks.json)。生产0033，单 internal-main g11 ACTIVE，canonical resume 于00:20:52 CST COMPLETED；主20335、learning29233、delivery29647，最终新进程自然 Main 及 g11 ACCOUNT 三角色真实 provider COMPLETED。14角色当前资格及显式 active-until 绑定原 SQL Mandate/Mode 与12月1日 CST 截止，无每日人工续激活、无自动续期或授权扩大。49源码冻结匹配，17定向、10独立激活探针、33项源码/候选检查及55项最终部署、6项新鲜度检查通过；make check 1280 contract/20 property/1 unit/2 schema 通过，最终格式580文件、lint、扫描通过。旧1499 transfer及原10 work、原16日报/5周报/1复盘保留，现18/6/1；经济事实不变，仅账户交易日规范滚至11月3日。暂停状态下 ACTIVE→PAUSED_NEW_OPEN→ACTIVE 回滚已证。专属 futures-agent-os Bot 实际134 SENT、WHY11 FOUND及最终职责/截止展示已核，剩余通知持久待送，不推断 provider ACK/USER_READ。开发及独立复核 GPT-6.1 Sol/medium，产品 Main/low；此为ARCH-007完成时历史记录，ARCH-008当时 PLANNED，不宣称完整交易日、自然正向成交闭环或全自动回测。
+
+- [ ] `ARCH-008` 完整交易日现场验收。
+  Status: IN_PROGRESS（2026-11-04，完整候选时间包络已实际观测；原正式admission仍NOT_STARTED，不回写；整体PENDING，5项技术修复COMPLETE且g13已恢复，独立ACCEPT_TECHNICAL_REPAIR_ONLY；整体仍PENDING）；Depends: ARCH-007。
+  生猪冻结盘口规则候选回放（2026-12-01）。沿用 11 月 12 日冻结的 20% 挂量差、单分钟与连续第二分钟、30 秒及原 owner 两跳止损。663 轮中排除 412 轮不合格快照，27 个有源时段对应 2055 个分钟边界，1285 个有合格保留报价。单分钟多/空信号 475/468，30 秒内保留入场报价 56/47；连续第二分钟分别 102/99 和 16/10。两组为可观察候选，不形成成交或收益结论。逐笔归档缺 LH2701，保存阶段仅覆盖 10 个有资料交易日，原研究要求至少 20 个完整交易日。独立复算及时间边界检查通过。整体仍 IN_PROGRESS。[回放报告](../evidence/arch-008/2026-12-01/pork-imbalance-replay/report.html) · [证据](../evidence/arch-008/2026-12-01/pork-imbalance-replay/verification.json)
+
+  生猪候选与观望后行情对照（2026-12-01）。生猪同一范围从 11 月 12 日至 12 月 1 日有 10 个自然日共 663 轮定时终态，0 可推进候选、0 送审意图、0 Main 模拟订单。前次冻结样本中 17 轮资料合格、原判断不交易或暂缓，12 轮保留 10 分钟双腿报价。按买卖价、平今费用、进出各一跳额外滑点，做多 1 轮、做空 6 轮为正。回放在流程结束后的首个保留报价入场，到固定期限后的首个保留报价退出，容许最多 90 秒取样延迟且同一交易时段，足以验证事后价差空间，尚缺事前方向选择、盘中止损及成交验证。独立复算 196 个组合通过。整体仍 IN_PROGRESS。[长期候选盘点](../evidence/arch-008/2026-12-01/candidate-replay/pork-activity.json) · [历史价差对照](../evidence/arch-008/2026-12-01/candidate-replay/pork-path-check.json) · [独立核查](../evidence/arch-008/2026-12-01/candidate-replay/pork-follow-up-verification.json)
+
+  归档候选诊断（2026-12-01）。同一 58 轮的 58 份行情评估及 90 条模型回执离线重放。37 轮资料合格且主动不交易或暂缓，9 轮主要被行情门槛拦截，10 轮有模型失败，2 轮有无可用模型回执的运行错误。独立复算行情门槛共拦截 12 轮，其中 3 轮与后两类重叠。仅把新鲜度放宽至 180 秒恢复 0 轮，同截止时间查找较早合格相邻样本对恢复 2 份输入，单样本对照恢复 10 份输入。58 个成本输入、928 个等式通过，策略收益尚无可复现的固定进出场、止损和持有期证据。定向契约 144 项通过，独立复核接受归档诊断。整体仍 IN_PROGRESS。[逐轮诊断](../evidence/arch-008/2026-12-01/candidate-replay/report.html) · [验证记录](../evidence/arch-008/2026-12-01/candidate-replay/verification.json)
+
+  飞书 Main 简报补足市场理由（2026-12-01 11:44:13）已发布。简报列出可推进候选数、流程停点、同轮盘口与分钟线变化和原判断的成本或退出依据。11:10 那份简报的四条泛化理由均能从记录转述为具体中文。只读盘点从 11 月 30 日恢复至 12 月 1 日 11:39，共 58 轮自动分析，0 可推进候选、0 送审意图、0 新模拟订单。真实回放 4 组、独立 85、隔离 PostgreSQL 1、回归 2223 通过和 2 跳过。重新加载飞书，等待下一份自动简报。整体仍 IN_PROGRESS。[诊断、回放与发布证据](../evidence/arch-008/2026-12-01/feishu-brief-market-reason.json)
+
+  飞书 Main 简报依据（2026-11-30 14:41:22）已发布。每类最近一轮附「看了什么」和「为什么」，盘口、挂量和分钟 K 线取自同轮冻结快照，原因取自原研究判断。今天真实记录 3 组回放，含 13:30 生猪单样本暂缓及 14:01 两品种的退出或成本依据不足。回归 2211 通过、2 跳过，独立 73 和隔离 PostgreSQL 1 通过。飞书已重载，等待下次自动简报。整体仍 IN_PROGRESS。[回放与发布记录](../evidence/arch-008/2026-11-30/feishu-brief-analysis-basis.json)
+
+  飞书 Main 简报调整（2026-11-30 14:31:58）已发布。先报这批模拟订单与成交，再按品种用中文列主动不交易、暂缓、资料不足及故障，附最近可核实原因和北京时间。真实历史回放 3 组，隔离 PostgreSQL 1 项，独立 42 项，回归 2196 通过、2 跳过。仅重载飞书进程，新版等待下一份自动简报。ARCH-008 整体仍为 IN_PROGRESS。[简报验证与发布记录](../evidence/arch-008/2026-11-30/feishu-main-brief.json)
+
+  2026-11-30 11:27:56 用户要求恢复系统。上次暂停的 8 个 LaunchAgent 已重新启用并加载，行情保留按原计划调度。生猪与铁矿石通过双品种新鲜 Q4，白银通过 SHFE.AG2612 新鲜行情验证。两套模拟的 canonical resume 均完成，空仓、无工作订单。主模拟 Mode11/g21 的授权截止 12 月 11 日零时，白银 g20 的现有授权截止 12 月 1 日零时。独立白银研究刷新进程已启动，现版本档案与旧资格不匹配，任务仍由资格门拦截。白银服务还报告范围外的黄金连续行情采集不可用。整体 ARCH-008 仍为 IN_PROGRESS。[恢复证据](../evidence/arch-008/2026-11-30/system-resume.json)
+
+  2026-11-24 14:34:28 用户要求全系统暂停。两套模拟 scope 的控制记录均已暂停并设置停止围栏，空仓、无工作订单。主模拟、白银模拟、研究刷新、飞书、Grok 投递、学习、分钟行情和行情保留 8 个 LaunchAgent 均已卸载并禁用，等待用户明确恢复。ARCH-008 现场验收整体仍为 IN_PROGRESS。[暂停证据](../evidence/arch-008/2026-11-24/user-pause.json)
+
+  在线 Main 与专家模型（2026-11-24 10:05:12）：LH2701/I2701 在线模拟的 9 个研究与 5 个完整计划角色已部署 `gpt-6.2-sol / low`。14 个实际资格通过，新旧各 14 个回执可重放。隔离回归 2185 通过、2 跳过，独立 231、安装 134、隔离 PostgreSQL 切换 2 和完整计划 12 通过。Q4 双源验证后恢复 Mode11/g21，空仓、无工作订单，Main 和飞书均健康。10:10 首轮自然调度中，生猪和铁矿石的 Main 均以 `gpt-6.2-sol / low` 完成并判定 `NO_TRADE`，本轮无需调用专家。整体仍 IN_PROGRESS。[资格与切换证据](../evidence/arch-008/2026-11-24/model-62/outcome.json)
+
+  系统模型 token 上限（2026-11-20 16:04:49）：已安装的六个研究专家和五个完整计划角色从 32,000 提高到 50,000。当前 13 个有限角色均为 50,000，Main 选择沿用不限额。策略子任务及流程汇总已同步调整。原生研究的总量和输出上限均为 50,000，按需 SHFE 研究也请求 50,000 输出。历史预算及现有冻结回执按原契约重放。11 个真实资格调用全部通过，14 个安装档案重放通过。全套回归 2167 passed, 2 skipped in 38.29s，独立 261 通过，安装检查 202 passed in 8.72s，隔离 PostgreSQL 生命周期 2 通过。16:04:49 Mode10/g19 已恢复，Main 与飞书进程健康，空仓、无挂单、未暂停、无停止围栏。闭市执行就绪未认证，新自然调用待开市。整体 ARCH-008 仍 IN_PROGRESS。[上限盘点及发布记录](../evidence/arch-008/2026-11-20/model-token-floor/outcome.json)
+  Strategy 用量上限故障（2026-11-20 15:03:13）：飞书报警对应铁矿石 Strategy 已从模型收到完整结果，总用量 32,019 token，旧的本地 32,000 上限触发暂缓。提额限定为 Strategy 50,000，子任务及汇总额度一致。9 笔双品种实际超限回执全部重放通过，新真实资格 32,482 token，其他 13 个角色资格精确保持。隔离全套 2,116 通过、2 跳过，独立 198 和隔离 PostgreSQL 生命周期 2 通过。15:03:13 Mode9/g17 已闭市恢复，空仓、无工作订单、无停止围栏。飞书读取新配置，历史一次性观察送达回执保留。闭市执行就绪未认证，新自然 Strategy 等下次开市。整体 ARCH-008 仍 IN_PROGRESS。[排查、重放和发布证据](../evidence/arch-008/2026-11-20/strategy-budget/outcome.json)
+  复盘证据校验（2026-11-19 17:24）：已部署恢复压缩复盘原始事实后校验的修复。八条实际回执独立被动重放 8/8 通过，七次暂缓、一次不交易结论精确保留，14 个已资格档案保持相同。隔离回归 2,059 通过、2 跳过，安装 149 通过、2 跳过，隔离 SQL 生命周期 2 通过。当日闭市校验复用了经持久生产者历史验证的 g11 原始行情时段证据。17:24:05 Mode8/g15 受控恢复。铁矿石夜盘首轮自然分析及飞书自动报告均待实际观察。[发布证据](../evidence/arch-008/2026-11-19/trade-review-evidence/deployment.json)
+  Main 选择预算（2026-11-19 16:36）：用户授权取消 `main_select` 本地 32,000 总 token 上限。`max_tokens=null` 已实际激活，`gpt-6.1-sol` / `low` 真实资格 26,781 token，14 角色被动回放通过。16:36:02 Mode7/g13 受控恢复，闭市执行就绪仍未认证。6 笔超限回放通过新用量入口，仍在原复盘来源校验暂缓。独立 120、隔离回归 2,024、安装 152、隔离 SQL 2 通过。飞书收到实际恢复自动通知。整体 ARCH-008 仍 IN_PROGRESS。[上线证据](../evidence/arch-008/2026-11-19/main-select-uncapped/outcome.json)
+  飞书运行简报（2026-11-19 16:22）：已补齐重要事件去重后的运行可见性。仅有新增终态 Main 流程时每小时最多一份简报。实际下午 18 轮的简报已由独立通道自动发送并在「超人」私聊验收，21 项定向与实际隔离 PostgreSQL 测试通过，GPT-6.1 Sol/medium 独立复核，宿主实际 metadata 未暴露。整体仍 IN_PROGRESS。[下午送达证据](../evidence/arch-008/2026-11-19/feishu-private/afternoon-activity.json)
+  飞书私聊切换（2026-11-19）：子项已通过现场验收。相同应用机器人「超人」真实收到本机主动测试、历史事实追问答复和新增 Main 只读研究答复，三条消息均有飞书 ID 回执并在私聊可见。实际 Main 为 `gpt-6.1-sol` / `low`，47,644 token。重要业务来源投影、回复幂等、租约过期与回执作用域经隔离 PostgreSQL 核验。独立通道库迁移至 0039，Main 源库 0038 只读。验证完成后，Grok「运行反馈」已暂停。开发与独立复核指派 GPT-6.1 Sol/medium，协调实际宿主模型和 effort 未暴露。整体 ARCH-008 仍 IN_PROGRESS。[现场验收](../evidence/arch-008/2026-11-19/feishu-private/field-acceptance.json) · [运行说明](runbooks/ARCH008-FEISHU-PRIVATE.md)
+  分钟 K 线发布（2026-11-18 20:46）：本子项已通过生产核验。两库迁移至 0038，生猪和铁矿石 60/300 秒四组原生 K 线通过通用配置发布。收盘后用现网配置及 SQL 发起两次实际 Strategy 验证，两品种均收到 24 根 1 分钟和 12 根 5 分钟 K 线，完整模型回执低于原预算。SDK 交割年月类型修复经真实目录回放与独审后恢复 PID 54367、g11、Mode6，20:46:22 canonical resume 已提交。逐笔留存仍停用，闭市抽验未观测到自然调度，完整交易日验收仍 IN_PROGRESS/PENDING。[部署和验收记录](../evidence/arch-008/2026-11-18/instrument-release/outcome.json)
+  合约配置化（2026-11-18）：用户授权移除通用能力中的试点合约常量。隔离候选以配置驱动 K 线、启动、行情就绪、参考成本、留存与总览。0038 替换试点专用数据库约束。1,877 隔离测试通过、2 既有跳过，18 项实 PostgreSQL 通过，具体发布状态和复现见[验收记录](../evidence/arch-008/2026-11-18/instrument-config/implementation.json)。源码验收完成，生产迁移、切换及真实 LH/I 分钟数据接收仍待验。整体 IN_PROGRESS/PENDING。
+  Main 汇总预算调整（2026-11-18 11:11）：`main_synthesize` 单次总 token 上限 50,000 已部署，PID 73549 / g9 / Mode5，11:04:45 检查两合约新鲜行情后 canonical resume。六份历史超限回执[完整回放通过](../evidence/arch-008/2026-11-18/synth50/receipt-replay.json)，新配置[真实资格通过](../evidence/arch-008/2026-11-18/synth50/qualification-summary.json)。1,827 隔离测试通过、2 既有跳过，受控发布经[独立复核](../evidence/arch-008/2026-11-18/synth50/independent-review/release-review.json)。恢复后 11:10 [首轮自然汇总](../evidence/arch-008/2026-11-18/synth50/natural-readback.json)两合约以新上限完成，均 DEFER。整体 IN_PROGRESS/PENDING。
+  Proactive feedback verified（2026-11-09 17:49）: [首条实际自动反馈](../evidence/arch-008/2026-11-09/trigger-diagnosis/first-natural-feedback.json)、[独立首条ACCEPT](../evidence/arch-008/2026-11-09/trigger-diagnosis/independent-natural-feedback-review.json)。UI15:21:18真实自动消息已到，无期间manualquery/force-run，说明空仓/无方案及14:52判断。Bot回读首run15:19:41/query15:20:25及后续9次至17:32静默检查，后续仅Botreported非独立服务器回执。原预计15:07不是运行保证，具体队列延迟未知，不声称精确SLA/长期稳定；旧通知ACK/全任务验收仍PENDING，整体IN_PROGRESS。App静态及独立复核Sol/medium，未改App/业务/旧研究例程。
+  Proactive feedback observation（2026-11-09 15:15）: [自然触发等待/诊断](../evidence/arch-008/2026-11-09/proactive-feedback-routine.json)真实新例程ON/15min、旧2研究OFF；15:03保存后无手动补跑，至15:14:41超过报告预期窗口仍无首次自动消息。平台仅回读保存配置，无调度/执行/失败记录接口，根因未知；下个15:22仅配置时点非排队证明。首次自然反馈/连续节奏仍PENDING，不以人工成功或设置成功替代，整体IN_PROGRESS/PENDING，无业务/队列变更。
+  Proactive feedback setup（2026-11-09 15:03）: [本地独立例程已启用](../evidence/arch-008/2026-11-09/proactive-feedback-routine.json)、[独立SETUP_ONLY](../evidence/arch-008/2026-11-09/independent-proactive-feedback-review.json)。15分钟只读overview/重要变化自然中文/无变化静默，首次自然执行必报；旧2研究例程仍OFF，无交易或队列动作。平台无硬截止，改为Dec1到期后首次唤醒前置自停/不查询，不续期或扩授权。自然触发/重复节奏/真实主动反馈尚待观察，旧outbox回执未修复，整体IN_PROGRESS/PENDING。
+  Conversational feedback continuation（2026-11-09）: [本地Bot实际一次回复](../evidence/arch-008/2026-11-09/native-bot-status-verification.json)14:50:59已可见，用户明确授权一次查询；不代表旧通知已送或自动反馈已接通。[主对话沟通政策](../evidence/arch-008/2026-11-09/bot-communication-policy-implementation.json)补充重要变化/停滞解释/需要用户决定/自然中文，取消固定六栏和默认术语堆砌。Skill及runbook说明更新，无新运行提示/第二条消息/例程/业务变化；新版真实对话及持续主动送达仍待验证，整体IN_PROGRESS/PENDING。Sol/medium实施及独立说明复核，统筹metadata NOT_EXPOSED。
+  Operator feedback continuation（2026-11-09 14:27）: [只读overview已安装](../evidence/arch-008/2026-11-09/operator-feedback-installation.json)、[实际总览](../evidence/arch-008/2026-11-09/operator-feedback-installed-overview.json)、[独立候选复核](../evidence/arch-008/2026-11-09/independent-feedback-overview-review.json)。15测试/type/lint及四文件hash通过；不重启worker/改runtime或业务。g20RUNNING/exactAG更新/零outage，66run均DEFER，历史2成交/新代0/零仓零挂单/canonical学习0+旧复盘1。Bot789总量/134SENT/655未送，lastpullNov2；daemon仅登记，App两旧例程暂停/无独立通知例程。只读请求已准备待明确对外消息授权，真实Bot回复/定时反馈未验收，整体仍IN_PROGRESS/PENDING。Sol/medium实施独立复核，统筹metadata NOT_EXPOSED。
+  Nov9 continuation（2026-11-09 12:08）: [当前只读检查点](../evidence/arch-008/2026-11-09/current-checkpoint.json)、[独立g20采样闭合ACCEPT](../evidence/arch-008/2026-11-09/independent-g20-observer-closure.json)。124样本零错/最大60.827409s、observer及保全正常退出0、115唯一Q4目标805manifest全部闭合零未匹配；最后10样本RECOVERING/openoutage保留，仅局部段非新完整日。当前g20ACTIVE/config匹配/四worker/unpausednofence，午休AG11:29:59后RECOVERING/2openoutage，不宣称READY。恢复后54自然run全DEFERRED、147LLM完成/6TransportClosed/1ValueError；后者原回执22615token被动输出验证unknownref，非预算/已知provider根因。2订单均FILLED/零lot/零新交易学习/经济事实与UNKNOWN/PUBLISHED不变；Bot134SENT+69INFLIGHT+574PENDING。31离线检查通过；[日线时域诊断隔离候选](../evidence/arch-008/2026-11-09/temporal-coverage-candidate-implementation.json)82通过/2既有skip、mypyfmtlint及patch重放25通过，[独立候选ACCEPT](../evidence/arch-008/2026-11-09/independent-temporal-candidate-review.json)仅源码候选；待部署资格/真实窗口门禁，现场演练精确接口未就绪，生产未变，整体IN_PROGRESS/PENDING。Sol/medium实施复核，统筹model/effort NOT_EXPOSED。
+  Current closeout（2026-11-07 00:44）: [真实g20恢复/新provider失败](../evidence/arch-008/2026-11-06/research-inputs/v6-resumed-checkpoint.json)、[审计及首样2/2闭包](../evidence/arch-008/2026-11-06/research-inputs/v6-resolution-first-observer-preservation.json)。当前g20ACTIVE/cabb18f/1a5f4ef，00:20:19 resumeCOMPLETED、RUNNING/directAG新鲜/unpausednofence/四worker；observer56731/56732实际9样本零错，02:40有限停止/退出保全待证。6条新g20流程全DEFERRED，8回执COMPLETED+4真实TransportClosed失败（ACCOUNT Synth及3 MainSelect，usage UNKNOWN）；后续00:40/00:41两链六调用恢复成功，不称provider修复/稳定/无错误。既有DEFER保护owner，不新增每失败全局暂停。源/上下文/旧666canonical替换修复及1506contract2skip+20property/2schema/1unit/typefmtlintlockhealth+40端口/14identity/native/11文件扫描通过，scope/预算/2订单2成交3账本/零lot零learning/UNKNOWN两job与2源1proposal1result不变。整体PENDING provider可用性、自然交易学习及另行演练，Sol/medium。
+  v6 resumed checkpoint（2026-11-07 00:21）: [当前g20恢复](../evidence/arch-008/2026-11-06/research-inputs/v6-resumed-checkpoint.json)、[独立freshreadiness ACCEPT](../evidence/arch-008/2026-11-06/research-inputs/independent-v6-g19-fresh-readiness.json)。ROOT canonicalg20ACTIVE/configcabb18f/bundle1a5f4ef及00:20:19 guardedresumeCOMPLETED（即时PENDING保留），四PID39531/43720/43723/43726、RUNNING/directAGQ4/unpausednofence。原scope/risk/cutoff不变，666真实SOURCE_REPLACEMENT/audit保留历史，零healthsetter；40端口专项+1506contract2skip/20property/2schema/1unit/type231/format646/lintlockhealth/14profile+native被动重放/11文件扫描通过。真实完整测量消费与科学DEFER保留；00:20新Market属g19创建后跨g20切换完成，不冒称g20新证据。2订单2成交3账本/零lot零learning/UNKNOWN及2源1proposal1result不变。新g20observer首样另记，整体PENDING，Sol/medium。
+  g19 canonical-resolution checkpoint（2026-11-07 00:18）: [真实SOURCE_REPLACEMENT审计](../evidence/arch-008/2026-11-06/research-inputs/v6-g19-canonical-resolution-checkpoint.json)。ROOT命令实际COMPLETED于00:15:09关闭666，仅end/新directsnapshot变更，旧symbol/reason/start保持，明确非旧vendor恢复/零healthsetter/零resume。正常后续quote已RUNNING/openoutage0/AG实际CONSUMED，四job、g19PAUSED/账户pausednofence/configcabb18f不变。先前6回执为00:11新PID链，早于源替换，不倒写成替换后自然证明；后续独立freshreadiness待证，未ACTIVE20/resume/observer，整体PENDING。
+  g19 paused-field checkpoint（2026-11-07 00:14）: [新进程数据/完整上下文](../evidence/arch-008/2026-11-06/research-inputs/v6-g19-paused-field-checkpoint.json)。ROOT实际g19PAUSED/configcabb18f/bundle1a5f4ef，四PID39531/43720/43723/43726/pausednofence、新Main00:11:12后directAGQ4CONSUMED。两自然链6回执COMPLETED20759–22830token/无warning/环境匹配，6644Main与19742B3fold15signals91pairs完整测量真实消费后科学DEFER；非缺已给测量。旧666仍open/serviceRECOVERING，待canonical源替换审计+正常quoteRUNNING+独立readiness，尚未ACTIVE20/resume/observerstart。经济事实/UNKNOWN/PUBLISHED与2源1proposal1result不变，整体PENDING，Sol/medium。
+  Direct-data/context checkpoint（2026-11-06 23:10）: [现场确约与完整测量](../evidence/arch-008/2026-11-06/research-inputs/g18-direct-data-context-checkpoint.json)。ROOT仅Main主连AG→directAG2612重载，Main新PID96079/23:06:57，另三89925/89928/89931不变；g18PAUSED/config8063184/bundle1a5f4ef、账户paused/nofence。AG23:09:55实际CONSUMED；两新PID自然MARKET/SYSTEM链六角色调用全部COMPLETED20798–22813token/无warning/环境匹配，六input均COMPLETE3fold15signal91pairs且nontradable/nopromotion，流程仍DEFERRED。仅DATA_AND_CONTEXT_FIX_FIELD_VALIDATED_NOT_GLOBAL_READY；旧mainoutage666保留、serviceRECOVERING，待另审canonical源解决端口，不resume/ACTIVE/observer。2订单2成交3账本/零lot零learning、UNKNOWN/PUBLISHED及2源1proposal1result保留；整体PENDING，Sol/medium。
+  g18 data-gap checkpoint（2026-11-06 22:54）: [实际AG准入/订阅诊断](../evidence/arch-008/2026-11-06/research-inputs/g18-market-data-gap-checkpoint.json)。全局last_quote_at由AU推进，AG实际消费仍22:27；g18三自然run仅provider前stale/expired，不能READY/resume。日志明确实际contract映射准入失败；有界只读SDK证实主连已ag2702、原授权directag2612仍新鲜，flat只订主连导致确约无活跃捕获。换标确切时点未观测，不fallback2702。ROOT需审查确约订阅及canonical旧symboloutage替换语义，严禁rawhealthwrite/放宽门禁；g18保持暂停/v5observer未启/整体PENDING，Sol/medium。
+  v5 paused-install checkpoint（2026-11-06 22:50）: [实际g18暂停安装](../evidence/arch-008/2026-11-06/research-inputs/v5-paused-installed-checkpoint.json)。ROOT canonicalg18PAUSED/config8063184/bundle1a5f4ef，14scopedactivation+3文件installPASS；第二次canonicalstartOK/首次UNVERIFIED保留，四实际PID89350/89925/89928/89931，账户paused/nofence。Q4时间新鲜但MainRECOVERING，初始expired/stalesource仅provider前DEFER；新PID自然Main/专家/Synth全测量预算+独立readiness待证，不做g19/resume/observerstart。UNKNOWN/PUBLISHED两job及2源/1proposal/1result、经济事实不变，整体PENDING，Sol/medium。
+  Maintenance checkpoint（2026-11-06 22:42）: [维护暂停检查点](../evidence/arch-008/2026-11-06/research-inputs/maintenance-paused-checkpoint.json)。当前g17PAUSED/accountpaused+fence/all4OFF，新源码70fac41/1329c00已安装；annotation-only修复后正常root1493contract/2既有skip+20property/2schema/1unit/type/format644/lint/lock/health及14文件范围扫描全通过。实际新MainSelect21639/Synth22852资格独立接受，criteria/非当前edge边界不变；旧observer76样本73唯一闭包全部保全。PhaseB候选config8063184/bundle1a5f4ef/名义未来g19只读准备待审，尚未新authority/start/readiness/resume；v5observer源码6632f14/10测试不变、仅expectedconfig更新，启动依实际门禁，整体仍PENDING，Sol/medium。
+  22点续查（2026-11-06 22:16）: [当前证据与候选缺口](../evidence/arch-008/2026-11-06/research-inputs/postresume-22-checkpoint.json)。g16ACTIVE/unpaused/nofence、四job/RUNNING/新鲜Q4；恢复后13自然run均DEFERRED，27实际COMPLETED13542–15798token/无warning，4次MainSelect60s TransportClosedError及随后自然成功并存，根因NOT_OBSERVED。40D1与decision许可齐备、candidate_research_gaps=[]；RegimeDEFER/candidate_readyfalse尚未fullphase。发现旧绝对owner禁令prompt及SQL实验投影漏3fold15signals/control/cost测量；ROOT已授权私密隔离candidate两文件最小修正，80PASS/2既有skip、formatlintPASS，生产源未改，待独立审查/新prompt资格/大Synth32kheadroom。完整测量与负值保留、32KiB序列化溢出显式缺证据，不放宽科学/owner/预算。observer61样本零错，54/54采样Q4闭包已本机保全；未知窗口/金额/2订单2成交3账本/零lot零learning不变，整体PENDING，Sol/medium。
+  Night resume checkpoint（2026-11-06 21:15）: [恢复检查点](../evidence/arch-008/2026-11-06/research-inputs/night-resumed-checkpoint.json)、[独立ACCEPT_FRESH_PAUSED_READINESS](../evidence/arch-008/2026-11-06/research-inputs/independent-night-fresh-readiness-final.json)。初始HOLD/两60s provider失败保留，随后自然21:10/21:11全部selected Main/Regime/SynthCOMPLETED13568–15633token/空环境匹配/无warning并绑定消费新proposal/result；不追加特定RiskAnalyst再次选择门槛、不声称其已恢复。ROOT canonicalg16ACTIVE及21:14:52 guardedresumeCOMPLETED（即时PENDING保留），21:15实际pausedfalse/nofence、四job运行、RUNNING/Q4新鲜；金额及夜盘baseline2订单2成交3账本/零lot零learning不变，UNKNOWN不变。新科学ACCEPT仅回溯nontradable；observer条件prestart通过/实际首样另记，整体现场Acceptance仍PENDING。Sol/medium。
+  Night observer actual start（2026-11-06 21:16:32）: ROOT wrapperPID26098，首样RUNNING/count1/errors0、实际g16/config匹配、RR/readonly on；最多400样本/每60秒/Nov7 02:40停止，64MiB采样/128MiB源闭包/错误5，退出后顺序精确Q4保全尚待观察。10离线测试、format/lint、改动范围secret scan通过；仅部分夜盘，非完整日/整体完成。
+  Night checkpoint（2026-11-06 21:07，初始HOLD）: [夜盘readiness](../evidence/arch-008/2026-11-06/research-inputs/night-readiness-checkpoint.json)。0036/g15保持PAUSED/paused/nofence，四job运行、Main RUNNING/Q4新鲜。三次新PID自然Main中7项COMPLETED11846–15463token/无warning/空环境匹配；RiskAnalyst与一次Regime各60s TransportClosedError，后续Regime成功但RiskAnalyst恢复未证，不做g16/resume或强制重试。新自然worker PUBLISHED successor Nov9窗口，native10047/output749、真实40D1→假设冻结→五工具SUCCESS→ACCEPT仅回溯比较/tradablefalse/promotionfalse，已被后续SCHEDULE Main实际绑定消费后DEFER；原UNKNOWN不变。金额/2订单2成交3账本/零lot零learning不变，账户交易日正常Nov9滚动。新有限夜盘observer仅STAGED待独立门禁；原15:10observer过期未启，整体PENDING，Sol/medium。
+  Research checkpoint（2026-11-06 15:26，预算子项完成/整体PENDING）: [安装检查点](../evidence/arch-008/2026-11-06/research-inputs/budget32-installed-checkpoint.json)、[独立暂停安装ACCEPT](../evidence/arch-008/2026-11-06/research-inputs/independent-budget32-paused-install-observation.json)、[报告](../evidence/arch-008/2026-11-06/research-inputs/report.md)。单次32k/28k非阻断warning、native4k/low/60s及显式空tool环境已实现；七专家224k/完整graph288k为明确有限派生新边界。实际14角色6756–13098及native synthetic8178均COMPLETED，无warning；空tool隔离与context compaction减少实际输入占用，非提高cap导致；32k/4k为响应后本地observed检查，provider hard cap NOT_EXPOSED。1487contract/20property/2schema/1unit与format/lint/type/lock/health通过，2既有私密fixture skip另21检查通过。ROOT canonical替换原scope authority后0036/g15暂停安装，config273b20d/bundle8e0c6a7，四job运行、账户paused/nofence、休市MainRECOVERING；AG1lot/risk1000/Dec1/accountcfg不变。13源码/测试delta prefixa10b1e3保全，历史失败和当前UNKNOWN/无第三次保留，1源/0proposal/0result、经济事实不变。没有g16/resume或自动21点恢复承诺；新鲜自然Main、现场交易复盘实验消费仍PENDING，observer未启。Sol/medium实施与独立复核，重复卡点按rule7升级Astra/medium共享源码；provider元数据NOT_EXPOSED。
+  Scope（2026-11-12 用户范围覆盖）: 当前仅生猪 DCE.LH2701、铁矿石 DCE.I2701 / main-lh-i-simulation；依两品种实际日历观测日盘、适用夜盘、交易日归属和恢复、Bot 断线恢复及自主研究至交易复盘的现场证据。旧白银问题不作为本轮验收阻断或默认修复工作。下述旧 SHFE/AG 窗口和账户记录为历史，不能替代本轮双品种证据。
+  Acceptance: 至少一个完整合格交易日；NO_TRADE 可验收自治子项，缺少必要现场交易/复盘证据则整体未完成；不以隔离构造替代现场事实。
+  Technical-repair Evidence: [五项诊断](../evidence/arch-008/2026-11-04/technical-repair/diagnosis.json)。用户已授权先修复再测试与独立复核；源候选保留fail-closed资格，绑定真实有效runner、探针一次有界重试与脱敏role/stage，历史栈缺失明确为推断。9项新离线回归及既有定向测试通过；独立源审查通过，固定官方runner的14角色实际新资格及14/14重放已通过，[候选准备](../evidence/arch-008/2026-11-04/technical-repair/candidate-preparation.json)确认同scope/risk/账户配置/截止；受控安装后g13 ACTIVE及22:41:35 canonical resume已恢复，新进程自然三角色真实COMPLETED、暂停就绪复核通过；[技术修复报告](../evidence/arch-008/2026-11-04/technical-repair/report.md)经[最终独立ACCEPT_TECHNICAL_REPAIR_ONLY](../evidence/arch-008/2026-11-04/technical-repair/independent-final-repair-review.json)确认技术子项COMPLETE；恢复后g13 ACCOUNT自然run三角色真实COMPLETED、终态DEFERRED且无技术失败码。ARCH-008整体仍IN_PROGRESS/PENDING，未启动新collector，原现场交易/学习/演练缺口保留。指定GPT-6.1 Sol/medium，实际provider元数据NOT_EXPOSED。
+  Close-window Evidence: [收尾报告](../evidence/arch-008/2026-11-04/report.md)、[可重建评估](../evidence/arch-008/2026-11-04/assessment.json)、[独立恢复证据](../evidence/arch-008/2026-11-04/independent-incident-recovery.json)、[采样源闭包保全](../evidence/arch-008/2026-11-04/preservation.json)。1083候选窗口快照、最大间隔62.308秒；121自然run全DEFERRED、348实际LLM completed。116流程研究数据/假设不足，另5流程TimeoutExpired/PROFILE_CHANGED/3ValueError待排查，不能只等待市场。无新订单/成交，零仓经济不变，g11独占/pin保持；AG盘中短中断如实列明。部分自治/覆盖已有证据，整体交易学习与演练尚缺，不标COMPLETE。557采样Q4源递归3899manifest/object已LOCAL_ONLY保全，非全逐tick流；未改TTL/配置/服务/授权。实施GPT-6.1 Sol/medium、开发provider元数据NOT_EXPOSED。 独立复核 [ACCEPT_COLLECTION_ASSESSMENT_ONLY](../evidence/arch-008/2026-11-04/close-review.json)（GPT-6.1 Sol/medium），仅采样收尾评估获接受，整体仍PENDING。
+  Evidence: [执行session](../evidence/arch-008/2026-11-03/session.json)、[当前只读预检](../evidence/arch-008/2026-11-03/preflight.json)、[采样状态](../evidence/arch-008/2026-11-03/collector-status.json)、[部分样本保全](../evidence/arch-008/2026-11-03/preservation.json)；[现场协议](runbooks/ARCH008-FIELD-ACCEPTANCE.md)与[准备验收](../evidence/arch-008/independent-preparation-review.json)保留。用户已授权开始，PID84279每60秒有界采样至11月4日15:10，无业务写入/模型调用/服务重启/通知/演练。11月3日夜盘已错过不追认，下一候选11月4日trading_date外部包络11月3日20:55→次日15:00；官方SHFE当前时段/假日旁证与原weekday pin provenance分列，未改日历，开窗前现场与临时调整仍须复查。14角色/authority当期通过，午休service RECOVERING且存储AG Q4已过期，非当前执行新鲜度通过；空hypothesis与真实OHLCV/volume/OI缺口仍在。部分7manifest/object已local-only保全，完整窗口尚待补齐。实施GPT-6.1 Sol/medium、provider元数据NOT_EXPOSED，5项collector测试通过，独立复核 [ACCEPT_PARTIAL_COLLECTION_ONLY](../evidence/arch-008/2026-11-03/start-review.json)（GPT-6.1 Sol/medium）；完整日、自然交易复盘、实验后续消费及另行授权演练仍PENDING。
+
+## 既有历史进展（保留原始时间与结论）
+
+2026-10-12 15:01 CST `GROK-007` 启停路径补测暴露现场确认窗口限制：专用 Bot 的 stop/start 即时响应分别为 `SERVICE_STOP_UNVERIFIED`/`SERVICE_START_UNVERIFIED`；后续读回 launchd PID 85887，但 stop fence 使 resume 返回 `SERVICE_STOP_IN_PROGRESS`。owner `service start` guard 通过并清除 fence；当时日盘已收市、Q4 停在 15:00，故服务为 `RECOVERING` 且账户安全保持暂停，留待下一交易窗口核对 RUNNING/Q4 后再 resume。无订单。修复版例程签到统计仍 `field_verified=false`，无人值守稳定节奏未证明。GROK-007 保持 `IN_PROGRESS`。Evidence：[`p6-field-progress-2026-10-12.json`](../evidence/grok-007/p6-field-progress-2026-10-12.json)。
+
+2026-10-12 14:56 CST `GROK-007` 现场进展：专用 Bot 实际完成模拟服务 pause/resume，受保护 restart 将 PID 37740→84238；`SERVICE_RESTART_GAP` 于 14:53:14 关闭，重启后数据库绑定、RUNNING、心跳/Q4 新鲜、空仓无挂单、`execution_authority=false`。Bot 修复版 5 分钟例程仍 enabled，但签到数仍为 21、最后签到 14:50:30、`field_verified=false`；本次 Bot 的 `service start` 请求仅检查到服务已运行而未调用启动命令。日报/周报有历史 Bot 确认，10/12 日报尚未到 15:30 冻结。`GROK-007` 继续 `IN_PROGRESS`，剩稳定无人值守周期与 Bot start 入口现场证明。Evidence：[`p6-field-progress-2026-10-12.json`](../evidence/grok-007/p6-field-progress-2026-10-12.json)。执行器 Codex，精确模型 profile/effort `NOT_EXPOSED`；本进展未作独立复核。
+
+2026-10-12 `GROK-006` 已完成：真实专用 Bot 的一次模拟 OPEN、后续真实 Q4 入场与保护平仓、持久复盘及 7 条源事实、冻结假设的五工具实验与幂等落库均已验收。Bot 于 14:27:05 声明冻结假设、14:31:56 读回匹配引用的结果；独立 GPT-6 Sol/high 任务级复核 `ACCEPT`，最终 `make check` 1164 contract 通过。实验裁决 `REJECT`，仅注册研究基线，无策略激活；流程完成不代表策略有效。Evidence：[`p5-hypothesis-experiment-2026-10-12.json`](../evidence/grok-006/p5-hypothesis-experiment-2026-10-12.json)、[`p5-first-flowtest-2026-10-12.json`](../evidence/grok-006/p5-first-flowtest-2026-10-12.json)。`GROK-007` 的稳定无人值守例程与日报现场验收仍单独保持 `IN_PROGRESS`。
+
+2026-10-12 10:07 CST `GROK-006`：用户授权的一次真实Bot模拟工程验证单已完整走通。固定提案prop-flowtest-ag2612-20261012-codex-v1成功，09:43:18 SHORT1以14918成交，10:00:17后续真实Q4触发保护并以14925买回；10:02:27复盘review-flowtest-ag2612-20261012-1000已COMPLETED并持久化TradeReview/Reflection与7条源事实。已实现-105、费用22.38225、净-127.38225，现金999872.61775，账本精确对平，唯一验证开仓无重复。新持仓直接订阅绑定KeyError已获独立GPT-6 Sol/high ACCEPT17/17及make check1162通过；仅在真实平仓后暂停/停止/启动加载，以10:03:58真实direct Q4恢复旧中断，已恢复原main-only配置与最终PID37740，10:06:52恢复COMPLETED，RUNNING、未暂停、空仓零挂单、无未关闭中断，旧6条日限价事实未改。Bot已通知停止重复验证并恢复普通研究。本单为工程验证，不代表策略有效；仍缺假设实验验证等整体Acceptance，任务保持IN_PROGRESS。Evidence：`evidence/grok-006/p5-first-flowtest-2026-10-12.json`。
+
+2026-10-12 `GROK-006`：首笔真实模拟成交后的实际合约新增订阅暴露 `SHFE.ag2612` 规则加载 `KeyError`。离线修复从已通过启动准入的确约元数据预绑定 direct 别名，rule loader 与 symbol_contracts 共用同一绑定，实际 direct 订阅仍仅在持久持仓/挂单出现时加入；主连漂移不改变旧确约保护。空仓启动→成交后新增 direct→主连漂移链路已红绿复现，独立复核 17/17 `ACCEPT`，最终 `make check` 1162 contract 通过。生产当前有一手持仓，未重启/部署/写生产库，旧主连实际 AG Q4 仍持续触发既有保护；整体 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-live-exposure-symbol-binding-fix-2026-10-12.json`。
+
+2026-10-12 09:43 CST `GROK-006`：用户再次明确要求现在执行一次模拟工程验证单，09:42:15已向专用真实Bot传达，固定提案prop-flowtest-ag2612-20261012-codex-v1。提案COMPLETED/TRADE，SHORT1，09:43:18后续真实Q4驱动成交14918，费用11.18850，保护14921；实际成交止损距离3 tick（计划参考14919按2 tick）。目前尚有一手持仓，平仓/复盘未发生，不宣称闭环完成。新增直接持仓订阅SHFE.ag2612暴露启动rule-loader缺少绑定的KeyError，导致RECOVERING；主订阅仍持续消费实际AG Q4并执行保护，正在最小修复。有仓未绕门禁重启、未改止损或制造行情、未追加第二单。任务保持IN_PROGRESS。Evidence：`evidence/grok-006/p5-first-flowtest-2026-10-12.json`。
+
+2026-10-12 09:27 CST `GROK-006`：用户要求去掉人为按交易日续批的限制已部署。持续 AG2612 一手模拟授权候选获独立 GPT-6 Sol/high ACCEPT，隔离相关29项与幂等修复2项通过，实现侧最终make check（1160 contract）通过。09:25暂停且空仓零挂单，受控停止并回读确认卸载，保留v6备份后原子安装v7（94401cfc）；启动PID27551，AG/AU恢复新鲜Q4，全部6条历史日限价及旧派生规则字段、账户现金100万/零盈亏零费用均未变。09:27恢复任务COMPLETED，RUNNING、paused=false、空仓零挂单，真实路由仍禁用。首次stop/start即时轮询UNVERIFIED，随后回读分别证实卸载和运行，不以尝试代替成功；授权不再有单日匹配或人为到期，AU与既有交割/行情/账户/风控门禁不变。未发送新Bot测试单、未制造订单或复盘，整体Acceptance仍缺，任务保持IN_PROGRESS。Evidence：`evidence/grok-006/p5-continuous-ag-training-activation-2026-10-12.json`。
+
+2026-10-10 `GROK-006`：用户进一步明确移除人为逐交易日开仓授权期限。未发布的 10 月 12 日单日草案已标记为 superseded；新候选提供 AG2612 持续的一手本机模拟 OPEN 授权，现有 operator pause 阻断新 OPEN，AU 仍禁开。10 月 12 日已落库日限价的经济/政策摘要及旧派生规则身份保持原样；未来交易日仍须新鲜真实 Q4 当日价限、次日平仓依据与日历覆盖，12 月交割禁开边界继续有效。候选、manifest 与隔离回归已备，完整检查和独立终审以 Evidence 最终结果为准；休市无新鲜行情，尚未部署或重试 Bot 流程单，生产仍为 v6。下个合格 Q4 窗口由统筹方受控加载。任务保持 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-oct12-ag-training-rule-2026-10-10.json`。
+
+2026-10-09 22:35 CST `GROK-006` 无 TradePlan 决策的 `0025` lineage 约束修复已在磁盘完成：`DEFER` 不写仅适用于 `TRADE` 的谱系列，隔离 PostgreSQL 红绿回归及 GROK-004 operator/runtime 28 项集成及最终 `make check` 通过；独立 GPT-6 Sol/high 指派身份 4 项复核 ACCEPT，运行 owner 未加载新代码。此前称“现有 OPEN/no-plan 故障”应限定为潜在分支冲突：当前自然 OPEN 生成计划或抛错，回归以受控 owner stub 检验无计划分支，无需因此重启有新鲜行情的生产服务。统筹方 22:32 只读回读 RUNNING、PID74193、空仓零挂单，13:39–13:40 的真实领取→`NO_TRADE` 提案→引用提案的完成→签到均 `COMPLETED`；之后至 22:32 零新 operator 命令，稳定自主例程未验收。真实模拟开平仓、复盘及实验验收仍缺，任务保持 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-open-no-plan-defer-fix-2026-10-09.json`](../evidence/grok-006/p5-open-no-plan-defer-fix-2026-10-09.json)。
+
+2026-10-09 13:31 CST `GROK-006` 研究完成状态修复已加载生效：13:27通过 operator 暂停新开仓并确认空仓零挂单；13:30新鲜 Q4 恢复后，受控 restart 门禁 `allowed=true`，PID29195→74193。13:30:55新版 owner 恢复真实新鲜行情，13:31:01恢复命令 `COMPLETED`，最终RUNNING、paused=false、现金100万、费用/已实现盈亏0、空仓零挂单、真实路由仍禁用。Bot已读新 Skill并确认失败走 tasks.fail，成功完成须引用持久提案；未在生产注入虚构命令验收，重启后真实 Bot 完成链仍待自然执行。此错误完成门禁切片已复核/测试/部署，GROK-006整体真实开平仓、复盘/实验验收仍缺，保持 `IN_PROGRESS`；既有 OPEN/no-plan DEFER 约束错误另行保留。Evidence：`evidence/grok-006/p5-research-completion-fix-2026-10-09.json`。
+
+2026-10-09 13:14 CST `GROK-006` 研究完成门禁修复离线通过：GPT-6 Sol/xhigh 指派身份实现，独立 GPT-6 Sol/high 指派身份 `ACCEPT`。`tasks.complete` 必须引用同合约/交易日、当前领取窗口中已处理成功并持久化决策的 `outcome.proposal_request_id`，不可重复引用；失败、未处理、错误匹配与提案决策前预提交均拒绝。Bot 操作说明已更新且13:10只读确认理解；不改写11:31历史错误完成。隔离50项相关集成、独立20项集成/契约、最终 `make check`（1154 contract、mypy200）通过，无迁移。运行 owner 仍为旧PID29195，午休暂无新鲜行情，待13:30行情恢复后通过受控 restart 加载。另发现既有 OPEN/no-plan DEFER 与0025 lineage约束冲突，此切片未修复，不宣称该路径验收通过。Evidence：`evidence/grok-006/p5-research-completion-fix-2026-10-09.json`；整体任务保持 `IN_PROGRESS`。
+
+2026-10-09 `GROK-006` 研究完成状态修复正在实施：用户明确要求修复 AU 提案失败后仍完成待办的问题；按模型政策指派 GPT-6 Sol/xhigh，只处理该状态门禁及 Bot 操作说明，隔离回归与独立复核后再加载生产。历史错误完成记录保留，不改写业务事实。任务保持 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-research-completion-fix-2026-10-09.json`。
+
+2026-10-09 12:47 CST `GROK-006` 自动研究与签到已恢复：专用 Bot UI 报告10:53平台自动触发成功，恢复指令与自动报告之间无人工研究提示；生产回读 AG 两条 `NO_TRADE` 提案（10:55、11:19）及签到均 `COMPLETED`。最近签到12:27、12:32、12:37、12:42、12:47持续落库，说明当前确有自主执行，但不能证明严格稳定五分钟或定位此前平台失败根因。owner PID29195心跳正常，空仓零挂单；报价止于11:29:59、午休期间RECOVERING。AU午休前后两次提案失败，Bot报告无决策仍完成研究待办，后续核对；真实模拟开平仓、复盘、实验验收仍缺，任务保持 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-routine-repair-2026-10-09.json`。
+
+2026-10-09 09:09 CST `GROK-006` 自动例程修复继续：Mac 已解锁，09:02:37 恢复完整模拟研究指令并由 UI 核对；旧例程恢复原提示且保持暂停，仅修复版启用。Bot 最新平台快照报告修复版 08:27:46 FAILED，并报告 03:41 曾触发但已超诊断窗口、未做业务；不能再推断平台从未触发，也不能证明正常周期。至09:09:30（恢复后超过五分钟）生产零新 operator 命令，仍未恢复自主研究/签到。客户端 0.68.1 稳定版无更新，行情服务此前09:02只读核对正常；平台原始失败原因桌面与 Bot 均不可见，已按官方文档请求用户提供手机版 Run History 失败截图。任务保持 `IN_PROGRESS`，无代码/规则/owner 变更。Evidence：`evidence/grok-006/p5-routine-repair-2026-10-09.json`。
 
 版本：`3.0-proposed`<br>
 最后更新：2026-09-24
 任务状态唯一来源：本文件
 
+2026-10-09 04:11 CST `GROK-006` 自动例程修复尚未成功：00:20 本机只读连接正常；原例程缩为查询/签到仍无自动命令，00:29 创建替代例程并暂停保留旧例程，替代平台快照为 never run；00:35 改纯消息诊断、00:37 提交无前缀单条标准 cron，至04:11聊天仍无自动测试消息，库中00:19后零新命令。诊断截止02:35已过，不能算恢复。准备恢复完整研究指令时 CUA 明确返回 Mac 锁屏且自动解锁失败，恢复请求未发送，须用户手动解锁后继续。当前旧例程暂停且保留查询诊断，新例程启用但纯消息诊断已过期；owner PID29195 心跳正常、空仓零挂单、休市 RECOVERING。平台原始调度错误不可见，不推断确定根因；未改代码/交易规则/owner。Evidence：`evidence/grok-006/p5-routine-repair-2026-10-09.json`；任务保持 `IN_PROGRESS`。
+
+2026-10-08 23:54 CST `GROK-006` 人工触发的后续培养轮已落库：Bot 读取 5262 条采样报价，报告此前空头条件触发、多头条件未成立；因已下跌后追价、owner 2 tick 保护与当前波动不匹配而提交 `NO_TRADE`。领取、提案、完成、签到四条命令全部 `COMPLETED`（最后 23:53:48），没有订单。这是有前后假设检验的研究记录，不是策略实验通过，也不能证明自动例程恢复。Evidence：`evidence/grok-006/p5-manual-hypothesis-followup-2026-10-08.json`；任务保持 `IN_PROGRESS`。
+
+2026-10-08 23:52 CST `GROK-006` 现有专用例程再次由 Bot 报告调度更新成功（23:41），但保存后的 cron 原文不可见，UI 仍显示每 5 分钟；至 23:50:09 生产仍无新自动命令。UI 已核对夜盘窗口跨至次日 02:35；Grok Bot 0.68.1 稳定版及其电脑均显示最新，无更新可用。自动执行仍未恢复/验收，具体平台错误不可见；继续人工触发研究时必须明确标记，不能混作自主周期。Evidence：`evidence/grok-006/p5-routine-trigger-failure-2026-10-08.json`；任务保持 `IN_PROGRESS`。
+
+2026-10-08 23:33 CST `GROK-006` 自动执行核对：今晚 22:47/23:00 研究签到均手动对话提示产生，不能称自主例程正常。23:12 前 UI 暂停再恢复现有例程后无新命令；23:24 Bot 报告同 ID 五分钟调度重存成功，同时本机连接错误 `temporarily unreachable`。23:27 原 Grok Bot 桌面应用退出重开后，Bot 的只读 probe 报告设备在线且 `routine next=OK`，本机 owner PID29195/行情始终正常。然而至 23:33:34（完整五分钟窗口后）仍无自动领取/提案/签到。设备连接已恢复，定时执行尚未恢复/验收；具体平台调度错误和运行历史在现有工具不可见，不推断根因。账户未暂停且空仓，任务保持 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-routine-trigger-failure-2026-10-08.json`。
+
+2026-10-08 23:01 CST `GROK-006` 只读历史报价入口已完成独立 GPT-6 Sol/high 指派身份复核 `ACCEPT`、隔离 8/8 定向测试及根任务 `make check`（1154 contract、mypy 200）。真实专用 Bot 已读取 3673 条报价和 25 个五分钟采样桶，分析先涨后回落及多空反证，提交 `prop-ag2612-20261008-2302` 的 `NO_TRADE`；领取/提交/完成/签到四条生产命令回读均 `COMPLETED`，仍无订单。随后纠正 Bot 将最早采样称开盘价、以振幅推断卖压，以及把结构失效位当 owner 止损的问题：当前实际保护为默认 2 tick、没有 Bot 主动退出路由。只读入口无需 owner 重启/迁移，真实开平仓、复盘/实验和稳定无人值守周期仍缺，任务保持 `IN_PROGRESS`。Evidence：`evidence/grok-006/p5-q4-quote-history-offline-2026-10-08.json`。
+
+2026-10-08 22:47 `GROK-006` 夜盘专用 Bot 在人工提示重连后完成真实日报确认、AG2612 研究领取、`NO_TRADE` 和签到，六条生产命令均 `COMPLETED`，无订单/成交；服务持续消费 Oct9 Q4，账户未暂停且空仓。有界只读 `operator market history` 已实现，GPT-6 Sol/high 指派身份独立复核 `ACCEPT`，隔离 4 集成 + 4 契约通过；报价/消费双时间截止、单确约/交易日与有界采样已验证，生产只读实测取得 3627 条报价和 24 个五分钟采样桶，已交真实 Bot 使用。不得将采样中间价当成交 K 线或假装已有成交量/持仓量。仍缺真实 OPEN、后续行情开平仓、真实复盘及实验验证；不以人工重连证明稳定例程。任务保持 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-night-bot-reconnect-2026-10-08.json`](../evidence/grok-006/p5-night-bot-reconnect-2026-10-08.json)。
+
+2026-10-08 15:53 `GROK-006` 用户授权的本机训练假设 v6 已获独立 GPT-6 Sol/high 指派身份限定范围 `ACCEPT`，15/15 定向契约与 `make check`（1153 contract）通过，并安装到生产模拟服务；v5 历史和 10 月 8 日两条持久日限价依据核对一致。服务 PID 29195 正运行但因休市处于 `RECOVERING`，stop fence 已清，`resume` 任务完成；账户现金 100 万、空仓、零挂单。仅 10 月 9 日 AG2612 可在新鲜 Q4 与 owner 风控通过后逐提案/同时持仓最多 1 手，AU 和 10 月 12 日禁开；同日全平后可再次提案，未声称“每日累计最多 1 手”。专用 Bot 已收到夜盘自主判断指令，尚无交易事实。Evidence：[`evidence/grok-006/p5-ag-training-rule-activation-2026-10-08.json`](../evidence/grok-006/p5-ag-training-rule-activation-2026-10-08.json)；`GROK-006`/`GROK-007` 仍 `IN_PROGRESS`。
+
+2026-10-08 用户明确调整 `GROK-006` 模拟验收取舍：允许将旧合约参数作为**标明来源和不确定性的本机训练假设**，优先推进真实行情上的 Agent 自主判断、模拟提案和复盘；不要求把每项过时参数当成当日交易所事实。真实订单路由仍关闭，确定性账户/风控/订单/成交/账本、鲜活 Q4、当日价限、次日可平仓保护和复盘来源门禁不放宽。10 月 8 日收盘参数已发布，后续候选优先使用已公开值，再对未知未来值作保守假设。`GROK-006` 保持 `IN_PROGRESS`。
+
+2026-10-08 日盘 `GROK-006` 真实 Q4 已恢复：修正整份规则到单品种投影的首次摘要误判后，AG2612/AU2612 均写入今日确约日限价事实，最终分别有 155/154 条行情标记；受控重启后中断由新鲜报价关闭。独立 GPT-6 Sol/high 指派身份复核首次投影门禁 `ACCEPT`，三相关契约文件 25/25、最终 `make check` 1151 contract 通过。15:00 收盘后服务安全卸载，账户暂停、空仓、零挂单，OPEN 仍未授权。现场证据与剩余缺口见 [`evidence/grok-006/p5-october-live-q4-and-restart-2026-10-08.json`](../evidence/grok-006/p5-october-live-q4-and-restart-2026-10-08.json)；`GROK-006`/`GROK-007` 仍 `IN_PROGRESS`。
+
+2026-10-08 `GROK-006` 政策换日离线修复获独立 GPT-6 Sol/high 限定范围 `ACCEPT`：当前/下一交易日可用不同已审阅来源政策，未来政策参与快照身份，空仓重启也核对已存 Q4 历史权限。隔离 PostgreSQL 合并测试 39/39、完整 `make check`（1150 contract）通过。运行中的生产 PID 尚未加载此修复，且 OPEN 仍禁止；两项任务继续 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-policy-rollover-offline-2026-10-08.json`](../evidence/grok-006/p5-policy-rollover-offline-2026-10-08.json)。
+
+2026-10-08 11:46 `GROK-006` 今日日日盘只可平仓动态规则 v5 经独立 GPT-6 Sol/high 限定范围复核接受并安装；生产暂停、空仓、零挂单，服务 PID 78919 已启动且心跳新鲜。午休尚无新鲜 Q4，待下午日盘验证消费、中断恢复；OPEN、模拟成交、Bot 复盘和 10 月 9 日夜盘均未获此规则放行。`GROK-006`/`GROK-007` 仍 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-day-only-close-only-activation-2026-10-08.json`](../evidence/grok-006/p5-day-only-close-only-activation-2026-10-08.json)。
+
+2026-10-08 开市只读核对：AG2612/AU2612 有新鲜元数据报价，10 月 8 日结算参数尚未发布；生产 `0026` 仍暂停、空仓、无挂单，服务未加载。旧规则已过期，10 月 8/9 日只可平仓候选尚未获生产规则接受，因此未启动服务或开放 OPEN。`GROK-006`/`GROK-007` 保持 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-open-session-preflight-2026-10-08.json`](../evidence/grok-006/p5-open-session-preflight-2026-10-08.json)。
+
+2026-10-07 `GROK-006` 生产 0022→0026 升级：暂停、空仓、零挂单/成交/账本下卸载旧 owner 后迁移，账户现金与计数守恒，新 CLI 查询恢复；独立 GPT-6 Sol/high 指派身份只读复核 `ACCEPT`（仅本次平账户迁移，模型自报 `NOT_EXPOSED`）。新服务在休市期间保持未加载。规则审批和真实行情/Bot 现场验收仍缺，两项任务保持 `IN_PROGRESS`。Evidence：[`evidence/grok-006/p5-production-schema-upgrade-2026-10-07.json`](../evidence/grok-006/p5-production-schema-upgrade-2026-10-07.json)。
+
+2026-10-07 `GROK-006` 官方品种细则只读复核获 GPT-6 Sol/high 独立确认：AG/AU 2612 乘数、tick 与一般客户月度限仓阶段有据；旧 v4 的 AG 2700 手为下一阶段值、AU 5000 手无细则依据，旧 AU 10 元/手与基础收费表 20 元/手有差异。确约开平今费、每日数量限制和次日条件规则仍未审完，未放行生产 OPEN。`make check` 通过（1145 contract）；详见 [`evidence/grok-006/p5-october-product-rule-preflight-2026-10-07.json`](../evidence/grok-006/p5-october-product-rule-preflight-2026-10-07.json)。
 2026-10-04 `GROK-006` 官方来源复核：上期所确认 10 月 8 日恢复交易，假期 AG2612/黄金保证金与节后条件调整已逐项记录；10 月参数表的 10 月 12/16 日行不能提前当作 10 月 8 日规则。仍缺经过审阅的当日完整经济 release 和首条真实 Q4 日限价来源，未改变生产只可降险状态。Evidence：[`evidence/grok-006/p5-october-authority-review-2026-10-04.json`](../evidence/grok-006/p5-october-authority-review-2026-10-04.json)。
 
 2026-10-04 `GROK-006` 生产只读快照升级预演：保留原角色所有权的一次性克隆从 `0022` 迁移至 `0026`，账户与业务事实数量不变，历史归因及 stop fence 新列为空；临时库和转储已删除，生产未变。首次省略所有权的克隆权限失败已纠正，详见 [`evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json`](../evidence/grok-006/p5-production-upgrade-dryrun-2026-10-04.json)。生产部署和真实行情现场验收仍缺，任务保持 `IN_PROGRESS`。
@@ -79,10 +540,11 @@
   Status: COMPLETE（2026-09-23）；负责人：Codex；初始实现 `gpt-5.6-sol/xhigh`，独立 `gpt-6-sol/high` 复核接受（委派元数据；复核执行环境仅暴露 GPT-6）。版本化 JSON、幂等命令/任务/outbox、研究与复盘待办租约、过期上下文与复盘领取围栏均已验证。Evidence：[`evidence/grok-004/p3-operator-2026-09-23.json`](../evidence/grok-004/p3-operator-2026-09-23.json)。隔离 PostgreSQL 跨 P1–P3 38 项、独立复核 21 项及 `make check`（1095 contract）通过；launchd 服务重启后固定账户与新鲜行情仍在，Bot 现场验收留待 P4–P6。
 - [x] `GROK-005`（P4）真实 Grok Bot 提案接入。
   Status: COMPLETE（2026-09-23）；专用「futures-agent-os 模拟」Bot 与仓库 Skill 已创建，旧 Bot 和例程未改动。真实 Bot 在本机专用库领取新鲜研究待办、读取当时 Q4 上下文、独立提交 `NO_TRADE`，提案和待办任务均 `COMPLETED`，系统决策表与状态回读一致。两次 `SNAPSHOT_UNAVAILABLE` 失败保留在 Evidence，发现并修复旧待办过期过滤及新鲜重复报价误清快照缓存；独立复核接受。Evidence：[`evidence/grok-005/p4-real-bot-2026-09-23.json`](../evidence/grok-005/p4-real-bot-2026-09-23.json)。跨 P1–P4 PostgreSQL 39 项及 `make check`（1095 contract）通过；仍无模拟成交，不计入 P5/P6 交易现场验收。
-- [ ] `GROK-006`（P5）统一复盘、反馈、经验与实验关联。
-  Status: IN_PROGRESS（2026-09-23 开始；2026-09-24 阶段进展）；P4 Evidence 已通过后开始。研究实验、候选验证及建议代码经过 GPT-6 Sol/xhigh 后续修复和 GPT-6 Sol/high 独立复核；早期 GPT-5.6 工作发生在用户模型覆盖要求之前，之后仅使用 GPT-6 Sol/Luna。初次 `make check` 通过（1119 contract），独立复核报告 27 项 P5 测试通过，采集复核另报告 32 项通过，精确命令未记录。后续 GPT-6 Sol/high 独立复核接受实现与 `daily_drawdown` 修复：新隔离库复现 54 项 GROK 集成测试通过，`make check` 为 1119 contract、20 property、2 schema、1 unit；复核数据库已删除。官方 SHFE 日线实验为 `REJECT`，仅注册 `REGISTERED_RESEARCH_ONLY` 基线；本机生产库已迁移 0019，仍为 1 个账户、0 订单、0 成交。11:17 CST 隔离临时采集曾取得 AG 三样本 Q4；生产服务约 11:32 CST 仍无新鲜快照，随后在 13:30–15:00 CST 真实消费 AG/AU 各 2886 条合格报价并关闭先前采集/重启空档。收盘后服务为 `RECOVERING`、订单/成交/账本仍为 0。Evidence：[`evidence/grok-006/p5-progress-2026-09-24.json`](../evidence/grok-006/p5-progress-2026-09-24.json)、[`evidence/grok-006/p5-production-capture-2026-09-24.json`](../evidence/grok-006/p5-production-capture-2026-09-24.json)。18:05–18:06 CST 真实专用 Grok Bot 在合成隔离库领取复盘任务并提交复盘，任务均 `COMPLETED`；只读回读有 TradeReview/Reflection、7 条不可变事实，Bot 认定脚本 OPEN/报价不是自身决策，过程/结果 `POOR`、执行 `GOOD`、市场路径 `UNKNOWN`，未生成 LessonCandidate。该演练不计生产现场验收；独立复核早于 Bot 提交，不表示 reviewer 检查过 Bot 的复盘。P5 最终 Acceptance 尚未完成。剩余条件：生产新鲜 Q4 上真实 Bot OPEN 被接受、真实后续行情成交与平仓、生产交易复盘落盘并回读、一个假设完成实验验证。Evidence：[`evidence/grok-006/synthetic-rehearsal-2026-09-24.json`](../evidence/grok-006/synthetic-rehearsal-2026-09-24.json)。
-- [ ] `GROK-007`（P6）Routine、日报、手册与现场验收；待前项验收。
-  Status: IN_PROGRESS（2026-09-25 开始，仅离线功能开发）；经用户于 2026-09-25 授权调整实施顺序：上期所中秋/国庆休市期间，先开发 GROK-007 中不依赖真实开市的部分，GROK-006 生产现场验收留待开市后补齐。两类工作分开记录，均不因此标记 COMPLETE。
+- [x] `GROK-006`（P5）统一复盘、反馈、经验与实验关联。
+  Status: COMPLETE（2026-10-12）；最终 Acceptance 见本页最新完成记录及两份现场 Evidence。以下保留早期阶段历史：P4 Evidence 已通过后开始。研究实验、候选验证及建议代码经过 GPT-6 Sol/xhigh 后续修复和 GPT-6 Sol/high 独立复核；早期 GPT-5.6 工作发生在用户模型覆盖要求之前，之后仅使用 GPT-6 Sol/Luna。初次 `make check` 通过（1119 contract），独立复核报告 27 项 P5 测试通过，采集复核另报告 32 项通过，精确命令未记录。后续 GPT-6 Sol/high 独立复核接受实现与 `daily_drawdown` 修复：新隔离库复现 54 项 GROK 集成测试通过，`make check` 为 1119 contract、20 property、2 schema、1 unit；复核数据库已删除。官方 SHFE 日线实验为 `REJECT`，仅注册 `REGISTERED_RESEARCH_ONLY` 基线；本机生产库已迁移 0019，仍为 1 个账户、0 订单、0 成交。11:17 CST 隔离临时采集曾取得 AG 三样本 Q4；生产服务约 11:32 CST 仍无新鲜快照，随后在 13:30–15:00 CST 真实消费 AG/AU 各 2886 条合格报价并关闭先前采集/重启空档。收盘后服务为 `RECOVERING`、订单/成交/账本仍为 0。Evidence：[`evidence/grok-006/p5-progress-2026-09-24.json`](../evidence/grok-006/p5-progress-2026-09-24.json)、[`evidence/grok-006/p5-production-capture-2026-09-24.json`](../evidence/grok-006/p5-production-capture-2026-09-24.json)。18:05–18:06 CST 真实专用 Grok Bot 在合成隔离库领取复盘任务并提交复盘，任务均 `COMPLETED`；只读回读有 TradeReview/Reflection、7 条不可变事实，Bot 认定脚本 OPEN/报价不是自身决策，过程/结果 `POOR`、执行 `GOOD`、市场路径 `UNKNOWN`，未生成 LessonCandidate。该演练不计生产现场验收；独立复核早于 Bot 提交，不表示 reviewer 检查过 Bot 的复盘。2026-09-24 当时 P5 最终 Acceptance 尚未完成；以下条件现已于 2026-10-12 验收：生产新鲜 Q4 上真实 Bot OPEN 被接受、真实后续行情成交与平仓、生产交易复盘落盘并回读、一个假设完成实验验证。Evidence：[`evidence/grok-006/synthetic-rehearsal-2026-09-24.json`](../evidence/grok-006/synthetic-rehearsal-2026-09-24.json)。
+- [ ] `GROK-007`（P6）Routine、日报、手册与现场验收。
+  Status: SUPERSEDED_BY_ARCH-000（2026-10-12；用户要求恢复内部 Agent 架构，未完成验收迁入 ARCH-001/002/006/008，不计 COMPLETE）。
+  历史状态: IN_PROGRESS（2026-09-25 开始；离线功能已完成，真实现场验收部分完成，稳定周期仍未证实）；经用户于 2026-09-25 授权调整实施顺序：上期所中秋/国庆休市期间，先开发 GROK-007 中不依赖真实开市的部分，GROK-006 生产现场验收留待开市后补齐。两类工作分开记录，均不因此标记 COMPLETE。
   离线功能开发范围：专用 Bot 的例行领取节奏与状态摘要、过期交易判断跳过、积压复盘与日报按时间顺序处理、确定性日报、操作手册、服务启动/停止/受控重启与暂停入口；只使用新建的一次性测试库验证，不指向 `fao_grok_simulation` 或既有合成演练库，不制造生产订单、退出行情、Bot 判断或复盘。
   真实现场验收（GROK-006/007 共同，待开市）：生产新鲜 Q4 上真实 Bot OPEN 被接受、真实后续行情成交与平仓、真实交易复盘落盘、一个假设完成实验验证；真实 Bot Routine 的实际最短稳定周期、无人值守领取、日报领取与用户经 Bot 完成启动/查询/暂停/恢复；以及带新日历模板的安全重启恢复。隔离合成演练只证明链路可运行，不能替代上述任何一项。
   2026-09-25 离线进展：迁移 `0020_grok_007_operations`；`operator routine next|checkin`（下一动作、状态摘要、仅变化时提示、周期统计）、领取顺序（复盘先于同时或更晚到期的日报，研究最后，过期研究自动跳过）、服务冻结日报（上海 15:30 截止、按已消费行情折叠休市、现金与账本对账、已实现/未实现分离、Bot 以 `report_sha256` 确认）、`operator report daily`、`operator service status|start|stop|restart`（plist 数据库绑定校验、停止须暂停且无持仓挂单、重启须运行中且行情新鲜）、运行手册与 Bot 例程配置。独立子代理复核（Claude Opus 5.5，非政策要求的 GPT-6 Sol）无阻断，3 项重要问题（过期复盘租约使例程停在 IDLE、不可提交的复盘无限阻塞日报、数据库身份比较漏端口）及多项次要问题已修复并补测试；修复后在新一次性库上 GROK 集成 60 项通过、迁移往返通过，库已删除；`make check` 通过（1124 contract）；修复未经第二次独立复核。经用户同意，生产库已于 2026-09-25 02:57 CST 迁移到 0020（未重启；账户现金 1000000、订单/成交/账本 0 与迁移前一致，PID 42636 心跳继续）；带新日历的受控重启待开市。实现为 Cursor Claude Opus 5.5（effort `NOT_EXPOSED`，宿主无 GPT-6，属记录在案的模型偏离）。2026-09-25 后续：每周六 10:00 策略对比已实现（迁移 `0021`、`operator report weekly`、`STRATEGY_COMPARISON` 待办、复盘先于周对比、Bot 以 `report_sha256` 确认、空周仍冻结以便对照研究基线、现场提案无基线引用时写明归因不可用）。一次性库 `fao_grok007_weekly2_20260925` 上 GROK 集成 61 项通过、0021 往返迁移通过后已删除；`make check` 通过（1125 contract）。生产库仍为 0020，未迁移 0021、未重启。周对比独立复核因连接失败没有结论，仍待补做。Evidence：[`evidence/grok-007/p6-offline-2026-09-25.json`](../evidence/grok-007/p6-offline-2026-09-25.json)。

@@ -1,0 +1,75 @@
+{
+  "schema_version": "arch008-research-source-audit/1",
+  "recorded_at": "2026-11-04T15:04:33Z",
+  "status": "SOURCE_TRACE_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "provider_reasoning_metadata": "NOT_EXPOSED",
+  "production_mutations": false,
+  "gaps": [
+    {
+      "kind": "MISSING_RESEARCH_MARKET_PROJECTION",
+      "source": "src/futures_agent_os/agent_orchestration/arch_shadow.py:SourceQuoteReader.read",
+      "observation": "Reader supplies only the last three consumed bid/ask marks, learning inputs and optional canonical owner facts; it does not supply research_fields or executable hypotheses. Returned is_trade_bar and has_volume_or_open_interest are explicitly false.",
+      "effect": "Strategy's default required OHLCV, volume and open_interest cannot pass purpose-qualified field validation."
+    },
+    {
+      "kind": "MISSING_EXECUTABLE_HYPOTHESIS_BRIDGE",
+      "source": "src/futures_agent_os/agent_orchestration/arch_experts.py:schema,prompt,ExpertShadowCoordinator",
+      "observation": "Main may propose a non-null research_binding without a registry entry. Research's generic artifact does not contain a typed executable HypothesisSpec; Main selects its binding before the Research role runs.",
+      "effect": "Empty registry does not itself block hypothesis proposal, but there is no installed native proposal-to-preregistered-experiment bridge."
+    },
+    {
+      "kind": "MISSING_EXACT_POST_TRADE_REGISTRATION",
+      "source": "scripts/run_arch007_learning_daemon.py:ExactRegisteredBackend",
+      "observation": "FREEZE requires one exact original Main binding in the explicit learning registry, and then requires the prepared binding to equal that original binding.",
+      "local_configuration": ".runtime/arch007-learning-bindings.json",
+      "local_configuration_entries_observed": 0,
+      "effect": "A future close can complete its independent review, but cannot freeze or experiment an unregistered original hypothesis; NEED_MORE_DATA is correct."
+    },
+    {
+      "kind": "LIMITED_EXECUTABLE_RESEARCH_LANGUAGE",
+      "source": "src/futures_agent_os/research_experiment/mvp_r_003/hypothesis_validator.py",
+      "observation": "Existing validator supports prior_close_return_threshold with frozen direction/threshold allowlists, inverted-signal control and a bounded metric list. Generic hypothesis prose cannot be compiled into arbitrary intraday strategy tests.",
+      "effect": "Reuse the supported language honestly or add an explicitly reviewed compiler and validation policy."
+    },
+    {
+      "kind": "HISTORICAL_TEMPLATE_NOT_ORIGINAL_NATIVE_HYPOTHESIS",
+      "source": "scripts/run_arch_learning_worker.py:GovernedReplayBackend._prepare",
+      "observation": "Current backend always constructs the deterministic historical template rather than hydrating an explicitly frozen native HypothesisSpec.",
+      "effect": "Cannot substitute this template for a different original Main hypothesis merely to populate the registry."
+    },
+    {
+      "kind": "RESEARCH_SCOPE_NOT_CURRENT_DECISION_AUTHORITY",
+      "source": "scripts/run_grok_learning_experiment.py:_issue_shfe_episode",
+      "observation": "Existing governed official historical SHFE data are restricted research-only with decision_or_execution_use=false, bounded source/retention authority and explicit historical episode selection.",
+      "effect": "Can support retrospective hypothesis testing, but historical bars cannot be passed off as current contract decision/execution facts or a forward test."
+    },
+    {
+      "kind": "VERDICT_POLICY_SEMANTICS",
+      "source": "scripts/run_mvp_r_003_discovery.py:_deterministic_verdict",
+      "observation": "Legacy deterministic verdict evaluates three fixed comparisons, not arbitrary free-text falsification_condition.",
+      "effect": "For native hypotheses either register a matching machine-readable decision policy or describe the result as experiment-policy evidence, never universal verification of arbitrary prose."
+    }
+  ],
+  "reusable_capabilities": [
+    "MvpR003ModelWorkloads.generate_hypotheses already produces two or three native structured model hypotheses before experiment execution.",
+    "HypothesisSpec content addressing, HypothesisValidator and MvpR003ExperimentAdapter already bind executable plans, frozen data/config, five deterministic tools and scoped treatment results.",
+    "ExactRegisteredBackend already protects original Main binding identity and LearningWorker already separates source review, freeze, experiment and later research consumption.",
+    "Existing installed strategy_ref authority is distinct from new strategy promotion and model role qualification; proposal-only research must not be falsely gated behind strategy activation."
+  ],
+  "smallest_safe_path": [
+    "Connect separately authorized actual market research data to a bounded PIT projection, preserving exact contract, field semantics, acquisition times and source references; execution still reads fresh Q4.",
+    "Use existing native hypothesis generation and supported executable language before trade to create a nontrading frozen proposal catalog, including explicit limitations and test policy.",
+    "Expose eligible proposal identities and complete content to Main; Main can choose or reject, while the current strategy and owner authority remain unchanged.",
+    "Replay exactly that preregistered hypothesis after natural close, rather than a substituted historical template; later Main consumes only exact matching applicability.",
+    "Require tests, independent review and controlled paused deployment before enabling any changed installed path."
+  ],
+  "not_claimed": [
+    "Current strategy edge or profitability",
+    "Natural field trade, close or learning consumption",
+    "New research source entitlement or grant",
+    "ARCH008 completion"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "ACCEPT_SOURCE_AND_SYNTHETIC_CONTRACTS_ONLY",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "recorded_at": "2026-12-08T03:51:55.721099+00:00",
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/lh_deterministic_entry.py": "a8681ed1491f38bc387c9d49fa9c2aa2f7efce4fe3028675fa32676f27b427c0",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "52703cb692e8ea7419f4d63eb5f262ad94368731aa1dccb02713bed9b383304c",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "035f3abb7fe44cabd5345293a2aea50d9a65ff603c3a7d02f8714125dcd3f489",
+    "tests/contract/test_arch008_lh_deterministic_entry.py": "9442f89b1e0a8503fa7f4b29c4eaae7c135540fdb233be69eafa33d60004c724",
+    "tests/contract/test_lh_entry_plan.py": "b3e30fa928aefb7993b6f099907f6430d7f9557e1d16b110d79fb93c3663ec26"
+  },
+  "validation": {
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_lh_deterministic_entry.py tests/contract/test_lh_entry_plan.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_arch008_review_budget.py tests/contract/test_arch008_strategy_phase_semantics.py tests/contract/test_arch_007_full_phase.py",
+    "passed": 156,
+    "seconds": 17.58,
+    "historical_strategy_replays": 0,
+    "provider_calls": 0,
+    "production_writes": 0
+  },
+  "findings_resolved": [
+    {
+      "finding": "Triggered deterministic branch with closed-trade inputs omitted trade_review_consumption map and failed at Main synthesis with KeyError",
+      "resolution": "Synthesis uses setdefault; new positive regression asserts candidate readiness and only actual Main synthesis consumption"
+    }
+  ],
+  "confirmed": [
+    "Each configured LH round produces both direction evaluations, including missing-data and recovery-gate paths.",
+    "Trigger produces a non-executable deterministic strategy artifact and dispatches model Critic/Portfolio/Risk plus Main synthesis; no trigger avoids proposal model calls.",
+    "Mandatory reviewer veto, owner facts and data assessment gates remain.",
+    "New exact strategy_version/hypothesis binding separates previous discretionary research verdict applicability.",
+    "Full-plan stage recomputes signal and requires exact candidate signal; constrains direction, quantity, entry band, absolute stop/target, risk and time exit.",
+    "Current bars require licensed SIMULATION_DECISION, matching instrument/duration and PIT source timestamps; latest contiguous suffix prevents stale historical gaps from blocking current eligible windows."
+  ],
+  "remaining_limits": [
+    "This review does not approve production installation or confirm the candidate deployment lifecycle.",
+    "Policy change requires runtime bundle/config identity, mode/producer fencing transition, exact runtime activations and canonical resume.",
+    "Natural post-install signal, model review, owner/order/fill/ledger/learning evidence remains pending.",
+    "ARCH-008 overall remains IN_PROGRESS; no strategy profitability or promotion claim."
+  ],
+  "model_upgrade": false
+}

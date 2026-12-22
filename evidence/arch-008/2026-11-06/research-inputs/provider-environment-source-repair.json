@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-11-06T06:09:16.797213+00:00",
+  "task": "ARCH-008",
+  "source_sha256": {
+    "src/futures_agent_os/adapters/provider_environment.py": "fdd5b2c",
+    "src/futures_agent_os/adapters/codex_app_server.py": "81f5ef1",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "3a75b3a",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "61a60cd",
+    "src/futures_agent_os/agent_orchestration/research_refresh.py": "d73dcfe",
+    "tests/contract/test_arch_008_provider_environment.py": "6ad96db",
+    "tests/contract/test_mvp_r_002_capability_probe_contracts.py": "58dea90",
+    "tests/contract/test_arch_002_shadow.py": "d45afac"
+  },
+  "qualification_status": "NOT_RUN",
+  "provider_calls": 0,
+  "production_actions": 0,
+  "implementation": {
+    "assigned_model": "GPT-6 Astra",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_model": "NOT_EXPOSED",
+    "actual_provider_reasoning_effort": "NOT_EXPOSED",
+    "escalation": "DEVELOPMENT-MODEL-POLICY rule7: repeated real Main20k budget acceptance failure after complete formatter rework"
+  },
+  "status": "SOURCE_TESTED_PENDING_INDEPENDENT_REVIEW_AND_REAL_QUALIFICATION",
+  "policy_sha256_prefix7": "34c66bb",
+  "checks": {
+    "targeted_pytest": "135 passed in 6.60s",
+    "ruff": "PASS eight changed files",
+    "mypy": "PASS five changed source files"
+  },
+  "local_config_proof": ".runtime/arch008-research-inputs/provider-environment-readback-20261106-v1.json",
+  "freeze": ".runtime/arch008-research-inputs/provider-environment-source-freeze-20261106-v1.json",
+  "notes": [
+    "Invocation-local fixed catalog policy applies only to tools empty. Nonempty dynamic tools retain existing path.",
+    "All19 fixed switches and3explicitMCPdisables read back matching through pinned alpha6 SDK config/read; no model turn.",
+    "Exact MCP disable keys enter policy hash. Expert/FullPhase toolset and profiles plus ResearchRefresh profile bind policy. Old qualification cannot replay under new identity.",
+    "unified_exec is not claimed disabled; shell_tool exposure disabled.",
+    "No real token reduction measured; all14 roles and synthetic research must requalify under new policy with unchanged20k/60s/low limits.",
+    "Current window UNKNOWN job identity unaffected; no third native call.",
+    "No global config/login changes, production calls, service actions, or owner/economic changes."
+  ],
+  "hash_note": "Public prefixes only; full source/policy hashes remain in private provider-environment-source-freeze-20261106-v1.json."
+}

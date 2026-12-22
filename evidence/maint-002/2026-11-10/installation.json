@@ -1,0 +1,31 @@
+{
+  "schema": "maint002-installation/1",
+  "state": "COMPLETE_INDEPENDENTLY_ACCEPTED",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "NOT_EXPOSED",
+  "source_hash_match_review": true,
+  "before_pid": 39531,
+  "after_pid": 59254,
+  "stop_initial_result": "SERVICE_STOP_UNVERIFIED",
+  "stop_followup": "unloaded and STOPPED confirmed",
+  "start": "OK running with new PID",
+  "paused": true,
+  "open_lots": 0,
+  "working_orders": 0,
+  "source_backups": ".runtime/maint002/before-source-install",
+  "migration_command": "scripts/pack_grok_quote_data.py --root .runtime/grok-tq-data --limit 2000000 --apply --remove-source",
+  "migration_status": "COMPLETE1167597",
+  "fresh_market_readback": "AG/AU actual13:30CONSUMEDQ4match and6upstream each",
+  "resume": "COMPLETED2026-11-10T13:30:51.911151+08:00",
+  "full_make_check": "format lint type passed; scanner existing evidence findings in ARCH007/008 blocked aggregate, no MAINT002 findings listed; independent tests separately retained",
+  "legacy_data_policy": "migration commits and exact readback precede source unlink; all saved logical datasets retained",
+  "final_source_review": "independent-readonly-compatibility-review.json",
+  "stop_start_attempts": [
+    "first stop UNVERIFIED ->followup STOPPED/unloaded",
+    "final stop UNACKNOWLEDGED ->canonical retry UNVERIFIED ->followup unloaded",
+    "final start UNVERIFIED ->followup running ->canonical start OK and no fence"
+  ],
+  "tests": "1550passed2existing skipped",
+  "scoped_scan": "exact reviewed source/runtime hash false positives audited; no unknown findings",
+  "independent_final": "independent-deployment-review.json"
+}

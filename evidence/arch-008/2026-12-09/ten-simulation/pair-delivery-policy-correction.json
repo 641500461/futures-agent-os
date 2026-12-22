@@ -1,0 +1,33 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-09T07:04:13.640190+00:00",
+  "scope": "two current January contracts, local simulated rule correction only",
+  "original_policy_ref": "evidence/maint-003/2026-11-11/live-simulation-inputs.json#economic_assumptions",
+  "original_policy": "1 lot, no delivery-month opens",
+  "observed_issue": "Previous-month open cutoff from Dec 1 was wired into risk horizon and simulator admission; verified negative isolated order path.",
+  "correction": "January open prohibition aligned to the recorded local simulation policy; no expiry extension, no change to delivery dates, scope, pricing, fees, sizing or guard logic.",
+  "changes": [
+    {
+      "contract": "DCE.lh2701",
+      "old_rule_version": 1,
+      "old_new_open_forbidden_from": "2026-12-01",
+      "new_rule_version": 2,
+      "new_new_open_forbidden_from": "2027-01-01",
+      "close_only_from": "2027-01-01",
+      "current_release_effective_until": "2026-12-11"
+    },
+    {
+      "contract": "DCE.i2701",
+      "old_rule_version": 2,
+      "old_new_open_forbidden_from": "2026-12-01",
+      "new_rule_version": 3,
+      "new_new_open_forbidden_from": "2027-01-01",
+      "close_only_from": "2027-01-01",
+      "current_release_effective_until": "2026-12-11"
+    }
+  ],
+  "previous_combined_rules_sha256": "3d63ebb5b4de992ee7d714d5b165d123804f825e070ecec3b02976213a7372ff",
+  "new_combined_rules_sha256": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3",
+  "assigned_model": "GPT-6.2 Sol",
+  "actual_reasoning_effort": "NOT_EXPOSED"
+}

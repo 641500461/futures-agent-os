@@ -1,0 +1,138 @@
+{
+  "task": "ARCH-008",
+  "scope": "LH2701/I2701 only; main-lh-i-simulation",
+  "recorded_at": "2026-11-12T01:35:02.646114+08:00",
+  "status": "ACCEPT_REPAIR_REPORT_RESEARCH_FEEDBACK_ONLY; ARCH-008 IN_PROGRESS/PENDING",
+  "authorization": "User explicitly approved ordered missing-review recovery, six-round report and frozen research/actual later Main feedback; no new strategy activation or real routing",
+  "baseline_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "workspace": "Pre-existing broad dirty/untracked architecture work preserved; no commit or staging performed",
+  "implementation": {
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "agents": [
+      "repair_lh_i_reviews",
+      "lh_i_research_path"
+    ],
+    "root_model": "NOT_EXPOSED",
+    "root_effort": "NOT_EXPOSED",
+    "provider_exact_build": "NOT_EXPOSED"
+  },
+  "independent_review": {
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/independent_lh_i_review",
+    "evidence": "independent-final-review.json",
+    "provider_exact_build": "NOT_EXPOSED"
+  },
+  "model_escalation": {
+    "trigger": "Initial restart failed on LH metadata NaN; bounded strict retry actual LH probe still timed out. Rule7 escalation for final technical closure after repeated availability blocker. Sol cache implementation and independent verification history retained.",
+    "configured_model": "GPT-6 Astra",
+    "reasoning_effort": "medium",
+    "identity": "/root/startup_closure_audit",
+    "evidence": "startup-escalation-review.json",
+    "outcome": "ACCEPT_OBSERVED_RESTORATION; no additional source repair required",
+    "recurrence_limit": "If provider remains unavailable, unchanged LH cache only supports startup cutoffs through 2026-11-12T11:13:19.541+08:00; a running service still requires new qualified quotes for execution."
+  },
+  "steps": [
+    {
+      "step": 1,
+      "result": "Missing sixth legacy review appended once with real Nov12 publication; 6/6 readable, replay adds zero; source retains maint003-live-pilot; no canonical Main trade/learning row invented",
+      "evidence": [
+        "recovery-preview.json",
+        "recovery-applied.json",
+        "recovery-idempotency.json",
+        "before-recovery.json",
+        "after-recovery.json"
+      ]
+    },
+    {
+      "step": 2,
+      "result": "Chinese standalone six-round HTML with full owner/decision/review JSON, exact Decimal reconciliation and explicit unknown causes",
+      "report": "six-round-review.html",
+      "source": "six-round-source.json",
+      "totals": {
+        "gross_pnl": "-1110.0",
+        "fees": "225.913000",
+        "net_pnl": "-1335.913000"
+      },
+      "stop_difference": "Final iron stop681 vs observed exit678.5 =250 CNY arithmetic difference; no proof alternative fill executable or cause"
+    },
+    {
+      "step": 3,
+      "result": "Two scoped prospective hypothesis freezes committed before deterministic coverage assessments. Both NEED_MORE_DATA. Strategy return backtest NOT_RUN. Both actual later Main reviews quote three new wrappers and explain missing future data/replayer; no activation.",
+      "evidence": [
+        "development-source-before-research.json",
+        "research-applied.json",
+        "research-idempotency.json",
+        "research-durable-artifacts.json",
+        "research-readback.json",
+        "post-restart-main-observation.json"
+      ]
+    }
+  ],
+  "runtime": {
+    "failed_first_deployment": "deployment.json",
+    "bounded_retry_actual_probe": "startup-source-probe.json",
+    "restored_deployment": "deployment-restored.json",
+    "pid": 57086,
+    "main_started": true,
+    "business_and_producer_unchanged": true,
+    "real_routing_enabled": false,
+    "fresh_execution_readiness": "PENDING_NEXT_FRESH_LH_I_SESSION",
+    "cache_boundary": "Explicit vetted local identity only; original source<=24h on startup, unexpired, approved rules match; not an execution quote/daily limit, no source timestamp reset"
+  },
+  "tests": {
+    "command": ".venv/bin/pytest tests/contract tests/property tests/unit --junitxml=evidence/arch-008/2026-11-12/lh-i-learning/test-results.xml",
+    "passed": 1645,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "xml": "test-results.xml",
+    "isolated_postgresql": "18 passed:13 legacy recovery+2 reader+3 canonical publisher; disposable fao_arch005_shadow_lh_i_review_20261112",
+    "format_lint": "15 changed files PASS",
+    "mypy": "6 source modules PASS",
+    "visual_qa": "Desktop/mobile Playwright render and expandable per-round details; local report only"
+  },
+  "validation_history": [
+    "Initial collection command used nonexistent tests/schema directory; no tests ran in that invocation, corrected full test paths thereafter.",
+    "Initial SQL regression fixture database prefix rejected setup; rerun in permitted new disposable database passed.",
+    "First deployment failed and was unloaded; bounded retry source passed but actualLH availability did not; original failure retained before explicit identity-only fallback restored runtime."
+  ],
+  "limitations": [
+    "Six legacy development rounds do not prove strategy profitability or a Main-originated field trade.",
+    "Coverage assessment is not strategy backtesting, OOS or causal loss explanation.",
+    "No complete opportunity denominator or eligible exit quote path, untouched future sample or registered intraday replayer.",
+    "Future collection/testing must remain within current source/strategy authority and storage boundary; no automatic collection, renewal or strategy activation.",
+    "Next fresh LH/I session readiness, Main new trade/learning chain and full field-day/recovery acceptance remain pending."
+  ],
+  "source_sha256": {
+    "scripts/export_lh_i_trade_report.py": "fc44debb31701a424e6646fb8027ce8ffd5fa579de7ae82dab62ad3cf6268103",
+    "scripts/recover_legacy_pilot_reviews.py": "0eca174f370b5c8e4b0437d33b19931789eba410c743744f21bd1ec23b10263b",
+    "scripts/publish_lh_i_followup.py": "997e9c6a2751916d4f94aa12d6273511201c36717f76d9586b9be60f40fcd22a",
+    "scripts/run_live_event_pilot.py": "bba5388ab2872808e9513393a7b601e30e1befd2bd62a36da34d363bec63222d",
+    "src/futures_agent_os/learning_review/legacy_pilot_reviews.py": "2820cad99d79a0ca889f1877e5a7975467753f2fa2d6ca47004e35b98179e597",
+    "src/futures_agent_os/learning_review/lh_i_followup_inputs.py": "caa3e3c1888b642d710d598b87479d2a931804a7bc19eb596ab726b5dd306a18",
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "9fd69f1d608cb8cb07db82ba70b05c4145d6c61abf54198e9965c108c27e69e0",
+    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+    "src/futures_agent_os/adapters/tqsdk_contract_metadata.py": "94e4c07a9a69d08016aef3213559803c1c1d9dbfabe78d6b5407234c9b05f8c3",
+    "tests/unit/test_lh_i_trade_report.py": "cfab73d83abc875095306e68f06a056a696cda58474b25c418831f3c88bf0861",
+    "tests/contract/test_lh_i_followup.py": "a9e5664b15583c00c89c5382dd88d608451ec728b3df809968efba1657a2697d",
+    "tests/contract/test_arch008_pilot_startup_registry.py": "cc0d68b4c103a06036eb0399129548283b10886725741c6a531a061b0608f9d1",
+    "tests/contract/test_local_007_contract_metadata.py": "762820dddb88cf654d3fc82df3c453bf23bf802ed0b65824f076a06be424c27d",
+    "tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py": "6dbd452cf9ae5a58ce33d77dc2e8ea13cf23220af62aeeac3b5e5885c34b229b"
+  },
+  "visual_artifacts": [
+    "output/playwright/lh-i-six-round-desktop.png",
+    "output/playwright/lh-i-six-round-mobile.png",
+    "output/playwright/lh-i-six-round-final.png"
+  ],
+  "delivery_sha256": {
+    "six-round-review.html": "e7ba5dc405d5c674277e0a25011a1d16cfcdc566e3eafce0ec8452f90793f3e8",
+    "six-round-source.json": "a326370a3a627a1bbf6982aa7a05a256fea35a0e343c520e69601ebb4cd8b1d1",
+    "research-durable-artifacts.json": "65bacfd2397c227bb9e7ae025452c6311f1dc35cfb12d243e4259c9007af7374",
+    "post-restart-main-observation.json": "7db97f1dcb341f7f371a9ca1a0e97e16ba3c3ddd41421acc4c2e4448ee9b75d9",
+    "independent-final-review.json": "466886039a17c0ebf8cc9df5afe9313c07512e725703d3dbba9191af721939c2",
+    "startup-escalation-review.json": "387b68ffc498605a99502ba90261e3de8f5426ea813de405120d7d3b4c0f7f51"
+  }
+}

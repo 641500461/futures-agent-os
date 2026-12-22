@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-16T07:32:31.572098+00:00",
+  "status": "CANONICAL_CLOSED_SESSION_CONTROL_RESUME_COMPLETED",
+  "pid": 70912,
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-strategy7-20261116-resume"
+  },
+  "command": {
+    "request_id": "arch008-strategy7-20261116-resume",
+    "command": "resume",
+    "status": "COMPLETED",
+    "submitted_at": "2026-11-16 15:31:08.781749+08:00",
+    "processed_at": "2026-11-16 15:31:08.787008+08:00"
+  },
+  "producer": {
+    "producer_id": "internal-main",
+    "generation": 7,
+    "state": "ACTIVE",
+    "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119"
+  },
+  "service": {
+    "status": "RECOVERING",
+    "started_at": "2026-11-16 15:28:27.844000+08:00",
+    "heartbeat_at": "2026-11-16 15:28:27.844000+08:00",
+    "last_quote_at": "2026-11-16 14:59:59.795999+08:00"
+  },
+  "economic_fingerprints_unchanged": true,
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "readiness": "NOT_CERTIFIED",
+  "certified_instruments": [],
+  "post_resume_ordinary_counts": {
+    "DCE.LH2701": 0,
+    "DCE.I2701": 0
+  },
+  "boundary": "Same simulation-only authority/scope/mode4/g7/14qualified profiles. Closed control flag restoration is not active Q4 or natural trading proof."
+}

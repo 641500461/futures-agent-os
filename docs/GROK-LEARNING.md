@@ -1,6 +1,6 @@
 # GROK-006 复盘与实验操作说明
 
-状态：实施中。完整验收仍需真实 Bot 对真实后续行情产生的已平仓模拟交易回传复盘。当前服务要求数据库迁移到 `0026_grok_007_stop_fence`；提案谱系数据结构始于 `0025_grok_006_strategy_lineage`，验证与升级建议的数据结构始于 `0019_grok_006_research_baseline`。
+状态：GROK-006 已于 2026-10-12 完成真实 Bot 模拟开平仓、持久复盘与假设实验验收；Evidence 见 ROADMAP 最新完成记录。当前服务要求数据库迁移到 `0026_grok_007_stop_fence`；提案谱系数据结构始于 `0025_grok_006_strategy_lineage`，验证与升级建议的数据结构始于 `0019_grok_006_research_baseline`。
 
 ## 复盘来源
 

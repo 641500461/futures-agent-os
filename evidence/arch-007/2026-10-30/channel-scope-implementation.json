@@ -1,0 +1,20 @@
+{
+  "configured_implementation_model": "GPT-6.1 Sol",
+  "configured_implementation_effort": "medium",
+  "actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "delta": "Normalize installed bridge binding only after exact installed config validation; CLI/worker use bridge.binding; normal and error inbound replies use same evidence scope.",
+  "installed_scope": "INSTALLED_LOCAL_RESEARCH_AND_SIMULATION",
+  "isolated_scope_unchanged": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+  "binding_key_changed": false,
+  "existing_outbox_payload_or_hash_rewritten": false,
+  "production_changes_by_implementation": false,
+  "tests": {
+    "passed": 2,
+    "failed": 0,
+    "log": "channel-scope-tests-final.log"
+  },
+  "ruff": "PASS",
+  "mypy": "PASS (3 source files)",
+  "source_hashes": "channel-scope-source-hashes.json",
+  "operational_scope": "root may restart delivery worker only; capture and learning need no restart; historical wrong labels require a new correction notification, never rewrite existing SENT/receipts."
+}

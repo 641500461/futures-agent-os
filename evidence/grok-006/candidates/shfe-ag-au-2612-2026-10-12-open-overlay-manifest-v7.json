@@ -1,0 +1,43 @@
+{
+  "task_id": "GROK-006",
+  "artifact_kind": "REVIEW_ONLY_LOCAL_SIMULATION_OPEN_OVERLAY_MANIFEST",
+  "candidate_file": "shfe-ag-au-2612-2026-10-12-open-overlay-and-13-close-v7.json",
+  "candidate_file_sha256_prefix_8": "9f06b3a5",
+  "installed_v6_sha256_prefix_8": "9d15fa25",
+  "release_version": 7,
+  "activation_status": "SUPERSEDED_UNPUBLISHED_DRAFT; NEVER_ACTIVATED; DO_NOT_INSTALL",
+  "purpose": "Research and local simulation training only; no real order routing or funds.",
+  "immutable_authority": {
+    "retained_v6_economic_and_policy_objects": "All six v6 economic rules and all three v6 daily-limit policies are byte-for-byte equivalent JSON objects in v7. The October 12 AG economic version 7 remains CLOSE-only.",
+    "october_12_ag_economic_sha256_prefix_8": "1ac38f08",
+    "october_12_daily_limit_policy_sha256_prefix_8": "afbb1d38",
+    "daily_limit_fact": "The existing first qualified October 12 Q4 fact and its policy/economic/derived-rule identity remain unchanged. A later grant-bearing snapshot derives a distinct OPEN-capable rule identity while retaining the same fact."
+  },
+  "simulation_open_grant": {
+    "grant_id": "local-simulation-ag2612-2026-10-12-one-lot-v1",
+    "actual_contract": "SHFE.AG2612",
+    "trading_date": "2026-10-12",
+    "source_ref": "operator-simulation:explicit-user-authorized-ag-training-2026-10-10",
+    "acquired_at_utc": "2026-10-09T17:55:00Z",
+    "effective_at_utc": "2026-10-09T18:00:00Z",
+    "expires_at_utc": "2026-10-12T07:00:00Z",
+    "max_per_proposal_lots": "1",
+    "max_concurrent_lots": "1",
+    "scope": "Only supplements OPEN on the exact contract/trading date and while effective. The owner checks actual acceptance time, and fill consumption checks quote/event/owner time. It does not alter margin, fees, tick, quantity floor, delivery cutoff, CLOSE, or numeric daily limits."
+  },
+  "october_13_protection": {
+    "ag2612_and_au2612": "New economic version 8 is CLOSE-only, using the v6 conservative local simulation training values as explicitly non-official assumptions.",
+    "daily_limit_source": "New policy version 4 authorizes the same exact-contract Tq quote source for a fresh qualified October 13 Q4 daily-limit fact; no October 13 numeric bounds are inferred or stored.",
+    "calendar": "The existing local weekday simulation calendar rolls explicit October 12/13 sessions from its template. This is a local simulation assumption, not an exchange holiday assertion.",
+    "after_october_13": "No further economic or daily-limit source authority; future OPEN remains disabled. An open position requires a later reviewed close-protection renewal before crossing that horizon."
+  },
+  "quantity_interpretation": "The owner checks max_daily_open_quantity per proposal, not as a cumulative daily fill count. Simultaneous one-lot and existing account/risk gates apply independently.",
+  "activation_gates": [
+    "Independent GPT-6 Sol/high or xhigh review of code, candidate, grant timing, original durable hashes, and isolated PostgreSQL behavior.",
+    "Pass make check and focused integration in a disposable PostgreSQL database.",
+    "At a later live-quote window, verify service/account/positions/pending orders and current Q4, then let the owner deploy by controlled rule-file replacement and safe service restart. No deployment is performed by this candidate producer.",
+    "A real Bot OPEN may still be rejected by snapshot freshness, account, risk, margin, next-session protection, or discretionary NO_TRADE; no transaction or P5 completion is claimed."
+  ],
+  "superseded_by": "shfe-ag-au-2612-continuous-training-v7.json",
+  "reason_superseded": "User removed the artificial per-trading-day OPEN approval and expiry requirement before this draft was activated."
+}

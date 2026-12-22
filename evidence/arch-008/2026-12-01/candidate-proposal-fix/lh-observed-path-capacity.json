@@ -1,0 +1,477 @@
+{
+  "status": "HINDSIGHT_PATH_DIAGNOSTIC_ONLY",
+  "eligible_for_promotion": false,
+  "inputs_sha256": {
+    "frozen": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+    "replay": "560e067df5a96519a86cf9f87e93ed4f01b50f4e4919c447ebc55333895444a8",
+    "ticks": "5c7720f1899ffe36dab7623f688bdd20fec8d6d151ec1c547d6ea9e53c367f98"
+  },
+  "phase_local": true,
+  "qualified_archived_runs": 17,
+  "summary": {
+    "LONG": {
+      "path_states": {
+        "known_exit": 14,
+        "insufficient_same_phase_horizon": 3
+      },
+      "any_positive_exit_mark_before_stop_or_ten_minutes": 5,
+      "fixed_stop_or_timed_exit_positive": 1
+    },
+    "SHORT": {
+      "path_states": {
+        "known_exit": 14,
+        "insufficient_same_phase_horizon": 3
+      },
+      "any_positive_exit_mark_before_stop_or_ten_minutes": 8,
+      "fixed_stop_or_timed_exit_positive": 6
+    }
+  },
+  "paths": [
+    {
+      "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+      "created_at": "2026-11-30 13:40:02.145416+08:00",
+      "finished_at": "2026-11-30 13:41:45.380115+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796017306598000128,
+        "entry": 10060,
+        "stop": 10010,
+        "exit_ns": 1796017667600000000,
+        "exit": 10005,
+        "exit_reason": "stop",
+        "exit_net_cny": "-944.20800",
+        "best_earlier_net_cny": "-304.33600",
+        "best_earlier_ns": 1796017308097999872
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796017306598000128,
+        "entry": 10045,
+        "stop": 10095,
+        "exit_ns": 1796017906600000000,
+        "exit": 10040,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "15.72800",
+        "best_earlier_net_cny": "415.80800",
+        "best_earlier_ns": 1796017675600000000
+      }
+    },
+    {
+      "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+      "created_at": "2026-11-30 13:50:03.158942+08:00",
+      "finished_at": "2026-11-30 13:51:32.621072+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796017894600000000,
+        "entry": 10040,
+        "stop": 9990,
+        "exit_ns": 1796018063608000000,
+        "exit": 9985,
+        "exit_reason": "stop",
+        "exit_net_cny": "-944.08000",
+        "best_earlier_net_cny": "-304.20800",
+        "best_earlier_ns": 1796017895100000000
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796017894600000000,
+        "entry": 10025,
+        "stop": 10075,
+        "exit_ns": 1796018494609999872,
+        "exit": 10020,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "15.85600",
+        "best_earlier_net_cny": "415.93600",
+        "best_earlier_ns": 1796018066108000000
+      }
+    },
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "created_at": "2026-11-30 14:00:01.808223+08:00",
+      "finished_at": "2026-11-30 14:01:41.169103+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796018502609999872,
+        "entry": 10020,
+        "stop": 9970,
+        "exit_ns": 1796019102609999872,
+        "exit": 10000,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-384.06400",
+        "best_earlier_net_cny": "15.85600",
+        "best_earlier_ns": 1796018705110000128
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796018502609999872,
+        "entry": 10005,
+        "stop": 10055,
+        "exit_ns": 1796019102609999872,
+        "exit": 10015,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-224.06400",
+        "best_earlier_net_cny": "-224.06400",
+        "best_earlier_ns": 1796019098110000128
+      }
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "created_at": "2026-11-30 14:10:01.830544+08:00",
+      "finished_at": "2026-11-30 14:10:33.125878+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796019036110000128,
+        "entry": 10030,
+        "stop": 9980,
+        "exit_ns": 1796019636609999872,
+        "exit": 10005,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-464.11200",
+        "best_earlier_net_cny": "-304.14400",
+        "best_earlier_ns": 1796019038110000128
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796019036110000128,
+        "entry": 10015,
+        "stop": 10065,
+        "exit_ns": 1796019636609999872,
+        "exit": 10020,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-144.11200",
+        "best_earlier_net_cny": "-64.09600",
+        "best_earlier_ns": 1796019098110000128
+      }
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "created_at": "2026-11-30 14:20:04.451299+08:00",
+      "finished_at": "2026-11-30 14:20:37.010927+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796019638110000128,
+        "entry": 10020,
+        "stop": 9970,
+        "exit_ns": 1796019932609999872,
+        "exit": 9965,
+        "exit_reason": "stop",
+        "exit_net_cny": "-943.95200",
+        "best_earlier_net_cny": "-304.08000",
+        "best_earlier_ns": 1796019640110000128
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796019638110000128,
+        "entry": 10005,
+        "stop": 10055,
+        "exit_ns": 1796020238110000128,
+        "exit": 9980,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "336.04800",
+        "best_earlier_net_cny": "576.09600",
+        "best_earlier_ns": 1796019984609999872
+      }
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "created_at": "2026-11-30 14:30:01.900692+08:00",
+      "finished_at": "2026-11-30 14:31:44.366621+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796020305609999872,
+        "entry": 9985,
+        "stop": 9935,
+        "exit_ns": 1796020768110000128,
+        "exit": 9930,
+        "exit_reason": "stop",
+        "exit_net_cny": "-943.72800",
+        "best_earlier_net_cny": "-143.88800",
+        "best_earlier_ns": 1796020381110000128
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796020305609999872,
+        "entry": 9970,
+        "stop": 10020,
+        "exit_ns": 1796020905609999872,
+        "exit": 9945,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "336.27200",
+        "best_earlier_net_cny": "736.35200",
+        "best_earlier_ns": 1796020790110000128
+      }
+    },
+    {
+      "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+      "created_at": "2026-11-30 14:40:34.325685+08:00",
+      "finished_at": "2026-11-30 14:42:15.162950+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796020936611000064,
+        "entry": 9945,
+        "stop": 9895,
+        "exit_ns": 1796021536617999872,
+        "exit": 9940,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-143.63200",
+        "best_earlier_net_cny": "96.32000",
+        "best_earlier_ns": 1796021173112999936
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796020936611000064,
+        "entry": 9930,
+        "stop": 9980,
+        "exit_ns": 1796021536617999872,
+        "exit": 9955,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-463.63200",
+        "best_earlier_net_cny": "-143.56800",
+        "best_earlier_ns": 1796021378612999936
+      }
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "created_at": "2026-11-30 14:50:16.280439+08:00",
+      "finished_at": "2026-11-30 14:51:51.215903+08:00",
+      "LONG": {
+        "status": "insufficient_same_phase_horizon"
+      },
+      "SHORT": {
+        "status": "insufficient_same_phase_horizon"
+      }
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "created_at": "2026-12-01 09:30:00.753237+08:00",
+      "finished_at": "2026-12-01 09:31:46.707982+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796088708072999936,
+        "entry": 9920,
+        "stop": 9870,
+        "exit_ns": 1796089308591000064,
+        "exit": 9895,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-463.40800",
+        "best_earlier_net_cny": "-63.48800",
+        "best_earlier_ns": 1796088836576000000
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796088708072999936,
+        "entry": 9905,
+        "stop": 9955,
+        "exit_ns": 1796089308591000064,
+        "exit": 9910,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-143.40800",
+        "best_earlier_net_cny": "96.64000",
+        "best_earlier_ns": 1796089093084000000
+      }
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "created_at": "2026-12-01 09:40:03.114456+08:00",
+      "finished_at": "2026-12-01 09:40:37.475995+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796089238584000000,
+        "entry": 9905,
+        "stop": 9855,
+        "exit_ns": 1796089838609999872,
+        "exit": 9885,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-383.32800",
+        "best_earlier_net_cny": "16.59200",
+        "best_earlier_ns": 1796089473096000000
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796089238584000000,
+        "entry": 9890,
+        "stop": 9940,
+        "exit_ns": 1796089838609999872,
+        "exit": 9900,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-223.32800",
+        "best_earlier_net_cny": "-223.32800",
+        "best_earlier_ns": 1796089241084000000
+      }
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "created_at": "2026-12-01 09:50:00.087165+08:00",
+      "finished_at": "2026-12-01 09:50:29.049335+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796089830110000128,
+        "entry": 9900,
+        "stop": 9850,
+        "exit_ns": 1796090430120999936,
+        "exit": 9930,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "416.54400",
+        "best_earlier_net_cny": "416.54400",
+        "best_earlier_ns": 1796090422120999936
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796089830110000128,
+        "entry": 9885,
+        "stop": 9935,
+        "exit_ns": 1796090340120999936,
+        "exit": 9940,
+        "exit_reason": "stop",
+        "exit_net_cny": "-943.44000",
+        "best_earlier_net_cny": "-303.31200",
+        "best_earlier_ns": 1796089830609999872
+      }
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "created_at": "2026-12-01 10:00:01.998236+08:00",
+      "finished_at": "2026-12-01 10:00:31.355019+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796090432620999936,
+        "entry": 9950,
+        "stop": 9900,
+        "exit_ns": 1796091032624000000,
+        "exit": 9925,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-463.60000",
+        "best_earlier_net_cny": "-383.61600",
+        "best_earlier_ns": 1796090433120999936
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796090432620999936,
+        "entry": 9935,
+        "stop": 9985,
+        "exit_ns": 1796091032624000000,
+        "exit": 9940,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-143.60000",
+        "best_earlier_net_cny": "16.43200",
+        "best_earlier_ns": 1796090522120999936
+      }
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "created_at": "2026-12-01 10:10:00.945769+08:00",
+      "finished_at": "2026-12-01 10:10:35.048350+08:00",
+      "LONG": {
+        "status": "insufficient_same_phase_horizon"
+      },
+      "SHORT": {
+        "status": "insufficient_same_phase_horizon"
+      }
+    },
+    {
+      "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+      "created_at": "2026-12-01 10:40:03.470761+08:00",
+      "finished_at": "2026-12-01 10:41:53.127799+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796092914145999872,
+        "entry": 9960,
+        "stop": 9910,
+        "exit_ns": 1796093514156999936,
+        "exit": 9935,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-463.66400",
+        "best_earlier_net_cny": "16.24000",
+        "best_earlier_ns": 1796093005647000064
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796092914145999872,
+        "entry": 9945,
+        "stop": 9995,
+        "exit_ns": 1796093514156999936,
+        "exit": 9950,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-143.66400",
+        "best_earlier_net_cny": "-143.66400",
+        "best_earlier_ns": 1796093481156999936
+      }
+    },
+    {
+      "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+      "created_at": "2026-12-01 10:50:01.439961+08:00",
+      "finished_at": "2026-12-01 10:51:41.728363+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796093503156999936,
+        "entry": 9950,
+        "stop": 9900,
+        "exit_ns": 1796094103664000000,
+        "exit": 9910,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "-703.55200",
+        "best_earlier_net_cny": "-223.64800",
+        "best_earlier_ns": 1796093659660000000
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796093503156999936,
+        "entry": 9935,
+        "stop": 9985,
+        "exit_ns": 1796094103664000000,
+        "exit": 9925,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "96.44800",
+        "best_earlier_net_cny": "96.44800",
+        "best_earlier_ns": 1796094094164000000
+      }
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "created_at": "2026-12-01 11:00:01.398036+08:00",
+      "finished_at": "2026-12-01 11:00:34.026378+08:00",
+      "LONG": {
+        "status": "known_exit",
+        "entry_ns": 1796094035164000000,
+        "entry": 9930,
+        "stop": 9880,
+        "exit_ns": 1796094164164000000,
+        "exit": 9875,
+        "exit_reason": "stop",
+        "exit_net_cny": "-943.37600",
+        "best_earlier_net_cny": "-223.52000",
+        "best_earlier_ns": 1796094070164000000
+      },
+      "SHORT": {
+        "status": "known_exit",
+        "entry_ns": 1796094035164000000,
+        "entry": 9915,
+        "stop": 9965,
+        "exit_ns": 1796094635168999936,
+        "exit": 9875,
+        "exit_reason": "ten_minute",
+        "exit_net_cny": "576.67200",
+        "best_earlier_net_cny": "896.73600",
+        "best_earlier_ns": 1796094446664000000
+      }
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "created_at": "2026-12-01 11:20:04.034710+08:00",
+      "finished_at": "2026-12-01 11:21:52.733259+08:00",
+      "LONG": {
+        "status": "insufficient_same_phase_horizon"
+      },
+      "SHORT": {
+        "status": "insufficient_same_phase_horizon"
+      }
+    }
+  ],
+  "boundary": "Counterfactual one-lot executable side price after archived workflow finished plus one second; no choice of side in advance is inferred.",
+  "costs": "Real L1 spread, one adverse tick per leg, current 0.00020 per-side fee, initial modeled stop loss capped at 1000 CNY.",
+  "limits": [
+    "Best observed mark uses the future and is not a realizable strategy estimate.",
+    "Separate long and short paths overlap across runs; no account or trades constructed.",
+    "Event time and historical displayed depth are research assumptions; no actual queue/availability proof."
+  ]
+}

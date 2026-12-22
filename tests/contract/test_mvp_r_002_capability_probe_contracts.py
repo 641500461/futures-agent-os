@@ -371,6 +371,7 @@ def _install_fake_sdk(
     timers: list[int] = []
     interrupts: list[str] = []
     sdk_params: list[Mapping[str, object]] = []
+    timeout_callbacks: list[Any] = []
 
     class FakeTimer:
         def __init__(self, seconds: int, _callback: object) -> None:
@@ -380,7 +381,7 @@ def _install_fake_sdk(
 
         def start(self) -> None:
             if timeout:
-                self._callback()
+                timeout_callbacks.append(self._callback)
             return None
 
         def cancel(self) -> None:
@@ -418,6 +419,19 @@ def _install_fake_sdk(
         def initialize(self) -> None:
             return None
 
+        def request(self, method, params, *, response_model):
+            from futures_agent_os.adapters.provider_environment import empty_tool_environment_policy
+
+            assert method == "config/read" and params["includeLayers"] is False
+            config = {}
+            for key, value in empty_tool_environment_policy()["config_overrides"].items():
+                target = config
+                parts = key.split(".")
+                for part in parts[:-1]:
+                    target = target.setdefault(part, {})
+                target[parts[-1]] = value
+            return SimpleNamespace(config=_Dump(config))
+
         def thread_start(self, params: object) -> object:
             assert type(params) is dict
             json.dumps(params, allow_nan=False)
@@ -438,12 +452,16 @@ def _install_fake_sdk(
             )
 
         def next_turn_notification(self, _turn_id: str) -> object:
+            if timeout_callbacks:
+                timeout_callbacks.pop()()
             return self.events.pop(0)
 
         def turn_interrupt(self, _thread_id: str, turn_id: str) -> None:
             interrupts.append(turn_id)
 
         def close(self) -> None:
+            if timeout:
+                interrupts.append("closed")
             return None
 
     clock = iter((1_000_000, 5_000_000))
@@ -494,7 +512,7 @@ def test_official_conflict_shape_reaches_orchestrator_with_observations(monkeypa
     assert receipt.response_sha256 is not None and receipt.provider_turn_started is True
 
 
-def test_timer_timeout_interrupts_turn_and_orchestrator_keeps_observation(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_timer_timeout_closes_client_and_orchestrator_keeps_observation(monkeypatch: pytest.MonkeyPatch) -> None:
     _, interrupts, _ = _install_fake_sdk(monkeypatch, conflict=False, timeout=True)
     orchestrator = cast(Any, MvpR002PhaseZeroOrchestrator).create_capability_probe(
         codex_app_server.OfficialCodexAppServerTransport()
@@ -502,7 +520,7 @@ def test_timer_timeout_interrupts_turn_and_orchestrator_keeps_observation(monkey
 
     receipt = orchestrator.run_plan_once()[0]
 
-    assert interrupts == ["turn"]
+    assert "closed" in interrupts
     assert receipt.failure_code == MvpR002RuntimeFailureCode.TURN_INCOMPLETE.value
     assert receipt.actual_provider == "openai" and receipt.usage is not None
     assert receipt.latency_ms == 4 and receipt.provider_turn_started is True

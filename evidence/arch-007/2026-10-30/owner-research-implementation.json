@@ -1,0 +1,30 @@
+{
+  "configured_implementation_model": "GPT-6.1 Sol",
+  "configured_reasoning_effort": "medium",
+  "actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "source_hashes": "owner-research-source-hashes.json",
+  "scope": "ARCH007 installed read-only canonical owner research projection",
+  "production_writes_by_implementation": false,
+  "migration_added": false,
+  "authority_or_execution_gate_changed": false,
+  "historical_comparison_changed": false,
+  "single_pit": "Installed optional SourceQuoteReader READONLY RR first DB cutoff/MVCC before queries; snapshot_at explicitly that cutoff; original trigger ref/hash/time retained; materialized_at separate.",
+  "portfolio": "Canonical cash/conservation/fees/lots/version/pending OPEN exposure; canonical equity_mark/valuation_basis.lots and exact consumed fresh mark provenance for held lots. No held-lot cash-only fallback.",
+  "risk": "Exact risk authority constitution identity, active HELD SQL definition, available capacity capped by canonical owner per-request limits; CONSUMED/positions/pending not double-counted. APPROVE means computable research capacity, execution_authority=false; producer/control/health separate.",
+  "market_data": "No installed synthetic OHLCV/volume/OI; positive test injects only labelled synthetic market research fields. All owner facts use actual SQL projection.",
+  "checks": {
+    "owner_projection_tests": {
+      "passed": 11,
+      "log": "owner-research-tests-final.log"
+    },
+    "full_regression": {
+      "passed": 44,
+      "failed": 0,
+      "log": "owner-research-full-regression.log"
+    },
+    "ruff": "owner-research-ruff.log",
+    "mypy": "owner-research-mypy.log"
+  },
+  "preview": "probe_arch007_owner_research.py is read-only/no model/no trigger/no owner submission; explicitly not deployed-process evidence.",
+  "deployment": "Root-owned guarded paused restart after independent review/global; implementation agent does not deploy."
+}

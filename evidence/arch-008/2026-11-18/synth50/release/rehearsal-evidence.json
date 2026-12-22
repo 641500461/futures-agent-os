@@ -1,0 +1,90 @@
+{
+  "status": "PASS_COMBINED_RELEASE_REHEARSAL_NOT_FIELD_ACTIVATION",
+  "recorded_at": "2026-11-18T02:57:13.375394+00:00",
+  "implementation": {
+    "delegation": "/root/release",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED"
+  },
+  "helper_hashes": {
+    "controller.py": "e94a04169d14afc12c05a61fd66049a7c95a6264e5c71dfe18b8aa524fa2bc41",
+    "resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a",
+    "check_candidate.py": "a21c486adf8b4e0605800528944456abdbcf3ea7df3762f36dd7510ef5848136",
+    "prepare_manifest.py": "bc6f29c4cd6146f3b781f729a9185ee0bd8254f876408a883700a3b217af3159",
+    "sql_fixture.py": "5314ec028c816a1c15287c4eb79d0fb7d12bc558efa68b2f09198dcf877b79eb",
+    "test_release_sql.py": "ef18cf2d8583751dd71bbbcdf6c27c85d20a74cb0d597f2d575d825cd046f361",
+    "test_source_guard.py": "ad9d639ffe3b62fd3021cb615af32197956a070c150393db78052a4b721303e1"
+  },
+  "production_writes": 0,
+  "production_launchd_actions": 0,
+  "new_provider_calls": 0,
+  "checks": [
+    {
+      "name": "prior_complete_real_isolated_SQL_boundary_suite",
+      "count": 9,
+      "exit_status": 0,
+      "command": "ARCH008_PHASE_SQL_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_synth50_20261118?host=/tmp' PYTHONPATH=.runtime/arch008-synth50-candidate/src .venv/bin/python -m pytest evidence/arch-008/2026-11-18/synth50/release/test_release_sql.py -xq",
+      "log": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/logs/sql-test-current.log",
+      "classification": "Earlier import boundary; nine unchanged transactional/lifecycle branches. Not claimed exact final helper replay."
+    },
+    {
+      "name": "exact_final_frozen_SQL_and_actual_Unix_S_IPC_full_lifecycle",
+      "count": 1,
+      "exit_status": 0,
+      "command": "ARCH008_PHASE_SQL_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_synth50_20261118?host=/tmp' PYTHONPATH=.runtime/arch008-synth50-candidate/src:tests/contract .venv/bin/python -m pytest evidence/arch-008/2026-11-18/synth50/release/test_release_sql.py::test_complete_lifecycle_current_paired_source_materializes_after_sql_clock --basetemp=/tmp/s5p -q",
+      "log": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/logs/sql-ipc-final-frozen.log",
+      "proof_directory": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/frozen-ipc-lifecycle",
+      "classification": "Exact frozen helper/source bytes; actual local Unix socket S request; reply materialization strictly after initial SQL clock; second DB clock after fetch; prewrite+postwrite+committed canonical resume all required. Synthetic sources/service/launchd; not field data."
+    },
+    {
+      "name": "final_source_and_frozen_phase_guard_boundaries",
+      "count": 16,
+      "exit_status": 0,
+      "command": "PYTHONPATH=.runtime/arch008-synth50-candidate/src:tests/contract .venv/bin/python -m pytest -q evidence/arch-008/2026-11-18/synth50/release/test_source_guard.py",
+      "log": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/logs/source-guard-final.log"
+    },
+    {
+      "name": "actual_receipt_passive_replays",
+      "count": 14,
+      "exit_status": 0,
+      "report": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/release/logs/passive-replay.json",
+      "provider_calls": 0
+    }
+  ],
+  "prior_attempts": [
+    {
+      "log": "logs/sql-test.log",
+      "status": "FAIL_STALE_HELPER_HASH_DURING_ACTIVE_PREPARATION",
+      "disposition": "Retained; never qualifies final helper."
+    },
+    {
+      "log": "logs/sql-final-long-temp-interrupted.log",
+      "status": "INTERRUPTED_AFTER_FIVE_PASSES",
+      "disposition": "Proactively shortened Unix socket fixture base; not final complete suite evidence."
+    },
+    {
+      "log": "logs/sql-ipc-long-path-failed.log",
+      "status": "FAIL_FIXTURE_AF_UNIX_PATH_TOO_LONG_AFTER_CLEAR_STOP",
+      "disposition": "/tmp resolved to /private/tmp making106 bytes. Exact helper rerun with /tmp/s5p succeeded. Failed attempt never reached canonical resume."
+    }
+  ],
+  "optional_exact_frozen_10_suite": {
+    "status": "RUNNING_NOT_REQUIRED_FOR_COMBINED_READY",
+    "db": "fao_arch004_shadow_strategy_phase_synth50_pair_20261118",
+    "log": ".runtime/arch008-synth50-release/sql-final-frozen.log",
+    "command": "ARCH008_PHASE_SQL_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_strategy_phase_synth50_pair_20261118?host=/tmp' PYTHONPATH=.runtime/arch008-synth50-candidate/src:tests/contract .venv/bin/python -m pytest evidence/arch-008/2026-11-18/synth50/release/test_release_sql.py --basetemp=/tmp/faos50-final -q"
+  },
+  "databases": [
+    "fao_arch004_shadow_strategy_phase_synth50_20261118",
+    "fao_arch004_shadow_strategy_phase_synth50_pair_20261118"
+  ],
+  "database_scope": "Both freshly created/migrated dedicated disposable SQL only, never actual pilot DB; left available while optional suite/reviewer runs.",
+  "field_limitations": [
+    "Open-session only10:30\u201311:30 CST exact source phase.",
+    "No installation, activation, production source freshness or natural outcome certified by these tests.",
+    "Production root must attach independent reviewed artifacts to manifest and create pristine execution output directory."
+  ]
+}
