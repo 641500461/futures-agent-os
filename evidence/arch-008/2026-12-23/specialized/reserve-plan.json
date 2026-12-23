@@ -1,0 +1,7 @@
+{
+ "scope":"Historical risk diagnostic only after reviewing realized overshoots. No change to risk settings, stops, prices, primary qualifications or weekly policies. Do not mine alternative reserves.",
+ "question":"If a one-lot stop cannot limit a gap, does a previously observed excess-loss reserve make the same candidate safer without eliminating most opportunities?",
+ "calibration":"Use each prior complete year starting in 2021. Group by primary product and the three exposure types, with one record per signal date. Include proposals whether accepted by an account or not. On each eligible signal use the largest positive difference between its actual modeled loss and its original initial stressed risk across base, fee stress, delay, and combined. Non-matches do not supply exposure. Candidate exits are all completed by annual cutoff. No partial trajectories.",
+ "choice":"Before each year starting 2023, take the largest prior nonnegative excess in the same group. Require 30 different dates with a matched path in that group and no unresolved observations, otherwise stay out. Add that fixed cash reserve to estimated risk, never reduce the original amount. Do not scale a lot below one or change matching.",
+ "test":"Re-run all seven new rules per market from identical 2023 starting capital for each independent account. Compare realized breaches, signal exclusion, trade count and net before and after the extra reserve, on both clocks. A lower count with no remaining exposure is not a risk solution. No automatic qualification."
+}
