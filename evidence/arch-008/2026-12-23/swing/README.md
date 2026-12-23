@@ -25,6 +25,7 @@
 |一笔交易如何扣费？|[主研究成交流水](trades.csv) · [5 分钟复核对照](five.csv) · [独立时钟首轮错误及处理](five-first-attempt.json)|
 |独立资金合计和单账户有什么差异？|[十份独立资金合计](combined.csv) · [单账户](single.csv) · [单账户逐笔](single-trades.csv) · [成本敏感性与分合约贡献](capital-study.json)|
 |按局部价格结构止损，隔夜有无增益？|[追加规则](structure.csv) · [含独立日内的十情景](structure-cases.csv) · [追加逐笔](structure-trades.csv)|
+|开仓后几天贡献多少收益，换个起始月会亏多少？|[分段损益、滚动十二个月与低于前高时长](duration.csv)|
 |怎么固定条件并复算？|[主方案](plan.json) · [附加对照](comparisons.json) · [复核方案](five-minute.json) · [盘中结构方案](structure-plan.json) · [资金诊断](diagnostic-plan.json)|
 
 [逐信号去向](proposals.csv)每行属于一条固定规则的独立账本。同日多种规则可重复出现，不能当作一个账户可以一起交易的订单。先检查已持仓或当日已退出，未进入预算检查时上限为空。[半年条件](focus-activity.csv)按先后列出逐级剩余的交易日数。聚丙烯依次检查十日趋势效率、三日单边位移、二十日区间位置，最后看末刻钟反转。玉米依次检查周边界收回、日内收盘位置、末小时方向，第三步即为方向信号。
@@ -59,6 +60,7 @@ set -e
 .venv/bin/python -B "$S/structure_export.py" --check
 .venv/bin/python -B "$S/verify_structure.py"
 .venv/bin/python -B "$S/audit_coverage.py" --check
+.venv/bin/python -B "$S/swing_duration.py" --check
 .venv/bin/python -B "$S/swing_dashboard.py" --check
 node "$S/check-dashboard.mjs"
 ```
