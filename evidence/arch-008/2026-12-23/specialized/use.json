@@ -1,0 +1,43 @@
+{
+  "task": "ARCH-008",
+  "recorded": "2026-12-23T12:16:16Z",
+  "request": "Operator asked for per-market historical multi-timeframe studies since 2021 with costed spreads and automatic weekly catch-up and verification. Local project research only. No end specified for weekly checks. Stop on withdrawal or loss of access.",
+  "first": "2021-01-04",
+  "primary_through": "2026-12-21",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "provider": "Existing private local TqSdk account and project loader. Read only native bars, trading calendar, dated contract specifications and main-contract history available within account entitlements.",
+  "sdk": "3.10.2",
+  "seconds": [
+    60,
+    300,
+    900,
+    86400
+  ],
+  "use": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "selection": "Prior exchange date main mapping and a deterministic later maturity of the same product. Simultaneous pairs limited to the named universe. Do not issue orders or use any trader, execution or quote grant.",
+  "scope": "This record documents the present request, independent of previous time-limited experiments. It does not extend a license or certify a paid tier. Check provider responses and stop on denial, unavailable rights or quota. No requests for individual ticks.",
+  "local_only": true,
+  "raw_persistence": false,
+  "redistribution": false,
+  "simulation_promotion": false,
+  "order_authority": false,
+  "cost_snapshot": "../../2026-12-22/bar-review/costs.json",
+  "references": [
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.api.html",
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.backtest.html"
+  ]
+}
