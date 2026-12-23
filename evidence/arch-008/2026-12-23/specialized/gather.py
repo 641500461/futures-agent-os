@@ -7,34 +7,13 @@ import sys
 import subprocess
 from datetime import datetime, UTC
 from time import monotonic
-from market_scope import HERE, WORK, SWING, PRODUCTS, history, read, publish, require, src, prior
+from market_scope import HERE, WORK, history, read, publish, require, src, prior
 from panel import archive, batches
 from project_day import projections
 
-FIXED = (
-    "use.json",
-    "strategy.json",
-    "market_scope.py",
-    "specialized_rules.py",
-    "panel.py",
-    "contracts.py",
-    "project_day.py",
-)
+from specialized_inputs import signature
+
 DEST = WORK / "calendar-windows"
-
-
-def signature():
-    return {
-        **{v: src.digest(HERE / v) for v in FIXED},
-        **{
-            k: src.digest(SWING / k)
-            for k in ("swing_features.py", "swing_rules.py", "swing_paths.py", "swing_base.py", "swing_tape.py")
-        },
-        **{p: src.digest(SWING / "tapes" / (p + ".json.gz")) for p in PRODUCTS},
-        "prior": src.digest(prior.INTRADAY / "known.events.json.gz"),
-        "rules": src.digest(src.RULES),
-        "data": src.digest(prior.ORIGINAL / "sources.py"),
-    }
 
 
 def output(n):
