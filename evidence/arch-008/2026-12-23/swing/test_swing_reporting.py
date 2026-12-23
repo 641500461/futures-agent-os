@@ -161,3 +161,40 @@ def test_frozen_time_diagnostics_match_the_narrative_including_the_negative_peri
         assert (number(first), number(later)) == (Decimal(line[9]), Decimal(line[10]))
         assert [int(t.strip()) for t in rate.split("/")] == [line[13], line[12]]
         assert (number(low), number(count)) == (Decimal(line[18]), line[19])
+
+
+def test_two_profitable_other_rules_have_a_realized_budget_breach_inside_one_exchange_day():
+    tickets = table("trades")
+    sets = read(EVALUATION)["results"]["budget"]
+    for p, rule, start, end, risk, loss, net in (
+        ("SHFE.fu", "release", "2025-04-08", "2025-04-09", 62614, 154290, 664154),
+        ("DCE.y", "peer", "2023-03-09", "2023-03-10", 99000, 102500, 874500),
+    ):
+        r = sets[p]["trials"][rule]
+        assert r["metrics"]["base"]["net"] == net
+        assert "budget" in r["gate"]["failed"]
+        filled = [x for x in tickets if x["代码"] == p and x["标识"] == rule and x["口径"] == MODE["budget"]]
+        (trade,) = [x for x in filled if -cents(x["净额元"]) > cents(x["单笔上限元"])]
+        assert trade["开仓交易日"] == trade["平仓交易日"] == end
+        assert (trade["开仓时刻"], trade["平仓时刻"]) == (start + " 21:00", end + " 09:00")
+        assert cents(trade["事前风险元"]) == risk and -cents(trade["净额元"]) == loss
+        assert int(trade["跳空止损"]) == 1
+
+
+def test_additional_ten_market_readout_matches_both_trade_counts_and_costed_receipts():
+    from structure_book import OUTCOME, RULES
+
+    new = read(OUTCOME)
+    rows = next(x["追加规则品种"] for x in sections() if "追加规则品种" in x)
+    assert len(rows) == len(PRODUCTS)
+    for row, p in zip(rows, PRODUCTS, strict=True):
+        assert row[0] == NAMES[p]
+        results = new["results"][p]
+        assert int(row[-1]) == sum(x["paired"].get("crossed", 0) for x in results.values())
+        for key, cell in zip(RULES, row[1:-1], strict=True):
+            x = results[key]["metrics"]["base"]
+            if x["trades"]:
+                n, net = cell.split(" / ")
+                assert number(n) == x["trades"] and number(net) * 100 == x["net"] == x["gross"] - x["fee"] - x["slip"]
+            else:
+                assert cell == "—" and x["net"] == 0

@@ -103,8 +103,12 @@ details{margin-top:12px}
 <h2>盈利是否跨年持续</h2>
 <div class="wide aux sticky"><table aria-label="分年度主情景及成本压力"><thead><tr><th>年份</th><th>当年规则</th><th>笔数</th><th>上半年</th><th>下半年</th><th>全年净额</th><th>成本加压</th><th>延迟并加压</th></tr></thead><tbody id="years"></tbody></table></div>
 <p class="aux muted" id="ending"></p>
+<h3>换个起始月，连续 12 个月还能盈利吗</h3>
+<div class="wide"><table aria-label="主情景及曲线对照的滚动十二个月结果"><thead><tr><th>情景</th><th>盈利区间</th><th>亏损区间</th><th>最弱区间</th><th>该区间净额</th><th>最长低于前高</th></tr></thead><tbody id="windows"></tbody></table></div>
+<p id="attribution" class="aux"></p>
+<p class="muted">从预热后或跟踪开始的首个完整月算至 2026 年 11 月，保留空仓月。相邻区间重叠 11 个月，不能当作独立胜率。低于前高的时长按整个回测期间的连续交易日计算。<a href="@@ROOT@@duration.csv">预算内全部明细</a></p>
 <div class="duo">
-<div><h3>成本、持有期与方向</h3><div class="wide"><table aria-label="九种情景比较"><thead><tr><th>情景</th><th>笔数</th><th>净额</th><th>最大回撤</th><th>超限</th></tr></thead><tbody id="conditions"></tbody></table></div><p class="muted aux" id="resolution"></p></div>
+<div><h3>成本、持有期与方向</h3><div class="wide"><table aria-label="各情景比较"><thead><tr><th>情景</th><th>笔数</th><th>净额</th><th>最大回撤</th><th>超限</th></tr></thead><tbody id="conditions"></tbody></table></div><p class="muted aux" id="resolution"></p></div>
 <div><h3>信号和预算</h3><div class="wide"><table aria-label="交易日去向"><thead><tr><th>交易日状态</th><th>天数</th><th>占比</th></tr></thead><tbody id="filters"></tbody></table></div><p class="muted aux" id="risk"></p></div>
 </div>
 <div id="uncertainty" class="aux"></div>
@@ -273,9 +277,34 @@ function pickOrder(n){
  if(o)inspect(o[1]);
  else ticket(-1);
 }
+function periodRow(c){
+ const ledger=book.path[c];
+ const months=new Map();
+ let value=0,peak=0,span=0,longest=0;
+ for(let i=0;i<days.length;i++){
+   const m=days[i].slice(0,7),delta=ledger[i];
+   if(m>='2021-05'&&m<'2026-12')months.set(m,(months.get(m)||0)+delta);
+   value+=delta;
+   peak=Math.max(peak,value);
+   span=value<peak?span+1:0;
+   longest=Math.max(longest,span);
+ }
+ const entries=Array.from(months),n=entries.length-11;
+ let positive=0,negative=0,weak=null,term='',sum=0;
+ for(let i=0;i<entries.length;i++){
+   sum+=entries[i][1];
+   if(i>=12)sum-=entries[i-12][1];
+   if(i<11)continue;
+   if(sum>0)positive++;
+   if(sum<0)negative++;
+   if(weak===null||sum<weak){weak=sum;term=entries[i-11][0]+' 至 '+entries[i][0]}
+ }
+ return tr([db.conditions[c],positive+' / '+n,negative+' / '+n,term,money(weak),longest+' 个交易日']);
+}
 function compare(){
  other=cumulative(book.path[contrast]);
  put('compareTitle',db.conditions[contrast]);
+ $('windows').innerHTML=periodRow('base')+periodRow(contrast);
  inspect(index);
 }
 function render(){
@@ -301,6 +330,9 @@ function render(){
   stat('剔除盈利前三笔',money(b.ex3),'毛利 '+cash(b.gross));
  days=db.calendar.filter(d=>b.first<=d&&d<=b.last);
  base=cumulative(b.path.base);
+ const entered=b.path.orders.reduce((acc,t)=>acc+b.path.base[t[0]],0);
+ const across=b.path.orders.filter(t=>t[0]<t[1]).length;
+ put('attribution',b.trades?'主情景共 '+b.trades+' 笔，其中 '+across+' 笔跨交易日。开仓日净变动合计 '+cash(entered)+' 元，此后各日合计 '+cash(b.net-entered)+' 元。这里按日末权益变化拆分，不能推算当天提前平仓的收益。':'没有完成交易，无法评估持仓贡献。');
  chosen=-1;
  index=days.length-1;
  $('cursor').max=String(index);

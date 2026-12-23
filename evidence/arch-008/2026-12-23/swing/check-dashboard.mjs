@@ -11,6 +11,27 @@ const money = v => (v < 0 ? '−' : v > 0 ? '+' : '') + (Math.abs(v)/100).toLoca
 const textOf = element => (element.innerHTML || element.textContent).replace(/<[^>]+>/g,'');
 const count = (s,re)=>Array.from(s.matchAll(re)).length;
 let active = 0, checks = 0, fills = 0, pages = 0, charts=0;
+const duration=new Map();
+for(const row of load("duration.csv").trim().split(/\r?\n/).slice(1)){
+  assert(!row.includes('"'));
+  const cols=row.split(',');
+  assert.equal(cols.length,23);
+  duration.set([cols[1],cols[4],cols[5]].join('/'),cols);
+}
+assert.equal(duration.size,760);
+const validated=new Set();
+function checkWindow(p,k,scenario,line,attribution){
+ const key=[p,k,scenario].join('/');
+ const cols=duration.get(key);
+ assert(cols,key);
+ const moneyAt=i=>money(Math.round(Number(cols[i])*100));
+ const actual=Array.from(line.matchAll(/<td>(.*?)<\/td>/g),m=>m[1].replace(/<[^>]*>/g,''));
+ assert.deepEqual(actual,[scenario,cols[13]+' / '+cols[12],cols[14]+' / '+cols[12],cols[16]+' 至 '+cols[17],moneyAt(18),cols[19]+' 个交易日'],key);
+ if(scenario==='主情景'&&Number(cols[6])>0){
+   for(const part of [moneyAt(9),moneyAt(10),'其中 '+cols[7]+' 笔跨交易日']) assert(attribution.includes(part),key+' '+part);
+ }
+ validated.add(key);
+}
 
 async function open(name,hash) {
  const html=load(name);
@@ -122,6 +143,13 @@ for(const q of modes) {
         resize();
         select('contrast',s);
         checkPlot(a,s);
+        const spans=el('windows').innerHTML.split('</tr>').filter(Boolean);
+        assert.equal(spans.length,2);
+        assert(!/NaN|undefined|Infinity/.test(spans.join('')));
+        if(q==='budget'){
+          checkWindow(p,k,db.conditions.base,spans[0],el('attribution').textContent);
+          checkWindow(p,k,db.conditions[s],spans[1],el('attribution').textContent);
+        }
       }
       el('chart').onclick({clientX:0});
       assert(el('dayValue').innerHTML.includes(a.first));
@@ -178,4 +206,5 @@ for(const p of db.order){
 assert.equal(checks,350);
 assert.equal(pages,11);
 assert.equal(charts,1050);
-console.log(JSON.stringify({pages,checks,active,fills,charts}));
+assert.equal(validated.size,760);
+console.log(JSON.stringify({pages,checks,active,fills,charts,time_checks:validated.size}));

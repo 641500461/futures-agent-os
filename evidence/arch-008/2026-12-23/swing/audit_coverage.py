@@ -19,6 +19,19 @@ def split_totals(rows):
     return counts
 
 
+def structure_counts(year, p):
+    # The producer serializes a Counter. Zero buckets may be absent, e.g. 2021 hogs.
+    counts = Counter(year["coverage"][p])
+    signals = [v for row in year["receipts"][p] for v in row[3]]
+    require(
+        len(signals) == counts["setups"]
+        and sum(v[3] <= 100000 for v in signals) == counts["within"]
+        and all(bool(v[5]) == (v[3] <= 100000) for v in signals),
+        "COVERAGE_STRUCT_FILTER",
+    )
+    return counts
+
+
 def audit(check=False):
     coverage = read(HERE / "scope.json")
     lower = read(FINE)
@@ -63,7 +76,7 @@ def audit(check=False):
     for year in map(str, YEARS):
         for p, series in grouped.items():
             lower_counts = lower["years"][year]["coverage"][p]
-            extra = added["years"][year]["coverage"][p]
+            extra = structure_counts(added["years"][year], p)
             idx = [i for i, x in enumerate(series) if x.date[:4] == year]
             rows = [series[i] for i in idx]
             length = sum(dates()[1][p][r.date][1] for r in rows)
