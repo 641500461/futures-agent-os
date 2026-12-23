@@ -1,0 +1,183 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-23",
+  "local_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "escalated_model": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "operator_boundary": "Single-user local research only. Scripts do not have order authority. No product model calls, production or simulation service changes, database writes, or real-money actions. No external publication."
+  },
+  "commits": {
+    "base": "c7a6ca4",
+    "policy": "c275905",
+    "data_clock_fix": "7796358",
+    "weekly_entry": "fd141c1",
+    "five_design": "310cf94",
+    "attribution": "a48006e",
+    "annual_choices_2023_2024": "c6c8df2",
+    "annual_choices_2025_2026": "3a129b3",
+    "conditional_design": "03d3632",
+    "primary_results_and_shared_design": "207224f",
+    "primary_cash_and_capital": "7b623be",
+    "separate_retry": "12d2679",
+    "reserve_design": "b094064",
+    "weekly_changes": "47ae326",
+    "direction_design": "6e4bbfb",
+    "direction_result_and_analogs_design": "4a99928",
+    "weekly_analog_choices": "db9cbc9",
+    "historical_fridays": "05f0e30",
+    "trade_inspection": "9dde588"
+  },
+  "scope": {
+    "mode": "pure_script",
+    "source": "Existing local TqSdk 3.10.2 read entitlement under use.json. Previous in-period project feature and mapping records. No raw K-line distributions, no individual tick queries.",
+    "start": "2021-01-04",
+    "lh_start": "2021-01-11",
+    "through": "2026-12-21",
+    "session_count": 1446,
+    "markets": 10,
+    "front_days": 14455,
+    "far_days": 14443,
+    "available_front": 13507,
+    "available_curve": 13217,
+    "front_months": 285,
+    "far_months": 282,
+    "distinct_deliveries": 321,
+    "front_transitions": 275,
+    "warmup_per_market": 62,
+    "bars": {
+      "front_15m": 348989,
+      "later_15m": 348721,
+      "aggregation": "First four completed 15m bars and previously completed daily and weekly windows. Previous 1m/5m checkpoints for attribution and the later analogue comparison. Separate native 5m execution check.",
+      "front_5m": 1046967,
+      "later_5m": 1046163,
+      "primary_windows": 18,
+      "five_minute_windows": 24,
+      "missing_far_days": 12,
+      "primary_window_attempts": 18,
+      "five_minute_window_attempts": 25,
+      "transient_read_recovery": "The eighteenth five-minute batch retried after TqTimeoutError. No entitlement denial or loss of coverage."
+    },
+    "fee_basis": "2026-12-22 project snapshot for all years. Larger closing rate for same day. DCE.y tick changes by trading date. A one-tick adverse execution charge on every leg on entry and exit. Stress doubles adverse steps and fees, except four times fees for DCE.i.",
+    "account": "CNY 1,000,000 per rule. One lot per leg. Ex ante min(1000 CNY, 0.1% net asset value), aggregated margin. Amounts in integer fen. Independent results may not be summed.",
+    "prior_data": "All historical dates were available to earlier research. The annual and weekly experiments use earlier information only for each simulated decision but are exploratory.",
+    "study": "70 new hypotheses, two funding variants, ten 15-minute scenarios including flat exit, five 5-minute execution comparisons. Two old control replays in nine earlier scenarios outside the 70. No admission or policy promotion.",
+    "historical_outcome": {
+      "primary_policies": 70,
+      "entered": 68,
+      "gross_positive": 28,
+      "positive": 11,
+      "both_base_stress_positive": 7,
+      "without_three_positive": 0,
+      "full_pass": 0,
+      "annual_selections": 0,
+      "flat_signals": 10801,
+      "entries": 3826,
+      "overnight_trades": 2007,
+      "pretrade_budget_rejections": 2198,
+      "band": 4775,
+      "no_open": 2,
+      "loss_overruns": 47
+    },
+    "correction": "One-sided moving block empirical bounds. 10 and 20 trading dates. 50,000 draws each. Local 140 and broader 500 sensitivity. The latter is a conservative allowance, not a census of all historical or exploratory analyses.",
+    "five_minute_review": {
+      "paths": 24174,
+      "unchanged": 18636,
+      "changed_metadata_or_time": 5503,
+      "changed_cash_before_admission": 5,
+      "changed_matching": 30,
+      "base_entries": 3822,
+      "overnight": 2005,
+      "base_overruns": 47,
+      "base_positive": 11,
+      "base_ex3_positive": 0,
+      "base_rule_net_changed": 2
+    },
+    "additional": {
+      "retry_base_trades": 4623,
+      "retry_positive": 14,
+      "retry_deteriorated": 51,
+      "retry_breach": 55,
+      "analog_weeks": 204,
+      "analog_choices": 145,
+      "analog_trades": 63,
+      "analog_pass": 0,
+      "same_date_comparisons": 144,
+      "shared_capital_modes": 3
+    }
+  },
+  "weekly": {
+    "study_frozen_at": "2026-12-23T20:29:25+08:00",
+    "bridge_dates": [
+      "2026-12-22",
+      "2026-12-23"
+    ],
+    "first_new_session": "2026-12-24",
+    "first_retry_session": "2026-12-25",
+    "first_friday": "2026-12-25",
+    "earliest_due": "2026-12-26",
+    "forward_days_scored": 0,
+    "state": "WAITING",
+    "policies": 72,
+    "primary_cases": 4,
+    "retry_policies": 70,
+    "retry_cases": 2,
+    "clock": "Opted-in stage of existing successful local retention pass only. Checked loaded 86400-second invocation and exact virtualenv, directory and retention parameters. No new schedule, restart or manual deletion. Up to four complete weeks per pass, oldest first. Offline gaps resume at the last complete file.",
+    "checks": "Replayed historical mark prefixes on 311 Fridays and 89,568 policy and cost combinations. Six holiday weeks. Separate provider-driven four-week rehearsal with one holiday week and 144 aligned signals. Bridge market days contribute no profit. An actual first forward update remains pending.",
+    "controls": "File lock, atomic receipt replacement, fail on a gap or revised settlement, pause on quota or authentication errors. Separate retry histories with same-start baselines. No weekly retraining.",
+    "paths": [
+      ".runtime/arch008-weekly/status.json",
+      ".runtime/arch008-weekly/weekly.md",
+      ".runtime/arch008-weekly/weekly-changes.csv",
+      ".runtime/arch008-weekly/weekly-retry.csv"
+    ]
+  },
+  "reproduction": {
+    "working_directory": "Project root in matching checkout with project venv and Node.js",
+    "offline": [
+      ".venv/bin/python -B evidence/arch-008/2026-12-23/specialized/verify_specialized.py",
+      ".venv/bin/ruff check src scripts tests evidence/arch-008/2026-12-23/specialized",
+      ".venv/bin/ruff format --check evidence/arch-008/2026-12-23/specialized",
+      ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' -q tests/contract tests/unit tests/property",
+      "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py"
+    ],
+    "live_verification_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "research_inputs": "Run the offline replay from the committed receipts. Initial provider operations below document provenance only. They require active local entitlement and private local configuration. In a fresh historical collection use a different working directory and new batch manifest since timing metadata is not invariant.",
+    "original_source_steps": [
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/gather.py --collect",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/missing_months.py",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/verify_five.py --through 24",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/rehearsal.py --collect",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --bridge"
+    ],
+    "regression_environment": "Clean git archive. No FAO_DATABASE_URL or FAO_BAR_TEST_DATABASE_URL. Use the two existing project-local test capture paths documented by the preceding study. No order permissions or production database required.",
+    "tests": "Pending final clean replay and source scan.",
+    "local_checks": {
+      "tests": 61,
+      "ruff_check": "src scripts tests and this study",
+      "ruff_format_files": 50,
+      "view_cases": "11 pages, 140 displayed rule selections, 408 non-empty curves across three widths, 3,826 distinct base trade details checked once on each of the two report types in a Node DOM harness. No visual browser inspection.",
+      "exports": "27 CSV files and 23,887 rows. Decimal reconstruction by entry, year and funded balance. An initial expected count treated both reserve variants as separate rows. Confirmed that 560 distinct clock, rule and scenario combinations carry adjacent original and adjusted columns and now check both.",
+      "provider_bridge": "read-only, 2026-12-22 and 2026-12-23, 20 main and 20 later product-days, 488 primary and 488 later quarter-hour candles, zero forward days scored.",
+      "demonstrated": "Existing maintenance stage called separately from retention. Weekly state WAITING, no complete forward week, --verify succeeded.",
+      "secret_review": "Recomputed 25 and 29 project file digests for collection.json and subbar-collection.json. Only exact digest detections marked as non-secret. No scan scope changes."
+    }
+  },
+  "limitations": [
+    "Daily-end equity drawdown excludes the intraday maximum. Gaps can exceed intended loss. Common intervals do not prove queue priority or simultaneous execution.",
+    "Historical fee schedules and broker-specific charges are not observed. Raw supplier data cannot be certified from derived evidence.",
+    "No tradable promotion, prospective statistical conclusion, independent review or field acceptance has taken place."
+  ]
+}

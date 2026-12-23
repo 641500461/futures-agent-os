@@ -496,7 +496,85 @@ def export_tables(v, check):
     )
 
 
+def year_coverage(check=False):
+    windows = read(HERE / "collection.json")["windows"]
+    fine = read(HERE / "subbar-collection.json")["batches"]
+    days, bindings = prior.dates()
+    for spans in (windows, fine):
+        dates = []
+        for batch in spans:
+            require(batch["first"][:4] == batch["last"][:4], "OVERLAP_YEAR")
+            dates.extend(d for d in days if batch["first"] <= d <= batch["last"])
+        require(dates == list(days), "CALENDAR_SPAN")
+    rows = []
+    for p in PRODUCTS:
+        prev = ""
+        for year in map(str, prior.YEARS):
+            source = [d for d in days if d.startswith(year) and d in bindings[p]]
+            counts = Counter()
+            for spans, tag in ((windows, "coverage"), (fine, "counts")):
+                for part in spans:
+                    if part["first"].startswith(year):
+                        counts.update(part[tag][p])
+            rolls = 0
+            for d in source:
+                current = bindings[p][d][0]
+                rolls += bool(prev and current != prev)
+                prev = current
+            require(
+                counts["main_days"] == len(source)
+                and counts["main_bars"] == sum(bindings[p][d][1] // 15 for d in source),
+                "YEAR_DAYS",
+            )
+            require(
+                counts["main_bars"] * 3 == counts["main5"] and counts["later_bars"] * 3 == counts["later5"],
+                "YEAR_SUBBARS",
+            )
+            require(
+                counts["main_days"]
+                == sum(counts[t] for t in ("ready", "warm", "roll", "end", "missing_daily", "thin_prior", "thin_am")),
+                "DAY_FILTER",
+            )
+            rows.append(
+                [
+                    NAMES[p],
+                    p,
+                    year,
+                    source[0],
+                    source[-1],
+                    len(source),
+                    counts["later_days"],
+                    len(source) - counts["later_days"],
+                    rolls,
+                    *[
+                        counts[t]
+                        for t in (
+                            "warm",
+                            "roll",
+                            "end",
+                            "missing_daily",
+                            "thin_prior",
+                            "thin_am",
+                            "ready",
+                            "curve_ready",
+                            "main_bars",
+                            "later_bars",
+                            "main5",
+                            "later5",
+                        )
+                    ],
+                ]
+            )
+    save_table(
+        "coverage-by-year.csv",
+        "品种 代码 年度 首交易日 末交易日 主力天数 后月天数 后月缺口 实际换月次数 预热天数 预热后换月过滤 年度或末日过滤 日线不足 前日成交不足 当日成交不足 日盘可判断日 跨期可判断日 主力15分 后月15分 主力5分 后月5分".split(),
+        rows,
+        check,
+    )
+
+
 def compile_tables(check=False):
+    year_coverage(check)
     data, _ = archive_series()
     report = read(TARGET)
     results = payload(data, report, read(MORE), read(FIVE), check)

@@ -55,3 +55,24 @@ def test_late_trades_in_one_leg_cannot_buy_the_early_open():
 def test_all_windows_fit_provider_limit():
     windows = intervals()
     assert windows[-1][1] == len(prior.dates()[0]) and max((e - a + 4) * 37 * 3 for a, _, e, _ in windows) < 10000
+
+
+@pytest.mark.parametrize("direction", [1, -1])
+def test_soybean_oil_holding_across_the_trade_date_tick_change(direction):
+    """Exercise the mixed pair of increments even when no historical fill straddles the change."""
+    from types import SimpleNamespace
+    from cashbook import price
+    from fine_ledger import settlement
+    from swing_paths import charges
+    from market_scope import grid
+
+    dates = ("2026-04-09", "2026-04-10")
+    symbol = "DCE.y"
+    before, after = [grid(symbol, d) for d in dates]
+    assert (before, after) == (200, 100)
+    quoted = settlement(symbol, dates, 0, 1, 800000, 800100, direction)
+    assert quoted[:4] == charges(symbol, direction, 800000, 800100, before, after, False)
+    assert quoted == (250, 250, 250, 250, 2000, 1000)
+    leg = SimpleNamespace(marks=[[0], [1000 * direction]], costs=[[*quoted, 2]], thin=0)
+    assert price(leg, "base").net == 1000 * direction - 3500
+    assert price(leg, "stress").net == 1000 * direction - 7000

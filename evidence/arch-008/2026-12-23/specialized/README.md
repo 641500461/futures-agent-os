@@ -8,7 +8,7 @@ ARCH-008 保持进行中。本批只做历史分析和周度对账。使用固�
 
 1. [品种对照](products.csv)列出品种特性、成交阻碍和回看展示项。[主结果](primary.csv)保留全部 70 条预算内规则，包含零成交和亏损。某一品种没有盈利规则时，展示项为有成交规则中亏损最少的一个。
 2. [资金与稳定性](summary.csv)、[分年](yearly.csv)、[分情景](scenarios.csv)、[年度候选](annual-choice.csv)和[逐笔明细](trades.csv)区分资金口径。标记为“独立一手”的比较能超出原风险预算，不可用于准入。10 个单品种页面都能离线查看。
-3. [主力与后月覆盖](coverage.csv)、[实际换月](rolls.csv)、[后月缺口证据](secondary-coverage.json)、[五分钟复核](five.csv)、[成交差异](execution-differences.csv)与[路径核对](path-audit.json)说明数据边界。主方案不会用一个月的收盘价代替另一个月的开盘价。
+3. [主力与后月覆盖](coverage.csv)、[分年覆盖](coverage-by-year.csv)、[实际换月](rolls.csv)、[后月缺口证据](secondary-coverage.json)、[五分钟复核](five.csv)、[成交差异](execution-differences.csv)与[路径核对](path-audit.json)说明数据边界。主方案不会用一个月的收盘价代替另一个月的开盘价。
 4. [未成交原因](opportunities.csv)、[日内和波段归因](attribution.csv)、[原价带再试一次](retry-robustness.csv)、[同日方向检验](direction.csv)、[同日逐笔](direction-trades.csv)和[历史周分布](weekly-history.csv)分别回答为什么没成交、持仓跨日是否有帮助、收益是否依赖选时和方向。
 5. [亏损超限](overruns.csv)、[额外预留](reserves.csv)、[预留前后](reserve-effect.csv)、[共用资金](common-capital.csv)、[分年条件选择](conditional.csv)、[相似周方案](analog.csv)都是历史对照，不修改原研究的准入和仓位。
 6. [原请求](strategy.txt)、[固定策略](strategy.json)、[数据口径](use.json)、[原研究](../swing/README.md)。CSV 金额以元表示。派生账本的金额为整数分，收益率等含百分比字段以百分数表示。报告中的净额均为完整对应区间累计值。

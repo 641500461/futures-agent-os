@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SIZES = {
     "coverage": 10,
+    "coverage-by-year": 60,
     "products": 10,
     "primary": 70,
     "opportunities": 70,
@@ -25,7 +26,7 @@ SIZES = {
     "retry-robustness": 280,
     "conditional": 160,
     "reserves": 120,
-    "reserve-effect": 1120,
+    "reserve-effect": 2 * 70 * 4,
     "common-capital": 27,
     "direction": 144,
     "analog": 20,
@@ -128,6 +129,21 @@ def summary(collect):
 def verify():
     more = ("trades", "execution-differences", "overruns", "direction-trades")
     data = {k: rows(k) for k in (*SIZES, *more)}
+    # Both account variants occupy the same row. Verify every clock, product, rule and price case.
+    pairs = {(r["撮合粒度"], r["代码"], r["标识"], r["情景"]) for r in data["reserve-effect"]}
+    check(
+        pairs
+        == {
+            (clock, r["代码"], r["标识"], scenario)
+            for r in data["primary"]
+            for clock in ("15m", "5m")
+            for scenario in ("基础", "费用及滑点加压", "延迟一根", "延迟并加压")
+        },
+        "RESERVE_COVERAGE",
+    )
+    for row in data["reserve-effect"]:
+        cents(row["原净额元"])
+        cents(row["加预留后净额元"])
     for group in (
         "scenarios",
         "common-capital",
@@ -149,6 +165,16 @@ def verify():
         for tag in ("主力", "远月"):
             check(int(item[tag + "5分"]) == 3 * int(item[tag + "15分"]), "COVERAGE")
     check(all(r["最后训练日"] < r["年份"] for r in data["annual-choice"]), "FUTURE_TRAINING")
+    split = data["coverage-by-year"]
+    check(Counter(r["年度"] for r in split) == {str(y): 10 for y in range(2021, 2027)}, "ANNUAL_PRODUCTS")
+    check(
+        [
+            sum(int(r[k]) for r in split)
+            for k in ("主力天数", "后月缺口", "实际换月次数", "预热天数", "日盘可判断日", "跨期可判断日")
+        ]
+        == [14455, 12, 275, 620, 13507, 13217],
+        "YEAR_ROLLUP",
+    )
     check(all(r["训练截止日"] < r["本周首个交易日"] for r in data["analog-weeks"]), "FUTURE_WEEK")
     for row in data["products"]:
         check(
