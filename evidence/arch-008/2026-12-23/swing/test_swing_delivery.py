@@ -136,3 +136,74 @@ def test_no_affordable_setup_is_an_observed_zero_instead_of_a_missing_year():
     assert min(x[3] for r in year["receipts"]["DCE.lh"] for x in r[3]) > 100000
     (record,) = [v for v in table("coverage") if v["年份"] == "2021" and v["代码"] == "DCE.lh"]
     assert [record[k] for k in ["追加规则信号", "追加信号符合硬上限", "追加规则成交"]] == ["55", "0", "0"]
+
+
+def test_portable_report_matches_every_dated_fill_and_the_cost_attrition_table():
+    """Re-read the delivered HTML without calling its builder or its JavaScript."""
+    from base64 import b64decode
+    from collections import defaultdict
+    import gzip
+    import json
+    import re
+    from swing_base import HERE
+    from test_swing_reporting import sections
+
+    payload = (HERE / "report.html").read_text()
+    encoded = re.search(r'id="data">([^<]+)', payload).group(1)
+    data = json.loads(gzip.decompress(b64decode(encoded, validate=True)))
+    rolls = {(r["代码"], r["标识"], r["情景"]): r for r in table("duration")}
+    trades = defaultdict(list)
+    for source in ("trades", "structure-trades"):
+        for row in table(source):
+            trades[row["代码"], row.get("口径", MODE["budget"]), row["标识"]].append(row)
+    figures = [Counter(), Counter()]
+    views = tickets = periods = 0
+    for p, product in data["products"].items():
+        for scope, account in product["accounts"].items():
+            for key, b in account["rows"].items():
+                views += 1
+                receipts = trades[p, MODE[scope], key]
+                dates = [d for d in data["calendar"] if b["first"] <= d <= b["last"]]
+                assert len(receipts) == b["trades"]
+                for r, t in zip(receipts, b["path"]["orders"], strict=True):
+                    tickets += 1
+                    assert (dates[t[0]], dates[t[1]], t[3], t[4], t[5], t[9]) == (
+                        r["开仓交易日"],
+                        r["平仓交易日"],
+                        r["合约"],
+                        r["开仓时刻"],
+                        r["平仓时刻"],
+                        cents(r["净额元"]),
+                    )
+                if scope != "budget":
+                    continue
+                if key not in ("own", "stage", "external", "consensus"):
+                    figures[int(b["local"])].update(
+                        total=1,
+                        active=int(bool(receipts)),
+                        gross=int(b["gross"] > 0),
+                        net=int(b["net"] > 0),
+                        stress=int(min(b["net"], b["compare"]["stress"][0]) > 0),
+                        ex3=int(b["ex3"] > 0),
+                        passed=int(b["passed"]),
+                    )
+                for tag, series in b["path"].items():
+                    if tag == "orders":
+                        continue
+                    periods += 1
+                    recorded = rolls[p, key, data["conditions"][tag]]
+                    monthly = Counter()
+                    for d, v in zip(dates, series, strict=True):
+                        m = int(d[:4]) * 12 + int(d[5:7]) - 1
+                        if 2021 * 12 + 4 <= m < 2026 * 12 + 11:
+                            monthly[m] += v
+                    results = [sum(monthly[i + j] for j in range(12)) for i in range(min(monthly), max(monthly) - 10)]
+                    assert len(results) == int(recorded["滚动十二个月区间数"])
+                    assert min(results) == cents(recorded["最弱区间净额元"])
+                    assert sum(x > 0 for x in results) == int(recorded["正区间"])
+    assert (views, tickets, periods) == (350, 12913, 760)
+    groups = next(x["规则组"] for x in sections() if "规则组" in x)
+    for row, counts in zip(groups, [*figures, figures[0] + figures[1]], strict=True):
+        assert list(map(int, row[1:])) == [
+            counts[k] for k in ("total", "active", "gross", "net", "stress", "ex3", "passed")
+        ]
