@@ -20,7 +20,7 @@ FIXED = (
     "contracts.py",
     "project_day.py",
 )
-DEST = WORK / "windows"
+DEST = WORK / "calendar-windows"
 
 
 def signature():

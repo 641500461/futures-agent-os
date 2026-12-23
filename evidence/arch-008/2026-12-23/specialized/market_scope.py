@@ -97,19 +97,38 @@ def check_use(end, kind, now):
     require(not (WEEKLY / "PAUSE").exists(), "RESEARCH_PAUSED")
 
 
+def anchor_after(end, sessions):
+    # Only a clock anchor. The data reader still clips every array to end 15:00.
+    key = date.fromisoformat(end)
+    valid = [d for d in sessions if d > key]
+    require(valid and valid == sorted(set(valid)) and (valid[0] - key).days <= 21, "NO_NEXT_SESSION")
+    return valid[0]
+
+
+def after_close(end):
+    if end < LAST:
+        return anchor_after(end, [date.fromisoformat(d) for d in prior.dates()[0]])
+    # The pinned SDK builds its backtest clock from this very calendar. Use the same
+    # function before constructing the API, including Mondays that are holidays.
+    from tqsdk.calendar import _get_trading_calendar
+
+    d = date.fromisoformat(end)
+    table = _get_trading_calendar(d + timedelta(days=1), d + timedelta(days=21))
+    return anchor_after(end, [r.date.date() for r in table.itertuples() if r.trading])
+
+
 @contextmanager
 def history(end, kind):
     check_use(end, kind, datetime.now(UTC))
     from futures_agent_os.adapters.tqsdk_quotes import load_tq_credentials
     from tqsdk import TqApi, TqSim, TqAuth, TqBacktest
 
-    # TqBacktest finalizes its daily bar at the session boundary at 18:00.
-    anchor = datetime.fromisoformat(end + "T18:00:01")
+    anchor = after_close(end)
     who, secret = load_tq_credentials(ROOT / ".runtime/tqsdk.toml")
     api = TqApi(
         TqSim(),
         auth=TqAuth(who, secret),
-        backtest=TqBacktest(anchor, anchor + timedelta(minutes=15)),
+        backtest=TqBacktest(anchor, anchor),
         debug=False,
         disable_print=True,
     )

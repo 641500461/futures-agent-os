@@ -126,3 +126,12 @@ def test_frozen_reference_matches_previous_engine(side):
     assert [v[0] for v in r["marks"]] == prior_leg.marks
     assert r["costs"][0][:6] == list(prior_leg[3:9])
     assert r["margin"] == prior_leg.margin and r["reason"] == prior_leg.reason
+
+
+def test_anchor_avoids_new_year_closure():
+    from market_scope import after_close, anchor_after
+
+    assert after_close("2021-12-31") == date(2022, 1, 4)
+    assert anchor_after("2026-12-25", [date(2026, 12, 28)]) == date(2026, 12, 28)
+    with pytest.raises(ValueError):
+        anchor_after("2026-12-25", [])
