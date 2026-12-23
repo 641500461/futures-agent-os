@@ -41,12 +41,18 @@ def account(p, case, book):
         require(
             previous < r.begin <= r.end and r.before == cash and r.cap == min(100_000, cash // 1000), "TRADE_OVERLAP"
         )
-        require(0 < r.risk <= r.cap and 0 < r.reserve <= cash and r.products == (p,), "RISK_RECONCILIATION")
+        require(
+            0 < r.risk <= r.cap
+            and 0 < r.reserve <= cash
+            and len(r.products) == 1
+            and (p is None or r.products == (p,)),
+            "RISK_RECONCILIATION",
+        )
         previous = r.end
         leg = r.leg
         gross = sum(m[0] for m in leg.marks)
         charges = leg.costs[0]
-        tariff(p, book.days[r.begin], book.days[r.end], r.side, gross, charges)
+        tariff(r.products[0], book.days[r.begin], book.days[r.end], r.side, gross, charges)
         op, cl, op2, cl2, a, b, shock = charges
         stressed = case in ("stress", "combined")
         twice = stressed or case == "double"

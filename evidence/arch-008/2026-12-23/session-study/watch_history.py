@@ -10,7 +10,7 @@ from statistics import median
 from unittest.mock import patch
 from session_source import STUDY, FIRST, LAST, publish, require
 from weekly_distribution import friday, sliding
-from weekly_priority import NAMES, FUEL, CASES, timeline
+from weekly_priority import NAMES, FUEL, CASES, REASONS, timeline
 from week_replay import open_row
 from cashbook import operate
 from entry_diagnostics import retry
@@ -45,7 +45,7 @@ def summarize(sequence, sample):
     return dict(
         weeks=len(weeks),
         last_complete=weeks[-1],
-        latest=sample[-1][1],
+        latest={k: v for k, v in sample[-1][1].items() if k != "reasons"},
         entries=sum(trades),
         active=len(active),
         gap_median=median(gaps) if gaps else None,
@@ -77,6 +77,17 @@ def compare_prefix(today, series, reference):
             cash = sum(t.priced.net for t in closed)
             require(
                 (item["opened"], item["closed"], item["net"]) == (len(a.orders), len(closed), sum(a.net)), "WATCH_CASH"
+            )
+            counts = item["reasons"]
+            require(
+                all(
+                    a.stages[k] == counts[k]
+                    for k in ("occupied", "idle", "unavailable", "budget", "capital", "band", "empty")
+                ),
+                "HISTORICAL_FLOW",
+            )
+            require(
+                counts["signals"] == sum(bool(r["events"].get(p, {}).get(key)) for r in series[0]), "HISTORICAL_SIGNALS"
             )
             require((item["fee"], item["slip"], item["realized"]) == (fee, slip, cash), "WATCH_CHARGES")
             require(
@@ -121,6 +132,9 @@ def study(check=False):
         compare_prefix(end, (rows[:left] + truncated, second[:left] + retry(truncated)), stats)
     text = StringIO()
     writer = csv.writer(text, lineterminator="\n")
+    stream = StringIO()
+    reasons = csv.writer(stream, lineterminator="\n")
+    reasons.writerow(["历史周五", "代码", "策略", "成本", "交易日", "开仓", "重试成交", *REASONS.values()])
     writer.writerow(
         "历史周五 代码 策略 成本 本周开仓 本周平仓 本周净变化元 本周重试成交 累计净额元 累计手续费及滑点元 周末持仓 累计已实现元 未平仓净浮动元 累计日末最大回撤元 累计超限笔数 同起点不重试累计元".split()
     )
@@ -165,8 +179,21 @@ def study(check=False):
                         amount(r["original"]) if name == FUEL else "",
                     ]
                 )
+                reasons.writerow(
+                    [
+                        end,
+                        name,
+                        NAMES[name],
+                        "基础" if case == "base" else "加压",
+                        change("days"),
+                        change("opened"),
+                        change("retried"),
+                        *[r["reasons"][k] - old.get("reasons", {}).get(k, 0) for k in REASONS],
+                    ]
+                )
                 old = r
             data[name][case] = summarize(book, sample)
+    publish(STUDY / "watch-flow.csv", stream.getvalue().encode("utf-8-sig"), check)
     publish(STUDY / "watch-history.csv", text.getvalue().encode("utf-8-sig"), check)
     publish(
         STUDY / "watch-history.json",

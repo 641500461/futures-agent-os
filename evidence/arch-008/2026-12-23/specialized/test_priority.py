@@ -80,6 +80,16 @@ def test_priority_survives_real_sessions_holiday_and_resume(tmp_path, monkeypatc
     table = (tmp_path / "priority.csv").read_bytes()
     assert table.startswith(before)
     values = list(csv.DictReader(StringIO(table.decode("utf-8-sig"))))
+    for row in values:
+
+        def n(key):
+            return int(row["本周" + key])
+
+        assert n("交易日") == sum(
+            n(k) for k in ("占仓日", "条件不可用", "空仓无信号", "预算拦截", "保证金不足", "价格越界", "无量", "开仓")
+        )
+        assert n("信号") == sum(n(k) for k in ("持仓跳过信号", "预算拦截", "保证金不足", "价格越界", "无量", "开仓"))
+        assert n("重试成交") <= n("发起重试")
     assert len(values) == 24 and {r["规则"] for r in values} == {PP, CORN, FUEL}
     for r in values:
         if r["周五"] == "2022-10-07":
@@ -90,3 +100,38 @@ def test_priority_survives_real_sessions_holiday_and_resume(tmp_path, monkeypatc
     assert (tmp_path / "weekly.md").read_text().index("优先跟踪") < (tmp_path / "weekly.md").read_text().index(
         "## 上轮保留规则"
     )
+
+
+def test_breakdown_identifies_each_reason_and_accounts_for_both_quotes():
+    rows = example()
+    signal = rows[0]["events"][P]["band"]
+    rows[1]["events"][P] = {"band": signal}
+    rows[2]["events"][P] = {"band": signal}
+    more = (
+        None,
+        0,
+        dict(signal, risk=100001),
+        dict(signal, reserve=10**9),
+        dict(signal, paths={"base": "band", "delay": "band"}),
+        dict(signal, paths={"base": "empty", "delay": "empty"}),
+    )
+    for j, a in enumerate(more, 1):
+        rows.append({"day": f"2027-01-{j:02d}", "events": {P: {"band": a}}})
+    rows[-1]["events"]["SHFE.fu"] = {"fu_pp": dict(signal, paths={"base": "empty", "delay": "band"})}
+    result = accounts(rows)
+    group = result[PP]["base"]["reasons"]
+    assert group == dict(
+        signals=7,
+        occupied_signals=2,
+        occupied=2,
+        unavailable=1,
+        idle=1,
+        budget=1,
+        capital=1,
+        band=1,
+        empty=1,
+        retries=0,
+    )
+    other = result[FUEL]["base"]["reasons"]
+    assert other["retries"] == 2 and other["signals"] == 2 and other["band"] == 1
+    assert result[FUEL]["base"]["retried"] == 1
