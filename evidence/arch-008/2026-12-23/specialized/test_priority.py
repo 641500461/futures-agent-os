@@ -76,9 +76,15 @@ def test_priority_survives_real_sessions_holiday_and_resume(tmp_path, monkeypatc
 
     assert weekly.cycle(tmp_path, now, loader, limit=2)["state"] == weekly.STALE
     before = (tmp_path / "priority.csv").read_bytes()
+    before_shared = (tmp_path / "priority-capacity.csv").read_bytes()
     assert weekly.cycle(tmp_path, now, loader)["state"] == "CURRENT"
     table = (tmp_path / "priority.csv").read_bytes()
     assert table.startswith(before)
+    after_shared = (tmp_path / "priority-capacity.csv").read_bytes()
+    assert (
+        after_shared.startswith(before_shared)
+        and len(list(csv.DictReader(StringIO(after_shared.decode("utf-8-sig"))))) == 24
+    )
     values = list(csv.DictReader(StringIO(table.decode("utf-8-sig"))))
     for row in values:
 

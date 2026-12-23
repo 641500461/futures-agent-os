@@ -15,6 +15,7 @@ from weekly_series import BRIDGE, FIRST_FRIDAY, FIRST_SCORE, FROZEN, PROFILE, cl
 from cashbook import track
 from week_changes import digest, headline, difference
 from weekly_priority import view as priority_view
+from weekly_capacity import report as capacity_view
 from specialized_inputs import signature
 from retry_watch import compare as retry_compare, csv_bytes as retry_csv, SINCE
 
@@ -79,6 +80,8 @@ def human(snapshot, info, changes, priority):
         f"{through}下个待核对周截至 {info['next_friday']}，最早在次日处理。",
         "",
         *priority,
+        "## 全部固定对照",
+        "",
         f"规则于 {FROZEN:%Y-%m-%d %H:%M:%S} 固定。{BRIDGE} 和 2026-12-23 仅供衔接。自 {FIRST_SCORE} 起累计纳入 {info['days']} 个新交易日。每条规则单独使用 100 万元模拟资金，各行盈亏不能相加。",
         "",
         "按每边一跳和项目费率计费。组合压力将入场延迟一根 15 分钟线，滑点翻倍，手续费翻倍，铁矿石按四倍。未平仓仅扣已发生的费用。金额单位为元。每周只核对固定规则，不会改变交易权限。",
@@ -134,6 +137,9 @@ def report(root, now, state, cursor, series, reports, code=None):
     table, changes = digest(reports)
     retries = retry_compare(series)
     priority, focus_table = priority_view(series, reports, retries)
+    shared, shared_table = capacity_view(series, [r[0] for r in reports])
+    priority.extend(shared)
+    replace(root / "priority-capacity.csv", shared_table)
     replace(root / "priority.csv", focus_table)
     replace(root / "weekly-changes.csv", table)
     replace(root / "weekly-retry.csv", retry_csv(retries))
@@ -181,6 +187,7 @@ def cycle(root, now, reader=fetch, *, limit=4, verify=False):
         if verify:
             digest(reports)
             priority_view(series, reports, retry_compare(series))
+            capacity_view(series, [r[0] for r in reports])
             return {"state": "VERIFIED", "through": cursor, "days": len(series)}
         if (root / "PAUSE").exists() or (root / "BLOCKED").exists():
             return report(root, now, "BLOCKED" if (root / "BLOCKED").exists() else "PAUSED", cursor, series, reports)

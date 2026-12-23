@@ -256,7 +256,5 @@ def view(rows, reports, other):
         "",
         "[三条策略的历史参照](../../evidence/arch-008/2026-12-23/session-study/watch.md)列出开仓间隔、连续亏损和滚动收益。历史成绩不计入新增验证。",
         "",
-        "## 全部固定对照",
-        "",
     ]
     return md, buf.getvalue().encode("utf-8-sig")
