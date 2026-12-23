@@ -14,6 +14,7 @@ CHECKS = (
     ("session_eval",),
     ("session_confirmation",),
     ("session_exports",),
+    ("session_attribution",),
     ("session_report",),
     ("watch_history",),
     ("watch_capacity",),
