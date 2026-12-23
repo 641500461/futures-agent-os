@@ -174,6 +174,7 @@ def track(series):
         for study in studies(p, True):
             tag = p + "/" + study.key
             out[tag] = {}
+            signals = sum(bool(d["events"].get(p, {}).get(study.key)) for d in series)
             for case in TRACK:
                 a = operate(series, p, study.key, case=case, weekly=True)
                 opened = [t for t in a.orders if t.leg.reason == "open"]
@@ -181,15 +182,33 @@ def track(series):
                 realized = sum(t.priced.net for t in closed)
                 mark = sum(t.priced.net for t in opened)
                 require(len(opened) <= 1 and realized + mark == a.cash - CAPITAL, "WEEKLY_BALANCE")
+                fee = sum(t.priced.fee_in + t.priced.fee_out for t in a.orders)
+                slip = sum(t.priced.slip_in + t.priced.slip_out for t in a.orders)
+                seen = sum(a.stages[j] for j in ("budget", "capital", "empty", "band", "trades"))
+                require(seen <= signals and a.stages["trades"] == len(a.orders), "WEEKLY_COUNT")
+                peak = value = drawdown = 0
+                for change in a.net:
+                    value += change
+                    peak = max(peak, value)
+                    drawdown = max(drawdown, peak - value)
+                largest = sorted((t.priced.net for t in closed if t.priced.net > 0), reverse=True)
                 out[tag][case] = dict(
                     net=a.cash - CAPITAL,
                     closed=len(closed),
                     realized=realized,
                     mark=mark,
                     wins=sum(t.priced.net > 0 for t in closed),
-                    costs=sum(
-                        t.priced.fee_in + t.priced.fee_out + t.priced.slip_in + t.priced.slip_out for t in a.orders
-                    ),
+                    fee=fee,
+                    slip=slip,
+                    costs=fee + slip,
+                    dd=drawdown,
+                    ex3=realized - sum(largest[:3]),
+                    signals=signals,
+                    occupied_signals=signals - seen,
+                    opened=len(a.orders),
+                    band=a.stages["band"],
+                    empty=a.stages["empty"],
+                    capital=a.stages["capital"],
                     open_from=a.days[opened[0].begin] if opened else None,
                     gap=sum(t.leg.gap for t in closed),
                     breach=sum(-t.priced.net > t.cap for t in closed),

@@ -13,6 +13,7 @@ from market_scope import HERE, WEEKLY, WORK, PRODUCTS, NAMES, ZONE, prior, src, 
 from specialized_rules import studies
 from weekly_series import BRIDGE, FIRST_FRIDAY, FIRST_SCORE, FROZEN, PROFILE, close_week, extend, fetch, required_weeks
 from cashbook import track
+from week_changes import digest, headline, difference
 from specialized_inputs import signature
 from retry_watch import compare as retry_compare, csv_bytes as retry_csv, SINCE
 
@@ -33,7 +34,7 @@ def replace(path, data):
     os.replace(f.name, path)
 
 
-def read_series(root, verify=False):
+def read_series(root, verify=False, reports=None):
     paths = sorted((root / "weeks").glob("*.json.gz"))
     series = []
     cursor = None
@@ -54,10 +55,12 @@ def read_series(root, verify=False):
             require(receipt["snapshot"] == track(series), "WEEKLY_REPLAY")
             require(receipt["retry"] == retry_compare(series), "WEEKLY_RETRY_REPLAY")
         cursor = receipt["friday"]
+        if reports is not None:
+            reports.append((cursor, receipt["added"], receipt["snapshot"]))
     return cursor, series
 
 
-def human(snapshot, info):
+def human(snapshot, info, changes):
     label = {
         "CURRENT": "已追平完整周",
         "WAITING": "首周尚未结束",
@@ -80,12 +83,16 @@ def human(snapshot, info):
         "",
         f"[原区间再试一次的独立对照](weekly-retry.csv)从 {SINCE} 才计分，比较同一起点的全部七十条新规则。下表保留原始执行口径。",
         "",
+        headline(info, changes),
+        "",
+        "[每周变动和未成交原因](weekly-changes.csv)列出四种情景。下表本周变化包含持仓浮动的增减，其余金额从计分起点累计。",
+        "",
         "## 上轮保留规则",
         "",
     ]
     head = [
-        "| 品种 | 规则 | 已平仓 | 已实现 | 持仓浮动 | 净额 | 组合压力净额 | 预算拦截 | 亏损超限 |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| 品种 | 规则 | 本周变化 | 已平仓 | 已实现 | 持仓浮动 | 净额 | 组合压力净额 | 预算拦截 | 亏损超限 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for kind in ("prior", "new"):
         if kind == "new":
@@ -101,13 +108,14 @@ def human(snapshot, info):
                 def fmt(v):
                     return f"{v / 100:,.2f}" if info["days"] else "—"
 
+                delta = fmt(changes[p + "/" + study.key]["base"]["net"]) if changes else "—"
                 out.append(
-                    f"| {NAMES[p]} | {study.title} | {a['closed']} | {fmt(a['realized'])} | {fmt(a['mark'])} | {fmt(a['net'])} | {fmt(m['combined']['net'])} | {a['budget']} | {a['breach']} |"
+                    f"| {NAMES[p]} | {study.title} | {delta} | {a['closed']} | {fmt(a['realized'])} | {fmt(a['mark'])} | {fmt(a['net'])} | {fmt(m['combined']['net'])} | {a['budget']} | {a['breach']} |"
                 )
     return ("\n".join(out) + "\n").encode()
 
 
-def report(root, now, state, cursor, series, code=None):
+def report(root, now, state, cursor, series, reports, code=None):
     following = FIRST_FRIDAY if cursor is None else date.fromisoformat(cursor) + timedelta(days=7)
     info = dict(
         profile=PROFILE,
@@ -119,9 +127,12 @@ def report(root, now, state, cursor, series, code=None):
         last=series[-1]["day"] if series else None,
         next_friday=following.isoformat(),
         fault=code,
+        added=reports[-1][1] if reports else [],
     )
+    table, changes = digest(reports)
+    replace(root / "weekly-changes.csv", table)
     replace(root / "weekly-retry.csv", retry_csv(retry_compare(series)))
-    replace(root / "weekly.md", human(track(series), info))
+    replace(root / "weekly.md", human(reports[-1][2] if reports else track(series), info, changes))
     replace(root / "status.json", info)
     return info
 
@@ -160,32 +171,39 @@ def cycle(root, now, reader=fetch, *, limit=4, verify=False):
         except BlockingIOError:
             return {"state": "BUSY"}
         require(read(root / "enabled.json") == ENABLE, "WRONG_OPT_IN")
-        cursor, series = read_series(root, verify)
+        reports = []
+        cursor, series = read_series(root, verify, reports)
         if verify:
+            digest(reports)
             return {"state": "VERIFIED", "through": cursor, "days": len(series)}
         if (root / "PAUSE").exists() or (root / "BLOCKED").exists():
-            return report(root, now, "BLOCKED" if (root / "BLOCKED").exists() else "PAUSED", cursor, series)
+            return report(root, now, "BLOCKED" if (root / "BLOCKED").exists() else "PAUSED", cursor, series, reports)
         due = required_weeks(cursor, now)
         if not due:
-            return report(root, now, "CURRENT" if cursor else "WAITING", cursor, series)
+            return report(root, now, "CURRENT" if cursor else "WAITING", cursor, series, reports)
         try:
             require(signature() == read(HERE / "collection.json")["lineage"], "PROFILE_CHANGE")
             for friday in due[:limit]:
                 if (root / "PAUSE").exists():
-                    return report(root, now, "PAUSED", cursor, series)
+                    return report(root, now, "PAUSED", cursor, series, reports)
                 updated, receipt = close_week(series, friday, reader=reader)
                 receipt["retry"] = retry_compare(updated)
                 target = root / "weeks" / (friday + ".json.gz")
                 require(not target.exists() and track(updated) == receipt["snapshot"], "EXISTING_WEEK")
+                last = reports[-1][2] if reports else {}
+                for key, variants in receipt["snapshot"].items():
+                    for case, account in variants.items():
+                        difference(account, last.get(key, {}).get(case, {}), receipt["added"])
                 replace(target, receipt)
                 cursor, series = friday, updated
+                reports.append((friday, receipt["added"], receipt["snapshot"]))
         except Exception as exc:
             code = "BLOCKED" if denied(exc) else "ERROR"
             if code == "BLOCKED":
                 replace(root / "BLOCKED", b"Review provider access locally before resuming.\n")
             # Never retain a provider exception string, account name, URL or any raw market detail.
-            return report(root, now, code, cursor, series, "DATA_OR_REPLAY_CHECK")
-        return report(root, now, STALE if len(due) > limit else "CURRENT", cursor, series)
+            return report(root, now, code, cursor, series, reports, "DATA_OR_REPLAY_CHECK")
+        return report(root, now, STALE if len(due) > limit else "CURRENT", cursor, series, reports)
 
 
 def bootstrap():

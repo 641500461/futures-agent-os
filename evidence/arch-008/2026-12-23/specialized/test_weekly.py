@@ -209,3 +209,55 @@ def test_interrupted_checkpoint_recovered_from_last_whole_receipt(home):
     assert weekly.cycle(home, TWO, read_fixture)["days"] == 3
     assert len(list((home / "weeks").glob("*.json.gz"))) == 2
     assert weekly.cycle(home, TWO, verify=True)["days"] == 3
+
+
+def test_change_file_separates_weekly_cash_from_cumulative_settlements(home):
+    import csv
+
+    result = weekly.cycle(home, TWO, read_fixture)
+    assert result["added"] == [DAYS[-1]]
+    with (home / "weekly-changes.csv").open(encoding="utf-8-sig") as src:
+        table = list(csv.DictReader(src))
+    assert len(table) == 2 * 72 * 4
+    assert all(None not in t and None not in t.values() for t in table)
+    first, last = [t for t in table if t["标识"] == KEY and t["情景"] == "基础"]
+    assert first["本周净变化元"] == "14.00" and first["本周手续费元"] == "1.00"
+    assert first["开仓"] == "1" and first["平仓"] == "0" and first["持仓起日"] == DAYS[0]
+    assert last["本周净变化元"] == "13.80" and last["本周手续费元"] == "1.20"
+    assert last["累计净额元"] == "27.80" and last["浮动变化元"] == "-14.00"
+    assert last["开仓"] == "0" and last["平仓"] == "1" and last["持仓起日"] == ""
+    assert last["累计已实现去前三笔元"] == "0.00"
+    assert "本周开仓 0 笔，平仓 1 笔" in (home / "weekly.md").read_text()
+
+
+def test_no_activity_without_a_new_session(home):
+    from week_changes import difference
+    from cashbook import track
+
+    ref = track(sample(False))[P + "/" + KEY]["base"]
+    assert not any(difference(ref, ref, []).values())
+    bad = dict(ref, net=ref["net"] + 1, mark=ref["mark"] + 1)
+    with pytest.raises(ValueError, match="HOLIDAY_DELTA"):
+        difference(bad, ref, [])
+    weekly.cycle(home, AFTER, lambda *_: {"series": [], "coverage": {}})
+    assert "无新增交易日" in (home / "weekly.md").read_text()
+
+
+def test_all_weekly_rejection_codes_balance_with_entries():
+    from cashbook import track
+    from week_changes import difference
+
+    seq = sample(True)
+    v = seq[0]["events"][P][KEY]
+    for code, value in [("band", "band"), ("empty", "empty"), ("budget", 100001), ("capital", 100000001)]:
+        obj = deepcopy(v)
+        if code in ("band", "empty"):
+            obj["paths"] = {"base": value, "delay": value}
+        else:
+            obj["risk" if code == "budget" else "reserve"] = value
+        seq[1]["events"][P][KEY] = obj
+        a = track(seq)[P + "/" + KEY]["base"]
+        assert a["occupied_signals"] == 1 and a[code] == 0
+        b = track(seq[1:])[P + "/" + KEY]["base"]
+        delta = difference(b, {}, DAYS[1:])
+        assert delta[code] == delta["signals"] == 1 and not delta["opened"]
