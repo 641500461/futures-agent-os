@@ -1,0 +1,56 @@
+{
+  "task": "ARCH-008",
+  "revision": 2,
+  "start_utc": "2026-12-23T03:40:49Z",
+  "use": "Deterministic local research only. Never publish source data or write to a simulation, trading service, model or account.",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "previous_plan": "../../2026-12-22/variety-research/historical-use.json",
+  "source": "Existing local derived minute and daily summaries. Native 1m and daily K lines previously read through TqBacktest, at most one simultaneous worker. No source login in this scoped run. Each product uses the first 21 in-scope sessions for warmup only. No cumulative equity or earlier choices brought forward.",
+  "sample": {
+    "known": [
+      "2021-01-01",
+      "2026-12-21"
+    ],
+    "recent": [
+      "2024-01-01",
+      "2026-12-21"
+    ],
+    "future": "Do not use dates after 2026-12-21. New forward data and independent review required before any model comparison or activation."
+  },
+  "entry": {
+    "design": "One fixed, product-specific, chronological pool of three distinct windows, first executable signal per day per product. No rule ranking or tuning of the primary design. Local precommit in triggers.py, riskbase.py, intraday.py and harvest.py.",
+    "filters": "Trend, range and volatility from prior daily and complete prior trading week. Relative comparison uses previous 20-day ATR-standardized returns from the same eight products throughout, minimum six.",
+    "bracket": "Earlier of adverse stop beyond last 15 minutes, two-risk target (capped by previous close for gap, snap, lunch), closing time 14:55. One hand. Same minute stop first if open does not resolve. Exit no later than 14:57 or report broken path. Never open during a delayed crossing or outside the predeclared band.",
+    "risk": "Each simulation path starts with CNY 1000000, one lot. Before each proposal require min(1000,0.1% current equity,remaining 1% and 10000 daily loss room), pay both fees with no same-day discount and two ticks per side with fee stress. No stop tightening. Check worst-band margin plus opening fee and recheck fill. One concurrent position for shared-account diagnostic, earlier signal priority then registered product order.",
+    "cases": "Base use 3 minutes, one tick per side, conservative same-day fees. Other cases: project fee snapshot, 2 ticks, 2 ticks with 2x fees (iron ore 4x), 5 minute delay, joint delay+stress, turnover <5 wins zero, cap at 998.66 additionally, same-date reversed signals, no state gate, threshold times 0.8 or 1.2 separately."
+  },
+  "walk": {
+    "window": "Preceding four calendar half-years with at least 400 total trading days and 90 in each half. Earliest 2023H1 on every product. Every half-year choose at most one of the assigned slots exclusively from those four periods. No qualified slot means hold cash.",
+    "selection": "At least 20 fills in train, last half has >=3 and positive net, at least three positive halves, no broken runs or budget loss breaches, positive base, stressed, delayed and both neighboring net amounts, positive after removing best trade. Maximize the weakest of base, stress, delay standardized mean over all train days including zeros. Tie by registered order. Evaluate without equity resets across test halves."
+  },
+  "checks": {
+    "known": "Fixed policy only. Recent 2024 onward is a separate readout of the same continuous simulation. A reused diagnostic, cannot confer eligibility.",
+    "minimum_days": 600,
+    "full_day_ratio": 0.99,
+    "higher_ratio": 0.85,
+    "minimum_fills": 45,
+    "min_fills_per_half": 5,
+    "positive_halves_required": "at least 2/3 of calendar halves and final two positive",
+    "net_required": "base, double, stressed, later, combined, thin, neighboring triggers, snapshot cap all positive. Base exceeds same-signal reversed net. Positive without three best individual trades. All paths complete. No primary realized loss beyond its pre-entry account cap. No primary fills on incomplete trading dates.",
+    "bootstrap": "20000 circular draws over daily net including cash days, widths 10 and 20, 0.005 quantile strictly positive in each (ten fixed studies); seed 20261223 with product index and width.",
+    "advance": "Require full known and recent checks, positive walk-forward stress with >=30 trades and a positive last two half-years. Even if passed, this only nominates a rule for new unseen dates. No automatic acceptance, routing or model calls."
+  },
+  "original_design_commit": "f3a31b6",
+  "operator_scope": "2021 onward. This is a user-requested change of time span after viewing a longer run. Cash, selection and warm-up reset, without adjusting any signal or threshold."
+}
