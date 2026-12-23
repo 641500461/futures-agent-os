@@ -135,3 +135,21 @@ def test_only_confirmed_exit_and_risk_changes_can_be_applied():
     ):
         with pytest.raises(ValueError, match=code):
             reapply(fill, patch)
+
+
+@pytest.mark.parametrize("fine", [False, True])
+def test_night_of_last_trading_date_is_not_a_year_end_cut(fine):
+    plan = Protection(700000, 400, 500, 0, 800, 10000, 500000)
+
+    def at(i, minute, volume=10):
+        b = vector(i, 0, 700000, 700100, 699900, 700000, volume)
+        b[0] += minute - 540
+        return b
+
+    series = {(0, S): [at(0, 540), at(0, 885)], (1, S): [at(0, 1260), at(1, 540), at(1, 885)]}
+    actual = reconstruct(P, DAYS, 0, 1, S, {0: S, 1: S}, series, plan, "rider", 1, "base", fine)
+    assert actual.reason == "cut" and actual.bars == 5 and actual.end_minute == at(1, 885)[0]
+    series[1, S][0][2] = 699300
+    actual = reconstruct(P, DAYS, 0, 1, S, {0: S, 1: S}, series, plan, "rider", 1, "base", fine)
+    assert actual.reason == "stop" and actual.gap and actual.marks == [0, -3500]
+    assert aggregate([at(1, m, 0) for m in (540, 545, 550)])[6] == 0

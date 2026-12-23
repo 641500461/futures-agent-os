@@ -17,7 +17,9 @@ from swing_paths import Result
 from native import batches, idx, schedule
 from fine_ledger import thresholds, aggregate, reconstruct, difference
 
-OUT = WORK / "five"
+from structure_rules import extract
+
+OUT = WORK / "five-v2"
 KEY = {h[0]: h for h in HOLDS}
 
 
@@ -145,6 +147,24 @@ def rebuild(p, y, days, bars, settings, stat, throttle):
     return deltas
 
 
+def structurefile(y):
+    return OUT / f"struct-{y}.json.gz"
+
+
+def prior_inputs(p, year, days):
+    position = {d: i for i, d in enumerate(days)}
+    # Do not expose a primary decision, bound, return or path to a structural setup.
+    earlier = {
+        position[d]: None if not f else {k: f[k] for k in ("weekly", "slow", "d20")}
+        for d, _, f, _, _ in read(destination(p))
+        if d.startswith(str(year))
+    }
+    require(
+        [days[i] for i in earlier] == [d for d in days if d.startswith(str(year)) and lots(p, d)[0]], "STRUCT_CALENDAR"
+    )
+    return earlier
+
+
 def validate(y):
     days = scope()
     pace = src.Pacer()
@@ -157,11 +177,17 @@ def validate(y):
             read_window(days, lo, hi, bars, plans, counts, pace)
             gc.collect()
             pace.pace()
-            src.log("window", days[lo], days[hi - 1], "checked", sum(s["dates"] for s in counts.values()))
-    changes = {}
+            total = sum(s["dates"] for s in counts.values())
+            src.log("window", days[lo], days[hi - 1], "checked", total)
+            publish(OUT / "progress" / f"{days[hi - 1]}.json", dict(year=y, last=days[hi - 1], verified_days=total))
+    changes, local, counters = {}, {}, {}
     for p in PRODUCTS:
-        changes[p] = rebuild(p, y, days, bars.pop(p), plans.pop(p), counts[p], pace)
+        current = bars.pop(p)
+        changes[p] = rebuild(p, y, days, current, plans.pop(p), counts[p], pace)
+        local[p], counters[p] = extract(p, days, prior_inputs(p, y, days), current, pace)
+        del current
         pace.pace()
+    publish(structurefile(y), dict(year=y, coverage=counters, receipts=local))
     publish(yearfile(y), dict(year=y, coverage=counts, differences=changes))
     src.log(
         "checked",
@@ -180,7 +206,16 @@ def binding():
         **{p: src.digest(destination(p)) for p in PRODUCTS},
         **{
             f: src.digest(HERE / f)
-            for f in ["fine_ledger.py", "fine_collect.py", "five-minute.json", "swing_base.py", "native.py"]
+            for f in [
+                "fine_ledger.py",
+                "fine_collect.py",
+                "five-minute.json",
+                "swing_base.py",
+                "native.py",
+                "structure_rules.py",
+                "structure-plan.json",
+                "swing_paths.py",
+            ]
         },
         "fee": src.digest(src.RULES),
         "version": src.USE["sdk"],
@@ -194,7 +229,7 @@ def collect():
     for y in YEARS:
         require(binding() == provenance, "FINE_SOURCE_CHANGED")
         if yearfile(y).exists():
-            require(read(yearfile(y))["year"] == y, "FINE_RESUME")
+            require(read(yearfile(y))["year"] == read(structurefile(y))["year"] == y, "FINE_RESUME")
             continue
         for attempt in (1, 2):
             part = subprocess.run(

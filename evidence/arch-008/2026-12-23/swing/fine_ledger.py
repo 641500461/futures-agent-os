@@ -44,7 +44,9 @@ def thresholds(p, date, history, horizon):
 def aggregate(three):
     require(len(three) == 3 and [b[0] - three[0][0] for b in three] == [0, 5, 10], "TRIO_CLOCK")
     valid = [b for b in three if b[6] > 0]
-    require(valid, "EMPTY_QUARTER")
+    if not valid:
+        # A no-trade quarter on the old delivery is ignored by both execution clocks.
+        return (three[0][0], 0, *([three[-1][5]] * 4), 0, three[-1][7])
     return (
         three[0][0],
         0,
@@ -119,7 +121,7 @@ def reconstruct(p, dates, begin, end, month, active, series, rule, horizon, side
             bars += 1
             left, right = (low, high) if side == 1 else (-high, -low)
             signed = side * op
-            due = reason or ("cut" if j == end and timestamp % 1440 >= 885 else "")
+            due = reason or ("cut" if j == end and 885 <= timestamp % 1440 < 900 else "")
             trigger = touch(left, right, signed, stop, take, due)
             if trigger:
                 out, code, gap, both = trigger
