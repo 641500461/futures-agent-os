@@ -17,6 +17,7 @@ PRIMARY = (
     ("primary_summary",),
     ("rehearsal",),
     ("shared_capital",),
+    ("direction_review",),
 )
 SECONDARY = tuple(
     (s,)

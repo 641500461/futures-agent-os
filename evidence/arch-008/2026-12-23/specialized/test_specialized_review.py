@@ -104,3 +104,35 @@ def test_unexplained_overshoot_and_missing_liquidity_are_not_silently_accepted()
     trade.leg.reason = "open"
     with pytest.raises(ValueError, match="UNEXPLAINED_PAIR"):
         classify(trade, "pair")
+
+
+def test_sign_comparison_waits_for_both_dates_and_charges_each_side_separately():
+    from direction_review import replay, reconcile
+
+    seq = sample(True)
+    event = seq[0]["events"][P][KEY]
+    event.update(reverse_risk=9000, reverse_reserve=10000, side=-1)
+    event["paths"]["reverse"] = deepcopy(event["paths"]["base"])
+    alt = event["paths"]["reverse"]
+    alt.update(through=seq[1]["day"], marks=[[-3000], [1000]], end=3)
+    seq[2]["events"][P][KEY] = event
+    accounts = replay(seq, P, KEY, "base")
+    assert all(a.stages == {"occupied": 2, "trades": 1} for a in accounts.values())
+    assert [(a.orders[0].side, a.orders[0].end) for a in accounts.values()] == [(-1, 2), (1, 1), (1, 1), (-1, 2)]
+    result, _ = reconcile(accounts, [], [])
+    assert not result["both_sides"] and result["better"] == 1 and result["equal"] == 0
+    assert accounts["short"].metric["net"] == 2780 and accounts["long"].metric["net"] == -3220
+
+
+def test_sign_comparison_checks_both_ex_ante_budgets_before_paths():
+    from direction_review import match
+
+    event = dict(risk=100, reverse_risk=100001)
+    assert match(event, 100_000_000) == "budget"
+    event.update(reverse_risk=100, reserve=500, reverse_reserve=100_000_001)
+    assert match(event, 100_000_000) == "capital"
+    event.update(reverse_reserve=500, paths={"base": "band", "reverse": "empty"})
+    with pytest.raises(ValueError, match="DIFFERENT_MATCH"):
+        match(event, 100_000_000)
+    event["paths"]["base"] = "unresolved"
+    assert match(event, 100_000_000) == "unresolved"

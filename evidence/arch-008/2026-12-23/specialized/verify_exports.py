@@ -25,6 +25,7 @@ SIZES = {
     "reserves": 120,
     "reserve-effect": 1120,
     "common-capital": 27,
+    "direction": 144,
     "rolls": 285,
 }
 COST = ("毛额元", "手续费元", "滑点元", "净额元")
@@ -120,7 +121,7 @@ def summary(collect):
 
 
 def verify():
-    more = ("trades", "execution-differences", "overruns")
+    more = ("trades", "execution-differences", "overruns", "direction-trades")
     data = {k: rows(k) for k in (*SIZES, *more)}
     for group in ("scenarios", "common-capital", "conditional", "retry-robustness", "primary"):
         for item in data[group]:
@@ -140,6 +141,19 @@ def verify():
             int(row["空仓时信号"]) == sum(int(row[k]) for k in ("超预算", "价格偏离", "开盘无量", "成交数")), "FUNNEL"
         )
     counts = summary(data)
+    sign_counts = Counter()
+    sign_pnl = Counter()
+    for group in ("direction-trades", "direction"):
+        for row in data[group]:
+            sig = row["代码"], row["标识"], row["情景"]
+            vals = [cents(row[k]) for k in ("同日原方向元", "同日反向元", "固定多首腿元", "固定空首腿元")]
+            check(sum(vals[:2]) == sum(vals[2:]), "MATCHED_SUM")
+            if group == "direction-trades":
+                check(vals[0] == vals[2 if row["原首腿方向"] == "1" else 3], "ORIGINAL_ARM")
+                sign_counts[sig] += 1
+                sign_pnl[sig] += vals[0]
+            else:
+                check(sign_counts[sig] == int(row["共同笔数"]) and sign_pnl[sig] == vals[0], "DIRECTION_TOTAL")
     print(json.dumps(dict(tables=len(data), records=sum(map(len, data.values())), funded=counts), sort_keys=True))
 
 
