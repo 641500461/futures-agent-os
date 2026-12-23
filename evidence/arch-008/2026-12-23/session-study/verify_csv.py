@@ -1,0 +1,271 @@
+"""Read the user-facing files back, independently of matching and pricing code."""
+
+from __future__ import annotations
+from collections import Counter, defaultdict
+import csv
+from decimal import Decimal
+import gzip
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+START = 100_000_000
+
+
+def valid(expr, why):
+    if not expr:
+        raise ValueError(why)
+
+
+def cents(v):
+    x = Decimal(v) * 100
+    valid(x.is_finite() and int(x) == x, "NOT_FEN")
+    return int(x)
+
+
+def read(name):
+    with (HERE / name).open(encoding="utf8") as f:
+        return json.load(f)
+
+
+def rows(name):
+    with (HERE / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+        stream = csv.DictReader(f)
+        valid(len(set(stream.fieldnames)) == len(stream.fieldnames), "HEADER")
+        for x in stream:
+            valid(None not in x and None not in x.values(), "CSV_SHAPE")
+            yield x
+
+
+def entries(records):
+    latest = ""
+    cash = START
+    a = Counter()
+    wins = []
+    for i, r in enumerate(records, 1):
+        d, e = r["入场交易日"], r["退出交易日"]
+        valid(latest < d <= e and d[:4] == e[:4], "OVERLAP")
+        latest = e
+        valid(i == int(r["序号"]) and cents(r["入场前权益元"]) == cash, "TRADE_BEFORE")
+        cap = min(100_000, cash // 1000)
+        valid(0 < cents(r["风险估计元"]) <= cents(r["预算元"]) == cap, "RISK")
+        gross = cents(r["毛额元"])
+        net = cents(r["净额元"])
+        if "滑点元" in r:
+            fee, slip = cents(r["手续费元"]), cents(r["滑点元"])
+        else:
+            fee = cents(r["开仓费元"]) + cents(r["平仓费元"])
+            slip = cents(r["入场滑点元"]) + cents(r["退出滑点元"])
+            valid(int(r["超限"]) == int(-net > cap) and 0 < cents(r["预留保证金及费用元"]) <= cash, "ADMITTED")
+            valid(r["入场北京时间"] > r["信号截止"] and r["退出北京时间"] >= r["入场北京时间"], "ACTION_TIME")
+        cash += net
+        valid(fee >= 0 and slip > 0 and gross - fee - slip == net and cents(r["退出后权益元"]) == cash, "TRADE_CASH")
+        a.update(
+            trades=1,
+            overnight=int(e > d),
+            gross=gross,
+            fee=fee,
+            slip=slip,
+            net=net,
+            wins=int(net > 0),
+            loss=max(0, -net),
+            breach=int(-net > cap),
+        )
+        a["net" + d[:4]] += net
+        a["trades" + d[:4]] += 1
+        if net > 0:
+            wins.append(net)
+    a["ex3"] = a["net"] - sum(sorted(wins, reverse=True)[:3])
+    a["factor"] = round(sum(wins) / a["loss"], 6) if a["loss"] else None
+    a["winrate"] = round(100 * len(wins) / len(records), 4) if records else None
+    return a
+
+
+def funds(series, size):
+    balance = top = dd = 0
+    old = -1
+    for i, amount in series:
+        valid(old < i < size and isinstance(amount, int), "SERIES_ORDER")
+        old = i
+        balance += amount
+        top = max(top, balance)
+        dd = max(dd, top - balance)
+    return balance, dd
+
+
+def flow(v):
+    valid(
+        v["交易日"]
+        == sum(
+            v[k] for k in ("空仓无信号", "条件不可用", "占仓日", "预算拦截", "保证金不足", "价格越界", "无量", "开仓")
+        ),
+        "DATES",
+    )
+    valid(
+        v["信号"] == sum(v[k] for k in ("持仓跳过信号", "预算拦截", "保证金不足", "价格越界", "无量", "开仓"))
+        and v["持仓跳过信号"] <= v["占仓日"],
+        "SIGNAL",
+    )
+    valid(
+        0 <= v["重试成交"] <= min(v["开仓"], v["发起重试"]) and v["发起重试"] <= v["开仓"] + v["价格越界"] + v["无量"],
+        "RETRY",
+    )
+
+
+def key(r):
+    return r["代码"], r["规则"]
+
+
+def check_records(diagnostic):
+    name = "confirmation" if diagnostic else "summary"
+    prefix = "confirmation-" if diagnostic else ""
+    source = "confirmation.json.gz" if diagnostic else "results.json.gz"
+    with gzip.open(HERE / source, "rt", encoding="utf8") as f:
+        data = json.load(f)
+    if diagnostic:
+        index = {tuple(k.split("/")): v["metrics"] for k, v in data.items()}
+        products = {}
+    else:
+        index = {(p, t): v["metrics"] for p, d in data.items() for t, v in d["records"].items()}
+        products = {(p, x["key"]): x for p in data for x in read("products/" + p + "-result.json")["offers"]}
+        valid(set(products) == set(index), "PRODUCT_KEYS")
+    details = defaultdict(list)
+    for r in rows(prefix + "trades"):
+        details[key(r)].append(r)
+    seen = set()
+    charged = 0
+    for r in rows(name):
+        k = key(r)
+        valid(k in index and k not in seen, "DUPLICATE")
+        seen.add(k)
+        m = index[k]
+        a = m["base"]
+        stat = entries(details.pop(k, []))
+        charged += stat["trades"]
+        for field, title in (
+            ("gross", "毛额元"),
+            ("fee", "手续费元"),
+            ("slip", "滑点元"),
+            ("net", "净额元"),
+            ("ex3", "去前三笔元"),
+        ):
+            valid(stat[field] == a[field] == cents(r[title]), "SUMMARY_CASH")
+        for field, title in (
+            ("trades", "笔数"),
+            ("overnight_trades", "跨日"),
+            ("breach", "超限笔数" if diagnostic else "预算超限数"),
+        ):
+            valid(
+                stat["overnight" if field == "overnight_trades" else field] == a[field] == int(r[title]), "TRADE_COUNT"
+            )
+        for field, title in (("winrate", "胜率%"), ("factor", "盈利因子")):
+            valid(stat[field] == a[field] == (float(r[title]) if r[title] else None), "OUTCOME")
+        for yr, net in a["annual"].items():
+            valid(stat["net" + yr] == net and stat["trades" + yr] == a["counts"][yr], "YEAR_BALANCE")
+        valid(
+            cents(r["日末最大回撤元"]) == a["dd"] and float(r["收益率%"]) == round(100 * stat["net"] / START, 6), "NAV"
+        )
+        for c, title in (
+            ("stress", "加压元"),
+            ("delay", "延迟元"),
+            ("combined", "延迟并加压元"),
+            ("reverse", "反向元"),
+        ):
+            valid(cents(r[title]) == m[c]["net"], "SHOCK")
+        if not diagnostic:
+            rec = products[k]
+            valid(rec["base"] == a, "PRODUCT_TABLE")
+            for c, col in (("base", "path"), ("stress", "stressPath")):
+                valid(funds(rec[col], rec["days"]) == (m[c]["net"], m[c]["dd"]), "DRAW")
+            valid(
+                int(r["原始信号"])
+                == sum(int(r[q]) for q in ("占仓信号", "预算拦截", "保证金不足", "价格越界", "时段无量", "笔数")),
+                "ATTRIBUTION",
+            )
+    valid(not details and seen == set(index) and len(seen) == (44 if diagnostic else 160), "ALL")
+    kinds = dict(
+        zip(
+            "基础 双倍滑点 费用和滑点加压 晚十五分钟 延迟并加压 提前退出 延后退出 反向 薄量盈利归零".split(),
+            "base double stress delay combined shorter longer reverse thin".split(),
+            strict=True,
+        )
+    )
+    checked = set()
+    for r in rows(prefix + "cases"):
+        k = key(r)
+        c = kinds[r["情景"]]
+        m = index[k][c]
+        valid((k, c) not in checked and int(r["笔数"]) == m["trades"] and int(r["超限笔数"]) == m["breach"], "CASE")
+        checked.add((k, c))
+        for field, title in (
+            ("gross", "毛额元"),
+            ("fee", "手续费元"),
+            ("slip", "滑点元"),
+            ("net", "净额元"),
+            ("penalty", "薄量扣减元"),
+            ("ex3", "去前三笔元"),
+            ("dd", "日末最大回撤元"),
+        ):
+            valid(cents(r[title]) == m[field], "CASE_CASH")
+        valid(m["net"] == m["gross"] - m["fee"] - m["slip"] - m["penalty"], "PENALTY")
+    valid(len(checked) == 9 * len(seen), "CASE_COUNT")
+    return index, charged
+
+
+def run():
+    a, n = check_records(False)
+    b, j = check_records(True)
+    totals = read("exports.json")["counts"]
+    valid(totals["trades"] == n, "ROWS")
+    for name, num in totals.items():
+        valid(sum(1 for _ in rows(name)) == num, "LENGTH_" + name)
+    valid(
+        [totals[k] for k in ("summary", "yearly", "cases", "models", "selection", "coverage", "rolls", "comparison")]
+        == [160, 840, 1440, 200, 400, 60, 275, 40],
+        "COVERAGE",
+    )
+    total = Counter()
+    for line in rows("coverage"):
+        total.update({k: int(line[k]) for k in ("交易日", "5分钟根数", "15分钟根数", "换月数")})
+    valid(
+        tuple(total[k] for k in ("交易日", "5分钟根数", "15分钟根数", "换月数")) == (14455, 1046967, 348989, 275),
+        "CLOCK",
+    )
+    balances = defaultdict(lambda: START)
+    choices = {str(y): read(f"choices/{y}.json")["decisions"] for y in range(2023, 2027)}
+    for r in rows("yearly"):
+        k = key(r)
+        y = r["年份"]
+        net = cents(r["净额元"])
+        balances[k] += net
+        valid(
+            net == a[k]["base"]["annual"][y] and net == cents(r["毛额元"]) - cents(r["手续费元"]) - cents(r["滑点元"]),
+            "YEAR_CASH",
+        )
+        valid(cents(r["年末权益元"]) == balances[k], "YEAR_EQUITY")
+        if r["规则"] == "annual_choice":
+            choice = r["实际使用规则"]
+            # Prior-year profits affect future risk limits. Selection must match the record, while cash can differ.
+            valid(
+                choice == (choices[y][k[0]]["choice"]["selected"] or "空仓")
+                and (choice != "空仓" or (net == 0 and int(r["成交笔数"]) == 0)),
+                "ANNUAL_PICK",
+            )
+    history = {}
+    for r in rows("watch-flow"):
+        flow({k: int(r[k]) for k in list(r)[4:]})
+        k = r["历史周五"], r["代码"], r["成本"]
+        valid(k not in history, "DUPLICATE_WEEK")
+        history[k] = r
+    valid(len(history) == 1866, "HISTORY")
+    for r in rows("watch-history"):
+        today = history.pop((r["历史周五"], r["代码"], r["成本"]))
+        valid(today["开仓"] == r["本周开仓"] and today["重试成交"] == r["本周重试成交"], "HISTORY_ENTRIES")
+    valid(not history, "MISSING_WEEK")
+    print(
+        "CSV", dict(books=len(a) + len(b), scenarios=9 * (len(a) + len(b)), trades=n, diagnostic_trades=j, weekly=1866)
+    )
+
+
+if __name__ == "__main__":
+    run()
