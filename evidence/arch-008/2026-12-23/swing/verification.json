@@ -1,0 +1,266 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "clock_utc": "2026-12-23T11:17:08+00:00",
+  "commits": {
+    "base": "1f60bc49698944ae895106f9c53a5a56d8a99eb4",
+    "original_rules": "60acfe82ef5b95db4c072fa922ca2183f885e27a",
+    "schedule_and_statistics": "2b93165d5c3dd0675a835e0f287b4cd84c032d0a",
+    "five_minute_design": "feefe6b2ec5588c9cf7d3823f6d7a37376d42443",
+    "lock_for_2023": "0f5fd474cff5c56dc20ce8378ba2cbac47b74565",
+    "lock_for_2024": "573134f2b795412e70f09e799f9716b24a9b4780",
+    "lock_for_2025": "5f3b54c6c36f1389a4a6dd1267122f787217287b",
+    "lock_for_2026": "9914ba31ed4b231ae9a2e98bcc4b10f3df1869b1",
+    "original_results": "62983c1def9ea36cd6eab17f815072149d288dca",
+    "five_clock_and_additional_hypotheses": "26f73a45932fba28d5579a88ab8049a8f86b35df",
+    "post_screen_diagnostics": "6760e1b7a292ab534e84e4d4da4629dd21b4569b",
+    "regression_archive": "6bbde2f3206dd92c1810712b5a4ba3c4cc35fd54",
+    "holding_attribution": "d34498d16d9414b5ff84f0a11e117dc350132d4c",
+    "research_release": "97b017678f47f41ba908c0b6aa54ac487bd256b2",
+    "report_check_and_readout": "dcd946fa5807b03066ab1fcb9e0d225181f03971"
+  },
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "escalated": false,
+    "subagents": 0,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "deterministic_checks": [
+      "Native day versus intraday bars, old-month exits, closed history within calendar bounds, next-open clocks and trading-date price steps.",
+      "One-lot fees, adverse steps, independent caps, actual excess losses, shared cash and all fills repriced against recorded changes.",
+      "Prior-year information only for each annual selection, no reselection for five-minute reconstruction, same-entry flat comparison for follow-up.",
+      "Statistical gates, calendar completeness, time under the previous equity high, evidence links and numerical checks in the local report."
+    ]
+  },
+  "scope": {
+    "mode": "pure_script",
+    "start": "2021-01-04",
+    "end": "2026-12-21",
+    "first_lh": "2021-01-11",
+    "calendar_dates": 1446,
+    "markets": 10,
+    "deliveries": 285,
+    "rolls": 275,
+    "warmup_per_market": 62,
+    "bars": "Earlier in-window 1m/5m derived checkpoints, dated delivery 15m and daily bars, completed 60m/weekly inputs and a separate complete native 5m reconstruction. No retained native bar feed.",
+    "provider": "TqSdk under ../../2026-12-22/variety-research/historical-use.json. Historical reads only. Offline checks use no provider.",
+    "model_calls": 0,
+    "order_calls": 0,
+    "native_tick_queries": 0,
+    "database_writes": 0,
+    "changed_running_simulation": false,
+    "remote_push": false,
+    "primary_quarter_bars": 348989,
+    "product_days_and_projections": {
+      "band": 3261,
+      "cut": 2903,
+      "days": 14455,
+      "features": 13507,
+      "minutes": 5234835,
+      "paths": 122913,
+      "roll": 17402,
+      "rolls": 275,
+      "step_changes": 1,
+      "stop": 78339,
+      "target": 6759,
+      "time": 14249,
+      "votes": 19938
+    },
+    "primary_formal_tests": 300,
+    "stage_diagnostics": 20,
+    "primary_scenarios": 2880,
+    "primary_base_tickets": 11264,
+    "fixed_rule_screens": {
+      "budget": {
+        "base_and_stress": 33,
+        "base_stress_delay": 32,
+        "ex3": 9,
+        "family": 0,
+        "gross": 40,
+        "net": 36,
+        "nominal": 1,
+        "pre": 2,
+        "stress": 33,
+        "strong": 0,
+        "total": 120,
+        "traded": 68
+      },
+      "one": {
+        "base_and_stress": 48,
+        "base_stress_delay": 46,
+        "ex3": 20,
+        "family": 0,
+        "gross": 67,
+        "net": 55,
+        "nominal": 1,
+        "pre": 3,
+        "stress": 48,
+        "strong": 0,
+        "total": 120,
+        "traded": 120
+      }
+    },
+    "five_minute_reconstruction": {
+      "band": 3261,
+      "bars": 1046967,
+      "changed_cash": 0,
+      "changed_gap": 0,
+      "changed_margin": 106,
+      "changed_protection": 0,
+      "changed_start": 0,
+      "changed_thin": 0,
+      "coarse_tie": 0,
+      "dates": 14455,
+      "entries": 13507,
+      "fills": 119652,
+      "fine_tie": 0,
+      "later_in_quarter": 38384,
+      "old_month_bars": 21147,
+      "old_month_dates": 275,
+      "paths": 122913,
+      "same_exit_reason": 119652,
+      "subscriptions": 1010,
+      "zero_volume": 4
+    },
+    "five_minute_screens": {
+      "budget": {
+        "changed_cash": 0,
+        "changed_sign": 0,
+        "compared": 160,
+        "diagnostic": 1,
+        "fixed_positive": 36,
+        "nominal": 1,
+        "pre": 2,
+        "strong": 0
+      },
+      "one": {
+        "changed_cash": 0,
+        "changed_sign": 0,
+        "compared": 160,
+        "diagnostic": 1,
+        "fixed_positive": 55,
+        "nominal": 3,
+        "pre": 7,
+        "strong": 0
+      }
+    },
+    "structure_only": {
+      "after_stress": 7,
+      "breaches": 25,
+      "family": 0,
+      "multi_day": 844,
+      "nominal": 0,
+      "overnight_improved": 13,
+      "positive_without_three": 0,
+      "pre": 0,
+      "profitable": 8,
+      "signals": 4392,
+      "strong": 0,
+      "tested": 30,
+      "tickets": 1649,
+      "traded": 30
+    },
+    "additional_scenarios": 300,
+    "registered_and_exploratory_fixed_budget_groups": {
+      "primary": 120,
+      "exploratory": 30,
+      "with_fills": 98,
+      "positive_before_fees": 56,
+      "positive_net": 44,
+      "positive_net_and_stress": 40,
+      "positive_after_top_three_removed": 9,
+      "passed": 0
+    },
+    "activated": [],
+    "additional_eligible": []
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "pytest": "8.4.2",
+    "tqsdk": "3.10.2",
+    "ruff": "0.16.3",
+    "detect-secrets": "1.5.0",
+    "node": "v22.22.1",
+    "method": "Fresh git archive of research_release, original virtualenv on PATH, archive src on PYTHONPATH, PYTHON_CPU_COUNT=1 and one BLAS thread. S=evidence/arch-008/2026-12-23/swing. For project regression use regression_archive with identical src, scripts and tests, unset database URLs, and the two existing local FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS fixture inputs described by ../../2026-12-22/variety-research/verification.json. No operational state changes."
+  },
+  "checks": [
+    {
+      "command": "ruff check --no-cache src scripts tests \"$S\" --output-format=concise && ruff format --check \"$S\" --no-cache",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -o addopts='' -q -x --tb=short \"$S\"",
+      "result": "72 passed in 2.74s",
+      "prior": "71 passed in 2.39s",
+      "scope": "Fresh report_check_and_readout archive. Only findings.md and the additional independent report check differ from the verified research_release. Lint rerun on both."
+    },
+    {
+      "command": "Run all 14 Python commands from README.md offline replay block, using the virtualenv python and -B. Run assembly checks in --check mode.",
+      "result": "PASS",
+      "primary": {
+        "accounts": 320,
+        "base_tickets": 11264,
+        "rolls": 275,
+        "frozen_training_rows": 960,
+        "timing_experiments": 23,
+        "shared_comparisons": 72,
+        "shared_base_tickets_both_priority_orders": 427
+      },
+      "coverage_rows": 60,
+      "duration_rows": 760
+    },
+    {
+      "command": "node \"$S/check-dashboard.mjs\"",
+      "result": {
+        "pages": 11,
+        "checks": 350,
+        "active": 266,
+        "fills": 12913,
+        "charts": 1050,
+        "time_checks": 760
+      },
+      "method": "Offline VM with DOM and event checks for product, method, budget, intraday ticket, curve, times and annual amounts. Compared rolling calculations to all 760 exported budget rows. No pixel-level browser test."
+    },
+    {
+      "command": "nice -n 18 python -B -m pytest -p no:cacheprovider -o addopts='' -q -rfEs --tb=no tests/contract tests/unit tests/property",
+      "result": "3002 passed in 68.83s (0:01:08)",
+      "first_run": "In sandbox 3001 passed and test_socket_is_one_local_read_and_removes_its_path failed. Repeated the full suite outside sandbox with the same code and fixtures."
+    },
+    {
+      "command": "PYTHON_CPU_COUNT=1 python -B scripts/verify_secret_scan.py",
+      "result": "PASS",
+      "scope": "Clean report_check_and_readout archive with this verification record and audited exact-value baseline entries. No changes to the scanner or any exclusion rule. Confirmed 3 original and 15 current commit IDs. Recheck the final record after writing this result with the same scanner on changed files.",
+      "first_run": "The scan on research_release flagged the three Git commit IDs in ../risk-first/verification.json. Confirmed each old and new reference is a local Git commit. The initial intraday design is on codex/arch008-risk-first. Baseline changes are restricted to these identified commit fields and the current record."
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -o addopts='' -q -x --tb=short tests/contract/test_quality_gate_contract.py tests/contract/test_secret_scan.py",
+      "result": "11 passed in 0.12s",
+      "scope": "Repeated the affected project contracts after the exact Git ID baseline update. The 72 study tests passed again in 2.81s."
+    },
+    {
+      "method": "Resolve every new local Markdown and static HTML link in the research packet and the two project history entries. Exclude external URLs from the filesystem test.",
+      "result": "274 references resolved"
+    }
+  ],
+  "delivery_notes": [
+    "test_portable_report_matches_every_dated_fill_and_the_cost_attrition_table independently decodes the delivered payload, comparing 12913 ticket dates, times, contracts and values against the CSV files. Includes repeated simulations and is not a count of independent market events.",
+    "An initial coverage export stopped on the absent zero-count bucket for DCE.lh in 2021. Verified that all 55 supplemental proposals exceeded CNY 1000. Recompute every such count from the receipts and explicitly export zero. Added a regression test.",
+    "The sandbox would not change scheduling priority during offline assembly. The scripts retain their processor-time pacing where implemented and single-threaded numeric libraries. Clean offline verification ran at normal priority."
+  ],
+  "limits": [
+    "Rejected the first 2021 fine replay due to a verification-only year-end night-session cutoff error. Five-minute and structural results come solely from the fixed six-year run. See five-first-attempt.json.",
+    "All windows are reused historical data. The 30 structural hypotheses were frozen after observing the primary results. Holding, portfolio, rolling and concentration readouts are descriptive.",
+    "Fees and margin use the project snapshot, with separate adverse scenarios. No daily brokerage invoices, order-book queue, exchange settlement reconstruction or live fills. Drawdown measured at day end.",
+    "No formal stability approval. Separate review, unseen dates, natural simulation fills and field acceptance remain pending."
+  ],
+  "completed_utc": "2026-12-23 11:19:04 UTC"
+}
