@@ -1,0 +1,57 @@
+{
+  "task": "ARCH-008",
+  "intent": "2021 onward. Local, deterministic swing research. No trade, account, model, network publication or service writes.",
+  "version": 1,
+  "prior": "../../2026-12-22/variety-research/historical-use.json",
+  "scope": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "calendar": "Use only the ten project products and previous-trading-date mapped delivery series. First 62 sessions per product warm up only. Decisions after last close for the next session, including the prior night. No entry on the first session of a roll or last date of an evaluation year. Old delivery exits on its own first executable bar, no new-month spread gains.",
+  "bars": "Native 900s and 86400s for actual contracts. In-window 1m/5m diagnostics from the prior completed 14:45 checkpoint. Aggregate four preceding 15m bars for 60m, use closed ISO trading weeks. Source K lines in memory only.",
+  "ideas": "Eight common hypotheses and four assigned studies per product. Compare with always-long and always-short per horizon separately. Do not adjust the rules after seeing swing results. Fixed policy research and annual walk-forward have different interpretations. All dates have been seen before for other studies.",
+  "plans": {
+    "short": [
+      4,
+      75,
+      100,
+      150
+    ],
+    "wave": [
+      12,
+      125,
+      160,
+      0
+    ],
+    "rider": [
+      32,
+      180,
+      220,
+      0
+    ]
+  },
+  "execution": "Plan fields are maximum sessions to next-open time exit, stop, trail and target in hundredths of prior ATR14. Initial minimum 4 ticks, no widening, daily high-water closing trail starts after the first day. No re-entry the same trading date. First 15m bar open. Reject gaps over 0.75 ATR from prior close. Delayed entry at second bar with same band. Never skip a held stop, worse of stop or open for gaps. If bar order is unknown take the loss first. No same-day discount. Exit by final 14:45 open each calendar year and at the study cutoff. Change max sessions by 25% each way only as robustness checks.",
+  "capital": "CNY 1000000 per product, one lot, no pyramiding. Parallel diagnostic with full margin and historical risk gate with margin plus pretrade cap min(CNY 1000,0.1% current NAV,remaining 1% or 10000 daily loss room). Diagnostic has no order or promotion eligibility. Price movement marked daily. Intra-holding stop can gap through budget. Report actual breaches. No calendar spread credited.",
+  "scenarios": [
+    "base: one tick each way",
+    "double: two ticks each way",
+    "stress: two ticks plus 2x fees, 4x iron",
+    "delay: second bar entry",
+    "combined: delay plus stress",
+    "shorter: 75% maximum sessions",
+    "longer: 125% maximum sessions",
+    "reverse: same proposal, opposite direction",
+    "thin: zero positive trades if either leg is single-price or fewer than five lots"
+  ],
+  "periods": {
+    "development": "2021–2023",
+    "validation": "2024",
+    "test": "2025–2026-12-21",
+    "walk": "Select for 2023, 2024, 2025 and 2026 using only prior calendar years since 2021. No required allocation. Reused history, not a new independent holdout."
+  },
+  "selection": "For fixed-stage and annual choices separately require 12 training trades, 2 positive years, positive base, stress and delayed, positive net after top winner, no incomplete path. Budget selections reject realized budget breaches as well. Rank by weakest daily standardized mean across base/stress/delay including idle days, tie by plan order. Stage choice locked at end 2023, no replacement. Report every alternative as exploratory only.",
+  "stability": "Fixed gates require 30 trades, >=2 each year, 10 from 2025, five of six years profitable including 2025 and 2026, >=7 positive halves, positive development/validation/test and 2025+ stress, best year <=60% of total, positive after deleting three best trades. Positive base, double, stress, delay, combined, shorter, longer, thin, better than reversal. 10- and 20-day circular bootstrap lower 5% both positive. Dead positions, unresolved input or breached budget reject budget paths. Strong evidence additionally requires family correction across all 240 fixed rule-account pairs. One lot and risk-constrained verdicts must be reported separately.",
+  "walk_gate": "At least 20 trades, at least 3 of 4 years profitable including both final years, net positive in base/stress/delay/combined/shorter/longer/thin, beat reverse, positive without best 3, no budget breach on budget path. Bootstrap lower bound >0 for 10 and 20 day blocks, correct 20 walk tests separately. No automatic promotion.",
+  "bootstrap": "Circular sampling of marked daily net including idle dates in 10 and 20 day blocks, 50000 draws, family quantile 0.05 divided by registered family size. Apply only to positive paths, negative and empty fail. Seed 20261223 + ordered indices.",
+  "promotion": "Zero. Unseen dates, independent review, and valid overnight risk approval are mandatory before any later usage."
+}
