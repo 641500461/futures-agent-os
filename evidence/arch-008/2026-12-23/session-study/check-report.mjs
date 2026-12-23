@@ -30,7 +30,11 @@ for(const filename of files){
  const env=vm.createContext({document:{getElementById(x){assert(el[x]);return el[x]}},window:{addEventListener(key,call){actions[key]=call}}})
  new vm.Script(code).runInContext(env,{timeout:10000})
  assert.equal(el.comparison.hidden,entries.length===1)
- for(const match of text.matchAll(/href="([^"]+)"/g)){
+ const rendered=text.split('<script id="payload"')[0]+el.compare.innerHTML
+ assert.equal((el.compare.innerHTML.match(/href="/g)||[]).length,entries.length)
+ assert.equal(rendered.includes('id="baseline"'),entries.length>1)
+ if(entries.length>1)assert(rendered.includes("18,567.55")&&rendered.includes("15,455.16"))
+ for(const match of rendered.matchAll(/href="([^"]+)"/g)){
   const url=match[1]
   if(url.startsWith("#"))assert(el[url.slice(1)])
   else assert(fs.existsSync(path.resolve(path.dirname(source),url)),url)
@@ -50,6 +54,7 @@ for(const filename of files){
    assert(el.title.textContent.includes(item.name))
    assert(el.chart["aria-label"].includes(yen(item.base.net)))
    assert(el.chart["aria-label"].includes(yen(item.stress)))
+   for(const field of ["fee","gross","slip","net"])assert(el.charges.innerHTML.includes(yen(item.base[field])))
    assert.equal((el.cases.innerHTML.match(/<tr>/g)||[]).length,10)
    assert.equal((el.annual.innerHTML.match(/<tr>/g)||[]).length,Object.keys(item.base.annual).length+1)
    assert.equal(item.path.reduce((n,v)=>n+v[1],0),item.base.net)

@@ -128,6 +128,7 @@ function renderRule(i){
      ["成交 / 其中跨日",a.trades+" / "+a.overnight_trades],["成本加压（元）",money(rule.stress)],["去前三笔（元）",money(a.ex3)],
      ["胜率",a.winrate==null?"—":ratio(a.winrate)+"%"],["盈利因子",ratio(a.factor)]]
   id("measures").innerHTML=cols.map(([label,val])=>"<div><span>"+escape(label)+"</span><b>"+val+"</b></div>").join("")
+  id("charges").innerHTML=["毛额 "+money(a.gross),"减手续费 "+cost(a.fee),"减滑点 "+cost(a.slip),"净额 "+money(a.net)+" 元"].map(v=>"<span>"+v+"</span>").join("")
   id("cursor").max=String(days.length-1)
   inspect(days.length-1)
   id("check").textContent=rule.reason?"未通过的条件包括"+rule.reason+"。":"本轮历史条件通过，仍需新增行情验证。"
