@@ -64,14 +64,15 @@ def human(snapshot, info):
         "ERROR": "核验未通过，保留上次进度",
         STALE: "尚有整周待补",
     }[info["state"]]
+    through = f"已核对至 {info['through']}。" if info["through"] else "尚无已结算的完整周。"
     out = [
         "# 十品种每周新增行情验证",
         "",
         f"**{label}**。上次核对时间为 {info['checked']}（上海时间）。",
         "",
-        f"最新完整周截至 {info['through'] or '尚无'}。下个待核对周截至 {info['next_friday']}，最早在次日处理。",
+        f"{through}下个待核对周截至 {info['next_friday']}，最早在次日处理。",
         "",
-        f"规则于 {FROZEN:%Y-%m-%d %H:%M:%S} 固定。{BRIDGE} 和 2026-12-23 仅供衔接。自 {FIRST_SCORE} 起累计纳入 {info['days']} 个新交易日。每条规则独立计算，未将资金共用，行间不能相加。",
+        f"规则于 {FROZEN:%Y-%m-%d %H:%M:%S} 固定。{BRIDGE} 和 2026-12-23 仅供衔接。自 {FIRST_SCORE} 起累计纳入 {info['days']} 个新交易日。每条规则单独使用 100 万元模拟资金，各行盈亏不能相加。",
         "",
         "按每边一跳和项目费率计费。组合压力将入场延迟一根 15 分钟线，滑点翻倍，手续费翻倍，铁矿石按四倍。未平仓仅扣已发生的费用。金额单位为元。每周只核对固定规则，不会改变交易权限。",
         "",
