@@ -1,0 +1,168 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "clock_utc": "2026-12-23 07:43:09 UTC",
+  "commits": {
+    "base": "6e8895d13d422ddebdbb4eaff454a93412ca6e22",
+    "initial_rule_design_local": "f3a31b60c6cb3509798b69a612b690cf9792102a",
+    "scoped_code_results": "c4678aabebd914f10275034b37371c933a977162"
+  },
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "escalated": false,
+    "subagents": 0,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "deterministic_checks": [
+      "Inclusive calendar limits and in-window warm-up for each instrument",
+      "Contract month, fully closed bars, long and short signal rules, order of events and actual earliest allowed time",
+      "One-lot budget, fees, slippage, adverse fill, exit and shared-account reconciliation",
+      "Chronological selection, annual totals including idle dates, stress cases and no promotion"
+    ]
+  },
+  "scope": {
+    "source": "Local derived bars and candidate inputs previously collected under the project research scope. Recomputed from the first in-range session only. Signal and risk parameters unchanged. Rolling selection starts at 2023H1.",
+    "model_calls": 0,
+    "order_calls": 0,
+    "changed_running_simulation": false,
+    "service_changes": 0,
+    "database_writes": 0,
+    "native_tick_queries": 0,
+    "provider_calls_during_rescope": 0,
+    "remote_push": false
+  },
+  "study": {
+    "at": "2026-12-23T07:34:28.394233+00:00",
+    "ledger": {
+      "closed": 37109,
+      "days": 392652,
+      "decisions": 1386705,
+      "interrupted": 0,
+      "paths": 342
+    },
+    "rolls": 275,
+    "sample": {
+      "calendar": 1446,
+      "days": 14455,
+      "eligible_from": {
+        "CZCE.CF": "2021-02-02",
+        "DCE.c": "2021-02-02",
+        "DCE.i": "2021-02-02",
+        "DCE.lh": "2021-02-09",
+        "DCE.m": "2021-02-02",
+        "DCE.pp": "2021-02-02",
+        "DCE.y": "2021-02-02",
+        "SHFE.au": "2021-02-02",
+        "SHFE.cu": "2021-02-02",
+        "SHFE.fu": "2021-02-02"
+      },
+      "first": "2021-01-04",
+      "last": "2026-12-21",
+      "minutes": 5234835,
+      "warmup_per_product": 21,
+      "year_counts": {
+        "2021": 243,
+        "2022": 242,
+        "2023": 242,
+        "2024": 242,
+        "2025": 243,
+        "2026": 234
+      }
+    },
+    "screen": {
+      "CZCE.CF": false,
+      "DCE.c": false,
+      "DCE.i": false,
+      "DCE.lh": false,
+      "DCE.m": false,
+      "DCE.pp": false,
+      "DCE.y": false,
+      "SHFE.au": false,
+      "SHFE.cu": false,
+      "SHFE.fu": false
+    }
+  },
+  "scope_note": "Dates were shortened by operator request after broader history had been seen. No selection or cash from outside this period.",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "pytest": "8.4.2",
+    "node": "22.22.1",
+    "ruff": "0.16.3",
+    "detect_secrets": "1.5.0",
+    "method": "Extract git archive c4678aa into a fresh folder. Use original virtualenv on PATH, extracted src on PYTHONPATH, set X=evidence/arch-008/2026-12-23/risk-first and single-threaded BLAS. No database connection. For project regression set FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS to the two existing local fixture inputs described in ../../2026-12-22/variety-research/verification.json. Neither fixture is included here."
+  },
+  "checks": [
+    {
+      "command": "ruff check src scripts tests \"$X\" --no-cache && ruff format --check \"$X\" --no-cache",
+      "result": "PASS"
+    },
+    {
+      "command": "nice -n 18 python -B -m pytest -p no:cacheprovider -o addopts='' -q --tb=short -x \"$X\"",
+      "result": "92 passed in 14.86s"
+    },
+    {
+      "command": "nice -n 18 python -B \"$X/publish.py\" --check && nice -n 18 python -B \"$X/explain.py\" --check",
+      "result": "PASS",
+      "annual_rows": 66
+    },
+    {
+      "command": "nice -n 18 python -B \"$X/check_exports.py\"",
+      "result": {
+        "candidates": 5653,
+        "components": 60,
+        "known_examples": 7,
+        "known_signals": {
+          "decisions": 127947,
+          "features": 42649,
+          "filtered": 2543,
+          "prior_states": 14245,
+          "product_days": 14455,
+          "raw": 5653
+        },
+        "reasons": 1104,
+        "reconciled": 86,
+        "rolls": 275,
+        "summaries": 294,
+        "trades": 8576,
+        "walk": 240
+      }
+    },
+    {
+      "command": "nice -n 18 node \"$X/check-dashboard.mjs\"",
+      "result": {
+        "views": 294,
+        "cash": 27,
+        "trade_selections": 1335,
+        "distinct_rows": 21357
+      },
+      "method": "In-memory comparisons of report interactions and values, no browser layout assertion."
+    },
+    {
+      "command": "nice -n 18 python -B -m pytest -p no:cacheprovider -o addopts='' -q -rfEs --tb=no tests/contract tests/unit tests/property",
+      "result": "3002 passed in 138.08s (0:02:18)"
+    },
+    {
+      "command": "PYTHON_CPU_COUNT=1 nice -n 18 python -B scripts/verify_secret_scan.py",
+      "result": "PASS",
+      "scope": "Clean code and research commit. Stopped redundant scan of the entire local worktree containing large untracked operational files."
+    },
+    {
+      "method": "Check the 6 calendar rows against yearly.csv, the aggregate against summed amounts and 10 independent product rows against summary.csv and recorded profitable halves. Verify all signal, trade, roll and training dates are in the requested window.",
+      "result": "PASS"
+    }
+  ],
+  "limits": [
+    "Seven archived native-bar sample dates, 70 product-days. Full trade-only aggregation and sensitivity to carried prices on zero-volume minutes remain unverified.",
+    "Research fee snapshot with cost shocks. No order book, true queue positions or actual brokerage bills.",
+    "Reused historical data, no untouched future evaluation. All ten products failed the stability checks. Independent review and field acceptance remain pending."
+  ]
+}
