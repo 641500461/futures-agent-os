@@ -16,8 +16,10 @@ PRIMARY = (
     ("weekly_distribution",),
     ("primary_summary",),
     ("rehearsal",),
+    ("week_replay",),
     ("shared_capital",),
     ("direction_review",),
+    ("analog_lock",),
 )
 SECONDARY = tuple(
     (s,)
@@ -26,6 +28,7 @@ SECONDARY = tuple(
         "entry_diagnostics",
         "conditional",
         "retry_analysis",
+        "analog_review",
         "reserve_review",
         "audit_prices",
         "execution_diff",

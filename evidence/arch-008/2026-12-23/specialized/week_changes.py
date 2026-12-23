@@ -8,7 +8,21 @@ from market_scope import NAMES, PRODUCTS, require
 from specialized_rules import studies
 
 LABELS = {"base": "基础", "stress": "加压", "delay": "延迟", "combined": "延迟并加压"}
-COUNTS = ("signals", "occupied_signals", "budget", "capital", "band", "empty", "opened", "closed", "breach", "gap")
+COUNTS = (
+    "signals",
+    "occupied_signals",
+    "budget",
+    "capital",
+    "band",
+    "empty",
+    "opened",
+    "closed",
+    "breach",
+    "gap",
+    "occupied",
+    "idle",
+    "unavailable",
+)
 SUMS = ("fee", "slip", "realized", "mark", "net")
 
 
@@ -17,6 +31,11 @@ def difference(now, previous, dates):
     require(now["days"] - previous.get("days", 0) == len(dates), "WEEK_COUNT")
     require(min(change[k] for k in (*COUNTS, "fee", "slip")) >= 0, "NEGATIVE_COUNT")
     require(change["signals"] == sum(change[k] for k in COUNTS[1:7]), "ACTIVITY_DELTA")
+    require(
+        len(dates)
+        == sum(change[k] for k in ("occupied", "idle", "unavailable", "budget", "capital", "band", "empty", "opened")),
+        "DAYS_DELTA",
+    )
     require(now["opened"] - now["closed"] == int(bool(now["open_from"])), "OPEN_DELTA")
     require(change["realized"] + change["mark"] == change["net"], "CHANGE_BALANCE")
     require(bool(dates) or not any(change.values()), "HOLIDAY_DELTA")
@@ -27,7 +46,7 @@ def digest(weeks):
     buf = StringIO()
     table = csv.writer(buf, lineterminator="\n")
     table.writerow(
-        "周五 交易日数 品种 代码 规则 标识 情景 本周信号 占仓信号 预算拦截 保证金不足 价格越界 时段无成交 开仓 平仓 实际亏损超限 跳空或价差穿透 本周手续费元 本周滑点元 已实现变化元 浮动变化元 本周净变化元 持仓起日 累计已平仓 累计已实现元 当前持仓浮动元 累计净额元 日末最大回撤元 累计已实现去前三笔元".split()
+        "周五 交易日数 品种 代码 规则 标识 情景 本周信号 占仓信号 预算拦截 保证金不足 价格越界 时段无成交 开仓 平仓 实际亏损超限 跳空或价差穿透 占仓日 空仓无信号日 空仓条件不可用日 本周手续费元 本周滑点元 已实现变化元 浮动变化元 本周净变化元 持仓起日 累计已平仓 累计已实现元 当前持仓浮动元 累计净额元 日末最大回撤元 累计已实现去前三笔元".split()
     )
     previous = {}
     latest = {}

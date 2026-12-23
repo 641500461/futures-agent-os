@@ -15,6 +15,7 @@ SIZES = {
     "opportunities": 70,
     "summary": 140,
     "weekly-history": 72,
+    "week-replay": 311,
     "scenarios": 1400,
     "five": 700,
     "yearly": 840,
@@ -26,6 +27,9 @@ SIZES = {
     "reserve-effect": 1120,
     "common-capital": 27,
     "direction": 144,
+    "analog": 20,
+    "analog-cases": 280,
+    "analog-weeks": 2040,
     "rolls": 285,
 }
 COST = ("毛额元", "手续费元", "滑点元", "净额元")
@@ -123,7 +127,15 @@ def summary(collect):
 def verify():
     more = ("trades", "execution-differences", "overruns", "direction-trades")
     data = {k: rows(k) for k in (*SIZES, *more)}
-    for group in ("scenarios", "common-capital", "conditional", "retry-robustness", "primary"):
+    for group in (
+        "scenarios",
+        "common-capital",
+        "conditional",
+        "retry-robustness",
+        "primary",
+        "analog-cases",
+        "analog",
+    ):
         for item in data[group]:
             cash(item)
     for item in data["five"]:
@@ -136,6 +148,7 @@ def verify():
         for tag in ("主力", "远月"):
             check(int(item[tag + "5分"]) == 3 * int(item[tag + "15分"]), "COVERAGE")
     check(all(r["最后训练日"] < r["年份"] for r in data["annual-choice"]), "FUTURE_TRAINING")
+    check(all(r["训练截止日"] < r["本周首个交易日"] for r in data["analog-weeks"]), "FUTURE_WEEK")
     for row in data["products"]:
         check(
             int(row["空仓时信号"]) == sum(int(row[k]) for k in ("超预算", "价格偏离", "开盘无量", "成交数")), "FUNNEL"

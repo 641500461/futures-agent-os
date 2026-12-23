@@ -261,3 +261,31 @@ def test_all_weekly_rejection_codes_balance_with_entries():
         b = track(seq[1:])[P + "/" + KEY]["base"]
         delta = difference(b, {}, DAYS[1:])
         assert delta[code] == delta["signals"] == 1 and not delta["opened"]
+
+
+def test_weekly_counts_do_not_treat_missing_eligibility_as_an_idle_signal():
+    from cashbook import track
+    from week_changes import difference
+
+    seq = sample(True)
+    seq[0]["events"][P].pop(KEY)
+    a = track(seq)[P + "/" + KEY]["base"]
+    assert a["unavailable"] == 1 and a["idle"] == 2 and a["occupied"] == 0
+    check = difference(a, {}, DAYS)
+    assert not check["signals"] and not check["opened"]
+    with pytest.raises(ValueError, match="DAYS_DELTA"):
+        difference(dict(a, idle=3), {}, DAYS)
+
+
+def test_historical_friday_projection_does_not_charge_or_mark_a_later_exit():
+    from cashbook import track
+    from week_replay import open_row
+
+    raw = sample(True)
+    values = [open_row(raw[i], 2 - i, DAYS[1]) for i in range(2)]
+    leg = values[0]["events"][P][KEY]["paths"]["base"]
+    assert leg["reason"] == "open" and leg["through"] == DAYS[1]
+    assert leg["marks"] == [[3000], [-1000]]
+    assert leg["costs"] == [[100, 0, 101, 0, 500, 0, 2]]
+    assert track(values) == track(sample(False))
+    assert raw[0]["events"][P][KEY]["paths"]["base"]["through"] == DAYS[2]

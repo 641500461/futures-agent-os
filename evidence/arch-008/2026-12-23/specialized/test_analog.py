@@ -59,3 +59,48 @@ def test_no_optimization_or_fallback_after_failed_forecast():
     assert rec["scores"] == {"a": 0.02, "b": -0.01}
     assert choose(options, {"a": second})["selected"] is None
     assert choose(options, {"a": known, "b": known})["selected"] == "b"
+
+
+def test_locked_analogues_never_share_the_evaluation_or_recent_twelve_sessions():
+    from analog_lock import DEST
+    from market_scope import PRODUCTS, read, prior
+
+    data = read(DEST)
+    days = list(prior.dates()[0])
+    index = {d: i for i, d in enumerate(days)}
+    assert set(data) == set(PRODUCTS)
+    for rec in data.values():
+        assert len(rec["cutoffs"]) == 204
+        assert sorted(rec["choices"]) == [d for d in days if d >= "2023"]
+        for d, row in rec["choices"].items():
+            start = row["week"]
+            prior_end = rec["cutoffs"][start]["through"]
+            assert index[prior_end] == index[start] - 13
+            assert start <= d and date.fromisoformat(d).isocalendar()[:2] == date.fromisoformat(start).isocalendar()[:2]
+            if row["selected"]:
+                assert row["scores"][row["selected"]] == max(row["scores"].values()) > 0
+                assert row["reference"] and max(row["neighbors"]) <= prior_end
+                assert len({date.fromisoformat(t).isocalendar()[:2] for t in row["neighbors"]}) == 12
+            else:
+                assert max(row["scores"].values(), default=0) <= 0
+
+
+def test_late_path_cannot_change_the_current_weeks_choices():
+    from analog_lock import schedule
+    from market_scope import prior
+    from specialized_eval import archive_series
+
+    data, _ = archive_series()
+    stop = next(i for i, d in enumerate(prior.dates()[0]) if d.startswith("2023"))
+    subset = data[: stop + 4]
+    earlier = schedule(subset, P)
+
+    class NoAccess:
+        def __getitem__(self, k):
+            raise AssertionError("purged outcome accessed")
+
+    for row in subset[stop - 12 :]:
+        for e in row["events"].get(P, {}).values():
+            if e:
+                e["paths"] = NoAccess()
+    assert earlier == schedule(subset, P)

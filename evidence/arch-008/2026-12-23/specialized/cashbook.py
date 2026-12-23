@@ -213,6 +213,8 @@ def track(series):
                     gap=sum(t.leg.gap for t in closed),
                     breach=sum(-t.priced.net > t.cap for t in closed),
                     budget=a.stages["budget"],
+                    idle=a.stages["idle"],
+                    occupied=a.stages["occupied"],
                     unavailable=a.stages[NONE],
                     days=len(series),
                 )
