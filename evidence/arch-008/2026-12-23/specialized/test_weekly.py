@@ -175,3 +175,37 @@ def test_unresolved_invalidates_book():
     assert operate(data, P, KEY).metric["incomplete"]
     with pytest.raises(ValueError, match="UNMARKABLE"):
         operate(data, P, KEY, weekly=True)
+
+
+def test_supplementary_retry_uses_later_start_one_matching_attempt_and_no_change_to_original():
+    from retry_watch import compare, csv_bytes
+
+    data = sample(True)
+    retained = deepcopy(data)
+    assert compare(data)["policies"][P + "/" + KEY]["base"]["first"]["closed"] == 0
+    assert data == retained
+    event = data[0]["events"][P][KEY]
+    event["paths"]["delay"]["marks"] = [[1000], [3000]]
+    event["paths"]["base"] = "empty"
+    data[1]["events"][P][KEY] = event
+    results = compare(data)
+    actual = results["policies"][P + "/" + KEY]["base"]
+    assert actual["repeat"] == 1 and actual["first"]["net"] == 0
+    assert actual["retry"]["net"] == 2780 and actual["retry"]["closed"] == 1
+    assert results["dates"] == 2 and len(csv_bytes(results).splitlines()) == 141
+    assert data[1]["events"][P][KEY]["paths"]["base"] == "empty"
+
+
+def test_unreadable_forward_inputs_fail_without_writing_a_week(home, monkeypatch):
+    monkeypatch.setattr(weekly, "signature", lambda: {"local": "changed"})
+    result = weekly.cycle(home, AFTER, lambda *_: pytest.fail())
+    assert result["state"] == "ERROR" and result["through"] is None and not (home / "weeks").exists()
+
+
+def test_interrupted_checkpoint_recovered_from_last_whole_receipt(home):
+    weekly.cycle(home, AFTER, read_fixture)
+    weekly.replace(home / "status.json", {"through": None})
+    (home / "weeks" / ".partial-unfinished").write_bytes(b"unfinished")
+    assert weekly.cycle(home, TWO, read_fixture)["days"] == 3
+    assert len(list((home / "weeks").glob("*.json.gz"))) == 2
+    assert weekly.cycle(home, TWO, verify=True)["days"] == 3

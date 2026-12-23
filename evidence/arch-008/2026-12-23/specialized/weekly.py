@@ -14,6 +14,7 @@ from specialized_rules import studies
 from weekly_series import BRIDGE, FIRST_FRIDAY, FIRST_SCORE, FROZEN, PROFILE, close_week, extend, fetch, required_weeks
 from cashbook import track
 from specialized_inputs import signature
+from retry_watch import compare as retry_compare, csv_bytes as retry_csv, SINCE
 
 ENABLE = {"profile": PROFILE, "study": "ARCH-008", "weekly_research": True, "orders": False}
 STALE = "BACKFILL_PENDING"
@@ -51,6 +52,7 @@ def read_series(root, verify=False):
         )
         if verify or n == len(paths) - 1:
             require(receipt["snapshot"] == track(series), "WEEKLY_REPLAY")
+            require(receipt["retry"] == retry_compare(series), "WEEKLY_RETRY_REPLAY")
         cursor = receipt["friday"]
     return cursor, series
 
@@ -75,6 +77,8 @@ def human(snapshot, info):
         f"规则于 {FROZEN:%Y-%m-%d %H:%M:%S} 固定。{BRIDGE} 和 2026-12-23 仅供衔接。自 {FIRST_SCORE} 起累计纳入 {info['days']} 个新交易日。每条规则单独使用 100 万元模拟资金，各行盈亏不能相加。",
         "",
         "按每边一跳和项目费率计费。组合压力将入场延迟一根 15 分钟线，滑点翻倍，手续费翻倍，铁矿石按四倍。未平仓仅扣已发生的费用。金额单位为元。每周只核对固定规则，不会改变交易权限。",
+        "",
+        f"[原区间再试一次的独立对照](weekly-retry.csv)从 {SINCE} 才计分，比较同一起点的全部七十条新规则。下表保留原始执行口径。",
         "",
         "## 上轮保留规则",
         "",
@@ -116,6 +120,7 @@ def report(root, now, state, cursor, series, code=None):
         next_friday=following.isoformat(),
         fault=code,
     )
+    replace(root / "weekly-retry.csv", retry_csv(retry_compare(series)))
     replace(root / "weekly.md", human(track(series), info))
     replace(root / "status.json", info)
     return info
@@ -169,6 +174,7 @@ def cycle(root, now, reader=fetch, *, limit=4, verify=False):
                 if (root / "PAUSE").exists():
                     return report(root, now, "PAUSED", cursor, series)
                 updated, receipt = close_week(series, friday, reader=reader)
+                receipt["retry"] = retry_compare(updated)
                 target = root / "weeks" / (friday + ".json.gz")
                 require(not target.exists() and track(updated) == receipt["snapshot"], "EXISTING_WEEK")
                 replace(target, receipt)
