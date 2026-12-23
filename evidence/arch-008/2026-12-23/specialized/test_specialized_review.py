@@ -1,0 +1,106 @@
+"""Check annual isolation, comparability and closed-week continuity of the supplementary diagnostics."""
+
+from __future__ import annotations
+from types import SimpleNamespace
+from copy import deepcopy
+from datetime import date, timedelta
+import pytest
+
+from cashbook import operate
+from entry_diagnostics import retry, second_attempt
+from execution_diff import reason
+from loss_review import classify
+from market_scope import HERE, PRODUCTS, read
+from rehearsal import FRIDAYS, append
+from reserve_review import calibrate, gap, protect
+from retry_analysis import detail, columns, describe
+from subbar_compare import revised
+from test_weekly import P, KEY, sample
+import retry_watch
+
+
+def test_actual_holiday_preserves_even_the_unscored_retry_positions(monkeypatch):
+    # Use only the archived four weeks. Never write to, or read, the live cursor.
+    monkeypatch.setattr(retry_watch, "SINCE", "2022-09-19")
+    seq = []
+    history = []
+    data = read(HERE / "weekly-test.json.gz")
+    for friday in FRIDAYS:
+        seq, _ = append(seq, friday, lambda a, b: data[b])
+        history.append(retry_watch.compare(seq))
+    assert [r["dates"] for r in history] == [5, 10, 10, 15]
+    assert history[1] == history[2]
+    assert all(len(r["policies"]) == 70 for r in history)
+    rows = [r["base"] for r in history[-1]["policies"].values()]
+    assert sum(v["repeat"] for v in rows) == 8
+    assert sum(v["first"]["closed"] for v in rows) == 36
+    assert sum(v["retry"]["closed"] for v in rows) == 43
+    assert all(v["retry"]["realized"] + v["retry"]["mark"] == v["retry"]["net"] for v in rows)
+
+
+def test_reserve_stays_unknown_until_thirty_distinct_dates_and_never_uses_future_marks():
+    ref = sample(True)[0]["events"][P][KEY]
+    ref["paths"]["base"]["marks"] = [[-10000], [-3500], [500]]
+    with pytest.raises(ValueError, match="LATER_LOSS"):
+        gap(ref, 2026)
+    assert gap(ref, 2027) == 13000 + 2000 + 2 * (101 + 121) - 9000
+    records = [
+        {"day": (date(2026, 7, 1) + timedelta(days=i)).isoformat(), "events": {P: {KEY: ref, "pp_stack": ref}}}
+        for i in range(30)
+    ]
+    assert calibrate(records[:-1], P, 2027)["single"]["amount"] is None
+    result = {q: calibrate(records, q, 2027) for q in PRODUCTS}
+    assert result[P]["single"] == dict(amount=gap(ref, 2027), observed_dates=30, invalid=False)
+    new = protect([dict(day="2027-01-04", events={P: {KEY: ref}})], {"2027": result})
+    assert new[0]["events"][P][KEY]["risk"] == ref["risk"] + gap(ref, 2027)
+    incomplete = deepcopy(records[0])
+    incomplete["events"][P][KEY]["paths"]["delay"] = "unresolved"
+    assert calibrate([incomplete, *records], P, 2027)["single"]["amount"] is None
+    with pytest.raises(ValueError, match="RESERVE_LOOKAHEAD"):
+        calibrate([dict(day="2027-01-01", events={}), *records], P, 2027)
+
+
+def test_retry_keeps_the_same_cost_basis_and_never_retries_unresolved():
+    data = sample(True)
+    event = data[0]["events"][P][KEY]
+    event["paths"]["base"] = "band"
+    alternative = retry(data)
+    observed = second_attempt(data, alternative, P, KEY)
+    for case in ("base", "stress"):
+        a, b = (operate(s, P, KEY, case=case) for s in (data, alternative))
+        diff = detail(a, b, observed[case], data, P, KEY)
+        assert diff["primary"] == 0 and diff["new"] == diff["later"] == 1
+        assert not diff["displaced"] and diff["later_pnl"] == b.metric["net"]
+        assert len(describe(b.metric)) == len(columns(2026))
+        with pytest.raises(ValueError, match="CASH_COMPONENTS"):
+            describe({**b.metric, "net": 100})
+    assert observed["stress"]["net"] < observed["base"]["net"]
+    event["paths"]["base"] = "unresolved"
+    assert operate(retry(data), P, KEY).incomplete
+
+
+def test_subbar_replacement_only_changes_the_selected_path_and_rejects_duplicates():
+    data = sample(True)
+    ref = data[0]["events"][P][KEY]["paths"]
+    edit = dict(day=data[0]["day"], product=P, key=KEY, case="base", update="empty")
+    out = revised(data, [edit])
+    other = out[0]["events"][P][KEY]["paths"]
+    assert other["base"] == "empty" and other["delay"] == ref["delay"] and isinstance(ref["base"], dict)
+    with pytest.raises(ValueError, match="DUPLICATE_EDIT"):
+        revised(data, [edit, edit])
+    with pytest.raises(ValueError, match="EDIT_OUTSIDE_SCOPE"):
+        revised(data, [dict(edit, day="2026-01-04")])
+
+
+def test_unexplained_overshoot_and_missing_liquidity_are_not_silently_accepted():
+    trade = SimpleNamespace(leg=SimpleNamespace(reason="stop", gap=False))
+    with pytest.raises(ValueError, match="UNEXPLAINED_SINGLE"):
+        classify(trade, "single")
+    trade.leg.gap = True
+    assert classify(trade, "single") == "第一笔越过止损"
+    assert reason(trade, None, {}, "empty") == "开仓首五分钟缺少共同成交"
+    trade.leg.reason = "roll"
+    assert classify(trade, "pair") == "换月等共同成交"
+    trade.leg.reason = "open"
+    with pytest.raises(ValueError, match="UNEXPLAINED_PAIR"):
+        classify(trade, "pair")

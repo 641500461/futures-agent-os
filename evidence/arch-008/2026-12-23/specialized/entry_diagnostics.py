@@ -34,9 +34,9 @@ def retry(rows):
 
 
 def second_attempt(normal, alternative, p, k):
-    a = operate(normal, p, k)
     res = {}
     for scenario in ("base", "stress"):
+        a = operate(normal, p, k, case=scenario)
         b = operate(alternative, p, k, case=scenario)
         m = b.metric
         entries = {r.begin for r in a.orders}
