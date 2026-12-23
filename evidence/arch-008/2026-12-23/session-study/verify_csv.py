@@ -212,7 +212,70 @@ def check_records(diagnostic):
     return index, charged
 
 
+def carry_check():
+    grouped = defaultdict(list)
+    for row in rows("carry-trades"):
+        grouped[(*key(row), row["方案"])].append(row)
+    amounts = {(r["代码"], r["时段"], r["年"]): r["增量预留元"] for r in rows("carry-rates")}
+    valid(len(amounts) == 120, "CARRY_DATES")
+    modes = set()
+    count = 0
+    all_rows = 0
+    for r in rows("carry-effect"):
+        all_rows += 1
+        valid(
+            cents(r["净额元"])
+            == cents(r["毛额元"]) - cents(r["手续费元"]) - cents(r["滑点元"])
+            == sum(cents(r[str(y) + "元"]) for y in range(2023, 2027)),
+            "CARRY_TOTAL",
+        )
+        if r["情景"] != "基础":
+            continue
+        mode = (*key(r), r["方案"])
+        valid(mode not in modes, "CARRY_DUPLICATE")
+        modes.add(mode)
+        records = grouped.pop(mode, [])
+        stats = entries(records)
+        count += stats["trades"]
+        valid(
+            (stats["trades"], stats["overnight"], stats["breach"])
+            == (int(r["笔数"]), int(r["跨日笔数"]), int(r["超限笔数"])),
+            "CARRY_FILLS",
+        )
+        for field, title in (
+            ("gross", "毛额元"),
+            ("fee", "手续费元"),
+            ("slip", "滑点元"),
+            ("net", "净额元"),
+            ("ex3", "去前三笔元"),
+        ):
+            valid(stats[field] == cents(r[title]), "CARRY_MATCH")
+        for order in records:
+            risk = cents(order["风险估计元"])
+            cap = cents(order["预算元"])
+            used = cents(order["实际增量预留元"])
+            valid(risk + used <= cap, "CARRY_ADMISSION")
+            assigned = amounts[r["代码"], r["时段"], order["入场交易日"][:4]]
+            room = assigned != "样本不足" and risk + cents(assigned) <= cap
+            if r["方案"] == "原波段":
+                valid(used == 0 and order["采用期限"] == "波段", "ORIGINAL_POLICY")
+            elif order["采用期限"] == "日内":
+                valid(
+                    not room
+                    and r["时段"] != "尾盘"
+                    and used == 0
+                    and order["入场交易日"] == order["退出交易日"]
+                    and r["方案"] == "不足则日内或放弃",
+                    "CARRY_FALLBACK",
+                )
+            else:
+                valid(room and cents(assigned) == used, "CARRY_GUARD")
+    valid(not grouped and len(modes) == 180 and all_rows == 720, "CARRY_COVERAGE")
+    return count
+
+
 def run():
+    count = carry_check()
     a, n = check_records(False)
     b, j = check_records(True)
     totals = read("exports.json")["counts"]
@@ -263,7 +326,15 @@ def run():
         valid(today["开仓"] == r["本周开仓"] and today["重试成交"] == r["本周重试成交"], "HISTORY_ENTRIES")
     valid(not history, "MISSING_WEEK")
     print(
-        "CSV", dict(books=len(a) + len(b), scenarios=9 * (len(a) + len(b)), trades=n, diagnostic_trades=j, weekly=1866)
+        "CSV",
+        dict(
+            books=len(a) + len(b),
+            scenarios=9 * (len(a) + len(b)),
+            trades=n,
+            diagnostic_trades=j,
+            carry_trades=count,
+            weekly=1866,
+        ),
     )
 
 

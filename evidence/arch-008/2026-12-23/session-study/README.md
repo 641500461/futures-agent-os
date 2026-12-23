@@ -30,6 +30,7 @@
 - [全量结果](summary.csv)、[逐年盈亏](yearly.csv)、[执行情景](cases.csv)、[逐笔现金](trades.csv)、[同入场退出方式比较](comparison.csv)
 - [按净额和成本拆分](attribution.csv)、[不重复时点](clocks.csv)、[实际超出预算的交易](overruns.csv)
 - [分年覆盖](coverage.csv)、[换月](rolls.csv)、[区块重采样](bootstrap.csv)、[跨策略同步检验](joint.csv)、[年度择一](selection.csv)、[年度估计](models.csv)
+- [往年跳空预留](carry-rates.csv)、[可否改做日内](carry-effect.csv)、[逐笔预留和成交](carry-trades.csv)
 - [方向确认](confirmation.csv)、[确认后的执行情景](confirmation-cases.csv)、[确认对照明细](confirmation-trades.csv)
 - [历史周度盈亏](watch-history.csv)、[未成交原因](watch-flow.csv)、[资金冲突](watch-capacity.csv)、[加入燃料油前后](watch-delta.csv)、[组合交易](watch-trades.csv)、[组合逐周核对](watch-capacity-weeks.csv)
 
