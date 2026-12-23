@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#141a1d);--ink:light-dark(#142932,#e1e9ed);--card:light-dark(#fff,#1c2529);--mid:light-dark(#4e6368,#b1c2c7);--rule:light-dark(#d5e1df,#354449);--teal:light-dark(#006d62,#5fdaca);--other:light-dark(#99550a,#fac17c);--bad:light-dark(#a33435,#f59191);--good:light-dark(#116a53,#80dab3);--focus:color-mix(in srgb,var(--teal) 8%,var(--card))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:26px clamp(12px,3vw,42px) 52px}a,button{color:var(--teal);text-underline-offset:4px}
+nav,.row,.keys,.files{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}nav{border-bottom:1px solid var(--rule);padding:0 0 12px;font-size:14px}
+nav b{letter-spacing:.07em;margin-right:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:.018em;line-height:1.3}h2{font-size:19px;line-height:1.4}h3{font-size:16px}header{margin:24px 0 18px}
+p{overflow-wrap:anywhere}.hint,small{color:var(--mid);font-size:13px}.hint{margin-top:7px}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(12px,2vw,22px);min-width:0}
+section,footer,.cols{margin-top:16px}.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.cols section{margin:0}
+.row{justify-content:space-between}.keys{font-size:13px;color:var(--mid)}.keyline{display:inline-block;width:22px;vertical-align:middle;border-top:3px solid var(--teal);margin-right:6px}.stress{border-top:3px dashed var(--other)}
+label{display:grid;font-size:13px;color:var(--mid);gap:4px;min-width:0}select{width:100%;max-width:100%;min-height:42px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-width:0}
+.pickers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr);gap:14px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 18px;padding:16px 0;border-block:1px solid var(--rule);margin:16px 0}.metrics>div>span{display:block;color:var(--mid);font-size:13px}.metrics b{font-size:clamp(17px,2vw,24px);font-weight:620;letter-spacing:-.015em;overflow-wrap:anywhere}
+.plus{color:var(--good)}.minus{color:var(--bad)}.em{color:var(--teal);font-weight:600}#chart{height:232px;position:relative;touch-action:pan-y}svg{width:100%;display:block}svg text{font-size:12px;fill:var(--mid)}input[type=range]{accent-color:var(--teal);margin:0;min-height:28px;width:100%}
+#point,#same,#detail{padding:12px 14px;border-radius:9px;background:var(--focus);font-size:14px;overflow-wrap:anywhere}#detail{margin:12px 0}#point{font-size:13px}.checks{border-left:3px solid var(--other);padding-left:12px;margin:12px 0;font-size:14px}.tablebox{overflow-x:auto;max-width:100%;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule);padding:8px 10px}td:first-child,th:first-child{text-align:left;padding-left:2px}tr:last-child td{border-bottom:0}th{color:var(--mid);font-weight:500}tr.selected{background:var(--focus)}button{background:none;border:0;text-decoration:underline;padding:4px;font:inherit;text-align:left}button:hover,a:hover{color:var(--ink)}.selected button{font-weight:700}summary{font-weight:570}details{margin-top:12px}.context{margin-top:14px}footer{color:var(--mid);font-size:13px}footer .files{margin-bottom:10px}
+[hidden]{display:none!important}
+@media(max-width:810px){.cols{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:1fr 1fr}.pickers{grid-template-columns:minmax(0,1fr);gap:8px}.sheet{border-radius:10px}nav b{width:100%}button,select{min-height:44px}select{font-size:16px}body{font-size:14px}#point{padding:10px 8px}}
+@media print{body{background:var(--card)}.tablebox{overflow:visible}nav,.pickers,input{display:none}main{padding:0}section{break-inside:avoid}}
+</style>
+<main>
+<nav><b>期货研究　/　分时段实验</b><a href="@@TOP@@">十品种总览</a><a href="@@P@@watch.md">三条周度参照</a><a href="@@P@@METHOD.md">回测口径</a><a href="@@P@@findings.md">研究结论</a></nav>
+<header><h1>@@TITLE@@</h1>
+<p class="hint">2021 年 1 月至 2026 年 12 月 21 日　·　实际交割月　·　每条独立 100 万元，一手　·　仅作研究</p>
+<p id="overview" class="context"></p>
+</header>
+<section class="sheet" id="study">
+<div class="row"><h2>扣费后表现</h2><span class="hint" id="dates"></span></div>
+<div class="pickers"><label>品种<select id="market"></select></label><label>规则与持仓方式<select id="rule"></select></label></div>
+<div class="row"><h3 id="title"></h3><b id="decision"></b></div>
+<p class="hint" id="reason"></p>
+<div class="metrics" id="measures"></div>
+<div class="row"><h3>累计净额　<small>元</small></h3><div class="keys"><span><i class="keyline"></i>基础成本</span><span><i class="keyline stress"></i>成本加压</span></div></div>
+<div id="chart" role="img" aria-label="累计净额走势"></div>
+<input id="cursor" type="range" min="0" max="1" step="1" aria-label="选择交易日">
+<p id="point" aria-live="polite"></p>
+<p id="check" class="checks"></p>
+<p id="same"></p>
+</section>
+<div class="cols">
+<section class="sheet"><h2>年度分布</h2><div id="annual" class="tablebox"></div><p class="hint" id="period"></p></section>
+<section class="sheet"><h2>成本和执行敏感性</h2><div id="cases" class="tablebox"></div><p class="hint" id="exposure"></p></section>
+</div>
+<section class="sheet">
+<div class="row"><h2>逐笔复核</h2><a href="@@P@@trades.csv">全部逐笔记录</a></div>
+<p id="flow" class="hint"></p>
+<label class="context">基础情景下的模拟成交<select id="fill"></select></label>
+<div id="detail" aria-live="polite"></div>
+<div class="tablebox" id="marks"></div>
+<p class="hint">入场和退出时间按北京时间显示。夜盘按交易日归属，交易日可能与自然日期不同。开平各扣一次手续费和不利滑点，未发生的平仓费用不提前扣减。</p>
+</section>
+<section class="sheet"><div class="row"><h2 id="group"></h2><a href="@@P@@summary.csv">完整筛选表</a></div><p class="hint">点选名称看逐笔与资金。每个品种有 10 条固定策略、5 条逐年估计策略和一个年度选择对照。初始展示按交易覆盖与压力下的表现回看选取，不能作为未来选择依据。</p>
+<div class="tablebox" id="catalog"></div>
+<details><summary>按年择一的实际选择</summary><div id="choices" class="tablebox"></div></details>
+<details><summary>该品种的换月记录</summary><div id="rolls" class="tablebox"></div></details>
+</section>
+<section class="sheet" id="comparison"><h2>十品种的固定策略</h2><p class="hint">每个品种前两时段各有两条方向假设，对比日内和波段。尾盘两条只按波段处理。各账本的净额不能相加。</p><div id="compare" class="tablebox"></div></section>
+<footer><div class="files"><a href="@@P@@coverage.csv">分年覆盖</a><a href="@@P@@comparison.csv">同笔入场对照</a><a href="@@P@@yearly.csv">分年净额</a><a href="@@P@@bootstrap.csv">区块重采样</a><a href="@@P@@cases.csv">全部执行情景</a><a href="@@P@@watch-history.csv">三条周度历史</a></div>
+<p>天勤历史 K 线　·　多周期确定性信号　·　2026 年 12 月 22 日项目费率快照　·　每边额外一跳，加压为两跳及费用翻倍，铁矿石费用四倍。日末回撤未计盘中最大浮亏。历史日期已用于先前研究，统计结果仍需后续新增行情检验。</p>
+</footer>
+</main>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</html>
