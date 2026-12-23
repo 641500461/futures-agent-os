@@ -61,7 +61,19 @@ def test_control_callback_replay_and_notification_dedup():
     assert len(a.sent) == 1
 
 
-from futures_agent_os.channel_gateway.feishu import FeishuAdapter
+from futures_agent_os.channel_gateway.feishu import FeishuAdapter, _delivery_uuid
+
+
+def test_feishu_delivery_uuid_is_stable_and_within_wire_limit():
+    import base64
+    import hashlib
+
+    first = _delivery_uuid("feishu:notification-1")
+    assert first == _delivery_uuid("feishu:notification-1")
+    assert first != _delivery_uuid("feishu:notification-2")
+    assert 0 < len(first) <= 50
+    key = "feishu:feishu-main:reply-1"
+    assert _delivery_uuid(key) == base64.urlsafe_b64encode(hashlib.sha256(key.encode()).digest()).decode().rstrip("=")
 
 
 def test_feishu_is_protocol_translation_adapter():

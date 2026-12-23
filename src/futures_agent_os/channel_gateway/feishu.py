@@ -18,6 +18,12 @@ from typing import Any, Callable, Mapping
 from .contracts import ControlCallback, InboundEvent, OutboundNotification
 
 
+def _delivery_uuid(delivery_key: str) -> str:
+    """Keep the existing main reply encoding within Feishu's 50-character limit for every notification."""
+    digest = hashlib.sha256(delivery_key.encode("utf-8")).digest()
+    return base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+
+
 def _value(obj: object, name: str, default: object = None) -> object:
     if isinstance(obj, Mapping):
         return obj.get(name, default)
@@ -249,12 +255,7 @@ class FeishuAdapter:
 
         msg_type = "interactive" if notification.payload is not None else "text"
         content = notification.payload if notification.payload is not None else {"text": notification.text}
-        delivery_digest = hashlib.sha256(notification.delivery_key.encode("utf-8")).digest()
-        provider_uuid = (
-            base64.urlsafe_b64encode(delivery_digest).decode("ascii").rstrip("=")
-            if notification.idempotency_key.startswith("feishu-main:")
-            else delivery_digest.hex()
-        )
+        provider_uuid = _delivery_uuid(notification.delivery_key)
         body = (
             CreateMessageRequestBody.builder()
             .receive_id(notification.conversation_id)

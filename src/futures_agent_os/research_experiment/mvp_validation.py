@@ -561,12 +561,19 @@ class EvaluationSuite:
             raise ValueError("evaluation suite requires authorized real dataset evidence")
         if len({ref.dataset_id for ref in self.dataset_refs}) != len(self.dataset_refs):
             raise ValueError("evaluation suite dataset evidence must be unique")
+        if type(self.restricted_research_scope) is not bool:
+            raise ValueError("restricted research scope must be boolean")
+        if self.restricted_research_scope and frozenset(self.instrument_universe) not in (
+            frozenset({"AG", "CU"}),
+            frozenset({"SHFE.AG.DOMINANT_OI", "SHFE.CU.DOMINANT_OI"}),
+        ):
+            raise ValueError("restricted research requires exactly SHFE AG/CU")
         minimum_instruments = 2 if self.restricted_research_scope else 3
         if not minimum_instruments <= len(self.instrument_universe) <= 4 or len(set(self.instrument_universe)) != len(
             self.instrument_universe
         ):
             raise ValueError(
-                "restricted research suite requires 2-4 unique instruments"
+                "restricted research suite requires two unique instruments"
                 if self.restricted_research_scope
                 else "evaluation suite requires 3-4 unique pre-registered instruments"
             )
