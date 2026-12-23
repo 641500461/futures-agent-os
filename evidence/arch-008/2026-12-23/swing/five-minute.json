@@ -1,0 +1,7 @@
+{
+  "task": "ARCH-008",
+  "purpose": "Resolve the predeclared second execution check on every candidate, including candidates with no positive evidence. No choice, signal, hold, cost schedule, risk limit, or primary result may change.",
+  "source": "Same dated universe and 2021-01-04 to 2026-12-21 scope. Load native 300s and same-month daily bars only in memory. One low-priority connection at a time. Exclude pre-2021 bars before calculations. No ticks, orders or model.",
+  "comparison": "Group the three five-minute bars per original 15-minute interval, excluding no-trade quotes. Require every tradable day OHLCV and closing open interest to match the native day and the aggregate path to equal its original receipt. Independently reconstruct earlier ATR and reference close, individual marks, opening band, stop, trail, profit cap, roll or time close, daily cash and fee estimates. Preserve the original daily decision and entry quarter. Resolve exits chronologically within the quarter with unfavorable opening gaps and adverse-first within an unresolved 5-minute bar. No inferred liquidity from a zero-volume bar.",
+  "persistence": "Keep coverage, economic differences and execution flags, not raw bars. Replay the original frozen decisions across both accounts and all 9 cases using differences. Report material differences and recorded breaches without retroactive selection. Finer execution is a sensitivity test on the same price history, not independent out-of-sample confirmation."
+}
