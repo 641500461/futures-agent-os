@@ -1,0 +1,14 @@
+{
+  "kind": "ARCH-008 historical risk diagnostic only. Main full outcomes known, no changes or upgrades to prior selections.",
+  "question": "85 losses above the per-entry budget were all stop gaps. What happens if a strategy must be able to absorb the previous worst modeled reserve before committing to hold overnight?",
+  "scope": "All 60 fixed swing hypotheses, 2023 through 2026-12-21. 2021-22 and earlier complete observed years within the study only calibrate ex ante reserves. No parameter search or changes to the earned cash, fees, trigger, risk cap, stop or weekly records.",
+  "reserve": "For each product and signal clock, through the previous year, take every day with any fixed swing proposal. Inspect each distinct matching sign that was proposed. Use all observed fills before funding or holding filters. Take the largest nonnegative excess of modeled loss above original entry risk over base, fee-and-slip stress, delayed and joint stress. Count exposure dates once. At least 30 distinct dates required, otherwise no carry. Set once per year. No alternative quantiles.",
+  "profiles": [
+    "original_swing",
+    "reserve_or_skip",
+    "reserve_or_day"
+  ],
+  "admission": "Recheck the original direction, budget and reserve before matching in every account. When risk plus the history reserve fits within min(1000 CNY, 0.1% NAV), keep the swing. Otherwise reserve_or_skip does not enter and reserve_or_day uses the previously frozen intraday exit only at morning/lunch clocks, at original initial risk. No tail-day fallback. When flat, a new signal can be considered on the next exchange date. Never switch after seeing the opening, a gap, an exit or the current year's history.",
+  "evaluation": "Base, cost stress, delay and delay with cost stress. Every strategy on each of the common dates. Report actual versus planned excess losses, opportunity count, remaining exposure, matched intraday substitutions, annual outcomes, DD, ex3, and concentrations. No post-hoc historical promotion. A switch that eliminates all activity is not protection for a funded strategy.",
+  "related": "../specialized/reserve-plan.json"
+}
