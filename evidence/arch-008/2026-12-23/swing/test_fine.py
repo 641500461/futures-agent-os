@@ -120,3 +120,18 @@ def test_fine_retrieval_covers_roll_exit_even_at_window_boundary():
                 assert (p, old, i) in query
                 rollover += 1
     assert primary == 14455 and primary + rollover == len(query)
+
+
+def test_only_confirmed_exit_and_risk_changes_can_be_applied():
+    from five_check import reapply
+
+    fill = fixed_clock([vector(0, 0, 700000, 700100, 699300, 699800)])
+    assert reapply(fill, {"gap": 1, "marks": [-2200]}).gap
+    for patch, code in (
+        ({"start_minute": fill.start_minute + 5}, "BAD_FINE_FIELD"),
+        ({"marks": [0, -2000]}, "FINE_CLOSE_DATE"),
+        ({"gap": 0}, "UNCHANGED_DELTA"),
+        ({"reason": "time", "gap": 1}, "FINE_EXIT"),
+    ):
+        with pytest.raises(ValueError, match=code):
+            reapply(fill, patch)
