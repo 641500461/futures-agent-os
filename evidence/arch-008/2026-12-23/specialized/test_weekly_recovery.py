@@ -53,7 +53,14 @@ def test_interrupted_real_history_matches_one_pass_including_holiday(tmp_path, m
     assert weekly.cycle(resumed, now, offline, verify=True) == dict(state="VERIFIED", through=ends[3], days=15)
     assert calls == expected
 
-    files = ["status.json", "weekly.md", "weekly-changes.csv", "weekly-retry.csv"]
+    files = [
+        "status.json",
+        "weekly.md",
+        "weekly-changes.csv",
+        "weekly-retry.csv",
+        "priority.csv",
+        "priority-capacity.csv",
+    ]
     files.extend("weeks/" + d + ".json.gz" for d in ends)
     for name in files:
         assert (direct / name).read_bytes() == (resumed / name).read_bytes()

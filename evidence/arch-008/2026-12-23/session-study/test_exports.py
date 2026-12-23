@@ -1,7 +1,7 @@
 """Small deterministic checks for human-readable cash and account verification."""
 
 import pytest
-from verify_csv import cents, entries, funds, flow
+from verify_csv import cents, entries, funds, flow, friday_totals
 
 
 def test_cents_are_exact():
@@ -67,3 +67,42 @@ def test_funnel_rejects_double_counting_and_false_retries():
         flow(dict(v, 信号=3))
     with pytest.raises(ValueError, match="RETRY"):
         flow(dict(v, 发起重试=0))
+
+
+def test_friday_book_detects_double_posts_and_missing_open_pnl():
+    entry = dict(
+        历史周五="2025-12-26",
+        本周开仓="1",
+        本周平仓="0",
+        本周净变化元="238.80",
+        本周重试成交="0",
+        累计净额元="238.80",
+        累计手续费及滑点元="11.20",
+        周末持仓="DCE.c2603",
+        累计已实现元="0.00",
+        未平仓净浮动元="238.80",
+        累计日末最大回撤元="12.30",
+        累计超限笔数="0",
+    )
+    close = dict(
+        entry,
+        历史周五="2026-01-02",
+        本周开仓="0",
+        本周平仓="1",
+        本周净变化元="58.80",
+        累计净额元="297.60",
+        累计手续费及滑点元="22.40",
+        周末持仓="",
+        累计已实现元="297.60",
+        未平仓净浮动元="0.00",
+    )
+    assert friday_totals([entry, close])["net"] == 29760
+    for invalid, why in [
+        ([entry, dict(close, 本周净变化元="297.60")], "WEEK_MOVE"),
+        ([dict(entry, 未平仓净浮动元="0")], "WEEK_MARK"),
+        ([entry, entry], "WEEK_ORDER"),
+        ([entry, dict(close, 累计手续费及滑点元="0.00")], "WEEK_CUMULATIVE"),
+        ([entry, dict(close, 本周平仓="0")], "WEEK_POSITION"),
+    ]:
+        with pytest.raises(ValueError, match=why):
+            friday_totals(invalid)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 from collections import Counter, defaultdict
 import csv
+from datetime import date
 from decimal import Decimal
 import gzip
 import json
@@ -274,6 +275,36 @@ def carry_check():
     return count
 
 
+def friday_totals(records):
+    """Rebuild cumulative figures from weekly changes, including any open mark."""
+    previous = None
+    opened = closed = retried = net = paid = dd = breach = 0
+    for record in records:
+        day = date.fromisoformat(record["历史周五"])
+        valid(day.weekday() == 4 and (previous is None or (day - previous).days == 7), "WEEK_ORDER")
+        previous = day
+        added, exited, second = (int(record[k]) for k in ("本周开仓", "本周平仓", "本周重试成交"))
+        valid(0 <= second <= added and exited >= 0, "WEEK_COUNTS")
+        opened += added
+        closed += exited
+        retried += second
+        held = record["周末持仓"]
+        valid(opened - closed == int(bool(held)), "WEEK_POSITION")
+        net += cents(record["本周净变化元"])
+        valid(net == cents(record["累计净额元"]), "WEEK_MOVE")
+        realized, mark = cents(record["累计已实现元"]), cents(record["未平仓净浮动元"])
+        valid(net == realized + mark and (held or mark == 0), "WEEK_MARK")
+        cost, draw, excess = (
+            cents(record["累计手续费及滑点元"]),
+            cents(record["累计日末最大回撤元"]),
+            int(record["累计超限笔数"]),
+        )
+        valid(cost >= paid and draw >= dd and breach <= excess <= closed, "WEEK_CUMULATIVE")
+        paid, dd, breach = cost, draw, excess
+    valid(previous is not None, "WEEK_EMPTY")
+    return dict(opened=opened, closed=closed, retried=retried, net=net, paid=paid, dd=dd, breach=breach)
+
+
 def run():
     count = carry_check()
     a, n = check_records(False)
@@ -321,10 +352,34 @@ def run():
         valid(k not in history, "DUPLICATE_WEEK")
         history[k] = r
     valid(len(history) == 1866, "HISTORY")
+    books = defaultdict(list)
     for r in rows("watch-history"):
         today = history.pop((r["历史周五"], r["代码"], r["成本"]))
         valid(today["开仓"] == r["本周开仓"] and today["重试成交"] == r["本周重试成交"], "HISTORY_ENTRIES")
-    valid(not history, "MISSING_WEEK")
+        books[r["代码"], r["成本"]].append(r)
+    valid(not history and len(books) == 6, "MISSING_WEEK")
+    historical = read("watch-history.json")
+    valid(historical["scored_forward_days"] == 0, "WEEK_FORWARD")
+    for name, series in historical["records"].items():
+        for case, title in (("base", "基础"), ("stress", "加压")):
+            lines = books.pop((name, title))
+            totals = friday_totals(lines)
+            ref = series[case]
+            expected = ref["latest"]
+            valid(len(lines) == ref["weeks"] == 311 and lines[-1]["历史周五"] == ref["last_complete"], "WEEK_RANGE")
+            valid(totals.pop("paid") == expected["fee"] + expected["slip"], "WEEK_COST")
+            valid(all(expected[k] == v for k, v in totals.items()), "WEEK_TOTAL")
+            # The first 2026 trading day was after this weekend. Its week ends with the 2025 cut.
+            cutoff = next(r for r in lines if r["历史周五"] == "2026-01-02")
+            account = ref["all_through_monday"]
+            annual = account["annual"]
+            valid(
+                sum(annual.values()) == account["net"]
+                and not cutoff["周末持仓"]
+                and account["net"] - annual["2026"] == cents(cutoff["累计净额元"]),
+                "WEEK_PRIOR_YEARS",
+            )
+    valid(not books, "EXTRA_WEEK")
     print(
         "CSV",
         dict(
