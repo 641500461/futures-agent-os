@@ -136,3 +136,28 @@ def test_sign_comparison_checks_both_ex_ante_budgets_before_paths():
         match(event, 100_000_000)
     event["paths"]["base"] = "unresolved"
     assert match(event, 100_000_000) == "unresolved"
+
+
+def test_trade_inspection_includes_individual_costs_and_missing_five_minute_entries():
+    from specialized_tables import legs, paired_review
+
+    s = sample(True)
+    a = operate(s, P, KEY)
+    t = a.orders[0]
+    assert legs(t) == [[4000, 100, 120, 500, 500]]
+    assert paired_review(t, {0: t}, s, P, KEY)[2] == t.priced.net
+    assert paired_review(t, {}, s, P, KEY) == "account"
+    s[0]["events"][P][KEY]["paths"]["base"] = "empty"
+    assert paired_review(t, {}, s, P, KEY) == "empty"
+
+
+def test_csv_reconciliation_rejects_hidden_rounding_and_unpaid_slippage():
+    from verify_exports import cash, cents
+
+    assert cents("-1.52") == -152
+    with pytest.raises(ValueError, match="ROUNDING"):
+        cents("0.005")
+    row = {"毛额元": "34.30", "净额元": "32.30", "手续费元": "1.00", "滑点元": "1.00"}
+    assert cash(row) == 3230
+    with pytest.raises(ValueError, match="NET_OF_COST"):
+        cash({**row, "净额元": "33.30"})

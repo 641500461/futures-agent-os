@@ -12,7 +12,7 @@ from specialized_rules import studies
 from cashbook import operate, CASES
 from specialized_eval import archive_series, TARGET
 from swing_statistics import TRADE_CASES
-from subbar_compare import DEST as FIVE
+from subbar_compare import DEST as FIVE, revised
 from entry_diagnostics import DEST as MORE
 from swing_book import stamp
 
@@ -175,10 +175,31 @@ def log_entry(p, k, tag, t, days):
     ]
 
 
+def legs(t):
+    rows = []
+    for j, (start, end, _, _, slip_in, slip_out, _) in enumerate(t.leg.costs):
+        gross = sum(day[j] for day in t.leg.marks)
+        rows.append([gross, start, end, slip_in, slip_out])
+    require(sum(r[0] - sum(r[1:]) for r in rows) == t.priced.net, "COST_PER_LEG")
+    return rows
+
+
+def paired_review(t, other, fine, p, k):
+    same_day = other.get(t.begin)
+    if not same_day:
+        case = fine[t.begin]["events"][p][k]["paths"]["base"]
+        return case if isinstance(case, str) else "account"
+    require(
+        same_day.months == t.months and same_day.side == t.side and same_day.leg.start == t.leg.start, "PAIRED_CLOCK"
+    )
+    return [stamp(same_day.leg.end), EXITS[same_day.leg.reason], same_day.priced.net]
+
+
 def payload(data, report, more, five, check):
     from specialized_eval import yearly
 
     require(set(NAMES_CASE) == set(CASES), "LABELS")
+    fine = revised(data, read(HERE / "subbar-edits.json.gz"))
     days = prior.dates()[0]
     marketrows = []
     totals = []
@@ -303,6 +324,9 @@ def payload(data, report, more, five, check):
                     ledger.append(log_entry(p, k, MODE[scope], t, days))
                 ru[scope] = dict(measures=record, smaller=smaller, grade=summary_label(record))
                 if scope == "budget":
+                    actual = operate(fine, p, k, scope)
+                    require(actual.metric["net"] == smaller["base"]["net"], "FINE_ACCOUNT")
+                    other = {t.begin: t for t in actual.orders}
                     ru["ledger"] = [
                         [
                             t.begin,
@@ -317,6 +341,8 @@ def payload(data, report, more, five, check):
                             EXITS[t.leg.reason],
                             t.priced.pnl,
                             t.leg.gap,
+                            legs(t),
+                            paired_review(t, other, fine, p, k),
                         ]
                         for t in baseline.orders
                     ]

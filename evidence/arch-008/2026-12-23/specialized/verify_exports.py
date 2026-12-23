@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 import csv
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -153,6 +154,28 @@ def verify():
         check(
             int(row["空仓时信号"]) == sum(int(row[k]) for k in ("超预算", "价格偏离", "开盘无量", "成交数")), "FUNNEL"
         )
+    primary = data["primary"]
+    check(
+        [sum(cents(r[k]) > 0 for r in primary) for k in ("毛额元", "净额元", "剔除最佳三笔元")] == [28, 11, 0],
+        "PROFIT_SURVIVAL",
+    )
+    check(sum(min(cents(r["净额元"]), cents(r["加压元"])) > 0 for r in primary) == 7, "STRESS_SURVIVAL")
+    check(
+        [sum(int(r[k]) for r in primary) for k in ("空仓信号", "价格偏离", "预算拦截", "开盘无量", "成交数")]
+        == [10801, 4775, 2198, 2, 3826],
+        "ENTRY_COUNTS",
+    )
+    check(Counter(r["代码"] for r in primary) == {r["标识"]: 7 for r in data["products"]}, "MARKET_SCOPE")
+    days = 0
+    for w in data["week-replay"]:
+        days += int(w["本周交易日"])
+        check(days == int(w["累计交易日"]) and int(w["账户核对数"]) == 288, "WEEKLY_TOTAL")
+    check(days == 1445 and data["week-replay"][-1]["周五"] == "2026-12-18", "HISTORICAL_CUTOFF")
+    for name in ("README.md", "METHOD.md", "findings.md"):
+        for target in re.findall(r"\]\(([^)]+)\)", (HERE / name).read_text()):
+            if target.startswith("https://") or ".runtime/" in target:
+                continue
+            check((HERE / target.split("#")[0]).exists(), "MISSING_LINK_" + target)
     counts = summary(data)
     sign_counts = Counter()
     sign_pnl = Counter()

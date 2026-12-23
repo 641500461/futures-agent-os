@@ -45,6 +45,8 @@ tr.selected button:before{content:"✓ ";font-size:12px}tbody tr:hover{backgroun
 #track{height:216px;position:relative;width:100%}
 #track svg{width:100%;height:100%;display:block;overflow:visible}
 #track text{fill:var(--quiet);font:12px -apple-system,system-ui,sans-serif}
+#ticket{padding:14px 0 20px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+#ticket h3{margin-bottom:8px}
 summary{font-weight:550;font-size:16px;cursor:pointer}
 details[open] summary{margin-bottom:12px}
 .badge{font-size:13px;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:5px;font-weight:500}
@@ -60,7 +62,7 @@ footer{font-size:13px;color:var(--quiet);padding:12px 0 0}
 </head>
 <body>
 <main>
-<header><b>ARCH–008　期货策略研究</b><nav><a href="@@ROOT@@report.html">十品种总览</a><a href="@@ROOT@@summary.csv">全量结果</a><a href="@@ROOT@@trades.csv">逐笔记录</a><a href="@@ROOT@@METHOD.md">研究口径</a></nav></header>
+<header><b>ARCH–008　期货策略研究</b><nav><a href="@@ROOT@@report.html">十品种总览</a><a href="@@ROOT@@findings.md">逐品种结论</a><a href="@@ROOT@@summary.csv">全量结果</a><a href="@@ROOT@@trades.csv">逐笔记录</a><a href="@@ROOT@@METHOD.md">研究口径</a></nav></header>
 <div class="intro"><p>2021.01.04 — 2026.12.21　/　实际交割月　/　研究模拟</p><h1>@@TITLE@@</h1><p id="verdict"></p><div id="summary"></div></div>
 <noscript>交互明细需要本地 JavaScript。可直接打开上方的全量结果与逐笔记录。</noscript>
 <section id="overview">
@@ -98,7 +100,12 @@ footer{font-size:13px;color:var(--quiet);padding:12px 0 0}
 <details open id="walk"><summary>逐年选择与新行情验证</summary><p>每年只使用上一年末之前的结果筛选本品种。没有达标规则时保持空仓。历史数据已用于过往研究，逐年结果仍是回看。</p>
 <div class="scroll" id="selected"></div><p id="reference"></p>
 <p>每周单独验证已固定的 70 条新规则和两条保留规则，2026 年 12 月 24 日起才计入新样本。这里显示的是历史报告。<a href="@@ROOT@@../../../../.runtime/arch008-weekly/weekly.md">本机最新周报</a></p></details>
-<details><summary id="trades-caption">成交明细</summary><p>日期按上海时间显示。合约按第一腿、第二腿排列，第二腿方向相反。金额为元。</p><div id="log" class="scroll"></div></details>
+<details><summary id="trades-caption">成交明细</summary>
+<p>点击入场时间核对每腿费用和逐日净额。时间按上海时区，夜盘按交易日结算。金额为元。</p>
+<div id="ticket" aria-live="polite" hidden>
+<h3 id="ticket-name"></h3><div id="ticket-legs" class="scroll"></div>
+<p id="ticket-check"></p><div id="ticket-days" class="scroll"></div>
+</div><div id="log" class="scroll"></div></details>
 <footer>项目费率快照与每边一跳滑点　·　不含实盘成交　·　收益无法保证
 <nav><a href="@@ROOT@@coverage.csv">行情覆盖</a><a href="@@ROOT@@rolls.csv">合约切换</a><a href="@@ROOT@@annual-choice.csv">逐年入选</a><a href="@@ROOT@@five.csv">5 分钟复核</a></nav></footer>
 </main>
@@ -117,6 +124,29 @@ const group=(title,value)=>"<span>"+title+" <b>"+value+"</b></span>"
 const seriesTable=(id,headers,rows)=>{
  el(id).innerHTML="<table><thead><tr>"+headers.map(h=>'<th scope="col">'+h+"</th>").join("")+"</tr></thead><tbody>"+
  rows.map(([active,fields])=>'<tr class="'+(active?"selected":"")+'">'+fields.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+}
+
+const cell=(kind,id,name,on)=>'<button type="button" data-'+kind+'="'+id+'" aria-pressed="'+on+'">'+name+"</button>"
+const bar=(amount,max)=>{
+ const width=50*Math.abs(amount)/Math.max(max,1)
+ return '<div class="microbar" style="width:100%" aria-hidden="true"><div><i class="'+sign(amount)+'" style="left:'+(amount<0?50-width:50)+'%;width:'+width+'%"></i></div></div>'
+}
+function overview(){
+ const all=Object.values(products).flatMap(p=>Object.values(p.rules))
+ const pos=all.filter(r=>r.net>0&&!r.incomplete)
+ const base=all.filter(r=>r.trades>0), passed=all.filter(r=>r.pass)
+ const after=pos.filter(r=>r.cases.stress[1]>0)
+ el("summary").innerHTML=[["有成交",base.length+" / "+all.length],["基础净盈利",pos.length],["加压后仍盈利",after.length],["通过完整历史门槛",passed.length]]
+ .map(([s,v])=>"<div><b>"+v+'</b><span>'+s+"</span></div>").join("")
+ el("verdict").textContent=(passed.length?"有规则通过历史筛选，仍需核对未见日期。":"尚无规则通过全部稳定性检验。")+"每个品种检验四条方向策略、两条跨期和一条跨品种策略。各行资金独立，盈亏不能相加。"
+ el("overview").hidden=codes.length===1
+ if(codes.length===1)return
+ const top=codes.map(p=>products[p].rules[products[p].display])
+ const max=Math.max(...top.map(r=>r?Math.abs(r.net):0))
+ seriesTable("comparison",["品种","盈利规则","复核对象","成交","扣费净额","盈亏对比","成本加压","剔除最佳三笔","最大回撤"],codes.map((p,i)=>{
+  const item=products[p],r=top[i], positive=Object.values(item.rules).filter(x=>x.net>0&&!x.incomplete).length
+  return [code===p,[cell("market",p,item.name,p===code),positive+" / 7",r?r.title:"无成交",r?r.trades:0,cash(r?.net),bar(r?.net||0,max),cash(r?.cases.stress[1]),cash(r?.ex3),raw(r?.dd)]]
+ }))
 }
 
 function chooseMarket(p){
@@ -140,7 +170,7 @@ function chooseMarket(p){
 }
 function graph(){
  const root=el("track"), item=products[code].rules[key]
- if(!item.trades){root.innerHTML='<p class="muted">主情景无成交，累计盈亏为零。</p>';return}
+ if(!item.trades){root.setAttribute("aria-label","主情景无成交");root.innerHTML='<p class="muted">主情景无成交，累计盈亏为零。</p>';return}
  const w=Math.max(214,Math.floor(root.clientWidth)),h=Math.max(160,Math.floor(root.clientHeight))
  const yaxis=w<450?58:75, upper=12,lower=h-29
  const changes=Array(days.length).fill(0)
@@ -221,8 +251,32 @@ function chooseRule(id){
  const view=(name,tag)=>name+" "+(s.micro[tag].trades||0)+" 笔，净额 "+raw(s.micro[tag].net||0)+" 元"
  el("micro").textContent="按上个交易日 14:45 前已完成的 1 分钟、5 分钟变化方向分组。"+view("两者均与第一腿同向","align")+"。"+view("两者均反向","against")+"。该分组仅供事后归因。"
  el("trades-caption").textContent="主情景成交明细 · "+r.trades+" 笔"
- seriesTable("log",["进场时间","退出时间","合约","第一腿","风险","预算","费用与滑点","净额","退出原因"],r.ledger.map(t=>[false,[days[t[0]]+" "+t[1],t[2],t[4].join(" / "),t[3]>0?"多":"空",raw(t[5]),raw(t[6]),raw(t[7]+t[8]),cash(sum(t[10])),t[9]+(t[11]?" · 穿透":"")]]))
+ seriesTable("log",["进场时间","退出时间","合约","第一腿","风险","预算","费用与滑点","净额","退出原因"],r.ledger.map((t,i)=>[false,['<button type="button" aria-controls="ticket" data-trade="'+i+'">'+days[t[0]]+" "+t[1]+"</button>",t[2],t[4].join(" / "),t[3]>0?"多":"空",raw(t[5]),raw(t[6]),raw(t[7]+t[8]),cash(sum(t[10])),t[9]+(t[11]?" · 穿透":"")]]))
+ ticket(0)
 }
+function ticket(i){
+ const row=products[code].rules[key].ledger[i],box=el("ticket")
+ box.hidden=!row
+ if(!row)return
+ const [begin,at,exit,side,contracts,risk,cap,fee,slip,reason,pnl,gap,legs,paired]=row
+ el("ticket-name").textContent=days[begin]+" "+at+" 入场　→　"+exit+" "+reason+"　·　净额 "+raw(sum(pnl))+" 元"
+ seriesTable("ticket-legs",["合约","方向","毛额","开仓手续费","平仓手续费","开仓滑点","平仓滑点","净额"],legs.map(([gross,a,b,u,v],j)=>
+   [false,[contracts[j],(j?-side:side)>0?"多":"空",cash(gross),raw(a),raw(b),raw(u),raw(v),cash(gross-a-b-u-v)]]))
+ const skip={empty:"首个 5 分钟时段缺少成交",band:"报价越界",unresolved:"无法核价",account:"预算或持仓路径不同"}
+ el("ticket-check").textContent="事前风险 "+raw(risk)+" 元，预算 "+raw(cap)+" 元，合计成本 "+raw(fee+slip)+" 元。"+
+   (Array.isArray(paired)?"同一入场在 5 分钟账本中于 "+paired[0]+" "+paired[1]+"，净额 "+raw(paired[2])+" 元，差额 "+raw(paired[2]-sum(pnl))+" 元。":"5 分钟账本未记录这次入场，"+skip[paired]+"。")
+ let cumulative=0
+ seriesTable("ticket-days",["交易日","当日净变化","持仓以来净变化"],pnl.map((v,n)=>{
+   cumulative+=v
+   return [false,[days[begin+n],cash(v),cash(cumulative)]]
+ }))
+}
+el("log").addEventListener("click",e=>{
+ const target=e.target.closest("[data-trade]")
+ if(!target)return
+ ticket(Number(target.dataset.trade))
+ el("ticket").scrollIntoView({block:"nearest"})
+})
 el("comparison").addEventListener("click",e=>{
  const target=e.target.closest("[data-market]")
  if(!target)return
@@ -240,25 +294,3 @@ chooseMarket(codes[0])
 </script>
 </body>
 </html>
-const cell=(kind,id,name,on)=>'<button type="button" data-'+kind+'="'+id+'" aria-pressed="'+on+'">'+name+"</button>"
-const bar=(amount,max)=>{
- const width=50*Math.abs(amount)/Math.max(max,1)
- return '<div class="microbar" style="width:100%" aria-hidden="true"><div><i class="'+sign(amount)+'" style="left:'+(amount<0?50-width:50)+'%;width:'+width+'%"></i></div></div>'
-}
-function overview(){
- const all=Object.values(products).flatMap(p=>Object.values(p.rules))
- const pos=all.filter(r=>r.net>0&&!r.incomplete)
- const base=all.filter(r=>r.trades>0), passed=all.filter(r=>r.pass)
- const after=pos.filter(r=>r.cases.stress[1]>0)
- el("summary").innerHTML=[["有成交",base.length+" / "+all.length],["基础净盈利",pos.length],["加压后仍盈利",after.length],["通过完整历史门槛",passed.length]]
- .map(([s,v])=>"<div><b>"+v+'</b><span>'+s+"</span></div>").join("")
- el("verdict").textContent=(passed.length?"有规则通过历史筛选，仍需核对未见日期。":"尚无规则通过全部稳定性检验。")+"每个品种检验四条方向策略、两条跨期和一条跨品种策略。各行资金独立，盈亏不能相加。"
- el("overview").hidden=codes.length===1
- if(codes.length===1)return
- const top=codes.map(p=>products[p].rules[products[p].display])
- const max=Math.max(...top.map(r=>r?Math.abs(r.net):0))
- seriesTable("comparison",["品种","盈利规则","复核对象","成交","扣费净额","盈亏对比","成本加压","剔除最佳三笔","最大回撤"],codes.map((p,i)=>{
-  const item=products[p],r=top[i], positive=Object.values(item.rules).filter(x=>x.net>0&&!x.incomplete).length
-  return [code===p,[cell("market",p,item.name,p===code),positive+" / 7",r?r.title:"无成交",r?r.trades:0,cash(r?.net),bar(r?.net||0,max),cash(r?.cases.stress[1]),cash(r?.ex3),raw(r?.dd)]]
- }))
-}

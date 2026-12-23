@@ -11,6 +11,7 @@ const reference=new Map()
 let selected=0, lines=0, fills=0
 for(const file of files){
  const html=fs.readFileSync(path.join(dir,file),"utf-8")
+ assert(html.trimEnd().endsWith("</html>"))
  const ids=Array.from(html.matchAll(/ id="([a-z-]+)"/g),match=>match[1])
  assert.equal(ids.length,new Set(ids).size)
  assert(!/https?:\/\/|@@|<script src/.test(html))
@@ -48,6 +49,29 @@ for(const file of files){
    assert(entries.strategies.innerHTML.includes('data-rule="'+id+'" aria-pressed="true"'))
    assert.equal((entries.log.innerHTML.match(/<tr/g)||[]).length,1+record.trades)
    fills+=record.ledger.length
+   assert.equal(entries.ticket.hidden,!record.trades)
+   assert.equal((entries.log.innerHTML.match(/data-trade=/g)||[]).length,record.trades)
+   record.ledger.forEach((ticket,i)=>{
+      callbacks["log.click"]({target:{closest:()=>({dataset:{trade:String(i)}})}})
+      assert(entries.ticket.scrolled)
+      assert(entries["ticket-name"].textContent.startsWith(data.days[ticket[0]]+" "+ticket[1]))
+      assert(entries["ticket-name"].textContent.includes(ticket[2]))
+      const detail=entries["ticket-legs"].innerHTML
+      const daily=entries["ticket-days"].innerHTML
+      assert.equal((detail.match(/<tr/g)||[]).length,1+ticket[4].length)
+      assert.equal((daily.match(/<tr/g)||[]).length,1+ticket[10].length)
+      ticket[4].forEach(v=>assert(detail.includes(v)))
+      ticket[10].forEach((_,j)=>assert(daily.includes(data.days[ticket[0]+j])))
+      const gross=ticket[12].reduce((s,c)=>s+c[0],0)
+      const fees=ticket[12].reduce((s,c)=>s+c[1]+c[2],0)
+      const slip=ticket[12].reduce((s,c)=>s+c[3]+c[4],0)
+      assert.equal(ticket[7],fees)
+      assert.equal(ticket[8],slip)
+      assert.equal(gross-fees-slip,ticket[10].reduce((s,n)=>s+n,0))
+      const message=entries["ticket-check"].textContent
+      assert(!/NaN|undefined|Infinity/.test(message+detail+daily))
+      assert(Array.isArray(ticket[13])?message.includes(ticket[13][0]):message.includes("未记录"))
+   })
    const all=Object.values(entries).map(n=>n.innerHTML+" "+n.textContent).join("")
    assert(!/NaN|undefined|\[object Object\]/.test(all))
    assert.equal(record.ledger.flatMap(r=>r[10]).reduce((sum,v)=>sum+v,0),record.net)
