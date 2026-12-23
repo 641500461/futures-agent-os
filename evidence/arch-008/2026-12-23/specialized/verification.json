@@ -38,7 +38,8 @@
     "direction_result_and_analogs_design": "4a99928",
     "weekly_analog_choices": "db9cbc9",
     "historical_fridays": "05f0e30",
-    "trade_inspection": "9dde588"
+    "trade_inspection": "9dde588",
+    "validated_release": "3033ecb"
   },
   "scope": {
     "mode": "pure_script",
@@ -149,9 +150,10 @@
     "offline": [
       ".venv/bin/python -B evidence/arch-008/2026-12-23/specialized/verify_specialized.py",
       ".venv/bin/ruff check src scripts tests evidence/arch-008/2026-12-23/specialized",
-      ".venv/bin/ruff format --check evidence/arch-008/2026-12-23/specialized",
+      ".venv/bin/ruff format --check evidence/arch-008/2026-12-23/specialized scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py",
       ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' -q tests/contract tests/unit tests/property",
-      "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py"
+      "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py",
+      "MYPYPATH=src .venv/bin/mypy --cache-dir=/dev/null src scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py"
     ],
     "live_verification_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
     "research_inputs": "Run the offline replay from the committed receipts. Initial provider operations below document provenance only. They require active local entitlement and private local configuration. In a fresh historical collection use a different working directory and new batch manifest since timing metadata is not invariant.",
@@ -162,17 +164,27 @@
       "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/rehearsal.py --collect",
       "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --bridge"
     ],
-    "regression_environment": "Clean git archive. No FAO_DATABASE_URL or FAO_BAR_TEST_DATABASE_URL. Use the two existing project-local test capture paths documented by the preceding study. No order permissions or production database required.",
-    "tests": "Pending final clean replay and source scan.",
+    "regression_environment": "Clean git archive with its own src first on PYTHONPATH and the project virtual environment. No FAO_DATABASE_URL or FAO_BAR_TEST_DATABASE_URL. Existing project-local captures are listed below relative to the operator's project root. No order permissions or production database required.",
+    "tests": {
+      "regression": "3,004 passed in the clean 3033ecb archive across tests/contract, tests/unit and tests/property. The earlier sandbox run had one Unix socket fixture failure. The fixture and full suite passed with local socket access.",
+      "research": "Full offline verification succeeded on 3033ecb from committed records, including 61 research cases. The last follow-up adds one isolated holiday and recovery regression and this verification record. It changes no strategy, report data or runtime logic.",
+      "mypy": "No issues in 275 source files with src on MYPYPATH. Running only the two maintenance paths without the source root initially failed to resolve the local retention module.",
+      "source_check": "The scan of 3033ecb reported only the keyword used as the field name for the input digest review in this file. Renamed the field to digest_review. No additional allowances or configuration changes. Repeat the full check on the final tree with the command above."
+    },
     "local_checks": {
-      "tests": 61,
+      "tests": 62,
       "ruff_check": "src scripts tests and this study",
-      "ruff_format_files": 50,
+      "ruff_format_files": 51,
       "view_cases": "11 pages, 140 displayed rule selections, 408 non-empty curves across three widths, 3,826 distinct base trade details checked once on each of the two report types in a Node DOM harness. No visual browser inspection.",
       "exports": "27 CSV files and 23,887 rows. Decimal reconstruction by entry, year and funded balance. An initial expected count treated both reserve variants as separate rows. Confirmed that 560 distinct clock, rule and scenario combinations carry adjacent original and adjusted columns and now check both.",
       "provider_bridge": "read-only, 2026-12-22 and 2026-12-23, 20 main and 20 later product-days, 488 primary and 488 later quarter-hour candles, zero forward days scored.",
       "demonstrated": "Existing maintenance stage called separately from retention. Weekly state WAITING, no complete forward week, --verify succeeded.",
-      "secret_review": "Recomputed 25 and 29 project file digests for collection.json and subbar-collection.json. Only exact digest detections marked as non-secret. No scan scope changes."
+      "recovery": "test_weekly_recovery.py uses the four real archived batches for 2022-09-23 through 2022-10-14. It exercises the production cycle in temporary directories, with the sample dates changed in the test only. An interrupted run stopped after two complete weeks, recovered the holiday with eight unchanged open base positions and zero charges and finished on the fourth Friday. Four compressed receipts, the status, Markdown and both CSVs matched one uninterrupted run byte-for-byte. An immediate repeat and full verification did not need a source read. Zero forward observations.",
+      "digest_review": "Recomputed 25 and 29 project file digests for collection.json and subbar-collection.json. Only exact digest detections marked as non-secret. No scan scope changes."
+    },
+    "test_inputs": {
+      "FAO_ARCH008_MODEL_VIEW_CAPTURE": ".runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json",
+      "FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS": ".runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json"
     }
   },
   "limitations": [
