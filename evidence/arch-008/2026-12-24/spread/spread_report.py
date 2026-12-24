@@ -15,6 +15,7 @@ from spread_labels import EXIT, TITLE, CASELABEL, FAIL, LEVELS, weakest
 from spread_analysis import locate
 from spread_increments import DEST
 from spread_eval import OUTPUT
+from spread_stability import RESULT
 from spread_exports import OVERVIEW
 from swing_book import stamp
 
@@ -204,7 +205,7 @@ def html(data, title):
     return page.encode()
 
 
-def generate(archive, results, info, contrasts, coverage, check=False):
+def generate(archive, results, info, contrasts, coverage, stability, check=False):
     products = results["products"]
     shared = dict(
         names=NAMES,
@@ -235,6 +236,7 @@ def generate(archive, results, info, contrasts, coverage, check=False):
     pace = src.Pacer()
     for p in PRODUCTS:
         page = readings(p, archive, products[p], info[p], contrasts["rows"][p])
+        page["windows"] = stability[p]
         publish(PAGES / (p + ".html"), html({**shared, **page}, NAMES[p] + " · 分档历史回测"), check)
         table = products[p]["scores"]
         public = dict(
@@ -256,7 +258,13 @@ def generate(archive, results, info, contrasts, coverage, check=False):
 
 def run(check=False):
     generate(
-        assemble(True), read(OUTPUT), read(OVERVIEW), read(DEST), read(HERE / "collection.json")["coverage"], check
+        assemble(True),
+        read(OUTPUT),
+        read(OVERVIEW),
+        read(DEST),
+        read(HERE / "collection.json")["coverage"],
+        read(RESULT)["results"],
+        check,
     )
     print("Verified" if check else "Produced", 1 + len(PRODUCTS), "reports")
 

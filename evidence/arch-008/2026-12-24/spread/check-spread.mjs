@@ -96,7 +96,7 @@ for(const file of pages){
       assert(nodes.activeStats.innerHTML.includes(cash(b.base.net)));
       assert(!/undefined|NaN/.test(nodes.description.textContent+nodes.reason.innerHTML+nodes.activeStats.innerHTML));
       if(!walking)shape(nodes.tierTable,6);
-      shape(nodes.ruleTable,12);shape(nodes.years,walking?4:6);shape(nodes.scenarios,11);
+      shape(nodes.ruleTable,12);shape(nodes.years,walking?4:6);shape(nodes.windows,2);shape(nodes.scenarios,11);
       assert.equal(nodes.picker.hidden,!b.orders.length);
       if(b.blocks.length)shape(nodes.confidenceTable,3);
       testChart(nodes.curve,nodes.day,data.days.length-1-b.offset,nodes.reading,b.base.net);

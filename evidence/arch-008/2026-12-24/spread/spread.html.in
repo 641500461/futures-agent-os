@@ -113,6 +113,9 @@
 <h2>年度拆分</h2>
 <div class="scroller" id="years"></div>
 <p id="yearNote" class="note"></p>
+<h3 class="after">最差的连续 252 个交易日</h3>
+<div class="scroller" id="windows"></div>
+<p class="note">从完成预热后的首日或滚动观察开始日逐日移动，含空仓日。相邻窗口大幅重叠，不能当作独立样本。去最佳季和去最佳年均以全段净额为起点。</p>
 </section>
 <section class="section">
 <h2>成交与成本敏感性</h2>
@@ -241,9 +244,9 @@ window.addEventListener("resize",()=>resize());
 function coverage(){
  const items=p?[D.coverage[p]]:Object.values(D.coverage);
  const tot=k=>int(sum(items.map(c=>c[k])));
- text("coverage","数据来自项目授权的天勤历史 K 线。"+tot("contracts")+" 个实际主力合约，共 "+tot("rolls")+" 次切换。主力 "+tot("main")+" 根、后月 "+tot("secondary")+" 根 5 分钟 K 线。使用前一交易日已知的主力，合成 15 和 60 分钟，结合日线、已完成周线及前日 1 和 5 分钟特征。无逐笔订阅。"+(p?"可判定 "+D.coverage[p].ready+" 日，配对 "+D.coverage[p].paired+" 日，期限结构 "+D.coverage[p].term+" 日。":"生猪从 2021 年 1 月 11 日起有记录。"));
+ text("coverage","数据来自项目授权的天勤历史 K 线。"+tot("contracts")+" 个实际主力合约，共 "+tot("rolls")+" 次切换。主力 "+tot("main")+" 根、后月 "+tot("secondary")+" 根 5 分钟 K 线。使用前一交易日已知的主力，合成 15 和 60 分钟，结合日线、已完成周线及前日 14:45 之前的 1 和 5 分钟特征。无逐笔订阅。"+(p?"可判定 "+D.coverage[p].ready+" 日，配对 "+D.coverage[p].paired+" 日，期限结构 "+D.coverage[p].term+" 日。":"生猪从 2021 年 1 月 11 日起有记录。"));
  const prefix=p?"../":"";
- set("links",[["METHOD.md","研究口径"],["summary.csv","全部结果"],["budgets.csv","预算分档"],["increments.csv","放宽前后"],["trades.csv","逐笔台账"],["legs.csv","双腿拆分"],["pp-history.csv","历史周度对照"]].map(([a,b])=>link(prefix+a,b)).join(""));
+ set("links",[["METHOD.md","研究口径"],["summary.csv","全部结果"],["budgets.csv","预算分档"],["increments.csv","放宽前后"],["trades.csv","逐笔台账"],["legs.csv","双腿拆分"],["windows.csv","滚动窗口"],["changes.csv","新增和挤掉"],["breaches.csv","超限原因"],["pp-history.csv","历史周度对照"]].map(([a,b])=>link(prefix+a,b)).join(""));
 }
 function matrix(){
  const field=$("measure").value,f=$("family").value;
@@ -297,8 +300,10 @@ function home(){
  const walk=all.filter(m=>m.walk.gate.strong).length;
  set("totals",stats([["净盈利",total("positive"),"共 "+n+" 组"],["加压仍正",total("stress"),"两种成本下"],["通过全部",steps("strong"),"固定规则"],["逐年通过",walk,"共 10 个品种"]]));
  text("verdict",(steps("strong")+walk?"通过筛选的结果仍需后续新增数据确认。":"这段历史尚未验证出能稳定盈利的策略。")+"600 组提高预算的对照中，"+D.increments.delta+" 组两种成本下的净额都改善，"+D.increments.corrected+" 组的改善通过 1,200 项校正。");
- const order=["economic","executable","individual","family","strong"];
- set("sieve",order.map(k=>'<div class="meter"><span>'+D.levels[k]+'</span><div class="track"><i style="width:'+100*steps(k)/n+'%"></i></div><b>'+steps(k)+'</b></div>').join(""));
+ const order=["positive","stress","economic","executable","individual","family","strong"];
+ const counts=k=>["positive","stress"].includes(k)?total(k):steps(k);
+ const metric={...D.levels,positive:"基础盈利",stress:"加压仍正"};
+ set("sieve",order.map(k=>'<div class="meter"><span>'+metric[k]+'</span><div class="track"><i style="width:'+100*counts(k)/n+'%"></i></div><b>'+counts(k)+'</b></div>').join(""));
  set("family",opt("all","全部规则")+["P","T","Q"].map(k=>opt(k,D.families[k])).join(""));
  $("measure").onchange=$("family").onchange=matrix;
  $("pick").onchange=compare;$("ppScope").onchange=$("ppCost").onchange=weekly;
@@ -321,7 +326,7 @@ function showOrder(index){
  const [id,before,cap]=list[index],v=D.shots[id],legs=v.legs;
  const a='<h3 class="after">'+fmtLegs(v)+'</h3><p class="note">交易日 '+D.days[v.fromDay]+'　·　'+D.titles[v.key]+'　·　'+v.start+' 至 '+v.end+'　·　'+v.why+(v.gap?" · 穿越保护价":"")+(v.thin?" · 低流动性":"")+'</p>';
  const values=stats([["事前风险 / 预算",cash(v.risk)+" / "+cash(cap),"开仓前权益 "+cash(before)],["本笔净额",ink(v.net),-v.net>cap?"亏损超过当时预算":"未发生亏损超限"],["手续费 / 滑点",cash(v.fee)+" / "+cash(v.slip),"各腿双边合计"],["首腿净额",ink(legs[0]),v.months[0]],["第二腿净额",ink(legs[1]),v.months[1]||"单腿"],["计划预留",cash(v.reserve),"峰值保证金 "+cash(v.margin)]]);
- const log='<p class="note">决定时的方向特征，单位为日均真实波幅倍数。'+["昨日1分钟","昨日5分钟","末15分钟","首小时","20日","周均线差"].map((t,i)=>t+" "+v.facts[i].toFixed(2)).join("　")+'</p>';
+ const log='<p class="note">决定时的方向特征，单位为日均真实波幅倍数。'+["昨日14:45前1分钟","昨日14:45前5分钟","末15分钟","首小时","20日","周均线差"].map((t,i)=>t+" "+v.facts[i].toFixed(2)).join("　")+'</p>';
  set("position",a+'<div class="stats compact">'+values+'</div>'+log+'<h3 class="after">持有期的 5 分钟观察</h3><div class="scroller" id="diary"></div><p class="note">极值按共同有量的 5 分钟收盘相对开仓时的累计毛额计算，退出时使用退出成交值。时间为上海时间的 K 线起点，夜盘可能在交易日之前。日净额按成交日分摊手续费和滑点。</p>');
  let running=0;
  const rows=v.trace.map(([lo,x,hi,y,t],i)=>{running+=v.daily[i];return [D.days[v.fromDay+i],lo,ink(x),hi,ink(y),t,ink(v.daily[i]),ink(running)]});
@@ -380,6 +385,10 @@ function diagnostic(){
  ruleTable(walk?1000:r.tier);
  table("years",["年度","当年规则","笔数","净额元","加压净额","延迟净额"],r.calendar.map(([y,n,a,b,d,k])=>[y,walk?(k?D.titles[D.books[k].key]+" · "+rate(D.books[k].tier):"空仓"):D.titles[r.key],n,ink(a),ink(b),ink(d)]));
  text("yearNote",walk?"每年只依据上一年末之前的资料。若没有满足训练标准的组合则全年不持仓。对照表以 0.10% 表示其他固定规则。":"2021 年含预热，2026 年只到 12 月 21 日。年末退出，次年资金不重置。");
+ table("windows",["成本","盈利窗口","盈利占比","最差区间","区间净额元","去最佳季","去最佳年"],["base","stress"].map(k=>{
+    const w=D.windows[r.id][k];
+    return [D.labels[k],int(w.positive)+" / "+int(w.count),ratio(100*w.positive/w.count),w.start+" 至 "+w.end,ink(w.weakest),ink(w.exq),ink(w.exyear)];
+ }));
  const rows=D.cases.map(k=>{const m=r.cases[k];return selected([D.labels[k],m.trades,ink(m.gross),cash(m.fee),cash(m.slip),ink(m.net),ink(m.ex3),cash(m.dd),m.breach],k==="base")});
  table("scenarios",["情景","笔数","毛额元","手续费","滑点","净额元","去前三笔","最大回撤","超限"],rows);
  const q=r.impact;
