@@ -135,6 +135,7 @@ def validate():
 
 
 def worker(n):
+    require(not OUTPUT.exists(), "CONTROL_ARCHIVED")
     require(read(STAGE / "origin.json") == validate(), "ORIGIN")
     x = segment(n)
     pace = src.Pacer()
@@ -146,10 +147,27 @@ def worker(n):
     publish(part(STAGE, n), out)
 
 
+def reuse_archive():
+    """An archived control needs neither the transient work directory nor data access."""
+    from spread_account import calendar
+    from spread_collect import assemble
+    from spread_controls import source_panel
+
+    data = read(OUTPUT)["data"]
+    require(len(data) == 12, "CONTROL_READS")
+    _, audit = source_panel(calendar(assemble(True), HOG), data, read(HERE / "collection.json")["coverage"])
+    src.log("control archive verified", len(DAYS))
+    return audit
+
+
 def run():
+    if OUTPUT.exists():
+        return reuse_archive()
     STAGE.mkdir(exist_ok=True, parents=True)
     with (STAGE / "control.lock").open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if OUTPUT.exists():
+            return reuse_archive()
         origin = validate()
         publish(STAGE / "origin.json", origin)
         for n in range(12):

@@ -103,3 +103,31 @@ def test_contiguous_bounds_and_price_only_confirmation():
     assert not standalone(a, dict(am_net=-1, q=-1))
     m = policy({str(y): {"pick": "P2-5000" if y == 2024 else None} for y in range(2023, 2027)})
     assert m == {2023: None, 2024: ("P2", 5000), 2025: None, 2026: None}
+
+
+def test_completed_controls_reuse_existing_archive_before_provider_checks(tmp_path, monkeypatch):
+    import spread_control_source as source
+
+    monkeypatch.setattr(source, "STAGE", tmp_path / "absent")
+
+    def never(*args, **kwargs):
+        pytest.fail("A closed archive must not trigger collection or credentials")
+
+    monkeypatch.setattr(source, "validate", never)
+    monkeypatch.setattr(source.market, "history", never)
+    assert source.run()["totals"]["paired"] == 158
+    assert not source.STAGE.exists()
+    with pytest.raises(ValueError, match="CONTROL_ARCHIVED"):
+        source.worker(0)
+
+
+def test_missing_or_invalid_part_in_closed_controls_does_not_trigger_download(tmp_path, monkeypatch):
+    import spread_control_source as source
+
+    monkeypatch.setattr(source, "STAGE", tmp_path / "absent")
+    monkeypatch.setattr(source, "OUTPUT", tmp_path / "incomplete.json.gz")
+    monkeypatch.setattr(source, "validate", lambda: pytest.fail("Unexpected provider path"))
+    source.publish(source.OUTPUT, dict(data=[]))
+    with pytest.raises(ValueError, match="CONTROL_READS"):
+        source.run()
+    assert not source.STAGE.exists()
