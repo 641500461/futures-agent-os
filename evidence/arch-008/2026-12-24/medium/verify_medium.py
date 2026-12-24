@@ -18,6 +18,7 @@ CHECKS = (
     ("medium_exports",),
     ("medium_contrasts",),
     ("medium_overview",),
+    ("medium_overlap",),
     ("medium_report",),
 )
 
