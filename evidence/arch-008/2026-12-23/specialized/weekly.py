@@ -16,6 +16,7 @@ from cashbook import track
 from week_changes import digest, headline, difference
 from weekly_priority import view as priority_view
 from weekly_capacity import report as capacity_view
+import weekly_pp_budget
 from specialized_inputs import signature
 from retry_watch import compare as retry_compare, csv_bytes as retry_csv, SINCE
 
@@ -137,8 +138,12 @@ def report(root, now, state, cursor, series, reports, code=None):
     table, changes = digest(reports)
     retries = retry_compare(series)
     priority, focus_table = priority_view(series, reports, retries)
+    paired, totals, traces = weekly_pp_budget.report(series, [r[0] for r in reports])
+    priority.extend(paired)
     shared, shared_table = capacity_view(series, [r[0] for r in reports])
     priority.extend(shared)
+    replace(root / weekly_pp_budget.TOTALS, totals)
+    replace(root / weekly_pp_budget.TRACES, traces)
     replace(root / "priority-capacity.csv", shared_table)
     replace(root / "priority.csv", focus_table)
     replace(root / "weekly-changes.csv", table)
@@ -188,6 +193,11 @@ def cycle(root, now, reader=fetch, *, limit=4, verify=False):
             digest(reports)
             priority_view(series, reports, retry_compare(series))
             capacity_view(series, [r[0] for r in reports])
+            _, totals, traces = weekly_pp_budget.report(series, [r[0] for r in reports])
+            for filename, expected in ((weekly_pp_budget.TOTALS, totals), (weekly_pp_budget.TRACES, traces)):
+                path = root / filename
+                if reports or path.exists():
+                    require(path.is_file() and path.read_bytes() == expected, "PP_REPLAY")
             return {"state": "VERIFIED", "through": cursor, "days": len(series)}
         if (root / "PAUSE").exists() or (root / "BLOCKED").exists():
             return report(root, now, "BLOCKED" if (root / "BLOCKED").exists() else "PAUSED", cursor, series, reports)
@@ -207,6 +217,7 @@ def cycle(root, now, reader=fetch, *, limit=4, verify=False):
                 for key, variants in receipt["snapshot"].items():
                     for case, account in variants.items():
                         difference(account, last.get(key, {}).get(case, {}), receipt["added"])
+                weekly_pp_budget.report(updated, [r[0] for r in reports] + [friday])
                 replace(target, receipt)
                 cursor, series = friday, updated
                 reports.append((friday, receipt["added"], receipt["snapshot"]))

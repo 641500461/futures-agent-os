@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from market_scope import HERE, read
 import retry_watch
+import weekly_pp_budget
 import weekly
 import weekly_series
 
@@ -18,6 +19,7 @@ def test_interrupted_real_history_matches_one_pass_including_holiday(tmp_path, m
         monkeypatch.setattr(module, "FIRST_SCORE", date(2022, 9, 19))
         monkeypatch.setattr(module, "FIRST_FRIDAY", date(2022, 9, 23))
     monkeypatch.setattr(retry_watch, "SINCE", "2022-09-19")
+    monkeypatch.setattr(weekly_pp_budget, "STUDY_START", "2022-09-19")
     batches = read(HERE / "weekly-test.json.gz")
     ends = sorted(batches)
     now = datetime.fromisoformat("2022-10-15T00:05:00+08:00")
@@ -60,6 +62,8 @@ def test_interrupted_real_history_matches_one_pass_including_holiday(tmp_path, m
         "weekly-retry.csv",
         "priority.csv",
         "priority-capacity.csv",
+        "priority-pp-risk.csv",
+        "priority-pp-signals.csv",
     ]
     files.extend("weeks/" + d + ".json.gz" for d in ends)
     for name in files:

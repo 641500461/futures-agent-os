@@ -19,19 +19,46 @@ PROFILES = (
 FIELDS = "days signals opened closed retries extra held conflicts blocked missed fee slip net realized breach".split()
 
 
-def decide(row, names, retry, busy, state):
+def cap_for(name, cash, expanded):
+    """Only the PP band in the supplementary pair, never the PP leg of fuel."""
+    if expanded and name == PP:
+        return max(0, min(150_000, cash * 15 // 10_000, 1_000_000, cash // 100))
+    return prior.limit(cash)
+
+
+def decide(row, names, retry, busy, state, *, expanded=False, events=None):
     hits = []
     for name in names:
         p, k = name.split("/")
         if v := row["events"].get(p, {}).get(k):
             hits.append((name, v))
     state["signals"] += len(hits)
+    cash = prior.START + state["net"]
+
+    def record(name, item, status, tested=False):
+        if events is not None:
+            events.append(
+                (
+                    row["day"],
+                    name,
+                    "/".join(item["months"]),
+                    item["side"],
+                    item["risk"],
+                    cash if tested else None,
+                    cap_for(name, cash, expanded) if tested else None,
+                    status,
+                )
+            )
+
     if busy:
         state["held"] += len(hits)
+        for name, item in hits:
+            record(name, item, "持仓跳过")
         return None
-    cash = prior.START + state["net"]
     for idx, (name, item) in enumerate(hits):
-        if item["risk"] > prior.limit(cash) or item["reserve"] > cash:
+        cap = cap_for(name, cash, expanded)
+        if item["risk"] > cap or item["reserve"] > cash:
+            record(name, item, "超预算" if item["risk"] > cap else "保证金不足", True)
             state["blocked"] += 1
             continue
         state["conflicts"] += len(hits) - idx - 1
@@ -40,18 +67,26 @@ def decide(row, names, retry, busy, state):
         if again:
             state["retries"] += 1
             path = item["paths"]["delay"]
+        record(
+            name,
+            item,
+            {"band": "价格越界", "empty": "无量"}.get(path)
+            if isinstance(path, str)
+            else ("重试成交" if again else "成交"),
+            True,
+        )
+        for other, ignored in hits[idx + 1 :]:
+            record(other, ignored, "同日冲突")
         if isinstance(path, str):
             require(path in ("band", "empty"), "SHARED_MATCH")
             state["missed"] += 1
             return None
         state["extra"] += int(again)
-        return SimpleNamespace(
-            name=name, months="/".join(item["months"]), cap=prior.limit(cash), leg=SimpleNamespace(**path)
-        )
+        return SimpleNamespace(name=name, months="/".join(item["months"]), cap=cap, leg=SimpleNamespace(**path))
     return None
 
 
-def run(rows, ends, names, retry, case):
+def run(rows, ends, names, retry, case, *, expanded=False, events=None):
     require(ends == sorted(set(ends)) and case in ("base", "stress"), "SHARED_WEEK")
     s = Counter()
     peak = draw = pos = 0
@@ -59,7 +94,7 @@ def run(rows, ends, names, retry, case):
     trade = None
     for friday in ends:
         while pos < len(rows) and rows[pos]["day"] <= friday:
-            proposal = decide(rows[pos], names, retry, trade is not None, s)
+            proposal = decide(rows[pos], names, retry, trade is not None, s, expanded=expanded, events=events)
             if proposal is not None:
                 require(trade is None, "SHARED_OVERLAP")
                 trade = proposal
