@@ -1,0 +1,62 @@
+{
+  "task": "ARCH-008",
+  "decision": "pure_script",
+  "scope": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "first_lh": "2021-01-11",
+  "purpose": "Exploratory rerun on seen history, no promotion or change to the three forward watches. Do not treat chronological tests here as unseen data.",
+  "warmup": 126,
+  "calculation": "For a market decision use 125 daily returns through yesterday's close. The first 126 exchange days of each product are warmup. Use same-delivery close/previous close of the day's actual main for each return, never compare a new month level against an old one. Use the known previous-trading-day main. Reuse prior completed numerical K-line factors. The first day of a roll and the final exchange day of each calendar year cannot enter. Before Monday's night-session open, all inputs are through the prior exchange close. Week means first available exchange date in a new ISO year-week. No rescheduling after a missed signal.",
+  "timing": "Core tests decide at most weekly with a 32 exchange-day cap for medium positions and 8 for reversion. Compare identical daily refresh and same weekly signals with 8-day exits. Include all cash days, the start of LH only on its own calendar. Stop at the first of protection, time, old delivery open on a changed mapping or the final 14:45 before the annual cut. No phantom roll gain, no same-day re-entry, no monthly or weekly resets.",
+  "entry": "Match the first nonempty 5m opening inside the initial 15m of the exchange day, including the preceding night. Delay case inside the second 15m. Skip if the opening deviates from the previous close by over 0.75 ATR14 rounded down to ticks (minimum one). Both cases pay own costs. Stop on an adverse opening gap at that opening, otherwise at touch. Clock exits use the first liquid open. Trail at the next trading day only from the high-water closing reference. No fixed profit target. Compare with 15m reconstruction.",
+  "stops": {
+    "hour": "Initial distance max(4 ticks, range of previous 14:00–15:00 plus 1 tick). Trail max(initial distance, 2.2 ATR14 rounded up). No scaling to fit remaining capital.",
+    "wide": "Initial distance max(4 ticks, 1.8 ATR14 rounded up), same trail. Wide stop baseline. Unconstrained one-lot results are a diagnostic only."
+  },
+  "accounts": "Separate 1,000,000 CNY starting accounts, always one lot. Limit=min(1,000 CNY,0.1% of current equity), reserve stressed commissions, four ticks and stop distance. Check margin against maximum permitted opening. No sizing up. Separate comparator ignoring stop budget only, always check margin. Never add independent returns.",
+  "pricing": "Use 2026-12-22 project terms and the trading-date tick. One unfavorable tick each way in base. Use higher closing fee when closing today. Cost stress two ticks each side and 2x fees (4x for iron). Fees per execution rounded up to fen at slipped prices. Deduct on each execution date. Daily close marks. Gap and actual overruns reported.",
+  "rules": [
+    "trend",
+    "persist",
+    "cross",
+    "residual",
+    "fade",
+    "specific",
+    "avoid",
+    "switch",
+    "follow",
+    "blend"
+  ],
+  "direction": "Two medium trends using 20/60/120 normalized returns and older non-overlapping persistence. Absolute sign vs risk-scaled cross-market extremes and a named-peer residual. A failed-move reversal. One different hypothesis per product. High-volatility veto, defensive and pro-trend regimes and relative agreement. Fixed numeric votes are defined in medium_rules.py before observing any strategy account. No parameter grids.",
+  "scenarios": [
+    "base",
+    "double",
+    "stress",
+    "delay",
+    "combined",
+    "shorter",
+    "longer",
+    "reverse",
+    "thin",
+    "quarter"
+  ],
+  "scenarios_note": "First nine costed as in prior swing study, shorter and longer mean 75% and 125% maximum holding. Thin removes winning net from trades with a flat or sub-five-lot 5m execution bar. Quarter uses 15m bar executions rebuilt in the same windows. No switching of tuned parameters by outcome.",
+  "tests": "100 primary weekly hour-stop books and 100 weekly wide-stop books under the historical risk budget, plus 10 common one-position portfolios per stop. Apply prior fixed swing screening plus positive stress net excluding top three winners, no over-budget entries or realized losses beyond cap in non-reverse cases and positive quarter. Also report 2021-25 stress and 2026 concentration. Resample positive marked series in 10, 20 and 40-day circular blocks synchronously, include idle days. 100,000 draws, report single, 220 and broader 1000 comparison lower bounds, require positive all widths. Retain all failures. Other timing, unrestricted, benchmark and adaptive controls have no promotion eligibility.",
+  "shared": "Per rule, choose one eligible signal across the ten by descending absolute 60-day standardized momentum then product key. Check risk and margin before matching. An unmatched attempt consumes the day. Existing position blocks all new entries through exit date. Only the held product contributes cash.",
+  "walk": "For 2023, 2024, 2025 and 2026 select at most one budget-constrained weekly rule and one stop per product, using only prior complete years beginning 2021. Require 10 trades and at least one each past year, two positive years, no breach in base, stress or delayed, positive net in stress and delay, positive net after best 3 removed. Rank by minimum of net after dropping top 3, stressed net and delayed net. Ties use rule key then stop key. No eligible rule means cash. Do not change selections after the cutoff.",
+  "freeze": "Source and execution spec before new matching. No use of any 2026-12-22 or later observation. Prior work already used all historical dates. Cash flows are research diagnostics only."
+}

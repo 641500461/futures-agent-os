@@ -1,0 +1,36 @@
+{
+  "task": "ARCH-008",
+  "recorded": "2026-12-24T07:50:20Z",
+  "request": "Continue the existing ten-product historical research with low-turnover medium trends, cross-market relative strength and volatility-conditioned rules. Previously seen archive only.",
+  "sdk": "3.10.2",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "use": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "durations": [
+    300,
+    86400
+  ],
+  "existing": "The closed archive mapping, calendar, terms, 1/5m checkpoints and 15m/60m, D/W signals in ../../2026-12-23/swing/. Do not read new weekly data or use it in a fit.",
+  "provider": "Existing TqSdk local grant only. Check the account rights, use the project's CLOSED_ARCHIVE history reader and stop if unavailable or denied. No tick subscription or change to recurring work.",
+  "local_only": true,
+  "raw_persistence": false,
+  "redistribution": false,
+  "order_authority": false,
+  "simulation_promotion": false,
+  "scope": "One read-only history connection at a time. Prior labels for the opening day, actual main and prior delivery for exits. Store derived standardized movements, checks and hypothetical one-lot cash receipts, no raw prices or native bars."
+}
