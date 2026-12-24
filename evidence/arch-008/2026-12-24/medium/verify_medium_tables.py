@@ -199,6 +199,50 @@ def watch():
     need(len(outcomes) == 24, "WATCH_CASES")
 
 
+def diagnostic_totals(ledgers):
+    keys = {
+        "已成交": "trades",
+        "持仓中": "held",
+        "预算不足": "budget",
+        "保证金不足": "capital",
+        "开盘越界": "band",
+        "无量": "empty",
+    }
+    total = set()
+    for row in table("same-open"):
+        ident, status = row["编号"], keys[row["原始状态"]]
+        key = (ident, status)
+        need(key not in total and not ident.startswith("all/") and not ident.endswith("/annual"), "SINGLE_KEY")
+        total.add(key)
+        m = ledgers[ident]["metrics"]["base"]
+        n = int(row["同开盘可比数"])
+        need(n + int(row["其中越界"]) + int(row["其中无量"]) == int(row["次数"]) == m["stages"].get(status, 0), "COUNT")
+        if n:
+            gross, paid, net = (Decimal(row[k + "均值元"]) for k in ("毛额", "成本", "净额"))
+            need(abs(gross - paid - net) <= Decimal("0.00015"), "MEAN_WEDGE")
+            if status == "trades":
+                need(abs(net * 100 * n - m["net"]) <= Decimal("0.005") * n and n == m["trades"], "MEAN_PNL")
+            need(int(row["优于反向笔数"]) + int(row["反向持平笔数"]) <= n, "PAIRED_N")
+        else:
+            need(row["净额均值元"] == row["反向均值元"] == "", "UNMATCHED")
+    rows = list(table("switches"))
+    need(len(total) == 1200 and len(rows) == 308, "CONTROLS")
+    for row in rows:
+        n = int(row["相同笔数"])
+        need(
+            n + int(row["去除笔数"]) == int(row["原笔数"]) and n + int(row["新增笔数"]) == int(row["新笔数"]),
+            "SWITCH_N",
+        )
+        old, new, delta = (value(row[k + "元"]) for k in ("原净额", "新净额", "净变化"))
+        common = value(row["相同净额元"])
+        need(old == common + value(row["去除净额元"]) and new == common + value(row["新增净额元"]), "SWITCH_CASH")
+        need(
+            new - old == delta == value(row["新毛额元"]) - value(row["原毛额元"]) + value(row["节省成本元"]),
+            "SWITCH_DELTA",
+        )
+    return len(total) + len(rows)
+
+
 def checks():
     sizes = load("exports.json")
     for k, v in sizes.items():
@@ -274,9 +318,15 @@ def checks():
     )
     episodes = examine_pairs()
     watch()
+    extra_rows = diagnostic_totals(ledgers)
     print(
         "CSV verified",
-        dict(books=len(ledgers), trades=sum(map(len, trades.values())), pairs=episodes, rows=sum(sizes.values())),
+        dict(
+            books=len(ledgers),
+            trades=sum(map(len, trades.values())),
+            pairs=episodes,
+            rows=sum(sizes.values()) + extra_rows,
+        ),
     )
 
 
