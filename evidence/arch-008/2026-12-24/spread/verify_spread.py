@@ -23,6 +23,7 @@ CHECKS = (
     ("spread_controls",),
     ("spread_medium",),
     ("spread_confirmation",),
+    ("spread_switches",),
     ("spread_exports",),
     ("spread_report",),
 )

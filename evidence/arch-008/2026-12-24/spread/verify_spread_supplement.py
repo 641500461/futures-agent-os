@@ -111,5 +111,56 @@ def verify_confirmations():
     return len(accepted), trades
 
 
+def verify_switches():
+    from spread_labels import CASELABEL
+
+    cases = {v: k for k, v in CASELABEL.items()}
+    choices = {(r["代码"], r["验证年"]): r["采用编号"] for r in rows("walk")}
+    extra = {(r["代码"], r["检验年"]): r["使用规则"] for r in rows("confirmation-walk")}
+    a = read(HERE / "evaluation.json.gz")["products"]
+    b = read(HERE / "confirmation-results.json.gz")["accounts"]
+    items = list(rows("selection-effects"))
+    by = {(r["代码"], cases[r["成本情景"]], r["区间"]): r for r in items}
+    require(len(items) == len(by) == 550, "EFFECT_COUNT")
+    variants = ("原选原信号", "原选新信号", "新选原信号", "新选新信号")
+    for p in PRODUCTS:
+        for key in cases.values():
+            old, new = a[p]["scores"]["walk"]["metrics"][key], b[p + "/walk"]["values"][key]
+            totals = Counter()
+            for year in [*map(str, YEARS[2:]), "合计"]:
+                r = by[p, key, year]
+                x, y, z, t = [money(r, v + "元") for v in variants]
+                change = money(r, "总差额元")
+                require(
+                    t - x == change == money(r, "先改选择元", "再改信号元") == money(r, "先改信号元", "再改选择元"),
+                    "ORDERS",
+                )
+                require(
+                    x + t - z - y == money(r, "交互元")
+                    and y - x == money(r, "先改信号元")
+                    and z - x == money(r, "先改选择元"),
+                    "INTERACTION",
+                )
+                if year == "合计":
+                    require(t == new["net"] and x == old["net"], "WHOLE_PATH")
+                    require(
+                        all(int(r[k]) == v if k.endswith("笔数") else money(r, k) == v for k, v in totals.items()),
+                        "SUMS",
+                    )
+                else:
+                    require(
+                        r["原年度选择"] == choices[p, year]
+                        and r["新年度选择"] == extra[p, year].replace("现金", "空仓"),
+                        "FROZEN_CHOICES",
+                    )
+                    require(x == old["annual"][year] and t == new["annual"][year], "YEAR_PATH")
+                    for k in r:
+                        if k.endswith("笔数"):
+                            totals[k] += int(r[k])
+                        elif k.endswith("元"):
+                            totals[k] += money(r, k)
+    return len(items)
+
+
 if __name__ == "__main__":
-    print("Additional CSV checks", verify_pp(), verify_confirmations())
+    print("Additional CSV checks", verify_pp(), verify_confirmations(), verify_switches())
