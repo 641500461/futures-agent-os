@@ -1,0 +1,242 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-25",
+  "local_zone": "Asia/Shanghai",
+  "base_commit": "c9833c4",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "model_changed": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "products": 10,
+    "approved_user_scope": "strategy.txt",
+    "no_other_project": true,
+    "source": "Project TqSdk 3.10.2 historical concrete delivery K lines and prior project-derived checkpoints",
+    "trading_account_access": false,
+    "orders": false,
+    "simulation_admission_changes": false,
+    "model_reviews": false,
+    "raw_bars_persisted": false,
+    "promotion_eligible": false,
+    "weekly_rules_added": 0,
+    "weekly_pp_budget_comparison_added": true,
+    "weekly_job_created": false,
+    "remote_push": false
+  },
+  "milestones": {
+    "pre_first_session_pp": "632b423",
+    "weekly_paired_pp": "d6711bf",
+    "rules": "7126d7a",
+    "analysis_protocol": "aab09ef",
+    "daily_changes": "0c74f8a",
+    "walk_forward": [
+      "dc266e9",
+      "e67f933",
+      "548c3d7"
+    ],
+    "archived_inputs": "18ed3e2",
+    "primary_and_control_plan": "819727e",
+    "medium_and_leg_controls": "e58187c",
+    "report_integration": "c36123f",
+    "weekly_historical_diagnostics": "84027af",
+    "additional_plan": "8abe372",
+    "supplement": "e1722d9",
+    "paired_reports": "06a478a",
+    "selection_effects": "be8ec75",
+    "economic_event_audit": "7b58b76",
+    "source_reuse_and_findings": "fadc758"
+  },
+  "observation": {
+    "start": "2021-01-04",
+    "hog_start": "2021-01-11",
+    "end": "2026-12-21",
+    "warmup_sessions": 62,
+    "first_decision": "2021-04-08",
+    "first_hog_decision": "2021-04-15",
+    "last_decision": "2026-12-18",
+    "calendar_sessions": 1446,
+    "product_days": 14455,
+    "concrete_primary_contracts": 285,
+    "roll_events": 275,
+    "source_windows": 24,
+    "main_five_minute": 1046967,
+    "secondary_five_minute": 1046163,
+    "main_empty": 4,
+    "secondary_empty": 25148,
+    "missing_fuel_secondary_days": 12,
+    "additional_control_windows": 12,
+    "primary_serial_peak_mib": 2386,
+    "primary_collection_elapsed_sec": 3393.929382,
+    "frames": [
+      "previous session 1m before 14:45",
+      "5m",
+      "15m",
+      "60m",
+      "daily",
+      "completed weeks"
+    ],
+    "ticks": false,
+    "case_assumptions": "METHOD.md",
+    "contract_inputs": "../../2026-12-22/bar-review/costs.json",
+    "roll_detail": "rolls.csv",
+    "coverage": "coverage.csv"
+  },
+  "results": {
+    "rules_per_family": 4,
+    "tiers_cny": [
+      1000,
+      1500,
+      2000,
+      3000,
+      5000,
+      10000
+    ],
+    "starting_yuan": 1000000,
+    "raw_signals": 14607,
+    "paired_interproduct": 4977,
+    "term_structure": 7984,
+    "contraction": 1646,
+    "marked_and_unfilled_variants": 87642,
+    "fixed": 720,
+    "rolling": 10,
+    "fixed_funded": 629,
+    "fixed_gross_profit": 313,
+    "fixed_net_profit": 217,
+    "fixed_both_costs_profit": 166,
+    "fixed_both_ex_top3_profit": 20,
+    "primary_replays": 8030,
+    "primary_base_trades": 39470,
+    "primary_distinct_base_fills": 7444,
+    "primary_positive_individual_after_operational_filter": [
+      "DCE.lh/walk"
+    ],
+    "primary_corrected": 0,
+    "budget_changes": 600,
+    "both_improved": 144,
+    "adjusted_improved": 0,
+    "medium_existing_book_count": 1200,
+    "medium_corrected": 0,
+    "additional_signals": 8774,
+    "additional_replays": 8030,
+    "additional_base_trades": 24598,
+    "additional_distinct_base_fills": 4469,
+    "additional_positive_individual_after_operational_filter": [
+      "DCE.pp/walk"
+    ],
+    "additional_corrected": 0,
+    "additional_improved_both": 275,
+    "additional_profitable_and_improved_both": 94,
+    "additional_corrected_improvement": 0,
+    "crossed_attribution_replays": 440,
+    "registered_candidates": 0
+  },
+  "weekly_before_due": {
+    "recorded_local": "2026-12-25 02:05:04",
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py",
+    "trigger": "Existing enabled opt-in check after successful operator quote maintenance. Loaded when checked, 86400 seconds. No change to scheduler or retention.",
+    "first_friday": "2026-12-25",
+    "eligible_after": "2026-12-26T00:00:00+08:00",
+    "instance": "arch008-specialized-c275905-v1",
+    "state": "WAITING",
+    "scored_days": 0,
+    "baseline_start": "2026-12-24",
+    "matched_from_flat": "2026-12-25",
+    "prior_rules": [
+      "DCE.pp/band",
+      "DCE.c/retake",
+      "SHFE.fu/fu_pp with existing retry"
+    ],
+    "changed_only": "DCE.pp/band, original plus supplementary 0.15% (1500 CNY cap), independent standalone and shared paths in each of base and stress costs. No change to either leg of the fuel strategy.",
+    "results_local": [
+      ".runtime/arch008-weekly/weekly.md",
+      ".runtime/arch008-weekly/priority-pp-risk.csv",
+      ".runtime/arch008-weekly/priority-pp-signals.csv"
+    ],
+    "verification": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "output": "weekly VERIFIED None 0",
+    "previous_lineage_verified": true,
+    "prior_to_cutoff_eligible_weeks": [],
+    "at_cutoff_eligible_weeks": [
+      "2026-12-25"
+    ],
+    "after_cursor_at_cutoff": []
+  },
+  "limitations": [
+    "Historical dates already seen. Annual selection uses previous years only. Additional controls and higher-timeframe filters are historical diagnostics.",
+    "Contract costs use project snapshots and dated tick changes. Synchronized bars do not establish queue position, limit liquidity, or simultaneous fills.",
+    "Daily marked drawdown is not intraday loss. The budget is a pre-entry estimate. Distinct fills still share market moves.",
+    "The archived receipts verify execution and derived cash. Source bars were not saved. The earliest new PP pair only contains one eligible session.",
+    "Natural simulation, independent review and other ARCH-008 acceptance requirements remain outstanding."
+  ],
+  "reproduction": {
+    "versions": {
+      "Python": "3.14.3",
+      "NumPy": "2.5.3",
+      "TqSdk": "3.10.2",
+      "pytest": "8.4.2",
+      "Node": "22.22.1",
+      "ruff": "0.16.3",
+      "mypy": "1.20.2"
+    },
+    "offline_from_project_root": ".venv/bin/python -B evidence/arch-008/2026-12-24/spread/verify_spread.py",
+    "clean_archive": "7b58b76",
+    "regression": {
+      "command": "python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      "test_environment": "PYTHONPATH=src. Set FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS to existing local model-view fixtures. No production database URL. Unix socket tests run locally.",
+      "passed": 3004,
+      "seconds": 65.33
+    },
+    "scans": "scripts/verify_secret_scan.py passed on 7b58b76. The 37 reviewed baseline additions are file inputs. Additional materials are separately scanned with detect-secrets.",
+    "reuse_check": {
+      "clean_archive": "fadc758",
+      "outside_stage": true,
+      "only_changes": "Source entry reuse guard, two tests, and study documentation. Immutable historical paths, calculations, report bytes and project services unchanged.",
+      "commands": [
+        "spread_control_source.py --collect (already archived, offline)",
+        "spread_controls.py --check",
+        "verify_spread_supplement.py",
+        "python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x <spread> <medium> <session-study> <specialized> tests/contract/test_weekly_maintenance.py"
+      ],
+      "result": "control archive verified 1446, 158 pair decisions, 2070 path checks, 100000 orientation draws, 231 tests passed"
+    },
+    "quality": "fadc758 clean archive. Ruff check src, scripts, tests, and four associated research directories. Ruff format --check 176 research files. mypy 273 source files passed.",
+    "tables": {
+      "csv_files": 34,
+      "body_rows": 130692,
+      "reconciled_primary_cash_days": 2101460,
+      "reconciled_base_and_stress_receipts": 78922,
+      "paired_filter_rechecks": 24598,
+      "selection_effect_rows": 550,
+      "overlap_summaries": 660,
+      "budget_comparisons": 440,
+      "extra_fill_differences": 1667,
+      "original_pp_fridays": 311,
+      "original_pp_week_ends": 2488,
+      "including_last_incomplete_period": 2496
+    },
+    "interactive": {
+      "pages": 11,
+      "profiles": 1460,
+      "base_trades_checked": 64068,
+      "weekly_views": 4,
+      "budget_matrices": 24,
+      "charts": 1464,
+      "additional_comparisons": 26,
+      "preview": "In-app browser at 1280 and 320 CSS pixels, product links, tier switch, matched PP walk, switch back, last/prior positions, daily table and marks. No console errors or page-level overflow."
+    },
+    "full_check": "7b58b76 archive OFFLINE VERIFICATION OK. 229 research and maintenance tests at this commit. fadc758 adds two tested source reuse cases with no changes to results."
+  }
+}
