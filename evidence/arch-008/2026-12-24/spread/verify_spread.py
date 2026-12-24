@@ -22,6 +22,7 @@ CHECKS = (
     ("spread_allocation",),
     ("spread_controls",),
     ("spread_medium",),
+    ("spread_confirmation",),
     ("spread_exports",),
     ("spread_report",),
 )
@@ -51,6 +52,7 @@ def verify():
     for source, *args in CHECKS:
         run(sys.executable, "-B", str(HERE / (source + ".py")), *args, "--check")
     run(sys.executable, "-B", str(HERE / "verify_spread_tables.py"))
+    run(sys.executable, "-B", str(HERE / "verify_spread_supplement.py"))
     run("node", str(HERE / "check-spread.mjs"))
     run(
         sys.executable,
