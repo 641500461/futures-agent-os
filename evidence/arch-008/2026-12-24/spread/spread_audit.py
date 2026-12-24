@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import csv
 from functools import lru_cache
-from spread_source import DAYS, PRODUCTS, HERE, INDEX, prior, market, require, read, publish, src
+from spread_source import DAYS, PRODUCTS, HERE, SPECIAL, MEDIUM, INDEX, prior, market, require, read, publish, src
 from spread_signals import DESIGN, PEERS, squeeze, KEYS
-from spread_collect import assemble
+from spread_collect import assemble, DEST, windows, part
 from swing_tape import labels
 
 LAST = {i for i, d in enumerate(DAYS) if i + 1 == len(DAYS) or DAYS[i + 1][:4] != d[:4]}
@@ -138,8 +139,42 @@ def audit(archive, facts, pace=None):
     return summary
 
 
+def census():
+    """Compare against the earlier 5m and native 15m collections without source access."""
+    five = read(SPECIAL / "subbar-collection.json")["batches"]
+    fifteen = read(SPECIAL / "collection.json")["windows"]
+    with (MEDIUM / "rolls.csv").open(encoding="utf-8-sig") as stream:
+        rolls = list(csv.DictReader(stream))
+    labels_by_date = prior.dates()[1]
+    fresh = {p: Counter() for p in PRODUCTS}
+    require(len(five) == len(windows()), "BATCH_REFERENCE")
+    for n, (lo, hi, _, _) in enumerate(windows()):
+        earlier = five[n]
+        source = read(part(DEST, n))
+        require((earlier["first"], earlier["last"]) == (DAYS[lo], DAYS[hi - 1]), "REFERENCE_DATES")
+        for p in PRODUCTS:
+            facts = source["coverage"][p]
+            fresh[p].update(facts)
+            for leg in ("main", "later"):
+                require(facts[leg + "_5m"] == earlier["counts"][p][leg + "5"], "REFERENCE_FIVE")
+    for p in PRODUCTS:
+        hist = sum((Counter(r["coverage"][p]) for r in fifteen), Counter())
+        for leg in ("main", "later"):
+            for k in ("_bars", "_days", "_empty"):
+                require(hist[leg + k] == fresh[p][leg + k], "REFERENCE_FIFTEEN")
+        series = list(labels_by_date[p].items())
+        dates = [(b, old[0], new[0]) for (_, old), (b, new) in zip(series, series[1:]) if old[0] != new[0]]
+        require(
+            dates == [(r["交易日"], r["原交割月"], r["新交割月"]) for r in rolls if r["代码"] == p], "REFERENCE_ROLLS"
+        )
+    return dict(
+        batch_leg_counts=len(five) * len(PRODUCTS) * 2, native_day_bar_empty=6 * len(PRODUCTS), roll_dates=len(rolls)
+    )
+
+
 def run(check=False):
     data = assemble(True)
+    publish(HERE / "cross-check.json", census(), check)
     facts = read(HERE / "collection.json")["coverage"]
     stats = audit(data, facts, src.Pacer())
     publish(HERE / "projection-check.json", stats, check)
