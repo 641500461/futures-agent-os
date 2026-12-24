@@ -1,0 +1,9 @@
+{
+  "task": "ARCH-008",
+  "question": "On the exact 5640 single-product weekly triggers underlying the operator's earlier budget question, what happens to opportunity, costs, excess losses and yearly reliability when only the budget changes?",
+  "context": "The 0.10% medium results and new P/T/Q study were already seen. A post-study sensitivity check on historical data, separate from the main 730. No new signal, approval, forward path, broker, live or simulated order or grant.",
+  "sample": "Reuse offline medium from c9833c4 with product-specific 126-day warmups, 2021-01-04 (lh 2021-01-11) through 2026-12-21. Do not import the multi-product priority book. 10 markets x 10 fixed weekly rules x hour and wide stop x six existing risk tiers. No alternative time selection.",
+  "tiers_cny": [1000, 1500, 2000, 3000, 5000, 10000],
+  "design": "One independent account per cell, CNY 1m, smaller of CNY and current equity fraction, just like spread_source.budget. Chronological decisions using fixed paths from medium, busy through close date. Original costs and full set of 10 cases independently replayed, including each leg's adverse charges. At the 1000 cap reproduce existing results exactly. For matched changes compare openings and trades against 0.10%, including lost openings. Aggregate trade counts may include duplicates. Do not sum strategy returns.",
+  "checks": "Use original medium.gate economic requirements without relaxation. For economic survivors only, evaluate the fixed date paths (including zero days) using spread_statistics.synchronized with common 10/20/40-day blocks, 200000 draws and unchanged spread seed. Count all 1200 cells in correction, and test 2000 as a wider sensitivity. No option qualified on diagnostic data is eligible for promotion. Report raw, budget, held, price miss, fills, base/stressed net mode counts, exclusions after top three, realized budget breaches, directional transitions per market, no automatic changes."
+}
