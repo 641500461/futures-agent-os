@@ -87,9 +87,15 @@ for(const file of pages){
         comparisons++;
       }
     }
-    for(const mode of ["ref","high","walk"]){
+    for(const mode of ["ref","high","walk","confirmed"]){
       nodes.pick.value=mode;nodes.pick.onchange();
       shape(nodes.comparison,10);links(nodes.comparison.innerHTML,file,ids);
+      if(mode==="confirmed"){
+        assert.equal(nodes.comparison.innerHTML.match(/book=walk&amp;confirm=1/g).length,10);
+        for(const row of Object.values(data.markets)){
+          assert(nodes.comparison.innerHTML.includes(cash(row.confirmed.base.net)));
+        }
+      }
     }
     for(const scope of ["仅聚丙烯","三条共用"])for(const cost of ["基础","加压"]){
       nodes.ppScope.value=scope;nodes.ppCost.value=cost;nodes.ppCost.onchange();
@@ -103,47 +109,71 @@ for(const file of pages){
     assert.equal(official.promotion_eligible,false);
     assert.equal(Object.keys(data.books).length,73);
     assert.equal(nodes.rule.value,data.books[data.selection.ref].key);
-    for(const [id,b] of Object.entries(data.books)){
-      const walking=id==="walk";
-      nodes.rule.value=b.key;nodes.tier.value=String(b.tier);nodes.rule.onchange();
-      assert.equal(window.url,"?book="+id);
-      assert.equal(nodes.tiers.hidden,walking);
-      assert.deepEqual(official.results[id].base,b.base);
-      assert.equal(sum(b.curve.map(v=>v[1])),b.base.net);
-      assert.equal(sum(b.pressure.map(v=>v[1])),b.stress.net);
-      assert.equal(sum(b.calendar.map(v=>v[2])),b.base.net);
-      assert.equal(sum(b.orders.map(v=>data.shots[v[0]].net)),b.base.net);
-      assert.equal(b.orders.length,b.base.trades);
-      assert(nodes.activeStats.innerHTML.includes(cash(b.base.net)));
-      assert(!/undefined|NaN/.test(nodes.description.textContent+nodes.reason.innerHTML+nodes.activeStats.innerHTML));
-      if(!walking)shape(nodes.tierTable,6);
-      shape(nodes.ruleTable,12);shape(nodes.years,walking?4:6);shape(nodes.windows,2);shape(nodes.scenarios,11);
-      assert.equal(nodes.picker.hidden,!b.orders.length);
-      if(b.blocks.length)shape(nodes.confidenceTable,3);
-      testChart(nodes.curve,nodes.day,data.days.length-1-b.offset,nodes.reading,b.base.net);
-      let prior=data.capital;
-      for(const [index,[key,before,cap]] of b.orders.entries()){
-        const rec=data.shots[key];
-        assert.equal(before,prior);prior+=rec.net;
-        assert(rec.risk<=cap&&rec.reserve<=before);
-        assert.equal(sum(rec.legs),rec.net);assert.equal(sum(rec.daily),rec.net);
-        assert.equal(rec.trace.length,rec.toDay-rec.fromDay+1);
-        nodes.tradeChooser.value=String(index);nodes.tradeChooser.onchange();
-        shape(nodes.diary,rec.trace.length);
-        assert(nodes.position.innerHTML.includes(rec.start)&&nodes.position.innerHTML.includes(rec.end));
-        assert(nodes.position.innerHTML.includes(cash(rec.net)));
-        assert(nodes.diary.innerHTML.includes(cash(rec.net)));
-        assert(!/undefined|NaN/.test(nodes.diary.innerHTML+nodes.position.innerHTML));
-        assert.equal(nodes.previous.disabled,index===0);
-        assert.equal(nodes.next.disabled,index===b.orders.length-1);
-        positions++;
+    for(const which of ["original","confirmed"]){
+      const suffix=which==="confirmed"?"&confirm=1":"";
+      const view=suffix?data.confirmation:data;
+      const output=suffix?official.confirmation:official;
+      assert.equal(output.promotion_eligible,false);
+      assert.equal(Object.keys(view.books).length,73);
+      nodes.edition.value=which;nodes.edition.onchange();
+      for(const [id,b] of Object.entries(view.books)){
+        const walking=id==="walk";
+        nodes.rule.value=b.key;nodes.tier.value=String(b.tier);nodes.rule.onchange();
+        assert.equal(window.url,"?book="+id+suffix);
+        assert.equal(nodes.tiers.hidden,walking);
+        assert.deepEqual(output.results[id].base,b.base);
+        assert.deepEqual(output.results[id].stress,b.stress);
+        assert.equal(nodes.difference.hidden,!suffix);
+        if(suffix){
+          for(const key of ["base","stress"]){
+            const v=b.change[key];
+            assert.equal(v.delta,b[key].net-data.books[id][key].net);
+            assert.equal(v.delta,v.added_net-v.displaced_net);
+            assert.equal(v.kept+v.added,b[key].trades);
+            assert.equal(v.kept+v.displaced,data.books[id][key].trades);
+            assert(nodes.difference.innerHTML.includes(cash(v.delta)));
+          }
+          assert(!/undefined|NaN/.test(nodes.difference.innerHTML));
+          assert(nodes.legend.innerHTML.includes("原规则"));
+        }
+        if(b.blocks.length)assert(nodes.reason.innerHTML.includes(suffix?"1,460":"730"));
+        assert.equal(sum(b.curve.map(v=>v[1])),b.base.net);
+        assert.equal(sum(b.pressure.map(v=>v[1])),b.stress.net);
+        assert.equal(sum(b.calendar.map(v=>v[2])),b.base.net);
+        assert.equal(sum(b.orders.map(v=>data.shots[v[0]].net)),b.base.net);
+        assert.equal(b.orders.length,b.base.trades);
+        assert(nodes.activeStats.innerHTML.includes(cash(b.base.net)));
+        assert(!/undefined|NaN/.test(nodes.description.textContent+nodes.reason.innerHTML+nodes.activeStats.innerHTML));
+        if(!walking)shape(nodes.tierTable,6);
+        shape(nodes.ruleTable,12);shape(nodes.years,walking?4:6);shape(nodes.windows,2);shape(nodes.scenarios,11);
+        assert.equal(nodes.picker.hidden,!b.orders.length);
+        if(b.blocks.length)shape(nodes.confidenceTable,3);
+        testChart(nodes.curve,nodes.day,data.days.length-1-b.offset,nodes.reading,b.base.net);
+        let prior=data.capital;
+        for(const [index,[key,before,cap]] of b.orders.entries()){
+          const rec=data.shots[key];
+          assert.equal(before,prior);prior+=rec.net;
+          assert(rec.risk<=cap&&rec.reserve<=before);
+          assert.equal(sum(rec.legs),rec.net);assert.equal(sum(rec.daily),rec.net);
+          assert.equal(rec.trace.length,rec.toDay-rec.fromDay+1);
+          nodes.tradeChooser.value=String(index);nodes.tradeChooser.onchange();
+          shape(nodes.diary,rec.trace.length);
+          assert(nodes.position.innerHTML.includes(rec.start)&&nodes.position.innerHTML.includes(rec.end));
+          assert(nodes.position.innerHTML.includes(cash(rec.net)));
+          assert(nodes.diary.innerHTML.includes(cash(rec.net)));
+          assert(!/undefined|NaN/.test(nodes.diary.innerHTML+nodes.position.innerHTML));
+          assert.equal(nodes.previous.disabled,index===0);
+          assert.equal(nodes.next.disabled,index===b.orders.length-1);
+          positions++;
+        }
+        if(b.orders.length>1){
+          nodes.previous.onclick();assert.equal(nodes.tradeChooser.value,String(b.orders.length-2));
+          nodes.next.onclick();assert.equal(nodes.tradeChooser.value,String(b.orders.length-1));
+        }
+        profiles++;
       }
-      if(b.orders.length>1){
-        nodes.previous.onclick();assert.equal(nodes.tradeChooser.value,String(b.orders.length-2));
-        nodes.next.onclick();assert.equal(nodes.tradeChooser.value,String(b.orders.length-1));
-      }
-      profiles++;
     }
+    nodes.edition.value="original";nodes.edition.onchange();
     nodes.detail.onclick({target:{closest:()=>({getAttribute:()=>data.selection.ref})}});
     assert(nodes.focus.scrolled);
     nodes.curve.clientWidth=270;events.resize();
@@ -151,6 +181,6 @@ for(const file of pages){
     assert(!/NaN|undefined/.test(nodes.curve.innerHTML));
   }
 }
-assert.equal(profiles,730);assert(positions>0);assert.equal(weekly,4);
-assert.equal(supplement,26);
+assert.equal(profiles,1460);assert.equal(positions,64068);assert.equal(weekly,4);
+assert.equal(supplement,26);assert.equal(charts,1464);
 console.log(JSON.stringify({pages:pages.length,profiles,positions,weekly,comparisons,charts,supplement}));

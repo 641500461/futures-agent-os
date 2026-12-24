@@ -195,6 +195,64 @@ def readings(p, archive, item, analysis, inc):
     )
 
 
+def confirmed_view(p, archive, scores, confirmation, main):
+    """Rebuild both cash series from the original opportunities, including flat days."""
+    from spread_analysis import reference
+    from spread_stability import post, days252, CHECKS
+
+    choices = confirmation["decisions"][p]
+    filtered = {}
+    windows = {}
+    changes = {}
+    for tag, old in scores.items():
+        r = confirmation["accounts"][f"{p}/{tag}"]
+        b = dict(
+            key=old["key"],
+            tier=old["tier"],
+            offset=old["offset"],
+            metrics=r["values"],
+            ledger=r["ledger"],
+            daily=r["daily"],
+            blocks=r["blocks"],
+            gate=r["gate"],
+        )
+        filtered[tag] = b
+        begin = 0 if tag == WALK else 62 + 5 * (p == "DCE.lh")
+        windows[tag] = {}
+        changes[tag] = {}
+        for case in CHECKS:
+            ledger = post(archive, p, b, case, choices)
+            require(not any(ledger.cash[:begin]), "CONFIRMED_WARMUP")
+            windows[tag][case] = days252(DAYS[b["offset"] + begin :], ledger.cash[begin:])
+            d = r["delta"][case]
+            require(
+                d["delta"]
+                == d["added_net"] - d["displaced_net"]
+                == b["metrics"][case]["net"] - old["metrics"][case]["net"],
+                "CONFIRMED_CHANGE",
+            )
+            changes[tag][case] = {
+                **{k: d[k] for k in ("kept", "added", "displaced", "delta", "added_net", "displaced_net")},
+                "lower": min((v["corrected"] for v in r["delta_blocks"][case]), default=None),
+            }
+    item = {"scores": filtered, "choices": choices}
+    info = dict(selection=reference(filtered), capacity={}, legs={})
+    view = readings(p, archive, item, info, {})
+    for key, fact in view["shots"].items():
+        require(main["shots"].setdefault(key, fact) == fact, "IDENTICAL_ENTRY")
+    view = {k: view[k] for k in ("selection", "choices", "books")}
+    view["windows"] = windows
+    for tag, delta in changes.items():
+        view["books"][tag]["change"] = delta
+    public = dict(
+        choices=choices,
+        results={k: mini(k, v) for k, v in filtered.items()},
+        historical_reference=info["selection"],
+        promotion_eligible=False,
+    )
+    return view, public
+
+
 def html(data, title):
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":"))
     page = (
@@ -213,6 +271,11 @@ def html(data, title):
 def generate(archive, results, info, contrasts, coverage, stability, check=False):
     from spread_supplement import older, hog
 
+    from spread_confirmation import TARGET
+    from spread_confirm_inputs import inputs, confirm
+
+    confirmation = read(TARGET)
+    filtered = confirm(archive, inputs())[0]
     products = results["products"]
     shared = dict(
         names=NAMES,
@@ -241,11 +304,12 @@ def generate(archive, results, info, contrasts, coverage, stability, check=False
         hog=hog(),
         increments=contrasts["checks"],
     )
-    publish(HERE / "report.html", html(home, "十品种期货策略与风险预算"), check)
     pace = src.Pacer()
     for p in PRODUCTS:
         page = readings(p, archive, products[p], info[p], contrasts["rows"][p])
         page["windows"] = stability[p]
+        page["confirmation"], public_alt = confirmed_view(p, filtered, products[p]["scores"], confirmation, page)
+        home["markets"][p]["confirmed"] = public_alt["results"][WALK]
         publish(PAGES / (p + ".html"), html({**shared, **page}, NAMES[p] + " · 分档历史回测"), check)
         table = products[p]["scores"]
         public = dict(
@@ -258,11 +322,13 @@ def generate(archive, results, info, contrasts, coverage, stability, check=False
             coverage=shared["coverage"][p],
             costs="See METHOD.md",
             choices=products[p]["choices"],
+            confirmation=public_alt,
             historical_reference=info[p]["selection"],
             results={k: mini(k, v) for k, v in table.items()},
         )
         publish(PAGES / (p + "-result.json"), public, check)
         pace.pace()
+    publish(HERE / "report.html", html(home, "十品种期货策略与风险预算"), check)
 
 
 def run(check=False):

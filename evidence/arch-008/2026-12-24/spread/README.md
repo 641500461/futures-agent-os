@@ -8,8 +8,8 @@ ARCH-008 的本机研究记录。历史截止 2026-12-21，全程用确定性规
 
 [聚丙烯](products/DCE.pp.html) · [棉花](products/CZCE.CF.html) · [玉米](products/DCE.c.html) · [燃料油](products/SHFE.fu.html) · [黄金](products/SHFE.au.html) · [沪铜](products/SHFE.cu.html) · [生猪](products/DCE.lh.html) · [铁矿石](products/DCE.i.html) · [豆粕](products/DCE.m.html) · [豆油](products/DCE.y.html)
 
-- 总览按不同预算展示一手可负担比例、实际拦截和成交、成本与盈利集中度。可选历史示例、净额最高或逐年滚动。比较多组累计净额时不合计收益。
-- 品种页能切换 12 条规则、6 档预算及按年滚动。直接打开生猪页默认看 2023 年起的逐年滚动，其余品种默认看[预设展示方法](diagnostics.json)选出的历史例子。沿曲线滑动查看资金变化，在“逐笔复核”中选择交易，核对进出场、日内极值、分腿成本和当日权益。历史展示顺序不代表推荐。
+- 总览按不同预算展示一手可负担比例、实际拦截和成交、成本与盈利集中度。可选历史示例、净额最高、原规则逐年滚动或补充条件逐年滚动。比较多组累计净额时不合计收益。
+- 品种页能切换 12 条规则、6 档预算及按年滚动。切换“信号条件”时保留同一编号和预算，显示同一时间段的基础和压力净额变化、保留、移除和新增成交，逐年模式则按各自选法重新计算。示例可直接查看[聚丙烯补充滚动](products/DCE.pp.html?book=walk&confirm=1)和[聚丙烯固定期限规则](products/DCE.pp.html?book=T4-1500&confirm=1)。直接打开生猪页默认看 2023 年起的逐年滚动，其余品种默认看[预设展示方法](diagnostics.json)选出的历史例子。沿曲线滑动查看资金变化，在“逐笔复核”中选择交易，核对进出场、日内极值、分腿成本和当日权益。历史展示顺序不代表推荐。
 - [主表](summary.csv)及[十种合约覆盖](coverage.csv)、[全部主力切换](rolls.csv)、[规则](rules.csv)、[判断明细](signals.csv)、[成交](trades.csv)、[年度](annual.csv)、[事前选择](walk.csv)、[各情景](cases.csv)、[连续 252 个交易日](windows.csv)均可离线读取。金额按元显示，计算用分，日期按交易日。
 - [六档预算](budgets.csv)、[配对增量](increments.csv)、[新增与被占用的机会](changes.csv)、[超限记录](breaches.csv)、[两腿贡献](legs.csv)、[同进同出风险](leg-risk.csv)与[重抽样](blocks.csv)提供不同角度的复核。
 - [上轮 5,640 个候选](medium-tiers.csv)、[上轮账户逐项变化](medium-rules.csv)、[生猪方向与单腿对照](control-summary.csv)、[聚丙烯两档观察的历史检验](pp-robustness.csv)和[增量归因](pp-attribution.csv)均为补充分析。

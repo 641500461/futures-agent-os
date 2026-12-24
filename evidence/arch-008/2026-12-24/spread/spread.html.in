@@ -58,7 +58,7 @@
 </section>
 <section class="section" id="reference">
 <div class="row"><h2>逐品种检查结果</h2><label class="pick">展示<select id="pick">
-<option value="ref">按去前三笔后的表现选例</option><option value="high">历史净额最高</option><option value="walk">逐年滚动选择</option></select></label></div>
+<option value="ref">按去前三笔后的表现选例</option><option value="high">历史净额最高</option><option value="walk">原规则 · 逐年滚动</option><option value="confirmed">补充条件 · 逐年滚动</option></select></label></div>
 <p id="pickNote" class="note"></p>
 <div class="scroller pin" id="comparison"></div>
 <p class="note">点击品种进入分档、逐年、交易成本和逐笔明细。各行有独立资金，可能交易相同的合约，净额不可相加。</p>
@@ -112,15 +112,16 @@
 <div id="detail" hidden>
 <section class="section" id="focus">
 <div class="row colhead">
-<div class="control"><label>规则<select id="rule"></select></label><label id="tierLabel">风险上限<select id="tier"></select></label></div>
+<div class="control"><label>信号条件<select id="edition"><option value="original">原规则</option><option value="confirmed">补充条件</option></select></label><label>规则<select id="rule"></select></label><label id="tierLabel">风险上限<select id="tier"></select></label></div>
 <a href="#review">逐笔复核 ↓</a>
 </div>
 <p id="description"></p>
+<p id="difference" class="note" aria-live="polite" hidden></p>
 <div id="activeStats" class="stats" aria-live="polite"></div>
 <p id="extra" class="note"></p>
 <figure class="after">
 <div class="row"><h3>按日计市的累计净额　<small>元</small></h3><div id="legend" class="row legend"></div></div>
-<svg id="curve" class="chart" role="img" aria-label="累计净额、加压后的路径及原预算对照"></svg>
+<svg id="curve" class="chart" role="img" aria-label="累计净额、加压后的路径及对照"></svg>
 <input id="day" type="range" min="0" step="1" aria-label="历史交易日">
 <figcaption id="reading" class="readout"></figcaption>
 </figure>
@@ -151,7 +152,7 @@
 <p id="legs" class="note"></p>
 <details id="confidence"><summary>区块重抽样与多重比较</summary>
 <div id="confidenceTable" class="scroller"></div>
-<p class="note">按交易日连续抽取 10、20、40 日区块，各 20 万次。空仓日也保留。只计算累计净额为正的路径，表中均为元。扩大比较范围不能完全消除反复使用历史的偏差。</p></details>
+<p class="note">按交易日连续抽取 10、20、40 日区块，各 20 万次。空仓日也保留。原规则只计算基础净额为正的路径，补充条件只计算通过经济和执行筛选的路径。表中金额均为元。扩大比较范围不能完全消除反复使用历史的偏差。</p></details>
 </section>
 <section class="section" id="review">
 <div class="row"><h2>逐笔复核　<small>基础成本</small></h2><div id="tradeCount" class="note"></div></div>
@@ -195,7 +196,7 @@ const link=(href,t)=>'<a href="'+href+'">'+t+'</a>';
 const jump=(v,t)=>'<button type="button" class="link" data-to="'+v+'">'+t+'</button>';
 const stats=items=>items.map(([a,b,c])=>"<div><span>"+a+"</span><b>"+b+"</b><small>"+c+"</small></div>").join("");
 const marks=Object.keys(D.levels);
-const valid=(name,tag)=>link("products/"+name+".html"+(tag?"?book="+encodeURIComponent(tag):""),D.names[name]);
+const valid=(name,tag,extra=false)=>link("products/"+name+".html"+(tag?"?book="+encodeURIComponent(tag)+(extra?"&amp;confirm=1":""):""),D.names[name]);
 function table(id,cols,rows){
  set(id,"<table><thead><tr>"+cols.map(c=>'<th scope="col">'+c+"</th>").join("")+"</tr></thead><tbody>"+
  rows.map(row=>'<tr'+(row.active?' class="active"':'')+'><th scope="row">'+row[0]+"</th>"+row.slice(1).map(cell=>"<td>"+cell+"</td>").join("")+"</tr>").join("")+"</tbody></table>");
@@ -274,7 +275,7 @@ function coverage(){
  const tot=k=>int(sum(items.map(c=>c[k])));
  text("coverage","数据来自项目授权的天勤历史 K 线。"+tot("contracts")+" 个实际主力合约，共 "+tot("rolls")+" 次切换。主力 "+tot("main")+" 根、后月 "+tot("secondary")+" 根 5 分钟 K 线。使用前一交易日已知的主力，合成 15 和 60 分钟，结合日线、已完成周线及前日 14:45 之前的 1 和 5 分钟特征。无逐笔订阅。"+(p?"可判定 "+D.coverage[p].ready+" 日，配对 "+D.coverage[p].paired+" 日，期限结构 "+D.coverage[p].term+" 日。":"生猪从 2021 年 1 月 11 日起有记录。"));
  const prefix=p?"../":"";
- set("links",[["METHOD.md","研究口径"],["summary.csv","全部结果"],["budgets.csv","预算分档"],["increments.csv","放宽前后"],["trades.csv","逐笔台账"],["legs.csv","双腿拆分"],["windows.csv","滚动窗口"],["changes.csv","新增和挤掉"],["breaches.csv","超限原因"],["pp-history.csv","历史周度对照"]].map(([a,b])=>link(prefix+a,b)).join(""));
+ set("links",[["METHOD.md","研究口径"],["summary.csv","原规则结果"],["confirmation.csv","补充条件结果"],["confirmation-walk.csv","补充条件逐年选择"],["confirmation-counts.csv","保留信号数"],["confirmation-signals.csv","逐信号筛选"],["budgets.csv","预算分档"],["increments.csv","放宽前后"],["trades.csv","逐笔台账"],["legs.csv","双腿拆分"],["windows.csv","滚动窗口"],["changes.csv","新增和挤掉"],["breaches.csv","超限原因"],["pp-history.csv","历史周度对照"],["pp-robustness.csv","周度差额检验"],["pp-attribution.csv","周度差额来源"]].map(([a,b])=>link(prefix+a,b)).join(""));
 }
 function matrix(){
  const field=$("measure").value,f=$("family").value;
@@ -304,12 +305,13 @@ function compare(){
  text("pickNote",{
  ref:"优先选至少 30 笔且两种成本下无超限的组合，再按两种情景去掉前三笔盈利后的较低净额选例。若没有，先保留笔数，再看有成交的组合。只作回顾。",
  high:"展示基础成本下历史净额最高且有交易的组合，未经稳定性筛选。",
+ confirmed:"在同一段历史上增加双腿风险或日周方向条件，每年重选。只用此前完整年份训练。点击品种可对照原规则。此项单独统计，未计入上方原规则总数。",
  walk:"2023 至 2026 年，每年只用此前完整年份选择下一年方案。没有合格规则的年份保持空仓。"}[style]);
  const rows=D.order.map(v=>{
    const r=D.markets[v][style];
    if(!r)return [valid(v),"无交易",...new Array(10).fill("—")];
    const a=r.base;
-   return [valid(v,r.id),D.titles[r.key],r.tier?rate(r.tier):"逐年",a.trades,ink(a.net),ink(r.stress.net),ink(r.stress.ex3),cash(a.dd),ratio(a.winrate),fct(a.factor),r.years,r.gate.strong?"通过":"未通过"];
+   return [valid(v,r.id,style==="confirmed"),D.titles[r.key],r.tier?rate(r.tier):"逐年",a.trades,ink(a.net),ink(r.stress.net),ink(r.stress.ex3),cash(a.dd),ratio(a.winrate),fct(a.factor),r.years,r.gate.strong?"通过":"未通过"];
  });
  table("comparison",["品种","规则","预算","笔数","净额元","加压净额","加压去三笔","回撤元","胜率","盈利因子","盈利年数","扩展校正"],rows);
 }
@@ -362,7 +364,7 @@ function home(){
  ]));
  matrix();compare();reconsider();hogReview();weekly();
 }
-let active,position=0;
+let active,position=0,view=D;
 const fmtLegs=v=>v.months.map((c,j)=>((j?-1:1)*v.side>0?"多 ":"空 ")+c).join("　");
 function showOrder(index){
  const list=active.orders;
@@ -394,12 +396,16 @@ function details(){
  showOrder(Math.max(0,orders.length-1));
 }
 function tierRows(key){
- const first=D.books[key+"-1000"];
+ const first=view.books[key+"-1000"];
  const rows=D.tiers.map(t=>{
-   const name=key+"-"+t,r=D.books[name],m=r.base,c=r.counts;
+   const name=key+"-"+t,r=view.books[name],m=r.base,c=r.counts;
    return selected([jump(name,rate(t)),int(c.signals),int(c.held),int(c.budget||0),m.trades,ink(m.net),ink(r.stress.net),ink(m.net-first.base.net),cash(m.dd),m.breach],r===active);
  });
  table("tierTable",["预算","信号","已占仓","预算拦截","成交","净额元","加压净额","相对0.10%","最大回撤","超限"],rows);
+ if(view!==D){
+    text("benefit","表内差额以同样补充条件下的 0.10% 为基准。上方曲线与相同档位的原规则比较。");
+    return;
+ }
  const pair=active.increment;
  if(!pair){
     text("benefit","当前为 0.10% 基准。选择其他档位，可查看由哪些新增和被挤掉的交易构成差额。");
@@ -410,7 +416,7 @@ function tierRows(key){
 }
 function ruleTable(tier){
  const rows=D.keys.map(k=>{
-   const row=D.books[k+"-"+tier];
+   const row=view.books[k+"-"+tier];
    const m=row.base;
    return selected([jump(row.id,k+" · "+D.titles[k]),D.families[k[0]],rate(tier),m.trades,ink(m.net),ink(row.stress.net),ink(row.stress.ex3),cash(m.dd),m.breach,row.gate.strong?"通过":"未通过"],row===active);
  });
@@ -426,20 +432,23 @@ function diagnostic(){
  text("extra",int(c.signals)+" 个候选　·　"+int(c.held)+" 次占仓　·　"+int(c.budget||0)+" 次超预算　·　"+int(c.band||0)+" 次超价带　·　"+int(c.empty||0)+" 次缺少共同开盘　·　"+int(c.capital||0)+" 次保证金不足　·　"+int(c.unresolved||0)+" 次未定价");
  const names=["基础","加压"];
  const lines=[cumulative(r.curve,D.days.length),cumulative(r.pressure,D.days.length)];
- if(!walk&&r.tier!==1000){lines.push(cumulative(D.books[r.key+"-1000"].curve,D.days.length));names.push("0.10% 基准")}
+ if(view!==D){lines.push(cumulative(D.books[r.id].curve,D.days.length));names.push("原规则 · 基础")}
+ else if(!walk&&r.tier!==1000){lines.push(cumulative(view.books[r.key+"-1000"].curve,D.days.length));names.push("0.10% 基准")}
  set("legend",seriesTitles(names));
  chart("curve","day","reading",D.days.slice(r.offset),lines.map(v=>v.slice(r.offset)),names);
  const why=r.gate.failed.filter(k=>!["individual","family","strong"].includes(k));
  const status=r.gate.strong?"通过本轮历史筛选，仍需新增行情检验":"尚未通过稳定性筛选";
- const scientific=r.blocks.length?"区块抽样最低单项下界 "+ink(r.low)+"，730 项校正下界 "+ink(r.adjusted)+"。":"基础净额未达到正值，未进行区块重抽样。";
+ const family=view===D?730:1460,expanded=view===D?2000:3000;
+ const skip=view===D?"基础净额未达到正值，未进行区块重抽样。":"经济或执行条件未通过，未进行区块重抽样。";
+ const scientific=r.blocks.length?"区块抽样最低单项下界 "+ink(r.low)+"，"+int(family)+" 项校正下界 "+ink(r.adjusted)+"。":skip;
  set("reason","<p><strong>"+status+"</strong>　"+(why.length?why.map(k=>D.fail[k]).join("、")+"。":"")+scientific+"</p>");
  $("tiers").hidden=walk;
  if(!walk)tierRows(r.key);
  ruleTable(walk?1000:r.tier);
- table("years",["年度","当年规则","笔数","净额元","加压净额","延迟净额"],r.calendar.map(([y,n,a,b,d,k])=>[y,walk?(k?D.titles[D.books[k].key]+" · "+rate(D.books[k].tier):"空仓"):D.titles[r.key],n,ink(a),ink(b),ink(d)]));
+ table("years",["年度","当年规则","笔数","净额元","加压净额","延迟净额"],r.calendar.map(([y,n,a,b,d,k])=>[y,walk?(k?D.titles[view.books[k].key]+" · "+rate(view.books[k].tier):"空仓"):D.titles[r.key],n,ink(a),ink(b),ink(d)]));
  text("yearNote",walk?"每年只依据上一年末之前的资料。若没有满足训练标准的组合则全年不持仓。对照表以 0.10% 表示其他固定规则。":"2021 年含预热，2026 年只到 12 月 21 日。年末退出，次年资金不重置。");
  table("windows",["成本","盈利窗口","盈利占比","最差区间","区间净额元","去最佳季","去最佳年"],["base","stress"].map(k=>{
-    const w=D.windows[r.id][k];
+    const w=view.windows[r.id][k];
     return [D.labels[k],int(w.positive)+" / "+int(w.count),ratio(100*w.positive/w.count),w.start+" 至 "+w.end,ink(w.weakest),ink(w.exq),ink(w.exyear)];
  }));
  const rows=D.cases.map(k=>{const m=r.cases[k];return selected([D.labels[k],m.trades,ink(m.gross),cash(m.fee),cash(m.slip),ink(m.net),ink(m.ex3),cash(m.dd),m.breach],k==="base")});
@@ -447,13 +456,13 @@ function diagnostic(){
  const q=r.impact;
  const costNote="薄量情景另扣除低流动性交易的正净额，第二腿情景仍用原时点，按相应 5 分钟区间的不利极值重新计价。";
  set("legs",(q?"该组合首腿净额 "+ink(q.first)+"，第二腿净额 "+ink(q.second)+"。两腿合计盈利的 "+q.positive+" 笔中，"+q.offset+" 笔有一条腿亏损。"+(q.peer?"与 "+D.names[q.peer]+" 同编号、同预算、相同合约及方向且进出时间一致的交易有 "+q.mirror+" 笔。":""):"")+costNote);
- if(r.blocks.length)table("confidenceTable",["区块长度","非正次数","单项下界","730项下界","2000项下界"],r.blocks.map(b=>[b.width+" 日",int(b.below),ink(b.low),ink(b.corrected),ink(b.joint)]));
- else set("confidenceTable","基础累计净额非正，未重抽样。");
+ if(r.blocks.length)table("confidenceTable",["区块长度","非正次数","单项下界",int(family)+"项下界",int(expanded)+"项下界"],r.blocks.map(b=>[b.width+" 日",int(b.below),ink(b.low),ink(b.corrected),ink(b.joint)]));
+ else text("confidenceTable",skip);
  details();
 }
 function choose(tag,save=false){
- if(!Object.prototype.hasOwnProperty.call(D.books,tag))tag=D.selection.ref;
- active=D.books[tag];
+ if(!Object.prototype.hasOwnProperty.call(view.books,tag))tag=view.selection.ref;
+ active=view.books[tag];
  const k=active.key,walk=k==="walk",defs=D.rules[k],peer=D.peers[p];
  $("rule").value=k;
  $("tierLabel").hidden=walk;
@@ -463,11 +472,19 @@ function choose(tag,save=false){
     const second=k.startsWith("P")?"同步交易 "+peer[1]+"，两腿反向，各一手。":defs[1]==="curve"?"同步交易主力与指定后月，各一手。":"";
     description=defs[3]+(k==="Q4"?"另要求"+D.profiles[peer[3]]+"。":"")+second+"持有上限 "+defs[2]+" 个后续交易日。";
  }
- if(p==="DCE.pp" && k==="T4")description+=" 这是本轮的期限策略，周度观察仍用此前的聚丙烯区间回摆。";
+ text("difference","");
+ $("difference").hidden=view===D;
+ if(view!==D){
+    const u=active.change.base,v=active.change.stress,old=D.books[tag];
+    const test=u.lower==null||v.lower==null?"两种成本下改善未同时为正。":"两种成本下差额的 1,460 项校正下界最低为 "+ink(Math.min(u.lower,v.lower))+"。";
+    description+=walk?" 补充条件按触发规则检验两腿风险或日周方向，再逐年选择。":k.startsWith("P")?" 补充条件要求两腿风险比不超过 2，且按前 60 个交易日的相关性估算后，组合风险低于单腿。":defs[1]==="curve"?" 补充条件要求月差计划风险低于主力单腿的参照风险。":" 补充条件要求过去 20 日和已完成周线与开仓方向一致。";
+    set("difference",(walk?"和原规则各自逐年选取的路径相比":"和同一档位原规则相比")+"，基础成本下净额由 "+ink(old.base.net)+" 变为 "+ink(active.base.net)+"。保留 "+u.kept+" 笔，新增 "+u.added+" 笔（"+ink(u.added_net)+"），移除 "+u.displaced+" 笔（"+ink(u.displaced_net)+"）。基础和加压净额分别变化 "+ink(u.delta)+"、"+ink(v.delta)+"。"+test);
+ }
+ if(p==="DCE.pp" && (k==="T4" || (walk&&view!==D)))description+=" 这是本轮的期限策略，周度观察仍用此前的聚丙烯区间回摆。";
  text("description",description);
  diagnostic();
  if(save&&window.history&&window.history.replaceState){
-    try{window.history.replaceState(null,"","?book="+encodeURIComponent(tag))}catch{}
+    try{window.history.replaceState(null,"","?book="+encodeURIComponent(tag)+(view===D?"":"&confirm=1"))}catch{}
  }
 }
 function instrument(){
@@ -475,13 +492,18 @@ function instrument(){
  const info=D.coverage[p],peer=D.peers[p];
  set("navigation",link("../report.html","十品种总览")+'<label class="pick">品种<select id="move">'+D.order.map(v=>opt(v,D.names[v])).join("")+'</select></label>');
  $("move").value=p;
- $("move").onchange=()=>{window.location.href=$("move").value+".html"};
+ $("move").onchange=()=>{window.location.href=$("move").value+".html?book="+encodeURIComponent(active.id)+(view===D?"":"&confirm=1")};
  text("tagline",info.start+" — 2026-12-21　·　"+p);
  text("headline",D.names[p]+"的分档回测");
  text("lede",peer[2]+" 各档采用同样的规则和一手起点。改变风险限额会影响后续占仓、费用和可用资金。");
  set("rule",[...D.keys,"walk"].map(k=>opt(k,k==="walk"?D.titles[k]:k+" · "+D.titles[k])).join(""));
  set("tier",D.tiers.map(t=>opt(t,rate(t)+" · "+int(t)+" 元")).join(""));
- set("shortcuts",jump(D.selection.ref,"历史示例")+(D.selection.net?jump(D.selection.net,"净额最高"):"")+jump("walk","逐年滚动"));
+ function edition(code){
+   view=code==="confirmed"?D.confirmation:D;
+   $("edition").value=view===D?"original":"confirmed";
+   set("shortcuts",jump(view.selection.ref,"历史示例")+(view.selection.net?jump(view.selection.net,"净额最高"):"")+jump("walk","逐年滚动"));
+ }
+ $("edition").onchange=()=>{edition($("edition").value);choose(active.id,true)};
  function reselect(){
     const k=$("rule").value;
     choose(k==="walk"?"walk":k+"-"+$("tier").value,true);
@@ -496,7 +518,9 @@ function instrument(){
  $("tradeChooser").onchange=()=>showOrder(Number($("tradeChooser").value));
  $("previous").onclick=()=>showOrder(Math.max(0,position-1));
  $("next").onclick=()=>showOrder(Math.min(active.orders.length-1,position+1));
- const query=new URLSearchParams(window.location.search).get("book");
+ const params=new URLSearchParams(window.location.search);
+ edition(params.get("confirm")==="1"?"confirmed":"original");
+ const query=params.get("book");
  choose(query===null && p==="DCE.lh"?"walk":query);
 }
 if(p)instrument();else home();
