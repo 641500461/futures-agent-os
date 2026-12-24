@@ -1,0 +1,16 @@
+{
+  "purpose": "Historical application of the same predeclared volatility veto to the three frozen controls. Never write to live tracking. No change to existing entry clocks or to exits of open positions. Prior original control results already seen.",
+  "study": "Use only information through the exchange close preceding each signal. A 20-day realized volatility rank against its preceding 105 window values >=0.75 blocks a hypothetical entry. For fuel vs PP veto when either is high. Risk, price, margin and occupancy are applied by the original account code after withholding a signal. New openings that become possible due to earlier skipped positions are included. No other thresholds, no retuning.",
+  "accounts": [
+    "DCE.pp/band",
+    "DCE.c/retake",
+    "SHFE.fu/fu_pp",
+    "three_retry"
+  ],
+  "variants": [
+    "original",
+    "aligned",
+    "avoid"
+  ],
+  "alignment": "Reproduce prior single and common historical accounts in original. Both aligned and avoid start evaluating after 126 trading dates for all three. Aligned keeps all valid signals, avoid removes the named high-volatility cases. Same CNY 1m start in each alternative. Base and stressed separately. Keep the actual old execution terms, PP and corn one attempt, fuel one retry in the same band. The common account keeps the PP, corn, fuel precedence. Include yearly P&L, stress through 2025, realized losses, missing and newly enabled entries and concentration. For diagnosis only."
+}
