@@ -1,0 +1,35 @@
+{
+  "task": "ARCH-008",
+  "recorded": "2026-12-24T10:08:22Z",
+  "request": "User explicitly requested ten-product risk tiers, interproduct spreads, dated structure and pre-breakout contractions. Historical analysis only, in parallel with the existing unchanged weekly feed.",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "sdk": "3.10.2",
+  "use": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "durations": [
+    300,
+    86400
+  ],
+  "existing": "Use dated local project prior 1/5-minute checkpoints, calendar, main mapping, close and fee rules. Rebuild quarter/hour from 5m and weekly from completed daily bars. No tick requests. No weekly input.",
+  "provider": "Project's already configured TqSdk and CLOSED_ARCHIVE grants. One read-only session. Stop on denial, quota, loss of rights or withdrawal. No external credentials, persistence of source bars, or access to another project.",
+  "local_only": true,
+  "raw_persistence": false,
+  "redistribution": false,
+  "order_authority": false,
+  "simulation_promotion": false
+}
