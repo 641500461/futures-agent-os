@@ -243,6 +243,240 @@ def diagnostic_totals(ledgers):
     return len(total) + len(rows)
 
 
+def pp_accounts(calendar):
+    # Separate read-back of entry cutoff, competition for one slot and net cash.
+    changed = defaultdict(Counter)
+    dates = {s: i for i, s in enumerate(calendar)}
+
+    def label(row):
+        return tuple(row[t] for t in ("原账户", "撮合分钟", "情景"))
+
+    n = 0
+    for r in table("pp-changes"):
+        n += 1
+        group = changed[label(r)]
+        mult = -1 if r["变化"] == "失去" else 1
+        amount = value(r["单笔净额元"])
+        need(value(r["对差额贡献元"]) == amount * mult, "CHANGE_SIGN")
+        group[r["变化"]] += 1
+        group[r["变化"] + "净额"] += amount
+        group["净增量"] += mult * amount
+    seen = set()
+    snapshots = {}
+    for r in table("pp-capacity"):
+        n += 1
+        key = label(r)
+        group = changed[key]
+        need(
+            key not in seen and group["净增量"] == value(r["净增量元"]) == value(r["新净额元"]) - value(r["原净额元"]),
+            "FULL_COST",
+        )
+        seen.add(key)
+        need(sum(value(r[str(y) + "元"]) for y in range(2021, 2027)) == group["净增量"], "DATED_CHANGE")
+        for mod, prefix in [("加入", "新周边沿"), ("恢复", "恢复原"), ("失去", "失去原")]:
+            need(
+                group[mod] == int(r[prefix + "笔数"]) and group[mod + "净额"] == value(r[prefix + "净额元"]),
+                "DISPLACED",
+            )
+        if key[0] == "仅原聚丙烯":
+            snapshots[key[2]] = value(r["新净额元"])
+    need(len(seen) == 8 and set(changed) == seen, "CAPACITY_ROWS")
+    tx = defaultdict(list)
+    for row in table("pp-ledger"):
+        tx[row["情景"]].append(row)
+        n += 1
+    monthly = defaultdict(dict)
+    for r in table("pp-months"):
+        n += 1
+        months = monthly[r["情景"]]
+        k = r["月份"]
+        need(k not in months and (not months or k > max(months)), "PP_MONTH")
+        months[k] = value(r["净额元"])
+        if len(months) >= 12:
+            need(sum(list(months.values())[-12:]) == value(r["最近十二月元"]), "ROLL_SUM")
+        else:
+            need(r["最近十二月元"] == "", "NO_FUTURE")
+    per_case = {}
+    for r in table("pp-review"):
+        n += 1
+        case = r["情景"]
+        need(case not in per_case and len(monthly[case]) == 72, "PP_SHAPE")
+        total = per_case[case] = value(r["净额元"])
+        if case in snapshots:
+            need(total == snapshots[case], "COMPARE_PP")
+        last = -1
+        cash = CAPITAL
+        cashes = []
+        group = Counter()
+        for row in tx[case]:
+            begin, end = dates[row["入场交易日"]], dates[row["退出交易日"]]
+            day = row["决策数据截至"]
+            need(0 < begin <= end < 1446 and last < begin and day == calendar[begin - 1], "NO_OVERLAP")
+            need(day + " 15:00" < row["入场时段"] <= row["退出时段"] <= calendar[end] + " 15:00", "PP_TIMESTAMP")
+            need(
+                value(row["资金起点元"]) == cash
+                and value(row["风险估计元"]) <= value(row["预算元"]) == min(100000, cash // 1000),
+                "PP_CAP",
+            )
+            v = value(row["净额元"])
+            for key in ("毛额元", "手续费元", "滑点元", "薄量扣减元"):
+                group[key] += value(row[key])
+            need(
+                v == value(row["毛额元"]) - sum(value(row[t]) for t in ("手续费元", "滑点元", "薄量扣减元")), "PP_FEES"
+            )
+            cashes.append(v)
+            cash += v
+            need(cash == value(row["平仓后权益元"]), "PP_CASH")
+            group[row["规则"]] += 1
+            group["超限"] += int(-v > value(row["预算元"]))
+            last = end
+        need(cash - CAPITAL == total == sum(monthly[case].values()), "PP_MONEY")
+        need(len(tx[case]) == int(r["合计笔数"]) and group["超限"] == int(r["亏损超限"]), "TRADES")
+        for k in ("毛额元", "手续费元", "滑点元", "薄量扣减元"):
+            need(group[k] == value(r[k]), "PP_ACCOUNTING")
+        need(group["聚丙烯原回摆"] == int(r["原规则笔数"]) and group["聚丙烯周边沿"] == int(r["周边沿笔数"]), "PP_IDS")
+        need(total - sum(sorted((v for v in cashes if v > 0), reverse=True)[:3]) == value(r["去三笔元"]), "TRIMMED")
+        q = Counter()
+        y = Counter()
+        for month, amt in monthly[case].items():
+            y[month[:4]] += amt
+            q[month[:4], (int(month[-2:]) - 1) // 3] += amt
+        need(
+            total - sum(sorted((v for v in q.values() if v > 0), reverse=True)[:3]) == value(r["去三季元"]),
+            "TRIMMED_SEASONS",
+        )
+        need(
+            all(y[k] == value(r[k + "元"]) for k in y) and total - max(y.values()) == value(r["去最佳年元"]), "PP_YEARS"
+        )
+        series = list(monthly[case].values())
+        need(min(sum(series[j : j + 12]) for j in range(len(series) - 11)) == value(r["最弱十二个月元"]), "PP_MIN")
+    need(len(per_case) == 10 and set(per_case) == set(monthly) == set(tx), "PP_TOTAL")
+    data = load("pp-review.json.gz")
+    for key, case in (("base", "基础"), ("delay", "延迟十五分钟"), ("stress", "费用和滑点加压")):
+        path, net, dd = position(data["view"]["series"][key])
+        need(net == per_case[case] and dd == data["metrics"][key]["dd"], "PP_MARKS")
+        months = Counter()
+        for ix, t in path.items():
+            months[calendar[ix][:7]] += t
+        need(months == Counter(monthly[case]), "PP_SETTLE")
+    for r in table("pp-timing"):
+        n += 1
+        need(sum(value(r[str(y) + "元"]) for y in range(2021, 2027)) == value(r["净额元"]), "TIMING_YEAR")
+    return n
+
+
+def aggregate_readback(trades):
+    from statistics import median
+
+    books = {r["编号"]: r for r in table("summary")}
+
+    def inclusion(r, s):
+        if s == "逐年选择":
+            return r["编号"].endswith("/annual")
+        if r["编号"].endswith("/annual"):
+            return False
+        if s == "共用资金":
+            return r["代码"] == "all"
+        if s == "全部正式":
+            return True
+        if r["代码"] == "all":
+            return False
+        if s.startswith("全部单品种 · "):
+            return r["保护依据"] == s.split(" · ")[-1]
+        return s in ("全部单品种", r["品种"], "品种专属" if r["规则"] == "specific" else r["名称"])
+
+    def items(scope, protect="全部"):
+        return [r for r in books.values() if inclusion(r, scope) and protect in ("全部", r["保护依据"])]
+
+    groups = list(table("groups"))
+    for row in groups:
+        selected = items(row["范围"], row["保护"])
+        tx = [t for r in selected for t in trades[r["编号"]]]
+        need(selected and int(row["账户"]) == len(selected) and len(tx) == int(row["成交笔次"]), "GROUP")
+        need(sum(int(t["跨日数"]) > 0 for t in tx) == int(row["跨日笔次"]), "GROUP_DAY")
+        over = [t for t in tx if int(t["超限"])]
+        need(len(over) == int(row["超限笔次"]) and all(int(t["跳过止损"]) for t in over), "OVERRUN")
+        events = {(t["交易品种"], t["入场北京时间"], t["方向"], t["退出北京时间"], t["净额元"]) for t in over}
+        need(len(events) == int(row["超限独立记录"]), "DUPLICATE_RISK")
+        for k, t in (
+            ("正毛额", "毛额元"),
+            ("正净额", "净额元"),
+            ("加压正", "加压元"),
+            ("去三正", "去前三笔元"),
+            ("加压去三正", "加压去前三笔元"),
+            ("去最佳年正", "去最佳年元"),
+        ):
+            need(int(row[k]) == sum(value(v[t]) > 0 for v in selected), "AGGREGATE_" + k)
+        need(
+            sum(value(v["毛额元"]) > value(v["手续费元"]) for v in selected) == int(row["扣手续费后仍正"]), "AFTER_FEE"
+        )
+    available = list(table("opportunities"))
+    signals = {r["编号"]: r for r in table("signals")}
+    for row in available:
+        selected = items(row["品种"], row["保护"])
+        tx = [t for r in selected for t in trades[r["编号"]]]
+        opening = {(t["合约"], t["入场北京时间"]) for t in tx}
+        need(len(opening) == int(row["成交开盘数"]) and len(tx) == int(row["成交笔次"]), "OPENINGS")
+        for name, source in (
+            ("预算不足", "预算拦截"),
+            ("持仓跳过", "持仓跳过"),
+            ("原始候选", "原始信号"),
+            ("越界", "价格越界"),
+        ):
+            need(sum(int(signals[t["编号"]][source]) for t in selected) == int(row[name]), "OPPORTUNITY")
+    changes = list(table("duration-change"))
+    d = defaultdict(Counter)
+    for r in changes:
+        delta = value(r["中期净额元"]) - value(r["8日净额元"])
+        clock = r["中期退出K线"] != r["8日退出K线"]
+        need(
+            value(r["增量元"]) == delta and int(r["K线变动"]) == int(clock) and int(r["净额变动"]) == int(delta != 0),
+            "CHANGE",
+        )
+        need((clock or delta != 0) and r["中期退出K线"] >= r["8日退出K线"] >= r["入场K线"], "TIMESTAMP")
+        d[r["编号"]].update(
+            {
+                "退出K线改变": int(clock),
+                "退出净额改变": int(delta != 0),
+                "同K线异净额": int(not clock),
+                "异K线同净额": int(delta == 0),
+                "延长后改善": int(delta > 0),
+                "延长后变差": int(delta < 0),
+                "delta": delta,
+            }
+        )
+    for r in table("holding"):
+        z = d[r["编号"]]
+        need(
+            z["delta"] == value(r["中期增量元"])
+            and int(r["主方案笔数"]) - int(r["同入场退出K线相同"]) == z["退出K线改变"],
+            "DURATION",
+        )
+    choices = list(table("frequency"))
+    records = [r for r in table("turnover") if r["判断方案"] == "原持有期" and int(r["周笔数"]) + int(r["日笔数"])]
+    for r in choices:
+        pool = [v for v in records if inclusion(books[v["编号"]], r["账户"])]
+        need(len(pool) == int(r["可比较"]), "CLOCK")
+        for field in ("退出K线改变", "退出净额改变", "同K线异净额", "异K线同净额", "延长后改善", "延长后变差"):
+            need(sum(d[v["编号"]][field] for v in pool) == int(r[field]), "DURATION_N")
+        for a, b in (("日判断成交", "日笔数"), ("周判断成交", "周笔数")):
+            need(sum(int(v[b]) for v in pool) == int(r[a]), "FREQUENCY")
+        for a, b in (
+            ("日判断正", "日净额元"),
+            ("周判断正", "周净额元"),
+            ("日判断加压正", "日加压元"),
+            ("周判断加压正", "周加压元"),
+        ):
+            need(sum(value(v[b]) > 0 for v in pool) == int(r[a]), "CLOCK_NET")
+        for a, b in (("节省成本中位数元", "节省成本元"), ("净额差中位数元", "净额差元")):
+            if pool:
+                need(Decimal(r[a]) * 100 == median(Decimal(value(v[b])) for v in pool), "TYPICAL")
+            else:
+                need(r[a] == "", "NOT_OBSERVED")
+    need((len(groups), len(available), len(choices)) == (67, 20, 24), "SUMMARIES")
+    return len(groups) + len(available) + len(choices) + len(changes)
+
+
 def checks():
     sizes = load("exports.json")
     for k, v in sizes.items():
@@ -318,7 +552,7 @@ def checks():
     )
     episodes = examine_pairs()
     watch()
-    extra_rows = diagnostic_totals(ledgers)
+    extra_rows = diagnostic_totals(ledgers) + pp_accounts(dates) + aggregate_readback(trades)
     print(
         "CSV verified",
         dict(

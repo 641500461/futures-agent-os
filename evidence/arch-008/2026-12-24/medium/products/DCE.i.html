@@ -85,6 +85,7 @@ footer {font-size:13px; color:var(--quiet); padding:10px 0}
 <h1>铁矿石 · 中期策略</h1>
 <p id="intro"></p>
 <nav><a href="../report.html">总览</a><a href="#compare">规则对比</a><a href="#detail">逐笔明细</a><a href="../findings.md">研究结论</a><a href="../METHOD.md">方法与限制</a></nav>
+<div class="top" id="pp-tools"><span>聚丙烯专项　<button type="button" id="focus-pp">周边沿回摆</button>　<button type="button" id="focus-combo">与原规则合用（事后比较）</button></span></div>
 </header>
 <details id="market-list"><summary>十个品种及共用资金的筛选结果</summary><div id="markets" class="table-responsive"></div><p class="muted">每行含 10 条固定规则和 2 种保护方式。各账户独立，不能相加。点击品种名称可查看该品种的独立报告。</p></details>
 <section id="focus">
@@ -97,6 +98,7 @@ footer {font-size:13px; color:var(--quiet); padding:10px 0}
 <p id="verdict" aria-live="polite"></p>
 <div id="numbers" class="metrics"></div>
 <p id="paid"></p>
+<p id="combo-note" hidden></p>
 <div class="row"><h2>累计净盈亏</h2><label>对照曲线<select id="other"></select></label></div>
 <div id="mark"><span id="position"></span><span class="one" id="base"></span><span class="two" id="contrast"></span></div>
 <div id="chart"></div>
@@ -106,6 +108,11 @@ footer {font-size:13px; color:var(--quiet); padding:10px 0}
 <div class="table-responsive" id="years"></div>
 <p class="muted">每账户初始 100 万元，固定一手。按收盘盯市，回撤含持仓浮亏。基础每边一跳，加压每边两跳，手续费翻倍，铁矿石按四倍。2026 年仅到 12 月 21 日。</p>
 </section>
+<details id="phase" hidden><summary>聚丙烯周内入场日与资金占用</summary>
+<p>下表只改变周边沿回摆的判断日。五种日程分别模拟，不拼接成一个账户。</p>
+<div class="table-responsive" id="phase-table"></div>
+<p id="combo-detail"></p>
+<nav><a href="../pp-review.csv">十个情景</a><a href="../pp-months.csv">每月与滚动十二月</a><a href="../pp-ledger.csv">逐笔核对</a><a href="../pp-capacity.csv">共用资金对照</a></nav></details>
 <details id="compare"><summary>各条规则扣费后表现</summary>
 <p class="muted">点击规则可查看曲线和交易。默认展示优先满足稳定性、再满足 30 笔的方案，再按剔除前三笔、加压、延迟三项中的最低净额排列优先级。默认展示使用已知全期结果，不能作为下一期选择依据。</p>
 <div id="grid" class="table-responsive"></div>
@@ -120,7 +127,7 @@ footer {font-size:13px; color:var(--quiet); padding:10px 0}
 <div class="table-responsive" id="tests"></div>
 <p id="failures"></p>
 <div id="bounds" class="table-responsive"></div>
-<p class="muted">单笔亏损超过入场时预算记作超限。仅对基础净额为正的固定方案，同步按交易日区块重抽 10 万次，报告单项与多重比较校正后的单侧下界。所有回测期都已在以往研究中看过。</p>
+<p class="muted">单笔亏损超过入场时预算记作超限。只对基础净额为正的固定方案重抽，聚丙烯事后组合另做相同的敏感性检查。按交易日区块同步重抽 10 万次，报告单项与多重比较校正后的单侧下界。所有回测期都已在以往研究中看过。</p>
 </details>
 <details id="detail"><summary>逐笔明细和持仓期间的每日净变动</summary>
 <label id="trade-label">选择一笔交易（北京时间）<select id="fill"></select></label>
@@ -156,7 +163,7 @@ const opt = (v,t) => '<option value="'+v+'">'+t+'</option>'
 const attr = (t,v) => '<div><dt>'+t+'</dt><dd>'+v+'</dd></div>'
 const stage = ["signals","held","budget","capital","conflicts","band","empty","trades"]
 const summary = t => t.tested+" 组固定方案中，"+t.active+" 组有成交，"+t.positive+" 组扣费后盈利，"+t.durable+" 组加压并剔除各自最大三笔盈利后仍为正。通过全部检验的有 "+t.passed+" 组。"
-const otherNames = {stress:"费用和滑点加压",delay:"延迟十五分钟",daily:"每日判断",quick:"每周判断 · 上限八日",daily_quick:"每日判断 · 上限八日",independent:"取消单笔预算（诊断）"}
+const otherNames = {original:"只用原区间回摆",fade:"只用周边沿回摆",stress:"费用和滑点加压",delay:"延迟十五分钟",daily:"每日判断",quick:"每周判断 · 上限八日",daily_quick:"每日判断 · 上限八日",independent:"取消单笔预算（诊断）"}
 let m,b,contrast,baseLine,otherLine,position,scale
 function table(id,headers,rows){
   const content=rows.length?'<table><thead><tr>'+headers.split(" ").map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+
@@ -167,6 +174,7 @@ function globalInfo(){
   desc("intro",summary(extra?extra.totals:markets[0].totals))
   el("market-list").hidden=el("prior").hidden=el("paired").hidden=!extra
   el("choose-market").hidden=!extra
+  el("pp-tools").hidden=!markets.some(x=>x.p==="DCE.pp")
   html("market",markets.map((x,i)=>opt(i,x.label)).join(""))
   if(!extra)return
   table("markets","账户 方案 有成交 净盈利 加压盈利 加压去三盈利 完整通过",markets.map(x=>{
@@ -242,7 +250,17 @@ function compareWith(key){
 function details(){
   const a=b.summary, f=b.counts, e=b.matched
   const annual=b.k==="annual"
-  const pref=annual?"本账户从 2023 年计分，未选中则全年空仓。":summary(m.totals)
+  const post=b.k==="post"
+  const pp=m.items.find(t=>t.k==="post")
+  el("combo-note").hidden=!post
+  el("phase").hidden=!pp
+  if(pp){
+    const r=pp.references
+    desc("combo-note","只用原规则 "+signed(r.original)+" 元，增加周边沿后净额变化 "+signed(pp.summary.net-r.original)+" 元。三条观察策略共用账户时，加入周边沿的净额变化为 "+signed(r.diff)+" 元。")
+    desc("combo-detail","原三条共用资金 "+signed(r.common)+" 元，加入周边沿后 "+signed(r.changed)+" 元。该账户同时只允许一个仓位，此结果与聚丙烯独立账户分开计算。")
+    table("phase-table","周内交易日 笔数 净额 去三笔 加压",pp.phase.map(([d,n,z,t,s])=>["第 "+d+" 日",n,colored(z),colored(t),colored(s)]))
+  }
+  const pref=post?"此账户不计入 220 组固定检验。原信号和周边沿合用一份资金，发生冲突时优先保留原信号。":annual?"本账户从 2023 年计分，未选中则全年空仓。":summary(m.totals)
   desc("help",pref+" 滑动查看每个交易日。曲线包含未交易日。")
   desc("idea",b.text)
   const why=b.reasons.filter(a=>!a.includes("校正")&&!a.includes("敏感性")&&!a.includes("统计")).slice(0,3)
@@ -252,8 +270,8 @@ function details(){
     metric("日末最大回撤",money(a.dd),pct(a.dd_pct,4)+"　超限 "+a.breach+" 笔")+
     metric("扣掉最大三笔盈利",colored(a.ex3),a.trades+" 笔　胜率 "+pct(a.winrate,1)))
   html("paid","毛额 "+signed(a.gross)+"　手续费 "+money(a.fee)+"　滑点 "+money(a.slip)+"　盈利因子 "+(a.factor==null?"—":a.factor.toFixed(3)))
-  table("years","年度 "+(annual?"实际选择 ":"")+"笔数 净额 加压 延迟十五分钟",
-    b.years.map(y=>[y.year,...(annual?[y.selected]:[]),y.n,colored(y.net),colored(y.stress),colored(y.delay)]))
+  table("years","年度 "+(annual?"实际选择 ":"")+"笔数 净额 加压 延迟十五分钟"+(post?" 只用原规则 变化":""),
+    b.years.map(y=>[y.year,...(annual?[y.selected]:[]),y.n,colored(y.net),colored(y.stress),colored(y.delay),...(post?[colored(y.before),colored(y.net-y.before)]:[])]))
   table("grid","规则 保护 笔数 净额 加压 去三笔 回撤 超限 结论",m.items.map((q,i)=>{
     const u=q.summary
     const t=['<button type="button" data-row="'+i+'">'+(q.key===b.key?"✓ ":"")+q.label+"</button>",q.protect,u.trades,colored(u.net),colored(q.sensitivity[2][1]),colored(u.ex3),money(u.dd),u.breach,q.gate]
@@ -263,13 +281,13 @@ function details(){
   const [signals,held,budget,capital,conflicts,band,empty,trades]=stage.map(k=>f[k]||0)
   desc("rejected","候选 "+signals+" 次。持仓中跳过 "+held+"，超预算 "+budget+"，保证金不足 "+capital+"，同日冲突 "+conflicts+"，开盘越界 "+band+"，无量 "+empty+"，最终成交 "+trades+"。")
   const row=(name,v,stress)=>[name,v.trades,signed(v.gross),money(v.fee+v.slip),colored(v.net),colored(stress),money(v.dd),v.over_cap,v.breach]
-  table("clocks","判断与持有上限 笔数 毛额 成本 净额 加压 回撤 超预算开仓 实际超限",annual?[]:
+  table("clocks","判断与持有上限 笔数 毛额 成本 净额 加压 回撤 超预算开仓 实际超限",annual||post?[]:
     [row("每周判断 · 原定上限",a,b.sensitivity[2][1]),...["daily","quick","daily_quick","independent"].map(k=>{
       const [,v,s]=b.clocks.find(t=>t[0]===k)
       return row(otherNames[k],v,s)
     })])
-  el("cost-note").hidden=annual
-  desc("matched",e?"固定全部入场时刻，只将持有上限改为八个交易日，净额 "+signed(e.same_fast)+" 元。原方案相对它多赚 "+e.better+" 笔、少赚 "+e.worse+" 笔，"+e.equal+" 笔不变，净额差 "+signed(e.advantage)+" 元。":"本账户仅作逐年选取对照，未参加 220 组筛选。")
+  el("cost-note").hidden=annual||post
+  desc("matched",post?"同日有两个可执行信号时只允许原策略入场。下方交易明细按实际开仓规则分列。":e?"固定全部入场时刻，只将持有上限改为八个交易日，净额 "+signed(e.same_fast)+" 元。原方案相对它多赚 "+e.better+" 笔、少赚 "+e.worse+" 笔，"+e.equal+" 笔不变，净额差 "+signed(e.advantage)+" 元。":"本账户仅作逐年选取对照，未参加 220 组筛选。")
   table("tests","情景 净额 笔数 回撤 去前三笔 超限",b.sensitivity.map(([name,n,count,dd,r,c])=>[name,colored(n),count,money(dd),colored(r),c]))
   desc("failures",b.reasons.length?"未通过的条件包括"+b.reasons.join("、")+"。":b.gate)
   table("bounds","区块长度 单项下界 220项校正 1000项校正",b.bounds.map(([n,a,z,x])=>[n+" 日",colored(a),colored(z),colored(x)]))
@@ -308,7 +326,7 @@ function chooseRule(key,stop){
   position=days.length-1
   baseLine=line(b.series.base)
   details()
-  compareWith(options.includes(contrast)?contrast:"stress")
+  compareWith(key==="post"?"original":options.includes(contrast)?contrast:"stress")
 }
 function chooseMarket(i){
   m=markets[i]
@@ -316,6 +334,13 @@ function chooseMarket(i){
   html("rule",m.items.filter((q,j,v)=>v.findIndex(r=>r.k===q.k)===j).map(q=>opt(q.k,q.label)).join(""))
   chooseRule(m.idea,m.stop)
 }
+function inspectPP(key){
+  chooseMarket(markets.findIndex(z=>z.p==="DCE.pp"))
+  chooseRule(key,key==="post"?"post":"hour")
+  el("focus").scrollIntoView({block:"start"})
+}
+listen("focus-pp","click",()=>inspectPP("fade"))
+listen("focus-combo","click",()=>inspectPP("post"))
 listen("market","change",e=>chooseMarket(+e.target.value))
 listen("rule","change",e=>chooseRule(e.target.value,b.h))
 listen("stop","change",e=>chooseRule(b.k,e.target.value))

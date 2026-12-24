@@ -5,7 +5,7 @@ import argparse
 from collections import Counter
 from statistics import correlation
 from types import SimpleNamespace
-from medium_source import HERE, PRODUCTS, YEARS, DAYS, WEEK, START, week, require, read, publish, costs, limit
+from medium_source import HERE, PRODUCTS, YEARS, DAYS, WEEK, START, week, require, read, publish, costs, limit, variant
 from medium_book import Policy, run, Result
 from medium_eval import results
 from medium_data import Universe, load
@@ -14,7 +14,7 @@ from medium_contrasts import save
 from medium_statistics import WIDTHS, synchronized
 from medium_watch import PP, CORN, FUEL, COMMON, PREVIOUS, MOVES, archive_series, retry
 from watch_capacity import select as admission, path_for, finer, book, tariff
-from cashbook import price, Account, Record, operate
+from cashbook import price, Account, Record, operate, path_key
 
 TARGET = read(HERE / "overlap-plan.json")["target"]
 SYMBOL, IDEA, STOP = TARGET.split("/")
@@ -125,8 +125,19 @@ def candidate(row):
     return dict(side=sign, risk=risk, reserve=reserve, products=[SYMBOL], months=[row.symbol])
 
 
-def path_at(i, row, side, minutes):
-    key = "h" + ("+" if side > 0 else "-") + ("fast" if minutes == 5 else "coarse_fast")
+def variant_offer(code, entry, case):
+    if case != "reverse":
+        return entry
+    require(code in (PP, NEW), "REVERSE_SCOPE")
+    result = {**entry, "side": -entry["side"]}
+    if code == PP:
+        result.update(risk=entry["reverse_risk"], reserve=entry["reverse_reserve"])
+    return result
+
+
+def path_at(i, row, side, minutes, case="base"):
+    require(minutes == 5 or (minutes == 15 and case in ("base", "stress", "quarter")), "PP_CLOCK")
+    key = "h" + ("+" if side > 0 else "-") + variant("quarter" if minutes == 15 else case, True)
     rec = row.paths[key]
     if isinstance(rec, str):
         return rec
@@ -146,8 +157,9 @@ def path_at(i, row, side, minutes):
     )
 
 
-def funded(rows, data, choices, minutes, case, append):
+def funded(rows, data, choices, minutes, case, append, *, observations=None):
     """Do not attempt to fill the new signal if a pre-existing signal used up the date."""
+    require(case in MOVES or set(choices) <= {PP}, "CANDIDATE_SCOPE")
     a = Account(list(DAYS), [0] * len(DAYS))
     count = Counter()
     occupied = -1
@@ -158,9 +170,9 @@ def funded(rows, data, choices, minutes, case, append):
             p, k = code.split("/")
             item = old["events"].get(p, {}).get(k)
             if item:
-                options.append((code, item))
+                options.append((code, variant_offer(code, item, case)))
         if append and WEEK[i] and (event := candidate(group.get(SYMBOL))):
-            options.append((NEW, event))
+            options.append((NEW, variant_offer(NEW, event, case)))
         count["signals"] += len(options)
         if i <= occupied:
             count["held"] += len(options)
@@ -173,7 +185,9 @@ def funded(rows, data, choices, minutes, case, append):
         code, entry = selected
         side = entry["side"]
         if code == NEW:
-            path = path_at(i, group[SYMBOL], side, minutes)
+            path = path_at(i, group[SYMBOL], side, minutes, case)
+        elif code == PP:
+            path = entry["paths"][path_key("base" if case == "quarter" else case)]
         else:
             path, _ = path_for(code, entry, True)
         if isinstance(path, str):
@@ -182,7 +196,7 @@ def funded(rows, data, choices, minutes, case, append):
             a.stages[path] += 1
             continue
         leg = SimpleNamespace(**path)
-        debit = price(leg, case)
+        debit = price(leg, case if case != "quarter" else "base")
         occupied = i + len(debit.pnl) - 1
         require(DAYS[occupied] == leg.through and DAYS[i][:4] == DAYS[occupied][:4], "HORIZON")
         require(not a.orders or a.orders[-1].leg.end < leg.start, "BUSY")
@@ -219,6 +233,8 @@ def funded(rows, data, choices, minutes, case, append):
         "REASONS",
     )
     require(a.cash == START + sum(a.net) and a.metric["over_cap"] == a.metric["margin_call"] == 0, "MARGIN")
+    if observations is not None:
+        observations.update(count)
     return a
 
 

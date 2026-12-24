@@ -5,15 +5,60 @@ from collections import Counter
 from statistics import median
 import argparse
 from medium_source import PRODUCTS, IDEAS, STOPS, WEEK, require
-from medium_eval import results
+from medium_eval import results, Result, price
 from medium_data import load
 from medium_contrasts import save
-from medium_labels import title, MARKETS, TYPES
+from medium_labels import title, MARKETS, TYPES, EXITS, cny, point
 
 GROUPS = "类型 范围 保护 账户 有成交 成交笔次 跨日笔次 超限笔次 超限独立记录 正毛额 扣手续费后仍正 正净额 加压正 延迟正 去三正 加压去三正 至2025年正 至2025年加压正 至2025年及2026年均正 去最佳年正 经济通过 完整通过"
 CLOCKS = "品种 代码 保护 观测周 发信号周 方向冲突周 去重方向数 原始候选 持仓跳过 预算不足 保证金不足 越界 无量 成交笔次 成交开盘数 成交开盘方向数 成交开盘平均重复 最大重复 保护退出 持满上限 换月 期末 实际超限"
 NAMES = dict(single="全部单品种", common="共用资金", all="全部正式", annual="逐年选择")
-POLICY = "账户 可比较 日判断正 周判断正 日判断加压正 周判断加压正 日判断成交 周判断成交 日成本中位数元 周成本中位数元 节省成本中位数元 毛额差中位数元 净额差中位数元 周净额较高 周净额较低 同额 周加压较高 节省费用但仍亏损 净额从负转正 净额从正转负 可延长笔次 延长后实际改变 延长后改善 延长后变差"
+POLICY = "账户 可比较 日判断正 周判断正 日判断加压正 周判断加压正 日判断成交 周判断成交 日成本中位数元 周成本中位数元 节省成本中位数元 毛额差中位数元 净额差中位数元 周净额较高 周净额较低 同额 周加压较高 节省费用但仍亏损 净额从负转正 净额从正转负 可延长笔次 退出K线改变 退出净额改变 同K线异净额 异K线同净额 延长后改善 延长后变差"
+
+
+DURATION = (
+    "编号 交易合约 方向 入场K线 8日退出K线 中期退出K线 8日原因 中期原因 K线变动 净额变动 8日净额元 中期净额元 增量元"
+)
+
+
+def duration_cash(data, key, b):
+    px = Counter()
+    rows = []
+    for t in b["orders"]:
+        r = data.rows[t["begin"]][t["p"]]
+        old = Result(*r.paths[t["path"][:2] + "fast"])
+        earlier = price(t["p"], old, "base").net
+        diff = t["net"] - earlier
+        timing = t["exit"] != old.end_minute
+        if not timing and not diff:
+            continue
+        require(not t["fast"] and t["entry"] == old.start_minute and t["exit"] >= old.end_minute, "LATER")
+        px.update(clock=int(timing), cash=int(diff != 0), same_net=int(diff == 0), same_bar=int(not timing), delta=diff)
+        rows.append(
+            [
+                key,
+                t["contract"],
+                "多" if t["side"] == 1 else "空",
+                point(t["entry"]),
+                point(old.end_minute),
+                point(t["exit"]),
+                EXITS[old.reason],
+                EXITS[t["why"]],
+                int(timing),
+                int(diff != 0),
+                cny(earlier),
+                cny(t["net"]),
+                cny(diff),
+            ]
+        )
+    m = b["matched"]
+    require(
+        px["delta"] == m["advantage"]
+        and px["clock"] == len(b["orders"]) - m["unchanged"]
+        and px["cash"] == m["better"] + m["worse"],
+        "CLOCK_COST",
+    )
+    return px, rows
 
 
 def positive(a, year=2025):
@@ -140,6 +185,7 @@ def turnover(group):
         sum(m["net"] < 0 < u["net"] for m, u in zip(a, d, strict=True)),
         sum(v["slow"] for v in holds),
         changed,
+        *[sum(b["movement"][k] for b in paired) for k in ("cash", "same_bar", "same_net")],
         sum(v["better"] for v in holds),
         sum(v["worse"] for v in holds),
     ]
@@ -156,6 +202,11 @@ def release(check=False):
         annual=list(result["annual"].values()),
     )
     data = load()
+    examples = []
+    for key, b in result["primary"].items():
+        b["movement"], rows = duration_cash(data, key, b)
+        examples.extend(rows)
+    save("duration-change", DURATION, examples, check)
     report = []
     alternatives = []
     clocks = []

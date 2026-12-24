@@ -49,8 +49,17 @@ for(const file of names){
   }
   for(const [mi,m] of data.markets.entries()){
     assert.deepEqual(JSON.parse(read("products/"+m.p+"-result.json")),m)
-    assert.equal(m.items.length,m.p==="all"?20:21)
-    assert.equal(m.totals.active,m.items.filter(q=>q.k!=="annual"&&q.fills.length).length)
+    assert.equal(m.items.length,m.p==="all"?20:m.p==="DCE.pp"?22:21)
+    assert.equal(m.totals.active,m.items.filter(q=>!["annual","post"].includes(q.k)&&q.fills.length).length)
+    if(m.p==="DCE.pp"){
+      actions["focus-combo.click"]()
+      assert.equal(nodes.rule.value,"post")
+      assert(!nodes["combo-note"].hidden&&!nodes.phase.hidden)
+      assert(nodes["combo-note"].textContent.includes("6,150.07"))
+      actions["focus-pp.click"]()
+      assert.equal(nodes.rule.value,"fade")
+      assert.equal(nodes.stop.value,"hour")
+    }
     actions["market.change"](value(mi))
     assert.equal(nodes.rule.value,m.idea)
     assert.equal(nodes.stop.value,m.stop)
@@ -58,7 +67,8 @@ for(const file of names){
       selectable++
       actions["rule.change"](value(b.k))
       actions["stop.change"](value(b.h))
-      assert.equal(nodes.stop.disabled,b.k==="annual")
+      assert.equal(nodes.stop.disabled,["annual","post"].includes(b.k))
+      assert.equal(nodes["combo-note"].hidden,b.k!=="post")
       assert.equal(nodes.idea.textContent,b.text)
       assert(nodes.numbers.innerHTML.includes(fmt(b.summary.net)))
       assert(nodes.grid.innerHTML.includes("✓ "+b.label))
@@ -73,7 +83,8 @@ for(const file of names){
       }
       for(const [key,series] of Object.entries(b.series)){
         if(key==="base")continue
-        if(key==="daily"||key==="quick")assert.equal(sum(series.map(q=>q[1])),b.clocks.find(y=>y[0]===key)[1].net)
+        if(key==="original"||key==="fade")assert.equal(sum(series.map(q=>q[1])),b.references[key])
+        else if(key==="daily"||key==="quick")assert.equal(sum(series.map(q=>q[1])),b.clocks.find(y=>y[0]===key)[1].net)
         else assert.equal(sum(series.map(q=>q[1])),b.sensitivity[key==="stress"?2:3][1])
         actions["other.change"](value(key))
         actions["day.input"](value(1445))

@@ -129,12 +129,75 @@ def total(items):
     )
 
 
+def pp_combination():
+    r = read(HERE / "pp-review.json.gz")
+    require(r["post_selection"] and not r["eligible"], "PP_POST")
+    v = r["view"]
+    m = r["metrics"]
+    a = m["base"]
+    f = v["counts"]
+    parent = r["details"]["base"]["incumbent"]
+    earlier = read(HERE / "overlap.json.gz")
+    c = earlier["comparisons"]["15/base/three"]
+    dates = [
+        dict(
+            year=y,
+            net=a["annual"][y],
+            n=a["counts"][y],
+            selected="",
+            stress=m["stress"]["annual"][y],
+            delay=m["delay"]["annual"][y],
+            before=parent["annual"][y],
+        )
+        for y in sorted(a["annual"])
+    ]
+    return dict(
+        key="DCE.pp/post",
+        k="post",
+        h="post",
+        label="原回摆优先，空仓再试周边沿",
+        protect="各用原保护",
+        text="聚丙烯独立账户。原来的区间回摆优先。没有持仓和优先候选时，在周初尝试周边沿回摆。原规则未成交当天不补单。此组合在看过研究结果后提出。",
+        start=0,
+        summary=display(a),
+        counts={**f, "conflicts": f.get("competing", 0)},
+        years=dates,
+        series=v["series"],
+        fills=v["fills"],
+        reasons=[REASONS[k] for k in r["screen"]["failed"]],
+        gate="事后对照 · 未通过完整检验",
+        bounds=[[t["base"][k] for k in ("width", "low", "corrected", "joint")] for t in r["limits"]],
+        sensitivity=[
+            [SCENARIOS[k], m[k]["net"], m[k]["trades"], m[k]["dd"], m[k]["ex3"], m[k]["breach"]] for k in CASES
+        ],
+        references=dict(
+            original=parent["net"],
+            fade=earlier["timing"]["1/base"]["net"],
+            common=c["original"]["net"],
+            changed=c["alternative"]["net"],
+            diff=c["increment"]["net"],
+        ),
+        phase=[
+            [
+                k,
+                earlier["timing"][f"{k}/base"]["trades"],
+                earlier["timing"][f"{k}/base"]["net"],
+                earlier["timing"][f"{k}/base"]["ex3"],
+                earlier["timing"][f"{k}/stress"]["net"],
+            ]
+            for k in range(1, 6)
+        ],
+    )
+
+
 def market(p, results):
     selected = [results["primary"]["/".join((p, k, h))] for k in IDEAS for h in STOPS]
     preferred = prefer(selected)
     data = [pack("/".join((p, v["idea"], v["stop"])), v) for v in selected]
     if p != "all":
         data.append(pack(p + "/annual", results["annual"][p]))
+    if p == "DCE.pp":
+        data.append(pp_combination())
     return dict(
         p=p, label=MARKETS[p], totals=total(selected), items=data, idea=preferred["idea"], stop=preferred["stop"]
     )
