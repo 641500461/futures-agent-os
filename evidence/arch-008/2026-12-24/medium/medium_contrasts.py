@@ -22,7 +22,7 @@ CONTRASTS = (
     ("blend", "trend"),
     ("blend", "cross"),
 )
-HEADER = "编号 品种 规则 初始保护 原始状态 次数 同开盘可比数 其中越界 其中无量 预估风险均值元 毛额均值元 成本均值元 净额均值元 加压均值元 反向均值元 加压反向均值元 优于反向笔数 反向持平笔数 加压优于反向笔数"
+HEADER = "编号 品种 规则 初始保护 原始状态 次数 同开盘可比数 其中越界 其中无量 预估风险均值元 毛额均值元 成本均值元 净额均值元 加压均值元 反向均值元 加压反向均值元 优于反向笔数 反向持平笔数 加压优于反向笔数 两边都亏 其中相同亏损"
 SWITCHES = "代码 品种 参照 试验 初始保护 情景 原笔数 新笔数 相同笔数 去除笔数 新增笔数 相同净额元 去除净额元 新增净额元 原毛额元 新毛额元 节省成本元 原净额元 新净额元 净变化元"
 
 
@@ -122,6 +122,8 @@ def conditional(sample):
         sum(t["voted"] > t["opposite"] for t in values),
         sum(t["voted"] == t["opposite"] for t in values),
         sum(t["net_stress"] > t["rev_stress"] for t in values),
+        sum(max(t["voted"], t["opposite"]) < 0 for t in values),
+        sum(t["voted"] == t["opposite"] < 0 for t in values),
     ]
 
 

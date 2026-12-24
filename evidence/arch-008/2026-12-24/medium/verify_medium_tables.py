@@ -223,6 +223,7 @@ def diagnostic_totals(ledgers):
             if status == "trades":
                 need(abs(net * 100 * n - m["net"]) <= Decimal("0.005") * n and n == m["trades"], "MEAN_PNL")
             need(int(row["优于反向笔数"]) + int(row["反向持平笔数"]) <= n, "PAIRED_N")
+            need(0 <= int(row["其中相同亏损"]) <= int(row["两边都亏"]) <= n, "PAIRED_LOSSES")
         else:
             need(row["净额均值元"] == row["反向均值元"] == "", "UNMATCHED")
     rows = list(table("switches"))
@@ -363,6 +364,53 @@ def pp_accounts(calendar):
         n += 1
         need(sum(value(r[str(y) + "元"]) for y in range(2021, 2027)) == value(r["净额元"]), "TIMING_YEAR")
     return n
+
+
+def paired_readback(trades):
+    original = {
+        (k, t["入场北京时间"]): t
+        for k, tx in trades.items()
+        if k.endswith("/hour") and not k.startswith("all/")
+        for t in tx
+    }
+    observed = list(table("protection-entries"))
+    for r in observed:
+        t = original.pop((r["编号"], r["入场K线"]))
+        need(
+            r["合约"] == t["合约"] and r["方向"] == t["方向"] and value(r["小时正向元"]) == value(t["净额元"]),
+            "OPEN_MATCH",
+        )
+        need(
+            value(r["小时风险元"]) == value(t["风险估计元"]) <= value(r["单笔预算元"]) == value(t["预算元"]),
+            "MATCH_CAP",
+        )
+        need((value(r["日线风险元"]) <= value(r["单笔预算元"])) == bool(int(r["两套均可用"])), "ALTERNATIVE_CHECK")
+        r["品种"] = t["品种"]
+    need(not original, "UNCHECKED")
+    summary = list(table("protection"))
+    for row in summary:
+        pos = "小时" if row["初始保护"] == "前一小时" else "日线"
+        cutoff = {"日波幅也可用": "1", "日波幅未获准": "0", "全部": None}[row["分组"]]
+        items = [
+            r
+            for r in observed
+            if row["品种"] in ("全部单品种", r["品种"]) and (cutoff is None or cutoff == r["两套均可用"])
+        ]
+        vals = [(value(r[pos + "正向元"]), value(r[pos + "反向元"])) for r in items]
+        need(
+            len(vals) == int(row["笔次"]) and sum(max(a, b) < 0 for a, b in vals) == int(row["两边都亏"]), "PAIRED_LOSS"
+        )
+        for k in ("正向", "反向", "加压正向", "加压反向"):
+            if not items:
+                continue
+            key = pos + k.replace("加压", "") + ("加压" if k.startswith("加压") else "") + "元"
+            need(
+                abs(sum(value(r[key]) for r in items) - Decimal(row[k + "均值元"]) * 100 * len(items))
+                <= Decimal("0.005") * len(items),
+                "SIDE_CASH",
+            )
+    need(len(summary) == 66, "PAIR_TABLE")
+    return len(observed) + len(summary)
 
 
 def aggregate_readback(trades):
@@ -552,7 +600,7 @@ def checks():
     )
     episodes = examine_pairs()
     watch()
-    extra_rows = diagnostic_totals(ledgers) + pp_accounts(dates) + aggregate_readback(trades)
+    extra_rows = diagnostic_totals(ledgers) + pp_accounts(dates) + aggregate_readback(trades) + paired_readback(trades)
     print(
         "CSV verified",
         dict(

@@ -6,7 +6,7 @@
 
 ## 读报告
 
-从总览选账户、判断规则和初始保护。曲线可逐日检查基础和加压、延迟、按日判断、缩短持有上限的净额。设为年度择一时，只看 2023 年开始的可选结果。展开逐笔明细可查看实际交割月、北京时间、入场风险、平仓原因、费用、滑点和每天的权益变动。成交时间表示用于历史撮合的 K 线起点，不能据此推断真实成交秒数。
+从总览选账户、判断规则和初始保护。曲线可逐日检查基础和加压、延迟、按日判断、缩短持有上限的净额。设为年度择一时，只看 2023 年开始的可选结果。选择“与原规则合用（事后比较）”可查看聚丙烯两条规则共用一个账户的表现，第 58 笔对应 2026-08-07 夜盘入场、2026-08-10 交易日计入的周边沿回摆。展开逐笔明细可查看实际交割月、北京时间、入场风险、平仓原因、费用、滑点和每天的权益变动。成交时间表示用于历史撮合的 K 线起点，不能据此推断真实成交秒数。
 
 [聚丙烯](products/DCE.pp.html) · [棉花](products/CZCE.CF.html) · [玉米](products/DCE.c.html) · [燃料油](products/SHFE.fu.html) · [黄金](products/SHFE.au.html) · [沪铜](products/SHFE.cu.html) · [生猪](products/DCE.lh.html) · [铁矿石](products/DCE.i.html) · [豆粕](products/DCE.m.html) · [豆油](products/DCE.y.html)
 
@@ -15,6 +15,8 @@
 - [换手](turnover.csv)与[持有时长](holding.csv)按策略逐一配对，[频率汇总](frequency.csv)只纳入按周、按日两者中至少有一方成交的规则。两组净额中位数的差与各组净额差的中位数通常不同。这里对每组先相减再取中位数。另可看[各对照账户](controls.csv)和[固定做多或做空](baseline.csv)。
 - [按开仓波动环境](regimes.csv)拆分盈亏，[切换前后比较](switches.csv)计算相同、失去和新增交易。[配对结果](pairs.csv)和[双腿明细](pair-legs.csv)包括只成交一腿的敞口。[原有观察策略历史对照](watches.csv)与[消失和新增交易](watch-changes.csv)独立列出。
 - [交易日及主力 K 线覆盖](coverage.csv)和[每次换月](rolls.csv)分别按年度和日期列示。[读取记录](collection.json)和[离线复核](coverage.json)仅含派生统计。根目录下的 CSV 使用元，程序内及 JSON 金额为分，百分比列以百分数表示。
+- [相同入场下的保护方式](protection.csv)和[每笔正反方向](protection-entries.csv)核对两套距离以及原始预算。[退出时间或金额改变的成交](duration-change.csv)区分了同一根 K 线但不同成交价的情形。
+- [聚丙烯周内判断日](pp-timing.csv)、[资金竞争](pp-capacity.csv)、[交易变动清单](pp-changes.csv)、[组合检验](pp-review.csv)、[月度净额](pp-months.csv)与[组合账本](pp-ledger.csv)只作事后研究。这 6 张表与 220 项固定方案分别看。
 
 ## 离线复核
 

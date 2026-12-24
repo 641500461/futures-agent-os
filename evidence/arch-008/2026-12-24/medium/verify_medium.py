@@ -20,6 +20,7 @@ CHECKS = (
     ("medium_overview",),
     ("medium_overlap",),
     ("medium_pp",),
+    ("medium_protection",),
     ("medium_report",),
 )
 
