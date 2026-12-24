@@ -1,0 +1,9 @@
+{
+  "status": "Historical decomposition only. Both endings and incremental trades already seen. No new rule, market request, schedule, tier, selection or promotion.",
+  "accounts": ["PP band only", "Shared PP band then corn retake then fuel versus PP with the original retry"],
+  "policies": ["0.10%", "0.15%"],
+  "costs": ["base", "stress"],
+  "clock": "The same 1446 dates and 311 closed Fridays plus 2026-12-21, existing derived 2021+ session archive only. Verify all eight books against each weekly summary, including marks. No forward data.",
+  "analysis": "Compare on matched dates by rule and entry. Preserve displaced trades as negative contributions. Measure gross, fees, slip, net, drawdown, annual, strongest year excluded, three strongest positive contributions excluded, share of 2026, 252-day windows. In the difference row drawdown and windows are on cumulative excess net, not a difference in drawdowns. Never sum across standalone and shared.",
+  "sensitivity": "Calendar-aligned block bootstrap over full net changes in all 12 paths (eight actual plus four increments) with spread_statistics.synchronized, existing seed, 10, 20 and 40 days, 200000 draws each. Descriptive 5% lower endpoints, with 12 and 2000 as reference multiplicities. The history and selections are not new evidence. An observed extra trade with zero support in a resample cannot justify a positive lower bound."
+}

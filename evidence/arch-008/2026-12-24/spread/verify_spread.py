@@ -12,6 +12,7 @@ ROOT = HERE.parents[3]
 PRIOR = HERE.parents[1] / "2026-12-23"
 CHECKS = (
     ("pp_audit",),
+    ("spread_pp_compare",),
     ("spread_collect",),
     ("spread_audit",),
     *(("spread_training", str(y)) for y in range(2023, 2027)),
