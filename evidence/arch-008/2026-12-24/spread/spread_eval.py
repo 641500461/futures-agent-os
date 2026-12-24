@@ -10,6 +10,7 @@ from spread_collect import assemble
 from spread_audit import audit
 from spread_account import WALK, operate, calendar, metrics, matched, ledger, walk_plan, identity
 from spread_statistics import blocks, grade
+from spread_training import compare
 
 OUTPUT = HERE / "evaluation.json.gz"
 
@@ -118,6 +119,7 @@ def run(check=False):
     pace = src.Pacer()
     require(audit(data, stats, pace) == read(HERE / "projection-check.json"), "MISSING_AUDIT")
     scores = evaluate(data, pace)
+    compare(scores["products"])
     publish(OUTPUT, scores, check)
     print(scores["totals"])
 
