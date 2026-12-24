@@ -197,7 +197,12 @@ def readings(p, archive, item, analysis, inc):
 
 def html(data, title):
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":"))
-    page = TEMPLATE.read_text().replace("@@TITLE@@", escape(title)).replace("@@PAYLOAD@@", text.replace("<", r"\u003c"))
+    page = (
+        TEMPLATE.read_text()
+        .replace("@@TITLE@@", escape(title))
+        .replace("@@PREFIX@@", "../" if data.get("p") else "")
+        .replace("@@PAYLOAD@@", text.replace("<", r"\u003c"))
+    )
     require(
         "@@" not in page and all(w not in page for w in ("https://", "http://", "fetch(", "XMLHttpRequest", "src=")),
         "OFFLINE_REPORT",
@@ -206,6 +211,8 @@ def html(data, title):
 
 
 def generate(archive, results, info, contrasts, coverage, stability, check=False):
+    from spread_supplement import older, hog
+
     products = results["products"]
     shared = dict(
         names=NAMES,
@@ -230,6 +237,8 @@ def generate(archive, results, info, contrasts, coverage, stability, check=False
         p=None,
         markets={p: board(p, products[p], info[p]) for p in PRODUCTS},
         pp=weekly(),
+        old=older(),
+        hog=hog(),
         increments=contrasts["checks"],
     )
     publish(HERE / "report.html", html(home, "十品种期货策略与风险预算"), check)

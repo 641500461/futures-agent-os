@@ -63,13 +63,41 @@
 <div class="scroller pin" id="comparison"></div>
 <p class="note">点击品种进入分档、逐年、交易成本和逐笔明细。各行有独立资金，可能交易相同的合约，净额不可相加。</p>
 </section>
+<section class="section" id="prior">
+<div class="row">
+<h2>上轮的 5,640 个候选，放宽后怎样？</h2>
+<div class="control"><label>品种<select id="oldMarket"></select></label>
+<label>初始止损<select id="oldStop"><option>日波幅</option><option>前一小时</option></select></label></div>
+</div>
+<p class="note">固定上轮十条中期规则和进出时机，每周只在首个交易日判断。每档重算账户权益、占仓与成本，重叠成交分别计数。以下是同一批历史的补充检验。</p>
+<div class="scroller pin" id="oldTable"></div>
+<p class="readout" id="oldMessage" aria-live="polite"></p>
+<p class="note">“改善 / 下降”与每笔上限 0.10% 时的净额比较。“去三笔仍正”要求基础和加压两种情景都能去掉各自最大三笔盈利。超限指实际亏损大于当时限额。</p>
+<details><summary>查看通过收益与风险筛选的组合</summary>
+<div class="scroller pin" id="oldSurvivors"></div>
+<p class="note">列出全部 1,200 组中通过收益、分期、样本、费用与风险要求的对象。下界取 10、20、40 日三种连续区块中最低的一个。校正后仍须为正。</p>
+</details>
+<p class="note"><a href="@@PREFIX@@medium-tiers.csv">按品种和预算汇总</a>　<a href="@@PREFIX@@medium-rules.csv">每条规则的增减和分年净额</a></p>
+</section>
+<section class="section" id="hog">
+<div class="row">
+<h2>生猪的收益来自比价还是方向？</h2>
+<div class="control"><label>起始年份<select id="hogYear"><option>2023</option><option>2021</option></select></label>
+<label>成本<select id="hogCost"><option value="base">基础</option><option value="stress">加压</option></select></label></div>
+</div>
+<p class="note">观察过结果后的对照。原组合按年选择，2023 年起连续四次选中生猪与玉米的比价突破，预算 1.00%。两种单腿对照各自重算生猪止损、出场和下一次进场。固定方向仍交易两腿。</p>
+<div class="scroller pin" id="hogTable"></div>
+<div id="hogMessage" class="readout" aria-live="polite"></div>
+<p class="note">固定方向与随机对照只覆盖 2023 年起的触发日。打乱方向保留了每年的多空次数，会破坏信号的时间顺序。结果只用于解释，不产生新的准入资格。</p>
+<p class="note"><a href="@@PREFIX@@products/DCE.lh.html?book=walk">逐笔看生猪滚动结果</a>　<a href="@@PREFIX@@control-summary.csv">全部对照情景</a>　<a href="@@PREFIX@@leg-risk.csv">同进同出分腿核算</a></p>
+</section>
 <section class="section" id="weekly">
 <div class="row"><h2>聚丙烯每周对照</h2><div class="control">
 <label>账户<select id="ppScope"><option>仅聚丙烯</option><option>三条共用</option></select></label>
 <label>成本<select id="ppCost"><option>基础</option><option>加压</option></select></label>
 </div></div>
 <p>新对照从 2026-12-25 交易日开始，首个周末最早在 12 月 26 日处理。原聚丙烯、玉米及燃料油的策略和预算保持原样。三条共用时只改聚丙烯单独策略，燃料油价差的两条腿沿用原预算。</p>
-<p class="label">以下为原有规则的历史重放，未计入新增验证</p>
+<p class="label">以下只比较原有聚丙烯区间回摆的两档历史结果，不含本次 T4 期限策略，未计入新增验证</p>
 <div id="ppStats" class="stats compact"></div>
 <div class="scroller" id="ppMetrics"></div>
 <figure class="after">
@@ -292,9 +320,27 @@ function weekly(){
  table("ppMetrics",["预算","平仓","手续费与滑点","净额元","最大回撤元"],[a,b].map((v,i)=>[i?"0.15%":"0.10%",v.closed,cash(v.fees),ink(v.net),cash(v.dd)]));
  chart("ppChart","ppRange","ppRead",pp.days,[b.values,a.values],["0.15%","0.10%"]);
 }
+function reconsider(){
+ const scope=$("oldMarket").value, stop=$("oldStop").value, all=D.old.summary[scope+"|"+stop];
+ const total=scope==="all"?100:10;
+ table("oldTable",["预算","候选","占仓","预算拦截","成交","实亏超限","改善 / 下降","加压仍正","去三笔仍正"],all.map((v,i)=>[
+    rate(D.tiers[i]),int(v.候选),int(v.持仓冲突),int(v.风险预算拦截),int(v.成交),v.实亏超限,
+    i?v.比千元提高+" / "+v.比千元降低:"基准",v.基础加压均正,v.两情景去三大盈利均正
+ ]));
+ const a=all[0],b=all[1],delta=b.成交-a.成交, subject=scope==="all"?"十品种":D.names[scope];
+ text("oldMessage",subject+" · "+stop+"止损　预算从 0.10% 提至 0.15%，成交"+(delta>0?"多 "+int(delta)+" 笔":delta<0?"少 "+int(-delta)+" 笔":"笔数不变")+"。"+total+" 组中 "+b.比千元提高+" 组净额提高，"+b.比千元降低+" 组下降，"+(total-b.比千元提高-b.比千元降低)+" 组持平。");
+}
+function hogReview(){
+ const year=$("hogYear").value,cost=$("hogCost").value, paths=D.hog.rows[year+"|"+cost];
+ const titles=["比价 · 双腿","比价 · 仅生猪","自身突破 · 仅生猪","固定空生猪多玉米","固定多生猪空玉米"];
+ table("hogTable",["信号与持仓","候选","笔数","手续费和滑点","净额元","去三笔元","日末回撤元","胜率","盈利因子","超限"],paths.map((r,i)=>[
+    titles[i],r.signals,r.trades,cash(r.fee+r.slip),ink(r.net),ink(r.ex3),cash(r.dd),ratio(r.winrate),fct(r.factor),r.breach
+ ]));
+ text("hogMessage",year==="2023"?("保留每年的方向次数，在 "+paths[0].signals+" 个触发日上打乱方向 "+int(D.hog.n)+" 次。"+ratio(100*D.hog.above[cost]/D.hog.n)+" 的重放净额超过原组合。"):"2021 年起采用全段固定规则。含前两年训练数据，不能视为独立的滚动检验。");
+}
 function home(){
  $("board").hidden=false;
- set("navigation",link("#risk","分档比较")+link("#reference","品种明细")+link("#weekly","聚丙烯周度对照"));
+ set("navigation",link("#risk","分档比较")+link("#reference","品种明细")+link("#prior","上轮复算")+link("#hog","生猪对照")+link("#weekly","聚丙烯周度对照"));
  text("lede","按 10 个品种、12 条规则和 6 档风险预算分别回放。比较放宽后新增的机会、占用资金挤掉的交易，以及手续费和滑点对结果的影响。");
  const all=Object.values(D.markets),total=k=>sum(all.map(v=>v[k])),steps=k=>sum(all.map(v=>v.steps[k])),n=720;
  const walk=all.filter(m=>m.walk.gate.strong).length;
@@ -307,7 +353,14 @@ function home(){
  set("family",opt("all","全部规则")+["P","T","Q"].map(k=>opt(k,D.families[k])).join(""));
  $("measure").onchange=$("family").onchange=matrix;
  $("pick").onchange=compare;$("ppScope").onchange=$("ppCost").onchange=weekly;
- matrix();compare();weekly();
+ set("oldMarket",opt("all","十品种计数")+D.order.map(v=>opt(v,D.names[v])).join(""));
+ $("oldMarket").value="all";$("oldStop").value="日波幅";$("hogYear").value="2023";$("hogCost").value="base";
+ $("oldMarket").onchange=$("oldStop").onchange=reconsider;
+ $("hogYear").onchange=$("hogCost").onchange=hogReview;
+ table("oldSurvivors",["品种","规则","初始止损","预算","成交","净额元","加压净额","加压去三笔","日末回撤元","单项下界","校正下界"],D.old.selected.map(v=>[
+    D.names[v.product],v.idea,v.stop==="wide"?"日波幅":"前一小时",rate(v.tier),v.trades,ink(v.net),ink(v.shock),ink(v.drop),cash(v.dd),ink(v.low),ink(v.wide)
+ ]));
+ matrix();compare();reconsider();hogReview();weekly();
 }
 let active,position=0;
 const fmtLegs=v=>v.months.map((c,j)=>((j?-1:1)*v.side>0?"多 ":"空 ")+c).join("　");
@@ -410,6 +463,7 @@ function choose(tag,save=false){
     const second=k.startsWith("P")?"同步交易 "+peer[1]+"，两腿反向，各一手。":defs[1]==="curve"?"同步交易主力与指定后月，各一手。":"";
     description=defs[3]+(k==="Q4"?"另要求"+D.profiles[peer[3]]+"。":"")+second+"持有上限 "+defs[2]+" 个后续交易日。";
  }
+ if(p==="DCE.pp" && k==="T4")description+=" 这是本轮的期限策略，周度观察仍用此前的聚丙烯区间回摆。";
  text("description",description);
  diagnostic();
  if(save&&window.history&&window.history.replaceState){
@@ -442,7 +496,8 @@ function instrument(){
  $("tradeChooser").onchange=()=>showOrder(Number($("tradeChooser").value));
  $("previous").onclick=()=>showOrder(Math.max(0,position-1));
  $("next").onclick=()=>showOrder(Math.min(active.orders.length-1,position+1));
- choose(new URLSearchParams(window.location.search).get("book"));
+ const query=new URLSearchParams(window.location.search).get("book");
+ choose(query===null && p==="DCE.lh"?"walk":query);
 }
 if(p)instrument();else home();
 coverage();

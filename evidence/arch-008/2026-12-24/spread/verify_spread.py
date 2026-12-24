@@ -18,6 +18,9 @@ CHECKS = (
     ("spread_eval",),
     ("spread_increments",),
     ("spread_stability",),
+    ("spread_allocation",),
+    ("spread_controls",),
+    ("spread_medium",),
     ("spread_exports",),
     ("spread_report",),
 )

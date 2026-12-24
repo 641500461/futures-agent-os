@@ -9,7 +9,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const read=p=>fs.readFileSync(path.resolve(root,p),"utf8");
 const products=JSON.parse(read("rules.json")).peers;
 const pages=["report.html",...Object.keys(products).map(p=>"products/"+p+".html")];
-let profiles=0,positions=0,weekly=0,comparisons=0,charts=0;
+let profiles=0,positions=0,weekly=0,comparisons=0,charts=0,supplement=0;
 const sum=a=>a.reduce((s,v)=>s+v,0);
 const cash=v=>(v/100).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
 function links(body,file,ids){
@@ -57,6 +57,27 @@ for(const file of pages){
   assert(nodes.coverage.textContent.includes(String(data.p?data.coverage[data.p].rolls:275)));
   links(markup+nodes.navigation.innerHTML+nodes.links.innerHTML,file,ids);
   if(!data.p){
+    for(const code of ["all",...data.order])for(const stop of ["前一小时","日波幅"]){
+      nodes.oldMarket.value=code;nodes.oldStop.value=stop;nodes.oldStop.onchange();
+      shape(nodes.oldTable,6);
+      const counts=data.old.summary[code+"|"+stop];
+      assert.equal(counts.length,6);
+      assert(counts.every(q=>q.候选===q.持仓冲突+q.风险预算拦截+q.价带拦截+q.成交));
+      assert(nodes.oldMessage.textContent.includes(stop));
+      assert(!/undefined|NaN/.test(nodes.oldTable.innerHTML));
+      supplement++;
+    }
+    shape(nodes.oldSurvivors,data.old.selected.length);
+    for(const year of ["2021","2023"])for(const cost of ["base","stress"]){
+      nodes.hogYear.value=year;nodes.hogCost.value=cost;nodes.hogCost.onchange();
+      shape(nodes.hogTable,year==="2021"?3:5);
+      for(const r of data.hog.rows[year+"|"+cost]){
+        assert.equal(r.gross-r.fee-r.slip,r.net);
+        assert(nodes.hogTable.innerHTML.includes(cash(r.net)));
+      }
+      assert(!/undefined|NaN/.test(nodes.hogTable.innerHTML+nodes.hogMessage.textContent));
+      supplement++;
+    }
     for(const f of ["all","P","T","Q"]){
       for(const m of ["fit","blocked","fills","both","ex3","breach"]){
         nodes.family.value=f;nodes.measure.value=m;nodes.measure.onchange();
@@ -131,4 +152,5 @@ for(const file of pages){
   }
 }
 assert.equal(profiles,730);assert(positions>0);assert.equal(weekly,4);
-console.log(JSON.stringify({pages:pages.length,profiles,positions,weekly,comparisons,charts}));
+assert.equal(supplement,26);
+console.log(JSON.stringify({pages:pages.length,profiles,positions,weekly,comparisons,charts,supplement}));
