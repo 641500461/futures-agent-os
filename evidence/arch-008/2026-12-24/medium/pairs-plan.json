@@ -1,0 +1,39 @@
+{
+  "scope": "Prespecified diagnostic before viewing any medium strategy result. Supplement the one-position primary tests with two distinct products in the same budget, each one lot. No dependence on paired registration or atomic execution.",
+  "universe": "Use only the 10 project products and the same dated, past-only factors on the first session of each exchange week. Require identical scheduled exchange open time, so different day/night schedules cannot be combined. Signals use prior data only.",
+  "pairs": {
+    "extremes": "Long an upper-tail rank and short a lower-tail rank. Ties at a rank boundary excluded. Require the long risk-adjusted momentum sum to be positive and the short negative.",
+    "cross": "As in approved relative signal, enter the strong and weak sides if their completed-week, 20-day and micro conditions confirm.",
+    "residual": "Use opposite signed peer-adjusted momentum signals with the same 20/105-day separation and prior close checks.",
+    "linked": "Among prelisted pairs, buy the stronger, sell the weaker on an absolute gap of at least 2.0 in the sum of z20,z60,z120. No absolute sign filter."
+  },
+  "links": [
+    [
+      "DCE.pp",
+      "SHFE.fu"
+    ],
+    [
+      "DCE.c",
+      "DCE.m"
+    ],
+    [
+      "DCE.y",
+      "DCE.m"
+    ],
+    [
+      "DCE.y",
+      "SHFE.fu"
+    ],
+    [
+      "SHFE.cu",
+      "DCE.i"
+    ],
+    [
+      "SHFE.au",
+      "SHFE.cu"
+    ]
+  ],
+  "selection": "Among concurrently scheduled eligible pairs, take greatest signed signal separation then lexicographic keys, using the residual scores in the residual test and the 3 normalized return sum otherwise. Skip over-budget pairs before consulting fills. If neither can match, no other attempt. Both stop conventions, same 32-day clock and 10 scenarios as the primary study.",
+  "exposure": "Use one CNY 1 million account. Sum both pre-trade risks, sum both margins, no offset, one combined cap. Send both hypothetical legs independently at first opening. If one misses, keep the matched leg and all associated gains, losses and charges. No replacement. Each matched leg exits on its own original protection and roll. No other opening until all are closed. A single leg can remain exposed, these are not risk neutral spreads. Aggregate daily cash and combine trade statistics by matched episode. Report one-sided attempts, and tail P&L after the earlier leg has closed by date. Reverse keeps the same ex ante pairs subject to its own available equity and prior occupation.",
+  "inference": "8 additional paired books are diagnostics only. Report baseline, stress, eliminating the top three complete or partial episodes, annual, risk and delayed numbers. No weekly approval. Do not reuse them to pick primary strategies."
+}
