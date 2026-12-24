@@ -1,0 +1,21 @@
+{
+  "purpose": "Offline attribution of the frozen comparisons. No new strategy, additional source request, account setting, weekly selection or promotion.",
+  "registered_before_scoring": [
+    "7126d7a",
+    "aab09ef"
+  ],
+  "tiers": [
+    1000,
+    1500,
+    2000,
+    3000,
+    5000,
+    10000
+  ],
+  "initial": "Each of the 720 fixed cells has its own 1m CNY account. Never add product net balances or call raw signal coverage a fill rate.",
+  "affordability": "Raw risk acceptance assumes a free slot and starting capital and no price move. Report risk quartiles by product and family. Separately count funded, occupied, out of price band, no price, breaches and margin. Compare each higher cap to 0.10% and its adjacent lower tier. Match trades by rule and decision date. Gross and costs from both legs. Unresolved results disqualify a comparison.",
+  "increments": "For 10 products x 12 rules x 5 increases vs 0.10%, independently for base and stress, evaluate differences on each marked trading date with idle days. 200000 synchronous circular draws, widths 10/20/40, generator seed [20261224,312,width]. For positive increments show unadjusted 5%, 5%/1200 for the family of both cost cases, and 5%/2000 sensitivity. At least one nonpositive lower endpoint invalidates that claim. Report breadth, best-year removal and dependence on the three biggest incremental positive contributions (including avoided losses). This does not relax any primary check.",
+  "emphasis": "Per product show a diagnostic reference with >=30 trades and zero breaches/incomplete/margin in base and stress if possible, then >=30 trades, then any trades, then cash. Within the first available group sort by descending min(base ex3, stress ex3), lower initial tier then key. Also name the highest net before concentration checks. A profile picked from these results is a descriptive example only.",
+  "joint": "Each one-lot pair has a 5m intersection. Reconstruct each leg's cash and fee/slippage separately. Report how often one side alone contributes more than the joint profit, and measure overlap with the reversed reference product. Participation of each entry in risk and time totals is per scenario. No portfolio return.",
+  "forward": "Weekly curves and history remain independent. Check PP-only and PP/corn/fuel paired history and stress with the already collected data; do not alter corn, fuel or main PP exposure, or count any history as a new week."
+}
