@@ -162,5 +162,67 @@ def verify_switches():
     return len(items)
 
 
+def verify_overlap():
+    def name(r):
+        return r["范围"], r["代码"], r["情景"]
+
+    def event(r):
+        return tuple(r[k] for k in ("开仓日", "平仓日", "仓位", "开仓时刻", "平仓时刻", "手续费元", "滑点元", "净额元"))
+
+    counts = defaultdict(list)
+    for r in rows("overlap-loss"):
+        require(
+            money(r, "计划风险元") <= money(r, "限额元")
+            and money(r, "净额元", "限额元", "超额元") == 0
+            and money(r, "超额元") > 0,
+            "RISK_CHARGE",
+        )
+        family, p, cost = name(r)
+        for code in (p, "all"):
+            for level in (r["预算"], "全部"):
+                counts[family, code, cost, level].append(event(r))
+    summary = {}
+    for r in rows("overlap"):
+        key = (*name(r), r["预算"])
+        require(key not in summary, "UNIQUE_SCOPE")
+        summary[key] = r
+        matched = counts[key]
+        require(
+            int(r["超限记录"]) == len(matched)
+            and int(r["不同超限成交"]) == len(set(matched))
+            and len({v[1] for v in matched}) == int(r["涉及平仓日"]),
+            "DISTINCT_BREACH",
+        )
+        require(len(set(matched)) <= int(r["不同成交"]) <= int(r["成交记录"]), "EVENT_SCOPE")
+    changes = defaultdict(set)
+    for r in rows("overlap-events"):
+        require(r["对照档"] == "0.15%" and r["情景"] == "基础成本" and r["代码"] in PRODUCTS, "CHANGE_FILTER")
+        k = (*name(r), r["变化"])
+        require(event(r) not in changes[k], "DUPLICATE_CHANGE")
+        changes[k].add(event(r))
+    checked = set()
+    for r in rows("overlap-shifts"):
+        k = name(r)
+        new = (*k, r["对照档"])
+        require(new not in checked, "DISTINCT_CHANGE")
+        checked.add(new)
+        a, b = summary[*k, "0.10%"], summary[new]
+        require(
+            (r["基准记录"], r["基准去重"]) == (a["成交记录"], a["不同成交"])
+            and (r["对照记录"], r["对照去重"]) == (b["成交记录"], b["不同成交"]),
+            "LEVEL_COUNTS",
+        )
+        kept, added, lost = map(int, (r["共同保留"], r["新增"], r["移除"]))
+        require(
+            added - lost == int(r["净增"]) and int(r["基准去重"]) == kept + lost and int(r["对照去重"]) == kept + added,
+            "DIFFERENCES",
+        )
+        if r["对照档"] == "0.15%" and k[2] == "基础成本" and k[1] != "all":
+            gain, loss = changes[*k, "新增"], changes[*k, "移除"]
+            require(len(gain) == added and len(loss) == lost and gain.isdisjoint(loss), "DISTINCT_MOVES")
+    require(len(summary) == 660 and len(checked) == 440 and counts.keys() <= summary.keys(), "OVERLAP_COUNTS")
+    return len(checked), sum(map(len, changes.values()))
+
+
 if __name__ == "__main__":
-    print("Additional CSV checks", verify_pp(), verify_confirmations(), verify_switches())
+    print("Additional CSV checks", verify_pp(), verify_confirmations(), verify_switches(), verify_overlap())

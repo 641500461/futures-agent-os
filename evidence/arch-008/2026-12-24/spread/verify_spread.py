@@ -24,6 +24,7 @@ CHECKS = (
     ("spread_medium",),
     ("spread_confirmation",),
     ("spread_switches",),
+    ("spread_overlap",),
     ("spread_exports",),
     ("spread_report",),
 )
