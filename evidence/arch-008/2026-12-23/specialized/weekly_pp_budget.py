@@ -58,6 +58,58 @@ def csv_buffer(header):
     return stream, writer
 
 
+def paired_sample(rows, ends, histories):
+    """Describe the opportunities to distinguish the two budgets, before comparing returns."""
+    product, key = PP.split("/")
+    cut = ends[-2] if len(ends) > 1 else ""
+
+    def coverage(days):
+        votes = [r["events"].get(product, {}).get(key) for r in days]
+        ready = sum(v is not None for v in votes)
+        signals = sum(bool(v) for v in votes)
+        return f"{len(days)} 个交易日，{ready} 日可判断，{signals} 个信号"
+
+    def standalone(index):
+        paths = histories["仅聚丙烯", "base", index]
+        return [e for end in ends for e in paths[end][2]]
+
+    left, right = standalone(0), standalone(1)
+    triggered = [r["day"] for r in rows if r["events"].get(product, {}).get(key)]
+    require([e[0] for e in left] == [e[0] for e in right] == triggered, "PP_BOTH_DATES")
+    week = [r for r in rows if r["day"] > cut]
+    start = f"聚丙烯独立账户按基础成本比较。本周 {coverage(week)}。累计 {coverage(rows)}。"
+    if not triggered:
+        return start + "尚无信号可比较两档预算。净额相同不能说明两档效果相同。"
+    tests = added = lost = 0
+    newly_allowed = Counter()
+    for a, b in zip(left, right, strict=True):
+        require(a[:5] == b[:5] and a[1] == PP, "PP_BOTH_SIGNALS")
+        added += int(a[-1] != "成交" and b[-1] == "成交")
+        lost += int(a[-1] == "成交" and b[-1] != "成交")
+        # An occupied signal is not a budget test. Each path uses its own current equity.
+        if a[6] is not None and b[6] is not None:
+            tests += 1
+            if a[6] < a[4] <= b[6]:
+                newly_allowed[b[-1]] += 1
+    total = sum(newly_allowed.values())
+    require(
+        added - lost
+        == histories["仅聚丙烯", "base", 1][ends[-1]][0]["opened"]
+        - histories["仅聚丙烯", "base", 0][ends[-1]][0]["opened"],
+        "PP_PAIRED_OPENINGS",
+    )
+    note = f"累计两档同时检查预算 {tests} 次。"
+    if total:
+        note += f"只在 0.15% 档通过预算 {total} 次，其中开仓 {newly_allowed['成交']} 次"
+        for reason in ("价格越界", "无量", "保证金不足"):
+            if newly_allowed[reason]:
+                note += f"，{reason} {newly_allowed[reason]} 次"
+        note += "。"
+    else:
+        note += "尚无仅因放宽预算而通过的信号。"
+    return start + note + f"计入后续占仓影响，0.15% 较 0.10% 新增 {added} 笔，移除 {lost} 笔。"
+
+
 def report(series, ends):
     rows = [row for row in series if row["day"] >= STUDY_START]
     dates = [r["day"] for r in rows]
@@ -150,6 +202,8 @@ def report(series, ends):
                         lines.append(
                             f"| {scope} | {policy} | {money(delta['net'])} | {item['opened']} / {item['closed']} | {money(item['net'])} | {money(change)} | {money(stressed)} | {money(item['dd'])} | {item['breach']} |"
                         )
+    if rows:
+        lines.extend(["", paired_sample(rows, ends, histories)])
     lines.extend(
         [
             "",

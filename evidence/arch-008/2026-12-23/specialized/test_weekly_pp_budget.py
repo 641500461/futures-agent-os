@@ -113,3 +113,60 @@ def test_missing_or_early_week_has_no_manufactured_pnl(tmp_path):
     assert not records((tmp_path / TOTALS).read_bytes()) and not records((tmp_path / TRACES).read_bytes())
     assert "0.15%" in (tmp_path / "weekly.md").read_text()
     assert weekly.cycle(tmp_path, AFTER, failed, verify=True)["days"] == 0
+
+
+def test_weekly_text_separates_missing_rule_no_signal_and_empty_week():
+    rows = [
+        signal("2026-12-24"),
+        {"day": FRIDAY, "events": {P: {"band": 0}}},
+        {"day": MONDAY, "events": {P: {}}},
+    ]
+    body = "\n".join(report(rows, ENDS)[0])
+    assert "本周 1 个交易日，0 日可判断，0 个信号" in body
+    assert "累计 2 个交易日，1 日可判断，0 个信号" in body
+    assert "尚无信号可比较两档预算" in body
+    assert "本周 0 个交易日" in "\n".join(report(rows, ENDS + ["2027-01-08"])[0])
+    assert "尚无信号可比较两档预算" not in "\n".join(report([], [])[0])
+
+
+def test_weekly_text_separates_budget_and_fill_and_ignores_other_markets():
+    a = signal(FRIDAY)
+    a["events"][P]["band"]["paths"]["base"] = "band"
+    a["events"].update(signal(FRIDAY, 80000, CORN)["events"])
+    b = signal(MONDAY)
+    rows = [a, b]
+    body = "\n".join(report(rows, ENDS)[0])
+    assert "本周 1 个交易日，1 日可判断，1 个信号" in body
+    assert "累计 2 个交易日，2 日可判断，2 个信号" in body
+    assert "两档同时检查预算 2 次" in body
+    assert "只在 0.15% 档通过预算 2 次，其中开仓 1 次" in body
+    assert "价格越界 1 次" in body
+    assert "新增 1 笔，移除 0 笔" in body
+
+
+def test_weekly_text_counts_occupied_day_as_a_different_opportunity():
+    rows = [signal(FRIDAY, duration=2), signal(MONDAY, 50000)]
+    body = "\n".join(report(rows, ENDS)[0])
+    assert "两档同时检查预算 1 次" in body
+    assert "只在 0.15% 档通过预算 1 次，其中开仓 1 次" in body
+    assert "新增 1 笔，移除 1 笔" in body
+    assert "尚无信号可比较两档预算" not in body
+
+
+def test_both_budgets_admit_or_both_reject_without_implying_equality():
+    for risk in (80000, 200000):
+        body = "\n".join(report([signal(FRIDAY, risk)], [FRIDAY])[0])
+        assert "两档同时检查预算 1 次" in body
+        assert "尚无仅因放宽预算而通过的信号" in body
+        assert "新增 0 笔，移除 0 笔" in body
+
+
+def test_budget_relief_is_not_a_fill_when_margin_or_volume_is_missing():
+    a = signal(FRIDAY)
+    a["events"][P]["band"]["reserve"] = 100_000_001
+    b = signal(MONDAY)
+    b["events"][P]["band"]["paths"]["base"] = "empty"
+    body = "\n".join(report([a, b], ENDS)[0])
+    assert "只在 0.15% 档通过预算 2 次，其中开仓 0 次" in body
+    assert "无量 1 次" in body and "保证金不足 1 次" in body
+    assert "新增 0 笔，移除 0 笔" in body
