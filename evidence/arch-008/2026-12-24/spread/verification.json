@@ -1,7 +1,7 @@
 {
   "task": "ARCH-008",
   "status": "IN_PROGRESS",
-  "as_of_local": "2026-12-25",
+  "as_of_local": "2026-12-26",
   "local_zone": "Asia/Shanghai",
   "base_commit": "c9833c4",
   "development": {
@@ -238,5 +238,77 @@
       "preview": "In-app browser at 1280 and 320 CSS pixels, product links, tier switch, matched PP walk, switch back, last/prior positions, daily table and marks. No console errors or page-level overflow."
     },
     "full_check": "7b58b76 archive OFFLINE VERIFICATION OK. 229 research and maintenance tests at this commit. fadc758 adds two tested source reuse cases with no changes to results."
+  },
+  "first_closed_week": {
+    "observed_local": "2026-12-26 00:06:24",
+    "operator_path": "Existing enabled daily maintenance automatically checked 2026-12-25 12:52:51 before cutoff and remained WAITING. The standalone due entry was invoked directly on the first eligible Saturday without running the retention script.",
+    "first_due_command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --due",
+    "first_result": "2026-12-26 00:02:15 weekly CURRENT 2026-12-25 2",
+    "verified": "weekly VERIFIED 2026-12-25 2",
+    "context_only": [
+      "2026-12-22",
+      "2026-12-23"
+    ],
+    "scored": [
+      "2026-12-24",
+      "2026-12-25"
+    ],
+    "next_friday_label": "2027-01-01",
+    "next_earliest_local": "2027-01-02 00:00:00",
+    "priority": {
+      "pp_band": {
+        "scored": 2,
+        "roll_skipped": 1,
+        "signals": 0
+      },
+      "corn_retake": {
+        "scored": 2,
+        "signals": 0
+      },
+      "fuel_pp": {
+        "scored": 1,
+        "signals": 0
+      },
+      "entries": 0,
+      "blocked_by_budget": 0
+    },
+    "pp_comparison": {
+      "start": "2026-12-25",
+      "scored_days": 1,
+      "eligible_days": 1,
+      "signals": 0,
+      "matched_risk_checks": 0,
+      "incremental_entries": 0,
+      "difference_cny": 0,
+      "conclusion": "Insufficient evidence, no budget decisions yet."
+    },
+    "all_observer_rules": {
+      "rules": 72,
+      "base_signals": 14,
+      "rejected_risk": 5,
+      "rejected_entry_price": 7,
+      "opened": 2,
+      "closed": 0,
+      "scope": "The 72 original observers include the original versions of the three priority rules. Do not sum the views. Both opens came from other rules. Research only, no order routing."
+    },
+    "replay_audit": {
+      "provider_requests_after_first_due": 0,
+      "csv_rows": {
+        "priority.csv": 6,
+        "priority-pp-risk.csv": 8,
+        "priority-pp-signals.csv": 0,
+        "priority-capacity.csv": 6,
+        "weekly-changes.csv": 288,
+        "weekly-retry.csv": 140
+      },
+      "compared": "Rebuilt in isolation from the existing opt-in and one local weekly receipt with a failing provider stub. All six CSV files matched exactly. Two same-cursor replays preserved those files, enablement and receipt. All weekly PnL changes reconciled with realized and unrealized amounts.",
+      "archived_raw_data": false,
+      "weekly_receipt_in_git": false
+    },
+    "report_revision": "49899c1",
+    "clean_specialized_tests": 236,
+    "project_regression_tests": 3004,
+    "historical_pp_replay": "2488 historical balances on 311 Fridays, 2496 including last partial period, 1756 decision rows unchanged",
+    "admission_changed": false
   }
 }
