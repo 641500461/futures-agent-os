@@ -1,0 +1,17 @@
+{
+  "scope": "Secondary diagnostics only. No decision or promotion changes. Keep all base and stress results intact. Do not report these as verified historical account charges.",
+  "fee_checks": {
+    "accounts": "All 126 fixed and 3 rolling histories, base and stress. Keep prior selections, one-lot proposal risk and reserve from fixed project rates, dates and stops fixed. Change realized charges, then recompute cash and eligibility. Separately report pure fixed-trade contribution and residual cash-path effect. No new parameter search.",
+    "DCE_lh": "Use 2/4 per 10,000 for non-intraday/intraday up to 2023-05-23, 1/2 from 2023-05-24. Each side uses that side's trade date. Both legs in the same session get the intraday rate. Double previously rounded amounts when necessary, rounding error at most one fen per affected side before stress. Half rounds up.",
+    "SHFE_cu": "Trading after warmup already starts after 2021-03-02. For same-day closes before 2021-05-18 halve the stored same-day amount. Retain the project base elsewhere.",
+    "DCE_pp": "No change. Confirm traded delivery months are all 01/05/09. The exercise is limited to documented exchange-rate changes only.",
+    "sources": [
+      "https://www.xdsqh.com/company-news-details.aspx?category=18&id=479",
+      "https://www.ddqh.com/news/info/2411.html",
+      "https://www.ddqh.com/news/info/1413.html",
+      "https://m.mysteel.com/21/0226/20/C96670CD8DBFB913_abc.html",
+      "https://www.xdsqh.com/company-news-details.aspx?category=18&id=529"
+    ]
+  },
+  "calendar": "Only H1 at previous 1% anchor, fresh capital in 2023. Compare unfiltered, aligned, opposed, unknown. For each month and year use signs of sums of prior years' within-delivery ppm log returns for the same calendar month. At least two complete months. Zero returns count in the denominator. At least 2/3 strictly positive or strictly negative gives the direction. First incomplete January excluded. Re-run admission, occupied days and costs independently. Record partition counts before admission. Do not add these diagnostic calls to the competition."
+}
