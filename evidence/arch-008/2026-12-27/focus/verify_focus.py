@@ -22,6 +22,7 @@ CHECKS = (
     ("miss",),
     ("delivery",),
     ("overlap",),
+    ("budget",),
     ("report",),
 )
 

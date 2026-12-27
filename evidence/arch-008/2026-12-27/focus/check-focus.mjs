@@ -62,6 +62,18 @@ for(const p of [null,"DCE.lh","DCE.pp","SHFE.cu"]){
        change("cost",c);
        const m=q[period][c];
        views++;
+       if(!walk){
+          const changes=d.differences[q.key+"-"+c];
+          assert.equal(changes.length,5);
+          for(const [i,r] of changes.entries()){
+            const lo=d.accounts[q.key+"-"+d.tiers[i]].metrics[c];
+            const hi=d.accounts[q.key+"-"+d.tiers[i+1]].metrics[c];
+            assert.equal(r[4],hi.net-lo.net);
+            assert.equal(r[5]+r[6],r[4]);
+            assert.equal(r[8],hi.dd-lo.dd);
+            assert(nodes.funding.innerHTML.includes(currency(r[4])));
+          }
+       }
        assert.equal(nodes.tier.disabled,walk);
        assert.equal(nodes.period.disabled,walk);
        assert(nodes.activeRule.innerHTML.includes(currency(m.net)),tag);

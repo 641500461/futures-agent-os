@@ -28,13 +28,15 @@ def test_every_export_has_unique_headers_and_stable_line_counts():
             "shared-detail": 108,
             "shared": 198,
             "overlap": 72,
+            "budget": 210,
+            "budget-changes": 2390,
             "timing-effects": 3838,
             "timing": 72,
             "whole-trade": 120,
         }
     )
     assert {p.stem for p in HERE.glob("*.csv")} == set(checks)
-    assert len(checks) == 27 and sum(checks.values()) == 36599
+    assert len(checks) == 29 and sum(checks.values()) == 39199
     for name, n in checks.items():
         assert sum(1 for _ in records(name)) == n, name
 
@@ -108,7 +110,7 @@ def test_no_external_dependencies_and_aggregate_cap_equity_and_stress_are_reprod
 
 
 def test_verifier_has_no_network_or_write_subcommand():
-    assert len(CHECKS) == 17
+    assert len(CHECKS) == 18
     for script, *args in CHECKS:
         assert (HERE / ("focus_" + script + ".py")).is_file()
         assert not args or (script == "walk" and len(args) == 1 and int(args[0]) in YEARS[2:])
@@ -131,3 +133,35 @@ def test_identical_daily_results_never_reduce_the_original_family():
             assert all(
                 m["accounts"][name]["metrics"][c]["net"] == r[c] for c in ("base", "stress") for name in r["members"]
             )
+
+
+def test_adjacent_budget_differences_match_yearly_pnl_and_opposite_account_states():
+    def group(r):
+        return tuple(r[k] for k in ("品种", "编号", "低档", "高档", "成本"))
+
+    fees = Counter()
+    events = Counter()
+    for change in records("budget-changes"):
+        key = group(change)
+        y = change["交易日"][:4]
+        fees[key, y] += Decimal(change["增量元"])
+        events[key, change["类别"]] += 1
+    by_year = {(r["品种"], r["账户"], r["成本"], r["年份"]): Decimal(r["净额元"]) for r in records("annual")}
+    for r in records("budget"):
+        key = group(r)
+        name, code, lo, hi, case = key
+
+        def label(s):
+            return code + "-" + str(int(Decimal(s[:-1]) * 10000))
+
+        for kind in ("新增", "挤掉"):
+            assert events.pop((key, kind), 0) == int(r[kind])
+        delta = 0
+        for y in map(str, YEARS):
+            old = by_year[name, label(lo), case, y]
+            new = by_year[name, label(hi), case, y]
+            assert new - old == fees.pop((key, y), 0) == Decimal(r[y + "增量元"])
+            delta += new - old
+        assert delta == Decimal(r["净增量元"]) == Decimal(r["新增净额元"]) - Decimal(r["挤掉原净额元"])
+        assert int(r["高档笔数"]) - int(r["低档笔数"]) == int(r["新增"]) - int(r["挤掉"])
+    assert not fees and not events

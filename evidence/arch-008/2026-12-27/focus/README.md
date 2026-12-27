@@ -8,7 +8,7 @@
 
 1. [总览与分钟敏感性](report.html) → [沪铜](products/SHFE.cu-report.html) · [生猪](products/DCE.lh-report.html) · [聚丙烯](products/DCE.pp-report.html)。用浏览器直接打开，数据内嵌，无外部脚本、账号和服务依赖。各品种可切换规则、单笔上限、成本和时段。单笔复盘可按日期检查自然时间与交易日、五分钟收盘损益及费用。每个品种同目录有内容一致的 `-result.json`。
 2. [研究结论](findings.md) · [方法与使用边界](METHOD.md) · [研究原话](strategy.txt) · [规则定义](strategy.json) · [回归与复核记录](verification.json)。
-3. [全部账户](summary.csv) · [年度拆分](annual.csv) · [滚动选择](choices.csv) · [预算与占仓](triggers.csv) · [逐笔账](trades.csv) · [原始规则增量](pairs.csv) · [重复曲线](overlap.csv)。
+3. [全部账户](summary.csv) · [年度拆分](annual.csv) · [滚动选择](choices.csv) · [预算与占仓](triggers.csv) · [相邻档增量](budget.csv) · [逐笔账](trades.csv) · [原始规则增量](pairs.csv) · [重复曲线](overlap.csv)。
 4. [入场时间](timing.csv) · [逐笔差异](timing-effects.csv) · [漏单](omit-entry.csv) · [补位与资金重算](omit-group.csv) · [交割月排除](deliveries.csv) · [整笔记账](whole-trade.csv) · [共用账户](shared.csv)。
 
 ## 只读复算
@@ -19,7 +19,7 @@
 .venv/bin/python -B evidence/arch-008/2026-12-27/focus/verify_focus.py
 ```
 
-入口依次检查 18 段归档、四份逐年决定、主评估、现金与风险复核、置换、费用、导出表、共用账户、分钟档案及回放、漏单、合约排除、曲线重复和四个报告。最后用 Node.js 逐一切换可选的报告组合并检查逐笔损益及本地链接，再运行本轮、前轮研究和周度维护测试。绘图检查和本轮测试可单独运行。
+入口依次检查 18 段归档、四份逐年决定、主评估、现金与风险复核、置换、费用、导出表、共用账户、分钟档案及回放、漏单、合约排除、曲线重复、相邻档差异和四个报告。最后用 Node.js 逐一切换可选的报告组合并检查逐笔损益及本地链接，再运行本轮、前轮研究和周度维护测试。绘图检查和本轮测试可单独运行。
 
 ```sh
 E=evidence/arch-008/2026-12-27/focus

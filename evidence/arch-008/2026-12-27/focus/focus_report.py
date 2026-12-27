@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 from html import escape
+from decimal import Decimal
 from itertools import accumulate
 import json
 
@@ -243,6 +244,29 @@ def board(scores, coverage):
     ]
 
 
+def budget_table(p):
+    out = {}
+    with (HERE / "budget.csv").open(encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["品种"] != market.NAMES[p]:
+                continue
+            key = r["编号"] + "-" + ("base" if r["成本"] == "基础" else "stress")
+            out.setdefault(key, []).append(
+                [
+                    r["低档"],
+                    r["高档"],
+                    int(r["新增"]),
+                    int(r["挤掉"]),
+                    *[
+                        int(Decimal(r[k]) * 100)
+                        for k in ("净增量元", "2026之前元", "2026增量元", "去前三项元", "回撤变化元")
+                    ],
+                ]
+            )
+    require(len(out) == 14 and all(len(rows) == 5 for rows in out.values()), "TIERS")
+    return out
+
+
 def minute(timing):
     out = {}
     for tier, bundle in timing["profiles"].items():
@@ -315,6 +339,7 @@ def product(p, meta, group, extra, probes, omits, timing, x, pace):
     return dict(
         **info,
         accounts=accounts,
+        differences=budget_table(p),
         ledger=ledger,
         comparisons=comparisons,
         choices=group["choices"],

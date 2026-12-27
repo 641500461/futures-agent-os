@@ -239,7 +239,7 @@ function initBoard(){
  D.board.map(v=>[v.title,v.coverage.main_days,v.coverage.ready,v.rolls,v.cost.mult,v.cost.tick,v.cost.margin+"%"]))}
  ${D.board.map(v=>note(v.title+"　"+v.cost.fee+"。")).join("")}
  ${note("使用项目成本快照，基础情景为开、平仓各一跳不利滑点，加压情景每边两跳并将手续费加倍。保证金率和费率为模型输入，未还原历史逐日保证金、排队或经纪商优惠。")}
- <div class="links">${doclink("coverage.csv","合约覆盖")}${doclink("fees.csv","费率敏感性")}${doclink("choices.csv","逐年选择")}${doclink("pairs.csv","配对比较")}</div></section>`);
+ <div class="links">${doclink("coverage.csv","合约覆盖")}${doclink("fees.csv","费率敏感性")}${doclink("choices.csv","逐年选择")}${doclink("pairs.csv","配对比较")}${doclink("budget.csv","预算增量")}${doclink("overlap.csv","重复资金曲线")}</div></section>`);
  on("cost",board);on("scope",board);on("sharedCost",joint);on("policy",joint);
  board();joint();wireClock();
 }
@@ -361,6 +361,14 @@ function funding(){
      const r=D.accounts[k+"-"+v][period][mode];
      return [tier(v),r.trades,r.stages.budget||0,signed(r.net),money(r.dd),signed(r.ex3),r.breach];
    }),D.tiers.indexOf(t));
+ }
+ if(!walk){
+   const steps=D.differences[k+"-"+mode];
+   rows+=fold("相邻两档的逐笔差额 · 2021 年起",
+     table(["预算变化","新增","挤掉","净增量","2021–25 年","2026 年","去前三项","回撤变化"],steps.map(([a,b,n,u,delta,prior,last,ex3,dd])=>
+        [a+" → "+b,n,u,signed(delta),signed(prior),signed(last),signed(ex3),money(dd)]))+
+     note("对照始终从 2021 年初起算。增量来自新交易及被挤掉的原交易。去前三项扣除最有利的三个变化，回撤变化大于零表示高档回撤扩大。")+
+     `<div class="links">${doclink("budget.csv","全部预算对照")}${doclink("budget-changes.csv","逐笔变化")}</div>`);
  }
  set("funding",top+costs+rows+note("每次只交易一手。预算按当时权益与初始 100 万元中较低值计算，满仓时不接新信号。已止损的交易仍可能因跳空或成交成本超过预算。"));
 }
