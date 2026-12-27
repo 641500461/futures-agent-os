@@ -1,0 +1,24 @@
+{
+  "task": "ARCH-008",
+  "study": "Post-selection diagnostic for CU C5, the only economic survivor among 129. The 10:30 and 10:45 results are already known. Do not search for a replacement entry time, change eligible dates, retune bandwidth, or promote.",
+  "scope": {
+    "product": "SHFE.cu",
+    "key": "C5",
+    "first": "2021-01-04",
+    "end": "2026-12-21",
+    "signals": 90,
+    "tiers": [
+      5000,
+      10000
+    ],
+    "seconds": [
+      60,
+      86400
+    ],
+    "kind": "CLOSED_ARCHIVE",
+    "provider": "Existing authorized TqSdk 3.10.2, same specialized/use.json research and backtest restrictions, one job at a time, local only, no tick, orders, persistence of source bars, redistribution or new authorization. Confirm contract specifications and daily totals. Stop on denied or quota."
+  },
+  "times": "All sixteen opening minutes from 10:30 through 10:45 Shanghai time, always including the two existing references. One decision at 10:00, unchanged direction from the unaltered signal history. Price band and protection amounts from pre-decision facts. Require volume in the selected minute and no retry. Stop, maturity, roll, 14:45 year cut and daily trailing on 1-minute K lines. Rebuild 5-minute aggregates at both reference times to match the original projection. Treat differences between 1m fill clocks and 5m simulation as diagnostics. No substitution of unavailable clocks.",
+  "tests": "Base and doubled fee/slippage. Replay from initial cash under every timing assumption. Show every clock, loss of either recent year, worst case and median. Also isolate differences at shared entries versus displaced trades, and changes of date and exit cause. Describe 2025/26 failures. Mark how much is traceable to an individual entry, a gap or a missed price. No independent status. Keep all 129 and 18 portfolio gates unchanged.",
+  "further": "Quantify parent C0 vs C5 at 0.50% and 1.00%, including the conditional direction/selection benchmark used on C1 and contribution of days changed by budget. C5 was found after inspection, any split remains an in-sample challenge."
+}
