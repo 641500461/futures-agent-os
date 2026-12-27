@@ -27,13 +27,14 @@ def test_every_export_has_unique_headers_and_stable_line_counts():
             "omit-group": 40,
             "shared-detail": 108,
             "shared": 198,
+            "overlap": 72,
             "timing-effects": 3838,
             "timing": 72,
             "whole-trade": 120,
         }
     )
     assert {p.stem for p in HERE.glob("*.csv")} == set(checks)
-    assert len(checks) == 26 and sum(checks.values()) == 36527
+    assert len(checks) == 27 and sum(checks.values()) == 36599
     for name, n in checks.items():
         assert sum(1 for _ in records(name)) == n, name
 
@@ -107,7 +108,26 @@ def test_no_external_dependencies_and_aggregate_cap_equity_and_stress_are_reprod
 
 
 def test_verifier_has_no_network_or_write_subcommand():
-    assert len(CHECKS) == 16
+    assert len(CHECKS) == 17
     for script, *args in CHECKS:
         assert (HERE / ("focus_" + script + ".py")).is_file()
         assert not args or (script == "walk" and len(args) == 1 and int(args[0]) in YEARS[2:])
+
+
+def test_identical_daily_results_never_reduce_the_original_family():
+    from focus_overlap import overlap
+    from fractions import Fraction
+
+    assert overlap(set(), set()) is None
+    assert overlap({1, 3, 4}, {2, 3, 4}) == Fraction(1, 2)
+    curves = read(HERE / "overlap.json")
+    assert sum(r["total"] for r in curves.values()) == 129
+    assert sum(r["active_pairs"] for r in curves.values()) == 70
+    for p, v in curves.items():
+        m = read(HERE / "products" / (p + "-result.json"))
+        members = [t for r in v["curves"] for t in r["members"]]
+        assert len(members) == len(set(members)) == 43 and set(members) == set(m["accounts"])
+        for r in v["curves"]:
+            assert all(
+                m["accounts"][name]["metrics"][c]["net"] == r[c] for c in ("base", "stress") for name in r["members"]
+            )

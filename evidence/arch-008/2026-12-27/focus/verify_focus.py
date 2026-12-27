@@ -21,6 +21,7 @@ CHECKS = (
     ("timing",),
     ("miss",),
     ("delivery",),
+    ("overlap",),
     ("report",),
 )
 
