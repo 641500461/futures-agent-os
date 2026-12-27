@@ -22,8 +22,8 @@ OUTPUT = HERE / "placebo.json"
 require(PLAN["attribution"]["falsification"].find(str(N)) >= 0, "REPLICATIONS")
 
 
-def events(x, p):
-    subset = x.tables[ANCHOR[p][0]]
+def events(x, p, anchor=None):
+    subset = x.tables[(anchor or ANCHOR[p])[0]]
     control = x.tables[PARENTS[p]]
     require(all(not q or q == parent for q, parent in zip(subset, control, strict=True)), "NESTED")
     return [(i, event, bool(subset[i])) for i, event in enumerate(control) if event]
@@ -112,10 +112,10 @@ def reference(control, net, orders):
     )
 
 
-def diagnose(x, p, result, pace, n=N):
-    key, tier = ANCHOR[p]
+def diagnose(x, p, result, pace, n=N, *, anchor=None):
+    key, tier = anchor or ANCHOR[p]
     assert key in KEYS[p]
-    rows = events(x, p)
+    rows = events(x, p, anchor)
     mask = assignments(x.days, rows, p, n)
     all_cases = {}
     for block, offset in (("metrics", 0), ("recent", OFFSET)):
