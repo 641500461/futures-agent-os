@@ -1,0 +1,12 @@
+{
+  "task": "ARCH-008",
+  "purpose": "Robustness only. A missed winner can be replaced by another signal on the same delivery. Check whether this accounts for apparent recovery. Original results, including date-level omission outcomes, are known. This creates no new signal, parameter, family winner, admissible trading policy or untouched test.",
+  "scope": "Same five market/rule/tier alternatives, two start dates and two cost assumptions as miss-plan.json. One chronological cash account per case. Keep all choices, cash limits and original trigger dates for unexcluded contracts unchanged. No new market reads.",
+  "checks": [
+    "Run the archive again excluding every traded delivery, one delivery at a time. Suppress every entry proposal in that delivery, including signals held back in the original. Show any affected annual sign and account net.",
+    "Repeat removing all contracts containing the original three largest winners. Also remove the best positive calendar year and all contracts of the remaining three largest winners. Select by original P&L, tie-break by earliest entry, never replace duplicate contracts. Apply exclusions over the full period including different years of the same contract. Use set union, no double counting.",
+    "Separately rank original net by whole delivery. Drop the top three positive deliveries and, separately, the best year plus the top three positive deliveries in the remaining years. Do not choose negative deliveries to improve the stress test. Never refer to these as a forecast.",
+    "For each omission grouping, separate the original traded amounts of excluded triggers, same-contract replacements and other changes after releasing the slot. Check every annual sum and recomputed budget.",
+    "Check sensitivity to assigning each completed trade's full net to its exit day instead of splitting daily profit into parts. Repeat the existing 10/20/40-day circular bootstrap with 200,000 draws. Preserve 129 and 5000 reference sizes only as sensitivity scales. Use actual post-start days, no pre-start zeros. Neither this post-hoc comparison nor any result affects gate selection."
+  ]
+}
