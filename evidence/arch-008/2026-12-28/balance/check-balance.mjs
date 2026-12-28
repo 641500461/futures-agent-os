@@ -201,4 +201,68 @@ for(const year of ['2021','2023']){
 assert.equal(overview.families.accounts,514);
 assert.equal(overview.families.comparisons,368);
 assert.equal(overview.default,'four');
+
+// Run the decision page with its own shipped payload, including every window index and calendar group.
+function checkReader(){
+  const html=read('compare.html');
+  const json=read('compare-result.json').trim();
+  assert(html.includes('<script type="application/json" id="payload">'+json+'</script>'));
+  assert(!/@@|https?:\/\/|<script[^>]+src=|fetch\(|XMLHttpRequest|WebSocket\(/.test(html));
+  const data=JSON.parse(json);
+  assert.equal(data.promotion,false);assert.equal(data.schedule_change,false);
+  assert.equal(data.mode,'pure_script');assert.equal(data.authority,'research_only');
+  assert.deepEqual(data.days,overview.days);assert.equal(data.passes,0);assert.equal(data.economic,40);
+  const elements={},listeners={};
+  for(const [,id] of html.split('<script>\n')[0].replace(json,'').matchAll(/\bid="([^"]+)"/g)){
+    assert(!elements[id]);
+    elements[id]={id,value:'',html:'',textContent:'',setAttribute(){},scrollIntoView(){},
+      set innerHTML(content){
+        assert(!/\b(?:undefined|NaN|Infinity)\b/.test(content),id);this.html=content;
+      },get innerHTML(){return this.html}};
+  }
+  for(const id of ['guide','pin'])elements[id]={setAttribute(k,v){assert(Number.isFinite(v));this[k]=v}};
+  elements.payload.textContent=json;
+  const document={getElementById:id=>elements[id],querySelectorAll:()=>[],
+     addEventListener:(event,fn)=>{listeners[event]=fn},documentElement:{dataset:{}}};
+  const context=vm.createContext({document});
+  const click=dataset=>listeners.click({target:{closest:()=>({dataset})}});
+  vm.runInContext(html.split('<script>\n')[1].split('</script>')[0],context);
+  assert.equal(document.documentElement.dataset.loaded,'yes');
+  counts.cases=0;
+  for(const [i,b] of data.cards.entries()){
+    click({book:String(i)});
+    for(const [id,z] of Object.entries(b.cases)){
+      const [y,c]=id.split('-');click({y});click({c});
+      assert.equal(elements.choice.value,String(i));
+      const official=overview.data[b.group].views[b.key].periods[y+'_'+c];
+      for(const k of ['net','gross','dd','trades','fee','slip','winrate','after_both'])assert.equal(z[k],official[k]);
+      assert.deepEqual(z.limits.slice(0,3),official.bounds);
+      assert(elements.accountLink.href.includes('rule='+b.key));
+      for(const n of [z.net,z.dd,z.after_both,z.limits[1]])assert(elements.metrics.html.includes(yuan(n)));
+      assert(elements.annualTable.html.includes(yuan(z.annual['2026'])));
+      assert(elements.members.html.includes(yuan(z.components[0].actual)));
+      assert(elements.lagTable.html.includes(yuan(z.timing[3][3])));
+      assert(elements.mixedTable.html.includes(yuan(b.mixed[y].one_in_ten.tail[1])));
+      assert(elements.chart.html.includes('<svg'));
+      if(y==='2021'){
+        for(const [j,row] of b.windows[c].observations.entries()){
+          elements.slider.oninput({target:{value:String(j)}});
+          assert(elements.periodReadout.html.includes(yuan(row[1])));
+          assert(elements.periodReadout.html.includes(data.days[j+251]));
+        }
+        elements.worst.onclick();
+        assert(elements.periodReadout.html.includes(b.windows[c].summary.restart.start));
+      }
+      counts.cases++;
+    }
+  }
+  for(const t of data.calendar){
+    elements.yearlyGroup.onchange({target:{value:t.k}});
+    assert(elements.history.html.includes(t.winner) && elements.history.html.includes(yuan(t.net)));
+  }
+  assert.equal(data.calendar.length,32);assert.equal(counts.cases,32);
+  counts.pages++;
+}
+checkReader();
+assert.equal(counts.pages,7);
 console.log(JSON.stringify(counts));

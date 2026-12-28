@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{--ink:#132d37;--sub:#536674;--hint:#eef4f4;--green:#006a55;--blue:#4b67a4;--line:#dbe4e4;--bad:#a04424;--dark:#102e37;color-scheme:light}
+*{box-sizing:border-box}body{background:#f4f6f5;margin:0;font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.page{max-width:1232px;margin:0 auto;padding:0 28px}
+header{color:white;background:var(--dark);padding:28px 0 35px}
+.row,.flex,.pick,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
+header .row{font-size:13px;letter-spacing:.04em;color:#c2d6da}
+header b{color:#a8ead6}h1{font-size:clamp(23px,3vw,35px);letter-spacing:.015em;margin:21px 0 4px;line-height:1.4}
+h2{font-size:21px;line-height:1.45;margin:0 0 8px}h3{margin:0 0 6px;font-size:16px}
+p{margin:5px 0 10px}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+header a{color:white}header p{font-size:15px;color:#cee0e2;max-width:920px;line-height:1.9}
+nav{margin:14px 0 0;gap:8px 22px;font-weight:550}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid #cddad9;background:white;border-radius:7px;min-height:35px;padding:6px 13px;max-width:100%}
+button:hover{background:var(--hint)}
+:focus-visible{outline:3px solid #e19642;outline-offset:2px}
+button[aria-pressed=true]{background:#116c5c;color:white;border-color:#116c5c}
+.pick{gap:5px}.pick span,.field{color:var(--sub);font-size:13px}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:23px 25px;margin:20px 0;scroll-margin:12px}
+#panel{margin-top:-18px;padding-top:19px}
+header{padding-bottom:45px}#panel .row{align-items:end}
+.field{display:grid;gap:5px;flex:1 0 214px}.field select{font-weight:650;color:var(--ink);font-size:15px}
+#inputs{display:flex;align-items:end;flex-wrap:wrap;gap:14px 24px}
+#summary{background:#eaf4f1;color:#174c46;border:1px solid #d2e8e1;border-radius:8px;margin:15px 0;padding:11px 14px}
+.note{color:#704419;background:#fff6e8;padding:12px 15px;border-radius:8px;margin:14px 0 4px}
+.badge{display:inline-block;letter-spacing:.04em;font-size:12px;padding:3px 9px;background:#f3ecdf;color:#864622;border-radius:5px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards div{border:1px solid var(--line);border-radius:9px;padding:13px 15px;line-height:1.55}
+.cards b{display:block;font-size:clamp(18px,2.05vw,26px);font-weight:650;color:var(--ink)}
+.cards small{display:block}small,.sub{font-size:13px;color:var(--sub)}.pos{color:var(--green)}.neg{color:var(--bad)}
+#cash{margin:14px 0 8px}.spark{display:inline-block;vertical-align:middle;position:relative;width:100px;height:8px;background:#e9eeee;border-radius:5px;margin-right:10px}
+.spark i{background:#218573;position:absolute;border-radius:4px;height:8px;top:0;left:0}
+.block{min-width:0}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px;margin-top:19px}
+.kicker{font-weight:600;letter-spacing:.1em;color:var(--green);font-size:12px;margin-bottom:4px}
+.scroll{overflow:auto;scrollbar-color:#c7d7d3 transparent;max-width:100%;margin:7px 0}
+table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right;font-size:13px}
+td,th{border-bottom:1px solid #e4eceb;padding:10px 11px}
+th{background:#f0f5f4;color:#48606a;font-weight:550;font-size:12px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:white}
+th:first-child{background:#f0f5f4}tr.on td{background:#e9f5f1}td:first-child{font-weight:550}
+td button{font-weight:550;padding:2px 8px;min-height:31px}
+small code,code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:13px system-ui;fill:var(--sub)}
+#chart{min-width:680px;padding:6px 10px 2px 1px}#slider{width:100%;accent-color:var(--green)}
+#periodReadout{display:block;background:#f1f6f5;padding:10px;border-radius:6px}
+.leg{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:4px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--green);font-weight:600}
+footer{padding:10px 0 34px;color:var(--sub)}
+#accountLink{font-weight:600}.smallrow{font-size:13px}
+@media(max-width:940px){.dual{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:0 18px}section{padding:18px}.field{flex-basis:100%}}
+@media(max-width:560px){.page{padding:0 10px}header{padding:17px 6px 33px}h1{margin-top:12px}header p{font-size:13px}.pick{gap:4px}.pick span{min-width:48px}
+h2{font-size:18px}.cards{gap:6px}.cards div{padding:9px 8px}.cards b{font-size:17px}.cards small{font-size:11px}.row{gap:7px}#inputs{gap:10px}.field select{width:100%;min-width:0}section{padding:15px 12px;margin:12px 0}button{padding:6px 10px}
+td,th{padding:9px 8px}td:first-child{font-size:12px}td button{font-size:12px}nav{gap:9px 17px}.spark{display:none}#summary{padding:10px;font-size:13px}}
+@media print{.page{padding:0}section{break-inside:avoid;margin:6px 0;padding:12px}.scroll{overflow:visible}table{font-size:10px}td,th{padding:3px}body{background:white}button{border:0}nav{display:none}}
+</style>
+</head>
+<body>
+<script type="application/json" id="payload">@@JSON@@</script>
+<header><div class="page">
+<div class="row"><b>期货研究　/　五品种历史模拟</b><span>2021.01.04 — 2026.12.21　·　每户 100 万元</span></div>
+<h1>单仓组合能否守住收益？</h1>
+<p id="lead"></p>
+<nav><a href="#lineup">组合比较</a><a href="#annual">年度与延迟</a><a href="#impact">品种贡献</a><a href="#rolling">滚动一年</a><a href="#mixed">漏单压力</a><a href="#single">单品种</a><a href="#chronology">逐年检验</a><a href="report.html">全部账户 ↗</a></nav>
+</div></header>
+<main class="page">
+<section id="panel">
+<div id="inputs">
+<label class="field">当前组合<select id="choice"></select></label>
+<div id="year" class="pick" role="group" aria-label="空仓起点"><span>从哪年开始</span><button data-y="2021">2021</button><button data-y="2023">2023</button></div>
+<div id="cost" class="pick" role="group" aria-label="成交成本"><span>成交成本</span><button data-c="base">基础</button><button data-c="stress">加压</button></div>
+<a id="accountLink" href="report.html">查看逐笔记录 ↗</a>
+</div>
+<div id="summary"></div>
+<div id="metrics" class="cards" aria-live="polite"></div>
+<div id="cash" class="row smallrow"></div>
+<small>金额单位均为元。基础按项目费率和开平各一跳，加压按费率两倍和开平各两跳。累计收益以 100 万元为基准，日末回撤比例以当时高点为基准。2026 年只统计至 12 月 21 日。</small>
+</section>
+<section id="lineup">
+<div class="kicker">01　/　同一资金上限</div>
+<div class="row"><h2>少开一个仓位，少承担多少回撤？</h2><span class="badge" id="context"></span></div>
+<p class="sub">点组合名称展开详情。各账户在所选起点空仓启动。水下日为日末权益未回到前高的最长连续交易日数。剔除后先去掉盈利最多的年份，再扣其余三笔最大盈利。</p>
+<div class="scroll" id="lineupTable"></div>
+<div id="comparison" class="note"></div>
+</section>
+<section id="annual">
+<div class="kicker">02　/　从年度拆到执行</div>
+<h2>盈利集中在哪一年？入场晚几分钟会怎样？</h2>
+<div class="dual"><div class="block"><h3>逐年净额</h3><div class="scroll" id="annualTable"></div></div>
+<div class="block"><h3>逐项改变入场和成交条件</h3><div class="scroll" id="lagTable"></div></div></div>
+<p id="missNote" class="sub"></p><div class="scroll" id="lower"></div>
+<small>账户下界取 10、20、40 日循环区块各重抽 20 万次后的最小值。514 项包括本轮与前轮两档成本。同步上偏差和下偏差两列是考虑账户相关性的敏感性检查。下界可以为负，不能当成未来最大亏损。</small>
+</section>
+<section id="impact">
+<div class="kicker">03　/　贡献和占仓</div>
+<h2>这个品种赚到的钱，组合实际保留了多少？</h2>
+<p class="sub">单跑只启用该品种。直接贡献是分到仓位后的盈利。保留增益是当前组合减去删掉该品种后的重放净额。平均增益将所有加入顺序的增量求平均，不改变信号的时间和优先级。</p>
+<div id="members" class="scroll"></div>
+<p id="exposure" class="note"></p>
+<h3>生猪与棉花的独立对照</h3>
+<div class="scroll" id="offset"></div>
+<small>这里始终单独比较生猪饲料确认空头与棉花收盘保本这对规则。月相关按两个序列在同一自然月的每日入账合计计算，包括没有持仓的月份。共用单仓后部分交易无法获得仓位。</small>
+</section>
+<section id="rolling">
+<div class="kicker">04　/　滚动 252 个交易日</div>
+<div class="row"><h2>一年期亏损窗口落在哪里？</h2><span class="badge">全历史窗口 · 跟随成本切换</span></div>
+<p class="sub">横轴是每个窗口的启动日。连续账户允许带入已有仓位。空仓重启保留启动日前的指标，在第一天重新分配本金。到期只按当时持仓盯市，未假设提前成交。</p>
+<div class="row"><div class="flex"><span><i class="leg" style="background:#147e6a"></i>空仓重启</span><span><i class="leg" style="background:#637bb5"></i>连续账户</span></div><button id="worst">定位最差重启日</button></div>
+<div class="scroll"><div id="chart"></div></div>
+<input id="slider" type="range" value="0" min="0" step="1" aria-label="选择滚动窗口">
+<output id="periodReadout"></output>
+<div class="scroll" id="rollingTable"></div>
+<small id="windowNote"></small>
+</section>
+<section id="mixed">
+<div class="kicker">05　/　相同日期、相同冲击</div>
+<div class="row"><h2>延迟和漏单一起发生</h2><span class="badge" id="mixCost"></span></div>
+<p class="sub">每个交易日等权抽取按时、晚 5 分钟、晚 10 分钟或下一档开盘。另设一组在相同安排下每日有一成机会使当天所有获配开仓失败。每组 1,024 次，退出仍按实际信号重算。</p>
+<div id="mixedTable" class="scroll"></div>
+<small>每条历史路径只换执行时间，未模拟未来价格。各次数没有独立行情，不能解读为未来胜率。漏单率是压力假设。</small>
+<details><summary>不同组合在同一延迟和漏单安排下的差异</summary><div class="scroll" id="mixedPairs"></div></details>
+</section>
+<section id="single">
+<div class="kicker">06　/　五个品种</div>
+<h2>固定结构、隔夜条件与波段退出</h2>
+<p class="sub">下表为独立账户。点击规则查看实际合约、开平仓、隔夜检查和每根标记的时间。1R 为实际入场至初始止损的距离，按一手换算。跨日次数按每次隔夜分别计。</p>
+<div class="scroll" id="singles"></div>
+<h3>只改一个条件，差额来自哪里？</h3>
+<div class="scroll" id="pairTable"></div>
+<small>净变化为后者减前者，等于相同入场的重定价变化加新增交易净额，再减原有而后者没有的交易净额。配对下界按 184 组变更、两种成本共 368 项修正。非正增量未估计下界。</small>
+</section>
+<section id="chronology">
+<div class="kicker">07　/　逐年往前看</div>
+<div class="row"><h2>上年底排第一的规则，下一年怎样？</h2><span class="badge">按年空仓 · 固定加压成本</span></div>
+<p class="sub">每年只使用 2021 年至上一年末的加压净额与日末回撤之比排序，次年重新投入 100 万元。主组合比较限定单仓。相同损益轨迹只算一条路径。全部年份都曾被研究，这项检查用来识别历史排名失效，不作独立验证。</p>
+<label class="flex">选择比较组<select id="yearlyGroup"></select></label>
+<div id="history" class="scroll"></div>
+<small>路径数是该组当年不同逐日现金流的数量。并列数包含本规则。下一档列只改变入场时间，仍使用加压成本。此处不拼接跨年收益。</small>
+</section>
+<footer>2021 年以来多周期 K 线历史回放　·　只用已完成的行情　·　既有周度验证独立运行　·　不授权交易或调整准入　<a href="#panel">回到组合选择 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const e=id=>document.getElementById(id);
+const d=JSON.parse(e('payload').textContent),books=d.cards,days=d.days;
+const fmt=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const show=n=>n==null?'—':fmt.format(n/100);
+const pct=n=>n==null?'—':n.toFixed(2)+'%';
+const money=n=>n==null?'—':'<span class="'+(n<0?'neg':n>0?'pos':'')+'">'+show(n)+'</span>';
+const put=(id,value)=>{e(id).innerHTML=value};
+const say=(id,value)=>{e(id).textContent=value};
+const chip=(label,num,desc)=>'<div><small>'+label+'</small><b>'+num+'</b><small>'+desc+'</small></div>';
+const table=(id,h,rows)=>put(id,'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(({cells,on})=>'<tr class="'+(on?'on':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>');
+const body=list=>list.map(cells=>({cells}));
+const bar=(num,scale)=>'<span class="spark"><i style="width:'+Math.max(1,Math.round(100*Math.abs(num)/Math.max(1,scale)))+'%;background:'+(num<0?'#b34927':'#218573')+'"></i></span>';
+const one=name=>books.find(b=>b.key===name);
+const abbreviated=k=>one(k)?.name||k;
+let cost='stress',year='2021',index=0,timeline=null;
+const key=()=>year+'-'+cost;
+const active=()=>books[index];
+const now=()=>active().cases[key()];
+const url=(g,rule)=>'#group='+encodeURIComponent(g)+'&rule='+encodeURIComponent(rule)+'&year='+year+'&cost='+cost;
+const names=['按时','晚 5 分钟','晚 10 分钟','下一档开盘','止盈需穿一跳'];
+const rollingNames=[['restart','空仓重启'],['continuous','连续账户'],['reserved','重启另留成本']];
+const buttons=(field,k)=>{for(const b of document.querySelectorAll('button[data-'+field+']'))b.setAttribute('aria-pressed',String(b.dataset[field]===k))};
+function headline(book,m){
+ buttons('y',year);buttons('c',cost);
+ e('choice').value=String(index);
+ e('accountLink').href='report.html'+url(book.group,book.key);
+ put('summary','<b>'+book.name+'</b>　'+book.reason+'。 <code>'+book.key+'</code>');
+ put('metrics',[
+ chip('累计净额',money(m.net),pct(m.pct)+'　已扣费用与滑点'),
+ chip('最大日末回撤',show(m.dd),pct(m.dd_pct)+'　最长水下 '+m.duration+' 日'),
+ chip('去最佳年和其余三笔后',money(m.after_both),'共 '+m.trades+' 笔　胜率 '+pct(m.winrate)),
+ chip('514 项修正下界',money(m.limits[1]),'盈利因子 '+(m.factor||0).toFixed(2)+'　未过全部检验')
+ ].join(''));
+ put('cash','<span>毛额 '+show(m.gross)+'　−　手续费 '+show(m.fee)+'　−　滑点 '+show(m.slip)+'</span><span>分段费率重算 '+money(m.tariff)+'　·　固定成交每边再扣一跳 '+money(m.tick)+'</span>');
+ say('context',year+' 年起　·　'+(cost==='base'?'基础':'加压')+'成本');
+}
+function compare(){
+ const rows=books.map(b=>b.cases[key()]),max=Math.max(...rows.map(v=>v.dd));
+ table('lineupTable',['组合','笔数','净额','回撤与金额','最长水下日','连续一年亏损窗','剔除后','514 项下界'],
+ rows.map((m,i)=>({on:i===index,cells:['<button data-book="'+i+'" aria-pressed="'+(i===index)+'">'+books[i].name+'</button>',m.trades,money(m.net),bar(m.dd,max)+show(m.dd),m.duration,m.losing,money(m.after_both),money(m.limits[1])]})));
+ const [a,b,c,f]=rows;
+ put('comparison','同样的四品种，从两仓改为单仓后，最大回撤变化 '+money(a.dd-f.dd)+' 元，净额变化 '+money(a.net-f.net)+' 元。在单仓上加入沪铜，1R 方案增益 '+money(b.net-a.net)+' 元，双重保护增益 '+money(c.net-a.net)+' 元。');
+}
+function stresses(m){
+ const top=Math.max(...Object.values(m.annual).map(Math.abs));
+ table('annualTable',['年份','当年净额','盈利月','最差月'],body(Object.entries(m.annual).map(([y,num])=>{
+ const months=Object.entries(m.monthly).filter(([t])=>t.startsWith(y)).map(r=>r[1]);
+ return [y+(y==='2026'?'*':''),bar(num,top)+money(num),months.filter(t=>t>0).length+' / '+months.length,money(Math.min(...months))];
+ })));
+ table('lagTable',['成交条件','笔数','净额','回撤','剔除后','超限'],body(m.timing.map(([n,u,z,t,j],i)=>[names[i],n,money(u),show(z),money(t),j])));
+ put('missNote','每次漏掉一笔开仓并重新分配，最低净额 '+money(m.worst_net)+' 元。随后再做集中度剔除，'+m.tail_count+' / '+m.trades+' 次为正，最差 '+money(m.worst_tail)+' 元，对应错过 '+m.miss_day+' 的'+d.names[m.miss_market]+'。');
+ table('lower',['区块重抽','单项','514 项','5,000 项','同步上偏差','同步下偏差'],body([['净额下界',...m.limits.map(money)]]));
+}
+function attribution(m,ctx){
+ table('members',['品种','单独净额','直接贡献','删后净额','保留增益','删后回撤','平均增益','增益为正的顺序'],
+ body(m.components.map(t=>[d.names[t.p],money(t.solo),money(t.direct),money(t.without),money(t.actual),show(t.dd),money(t.sum/t.orders),t.positive+' / '+t.orders])));
+ const hog=m.components.find(t=>t.p==='DCE.lh');
+ put('exposure','生猪实际贡献 '+money(m.hog)+' 元'+(m.net>0?'，占组合净额 '+pct(100*m.hog/m.net):'')+'。去掉生猪后再分配，账户净额 '+money(hog.without)+' 元，去最佳年和其余三笔后剩 '+money(hog.tail)+' 元。');
+ table('offset',['核算方式','相关','生猪亏损月','其中棉花盈利','共同亏损','完全抵消','棉花同期净额','生猪回撤期的棉花净额'],body(['independent','funded'].map(k=>{
+ const s=ctx.offset[k],r=s.months;return [k==='independent'?'各自单跑':'共用单仓',r.corr==null?'—':r.corr.toFixed(3),r.loss,r.help,r.worse,r.fully,money(r.change),money(s.during)];
+ })));
+}
+function position(i){
+ const q=timeline.observations[i];
+ const x=timeline.x(i);
+ e('slider').value=String(i);
+ e('guide').setAttribute('x1',x);e('guide').setAttribute('x2',x);
+ e('pin').setAttribute('cx',x);e('pin').setAttribute('cy',timeline.y(q[1]));
+ put('periodReadout',days[i]+' — '+days[i+d.window-1]+'　空仓重启 '+money(q[1])+' 元　·　连续账户 '+money(q[0])+' 元　·　另留成本 '+money(q[2])+' 元　·　入场 '+q[4]+' 笔，末日持有 '+q[3]+' 手');
+}
+function plot(book){
+ const {observations:a,summary:s}=book.windows[cost];
+ const last=a.length-1;
+ const x=i=>86+i*937/last;
+ const range=a.flatMap(row=>row.slice(0,2));
+ const lo=Math.floor(Math.min(0,...range)/1000000)*1000000;
+ const hi=Math.ceil(Math.max(1000000,...range)/1000000)*1000000;
+ const y=v=>211-196*(v-lo)/(hi-lo);
+ const line=i=>a.map((v,j)=>(j?'L':'M')+x(j).toFixed(2)+' '+y(v[i]).toFixed(2)).join(' ');
+ const worst=days.indexOf(s.restart.start);
+ let svg='<svg viewBox="0 0 1040 246" role="img" aria-label="滚动一年净额，横轴为开始时间，纵轴为元">';
+ if(lo<0)svg+='<rect x="86" y="'+y(0)+'" width="937" height="'+(211-y(0))+'" fill="#fcf1e9"/>';
+ for(let j=lo;j<=hi;j+=1000000*(hi-lo>=8000000?2:1)){
+  svg+='<path d="M86 '+y(j)+' H1023" stroke="#dce4e4"/><text x="78" y="'+(y(j)+4)+'" text-anchor="end">'+(j/100).toLocaleString('zh-CN')+'</text>';
+ }
+ svg+='<path d="M86 '+y(0)+' H1023" stroke="#8a9ca0"/>';
+ for(let i=0;i<=last;i++){
+  if(!i||days[i-1].slice(0,4)!==days[i].slice(0,4))svg+='<text x="'+x(i)+'" y="237" text-anchor="middle">'+days[i].slice(0,4)+'</text>';
+ }
+ for(const i of [0,1])svg+='<path fill="none" stroke="'+(i?'#147e6a':'#637bb5')+'" stroke-width="1.8" stroke-linejoin="round" d="'+line(i)+'"/>';
+ svg+='<line id="guide" y1="12" y2="215" stroke="#516269" stroke-dasharray="4 3"/><circle id="pin" r="4.5" fill="#163b43" stroke="white" stroke-width="2"/></svg>';
+ put('chart',svg);
+ e('slider').max=String(last);
+ timeline={observations:a,x,y,worst};position(worst);
+ table('rollingTable',['核算方式','盈利窗口','亏损窗口','持平窗口','最差净额','中位净额','最差窗口起止日'],body(rollingNames.map(([k,label])=>{
+ const t=s[k]; return [label,t.positive,t.loss,t.flat,money(t.low),money(t.median),t.start+' — '+t.end];
+ })));
+ say('windowNote','共 '+a.length.toLocaleString('zh-CN')+' 个相互重叠的窗口，不能视为独立样本。重启窗口中 '+s.open+' 个在末日有持仓。另留成本按每笔未平仓合约多扣一轮预计加压开平成本，不代表保证能按该价退出。');
+}
+function mixed(book){
+ say('mixCost',year+' 年起　·　固定加压成本');
+ const sets=book.mixed[year];
+ table('mixedTable',['改变条件','净额第 5 分位','净额中位','回撤中位','回撤第 95 分位','剔除后中位','剔除后为正次数','每年均正次数','未超限次数'],
+ body(['never','one_in_ten'].map(k=>{
+ const v=sets[k];return [k==='never'?'时间变化':'时间变化并漏单',money(v.net[0]),money(v.net[1]),show(v.dd[1]),show(v.dd[2]),money(v.tail[1]),v.positive_tail,v.all_positive,v.clean];
+ })));
+ table('mixedPairs',['组合变更','净变化中位','增益为正次数','回撤变化中位','回撤增加次数','剔除后变化中位'],body(Object.entries(d.mixed_pairs[year].one_in_ten).map(([path,z])=>[path.split('>').map(abbreviated).join(' → '),money(z.net.margins[1]),z.net.up,money(z.dd.margins[1]),z.dd.up,money(z.tail.margins[1])])));
+}
+function market(ctx){
+ table('singles',['规则与品种','策略','成交','净额','回撤','跨日次数','隔夜越过止损','超预算','剔除后'],body(ctx.legs.map(v=>[
+ '<a href="products/'+v.p+'-report.html'+url(v.p,v.key)+'">'+v.group+' '+v.key+' ↗</a>',v.name,v.trades,money(v.net),show(v.dd),v.overnights,v.over,v.breach,money(v.after_both)])));
+ table('pairTable',['原规则 → 改动后','净变化','相同入场变化','新增笔数','新增净额','少做笔数','少做净额','配对下界'],body(ctx.pairs.map(v=>[
+ abbreviated(v.before)+' → '+abbreviated(v.after),money(v.net),money(v.repriced),v.added,money(v.extra),v.dropped,money(v.lost),money(v.bounds[1])])));
+}
+function previous(g){
+ const records=d.calendar.filter(t=>t.k===g);
+ table('history',['检验年','上年末首位','候选数','路径数','当年笔数','当年净额','当年回撤','组内净额中位','净额更高数','同额数','下一档净额'],body(records.map(t=>[t.year,t.winner,t.n,t.unique,t.trades,money(t.net),show(t.dd),money(t.median),t.ahead,t.same,money(t.delay)])));
+}
+const category=Array.from(new Map(d.calendar.map(t=>[t.k,t.name])));
+put('yearlyGroup',category.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join(''));
+e('yearlyGroup').onchange=event=>previous(event.target.value);
+e('yearlyGroup').value='four';previous('four');
+function render(){
+ const b=active(),m=now(),z=d.context[key()];
+ headline(b,m);compare();stresses(m);attribution(m,z);plot(b);mixed(b);market(z);
+}
+say('lead','预设 '+d.accounts+' 个账户，'+d.economic+' 个通过成本、执行与收益集中度筛选，'+d.passes+' 个通过全部检验。四品种单仓的亏损窗口较少，收益仍集中在生猪。尚不能确认稳定盈利。');
+put('choice',books.map((b,i)=>'<option value="'+i+'">'+b.name+'</option>').join(''));
+e('choice').onchange=event=>{index=Number(event.target.value);render()};
+e('slider').oninput=event=>position(Number(event.target.value));
+e('worst').onclick=()=>position(timeline.worst);
+e('chart').onpointermove=event=>{
+ if(event.pointerType!=='mouse')return;
+ const rect=e('chart').querySelector('svg').getBoundingClientRect(),q=((event.clientX-rect.left)*1040/rect.width-86)/937;
+ position(Math.min(timeline.observations.length-1,Math.max(0,Math.round(q*(timeline.observations.length-1)))));
+};
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(!b)return;
+ const z=b.dataset;
+ if(z.book!==undefined)index=Number(z.book);
+ else if(z.c)cost=z.c;
+ else if(z.y)year=z.y;
+ else return;
+ render();
+ if(z.book!==undefined)e('panel').scrollIntoView({block:'start'});
+});
+render();
+document.documentElement.dataset.loaded='yes';
+</script></body></html>
