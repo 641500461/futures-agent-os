@@ -1,0 +1,40 @@
+{
+  "task": "ARCH-008",
+  "scope": "Supplementary diagnostic of the operator's specific breadth question with the already registered 6 common rules. No new signals or production eligibility. Prior history already used. Recorded after the 2024 policy was frozen and before any complete 2024-26 table was evaluated.",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "markets": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "anchor": [
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.pp"
+  ],
+  "rules": [
+    "B0",
+    "B1",
+    "B2",
+    "T0",
+    "T1",
+    "L0"
+  ],
+  "budget": 5000,
+  "priority": "small",
+  "same_session": "Earliest admissible cutoff then smallest ex ante risk then product label. One holding for the whole group including exit day, one entry attempt per day, no fallback. Same fixed accounts and signals, calendar, fees and budget cap as the main comparison. No entries before warmup. Both basic and pressure.",
+  "experiment": "Enumerate all 1023 non-empty subsets of the ten products. This includes 120 triples, 120 seven-market sets and the designated 3/7/10 groups. For each rule and cost estimate descriptive dispersion by size, the number of triples beaten by the full set and the designated triple's percentile. No ex post best subset selection. Use aggregate records and the all-sets ledger for offline validation. Compare all 10 singles, 3/7/10 and all ten 9-member subsets to the separate historical replays.",
+  "addition": "Compare each group to the same group plus one absent market, at unchanged funding and entry budget. Exclude the empty baseline. Summarize each added market's change in net trading P&L, drawdown and turnover across its 511 matched comparisons per rule and cost. Also compare the seven one-market additions to the designated triple. Flag sets that gain while increasing drawdown or breach count.",
+  "limitations": [
+    "Group results overlap extensively. Percentages describe this finite enumeration only, not independent draws, future win rates or sampling confidence.",
+    "Each size is weighted equally per subset within size. Within addition diagnostics 4/5-member complements occur more often by construction. Do not use the best subset, favorable ordering, or a chosen size as a strategy."
+  ]
+}
