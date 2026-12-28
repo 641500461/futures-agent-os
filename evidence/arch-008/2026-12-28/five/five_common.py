@@ -8,7 +8,7 @@ from collections import Counter
 from five_rules import HERE, PRODUCTS, ANCHOR, DAYS, YEARS, TIERS, src, read, publish, require
 from five_book import POOL, policy, panel, operate, verified_history, accounts, measure, identity
 from five_train import frozen
-from five_eval import RESULT, BOTH, designated, DESIGN, difference
+from five_eval import RESULT, BOTH, designated, DESIGN
 from five_labels import MARKETS, CASES, amount, content
 from five_tables import bounds, blocks
 from spread_statistics import synchronized
@@ -41,6 +41,27 @@ def ledger(b):
             net[i] += v
     require(net == b.net and dict(annual) == b.metric["annual"], "DAILY")
     return net
+
+
+def difference(left, right):
+    """Accounts can choose different markets on the same date. Pair their actual cash, not contracts."""
+    require(tuple(left.days) == tuple(right.days) == DATES, "COMMON_ALIGNMENT")
+    delta = [new - old for old, new in zip(left.net, right.net, strict=True)]
+    annual = Counter()
+    for d, v in zip(DATES, delta, strict=True):
+        annual[d[:4]] += v
+    entries = Counter()
+    for book, sign in ((left, -1), (right, 1)):
+        for t in book.orders:
+            entries[t.begin] += sign * t.priced.net
+    total = sum(delta)
+    require(total == sum(entries.values()) == right.cash - left.cash, "COMMON_NET")
+    return dict(
+        delta=total,
+        annual=dict(annual),
+        ex3=total - sum(sorted((v for v in entries.values() if v > 0), reverse=True)[:3]),
+        after_year=total - max(0, max(annual.values())),
+    ), delta
 
 
 def build(x, decisions, ref, pace):
