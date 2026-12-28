@@ -134,7 +134,9 @@ def audit_fills(x, spec, b, case):
     alt = {}
     start = len(x.days) - len(b.days)
     for key, r in IDEAS[p].items():
-        if key == parent or len(r) != 3 or r[1] not in ("B2" if p == PP else "B0",):
+        if key == parent or len(r) != 3 or r[1] != ("B2" if p == PP else "B0"):
+            continue
+        if parent == "S0" and key == "B2":
             continue
         tally = Counter()
         for t in b.orders:
@@ -157,7 +159,8 @@ def audit_fills(x, spec, b, case):
             tally["anchor"] == b.metric["net"] and tally["alternate"] - tally["anchor"] == tally["change"],
             "ENTRY_COHORT",
         )
-        alt[key] = dict(tally)
+        label = {"PT": "S2", "P15": "S15", "P25": "S25"}[key] if parent == "S0" else key
+        alt[label] = dict(tally)
     return alt
 
 
