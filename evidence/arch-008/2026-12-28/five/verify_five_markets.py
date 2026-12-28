@@ -17,6 +17,7 @@ STEPS = (
     "five_tables",
     "five_fragility",
     "five_slots",
+    "five_directions",
     "five_report",
 )
 
