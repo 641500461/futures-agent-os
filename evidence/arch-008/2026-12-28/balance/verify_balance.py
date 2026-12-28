@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parents[3]
 STEPS = ("balance_eval", "balance_diagnostics", "balance_windows", "balance_joint", "balance_bridge", "balance_misses")
-MECHANISMS = ("balance_members", "balance_mixed")
+MECHANISMS = ("balance_members", "balance_calendar", "balance_mixed")
 REPORTS = ("balance_tables", "balance_report", "balance_compare")
 
 
