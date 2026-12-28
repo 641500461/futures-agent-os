@@ -1,0 +1,29 @@
+{
+  "purpose": "Post-screen robustness diagnostics only. The 99-account panel is frozen. There were four nonpositive one-year windows in the main four-product marked ledger and 40 economic passes despite no complete pass. Do not choose parameters, change gates, update automation or treat this analysis as independent data.",
+  "calendar": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "marking": "For each possible 252-session span, start with fresh capital and zero positions. Keep all earlier point-in-time indicators, including initial warm-up gaps. End at marked equity. Do not impute a liquidation fill. Also report a reserve equal to a full estimated stressed round-trip friction per open position. It is a sensitivity only, not a guarantee of execution. Compare to rolling 252-day changes in the continuously held ledger. Treat overlaps as dependent.",
+  "window_accounts": [
+    "AV.HS.FL.YC.one",
+    "AV.CR.HS.FL.YC.one",
+    "AV.CA.HS.FL.YC.one",
+    "SA.HS.FC.YC.one",
+    "SA.CA.HS.FC.YC.one",
+    "AV.HS.FL.YC.two",
+    "HS.FL.one",
+    "AV.HS.FL.YT.one"
+  ],
+  "window_costs": [
+    "base",
+    "stress"
+  ],
+  "multiplicity": "Conditional on these two panels only. Preserve 99 present and 158 earlier designs at both costs, no removal of losses. Compare each flat start separately. Use the same 200000 synchronized circular-block draws and seeds for 10/20/40 exchange days. Compute exact conditional standard deviations of sampled totals under each block length using all possible block starts, truncating the last block. For every draw take the maximum of (resampled minus observed net) divided by that standard deviation across nonconstant paths. The 95th percentile produces an approximate one-sided simultaneous basic lower bound. Report also the maximum of the opposite-signed standardized differences (percentile counterpart) and both resulting bounds. Count identical series once in the maximum, but preserve registry and fixed original multiplicity checks. Exact constants carry no inferential claim. Keep each lower endpoint and its minimum over lengths. Results conditional on a cash-path resampling approximation only, never upgrade a gate.",
+  "diagnostics": "For the two primary books, corresponding CA portfolio, the two single-slot controls and LH/CF pair, explain changes from removing members at the fill level. Identify blocked and replacement trades, keep direct income, displacement and incremental portfolio impact distinct. Calendar results cannot be added across alternative portfolios.",
+  "references": [
+    "https://doi.org/10.1111/1468-0262.00152",
+    "https://www.ssc.wisc.edu/~bhansen/718/RomanoWolf2005.pdf"
+  ],
+  "recorded": "2026-12-28 13:42:37 UTC"
+}
