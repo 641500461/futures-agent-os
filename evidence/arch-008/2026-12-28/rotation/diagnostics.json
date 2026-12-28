@@ -1,0 +1,37 @@
+{
+  "task": "ARCH-008",
+  "date": "2026-12-28",
+  "role": "Explain frozen results without retuning any signal, strategy, or eligibility threshold. No weekly observations. No claims of new hold-out time.",
+  "selection": "Main study fixed by 2b9bd11. Supplementary diagnostic analysis only. It cannot promote a rule or choose a time, market, or position size. The protocols are retained even when the corresponding trades do not occur.",
+  "timing": {
+    "market": "SHFE.cu",
+    "rules": [
+      "B0",
+      "B1",
+      "B2",
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "budget": 5000,
+    "delay_minutes": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "note": "Recompute at the five-minute opening after the fixed delay. 15 means the next tradable quarter after the original fill clock. Never select a better time. Separately remove every one of the base and pressure trades and allow a later signal to replace it, preserving cash and the slot."
+  },
+  "decomposition": {
+    "hog": "Report the effects of trend, reversal, and overlap in T1. Verify the opportunity union against separately run H0 and H1. Include strong to weak and weak to strong transitions using only eligible history.",
+    "pp": "Measure actual paid costs and count, average exposure and holding period, timing of signals and net return effects of the horizon extension, persistence, week-only and slope changes. Test concentration in delivery codes and years.",
+    "secondary": "For the seven other product-specific profiles X, attribute the impact to kept versus removed and displaced trades. Report all markets."
+  },
+  "stability": {
+    "all": "For each account rank years and delivery codes by realized contribution separately in base and pressure. Remove best year and top three other positive delivery codes. Also re-run while forbidding those entries. Ranks use ex-post information only. Compute 252-session windows and clean continuous 2023+ restarts per protocol.",
+    "matched": "Compare 3 / 7 / 10 using six identical rules and a 0.50% cap. For every priority and scenario compare all ten to three on aligned trading dates and never count the independent account sum as a 1M balance.",
+    "shared": "Small and large planned risk rankings are applied only within the earliest affordable cutoff. One slot cannot anticipate later decisions. Compare added and displaced events plus revised opportunities on earlier markets under the same selection order.",
+    "sensitivity": "Report shared portfolio and expanding peer results by trading year and product. Check all ten ways of excluding one market under the primary small-risk order. Compare product-block omissions against leaving out the three focus markets together. Do not select a new production universe."
+  }
+}
