@@ -69,3 +69,22 @@ def test_dated_costs_do_not_change_the_plan(case, change):
     base, other = [operate(Panel((day,), {"T1": (e,)}), case, "T1", 10000) for e in (event, dated)]
     m = cost_effect(HOG, base, other, case)
     assert m["fixed"] == m["delta"] == change and m["changed"] == 1
+
+
+def test_calendar_uses_unique_days_and_does_not_retry_a_missed_fill():
+    from rotation_application import flow
+
+    a = sample(CU, 3000, count=2)
+    b = sample(PP, -9000, risk=120000)
+    missed = {**b, "paths": {"base": "band"}}
+    signals = {CU: table([a, a, None, a, None]), PP: table([b, b, {**b, "risk": 150001}, missed, None])}
+    signals[CU].tables["T0"][3] = {**a, "risk": 145000}
+    members = tuple(signals)
+    book, _ = compete(signals, members, "T0", "small", "base", limits=TIERS)
+    group = flow(signals, members, "T0", "small", book)["全期"]
+    n = group["counts"]
+    assert n["signal"] == 4 and n["multiple"] == 3
+    assert n["held"] == n["budget"] == n["band"] == n["filled"] == 1
+    assert n["longest"] == 4 and len(group["filled"]) == 1
+    with pytest.raises(ValueError, match="CHOSEN"):
+        flow(signals, members, "T0", "large", book)

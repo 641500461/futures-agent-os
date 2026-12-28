@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from datetime import date
 from rotation_rules import HERE, PRIMARY, TIERS, PRODUCTS, PP, NAMES, YEARS, src, read, require, publish
 from rotation_walk import panel, plan
 from rotation_breadth import GROUP, ORDERS, BOTH, compete, replacement, record, concentration
-from rotation_eval import RESULT, replay, label, accounts
+from rotation_eval import RESULT, replay, label as primary_label, accounts
 from rotation_source import history
 from rotation_exports import Tables, PERF, COST, ORDER, GROUPS, A, SIDES, EXIT, stamp, amount, money, performance
 from spread_account import Panel
@@ -27,6 +29,8 @@ SCHEMA = {
     "watchlist": BOOK + " " + PERF + " 去最好年元 去最好年再去三笔元 竞争日数 交易品种数 " + A,
     "watchlist-trades": BOOK
     + " 品种 合约 规则 方向 入场交易日 时间 出场交易日 平仓时间 原因 权益元 预算元 计划风险元 手续费元 滑点元 净额元",
+    "watchlist-flow": BOOK
+    + " 区间 交易日 可判断日 有信号日 单品种触发日 多品种触发日 占仓略过日 仅因预算未通过日 保证金不足日 超价带日 无量日 成交 已覆盖周 有信号周 成交周 最长连续未开仓交易日",
     "watchlist-markets": BOOK + " 品种 成交 净额元",
     "watchlist-changes": COMMON
     + " 共同交易 放弃笔数 放弃净额元 新增笔数 新增七品种笔数 新增七品种净额元 后续新增三品种净额元 十减三净变化元 回撤变化元 超限变化",
@@ -55,7 +59,7 @@ def schedule(inputs, p, mode, choices=None):
 
 
 def compare_singleton(inputs, p, mode, single, c):
-    tag = "walk" if mode == "walk" else label(p)
+    tag = "walk" if mode == "walk" else primary_label(p)
     a = replay(inputs, p, tag, c, mode == "recent")
     b, _ = compete({p: single}, (p,), mode, "small", c, limits=TIERS)
     require(a.days == b.days and a.net == b.net and record(a) == record(b) and a.cash == b.cash, "MATCH_SINGLES")
@@ -95,6 +99,86 @@ def write_book(t, head, group, markets, book, usage, keys):
         )
 
 
+def flow(x, markets, mode, order, book):
+    """One classification per signal day. Reconcile occupied days and choice without using future prices."""
+    tally = Counter()
+    groups = {}
+    orders = {o.begin: o for o in book.orders}
+    occupied = -1
+    cash = 100000000
+    for i, d in enumerate(book.days):
+        week = date.fromisoformat(d).isocalendar()[:2]
+        plans = {p: x[p].tables[mode][i] for p in markets}
+        ready = any(v is not None for v in plans.values())
+        live = {p: v for p, v in plans.items() if v}
+        status = "idle"
+        if live:
+            if i <= occupied:
+                status = "held"
+            else:
+                allowed = {p: e for p, e in live.items() if e["risk"] <= min(100000000, cash) * TIERS[p] // 1000000}
+                picks = [p for p, v in allowed.items() if v["reserve"] <= cash]
+                status = "budget" if not allowed else "capital"
+                if picks:
+                    earliest = min(live[p]["cut"] for p in picks)
+                    tied = [p for p in picks if live[p]["cut"] == earliest]
+                    best = (min if order == "small" else max)(live[p]["risk"] for p in tied)
+                    selected = min(p for p in tied if live[p]["risk"] == best)
+                    leg = live[selected]["paths"]["base"]
+                    if isinstance(leg, str):
+                        require(leg in ("band", "empty"), "MISSED")
+                        status = leg
+                    else:
+                        require(
+                            i in orders and orders[i].products == (selected,) and orders[i].before == cash, "CHOSEN"
+                        )
+                        status = "filled"
+                        occupied = orders[i].end
+        require((status == "filled") == (i in orders), "FILL_STATE")
+        for label in ("全期", d[:4]):
+            z = groups.setdefault(label, dict(counts=Counter(), weeks=set(), signals=set(), filled=set()))
+            n = z["counts"]
+            n["sessions"] += 1
+            n["ready"] += int(ready)
+            n["signal"] += int(bool(live))
+            n["single"] += int(len(live) == 1)
+            n["multiple"] += int(len(live) > 1)
+            n[status] += 1
+            n["idle_run"] = 0 if status == "filled" else n["idle_run"] + 1
+            n["longest"] = max(n["longest"], n["idle_run"])
+            z["weeks"].add(week)
+            if live:
+                z["signals"].add(week)
+            if status == "filled":
+                z["filled"].add(week)
+        tally[status] += 1
+        cash += book.net[i]
+    require(
+        cash == book.cash
+        and tally["budget"] + tally["capital"] == book.stages["unfunded"]
+        and all(tally[k] == book.stages[k] for k in ("band", "empty")),
+        "FLOW_AUDIT",
+    )
+    for z in groups.values():
+        n = z["counts"]
+        reasons = ("held", "budget", "capital", "band", "empty", "filled")
+        require(n["signal"] == sum(n[k] for k in reasons) == n["multiple"] + n["single"], "SIGNAL_DAYS")
+    return groups
+
+
+def write_flow(t, head, groups):
+    for label, z in groups.items():
+        n = z["counts"]
+        t.put(
+            "watchlist-flow",
+            *head,
+            label,
+            *[n[k] for k in "sessions ready signal single multiple held budget capital band empty filled".split()],
+            *[len(z[k]) for k in ("weeks", "signals", "filled")],
+            n["longest"],
+        )
+
+
 def portfolio(t, inputs, mode, pace):
     x, keys = {}, {}
     for p in PRODUCTS:
@@ -110,6 +194,7 @@ def portfolio(t, inputs, mode, pace):
             for group, markets in GROUP.items():
                 b, usage = compete(x, markets, mode, order, c, limits=TIERS)
                 write_book(t, (*head, GROUPS[group]), group, markets, b, usage, keys)
+                write_flow(t, (*head, GROUPS[group]), flow(x, markets, mode, order, b))
                 books[group] = b
             a, b = books["focus"], books["all"]
             diff = replacement(a, b)

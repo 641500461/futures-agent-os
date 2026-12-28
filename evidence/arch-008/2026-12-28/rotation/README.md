@@ -21,7 +21,7 @@
 | 离开最好阶段还能否盈利 | [逐年选择](choices.csv) · [2023 年起重新起算](recent.csv) · [连续 252 日](windows.csv) · [年份与合约剔除](delivery.csv) · [区块下界](blocks.csv) |
 | 扩大品种范围有何影响 | [同预算共用资金](shared.csv) · [共用逐笔账](shared-trades.csv) · [增量](shared-changes.csv) · [逐个排除](leave-market.csv) · [各自持有本金](independent.csv) |
 | 三种的选择有多重要 | [规模对比](sizes.csv) · [所有组合](subsets.csv) · [新增一个品种](additions.csv) |
-| 每种使用自己的规则和预算时怎样 | [共用资金](watchlist.csv) · [逐笔账](watchlist-trades.csv) · [各品种贡献](watchlist-markets.csv) · [占仓替代](watchlist-changes.csv) |
+| 每种使用自己的规则和预算时怎样 | [共用资金](watchlist.csv) · [逐笔账](watchlist-trades.csv) · [各品种贡献](watchlist-markets.csv) · [信号日与成交周](watchlist-flow.csv) · [占仓替代](watchlist-changes.csv) |
 
 ## 本轮记录
 
