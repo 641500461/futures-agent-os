@@ -37,13 +37,14 @@ FAMILY = META["accounts"] + POOLS
 OUT = HERE / "breadth.json.gz"
 
 
-def select(inputs, capital, order):
+def select(inputs, capital, order, limits=None):
     """Earliest available cutoff wins. At a tie use only planned risk then the product code."""
     require(order in ORDERS, "POOL_ORDER")
-    cap = source.budget(EQUAL, capital)
     direction = 1 if order == "small" else -1
     candidates = sorted(
-        (cut, direction * risk, p) for p, cut, risk, margin in inputs if risk <= cap and margin <= capital
+        (cut, direction * risk, p)
+        for p, cut, risk, margin in inputs
+        if risk <= source.budget(EQUAL if limits is None else limits[p], capital) and margin <= capital
     )
     if not candidates:
         return None, 0
@@ -51,7 +52,7 @@ def select(inputs, capital, order):
     return candidates[0][2], sum(t == first for t, r, p in candidates)
 
 
-def compete(x, markets, key, order, case):
+def compete(x, markets, key, order, case, *, limits=None):
     """One pass. Flat equity changes by daily postings. A denied or missed fill cannot be replaced."""
     days = x[markets[0]].days
     require(all(x[p].days == days for p in markets) and len(set(markets)) == len(markets), "ORDER_DATES")
@@ -72,7 +73,7 @@ def compete(x, markets, key, order, case):
             if obs:
                 entries[p] = obs
         plans = [(p, v["cut"], v["risk"], v["reserve"]) for p, v in entries.items()]
-        pick, n = select(plans, account.cash, order)
+        pick, n = select(plans, account.cash, order, limits)
         if not pick:
             account.stages["unfunded" if plans else "idle"] += 1
             continue
@@ -100,7 +101,7 @@ def compete(x, markets, key, order, case):
             i,
             booked,
             account.cash,
-            source.budget(EQUAL, account.cash),
+            source.budget(EQUAL if limits is None else limits[pick], account.cash),
             event["risk"],
             event["reserve"],
             leg,
