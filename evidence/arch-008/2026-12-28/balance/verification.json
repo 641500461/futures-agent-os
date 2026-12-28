@@ -1,0 +1,210 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "recorded_local": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING"
+  },
+  "commits": {
+    "base": "b5f5db7",
+    "rules_plan": "0dbfa4f",
+    "rules_and_accounts": "4dfae33",
+    "evaluation_and_sensitivity": "7784680",
+    "restarts_inference_misses_and_bridges": "4e5e59c",
+    "execution_views": "71172f1",
+    "mixed_and_attribution_design": "376d692",
+    "mechanisms": "e9331a4",
+    "rank_protocol": "983c668",
+    "supplemental_results": "6e5c107",
+    "dashboard_and_browser_checks": "9dfbe82"
+  },
+  "scope": {
+    "request": "strategy.txt",
+    "frozen": "strategy.json",
+    "comparisons": "contrasts.json",
+    "explanatory": [
+      "sensitivity.json",
+      "mechanisms.json",
+      "calendar-plan.json"
+    ],
+    "authority": "research_only",
+    "mode": "pure_script",
+    "markets": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "source": "../overnight/collection.json",
+    "source_reproduction": "Replay of locally archived K-line decision facts and path variants derived from the prior provider collection. The original raw bars were not retained. No additional download, tick, post-cutoff data or secret was used.",
+    "first": "2021-01-04",
+    "last": "2026-12-21",
+    "incomplete_last_year": true,
+    "trading_dates": 1446,
+    "second_flat_start": "2023-01-03",
+    "second_dates": 961,
+    "main_5m": 493845,
+    "later_pp_5m": 98814,
+    "rolls": 152,
+    "sample_independent": false,
+    "calendar_grids": [
+      "5m",
+      "15m",
+      "first hour",
+      "daily",
+      "completed weekly"
+    ],
+    "account_cny": 1000000,
+    "max_funding_pct": 0.5,
+    "pp_max_pct": 0.15,
+    "annual_ranking_independent": false,
+    "weekly_change": false,
+    "runtime_change": false,
+    "eligible_to_promote": false
+  },
+  "outcomes": {
+    "accounts": 99,
+    "single_rules": 33,
+    "scenarios": 17,
+    "funded_ledgers": 3366,
+    "simulated_fills_including_repeated_scenarios": 349298,
+    "fully_matched_prior_controls": 23,
+    "case_matches": 782,
+    "parallel_engine_cases": 1386,
+    "economic_and_tail_pass": 40,
+    "economic_and_tail_single_rules": [
+      "AV"
+    ],
+    "base_2021_adjusted_positive": 10,
+    "stress_2021_adjusted_positive": 0,
+    "full_pass": 0,
+    "comparison_pairs": 184,
+    "comparison_family": 368,
+    "account_family": 514,
+    "extended_family": 5000,
+    "block_lengths": [
+      10,
+      20,
+      40
+    ],
+    "draws_per_length": 200000,
+    "adjusted_positive_changes": 0,
+    "matched_annual_prefixes": 204,
+    "forward_year_ledgers": 1020,
+    "entry_omission_replays": 23182,
+    "year_window_restarts": 19120,
+    "mixed_latency_replays": 32768,
+    "matched_delay_pairs": 32768,
+    "member_effects": 330,
+    "member_transitions": 3720,
+    "fill_bridges": 352,
+    "primary": "AV.HS.FL.YC.one",
+    "primary_with_copper": "AV.CR.HS.FL.YC.one",
+    "comparison_only": [
+      "AV.CA.HS.FL.YC.one",
+      "AV.HS.FL.YT.one"
+    ],
+    "method": "METHOD.md",
+    "written_findings": "README.md",
+    "dashboard": "compare.html",
+    "ledger": "report.html"
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-28T22:16:44+08:00"
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    }
+  },
+  "commands": {
+    "from": "project root, repo virtual environment",
+    "offline": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-28/balance/verify_balance.py",
+    "all_stages": [
+      "numeric",
+      "mechanisms",
+      "reports"
+    ],
+    "specialist": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+    "project": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short tests/contract tests/unit tests/property",
+    "fixtures": "All three FAO database URL overrides unset. Two existing opt-in actual model-view test fixtures selected locally, excluded from publication.",
+    "weekly": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "node": "node evidence/arch-008/2026-12-28/balance/check-balance.mjs",
+    "ruff": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-28/balance && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-28/balance",
+    "scan": "Project scan in a temporary clean git archive of the recorded revision using scripts/verify_secret_scan.py. Separate detect-secrets scan of study directory and two documentation files."
+  },
+  "checks": {
+    "project_working_tree": 3004,
+    "staged_archives": [
+      {
+        "commit": "4e5e59c",
+        "stage": "numeric",
+        "result": "PASS"
+      },
+      {
+        "commit": "6e5c107",
+        "stage": "mechanisms",
+        "result": "PASS"
+      },
+      {
+        "commit": "9dfbe82",
+        "stage": "reports",
+        "result": "PASS",
+        "study_tests": 78,
+        "integrated_tests": 639
+      }
+    ],
+    "published_pages": 7,
+    "node": {
+      "accounts": 99,
+      "views": 396,
+      "fill_references": 42202,
+      "daily_marks": 184928,
+      "distinct_drills": 2024,
+      "summary_cases": 32
+    },
+    "local_chrome": "PASS. Verified all 32 dashboard states, eight yearly controls, linked ledger state, drilldowns, and seven local pages at widths 320, 375, 392, 605, 621, 850, 951, 1024, 1360 without network requests or script errors.",
+    "weekly_status": "PASS",
+    "publication_tests": "84 passed, including six written findings and evidence checks added after the archived report reproduction",
+    "flow": {
+      "signals": 287,
+      "trades": 128,
+      "held": 132,
+      "same_day_competition": 11,
+      "first_budget": 12,
+      "band": 4,
+      "all_would_exceed_single_risk": 18,
+      "risk_product": "DCE.lh"
+    }
+  }
+}
