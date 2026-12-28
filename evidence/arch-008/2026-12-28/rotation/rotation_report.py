@@ -253,7 +253,7 @@ def multi_rule(x, pace):
                     m = {**a.metric, **concentration(a)}
                     ref = refs[caption, ORDER[order], GROUPS[g], ct]
                     require(
-                        int(ref["成交"]) == len(a)
+                        int(ref["成交"]) == len(a.orders)
                         and Decimal(ref["净额元"]) * 100 == m["net"]
                         and Decimal(ref["日末回撤元"]) * 100 == m["dd"],
                         "WATCHLIST_CHART",

@@ -39,7 +39,7 @@ function validate(p) {
       };
     }
   };
-  parse(text.split('<script type="application/json"')[0]);
+  parse(text.slice(0,text.indexOf(js)));
   nodes.data.textContent=js;
   const doc={getElementById:id=>nodes[id],addEventListener:(event,fn)=>{listeners[event]=fn}};
   const ctx=vm.createContext({
