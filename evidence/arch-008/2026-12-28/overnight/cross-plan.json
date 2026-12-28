@@ -1,0 +1,91 @@
+{
+  "task": "ARCH-008",
+  "mode": "pure_script",
+  "purpose": "Exploratory cross-check after seeing primary cash paths. The stress two-slot account loses money after its best year and next three profits on restart. All three were hog trades. Compare controls at matched funding, with and without a cap on hog gains. Keep all candidates, including failures and duplicate economics. Never use secondary screens for promotion.",
+  "source": "strategy.json",
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "axes": {
+    "pp": [
+      "S0",
+      "S2",
+      "PT",
+      "SA"
+    ],
+    "cu": [
+      "GN",
+      "CFS",
+      "CA"
+    ],
+    "hog": [
+      "HS",
+      "HT"
+    ],
+    "slots": [
+      "one",
+      "two",
+      "opposite"
+    ]
+  },
+  "fixed": [
+    "FC",
+    "YC"
+  ],
+  "matches": [
+    "S2-GN-HS-one",
+    "S2-GN-HS-two",
+    "S2-GN-HS-opposite"
+  ],
+  "probe": "SA-CA-HT-two",
+  "scope": "Use the same already studied sessions, only through 2026-12-21. Exact archived signals, no discovery parameters or new inputs. Primary tiers. Same admission and trajectory, including fees, adverse slippage, limit-through and 5/10/15 minute delays. Keep CF and Y constant. Cross all four axes, no ranking-dependent changes. 72 portfolios including the 3 main study controls. Each account has CNY 1M and a combined planned 0.50% limit.",
+  "tests": "Same 17 cases and original gates at 2021 start and flat 2023 restart, 200000 draws per 10/20/40 block for positive cash, duplicate controls compared against parent. For each start correct account bounds over both costs and all 89 + 69 distinct designs, 316 tests. Also retain 5000 screen. In addition rerun without LH and separately with each other market excluded at base and stress, each start. Report survival without LH and without any single member, including 2023 onward. No threshold changes or pooling net profits from different accounts.",
+  "diagnostics": "For every adjacent comparison below, vary only that factor and compare daily cash in each of the remaining configurations. Report count, improvements, range and median change, tail improvement, risk differences and matched account effects. These dependent comparisons describe sensitivity, not independent trials. Do not choose settings on the aggregate score. Skipped proposal date test with the same ten phases for both starts at both costs on every design. No extra simulations on selected winners.",
+  "comparisons": {
+    "pp": [
+      [
+        "S0",
+        "S2"
+      ],
+      [
+        "S2",
+        "PT"
+      ],
+      [
+        "S2",
+        "SA"
+      ]
+    ],
+    "cu": [
+      [
+        "GN",
+        "CFS"
+      ],
+      [
+        "CFS",
+        "CA"
+      ]
+    ],
+    "hog": [
+      [
+        "HS",
+        "HT"
+      ]
+    ],
+    "slots": [
+      [
+        "one",
+        "two"
+      ],
+      [
+        "two",
+        "opposite"
+      ]
+    ]
+  },
+  "recorded": "2026-12-28 10:52:50 UTC"
+}
