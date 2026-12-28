@@ -1,0 +1,81 @@
+{
+  "purpose": "Exploratory mechanism checks after seeing the main results. No changes to the research rules, costs, universe, promotion, weekly jobs or original tests. The histories have been studied. This is not out-of-sample evidence.",
+  "recorded": "2026-12-28 13:56:40 UTC",
+  "books": [
+    "AV.HS.FL.YC.one",
+    "AV.CR.HS.FL.YC.one",
+    "AV.CA.HS.FL.YC.one",
+    "SA.HS.FC.YC.one",
+    "SA.CA.HS.FC.YC.one",
+    "AV.HS.FL.YC.two",
+    "HS.FL.one",
+    "AV.HS.FL.YT.one"
+  ],
+  "starts": [
+    2021,
+    2023
+  ],
+  "members": {
+    "scenarios": [
+      "base",
+      "stress",
+      "plus5_stress",
+      "plus10_stress",
+      "combined"
+    ],
+    "definition": "Compute all coalitions within each original book. Preserve seats, cash, calendars, allocation and risk. Form the average marginal net value and increase in maximum daily drawdown (Shapley value) over every order in which markets could be added to the enabled set. Do not change the order of signals or award priority via permutation. Empty baseline has zero net and zero drawdown. Also keep contribution as first member, contribution as last member, number of permutations with positive value, extremes and every marginal. No inference or strategy screening on coalitions."
+  },
+  "mixed": {
+    "draws": 1024,
+    "seed": [
+      20261228,
+      821
+    ],
+    "scenarios": [
+      "stress",
+      "plus5_stress",
+      "plus10_stress",
+      "combined"
+    ],
+    "miss": [
+      "never",
+      "one_in_ten"
+    ],
+    "cost": "stress",
+    "definition": "Use the archived paths with no added wait, 5 or 10 minutes, or the next tradable 15-minute opening. Randomize by exchange date before simulation, with equal weights and no dependence on realized fills. Use the same timing on that date for all markets, all eight books and both restarts. Pair each draw with an independent one-in-ten chance per exchange date that every accepted opening attempt is unfilled, consuming the normal day's capacity. Repeat 1,024 schedules. This illustrative stress is not a measured failure rate or a model of future prices. Never skip or shift exits independently. Rebuild ledgers and all gates related to losses and capital after allocation. Exact integer fen, empirical inverse CDF at .05, .50 and .95. Record cash, drawdown, year, joint deletion of best year and three other winners, breaches and common-schedule paired differences. No optimization, confidence claim, new strategy, new outside quote or use of weekly data.",
+    "comparisons": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  }
+}
