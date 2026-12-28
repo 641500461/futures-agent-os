@@ -1,0 +1,284 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "recorded_local": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING"
+  },
+  "commits": {
+    "base": "7e4110f",
+    "plan": "eea22f6",
+    "decision_engine": "b0e0439",
+    "initial_choice_and_diagnostics": "ea5cff6",
+    "decisions_and_common_plan": "57ce3bc",
+    "last_choice": "f839d5b",
+    "accounts": "aee34b2",
+    "fragility_and_slot_plan": "4b9ac3b",
+    "reports": "c0cf3d1",
+    "verifier_rename": "f6ff325",
+    "direction_plan": "f69d6e6",
+    "clean_reproduction": "45061e1"
+  },
+  "scope": {
+    "request": "strategy.txt",
+    "plan": "strategy.json",
+    "mode": "pure_script",
+    "markets": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "priority": [
+      "DCE.pp",
+      "SHFE.cu"
+    ],
+    "capital_yuan": 1000000,
+    "single_lot": true,
+    "first": "2021-01-04",
+    "first_hog": "2021-01-11",
+    "last": "2026-12-21",
+    "exchange_sessions": 1446,
+    "dates_previously_studied": true,
+    "genuinely_untouched_holdout": false,
+    "decision_owner": "Local deterministic scripts only. No model trading decision, promotion, real orders or order routing.",
+    "runtime_changes": false,
+    "weekly_changes": false,
+    "new_schedulers": false
+  },
+  "source": {
+    "sdk": "3.10.2",
+    "period_seconds": [
+      300,
+      86400
+    ],
+    "known_minute_direction_checks": "existing project archive",
+    "ticks": false,
+    "local_research_only": true,
+    "raw_market_data_persisted": false,
+    "partitions": 24,
+    "attempts": 24,
+    "max_worker_mib": 1204,
+    "first_started_utc": "2026-12-28T08:55:37.367742+00:00",
+    "last_closed_utc": "2026-12-28T09:15:24.606342+00:00",
+    "main_five_minute_bars": 493845,
+    "pp_later_five_minute_bars": 98814,
+    "derived_plans": 3679,
+    "anchor_signals": 926,
+    "verified_ledger_controls": 132
+  },
+  "annual_review": {
+    "2023": {
+      "through": "2022-12-30",
+      "days": 485,
+      "rules": {
+        "DCE.pp": "PC",
+        "SHFE.cu": "CN",
+        "DCE.lh": null,
+        "CZCE.CF": "FD",
+        "DCE.y": "B0"
+      }
+    },
+    "2024": {
+      "through": "2023-12-29",
+      "days": 727,
+      "rules": {
+        "DCE.pp": "PC",
+        "SHFE.cu": null,
+        "DCE.lh": "HB",
+        "CZCE.CF": "FC",
+        "DCE.y": "B0"
+      }
+    },
+    "2025": {
+      "through": "2024-12-31",
+      "days": 969,
+      "rules": {
+        "DCE.pp": "PC",
+        "SHFE.cu": null,
+        "DCE.lh": "HB",
+        "CZCE.CF": "FC",
+        "DCE.y": "YC"
+      }
+    },
+    "2026": {
+      "through": "2025-12-31",
+      "days": 1212,
+      "rules": {
+        "DCE.pp": "PC",
+        "SHFE.cu": null,
+        "DCE.lh": "HB",
+        "CZCE.CF": "FC",
+        "DCE.y": "YC"
+      }
+    }
+  },
+  "outcome": {
+    "rule_counts": {
+      "DCE.pp": 10,
+      "SHFE.cu": 12,
+      "DCE.lh": 7,
+      "CZCE.CF": 7,
+      "DCE.y": 7
+    },
+    "rules": 43,
+    "fixed": 60,
+    "annual": 5,
+    "pools": 6,
+    "accounts": 71,
+    "scenario_replays": {
+      "books": 781,
+      "controls": 132,
+      "trades": 49250
+    },
+    "account_cost_comparisons": 142,
+    "paired_cost_comparisons": 70,
+    "common_period_days": 961,
+    "common_cost_and_contrast_comparisons": 170,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "repetitions": 200000,
+    "both_positive": 57,
+    "both_without_three": 31,
+    "both_after_year_plus_three": 17,
+    "both_after_year_plus_three_in_original_and_restart": 0,
+    "passed_economic_execution_and_concentration": [
+      "DCE.pp/PT-5000"
+    ],
+    "full_pass": [],
+    "promoted": []
+  },
+  "supplemental": {
+    "premise": "Secondary, not independent evidence of profitability. No changes to original test.",
+    "missed_cases": 2700,
+    "best_days_deleted": 270,
+    "single_product_removals": 70,
+    "shared_policies_including_controls": 18,
+    "shared_costs_and_dates": 72,
+    "direction_checks": 420,
+    "direction_replays": 1680,
+    "training_replays": 480,
+    "direction_plans": "60 fixed arms, two sign exclusions and one yearly chooser each. Explanatory only, no change to original verdicts."
+  },
+  "artifacts": {
+    "csv_rows": {
+      "annual.csv": 824,
+      "blocks.csv": 393,
+      "cases.csv": 781,
+      "choices.csv": 20,
+      "common-blocks.csv": 369,
+      "common.csv": 170,
+      "coverage.csv": 5,
+      "cu-loss.csv": 20,
+      "cu-risk.csv": 18,
+      "delivery.csv": 142,
+      "direction.csv": 420,
+      "fees.csv": 98,
+      "lock.csv": 10,
+      "missed.csv": 270,
+      "pairs.csv": 70,
+      "pp-budget.csv": 20,
+      "pt-change.csv": 158,
+      "recent.csv": 142,
+      "risk-events.csv": 109,
+      "rolls.csv": 152,
+      "signals.csv": 8887,
+      "slot.csv": 72,
+      "summary.csv": 71,
+      "timing.csv": 136,
+      "trades.csv": 8987,
+      "windows.csv": 142,
+      "without.csv": 70
+    },
+    "html": "report.html",
+    "reports": {
+      "pages": 6,
+      "accounts": 71,
+      "views": 270,
+      "fills": 15019,
+      "marks": 74678,
+      "drill": 2525,
+      "paths": 2525
+    },
+    "meaning": "Fills and marks include repeated views of identical outcomes. Distinct path counts are deduplicated per research group."
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated."
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    }
+  },
+  "validation": {
+    "clean_tracked_copy": "git archive 45061e1, isolated temporary directory, project virtualenv, no provider login or weekly runtime reads",
+    "isolated_reproduction": "PASS",
+    "study_tests": 73,
+    "combined_specialist_tests_including_study": 479,
+    "main_contract_unit_property": 3004,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "weekly_verify": "PASS",
+    "offline_node_cash_and_ui": "PASS",
+    "chrome_local_smoke": "All six HTMLs tested with cost toggles, restart, best and worst, dropdown selection, dated trace, chart. Reviewed narrow and wide rendering.",
+    "written_results": "All rows in all four numerical tables checked against annual, direction and portfolio amounts in the saved ledgers.",
+    "name_collision": "An earlier study had a module named verify_five. Renamed new offline verifier to verify_five_markets and reran the clean joint suite.",
+    "regression_fixtures": "Unset FAO_DATABASE_URL, FAO_TEST_DATABASE_URL, FAO_BAR_TEST_DATABASE_URL. Configure existing local FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS under .runtime/arch008-research-inputs.",
+    "clean_git_archive_scan": {
+      "tree": "800832c",
+      "result": "PASS",
+      "scope": "Full project scanner on clean git archive, followed by all-plugin scans of the verification record and supplemental files."
+    },
+    "local_worktree_scan": {
+      "result": "FAILED",
+      "findings_by_file": 221,
+      "all_preexisting_ignored": true,
+      "in_git_index": 0,
+      "in_changes": 0,
+      "latest_flagged_file_modification_utc": "2026-12-08T07:00:28+00:00",
+      "action": "Left ignored local files and ignore rules untouched. No recorded finding was a part of the submitted change. No conclusion on those historical values."
+    },
+    "baseline_update": "Only the 14 input digests and 24 compressed receipt digests in collection.json. Recomputed each digest and checked its scanner fingerprint. No excluded paths or filter changes.",
+    "commands": [
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-28/five/verify_five_markets.py",
+      "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      "With project research fixtures, .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-28/five",
+      ".venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-28/five",
+      ".venv/bin/python -B scripts/verify_secret_scan.py",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify"
+    ]
+  }
+}
