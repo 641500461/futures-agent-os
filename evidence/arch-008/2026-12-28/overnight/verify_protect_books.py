@@ -19,6 +19,7 @@ STEPS = (
     "protect_cross --explain",
     "protect_dependence",
     "protect_lag",
+    "protect_contributions",
     "protect_cross_tables",
     "protect_cross_report",
 )
