@@ -1,0 +1,126 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-28",
+  "local_zone": "Asia/Shanghai",
+  "base_commit": "ccbb5c9",
+  "commits": {
+    "screen_plan": "bf7316e",
+    "decisions_and_followup_plan": "5dc6674",
+    "analysis": "e40691c",
+    "evidence_and_last_test": "572d196"
+  },
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "model_changed": false,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "authorization": "plan.json",
+    "additional_diagnostics": "evaluation-plan.json",
+    "mode": "Offline research ranking over previously viewed ten-product records",
+    "decision_owner": "Deterministic project scripts calculate all budgets, outcomes, ranks and checks. No model trading decisions.",
+    "first": "2021-01-04",
+    "first_lh": "2021-01-11",
+    "last": "2026-12-21",
+    "calendar_days_traded": 1446,
+    "untouched_holdout": false,
+    "quote_client_used": false,
+    "weekly_change": false,
+    "scheduler_change": false,
+    "production_or_order_change": false,
+    "admission_change": false,
+    "simulation_activation": false
+  },
+  "outcome": {
+    "order": [
+      "SHFE.cu",
+      "DCE.pp",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "backup": "DCE.m",
+    "one_year_removed_appearances": [
+      6,
+      6,
+      6,
+      5,
+      2
+    ],
+    "matched_rules_per_product": 6,
+    "account_paths_reconciled": 240,
+    "fixed_pools_reconciled": 36,
+    "annual_pool_comparisons": 192,
+    "cost_stress_annual_comparisons": 24,
+    "positive_under_stress": 9,
+    "strictly_above_same_size_median_under_stress": 13,
+    "additional_controls": 280,
+    "selected_market_accounts": 198,
+    "additional_scenario_paths": 594,
+    "net_positive_base_and_stress": 89,
+    "both_positive_removing_best_three": 18,
+    "both_positive_removing_best_year_then_best_three": 3,
+    "still_positive_after_both_checks": [
+      "DCE.pp/B2-1500",
+      "DCE.pp/B2-5000",
+      "DCE.pp/P5-1500"
+    ],
+    "original_full_passes": 0,
+    "eligible_for_activation": 0,
+    "cu_stress_overrun_records": 12,
+    "cu_distinct_contract_exit_pairs": 10,
+    "pp_identical_retest_trades_per_cost": 74,
+    "annual_combinations_evaluated": 12096
+  },
+  "validation": {
+    "python": "3.14.3",
+    "clean_copy": "git archive 572d196 to a temporary directory, with the project interpreter, no weekly folder, credentials or quote connections needed for backtest checks.",
+    "offline": {
+      "command": "nice -n 15 .venv/bin/python -B evidence/arch-008/2026-12-28/shortlist/verify_shortlist.py",
+      "artifact_comparison": "PASS",
+      "tests_passed": 30,
+      "coverage": "Dated prefix decisions and byte comparison for every CSV. Independent score reconstruction from the prior summary, annual and scenario tables, account balances, selection flags, benchmark ties, non-nested removals, PP matching and copper gaps."
+    },
+    "related": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      "passed": 406,
+      "includes_shortlist": 30
+    },
+    "regression": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      "settings": "Unset FAO_DATABASE_URL, FAO_TEST_DATABASE_URL, FAO_BAR_TEST_DATABASE_URL. Use the existing local ARCH-008 capture and role contexts via FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS under .runtime/arch008-research-inputs. No changes to project runtime or regression tests in this work.",
+      "passed": 3004
+    },
+    "quality": {
+      "commands": [
+        ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-28/shortlist",
+        ".venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-28/shortlist"
+      ],
+      "files": 11,
+      "status": "PASS"
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "read_only": true,
+      "result": "weekly VERIFIED 2026-12-25 2"
+    },
+    "independent_acceptance": "NOT_RUN"
+  },
+  "limitations": [
+    "Ranking is for research effort only. Same historical data was seen previously. Group weights and partial-year counting are study choices, not user-prescribed profitability tests.",
+    "Shared rules and market periods overlap. Multiple budget variants need not be independent. Stress and fixed-trade deductions are sensitivity tests only.",
+    "Weekly candidates stay PP range 0.10 and 0.15 percent, corn and fuel oil. No expansion or live execution."
+  ]
+}
