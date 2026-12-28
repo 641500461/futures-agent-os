@@ -1,0 +1,25 @@
+{
+  "task": "ARCH-008",
+  "status": "Additional attribution, never a selection rule. Frozen after 2025 choices and partial signal counts, before 2026, portfolio results, or any new full-history performance comparisons. Keep strategy.json and its grades unchanged.",
+  "purpose": "Do findings on the size of a shared watchlist carry over to the actual per-product choices? Are the results sensitive to the prior dated fee assumptions?",
+  "groups": [
+    "focus",
+    "other",
+    "all"
+  ],
+  "order": [
+    "small",
+    "large"
+  ],
+  "costs": [
+    "base",
+    "stress"
+  ],
+  "rules": {
+    "fixed": "Each market uses its predeclared primary rule B1, T1, P2 or X at its own risk cap, on all dates since 2021.",
+    "recent": "Same primary rules, starting flat in 2023 with full initial capital. Matched control for local walk.",
+    "walk": "Local annual selection at each instrument's own risk cap, 2023 onwards. Never replace an idle year."
+  },
+  "allocation": "One lot total, 1M CNY per account, first eligible decision, ties broken by smaller planned loss then symbol. Reverse the size tie-break as a control. No replacement if rejected. CU and remaining seven markets 0.50%, LH 1.00%, PP 0.15%. Never let one market's spare risk increase another limit. Match each singleton to the standalone book. Report gross, costs, net, drawdown, breaches, separate products, years, trades, displacement and residual change. Compare all to focus, and local walk to the same reset date. No optimization, no pooling of cash and no significance claims.",
+  "tariff": "Recompute all new standalone focus accounts at both costs with the previously specified alternative dated charges in ../../2026-12-27/focus/sensitivity.json. Retain admission and risk reserves, recompute account equity on each date with realized fee effects and compare fixed trades. Do not claim actual paid historical broker fees."
+}
