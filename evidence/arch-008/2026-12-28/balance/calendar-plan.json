@@ -1,0 +1,31 @@
+{
+  "recorded": "2026-12-28 14:04:58 UTC",
+  "kind": "Post-screen chronological diagnostic on only the original rules, without changing them, composing a new strategy or updating any gate. All years have been seen. Use it only to falsify the transfer of a ranking, not as independent validation.",
+  "starts": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "from": "2021-01-04",
+  "through": "2026-12-21",
+  "costs": [
+    "base",
+    "stress",
+    "plus5_stress",
+    "plus10_stress",
+    "combined"
+  ],
+  "design": "Within each group compare the years strictly before each test year. Rebuild the full prior ledger including all closures. Rank by greater stressed net divided by maximum stressed daily drawdown, cash net as second tie break and ascending frozen key last. Divide by at least one fen. Require only at least one filled trade and no historical funding breach at the training stage. Retain and display a nonpositive leader explicitly if everybody loses. Do not condition on full-sample gate results. Carry no positions or cash changes to the evaluation year, but allow already available indicators. Evaluate all group members on that year only with the original budget. Show chosen rule, daily drawdown, next-period performance rank versus peers, group median, primary fixed reference, and execution sensitivity. Never use the test period to pick a winner. Report the actual number of distinct tested cash series (ties are not extra independent information). No optimization over scoring methods or training periods. Do not chain selected annual accounts into a marketed return.",
+  "groups": {
+    "DCE.pp": "all 10",
+    "SHFE.cu": "all 11",
+    "DCE.lh": "all 4",
+    "CZCE.CF": "all 5",
+    "DCE.y": "all 3",
+    "pair": "4 one-seat pairs",
+    "four": "4 primary-grid single-seat combinations",
+    "five": "10 single-seat primary-grid combinations including 2 prior benchmarks"
+  },
+  "checks": "Year-end liquidation should prevent leakage from the next year. Require that input truncation at each year-end preserves the original dated cash prefix and orders, and that whole test year signals do not rely on training choices. Require the trained leader to be fixed before computing any evaluation-year account. Training likelihood cannot validate ideas that have already been researched on this history."
+}
