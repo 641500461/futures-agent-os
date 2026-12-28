@@ -1,0 +1,286 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-28",
+  "local_zone": "Asia/Shanghai",
+  "base_commit": "8ade4bf",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "model_changed": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "approved_user_scope": "strategy.txt",
+    "decision_mode": "pure_script",
+    "products": [
+      "DCE.pp",
+      "CZCE.CF",
+      "DCE.c",
+      "SHFE.fu",
+      "SHFE.au",
+      "SHFE.cu",
+      "DCE.lh",
+      "DCE.i",
+      "DCE.m",
+      "DCE.y"
+    ],
+    "primary_rules": {
+      "SHFE.cu": "B1",
+      "DCE.lh": "T1",
+      "DCE.pp": "P2"
+    },
+    "product_limits_cny": {
+      "DCE.pp": 1500,
+      "CZCE.CF": 5000,
+      "DCE.c": 5000,
+      "SHFE.fu": 5000,
+      "SHFE.au": 5000,
+      "SHFE.cu": 5000,
+      "DCE.lh": 10000,
+      "DCE.i": 5000,
+      "DCE.m": 5000,
+      "DCE.y": 5000
+    },
+    "historical_research_only": true,
+    "model_trading_reviews": 0,
+    "weekly_job_created": false,
+    "weekly_rules_changed": false,
+    "production_changes": false,
+    "risk_or_admission_changed": false,
+    "order_routing": false,
+    "remote_push": false
+  },
+  "milestones": {
+    "protocol": "2b9bd11",
+    "rules_and_loader": "9a61405",
+    "annual_selection": "03630be",
+    "evaluation": "6450ea0",
+    "audit": "85ec12c",
+    "prior_only_decisions_2023_to_2026": [
+      "5d1c88c",
+      "32eb9f5",
+      "f44fb32",
+      "e61dc1b"
+    ],
+    "diagnostics_plan": "7201f91",
+    "enumeration_plan": "059b267",
+    "application_plan": "ac8be4b",
+    "dashboard": "0cf8e95",
+    "calendar": "773ed2c",
+    "archive": "c5bf5ae",
+    "report_and_tables": "3e5b14a",
+    "capacity_plan": "765e9ca",
+    "capacity": "d8f4eff",
+    "thinning_plan": "2734f04",
+    "thinning": "52dfac7"
+  },
+  "history": {
+    "source": "TqSdk 3.10.2",
+    "source_boundary": "../../2026-12-23/specialized/use.json",
+    "mode": "CLOSED_ARCHIVE",
+    "start": "2021-01-04",
+    "hog_start": "2021-01-11",
+    "end": "2026-12-21",
+    "new_weekly_dates_used": false,
+    "fresh_holdout": false,
+    "calendar_sessions": 1446,
+    "warmup_sessions": 62,
+    "raw_market_data_retained": false,
+    "tick_feed": false,
+    "inputs": "5m and 1d, closed derived 15m, first hour, completed weeks, prior 1m/5m features",
+    "note": "Windows 00-05 collected before interruption. Window 06 resumed without a partial receipt. Collection records enumerate completed segments only.",
+    "serial_windows": 48,
+    "earlier_control_signals": {
+      "DCE.lh": 191,
+      "DCE.pp": 136,
+      "SHFE.cu": 90
+    },
+    "peak_worker_mib": 1246,
+    "counts": {
+      "main_5m": 1046967,
+      "main_bars": 348989,
+      "ready": 13507,
+      "main_empty_5m": 4,
+      "later_5m": 98814,
+      "later_empty_5m": 408,
+      "decisions": 5837,
+      "path_reconciled": 10318
+    },
+    "chronology": [
+      {
+        "year": 2023,
+        "through": "2022-12-30",
+        "commit": "5d1c88c",
+        "committed_at": "2026-12-28T11:30:44+08:00",
+        "first_window": "2026-12-28T03:30:45.183737+00:00"
+      },
+      {
+        "year": 2024,
+        "through": "2023-12-29",
+        "commit": "32eb9f5",
+        "committed_at": "2026-12-28T11:36:58+08:00",
+        "first_window": "2026-12-28T03:36:58.968756+00:00"
+      },
+      {
+        "year": 2025,
+        "through": "2024-12-31",
+        "commit": "f44fb32",
+        "committed_at": "2026-12-28T11:44:19+08:00",
+        "first_window": "2026-12-28T03:44:19.376437+00:00"
+      },
+      {
+        "year": 2026,
+        "through": "2025-12-31",
+        "commit": "e61dc1b",
+        "committed_at": "2026-12-28T11:50:36+08:00",
+        "first_window": "2026-12-28T03:50:36.773842+00:00"
+      }
+    ],
+    "primary_contracts": 285,
+    "rolls": 275,
+    "pp_later_contracts": 18,
+    "last_decision": "2026-12-18"
+  },
+  "checks": {
+    "evidence_command": ".venv/bin/python -B evidence/arch-008/2026-12-28/rotation/verify_rotation.py",
+    "subset_tests": 82,
+    "quality": {
+      "ruff": "passed",
+      "formatted_files": 239,
+      "mypy_files": 273,
+      "mypy_issues": 0
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "verified_through": "2026-12-25",
+      "pp_rule": "Existing range rebound at 0.10% and 0.15%, separate from P2",
+      "pp_common_days": 1,
+      "pp_priority_signals": [
+        0,
+        0
+      ],
+      "corn_priority_signals": 0,
+      "fuel_priority_signals": 0,
+      "enabled": true,
+      "paused": false,
+      "launcher": "existing quote retention maintenance",
+      "new_schedule": false,
+      "weekly_refresh_run": false
+    },
+    "node": {
+      "version": "v22.22.1",
+      "reports": 11,
+      "views": 488,
+      "trade_views": 21660,
+      "drilldowns": 1200,
+      "links": 453,
+      "mode": "JavaScript VM with local DOM harness, data and control assertions. Browser rendering not verified. In-app browser was unavailable."
+    },
+    "secret_digest_review": {
+      "artifact": "collection.json",
+      "source_input_digests": 9,
+      "derived_segment_digests": 48,
+      "action": "Recomputed expected digests and matched each scanner entry and line. Explicitly classified only these values in project baseline."
+    },
+    "python": "3.14.3",
+    "review": "INDEPENDENT_REVIEW_PENDING"
+  },
+  "analysis": {
+    "standalone": {
+      "n": 113,
+      "traded": 100,
+      "profit": 57,
+      "positive": 48,
+      "year_and_trades_separate": 12,
+      "year_then_trades": 3,
+      "economic": 1,
+      "stricter": 0,
+      "corrected": 0,
+      "passed": 0
+    },
+    "runs": {
+      "cases": 1243,
+      "common_period": 186,
+      "trades": 69011
+    },
+    "pair_tests": 102,
+    "shared_accounts": 36,
+    "shared_pass": 0,
+    "shared_watchlist_scenarios": 36,
+    "subsets_per_rule": 1023,
+    "subsets_with_rules_and_costs": 12276,
+    "additions": 61320,
+    "capacity_audit": {
+      "books": 216,
+      "calendar_days": 289056,
+      "fills": 43759
+    },
+    "conditional_diagnostics": {
+      "above_median": 63,
+      "adjusted_tail": 0,
+      "nominal_tail": 20,
+      "random_schedules_with_costs": 679864,
+      "scalar": 680
+    },
+    "audit": {
+      "accounts": {
+        "cases": 1429,
+        "equity_days": 1869424,
+        "positions": 77497
+      },
+      "allocation": {
+        "cases": 72,
+        "positions": 12631
+      }
+    },
+    "exports": {
+      "additions": 120,
+      "annual": 1276,
+      "blocks": 414,
+      "capacity-change": 72,
+      "capacity": 216,
+      "cases": 1243,
+      "choices": 80,
+      "copper": 56,
+      "coverage": 10,
+      "dated": 100,
+      "delivery": 226,
+      "effects": 7254,
+      "hog": 4,
+      "independent": 36,
+      "leave-market": 120,
+      "miss": 595,
+      "pairs": 102,
+      "pp": 14,
+      "recent": 226,
+      "rolls": 275,
+      "shared-changes": 24,
+      "shared-trades": 12631,
+      "shared": 72,
+      "signals": 9028,
+      "sizes": 120,
+      "subsets": 12276,
+      "summary": 113,
+      "thinning": 136,
+      "trades": 12646,
+      "triggers": 14460,
+      "watchlist-changes": 12,
+      "watchlist-flow": 204,
+      "watchlist-markets": 240,
+      "watchlist-trades": 4786,
+      "watchlist": 36,
+      "windows": 226
+    },
+    "promotion": false
+  }
+}
