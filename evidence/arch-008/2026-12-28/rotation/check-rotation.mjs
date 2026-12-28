@@ -50,7 +50,7 @@ function validate(p) {
   const run=cmd=>vm.runInContext(cmd,ctx);
   run(src);
   stats.reports++;
-  assert.equal(run("state.key"),p?d.focus:"B1");
+  assert.equal(run("state.key"),p?d.focus:"fixed");
   const click=(k,v)=>listeners.click({target:{closest:()=>({dataset:{[k]:v}})}});
   const choose=(id,value)=>nodes[id].onchange({target:{value:String(value)}});
   function checkChart(){
@@ -72,6 +72,32 @@ function validate(p) {
   if(!p){
     assert.equal(d.summary.n,113);
     assert.equal(d.order.length,6);
+    assert.deepEqual(d.custom,["fixed","recent","walk"]);
+    for(const key of d.custom){
+      click("rule",key);
+      assert.equal(run("state.key"),key);
+      for(const c of ["base","stress"]){
+        click("cost",c);
+        for(const r of ["small","large"]){
+          choose("priority",r);
+          const o=d.pooled[key][r],b=d.changes[key][r][c];
+          assert.equal(o.all[c].net-o.focus[c].net,b.extra+b.subsequent_focus-b.displaced);
+          assert.equal(o.all[c].net-o.focus[c].net,b.delta);
+          const from=run("plot.from");
+          assert.equal(from,key==="fixed"?0:d.dates.findIndex(day=>day.startsWith("2023-")));
+          for(const [j,g] of ["all","focus","other"].entries()){
+            const q=o[g][c];
+            assert.equal(sum(q.daily.map(x=>x[1])),q.net);
+            assert(q.daily.every(x=>x[0]>=from));
+            assert.equal(sum(Object.values(q.contributions)),q.net);
+            assert.equal(sum(Object.values(q.count)),q.trades);
+            assert.equal(run("plot.lines["+j+"].values.at(-1)"),q.net);
+          }
+          assert(!nodes.detail.innerHTML.includes("1,023"));
+          checkChart();
+        }
+      }
+    }
     for(const key of d.order){
       choose("rule",key);
       for(const c of ["base","stress"]){

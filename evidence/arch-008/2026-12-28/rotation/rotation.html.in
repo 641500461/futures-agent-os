@@ -49,6 +49,7 @@ details .links{margin-top:12px}.links{font-size:14px}.capsule{display:inline-blo
 #detail{scroll-margin-top:12px}.tight{max-width:100%}
 @media(max-width:900px){.split{grid-template-columns:1fr}.split>section+section{margin-top:0}.annual{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:570px){header{padding-top:14px}.controls label{width:100%}select,button{font-size:16px;min-height:44px}.metric{grid-template-columns:1fr 1fr;gap:15px 8px}.metric strong{font-size:19px}.annual{grid-template-columns:repeat(2,1fr)}.seg button{font-size:14px}.top{gap:4px}.top .muted{font-size:12px}.nav a,.nav strong{padding:7px 8px}.note{padding:12px}.legend{gap:6px 12px}.controls{gap:11px}.nav{gap:2px}.table{font-size:13px}td,th{padding:9px}.stat strong{overflow-wrap:anywhere}}
+@media(max-width:620px){td:first-child,th:first-child{position:static}td button.link{max-width:144px;white-space:normal;text-align:left;line-height:1.4}.controls label{grid-template-columns:minmax(0,1fr)}select{width:100%;min-width:0}.annual,.metric{min-width:0}}
 @media(max-width:359px){.metric strong{font-size:16px}.controls button{font-size:13px;padding:6px 7px}.nav a,.nav strong{padding:7px 6px}.annual b{font-size:13px}.top{display:grid}td:first-child,th:first-child{position:static}}
 @media(pointer:coarse){td button,button.link,.nav a,.nav strong,summary{min-height:44px}.nav a,.nav strong{display:inline-flex;align-items:center}}
 @media print{body{background:white;color:black}.nav,.controls,input{display:none}section,details{break-inside:avoid}.table{overflow:visible}td,th{font-size:10px;padding:4px}}
@@ -120,12 +121,12 @@ const route=(p,k)=>basePath+"products/"+p+"-report.html"+(k?"?arm="+encodeURICom
 const titles=data.labels;
 const colors=["var(--primary)","var(--secondary)","var(--other)"];
 const params=new URLSearchParams(location.search);
-const startArm=product&&data.order.includes(params.get("arm"))?params.get("arm"):product?data.focus:"B1";
+const startArm=product&&data.order.includes(params.get("arm"))?params.get("arm"):product?data.focus:"fixed";
 const state={scope:"primary",key:startArm,cost:"base",horizon:"whole",priority:"small",pick:0,idx:days.length-1};
 txt("title",product?data.title+" · 波段策略":data.title+"的机会与成本");
-txt("subtitle",product?product+"　·　已扣费用与双边滑点　·　每个组合独立复算":"相同 0.50% 风险预算，共用一笔资金。每次只持有一手，比较扩大观察范围的实际变化。");
+txt("subtitle",product?product+"　·　已扣费用与双边滑点　·　每个组合独立复算":"对比沪铜、生猪、聚丙烯与全部十个品种。每组共用 100 万元，每次只持有一手。");
 html("nav",(product?`<a href="../report.html">← 总览</a>`:`<strong>总览</strong>`)+data.products.map(p=>product===p?`<strong>${titles[p]}</strong>`:`<a href="${route(p)}">${titles[p]}</a>`).join(""));
-const links={"findings.md":"结论","METHOD.md":"方法","summary.csv":"全部账户","trades.csv":"成交记录","signals.csv":"信号","rolls.csv":"换月","pairs.csv":"规则对照","choices.csv":"逐年选择","shared.csv":"共用账户","sizes.csv":"规模比较","additions.csv":"新增品种","verification.json":"验证记录"};
+const links={"findings.md":"结论","METHOD.md":"方法","summary.csv":"全部账户","trades.csv":"成交记录","signals.csv":"信号","rolls.csv":"换月","pairs.csv":"规则对照","choices.csv":"逐年选择","shared.csv":"共用账户","sizes.csv":"规模比较","additions.csv":"新增品种","watchlist.csv":"分品种资金对照","watchlist-trades.csv":"分品种共用逐笔账","dated.csv":"历史费用对照","verification.json":"验证记录"};
 html("links",Object.entries(links).map(([k,v])=>`<a href="${basePath+k}">${v}</a>`).join(""));
 
 
@@ -233,29 +234,33 @@ function costLabel(shock){
 }
 function overview(){
   const {key:k,cost:c,priority:r}=state;
-  const group=data.pooled[k][r];
+  const group=data.pooled[k][r],custom=data.custom.includes(k);
+  const list=[...data.custom,...data.order],options=Object.fromEntries(list.map(key=>[key,data.rules[key]]));
+  const from=custom&&k!=="fixed"?days.findIndex(d=>d.startsWith("2023-")):0;
   const markets=["all","focus","other"];
   const all=group.all[c],base=group.focus[c],other=group.other[c];
   const diff=data.changes[k][r][c];
   const values=data.order.map(rule=>data.changes[rule][r][c].delta);
   const total=values.filter(v=>v>0).length;
-  html("controls",menu("rule","共用账户规则",data.rules,k)+menu("priority","同时确认时的选单顺序",data.priority,r)+tabs("cost",costNames,c));
-  html("intro",`六条通用规则里，扩大到十个品种后有 <b>${total} 条</b>净额提高。当前规则${all.trades===base.trades?"成交笔数不变":(all.trades>base.trades?"多成交":"少成交")+" <b>"+Math.abs(all.trades-base.trades)+"</b> 笔"}，净额变化 <b>${net(diff.delta,2)}</b> 元。所有组合均保留，未挑选最佳顺序。`);
+  html("controls",menu("rule","共用账户规则",options,k)+menu("priority","同时确认时的选单顺序",data.priority,r)+tabs("cost",costNames,c));
+  const hint=custom?(k==="walk"?"仅用往年数据，每年重新选择。":"沪铜收缩突破回踩、生猪趋势与反转切换、聚丙烯持续月差，另七种按各自规则。")+"沪铜和另七种限 0.50%，生猪 1.00%，聚丙烯 0.15%。":`统一按 0.50% 预算。六条通用规则中有 <b>${total} 条</b>扩至十个品种后净额提高。`;
+  html("intro",`${hint} 从三种扩至十种，${all.trades===base.trades?"成交笔数不变":(all.trades>base.trades?"多成交":"少成交")+" <b>"+Math.abs(all.trades-base.trades)+"</b> 笔"}，净额变化 <b>${net(diff.delta,2)}</b> 元。所有组合均保留，未挑选最佳顺序。`);
   txt("chartTitle",data.rules[k]+" · 累计净额");
   html("keyNumbers",stats([["十品种净额（元）",net(all.net)],["重点三品种净额",net(base.net)],["其余七品种净额",net(other.net)],["十品种最大回撤",pct(all.dd_pct)],["十品种成交",all.trades]]));
-  renderChart(markets.map(g=>({label:data.groups[g],values:series(days.length,group[g][c].daily)})),0);
+  renderChart(markets.map(g=>({label:data.groups[g],values:series(days.length,group[g][c].daily)})),from);
   txt("yearTitle","十品种账户 · 分年净额");
   html("annual",yearsView(all.annual));
   txt("cost",costLabel()+" 三条曲线各自从 100 万元开始。同一时间只持有一手，同一交易日不重复开仓。");
-  html("middle",`<section>${row("同一套规则，扩大范围的影响","点击规则查看曲线")}
-  ${table(["规则","三品种净额","十品种净额","净额变化","成交变化","三品种回撤","十品种回撤","十品种盈利年"],data.order.map(tag=>{
+  html("middle",`<section>${row("从三种扩至十种","选中任一行首规则查看曲线")}
+  ${table(["规则","三品种净额","十品种净额","净额变化","成交变化","三品种回撤","十品种回撤","十品种盈利年"],list.map(tag=>{
     const result=data.pooled[tag][r],u=result.all[c],v=result.focus[c];
     return [`<button type="button" data-rule="${tag}" class="link">${data.rules[tag]}</button>`,net(v.net),net(u.net),net(u.net-v.net),u.trades-v.trades,pct(v.dd_pct),pct(u.dd_pct),summary(u)[6]];
-  }),data.order.indexOf(k))}
+  }),list.indexOf(k))}
+  <p class="cost">前三行使用各品种的预算，第二、三行同在 2023 年从 100 万元起算。其余六行统一采用 0.50% 预算，选中后可查看 1,023 个组合的分布。</p>
   <div class="note">保留原有 ${diff.kept} 笔，放弃 ${diff.lost} 笔（原净额 ${net(diff.displaced)} 元）。新纳入的七个品种贡献 ${net(diff.extra)} 元，原三品种后续新增交易贡献 ${net(diff.subsequent_focus)} 元。</div></section>
   <section>${row("分组表现","每组独立运行，净额不能相加")}
   ${table(["范围",...heads,"去最好年再去三笔"],markets.map(g=>[data.groups[g],...summary(group[g][c]),net(group[g][c].after_both)]))}
-  <p class="cost">当前规则的十品种账户${group.all.passed?"通过":"未通过"}完整检验。${group.all.reasons.slice(0,4).join("、")}</p></section>`);
+  <p class="cost">${custom?"分品种方案用于比较资金占用及机会变化，没有另行筛选或放入周度观察。":"当前规则的十品种账户"+(group.all.passed?"通过":"未通过")+"完整检验。"+group.all.reasons.slice(0,4).join("、")}</p></section>`);
   const showMarkets=(mode)=>{
     const groups=data.products.map(p=>{
        const m=data.markets[p][mode],a=m[c];
@@ -263,18 +268,19 @@ function overview(){
     });
     html("marketTable",table(["品种","规则","预算",...heads,"联合剔除","完整检验"],groups));
   };
-  html("detail",`${sizeTable(k,c,r)}<section>${row("逐品种检验","每行一个独立账户")}
-     ${menu("scope","比较方法",{primary:"事前指定的品种规则",common:"当前通用规则 · 统一 0.50%",walk:"逐年选择 · 本品种",peers:"逐年选择 · 排除本品种"},state.scope)}
+  if(custom&&state.scope==="common")state.scope="primary";
+  html("detail",`${custom?"":sizeTable(k,c,r)}<section>${row("逐品种检验","每行一个独立账户")}
+     ${menu("scope","比较方法",{primary:"事前指定的品种规则",...(custom?{}:{common:"当前通用规则 · 统一 0.50%"}),walk:"逐年选择 · 本品种",peers:"逐年选择 · 排除本品种"},state.scope)}
      <div id="marketTable"></div><p class="cost">联合剔除按先去掉最好一年、再扣其余三笔最大盈利计算。逐年选择只用看得到的往年记录，2023 年开始计分。</p></section>`);
   showMarkets(state.scope==="common"?k:state.scope);
   $("scope").onchange=e=>{state.scope=e.target.value;showMarkets(state.scope==="common"?k:state.scope)};
   const sum=data.summary;
   html("bottom",`<section>${row("每个品种带来了什么","十品种共用账户")}
      ${table(["品种","实际成交","在十品种中的净额","删去该品种后总净额","相对十品种的变化"],data.products.map(p=>{
-       const a=data.omission[k][c][p];
-       return [titles[p],all.count[p]||0,net(all.contributions[p]||0),r==="small"?net(a.net):"—",r==="small"?net(a.difference):"—"];
+       const a=!custom&&data.omission[k][c][p];
+       return [titles[p],all.count[p]||0,net(all.contributions[p]||0),a&&r==="small"?net(a.net):"—",a&&r==="small"?net(a.difference):"—"];
      }))}
-     <p class="cost">${r==="small"?"删去品种后按原顺序重新运行，其他品种可以补位。":"逐一剔除仅在小风险优先的主对照中计算。"}</p></section>
+     <p class="cost">${!custom&&r==="small"?"删去品种后按原顺序重新运行，其他品种可以补位。":"逐一剔除仅在六条通用规则的小风险优先对照中计算。"}</p></section>
      <section>${row("历史研究覆盖","只读回放")}
      <p>${sum.n} 组中 ${sum.traded} 组产生模拟成交，${sum.positive} 组在两种成本下都盈利，${sum.year_then_trades} 组在两种成本下联合剔除后仍盈利，${sum.passed} 组通过完整检验。此处不含共用账户。</p></section>`);
   $("priority").onchange=e=>{state.priority=e.target.value;render()};
@@ -408,7 +414,7 @@ function productReport(){
   html("bottom",exam(c)+diagnostic(v));
 }
 function switchRule(k){
-  if(!data.order.includes(k))return;
+  if(!data.order.includes(k)&&(product||!data.custom.includes(k)))return;
   state.key=k;state.pick=0;state.idx=days.length-1;render();
 }
 function render(){

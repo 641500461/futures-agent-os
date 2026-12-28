@@ -18,6 +18,7 @@ from rotation_rules import (
     NAMES,
     PROFILES,
     EQUAL,
+    TIERS,
     YEARS,
     market,
     prior,
@@ -32,7 +33,8 @@ from rotation_eval import RESULT, replay, accounts, statistics, label, BOTH
 from rotation_source import history
 from rotation_exports import name, MODE, CASE, REASON, GROUPS, ORDER
 from rotation_diagnostics import OUT as DETAILS
-from rotation_breadth import OUT as SCOPE, GROUP, ORDERS, compete
+from rotation_breadth import OUT as SCOPE, GROUP, ORDERS, compete, replacement, concentration
+from rotation_application import PLANS, schedule, plan
 from focus_report import path_of, pack
 from spread_account import metrics, identity
 from spread_labels import weakest
@@ -227,7 +229,42 @@ def metadata():
 
 
 def sparse(book):
-    return [[j, v] for j, v in enumerate(book.net) if v]
+    offset = len(DAYS) - len(book.days)
+    require(tuple(DAYS[offset:]) == tuple(book.days), "PLOT_OFFSET")
+    return [[j + offset, v] for j, v in enumerate(book.net) if v]
+
+
+def multi_rule(x, pace):
+    """Use the exact instrument budgets on the comparison chart. Check against exported account rows."""
+    results = {}
+    changes = {}
+    with (HERE / "watchlist.csv").open(encoding="utf-8-sig") as f:
+        refs = {(r["方法"], r["排序"], r["范围"], r["成本"]): r for r in csv.DictReader(f)}
+    for mode, caption in PLANS.items():
+        results[mode], changes[mode] = {}, {}
+        panels = {p: schedule(x[p], p, mode, plan(p, mode) if mode == "walk" else None)[0] for p in PRODUCTS}
+        for order in ORDERS:
+            pools = {g: {} for g in GROUP}
+            delta = {}
+            for c, ct in (("base", "基础"), ("stress", "加压")):
+                books = {}
+                for g, members in GROUP.items():
+                    a, usage = compete(panels, members, mode, order, c, limits=TIERS)
+                    m = {**a.metric, **concentration(a)}
+                    ref = refs[caption, ORDER[order], GROUPS[g], ct]
+                    require(
+                        int(ref["成交"]) == len(a)
+                        and Decimal(ref["净额元"]) * 100 == m["net"]
+                        and Decimal(ref["日末回撤元"]) * 100 == m["dd"],
+                        "WATCHLIST_CHART",
+                    )
+                    pools[g][c] = dict(**basic(m), daily=sparse(a), contributions=usage["net"], count=usage["executed"])
+                    books[g] = a
+                delta[c] = replacement(books["focus"], books["all"])
+                pace.pace()
+            results[mode][order] = pools
+            changes[mode][order] = delta
+    return results, changes
 
 
 def main_data(x, results, breadth, detail, pace):
@@ -259,16 +296,23 @@ def main_data(x, results, breadth, detail, pace):
                     content[c] = dict(**basic(m), daily=sparse(a), contributions=usage["net"], count=usage["executed"])
                 pooled[k][mode][g] = content
                 pace.pace()
+    extra, changes = multi_rule(x, pace)
     return dict(
         symbol=None,
+        custom=list(PLANS),
         title="三品种与十品种",
         summary=statistics(q for r in results.values() for q in r.values()),
         markets=markets,
-        pooled=pooled,
-        changes=breadth["changes"],
+        pooled={**pooled, **extra},
+        changes={**breadth["changes"], **changes},
         omission=detail["omission"],
         enumeration=read(HERE / "universe.json.gz")["results"],
-        rules={k: RULES[CU][k][0] for k in COMMON},
+        rules={
+            **{k: RULES[CU][k][0] for k in COMMON},
+            "fixed": "分品种固定规则",
+            "recent": "分品种固定规则 · 2023 年起",
+            "walk": "分品种逐年选择 · 2023 年起",
+        },
         order=list(COMMON),
         groups=GROUPS,
         priority=ORDER,
