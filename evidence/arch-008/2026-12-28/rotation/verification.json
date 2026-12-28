@@ -82,7 +82,9 @@
     "capacity_plan": "765e9ca",
     "capacity": "d8f4eff",
     "thinning_plan": "2734f04",
-    "thinning": "52dfac7"
+    "thinning": "52dfac7",
+    "findings": "a9fd878",
+    "receipt_tests": "0980917"
   },
   "history": {
     "source": "TqSdk 3.10.2",
@@ -153,12 +155,18 @@
   },
   "checks": {
     "evidence_command": ".venv/bin/python -B evidence/arch-008/2026-12-28/rotation/verify_rotation.py",
-    "subset_tests": 82,
+    "subset_tests": 86,
     "quality": {
       "ruff": "passed",
-      "formatted_files": 239,
+      "formatted_files": 241,
       "mypy_files": 273,
-      "mypy_issues": 0
+      "mypy_issues": 0,
+      "verified_tree": "0980917",
+      "commands": [
+        ".venv/bin/ruff check --no-cache src scripts tests evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+        ".venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+        ".venv/bin/python -B -m mypy --cache-dir=/dev/null"
+      ]
     },
     "weekly": {
       "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
@@ -193,7 +201,47 @@
       "action": "Recomputed expected digests and matched each scanner entry and line. Explicitly classified only these values in project baseline."
     },
     "python": "3.14.3",
-    "review": "INDEPENDENT_REVIEW_PENDING"
+    "review": "INDEPENDENT_REVIEW_PENDING",
+    "clean_copy": "Only tracked files, verified against the respective commit. Python and Node executables outside the tree. Research verification does not load project secrets, local retention data, weekly files, models or quote services.",
+    "documentation_targets": 145,
+    "project": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      "private_inputs": "Two opt-in local fixtures supplied to project tests via FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS only. No fixture contents are part of this evidence.",
+      "verified_tree": "a9fd878",
+      "passed": 3004
+    },
+    "cash_export": {
+      "independent": 226,
+      "shared": 72,
+      "watchlist": 36,
+      "ledgers": 334,
+      "receipts": 30063,
+      "source": "test_rotation_cash.py",
+      "scope": "Separate decimal recomputation of exported base and pressure accounts including duplicated fills across diagnostic settings. Not independent market observations."
+    },
+    "offline": {
+      "verified_tree": "0980917",
+      "tracked_files": 3553,
+      "full_reproduction": true,
+      "passed": 376,
+      "includes_local": 86,
+      "auxiliary_count": 290,
+      "role": "automated replay and verification only",
+      "node": {
+        "reports": 11,
+        "views": 488,
+        "positions": 21660,
+        "inspected": 1200,
+        "linked": 453
+      }
+    },
+    "secrets": {
+      "verified_tree": "a9fd878",
+      "command": "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py",
+      "result": "SECRET_SCAN_OK",
+      "additional_paths": "All five later changed files and the verification record scanned with all plugins.",
+      "new_findings": 0
+    }
   },
   "analysis": {
     "standalone": {
@@ -282,5 +330,6 @@
       "windows": 226
     },
     "promotion": false
-  }
+  },
+  "verified_research_commit": "0980917"
 }
