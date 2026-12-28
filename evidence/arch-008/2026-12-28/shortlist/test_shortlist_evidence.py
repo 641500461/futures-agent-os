@@ -164,3 +164,16 @@ def test_pp_overlap_and_cost():
     for r in table("pp-cost-room"):
         assert r["原加压最好年"] == r["再扣后最好年"] == "2026"
         assert D(r["原剔除后元"]) - D(r["原剔除后笔数"]) * 10 == D(r["再扣且剔除后元"])
+
+
+def test_copper_gap_losses_across_six_rules():
+    tags = {k + "-5000" for k in COMMON}
+    cu = [
+        v
+        for v in rows(ARCHIVE / "trades.csv")
+        if v["代码"] == "SHFE.cu" and v["账户"] in tags and v["成本"] == "加压" and -D(v["净额元"]) > D(v["预算元"])
+    ]
+    assert {r["账户"] for r in cu} == tags and len(cu) == 12
+    assert all(r["跳空"] == r["超限"] == "1" and D(r["计划风险元"]) <= D(r["预算元"]) for r in cu)
+    assert len({(r["合约"], r["出场时间"]) for r in cu}) == 10
+    assert min(D(r["净额元"]) for r in cu) == D("-9018.02")
