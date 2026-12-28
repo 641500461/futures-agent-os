@@ -31,7 +31,8 @@
     "mechanisms": "e9331a4",
     "rank_protocol": "983c668",
     "supplemental_results": "6e5c107",
-    "dashboard_and_browser_checks": "9dfbe82"
+    "dashboard_and_browser_checks": "9dfbe82",
+    "written_findings": "c21a372"
   },
   "scope": {
     "request": "strategy.txt",
@@ -182,6 +183,14 @@
         "result": "PASS",
         "study_tests": 78,
         "integrated_tests": 639
+      },
+      {
+        "commit": "c21a372",
+        "stage": "written evidence, study, specialist integration, project regressions, Ruff lint and formatting",
+        "result": "PASS",
+        "study_tests": 84,
+        "integrated_tests": 645,
+        "project_tests": 3004
       }
     ],
     "published_pages": 7,
@@ -205,6 +214,13 @@
       "band": 4,
       "all_would_exceed_single_risk": 18,
       "risk_product": "DCE.lh"
-    }
+    },
+    "tracked_project_scan": {
+      "revision": "9dfbe82",
+      "result": "PASS",
+      "followup": "Scanned the added narrative files, verification manifest, publication tests and both project documents. No baseline or ignore change."
+    },
+    "evidence_review": "Public totals for all six shared rows, ten single rules, four latency comparisons, member and omission details, cash gates, coverage, links and publication boundaries are checked in test_balance_publication.py. The 645 tests include this study's 84 tests.",
+    "unchanged_execution": "Reconciled the calculation scripts and numeric files at 4e5e59c, additional experiment scripts and results at 6e5c107, and the reports at 9dfbe82 with c21a372."
   }
 }
