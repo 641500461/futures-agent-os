@@ -1,0 +1,21 @@
+<section id="pivot">
+<div class="row"><h2>一次只改变一个条件</h2><small>补充研究 · 本次用了已看过的行情</small></div>
+<p id="brief" class="muted"></p>
+<div class="controls">
+<label>聚丙烯回踩<select id="x0"><option value="S0">只空跟踪</option><option value="S2">只空 2R</option><option value="PT">双向 2R</option><option value="SA">只空固定止损 2R</option></select></label>
+<label>沪铜隔夜<select id="x1"><option value="GN">锚定止损 · 跳空筛选</option><option value="CFS">锚定止损 · 1R 隔夜</option><option value="CA">相对止损 · 1R 隔夜</option></select></label>
+<label>生猪空头<select id="x2"><option value="HS">保留跟踪</option><option value="HT">2R 止盈</option></select></label>
+<label>持仓约束<select id="x3"><option value="one">单仓</option><option value="two">两仓</option><option value="opposite">多空各限一仓</option></select></label>
+</div>
+<p class="muted">棉花固定为周初相对动量与收缩突破，豆油固定为顺周线突破。组合合计计划风险上限为前日权益与初始资金较小者的 0.50%。</p>
+<div id="cuts" class="tabs pad"></div>
+<details><summary>展开只改一个条件的配对结果</summary>
+<small>改变下方成本与起始年份时同步刷新。各组共享交易，计数无法当作独立试验次数。回撤增加代表风险变大。</small>
+<div class="scroller" id="effects"></div></details>
+</section>
+<section id="shared"><div class="row"><h2>共同交易和漏单复核</h2><small id="startNote"></small></div>
+<div id="core" class="muted"></div>
+<div id="sensitive" class="scroller pad"></div>
+<p class="muted">此处只列两个起点都通过经济、成本和集中度检验的账户。漏单指当日已获席位却未能成交，次日起重新竞争。再剔除会从重算后的账户去掉最好盈利年及剩下三笔最大盈利。此项针对已观察到的依赖，只用来检查结果是否脆弱。</p>
+<div class="note" id="singleNote"></div>
+</section>

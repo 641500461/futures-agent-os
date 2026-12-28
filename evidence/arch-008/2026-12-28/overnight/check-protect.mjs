@@ -82,9 +82,9 @@ function reconcile(d,h,m,c,policy){
   assert.equal(fees,m.fee);assert.equal(slippage,m.slip);assert.equal(m.net,m.gross-fees-slippage);
 }
 
-function check(product,overview){
-  const prefix=product?'products/'+product:'overview';
-  const html=read(product?prefix+'-report.html':'report.html');
+function check(product,overview,secondary=false){
+  const prefix=secondary?'cross':product?'products/'+product:'overview';
+  const html=read(secondary?'cross.html':product?prefix+'-report.html':'report.html');
   const json=read(prefix+'-result.json').trim();
   assert(html.includes('<script type="application/json" id="source">'+json+'</script>'));
   assert(!/@@|https?:\/\/|<script[^>]+src=|fetch\(|XMLHttpRequest|WebSocket\(/.test(html));
@@ -94,7 +94,7 @@ function check(product,overview){
   assert.equal(d.funds,100000000);
   assert.equal(d.days[0],'2021-01-04');assert.equal(d.days.at(-1),'2026-12-21');
   assert.equal(d.days.length,1446);assert.equal(new Set(d.days).size,1446);
-  assert.deepEqual(d.groups,product?[product]:[...products,'first2','five']);
+  assert.deepEqual(d.groups,secondary?['five']:product?[product]:[...products,'first2','five']);
   if(product)assert.deepEqual(d.data[product],overview.data[product]);
   const elements={},listeners={};
   for(const [,id] of html.split('<script>\n')[0].replace(json,'').matchAll(/\bid="([^"]+)"/g)){
@@ -115,7 +115,16 @@ function check(product,overview){
   assert.equal(document.documentElement.dataset.loaded,'yes');
   const change=(id,v)=>{elements[id].value=String(v);elements[id].onchange({target:elements[id]})};
   const click=dataset=>listeners.click({target:{closest:()=>({dataset})}});
-  if(!product)assert(elements.quick.html.includes('DCE.pp') && elements.quick.html.includes('SHFE.cu'));
+  if(secondary){
+    assert.equal(d.families.accounts,316);
+    assert.equal(Object.keys(d.data.five.views).length,72);
+    change('x0','SA');change('x1','CFS');change('x2','HS');change('x3','one');
+    assert.equal(elements.rule.value,'SA-CFS-HS-one');
+    assert(elements.singleNote.textContent.includes('漏掉'));
+    assert(elements.effects.html.includes('回撤增加'));
+    assert(elements.sensitive.html.includes('2024-07-17'));
+  }
+  if(!product && !secondary)assert(elements.quick.html.includes('DCE.pp') && elements.quick.html.includes('SHFE.cu'));
   assert(elements.rolls.html.includes('2021-'));
   for(const p of d.groups){
     change('group',p);
@@ -135,6 +144,16 @@ function check(product,overview){
         const key=period+'_'+c;
         const m=v.periods[key];
         assert.equal(Object.keys(m.cases).length,17);
+        if(secondary){
+          assert.equal([0,1,2,3].map(j=>elements['x'+j].value).join('-'),tag);
+          assert.equal(Object.keys(m.diag.without).length,5);
+          assert.equal(Object.keys(d.secondary[key].records).length,6);
+          assert(elements.core.textContent.includes(String(d.secondary[key].common)+' 笔'));
+          for(const [t,member] of Object.entries(d.secondary[key].records)){
+            assert(elements.sensitive.html.includes(yuan(member.tail)));
+            assert(d.data.five.views[t].economic);
+          }
+        }
         assert(elements.numbers.html.includes(yuan(m.net)));
         assert(elements.curve.html.includes('<svg') && elements.annual.html.includes('2026'));
         assert(elements.cursor.textContent.includes('2026-12-21'));
@@ -185,5 +204,9 @@ const overview=check(null,null);
 for(const product of products)check(product,overview);
 assert.equal(counts.accounts,89);
 assert.equal(counts.views,356);
+check(null,null,true);
+assert.equal(counts.accounts,161);
+assert.equal(counts.views,644);
+assert.equal(counts.pages,7);
 assert.equal(counts.drill,counts.paths);
 console.log(JSON.stringify(counts));

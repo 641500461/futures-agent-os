@@ -1,0 +1,23 @@
+function exploration(){
+ const key=year()+'_'+cost(),part=data.secondary[key],m=current();
+ tag.split('-').forEach((v,i)=>{el('x'+i).value=v});
+ say('brief','72 个配置，含 3 个原研究对照。每个配置都在 2021 年和 2023 年分别空仓起步。比较组将原 89 个账户和另 69 个配置一起计入，两档成本共 316 项。');
+ put('cuts','<button data-group="five" data-tag="'+data.probe+'">补充预设</button><button data-group="five" data-tag="S2-GN-HS-two">原两仓对照</button>');
+ const axes={pp:'聚丙烯',cu:'沪铜',hog:'生猪',slots:'仓位'};
+ const slots={one:'单仓',two:'两仓',opposite:'反向两仓'};
+ put('effects',table(['条件','原 → 新','净额增加','中位净变化','最小变化','最大变化','回撤增加','中位回撤变化'],part.groups.map(g=>{
+  const d=g.differences,n=d.net;
+  return [axes[g.axis],(slots[g.source]||g.source)+' → '+(slots[g.target]||g.target),n.up+' / '+g.count,val(n.median),val(n.lo),val(n.hi),d.dd.up+' / '+g.count,fmt(d.dd.median)];
+ })));
+ say('startNote',year()+' 起 · '+data.labels[cost()]);
+ say('core',part.size+' 个配置共有 '+part.common+' 笔完全相同的交易，共同净额 '+fmt(part.cash)+' 元，其中生猪 '+fmt(part.hog)+' 元。合约、方向、进出时点及单笔净额均一致才计入。');
+ put('sensitive',table(['切换组合','原净额','成交','逐一漏单仍盈利','漏单最差净额','漏掉 2024-07-17 沪铜','再剔除后'],Object.entries(part.records).map(([n,r])=>{
+   const a=metric(group().views[n]);
+   return [code(p,n),val(a.net),a.trades,r.positive,val(r.low),val(r.july),val(r.tail)];
+ })));
+ const s=m.diag.omit;
+ say('singleNote','当前组合每十个信号日漏掉一个。十种起点中 '+s.clean+' 种盈利且未超限，'+s.steady+' 种逐年盈利，最差净额 '+fmt(s.low)+' 元。逐年拿掉最好的一笔并重放，净额为 '+fmt(s.exbest)+' 元。');
+}
+for(let i=0;i<4;i++){
+ el('x'+i).onchange=()=>select('five',[0,1,2,3].map(j=>el('x'+j).value).join('-'));
+}

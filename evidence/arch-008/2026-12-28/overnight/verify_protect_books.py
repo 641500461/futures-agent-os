@@ -9,7 +9,18 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parents[3]
-STEPS = ("protect_eval", "protect_diagnostics", "protect_missed", "protect_tables", "protect_report")
+STEPS = (
+    "protect_eval",
+    "protect_diagnostics",
+    "protect_missed",
+    "protect_tables",
+    "protect_report",
+    "protect_cross",
+    "protect_cross --explain",
+    "protect_dependence",
+    "protect_cross_tables",
+    "protect_cross_report",
+)
 
 
 def run():
@@ -24,9 +35,10 @@ def run():
         VECLIB_MAXIMUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1",
     )
-    for script in STEPS:
+    for step in STEPS:
+        script, *flags = step.split()
         subprocess.run(
-            [sys.executable, "-B", str(ROOT / (script + ".py")), "--check"], env=env, cwd=PROJECT, check=True
+            [sys.executable, "-B", str(ROOT / (script + ".py")), *flags, "--check"], env=env, cwd=PROJECT, check=True
         )
     subprocess.run(["node", str(ROOT / "check-protect.mjs")], cwd=PROJECT, env=env, check=True)
     subprocess.run(
@@ -49,7 +61,7 @@ def run():
         check=True,
     )
     print(
-        "Five markets, archived signals, both calendar starts, shared ledgers, diagnostics and six offline pages verified."
+        "Five markets, archived signals, both calendar starts, shared ledgers, diagnostics and seven offline pages verified."
     )
 
 
