@@ -22,6 +22,7 @@ STEPS = (
     ("exports",),
     ("application",),
     ("capacity",),
+    ("thinning",),
     ("report",),
 )
 SUITES = (

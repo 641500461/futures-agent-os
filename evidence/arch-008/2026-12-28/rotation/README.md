@@ -17,7 +17,7 @@
 | 用的哪些交易日，如何换月 | [覆盖](coverage.csv) · [全部切换](rolls.csv) · [分段记录](collection.json) |
 | 哪些交易被拦住 | [每个交易日与状态](triggers.csv) · [信号、预算与最早入场](signals.csv) · [成交和拦截计数](summary.csv) |
 | 扣费后还剩多少 | [独立逐笔账](trades.csv) · [执行情景](cases.csv) · [费用日期敏感性](dated.csv) · [年度和半年](annual.csv) |
-| 规则变化有没有增益 | [配对变化](pairs.csv) · [入场日变化](effects.csv) · [沪铜时点](copper.csv) · [沪铜漏单](miss.csv) · [生猪分支](hog.csv) · [聚丙烯换手](pp.csv) |
+| 规则变化有没有增益 | [配对变化](pairs.csv) · [入场日变化](effects.csv) · [沪铜时点](copper.csv) · [沪铜漏单](miss.csv) · [生猪分支](hog.csv) · [聚丙烯换手](pp.csv) · [同等信号数对照](thinning.csv) |
 | 离开最好阶段还能否盈利 | [逐年选择](choices.csv) · [2023 年起重新起算](recent.csv) · [连续 252 日](windows.csv) · [年份与合约剔除](delivery.csv) · [区块下界](blocks.csv) |
 | 扩大品种范围有何影响 | [同预算共用资金](shared.csv) · [共用逐笔账](shared-trades.csv) · [增量](shared-changes.csv) · [逐个排除](leave-market.csv) · [各自持有本金](independent.csv) |
 | 三种的选择有多重要 | [规模对比](sizes.csv) · [所有组合](subsets.csv) · [新增一个品种](additions.csv) |
