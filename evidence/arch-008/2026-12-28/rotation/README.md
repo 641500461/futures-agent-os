@@ -23,6 +23,8 @@
 | 三种的选择有多重要 | [规模对比](sizes.csv) · [所有组合](subsets.csv) · [新增一个品种](additions.csv) |
 | 每种使用自己的规则和预算时怎样 | [共用资金](watchlist.csv) · [逐笔账](watchlist-trades.csv) · [各品种贡献](watchlist-markets.csv) · [信号日与成交周](watchlist-flow.csv) · [占仓替代](watchlist-changes.csv) |
 
+单持仓与双持仓的差别另见[两个不同品种同时持仓的历史对照](capacity.csv)、[品种范围净变化](capacity-change.csv)和[事后诊断计划](capacity-plan.json)。诊断在初步结果出现后提出，沿用相同信号、单品种预算和组合计划风险上限。
+
 ## 本轮记录
 
 [用户问题](strategy.txt)与[原研究计划](strategy.json)在 `2b9bd11` 固定，基于 `8ade4bf`。`9a61405` 记录采集与回放，`03630be` 记录选择方法。读取本轮下一年行情前先提交上一年末可做出的决定，见 [2023](decisions/2023.json.gz)（`5d1c88c`）、[2024](decisions/2024.json.gz)（`32eb9f5`）、[2025](decisions/2025.json.gz)（`f44fb32`）和 [2026](decisions/2026.json.gz)（`e61dc1b`）。所有年份都曾在前轮出现，不能把这些决定当作首次样本外验证。
