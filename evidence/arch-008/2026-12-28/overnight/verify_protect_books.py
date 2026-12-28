@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parents[3]
-STEPS = ("protect_eval", "protect_diagnostics", "protect_tables", "protect_report")
+STEPS = ("protect_eval", "protect_diagnostics", "protect_missed", "protect_tables", "protect_report")
 
 
 def run():
