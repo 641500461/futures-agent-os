@@ -1,0 +1,12 @@
+{
+  "task": "ARCH-008",
+  "basis": "C05 only",
+  "motivation": "After seeing 2024 failure and one large adverse reopening on 2024-05-06; this is an explanatory diagnostic. Earlier studies already used the entire price range.",
+  "affects_gate": false,
+  "new_nominations": false,
+  "weekly_change": false,
+  "scope": "SHFE.cu closed 5m + 1d only for quarters with C05 signals. Validate the original C05 proposals, costs and paths before recording diagnostic differences. No bars, quotes, credentials or raw closes retained.",
+  "breaks": "Using the archived trading calendar, partition cuts at 14:45 before the next scheduled session would skip a weekday (H), each Friday (F), either (B). Skip original year end. No future price or indicator. Calendar is a historical proxy, not proof of a dated announcement. Keep all signals unchanged and replay one seat, including freed seats. Later years are descriptive. No extra guard parameter fitting.",
+  "attribution": "Capture the actual move across a 5-minute discontinuity for each held same-contract transition. Separate exchange-date opens including 21:00, night close to day open including weekend, and short session breaks. Measure elapsed time from previous bar end to next open. Flag breaks longer than 24 hours. Reconcile exchange-date component to old carry records. Do not double-count a day opening as a new exchange date after a night session. Account for changes at the opening price, allowing for stops triggered later in the first bar.",
+  "outcomes": "Show all three diagnostic variants and C05 under normal costs, stress, a further tick each way and delays. Three starts, plus the original standalone 2024 window. Include annual cash, post-2024 losses, maximum drawdown, risk, trade count and ex-top-three. Report paired annual differences, unchanged-entry effects vs changing the queue, and sensitivity to individual calendar events. Compare actual full-period results before and after removing 2024. No promotion or inference from post-hoc contrasts."
+}
