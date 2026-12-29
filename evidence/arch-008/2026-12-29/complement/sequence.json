@@ -1,0 +1,62 @@
+{
+  "task": "ARCH-008",
+  "parent": "20b9728",
+  "before_new_account_results": true,
+  "mode": "diagnostic_only",
+  "profiles": [
+    "pp.normal",
+    "pp.local",
+    "old5.one",
+    "pp.trend",
+    "CS",
+    "CM",
+    "CH",
+    "FR",
+    "FB",
+    "FT",
+    "FN",
+    "FP",
+    "YR",
+    "YB",
+    "YT2",
+    "YN",
+    "YP",
+    "fade",
+    "clock.fade",
+    "follow",
+    "clock.follow",
+    "pullback",
+    "clock.pullback",
+    "swing",
+    "clock.swing",
+    "swing2",
+    "clock.swing2"
+  ],
+  "starts": [
+    2021,
+    2023
+  ],
+  "training": [
+    2021,
+    2022
+  ],
+  "test": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "controls": [
+    "pp.normal",
+    "pp.local"
+  ],
+  "fallback": "pp.normal",
+  "selection": "At each January use only complete earlier years from 2021, starting with ≥2 years. Candidate must produce strictly more net without greater daily peak-to-trough amount or fraction or lower PF, both costs vs BOTH PP controls, without losing or changing previously accepted hog orders in either. Sort by highest stressed cumulative net, then id. No admission if any reference lacks normal samples. Fall back to pp.normal. Carry equity and own realized PP history across years; first 2023 blank, annual training decisions use stand-alone paths. Report as a sensitivity test on pre-seen history, never fresh validation.",
+  "funding": [
+    "all accounts, two starts, base/stress/combined independently repriced",
+    "margin rates multiplied by 1.5 and 2",
+    "project historical tariff check",
+    "one added tick every side all lots"
+  ],
+  "promotion_eligible": false
+}
