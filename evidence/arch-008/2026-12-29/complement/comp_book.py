@@ -29,6 +29,15 @@ import comp_collect as observations
 from quality_book import operate as book, measure  # noqa:F401
 
 
+from comp_rules import HERE, PP
+
+MODES = read(HERE / "sizing.json")["profiles"]
+require(
+    MODES == {n: v["mode"] if v["scope"] in ("pool", PP) else v["scope"] + ".one" for n, v in SPECS.items()},
+    "ONE_LOT_EXCEPT_PP",
+)
+
+
 class Agenda:
     def __init__(self, panel, slots, late_delay):
         self.terms = panel.terms
@@ -61,7 +70,7 @@ def new_panel(original):
     t = SimpleNamespace(
         terms={}, paths={}, reverse={}, signals=[], results=({}, {}), views={}, coverage={}, original=original
     )
-    for row in original.agenda(prior.PRIMARY).values():
+    for row in original.agenda(prior.scope(prior.PRIMARY)).values():
         for s in row:
             require(s.role == "core" and s.k == CORE[s.p] and s.cut <= 690, "REFERENCE")
             add(t, s, original.paths[s.key], original.terms[s.key])
@@ -139,4 +148,4 @@ def view(t, name, case="stress"):
 
 def operate(t, name, case, first=2021, **kwargs):
     require(case in CASES, "SCENARIO")
-    return book(view(t, name, case), SPECS[name]["mode"], case, first, **kwargs)
+    return book(view(t, name, case), MODES[name], case, first, **kwargs)
