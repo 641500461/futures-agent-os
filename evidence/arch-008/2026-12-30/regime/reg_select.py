@@ -6,6 +6,7 @@ import argparse
 from reg_rules import PLAN, HERE, TARGETS, FIRST, DAYS, read, require, publish, src
 from reg_book import TRIAL, PREFIX, build, LAG, operate, view, stats
 from next_select import screen
+from reg_lots import execute, METHODS, LONGS
 
 SEAL = HERE / "nominations.json"
 require(
@@ -16,10 +17,12 @@ require(
 )
 
 
-def early(t, code, first, last):
+def early(t, code, first, last, how=None):
     w = view(t, [code])
 
     def book(c):
+        if how:
+            return execute(t, w, how, c, first, last=last)
         return operate(w, c, first, last=last, check=c in ("stress", "combined"))
 
     result = stats(book("stress"))
@@ -39,7 +42,14 @@ def select(t):
         if not failed:
             names.append(k)
         counts.update(failed)
+    extra = {}
+    for k in LONGS:
+        for how in METHODS[1:]:
+            d = early(t, k, 2021, 2023, how)
+            v = early(t, k, 2024, 2024, how)
+            extra[k + "." + how] = dict(discovery=d, check=v, failed=screen(d, v))
     return dict(
+        lot_controls=extra,
         through=DAYS[FIRST[2025] - 1],
         products=list(TARGETS),
         parts=PREFIX,
