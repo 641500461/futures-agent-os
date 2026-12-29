@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parents[3]
 STEPS = ("size_eval", "size_challenge", "size_reference", "size_guard")
-MECHANISMS = ("size_exposure",)
+MECHANISMS = ("size_exposure", "size_windows")
 REPORTS = ("size_output",)
 
 
