@@ -1,0 +1,310 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "review_status": "INDEPENDENT_REVIEW_PENDING",
+  "time_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "escalation": "NONE",
+    "trigger": null,
+    "subagents": 0,
+    "reviewer": {
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN",
+      "status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "on_site_acceptance": "PENDING",
+    "decisions": "Pure-script historical research only. Rules, reservations, fill clocks, gap exits, risk, fee conventions, roll handling, positions and cash are deterministic. No model trading decisions, approvals, live orders or modifications to routing. Replays, comparative ledgers and local test runs do not constitute an independent review."
+  },
+  "commits": {
+    "parent": "0b865b6",
+    "registered_rules": "4f05685",
+    "signal_and_exit_paths": "7740454",
+    "clock_and_accounting": "aa32ba9",
+    "paired_checks": "8b05f2a",
+    "boundary_tests": "89fefbe",
+    "empty_shortlist": "bc12b65",
+    "observations": "96a65f3",
+    "comparison_outputs": "019b68a",
+    "desktop_partitions_and_intraday": "d6c9121",
+    "retrospective_overlap_design": "3c3a965",
+    "overlap_and_report_implementation": "1a8c800"
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "products": [
+      "CZCE.CF",
+      "SHFE.cu",
+      "DCE.pp"
+    ],
+    "controls": [
+      "FL",
+      "AV",
+      "C05",
+      "audit-F",
+      "original"
+    ],
+    "supplemental_control": "Friday 14:45 exit on original C05 opportunities; CA remains in five-product reference.",
+    "weekly_change": false,
+    "routing_change": false,
+    "promotion_eligible": false,
+    "real_orders": false,
+    "source_permissions": "../../2026-12-23/specialized/use.json",
+    "contracts_and_time": "METHOD.md",
+    "research_rules": "strategy.json",
+    "data_horizon": [
+      "2021-01-04",
+      "2026-12-21"
+    ],
+    "partial_last_year": true,
+    "independent_future_sample": false,
+    "frequency_target": null,
+    "initial_cny": 1000000,
+    "single_account_lots": 1,
+    "budget_pct": {
+      "CZCE.CF": 0.5,
+      "SHFE.cu": 0.5,
+      "DCE.pp": 0.15,
+      "joint": 0.5
+    },
+    "original_sizing": "Original five-product one-seat baseline uses CA and the existing PP sizing up to five lots. Its HS sleeve was reconciled unchanged.",
+    "margin_scenarios_pct": [
+      20,
+      30,
+      40
+    ],
+    "fees": "Base one tick per direction. Stress doubles fees and uses two ticks per direction. CF closing-today fees use the greater of 4.30 and 0 per lot in the base ledger. A separate replay removes the CF same-day closing fee, retaining conservative risk reservation.",
+    "research_only": true,
+    "weekly_same_scope": true,
+    "rule_count": {
+      "CZCE.CF": 8,
+      "DCE.pp": 8
+    },
+    "weekly_cutoff_is_separate": true,
+    "shortlist_source": "nominations.json",
+    "retrospective_only": "diagnostics.json"
+  },
+  "collection": {
+    "source": "TqSdk 3.10.2, read-only closed data under the existing local usage scope",
+    "archive": "collection.json",
+    "period_seconds": [
+      300,
+      86400
+    ],
+    "derived": [
+      "15m",
+      "first session hour",
+      "prior completed week"
+    ],
+    "ticks": false,
+    "raw_persistence": false,
+    "quarters": 24,
+    "trading_dates": 1446,
+    "warmup_common": 62,
+    "extra_pp_warmup": 58,
+    "concurrent_readers": 1,
+    "total_quarter_attempts": 24,
+    "peak_reader_MiB": 712,
+    "new_products": [
+      "CZCE.CF",
+      "DCE.pp"
+    ],
+    "main_5m_new": 197628,
+    "main_5m_including_prior_cu": 330186,
+    "empty_main_5m": 0,
+    "later_pp_5m": 98814,
+    "empty_later_pp_5m": 408,
+    "rolls": {
+      "CZCE.CF": 18,
+      "SHFE.cu": 71,
+      "DCE.pp": 17
+    },
+    "controls": {
+      "FL": 121,
+      "SA": 61,
+      "AV_in_SA": 46,
+      "prior_C05": 55
+    },
+    "ordering": "All 16 rules and their independent evaluation boundaries are explicit in strategy.json. Frozen 2021-24 shortlist is empty and preceded collection of the 2025-26 derived paths for this study. Prior work used the same historical dates. No genuine holdout or future observations are claimed. New conclusions on overlap, five-minute drawdown ranges and shared signals are descriptive only.",
+    "pre_period_review": "Archive validation checked the observed FL/SA controls, including the AV subset. Copper and the five-product baseline reuse earlier controls with no new signals."
+  },
+  "result": {
+    "decision": "RETAIN_CONTROLS_ONLY",
+    "new_rules": 16,
+    "positive_full_gross": 4,
+    "positive_full_base": 4,
+    "positive_full_stress": 4,
+    "stress_positive_names": [
+      "S1",
+      "S6",
+      "L2",
+      "L7"
+    ],
+    "stress_positive_without_top_three": [],
+    "screened": [],
+    "qualified": [],
+    "joint_admissions": [],
+    "active_change": false,
+    "holds_tested": {
+      "CF": [
+        5,
+        20
+      ],
+      "pp": [
+        12,
+        40
+      ]
+    },
+    "scope_of_selection": "The 48 shorter, unthrottled and same-product shared comparisons are explanations. No new rule qualified for five-product placement. Review the full account and timing ledgers in overview-result.json and the paired CSVs."
+  },
+  "tests": {
+    "fixtures": "For integration and project commands use unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"./.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"./.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\"",
+    "project": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider tests/contract tests/unit tests/property",
+      "passed": 3004
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "through": "2026-12-25",
+      "result": "VERIFIED 2026-12-25 2",
+      "last_exit": 0,
+      "tracked": "PP / corn / fuel oil plus the original PP 0.15% comparison, unchanged.",
+      "runs": 5,
+      "paused": false,
+      "signals": 0,
+      "triggered_orders": 0,
+      "unchanged_scope": [
+        "DCE.pp 0.10%",
+        "DCE.pp 0.15% comparison",
+        "DCE.c",
+        "SHFE.fu vs DCE.pp"
+      ],
+      "last_checked_session": "2026-12-30T00:16:18+08:00"
+    },
+    "lint": {
+      "command": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/slow && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/slow",
+      "python_files": 18
+    },
+    "credential_hygiene": {
+      "snapshot": "019b68a",
+      "command": "python -B scripts/verify_secret_scan.py in an isolated git archive with installed project tools, then detect-secrets scan --force-use-all-plugins --all-files on subsequent changed paths",
+      "reviewed_sha256_digests": 36,
+      "receipt_checksums": 24,
+      "input_checksums": 12,
+      "exclusions_added": 0,
+      "scanner_result": "Full snapshot scan returned status 0. The only new baseline entries are fingerprints of 12 immutable source files and 24 derived input files, individually checked."
+    },
+    "integration": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider evidence/arch-008/2026-12-29/slow evidence/arch-008/2026-12-29/continuation evidence/arch-008/2026-12-29/standalone evidence/arch-008/2026-12-29/complement evidence/arch-008/2026-12-29/quality evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      "passed": 1128
+    },
+    "offline": {
+      "cwd": "project root",
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/slow/verify_slow.py --stage all",
+      "stages": [
+        "numeric",
+        "comparisons",
+        "years",
+        "windows",
+        "reports"
+      ],
+      "archive_paths": [
+        "src",
+        "evidence/arch-008",
+        "pyproject.toml",
+        ".secrets.baseline"
+      ],
+      "revision": "1a8c800",
+      "execution": "Used an isolated git archive, the installed project environment and local derived data, with no prior .runtime tree or data-provider session.",
+      "original_accounts": 69,
+      "starts": [
+        2021,
+        2023,
+        2025
+      ],
+      "scenarios": 20,
+      "primary_ledgers": 4140,
+      "control_reconciliations": 300,
+      "replica_ledgers": 621,
+      "replica_fills": 14464,
+      "account_diagnostics": 216,
+      "individual_missed_orders": 6720,
+      "product_comparisons": 735,
+      "product_effects": 5347,
+      "rolling_restarts": 82455,
+      "paired_window_summaries": 294,
+      "rolling_length": 252,
+      "non_overlapping_placements_2021": 187,
+      "non_overlapping_observations_2021": 5,
+      "alternative_CF_same_day_fee": 102,
+      "calendar_year_checks": 1768,
+      "post_hoc_episodes_all_costs": 306,
+      "post_hoc_suppression_replays": 2448,
+      "post_hoc_single_seat_scenarios": 120,
+      "post_hoc_single_seat_order_rows": 436,
+      "draws": 200000,
+      "block_widths": [
+        10,
+        20,
+        40
+      ],
+      "comparison_counts": [
+        4000,
+        5000
+      ],
+      "counting": "Each subject is replayed under more than one assumption. Scenarios, omissions, dates, partitions and overlapping trades are not independent samples. The paired tests describe changes only.",
+      "derived_sources": "Reproduces accounting, screens, eligibility and diagnostics from local derived files. Rebuilding the raw inputs requires the original data access, not used in this verification.",
+      "local_tests": 59,
+      "verified_clean_checkout": true
+    },
+    "manual_checks": [
+      "Reconciled reported monetary totals with the saved base and stress transaction ledger and the year tables. Separated fees, realized fill slippage and displaced trades.",
+      "Reviewed daily and 5-minute close drawdown ranges, including the ambiguity of high-after-low records. Ranges bound the sampled path, not unseen tick prices.",
+      "Checked the 2021 autumn overlapping PP2201 interval against the execution table and the single-episode omission results.",
+      "Reviewed the weekly snapshot and task status without fetching new bars, creating schedules or changing any selection.",
+      "The accounting export originally used the same key for its scenario and total friction. Split those output fields, retained the frozen rules, then repeated the diagnostics and offline reproduction.",
+      "Verified nine published summary rows and all 54 per-year counts and net values against the archived ledgers and window results. Checked local study links in the current handoff and roadmap updates."
+    ],
+    "browser": {
+      "command": "node evidence/arch-008/2026-12-29/slow/check-browser.cjs",
+      "environment": "Desktop Chrome in offline mode via Playwright with PW and CHROME environment paths, 1440x920 and 1120x800. No external resources.",
+      "pages": 4,
+      "views": 414,
+      "rows": 9928,
+      "drilldowns": 408,
+      "charts": 414,
+      "links": 6,
+      "filters": 73,
+      "empty": 6
+    },
+    "HTML": {
+      "command": "node evidence/arch-008/2026-12-29/slow/check-slow.mjs",
+      "pages": 4,
+      "accounts": 69,
+      "views": 414,
+      "tickets": 2002,
+      "executions": 9928,
+      "marks": 56246,
+      "unfilled": 5386,
+      "scenarios": 4140,
+      "rolls": 106,
+      "bounds": 414,
+      "year_checks": 1768,
+      "shared": 436,
+      "pairs": 294,
+      "intervals": 16
+    },
+    "versions": {
+      "python": "3.14.3",
+      "node": "v22.22.1",
+      "ruff": "0.16.3"
+    }
+  },
+  "recorded_local": "2026-12-30T00:22:37+08:00"
+}
