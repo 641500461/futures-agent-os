@@ -1,0 +1,236 @@
+'use strict';
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el('raw').textContent);
+const compare=document.body.dataset.mode==='compare',pool=d.market==='pool',root=pool?'':'../';
+const keys=Object.keys,entries=Object.entries,values=Object.values;
+const tags=keys(d.accounts),products=keys(d.products);
+const allNames={'DCE.pp':'聚丙烯','SHFE.cu':'沪铜','DCE.lh':'生猪','CZCE.CF':'棉花','DCE.y':'豆油'};
+const fmt=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
+const money=v=>v==null?'—':fmt.format(v/100),num=(x,n=2)=>x==null?'—':x.toFixed(n),percent=v=>v==null?'—':num(v)+'%';
+const colored=v=>v==null?'—':'<span class="'+(v<0?'neg':v>0?'pos':'')+'">'+money(v)+'</span>';
+const badge=(value,warn=false)=>'<span class="pill'+(warn?' warn':'')+'">'+value+'</span>';
+const table=(head,rows,css='',id='')=>'<div class="table '+css+'"><table id="'+id+'"><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+const tr=(cells,act='',sel=false)=>'<tr'+(act?' data-act="'+act+'"':'')+(sel?' class="selected"':'')+'>'+cells.map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+const kv=rows=>'<div class="kv">'+rows.map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')+'</div>';
+const box=(title,content)=>'<section><h2>'+title+'</h2>'+content+'</section>';
+const fold=(title,content)=>'<details class="box"><summary>'+title+'</summary>'+content+'</details>';
+const btn=(name,act)=>'<button data-act="'+act+'">'+name+'</button>';
+const stamp=t=>new Date(t*60000).toISOString().slice(0,16).replace('T',' ');
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const avg=m=>m.trades/keys(m.annual).length;
+const pick=(id,arr,first)=>'<label>'+first+'<select id="'+id+'">'+arr.map(([v,k])=>'<option value="'+v+'">'+k+'</option>').join('')+'</select></label>';
+const set=(id,html)=>{el(id).innerHTML=html};
+const h=new URLSearchParams(location.hash.slice(1));
+let name=tags.includes(h.get('n'))?h.get('n'):d.featured,year=h.get('y')==='2023'?'2023':'2021',fee=h.get('c')==='base'?'base':'stress';
+let period,m,policy,filter='common',reference;
+const path=()=> '#'+new URLSearchParams({n:name,y:year,c:fee}).toString();
+const label=n=>d.accounts[n].name;
+const data=n=>d.accounts[n].periods[period];
+function flowChart(series){
+  const months=keys(m.monthly),lines=series.map(([n,color,title])=>{
+    let total=0;
+    return {color,title,points:months.map(k=>{total+=data(n).monthly[k];return total/1000000})}
+  });
+  const vals=lines.flatMap(o=>o.points),hi=Math.max(0.08,...vals),lo=Math.min(0,...vals);
+  const x=i=>58+620*i/(months.length-1),y=v=>13+158*(hi-v)/(hi-lo);
+  let svg='<svg role="img" aria-label="月末累计净利，万元" viewBox="0 0 700 205">';
+  for(let i=0;i<5;i++){
+    const v=lo+i*(hi-lo)/4;
+    svg+='<path stroke="#e1e9e9" d="M58 '+y(v)+'h620"/><text text-anchor="end" x="49" y="'+(y(v)+4)+'">'+num(v,1)+'</text>'
+  }
+  svg+='<path d="M58 '+y(0)+'h620" stroke="#9cafaf"/>';
+  months.forEach((k,i)=>{if(k.endsWith('01'))svg+='<text x="'+x(i)+'" y="195">'+k.slice(0,4)+'</text>'});
+  for(const l of lines){
+    svg+='<polyline fill="none" stroke="'+l.color+'" stroke-width="2.6" stroke-linejoin="round" points="'+l.points.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+  }
+  months.forEach((k,i)=>{svg+='<rect x="'+(x(i)-4.5)+'" y="7" width="10" height="166" fill="transparent"><title>'+k+'　'+lines.map(t=>t.title+' '+num(t.points[i])+' 万元').join('　')+'</title></rect>'});
+  return '<div class="plot">'+svg+'</svg></div><div class="legend">'+lines.map(l=>'<span style="--key:'+l.color+'">'+l.title+'</span>').join('')+'</div>'
+}
+function heading(){
+  const dataHome=root+'compare.html',detail=root+'report.html';
+  set('nav','<b>期货研究</b><small>2021 — 2026</small><a class="push '+(compare?'here':'')+'" href="'+dataHome+(pool?path():'')+'">组合对照</a><a class="'+(pool&&!compare?'here':'')+'" href="'+detail+(pool?path():'')+'">组合逐笔</a>'+entries(allNames).map(([p,v])=>'<a class="'+(p===d.market?'here':'')+'" href="'+root+'products/'+p+'-report.html">'+v+'</a>').join(''));
+  el('jump').href=compare?'report.html'+path():'#list';
+  el('jump').textContent=compare?'查看这组交易 →':'查看候选与成交 ↓';
+  const cards=[
+    ['年均完整交易',num(avg(m),1)+' 笔',m.trades+' 笔开平 · '+m.lots+' 手开仓'],
+    ['扣费后净利 · 元',colored(m.net),'累计收益率 '+percent(m.pct)],
+    ['日末最大回撤 · 元',money(m.dd),'最大回撤率 '+percent(m.dd_pct)],
+    ['胜率',percent(m.winrate),'盈利因子 '+num(m.factor)],
+    ['保证金峰值上界 · 元',money(m.peak_margin_bound),'合计计划风险最高 '+money(m.peak_risk)+' 元']
+  ];
+  const reportTitle=pool?policy.name:d.products[d.market].name+' · '+policy.name;
+  set('summary','<div class="hero"><div class="flex"><h1>'+reportTitle+'</h1>'+badge(policy.secondary?'追加检验':name===d.reference?'首轮预设参照':'首轮对照',policy.secondary)+badge(policy.pass_cost?'通过经济筛选':'未过经济筛选',!policy.pass_cost)+badge(policy.pass_all?'通过全部门槛':'未过全部门槛',!policy.pass_all)+'</div><p class="subtitle">'+m.first+' 至 '+m.last+'　·　初始 100 万元　·　'+(fee==='stress'?'手续费翻倍，每边两跳':'基础手续费，每边一跳')+'　·　从第二手起，每手每边另扣一跳</p></div><div class="cards">'+cards.map(([k,v,t])=>'<div><small>'+k+'</small><strong>'+v+'</strong><small>'+t+'</small></div>').join('')+'</div>');
+}
+function chronology(){
+  const control=pool?(name==='old5.one'?'base.dynamic':'old5.one'):d.market+'.base.one';
+  const other=control===name?[]:[[control,'#af733c',pool?label(control):'固定一手核心']];
+  const plot=box('月末累计净利 · 万元','<p>从零盈亏起算，包含无交易月份。回撤按每个交易日收盘计算。</p>'+flowChart([[name,'#08726a','所选方案'],...other]));
+  const years=keys(m.annual),max=Math.max(50,...values(m.counts));
+  const annual=box('每年成交与净利',table(['年份','开平笔数','净利 · 元','累计 · 元'],years.map((k,i)=>tr([compare?k:btn(k,'year|'+k),'<span class="bar"><i style="width:'+m.counts[k]*100/max+'%"></i></span>'+m.counts[k],colored(m.annual[k]),money(sum(values(m.annual).slice(0,i+1)))],compare?'':'year|'+k)), '', 'annual')+
+    '<p>按 '+years.length+' 个年度段取平均。'+(year==='2021'?'2021 年含指标预热，':'')+'2026 年截至 12 月 21 日。'+(compare?'':'点年份筛选明细。')+'</p>');
+  return '<div class="grid">'+plot+annual+'</div>'
+}
+function allocation(){
+  const summary=entries(m.products).map(([p,z])=>tr([allNames[p],z.n,z.lots,z.dist.join(' / '),z.n?money(z.unit_margin):'—',z.n?money(z.unit_risk):'—',z.n?money(z.margin):'—',z.n?money(z.risk):'—',colored(z.cash)]));
+  const source=box('手数与保证金 · 元','<p>'+policy.definition+' 同品种同日最多一次入场。合计风险上限 0.50%，聚丙烯单品种 0.15%，其余 0.50%。</p>'+
+    table(['品种','笔数','总手数','1 / 2 / 3 / 4 / 5 手笔数','单手保证金','单手风险','每笔保证金','每笔风险','净利'],summary,'','holdings')+
+    '<p>保证金列为每笔持有期间峰值的中位数，风险列取入场计划中位数。手数由决策时可见的预留资金和风险确定。同持上界为各仓峰值相加，可能高于实际同一时刻占用。</p>');
+  const parts=box('各策略的实际贡献',table(['来源','笔数','手数','净利 · 元'],entries(d.roles).map(([k,t])=>tr([t,m[k].trades,m[k].lots,colored(m[k].net)])))+
+    '<p>核心及补充波段有可能当天止损。实际跨交易日 '+m.overnight_trades+' 笔，日内平仓 '+(m.trades-m.overnight_trades)+' 笔。</p>');
+  const steps=box('从信号到成交', '<p>共 '+m.signals+' 个候选。已获准但未成交的信号，当天保留风险和资金。</p>'+kv(entries(d.why).filter(([k])=>m.flow[k]).map(([k,v])=>[v,m.flow[k]+' 笔'])));
+  set('allocation',source+'<div class="grid equal">'+parts+steps+'</div>');
+}
+
+function comparison(){
+  const first=['old5.one','base.one','base.risk','base.reserve','base.dynamic','flow.dynamic','end.dynamic','end.two','end.three'];
+  const shown=filter==='common'?[...new Set([...first,name])]:tags.filter(n=>{
+    const z=data(n);
+    return filter==='all'||(filter==='near'&&avg(z)>=45&&avg(z)<=55)||(filter==='pass'&&d.accounts[n].pass_cost)
+    ||(filter==='guard'&&d.accounts[n].secondary)||(filter==='broad'&&avg(z)>=40&&avg(z)<=60)
+  });
+  const trials=tags.map(n=>d.accounts[n]);
+  return box('组合对照 · '+shown.length+' 组','<div class="flex tools">'+pick('group',[['common','常用对照与当前选择'],['near','年均 45 至 55 笔'],['broad','年均 40 至 60 笔'],['pass','通过经济筛选'],['guard','追加研究'],['all','全部组合']],'范围')+'<small>选中行切换全页。首轮 '+trials.filter(z=>!z.secondary).length+' 组，追加 '+trials.filter(z=>z.secondary).length+' 组。年均区间仅便于查看。</small></div>'+
+    table(['组合与手数','年均笔数','笔数','手数','净利 · 元','最大回撤 · 元','盈利年段','日内净利 · 元','经济筛选'],shown.map(n=>{
+      const z=data(n),a=d.accounts[n];
+      return tr([btn(label(n),'pick|'+n)+(a.secondary?' '+badge('追加',true):''),num(avg(z),1),z.trades,z.lots,colored(z.net),money(z.dd),values(z.annual).filter(v=>v>0).length+' / '+keys(z.annual).length,colored(z.day.net),a.pass_cost?'通过':'未通过'],'pick|'+n,n===name)
+    }),'tall','compare-table')+'<p>先看净利与回撤，再看机会增加来自哪里。经济筛选覆盖两种起点和多种成本、成交、集中度检查。统计校正另列。</p>');
+}
+function contrasts(){
+  const paired=keys(d.pairs).filter(k=>k.split('>')[1]===name);
+  if(!paired.length)return '';
+  const preferred='base.'+policy.mode+'>'+name;
+  reference=paired.includes(preferred)?preferred:paired[0];
+  return box('相对对照账户，净利如何变化','<div class="tools flex">'+pick('baseline',paired.map(k=>[k,label(k.split('>')[0])]),'比较基准')+'<small>两边使用相同的交易日、起点和成本，重新排仓。</small></div><div id="effect"></div>');
+}
+function effect(){
+  if(!el('baseline'))return;
+  const q=d.pairs[el('baseline').value][period],c=q.change;
+  set('effect',table(['成交变化','新增笔数','新增净利','失去笔数','失去的净利','共同成交净变化','组合净变化','回撤变化'],[tr([q.trades,c.added,colored(c.extra),c.dropped,colored(c.lost),colored(c.repriced),colored(q.net),money(q.dd)])])+
+    '<p>新增净利减失去的净利，再加共同入场的手数及退出变化。去掉增益最好的一年，差额 '+colored(q.exyear)+' 元。去掉三大贡献入场日后 '+colored(q.ex3)+' 元。单项差额下界 '+colored(q.bounds[0])+' 元。</p>');
+}
+function stressView(){
+  let lines='';
+  if(m.funding){
+    const fx={base:'项目参数',tariff:'分段费用假设',x15:'保证金提高 50%',x20:'保证金翻倍'};
+    lines+=box('保证金与费用敏感性 · 元',table(['入场约束','笔数','手数','净利','回撤','保证金峰值上界','资金不足日'],entries(fx).map(([k,title])=>{
+      const f=m.funding[k];
+      return tr([title,f.trades,f.lots,colored(f.net),money(f.dd),money(f.peak_margin_bound),f.margin_days])
+    }))+'<p>连同入场预留资金按比例调整并重新算手数。仅在固定成交上再扣一跳每边，净利 '+colored(m.funding.base.plus_tick)+' 元。</p>');
+  }
+  if(m.without){
+    const v=m.mixed,choices=entries(m.without).filter(([p])=>d.products[p]);
+    lines+='<div class="grid">'+box('去掉一个品种，重新分配预算',table(['移除品种','该品种原净利','剩余笔数','重算净利','回撤'],choices.map(([p,[cash,count,dd,lots,r]])=>tr([allNames[p],colored(r),count,colored(cash),money(dd)])))+
+      '<p>释放仓位和预算后，其他品种可能获得新的成交机会。</p>')+
+      box('迟到及漏单 · 加压',kv([['盈利次数',v.net.positive+' / '+v.net.n],['成交中位数',v.counts.median+' 笔'],['净利中位数',money(v.net.median)],['净利第 5 百分位',money(v.net.p05)],['最差总净利',money(v.net.minimum)],['单次漏单最低净利',money(m.omit.minimum)],...(m.exposure?[
+          ['年均 45 至 55 笔',m.exposure.count.near+' 次'],['年均至少 50 笔',m.exposure.count.at_least+' 次'],
+          ['超品种限额',m.exposure.count.any_breach+' 次'],['超组合预算',m.exposure.count.any_cohort+' 次']]:[])])+
+        '<p>每个交易日 10% 概率漏单，其余日期一半延迟一档。共享日历，在原有历史重新结算。超限次数按情景统计，同批次亏损不抵扣盈利。</p>')+'</div>';
+  }
+  if(m.window)lines+=box('独立空仓起步的滚动窗口',table(['窗口长度','窗口数','盈利窗口','最差净利','净利中位数','第 5 百分位'],entries(m.window).map(([size,r])=>tr([size+' 日',r.n,r.positive,colored(r.minimum),colored(r.median),colored(r.p05)])))+
+        '<p>每隔 21 个交易日从 100 万元起步，保留此前指标，期末按日末权益计量。窗口相互重叠。</p>');
+  return lines
+}
+function walk(){
+  if(!d.walk)return '';
+  const titles={quality:'去三笔后收益与回撤比',cadence:'加年均 40 至 60 笔条件',complement:'补充策略须有净贡献'};
+  return fold('过去数据选策略，下一年度重算 · 2023 年起','<p>在 48 个五品种账户中，仅根据上一个年底前的数据筛选，持有现金或选定一个账户运行一年。连续结转权益。策略库本身用过这段历史。</p>'+
+    table(['筛选条件','测试年份','当年账户','笔数','净利 · 元','延迟并加压净利','四段合计净利','合计超限笔数'],entries(d.walk).flatMap(([k,v])=>entries(v.picks).map(([y,n],i)=>tr([i?'':titles[k],y,n?label(n):'空仓',v[fee].counts[y],colored(v[fee].annual[y]),colored(v.combined.annual[y]),i?'':colored(v[fee].net),i?'':v[fee].breach])))));
+}
+function safety(){
+  const econ=box('风险与成本 · 元',kv([['毛利',colored(m.gross)],['手续费',money(m.fee)],['滑点合计',money(m.slip)],['其中多手额外冲击',money(m.extra_slip)],['超计划亏损',m.exceeded_plan+' 笔'],['超品种上限',m.breach+' 笔'],['最多同持',m.peak_slots+' 种'],['超风险池批次',m.cohort_over],['最大单笔亏损',colored(m.worst)],['止损跳空',m.gaps+' 笔']])+'<p>开仓时用初始与前日权益较低者。止损可能跳空，实际亏损可以超过入场计划。</p>');
+  const test=box('稳定性 · 元',kv([['去三大盈利',colored(m.ex3)],['去最佳年',colored(m.after_year)],['去年再去三笔',colored(m.after_both)],['剔除 2026 年',colored(m.ex2026)],['单项下界',colored(m.bounds[0])],['多重校正后',colored(m.bounds[1])],['按 5,000 项校正',colored(m.bounds[2])],['最差连续 252 日',colored(m.rolling.weakest)]])+'<p>按 10、20、40 日块各同步重采样 20 万次，取三档较低值。净额非正不估下界。已看过的历史仅作筛选。</p>');
+  const marks=entries(m.cases).map(([k,[net,count,lots,dd,cap,cohort,margin]])=>tr([d.labels[k],count,lots,colored(net),money(dd),cap,cohort,margin],'',k===fee));
+  const facts=entries(d.products).map(([p,t])=>{
+    const code=t.code,def=t.terms;
+    return '<details><summary>'+t.name+' · '+code+' · 换月 '+t.rolls.length+' 次</summary><p>'+t.rules[code][1]+'</p>'+policy.channels.map(k=>'<p class="rule">'+k+'　'+t.rules[k][0]+'　'+t.rules[k][1]+'</p>').join('')+
+      '<p>乘数 '+def.mult+'，最小变动 '+(p==='DCE.y'?'2026-04-10 起由 2 调至 1':def.steps[0])+'，模拟保证金 '+def.margin+'%，基础开仓、平昨、平今费率依次为 '+def.fees.join('、')+'。平今取两种平仓费中的较高值。</p>'+
+      table(['交易日','原主力','新主力'],t.rolls.map(([day,a,b])=>tr([day,a,b])),'short')+'</details>'
+  });
+  set('safety','<div class="grid equal">'+econ+test+'</div><div class="notice"><b>全部门槛复核　</b>'+(policy.failed.join('、')||'通过历史筛选')+'。不自动加入模拟交易。</div>'+
+    fold('全部 20 种成交与成本情景',table(['情景','笔数','手数','净利 · 元','回撤 · 元','超品种上限','合计超限批次','资金不足日'],marks)+'<p>早午日内策略的持有期变化按离场时间前后调整五分钟。补充策略没有晚五分钟、晚十分钟和十五分钟撮合档案，这三类只改变核心成交。</p>')+
+    fold('合约、换月、信号和成本假设','<p>来自项目 TqSdk 历史多周期 K 线派生记录。以合约原月份成交，5 分钟撮合，结合 15 分钟、首小时、前序日线与完成周线。补充信号需末五分钟、此前五日和已完成周趋势同向，同段量不低于历史中位数。增仓方案另查持仓和方向效率。适用定义详见研究方法。</p>'+facts.join(''))+
+    (compare?walk():''));
+  set('foot','本地历史研究 · pure_script · 人民币 · 不连接交易服务 · 2026 年未覆盖全年 · 模拟费用与保证金会偏离实际<br>'+
+    ['README.md','METHOD.md','annual.csv','allocation.csv','orders.csv','scenarios.csv','screen.csv'].map((s,i)=>'<a href="'+root+s+'">'+['研究结论','复算方法','年度统计','仓位明细','重点账户候选','压力情景','筛选结果'][i]+'</a>').join('　／　'));
+}
+
+function trades(){
+  const bins=[['','全部品种'],...products.map(p=>[p,allNames[p]])],years=[['','全期'],...keys(m.annual).map(y=>[y,y])];
+  set('detail','<section id="list"><h2>候选与逐笔成交</h2><div class="tools flex">'+
+    pick('show',[['fills','全部成交'],['multi','多手成交'],['gap','遇跳空止损'],['over','亏损超过计划'],['limit','超品种上限'],['rejects','未成交候选']],'记录')+
+    pick('product',bins,'品种')+pick('byyear',years,'年份')+pick('role',[['','全部来源'],...entries(d.roles)],'策略')+
+    '<input id="search" title="按日期、规则或合约筛选" placeholder="日期 / 规则 / 合约"><button id="reset">清空</button></div><div id="ledger"></div></section><section id="inspect"></section>'+stressView());
+  for(const id of ['show','product','byyear','role'])el(id).onchange=filterRows;
+  el('search').oninput=filterRows;
+  el('reset').onclick=()=>{for(const id of ['show','product','byyear','role'])el(id).selectedIndex=0;el('search').value='';filterRows()};
+  filterRows();
+}
+function filterRows(){
+  const mode=el('show').value,product=el('product').value,y=el('byyear').value,role=el('role').value,keyword=el('search').value.trim().toLowerCase();
+  const match=(i,p,k,r,t)=>!((product&&p!==product)||(y&&!d.days[i].startsWith(y))||(role&&r!==role))&&[d.days[i],p,allNames[p],k,t].join(' ').toLowerCase().includes(keyword);
+  let rows=[],heading=[],net=0,lots=0,ids=[];
+  if(mode==='rejects'){
+    heading=['交易日','合约','规则','判断时间','方向','单手风险','品种上限','单手预留','目标手数','获准手数','结果'];
+    for(const [i,p,k,cut,s,q0,q,risk,limit,res,why,r,contract] of m.rejects){
+      if(match(i,p,k,r,contract+d.why[why]))rows.push(tr([d.days[i],contract,k,clock(cut),s>0?'多':'空',money(risk),money(limit),money(res),q0,q,d.why[why]]))
+    }
+    el('inspect').hidden=true;
+  }else{
+    heading=['入场时间','品种','实际合约','来源','方向','手数','计划风险','峰值保证金','扣费净利','退出'];
+    for(const [id,[token,before,cap,target]] of m.fills.entries()){
+      const t=d.tickets[token];
+      if(!match(t.i,t.p,t.k,t.role,t.contract)||mode==='multi'&&t.n===1||mode==='gap'&&!t.gap||mode==='limit'&&-t.net<=cap||mode==='over'&&-t.net<=t.used)continue;
+      rows.push(tr([btn(stamp(t.start),'trade|'+id),allNames[t.p],t.contract,t.k+' · '+d.roles[t.role],t.side>0?'多':'空',t.n,money(t.used),money(t.margin),colored(t.net),d.reasons[t.why]],'trade|'+id,!ids.length));
+      net+=t.net;lots+=t.n;ids.push(id)
+    }
+    el('inspect').hidden=!rows.length;
+    if(ids.length)inspect(ids[0]);
+  }
+  set('ledger','<p>'+rows.length+' 条记录'+(mode==='rejects'?' · 通过后未成交的指令当日不释放预算':' · '+lots+' 手 · 净利 '+colored(net)+' 元 · 点击入场时间查看分时记录和费用')+'</p>'+table(heading,rows,'short','records'))
+}
+function inspect(id){
+  const [index,before,cap,target]=m.fills[id],t=d.tickets[index],s=d.products[t.p],c=t.cost;
+  const gross=sum(c)+t.net;
+  let total=0;
+  const tableRows=t.marks.map((v,i)=>{
+    total+=v;
+    const z=t.trace[i],r=z?[stamp(z[0]),money(z[1]),stamp(z[2]),money(z[3]),stamp(z[4])]:[];
+    return tr([d.days[i+t.i],...r,colored(v),colored(total)])
+  });
+  set('inspect','<div class="flex"><h2>'+s.name+'　'+t.contract+' · '+t.k+'　'+(t.side>0?'买入':'卖出')+' '+t.n+' 手</h2>'+
+    badge(d.reasons[t.why],!!t.gap)+(t.gap?badge('跳空',true):'')+(t.tie?badge('同根冲突先止损',true):'')+(-t.net>t.used?badge('超计划亏损',true):'')+
+    '<b class="push">'+colored(t.net)+' 元</b></div><p>'+s.rules[t.k][0]+'　'+s.rules[t.k][1]+'</p>'+
+    '<div class="notice">判断 '+d.days[t.i]+' '+clock(t.cut)+'　→　入场 '+stamp(t.start)+'　→　出场 '+stamp(t.end)+'　·　'+d.roles[t.role]+'</div>'+
+    kv([['前日权益',money(before)],['单品种硬上限',money(cap)],['单手计划风险',money(t.risk)],['单手预留',money(t.reserve)],['目标 / 成交手数',target+' / '+t.n],['合计预留',money(t.funded)],['本笔计划风险',money(t.used)],['峰值保证金',money(t.margin)],['入 / 出场手续费',money(c[0])+' / '+money(c[1])],['入 / 出场滑点',money(c[2])+' / '+money(c[3])],['毛利',colored(gross)],['净利',colored(t.net)]])+
+    table(['交易日',...(t.trace.length?['最低时刻','毛浮盈低点','最高时刻','毛浮盈高点','末笔时刻']:[]),'日净变动','本笔累计净额'],tableRows,'','marks')+
+    '<p>'+(t.trace.length?'极值来自合约五分钟路径，按成交手数放大，毛浮盈未扣费用。':'补充信号档案只保留判断、入场、出场和每日盯市。未保存盘中极值。')+' 交易日包括对应夜盘，时间为北京时间。</p>');
+}
+function render(){
+  policy=d.accounts[name];period=year+'_'+fee;m=data(name);
+  el('policy').value=name;el('fee').value=fee;el('year').value=year;
+  heading();set('focus',(compare?comparison():'')+chronology());allocation();
+  if(compare){
+    el('group').value=filter;
+    el('group').onchange=()=>{filter=el('group').value;render()};
+    set('detail',contrasts()+stressView());
+    if(el('baseline')){el('baseline').value=reference;el('baseline').onchange=effect;effect()}
+  }else trades();
+  safety()
+}
+set('policy',tags.map(n=>'<option value="'+n+'">'+label(n)+(d.accounts[n].secondary?' · 追加':'')+'</option>').join(''));
+el('policy').onchange=()=>{name=el('policy').value;render()};
+el('year').onchange=()=>{year=el('year').value;render()};
+el('fee').onchange=()=>{fee=el('fee').value;render()};
+document.addEventListener('click',e=>{
+  const target=e.target.closest('[data-act]');if(!target)return;
+  const [action,id]=target.dataset.act.split('|');
+  if(action==='pick'){const position=el('compare-table').parentElement.scrollTop;name=id;render();el('compare-table').parentElement.scrollTop=position}
+  else if(action==='trade'){
+    for(const row of document.querySelectorAll('#records tr[data-act]'))row.classList.toggle('selected',row.dataset.act===target.dataset.act);
+    inspect(Number(id));el('inspect').scrollIntoView({block:'nearest'})
+  }else if(action==='year'){
+    el('byyear').value=id;filterRows();el('list').scrollIntoView()
+  }
+});
+render();
