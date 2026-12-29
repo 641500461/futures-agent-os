@@ -33,6 +33,7 @@ from next_book import build, measured
 from next_eval import SUMMARY, CASH, POOL, PRODUCT, schedule, run
 from next_compare import OUT as COMPARISON
 from next_regime import OUT as COPPER
+from next_increment import OUT as PAIRS
 from next_select import SEAL
 from next_windows import SUMMARY_WINDOWS
 from next_placement import OUT as PLACEMENT
@@ -266,6 +267,7 @@ def source_data():
         ),
         comparison=read(COMPARISON),
         copper=read(COPPER),
+        paired=read(PAIRS),
     )
 
 
@@ -308,6 +310,7 @@ def panel(p, data, agendas, tables, pace):
         records[k] = dict(
             original,
             periods=periods,
+            paired=data["paired"][k]["by"] if k in SPECS else None,
             scenarios=trials,
             rolling=data["rolling"][k],
             nomination=data["nomination"].get(k),

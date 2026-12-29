@@ -127,6 +127,19 @@ function copperInfo(){
    '<p class="note">固定入场逐笔计算，过滤掉的交易记为零，持仓可能重叠，仅作归因。重排影响是独立单仓重跑与固定入场净额的差，含重新获得或错过的机会。改善和变差只比较固定入场的盈亏。</p>','exits',!isPool),'','copper');
 }
 
+function combinedWindows(){
+ const z=R[k].paired?.[year]?.[cost];
+ if(!z)return '';
+ const w=z.windows,m=z.months,ref=data.anchors[page];
+ const rows=z.monthly.filter(a=>a[1]<0).map(([d,x,v])=>[d,signed(x),signed(v),signed(x+v)]);
+ return block('不同起点能否改善 '+ref+' 的结果',badge('同日起跑 · 252 个交易日'),totals([
+   ['比较窗口',fmt(w.count)],['增收',w.better],['持平',w.tied],['减收',w.worse],['增收且回撤未扩大',w.both],['增量中位数',signed(w.median)]
+ ])+`<p class="note">窗口增量区间为 ${signed(w.minimum)} 至 ${signed(w.maximum)} 元。${ref} 亏损的 ${w.original_negative} 个窗口中，${w.when_negative} 个改善、${w.hurt_negative} 个恶化。相邻窗口重叠 251 天，不能当成独立样本。自所选起点每隔 252 日取一次的增量为 ${w.disjoint.map(signed).join('、')} 元。</p>`+
+  more(ref+' 亏损月份的逐月变化　'+m.losing_months+' 个月',table(['月份',ref+' 单独','净变化','变化后净收益'],rows)+
+   `<p class="note">原策略在 ${m.months} 个月中有 ${m.losing_months} 个月亏损，当中 ${m.helped} 个月改善、${m.hurt} 个月恶化，累计变化 ${signed(m.on_losses)} 元。去掉增量最大的盈利月份后，剩余变化 ${signed(m.except_best)} 元。</p>`,'months'),
+   '各窗口起始均空仓，期末用当时盯市并预留离场费用。月份按连续账户当月盈亏分组，只做事后归因。','increment');
+}
+
 function pairReview(){
  const z=data.comparison[k]?.[year]?.[cost];
  if(!z)return '';
@@ -326,7 +339,7 @@ function render(){
  if(isPool)home();else ruleIntro();
  changeBar();
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
- $('report').innerHTML=overview(m,z,b)+pairReview()+splitReview(m)+(isPool?'':copperInfo())+supplement()+conflicts()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+ $('report').innerHTML=overview(m,z,b)+pairReview()+combinedWindows()+splitReview(m)+(isPool?'':copperInfo())+supplement()+conflicts()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
  (isPool?'':block(V[page].name+'的八条独立规则',badge('固定全期压力成本'),screening(page)+decisionNotes()));
  $('appendix').innerHTML=appendix();
 }

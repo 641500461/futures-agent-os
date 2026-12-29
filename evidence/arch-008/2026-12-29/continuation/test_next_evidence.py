@@ -17,6 +17,7 @@ import next_audit as attribution
 import next_output as output
 import next_regime as regimes
 import next_compare as compare
+import next_increment as inc
 
 
 @pytest.fixture(scope="module")
@@ -235,6 +236,23 @@ def test_attribution_and_rolling():
     assert summary == windows.analyze(data)[0]
     assert summary["C05"]["2021"]["stress"]["positive"] == 757
     assert summary["AV"]["2021"]["stress"]["positive"] == 1018
+
+
+def test_independent_windows_are_paired_against_the_correct_control():
+    totals = s.read(inc.OUT)
+    detailed = s.read(windows.RESULT)
+    pairs = s.read(compare.OUT)["details"]
+    for k, u in totals.items():
+        assert u["ref"] == s.PLAN["anchors"][s.SPECS[k]["p"]]
+        origin = detailed[u["ref"]]["ledger"]
+        book = u["combined"] or detailed[k]["ledger"]
+        for y, test in u["by"].items():
+            i = s.FIRST[int(y)]
+            for c, entry in test.items():
+                assert entry["windows"] == inc.paired(origin[c][i:], book[c][i:])
+                assert entry["months"]["delta"] == pairs[k][y][c]["diff"]["delta"]
+                assert sum(d[2] for d in entry["monthly"]) == entry["months"]["delta"]
+                assert sum(d[2] for d in entry["monthly"] if d[1] < 0) == entry["months"]["on_losses"]
 
 
 def test_scanner_annotations_are_exact_local_file_checksums():
