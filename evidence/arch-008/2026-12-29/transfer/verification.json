@@ -1,7 +1,7 @@
 {
   "task": "ARCH-008",
   "status": "IN_PROGRESS",
-  "recorded_local": "2026-12-29T10:44:29+08:00",
+  "recorded_local": "2026-12-29T10:47:06+08:00",
   "timezone": "Asia/Shanghai",
   "development": {
     "executor": "Current Codex session",
@@ -32,7 +32,8 @@
     "secondary_plan": "8414963",
     "diagnostics": "a14b8f9",
     "dashboard": "06bb5ac",
-    "clarifications": "9492445"
+    "clarifications": "9492445",
+    "publication": "abc15cf"
   },
   "scope": {
     "mode": "pure_script",
@@ -162,6 +163,14 @@
         "stage": "reports",
         "result": "PASS",
         "study_tests": 92
+      },
+      {
+        "commit": "abc15cf",
+        "stage": "written evidence, primary and secondary tests, study and project regression",
+        "result": "PASS",
+        "integrated_tests": 748,
+        "project_tests": 3004,
+        "study_tests": 103
       }
     ],
     "node": {
@@ -178,8 +187,12 @@
     "weekly_status": "PASS",
     "tracked_project_scan": {
       "revision": "06bb5ac",
-      "result": "PASS"
+      "result": "PASS",
+      "followup": "All study files and the HANDOFF and ROADMAP documents after label refinements and publication. Zero findings."
     },
-    "unchanged_execution": "Compared archived numeric scripts and data, synchronized schedules and challenge diagnostics to the published revision. No change to underlying market services, fees, live simulation, credentials, scheduler or screening thresholds."
+    "unchanged_execution": "Compared archived numeric scripts and data, synchronized schedules and challenge diagnostics to the published revision. No change to underlying market services, fees, live simulation, credentials, scheduler or screening thresholds.",
+    "publication_tests": "103 passed including 11 data, documentation and navigation checks.",
+    "deterministic_accounting": "Matched annual net changes, displaced trades, conditional signals, exit-only counterfactuals, 252-day partial holdings, risk caps and seat exclusivity. No inference output affected fills or balances.",
+    "scope_note": "The 748 integrated tests include all 103 study tests and weekly maintenance checks. The independent reviewer and on-site acceptance remain outstanding."
   }
 }
