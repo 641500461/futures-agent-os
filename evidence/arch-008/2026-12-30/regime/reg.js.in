@@ -353,8 +353,10 @@ function familyPanel(p){
 }
 function pairPanel(p){
  const names=keys(p),incumbent=data.anchors[p],b=base(incumbent,year,cost);
- const focus=R[k]?.rule||data.picks[p];
+ const focus=R[k]?.root?R[k].rule:data.picks[p];
  const v=related(focus)?.pair;
+ const weak=selected(data.months).filter(r=>r.rule===focus);
+ const down=more(focus+' 在原策略亏损的月份表现如何',table(['月份','原策略净额','共仓净额','净变化'],weak.map(r=>[r.month,signed(r.incumbent),signed(r.combined),signed(r.change)])),'negative-months');
  const details=names.map(q=>{
    const r=related(q).pair;
    return [accountLink(q,q+' '+A[q].title),accountLink(incumbent+'+'+q,'共仓'),r.exit_or_new_count,signed(r.exit_or_new_net),r.old_lost,signed(r.rescheduled),signed(r.delta),signed(r.delta_dd),r.improved_months+' / '+r.anchor_loss_months,signed(r.on_losses),signed(r.outside_best_year)];
@@ -362,7 +364,7 @@ function pairPanel(p){
  return block(V[p].name+'能给原策略增加多少收益',badge(year+' 年起 · '+costLabel(cost)),
  '<p>'+accountLink(incumbent,incumbent+' 原策略')+'　'+b.trades+' 笔，净额 '+signed(b.net)+' 元，最大回撤 '+money(b.dd)+' 元。</p>'+
  table(['独立规则','明细','新成交','新净额','原单少做','原单盈亏变动','净增益','回撤变化','改善亏损月','原亏损月增量','去最佳年增益'],details,'',names.indexOf(focus))+
- (v&&!isPool?more(focus+' 共仓后改变了哪些交易',table(['交易日','合约','方向','变化','原净额','共仓净额','净增益'],v.effects.map(x=>[x.date,x.contract,x.side>0?'多':'空',({direct:'新信号',lost:'原成交消失',released:'新获得原信号',exit:'退出改变'})[x.change],signed(x.before),signed(x.after),signed(x.delta)]),'small'),'seat-changes'):''),
+ (v&&!isPool?down+more(focus+' 共仓后改变了哪些交易',table(['交易日','合约','方向','变化','原净额','共仓净额','净增益'],v.effects.map(x=>[x.date,x.contract,x.side>0?'多':'空',({direct:'新信号',lost:'原成交消失',released:'新获得原信号',exit:'退出改变'})[x.change],signed(x.before),signed(x.after),signed(x.delta)]),'small'),'seat-changes'):''),
  '单仓按信号时刻竞争，同一时刻原策略优先。增益 = 新成交净额 + 原策略实际成交变化。回撤变化为正代表风险增加。改善亏损月按原账户月末盯市净额为负的月份统计。','pairs-'+p.slice(0,3));
 }
 function flow(m){
@@ -399,6 +401,20 @@ function references(){
  });
  return block('固定对照账户',badge(year+' 年起 · '+costLabel(cost)),table(['品种','规则','笔数','净额','日末回撤','胜率','盈利因子','去最高一笔','去前三笔','去最佳年'],rows),
  '四行都从独立的 100 万元账户重跑，不能把净额相加。沪铜两种退出保留对照，原组合继续使用 CA。');
+}
+function gaps(){
+ const focus=R[k]?.root||data.picks[pp];
+ const events=selected(data.excess).filter(r=>r.account==='PL1'&&r.method==='split');
+ const account=(q)=>q==='PP'?'八条合用':q;
+ const caution=data.warnings.filter(x=>x.restart===+year&&x.method==='standard'&&x.account==='PL2'&&x.case.endsWith(cost));
+ const missed=table(['敏感情景','合约','入场时间','跳空止损','下单风险','风险上限','亏损金额','超出预算'],caution.map(x=>[L.scenarios[x.case],x.contract,x.entry,x.exit,money(x.planned),money(x.cap),money(-x.net),money(x.excess)]));
+ const rows=selected(data.gap).filter(r=>r.method==='split'&&['PP','AV+PP',focus,'AV+'+focus].includes(r.account));
+ const change=table(['额外预留','每手增加','手数','下单风险','风险上限','实际净额','超出预算','退出时间'],events.map(r=>[r.bps/100+'%',money(r.extra),r.lots,money(r.risk),money(r.cap),cashChange(r.net),money(r.excess),r.exit_time||'未成交']));
+ const by=table(['分批账户','额外预留','多头笔数','两手笔数','超预算','净额','回撤','较零预留'],rows.map(r=>[account(r.account),r.bps/100+'%',r.long_trades,r.two,r.breach,signed(r.net),money(r.dd),signed(r.delta)]));
+ return block('聚丙烯跳空后的实际亏损',badge('额外压力诊断 · '+year+' 年起 · '+costLabel(cost),'warn'),
+ '<p>PL1 在 2025 年 4 月 2 日买入 pp2505，4 月 7 日开盘跳过止损位。两手对应的是同一次跳空。原始单手账户、两手方案和所有信号合用账户分开记账。</p>'+
+ change+'<p>另一笔是 PL2 一手的延迟入场测试。原定 10:30 入场没有超额亏损，延迟的两个情景在同一夜盘止损。</p>'+missed+(isPool?'':more('扩大风险预留对多头与共仓的影响',by,'reserved')),
+ '只在止损风险外为跳空多预留名义金额上界的 1% 或 2%，单笔预算仍为权益基数的 0.15%。只能减手或不入场，未使用的预留不计成本。该诊断在发现跳空后追加，未改变任何原策略。','gap');
 }
 function stability(){
  if(page===cu){
@@ -439,14 +455,14 @@ function stability(){
 }
 function stream(){
  if(isPool){
-  return cards()+references()+copper()+filterStudy()+stageStudy()+
+  return cards()+references()+copper()+filterStudy()+stageStudy()+gaps()+
    block('40 个独立方案按时间复核',toggles('market',[['all','全部'],[cf,'棉花'],[pp,'聚丙烯']],filter),
     '<div id="screen">'+screening(filter)+'</div>','此表固定 2021 年起和压力成本，分段空仓重算。先展示初筛入围方案，再按全期净额排列。初筛后不补录。')+
    pairPanel(pp)+familyPanel(pp)+familyPanel(cf);
  }
  if(page===cu)return copper()+stability();
  if(page===cf)return filterStudy()+stability()+pairPanel(cf)+familyPanel(cf);
- return stageStudy()+stability()+pairPanel(pp)+familyPanel(pp);
+ return stageStudy()+gaps()+stability()+pairPanel(pp)+familyPanel(pp);
 }
 function render(){
  if(isPool)intro();else ruleIntro();
