@@ -1,0 +1,12 @@
+{
+  "purpose": "Post-screen diagnosis after the 2025-04-07 PL1 opening gap. Do not fit the size or select a trading rule. Never change the original signals, original accounts, weekly process, pool, or risk caps.",
+  "scope": "PP long signal books and all-eight same-seat diagnostic only, both alone and with one original AV. Use the existing PL calendars. Compare one-lot, up to two at 2R, split 1R/2R and both 1R. Recompute chronological admissions at fixed 0.15% / 0.5% caps. Original AV admission is unmodified.",
+  "stress": "Reserve an extra 0%, 1% or 2% of an upper bound on long notional for an adverse jump beyond the planned stop. Per lot upper bound = reserve / 20%, including its fee buffer. Round extra cash up to whole ticks. Only downsize or decline an intent above the unchanged cap. Release the unused contingency on exit and never subtract a hypothetical gap from realized prices.",
+  "checks": "Reconcile all original zero-buffer stress ledgers first. Replay separately from 2021/2023/2025 for base and stress. Track quantity reductions and violations on filled longs and avoid multiplying observations across variants. No new market data, no tuning or nomination. Report the intervening change in trade count and the affected entry explicitly. A reserve is not a loss guarantee.",
+  "extra_bps": [
+    0,
+    100,
+    200
+  ],
+  "promotion_eligible": false
+}
