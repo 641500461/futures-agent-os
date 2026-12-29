@@ -66,15 +66,21 @@
 
 [提前退出账本](reopening.csv) · [追加压力结果](calendar-summary.json) · [逐笔复核](calendar-orders.csv) · [年度结果](diagnostic-annual.csv) · [分情形结果](diagnostic-scenarios.csv)
 
+## 逐年压力与跳过一年
+
+在看到休市诊断后，额外对照 3 个原品种参照、24 条新规则、棉花和聚丙烯的 16 个同品种共仓账户及 3 个日历退出账户。每个账户两档成本，各跑一次连续全期、六次年度独立重启和六次跳过一年，合计 46 × 2 × 13 份账本。单独重启保留当时已经形成的历史指标，资金和仓位重置。跳过某年时只删除该年所有入场机会，保留价格历史、主力和指标，不跨年度持仓，其余年份连续重算预留、成交、后续仓位及回撤。两种方式都用第二套记账程序核对每日盈亏及已成交订单。
+
+[逐年对照表](year-checks.csv)的 `period` 取 `all`、`only`、`skip`。差额字段一律为研究账户减参照，表中 `delta_dd` 为负表示回撤较小。总览为便于阅读，特将“回撤减少”画为相反数，让净额和回撤的改善都向右显示。占仓日包括首尾两天，跨日次数为持仓期间交易日之间的转换次数。回撤取日末现金流累计相对此前高点的最大降幅，取首次出现该幅度的谷底、此前最后一次等高点和回到原高点的首日。空白恢复日表示没有回撤或尚未恢复。跳过一年的六次结果共享其余历史，不能作为六个独立样本。
+
 ## 只读复现
 
-从项目根目录运行。使用项目现有 Python 环境和 Node，下面的复核只读派生证据，不向行情服务发请求，也不新增定时任务。
+从项目根目录运行。若使用 Git 导出复核，保留 `src`、`evidence/arch-008`、`pyproject.toml` 和检查文件指纹所需的 `.secrets.baseline`。使用项目现有 Python 环境和 Node，下面的复核只读派生证据，不向行情服务发请求，也不新增定时任务。
 
 ```sh
 D=evidence/arch-008/2026-12-29/continuation
 PYTHONPATH=src .venv/bin/python -B "$D/verify_continuation.py" --stage all
 ```
 
-可将 `all` 换成 `numeric`、`reopening`、`windows` 或 `reports`。已安装 Playwright 和 Chrome 时另可运行 `node "$D/check-browser.cjs"`，可用 `PW` 指向 Playwright 的 package.json，用 `CHROME` 指向浏览器可执行文件。浏览器验证在离线模式下完成。
+可将 `all` 换成 `numeric`、`reopening`、`years`、`windows` 或 `reports`。已安装 Playwright 和 Chrome 时另可运行 `node "$D/check-browser.cjs"`，可用 `PW` 指向 Playwright 的 package.json，用 `CHROME` 指向浏览器可执行文件。浏览器验证在离线模式下完成。
 
 [来源索引](collection.json) · [完整复核](overview-result.json) · [同品种比较](product-comparison.csv) · [配对窗口](paired-restarts.csv) · [按日重启](windows.json.gz) · [收益来源](attribution.csv) · [组合资格](placement.json) · [原交易变化](displacement.json)

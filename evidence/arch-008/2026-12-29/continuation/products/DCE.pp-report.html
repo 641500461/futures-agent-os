@@ -53,6 +53,9 @@ footer{border-top:1px solid var(--line);padding:16px 0;color:var(--soft);font-si
 .decisions p{margin-top:4px;color:#354a59;font-size:13px;line-height:1.7}
 @media(max-width:1230px){.wrap{padding:0 24px}th,td{padding:7px 7px}.block{padding:16px}.grid{gap:10px}.grid .block{padding:14px}.totals>div+div{padding-left:10px}.totals b{font-size:18px}header .wrap{gap:24px}nav a{padding:5px 10px}.cols{grid-template-columns:1fr}}
 @media print{header{background:none;color:black}nav,button{display:none}body{min-width:0;background:white}.table{overflow:visible;max-height:none}tr{break-inside:avoid}}
+.change-bar{height:6px;margin:4px 0 1px;min-width:98px;background:linear-gradient(to right,#f0f3f5 49.5%,#91a2af 49.5%,#91a2af 50.5%,#f0f3f5 50.5%);position:relative;border-radius:2px}
+.change-bar i{position:absolute;top:0;bottom:0;border-radius:1px}.change-bar .better{left:50%;background:var(--teal)}.change-bar .worse{right:50%;background:var(--rust)}
+#annual-review p{max-width:none}#annual-review .toolbar{margin:8px 0 12px}#annual-review .table td{font-variant-numeric:tabular-nums;padding:6px 10px}#annual-review .table th{white-space:normal}
 </style></head>
 <body>
 <header><div class="wrap"><b>期货研究</b><nav id="nav" aria-label="报告"></nav><small>历史模拟　/　2021.01.04 – 2026.12.21</small></div></header>
@@ -281,6 +284,58 @@ function pairReview(){
   cu?'同一品种单独运行 C05 和变体。变体不会加到 C05 的持仓上。':'按信号实际出现时间竞争一手仓位，同一时刻原策略先判断，离场当天不复用仓位。','pair');
 }
 
+// Calendar-year replays are retrospective. They never change the screened accounts.
+let yearChoice='audit-F', yearCost='stress', yearMode='only';
+const auditTitles={'audit-F':'每周五退出','audit-H':'休市跨工作日前退出','audit-B':'周五或休市前退出'};
+function yearBar(x, m){
+ const width=Math.abs(x)*50/m;
+ return `<div class="change-bar" aria-hidden="true"><i class="${x<0?'worse':'better'}" style="width:${width}%"></i></div>`;
+}
+function yearGrid(){
+ const checks=data.year_checks, pick=checks[yearChoice], anchor=pick.anchor;
+ const before=checks[anchor][yearCost], after=pick[yearCost], current=after[yearMode];
+ const a=before.all.full, b=after.all.full, skip=yearMode==='skip';
+ const parts=Object.keys(current).sort().map(y=>{
+    const u=before[yearMode][y], v=current[y];
+    return {y,u,v,net:v.net-u.net,risk:u.dd-v.dd};
+ });
+ const maxNet=Math.max(1,...parts.map(r=>Math.abs(r.net))), maxDD=Math.max(1,...parts.map(r=>Math.abs(r.risk)));
+ const rows=parts.map(({y,u,v,net,risk})=>[
+   (skip?'跳过 ':'')+y+(y==='2026'?' *':''),
+   u.trades+' / '+v.trades, u.nights+' / '+v.nights,
+   signed(v.net), signed(net)+yearBar(net,maxNet), money(v.dd), signed(risk)+yearBar(risk,maxDD), signed(v.ex3)
+ ]);
+ const code=yearChoice.split('+').at(-1), extra=yearChoice.includes('+');
+ const title=skip?'逐一跳过某一年后':'逐年空仓重启时';
+ const target=link(A[anchor].product,code+'/2021/'+yearCost);
+ const description=skip?'跳过指定年份的全部信号，保留历史指标并按原风险预算重新排仓。剩余五个年份按时间顺序连续记账。':'每年以 100 万元空仓起跑，沿用当时已知的指标和原来的费用、滑点。';
+ return `<p class="note">${V[A[anchor].product].name}${title}，6 组中有 <b>${parts.filter(p=>p.net>0).length}</b> 组比 ${anchor} 多赚，<b>${parts.filter(p=>p.risk>0).length}</b> 组回撤更小，<b>${parts.filter(p=>p.risk===0).length}</b> 组回撤持平。　<a href="${target}">查看 ${labelCode(code)} 单独账户 ↗</a></p>`+
+ table(['年份','笔数 · 原 / 新','跨日次数 · 原 / 新',extra?'共仓净额':'净收益','净额增加','最大回撤','回撤减少','扣除三笔最大盈利后'],rows,'flat')+
+ `<p class="note">${description} * 2026 年截至 12 月 21 日。条形向右为改善，各列独立缩放，金额单位为元。回撤按交易日日末权益计算。</p>
+ <p class="note">全期连续账户从 ${anchor} 到 ${labelCode(yearChoice)}，持仓涉及 ${a.exposed_sessions} → ${b.exposed_sessions} 个交易日，跨交易日 ${a.nights} → ${b.nights} 次，净额 ${money(a.net)} → ${money(b.net)} 元，最大回撤 ${money(a.dd)} → ${money(b.dd)} 元。</p>`;
+}
+function perYear(){
+ const list=products.map(p=>{
+    const anchor=data.anchors[p], codes=keys(p), entries=[];
+    const add=(q,label)=>entries.push(`<option value="${q}" ${q===yearChoice?'selected':''}>${label}</option>`);
+    if(p==='SHFE.cu')Object.keys(auditTitles).forEach(q=>add(q,'沪铜 '+labelCode(q)+' · '+auditTitles[q]));
+    if(p!=='SHFE.cu')codes.forEach(q=>add(anchor+'+'+q,anchor+' + '+q+' · '+A[q].title));
+    codes.forEach(q=>add(q,q+' 单独 · '+A[q].title));
+    return `<optgroup label="${V[p].name}　对照 ${anchor}">${entries.join('')}</optgroup>`;
+ }).join('');
+ return block('逐年看收益和回撤',badge('历史归因 · 不参与筛选'),
+   `<div class="toolbar"><label>研究账户<select id="year-account">${list}</select></label>
+   ${toggles('period',[['only','逐年重启'],['skip','跳过一年']],yearMode)}
+   ${toggles('tariff',[['base','常规成本'],['stress','压力成本']],yearCost)}</div>
+   <div id="year-result">${yearGrid()}</div>`,'','annual-review');
+}
+function showYearGrid(){
+ $('year-result').innerHTML=yearGrid();
+ for(const [field,value] of [['period',yearMode],['tariff',yearCost]]){
+  document.querySelectorAll('[data-'+field+']').forEach(b=>b.setAttribute('aria-pressed',String(value===b.dataset[field])));
+ }
+}
+
 function home(){
   const n=S.qualified.length, list=products.flatMap(keys),h=base('original').hs;
   $('top').innerHTML=`<div class="kicker">2021 — 2026　 /　沪铜 · 棉花 · 聚丙烯</div><div class="h"><h1>${list.length} 条新规则，${n} 条通过完整独立检验</h1>${badge("仅研究　·　原组合保持不变")}</div>
@@ -288,6 +343,7 @@ function home(){
     ${insight()}
     <p class="note"><a href="${link('SHFE.cu','audit-F')}">沪铜追加对照 · 周五 14:45 平仓 ↗</a>　${signed(data.closures['2021'].stress.F.net)} 元，最大回撤 ${money(data.closures['2021'].stress.F.dd)} 元。2024 年仍亏损，未进入原筛选。</p>
     ${cards()}<p class="note">卡片为事后排序。柱形图展示分年净收益，各品种纵轴独立。* 2026 年截至 12 月 21 日。</p>
+    ${perYear()}
     ${baselineCards()}
     ${focus()}
     ${copperInfo()}
@@ -475,6 +531,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(d.period){yearMode=d.period;showYearGrid();}
+ if(d.tariff){yearCost=d.tariff;showYearGrid();}
  if(d.market){
    filter=d.market;$('screen').innerHTML=screening(filter);
    document.querySelectorAll('[data-market]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.market===filter)));
@@ -499,6 +557,7 @@ document.addEventListener('pointermove',e=>{
  tip.innerHTML=`${days[i]}　当日 ${signed(today)}　累计 ${signed(cash)}　回撤 ${money(high-cash)} 元`;
 });
 document.addEventListener('change',e=>{
+ if(e.target.id==='year-account'){yearChoice=e.target.value;showYearGrid();}
  if(e.target.id==='account')select(e.target.value);
  if(e.target.id==='byyear'){showYear=e.target.value;$('fills').innerHTML=fillRows(R[k].periods[year][cost]);}
 });

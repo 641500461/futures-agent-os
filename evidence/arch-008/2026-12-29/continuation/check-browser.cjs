@@ -29,6 +29,44 @@ async function verify(){
          assert.equal(await page.locator('#screen tbody tr').count(),market==='all'?24:8);
          stats.filters++;
        }
+       await page.selectOption('#year-account','AV+PP4');
+       await page.locator('[data-period="skip"]').click();
+       assert.match(await page.locator('#year-result tbody tr').last().innerText(),/-4,236/);
+       await page.locator('[data-tariff="base"]').click();
+       await page.locator('#year-result a').click();
+       assert.equal(await page.inputValue('#account'),'PP4');
+       assert.ok(page.url().endsWith('#PP4/2021/base'));
+       await page.locator('nav a').first().click();
+       stats.links+=2;
+       const yearly=await page.evaluate(()=>{
+        const get=s=>document.querySelector(s);
+        const books=JSON.parse(get('#payload').textContent).year_checks;
+        const parse=cell=>Math.round(Number(cell.textContent.replaceAll(',',''))*100);
+        let count=0;
+        const selector=get('#year-account');
+        for(const option of selector.options){
+          selector.value=option.value;
+          selector.dispatchEvent(new Event('change',{bubbles:true}));
+          const account=books[option.value];
+          for(const rate of ['base','stress']){
+            get('[data-tariff="'+rate+'"]').click();
+            for(const mode of ['skip','only']){
+              get('[data-period="'+mode+'"]').click();
+              const rows=document.querySelectorAll('#year-result tbody tr');
+              if(rows.length!==6)throw Error('year coverage');
+              for(const [j,row] of Array.from(rows).entries()){
+                const r=account[rate][mode][2021+j],u=books[account.anchor][rate][mode][2021+j];
+                const cash=[r.net,r.net-u.net,r.dd,u.dd-r.dd,r.ex3];
+                if(!row.cells[0].textContent.includes(String(2021+j))||!cash.every((v,z)=>parse(row.cells[z+3])===v))throw Error('year result');
+              }
+              count++;
+            }
+          }
+        }
+        return count;
+       });
+       assert.equal(yearly,172);
+       stats.year_views=yearly;
        const all=await page.locator('a').evaluateAll(z=>z.map(a=>a.href));
        assert.equal(all.filter(u=>!u.startsWith('file:')).length,0);
        for(const m of markets){

@@ -53,6 +53,9 @@ footer{border-top:1px solid var(--line);padding:16px 0;color:var(--soft);font-si
 .decisions p{margin-top:4px;color:#354a59;font-size:13px;line-height:1.7}
 @media(max-width:1230px){.wrap{padding:0 24px}th,td{padding:7px 7px}.block{padding:16px}.grid{gap:10px}.grid .block{padding:14px}.totals>div+div{padding-left:10px}.totals b{font-size:18px}header .wrap{gap:24px}nav a{padding:5px 10px}.cols{grid-template-columns:1fr}}
 @media print{header{background:none;color:black}nav,button{display:none}body{min-width:0;background:white}.table{overflow:visible;max-height:none}tr{break-inside:avoid}}
+.change-bar{height:6px;margin:4px 0 1px;min-width:98px;background:linear-gradient(to right,#f0f3f5 49.5%,#91a2af 49.5%,#91a2af 50.5%,#f0f3f5 50.5%);position:relative;border-radius:2px}
+.change-bar i{position:absolute;top:0;bottom:0;border-radius:1px}.change-bar .better{left:50%;background:var(--teal)}.change-bar .worse{right:50%;background:var(--rust)}
+#annual-review p{max-width:none}#annual-review .toolbar{margin:8px 0 12px}#annual-review .table td{font-variant-numeric:tabular-nums;padding:6px 10px}#annual-review .table th{white-space:normal}
 </style></head>
 <body>
 <header><div class="wrap"><b>期货研究</b><nav id="nav" aria-label="报告"></nav><small>历史模拟　/　2021.01.04 – 2026.12.21</small></div></header>

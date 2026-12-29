@@ -19,6 +19,25 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
  assert.equal(data.decision,'pure_script');
  assert.equal(data.promotion_eligible,false);
  assert.ok(!/<script\s+src=|<link\s+rel=|https?:\/\//.test(html));
+ if(p==='pool'){
+   const years=data.year_checks, csv=text('year-checks.csv').replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+   const columns=csv.shift().split(',');
+   assert.equal(csv.length,1196);
+   assert.equal(Object.keys(years).length,46);
+   const seen=new Set();
+   for(const row of csv){
+     const cells=row.split(',');
+     const source=Object.fromEntries(columns.map((f,i)=>[f,cells[i]]));
+     const {account,anchor,cost,period,year}=source;
+     const block=years[account],z=block[cost][period][year||'full'],u=years[anchor][cost][period][year||'full'];
+     assert.equal(block.anchor,anchor);
+     for(const field of ['net','dd','trades','nights','ex3','exposed_sessions'])assert.equal(Number(source[field]),z[field]);
+     for(const field of ['net','dd','nights'])assert.equal(z[field]-u[field],Number(source['delta_'+field]));
+     seen.add([account,cost,period,year].join('/'));
+   }
+   assert.equal(seen.size,1196);
+   counts.year_checks=seen.size;
+ }
  counts.pages++;
  const {records,days,tickets}=data;
  assert.equal(days.length,1446);

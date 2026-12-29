@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from collections import defaultdict
 import argparse
+import csv
 import json
 
 from next_rules import (
@@ -415,6 +416,7 @@ def panel(p, data, agendas, tables, pace):
     for table, rows in auxiliary.items():
         tables["diagnostic-" + table].extend(rows)
     return dict(
+        **({"year_checks": year_panel()} if p == PORTFOLIO else {}),
         page=p,
         diagnostic=data["diagnostic"] if p == CU else {},
         calendar_summary=read(ADDITIONAL) if p in (CU, PORTFOLIO) else None,
@@ -472,6 +474,20 @@ def slim(v, individual):
         interval=[{k: r[k] for k in ("low", "corrected", "joint")} for r in v.get("paired", [])],
         effect={k: r for k, r in e.items() if individual or k != "changes"},
     )
+
+
+def year_panel():
+    out = {}
+    with (HERE / "year-checks.csv").open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            code = row["account"]
+            book = out.setdefault(code, {"anchor": row["anchor"]})
+            group = book.setdefault(row["cost"], {}).setdefault(row["period"], {})
+            year = row["year"] or "full"
+            require(book["anchor"] == row["anchor"] and year not in group, "YEAR_UNIQUE")
+            group[year] = {k: int(row[k]) for k in ("trades", "net", "dd", "ex3", "nights", "exposed_sessions")}
+    require(len(out) == 46, "YEAR_PANEL")
+    return out
 
 
 def filename(p):

@@ -12,6 +12,7 @@ ROOT = HERE.parents[3]
 STAGES = {
     "numeric": ("collect", "select", "eval", "placement", "overlap", "audit", "compare", "regime", "fees"),
     "reopening": ("breaks", "closing", "calendar_stress"),
+    "years": ("years",),
     "windows": ("windows", "increment"),
     "reports": ("output",),
 }
