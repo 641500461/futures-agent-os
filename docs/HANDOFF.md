@@ -1,3 +1,14 @@
+## ARCH-008 沪铜 C05 的退出风险、棉花与聚丙烯的补充机会（2026-12-29）
+
+`IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。当前基准为 `8ab9b14`，此前的五品种单仓、生猪 HS 和原周度验证继续保留。本轮 `883d732` 固定 24 条假设，`ed720dd` 在评估 2025 年起的新增路径前固定前四年空名单。历史样本为 2021-01-04 至 2026-12-21，共 1,446 个交易日。只读闭市的 5 分钟线及日线，派生 15 分钟、首小时和完整周线。初始权益 100 万元，单品种一手，沿用原预算、费用、滑点及准入条件。运行 `PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/continuation/verify_continuation.py --stage all` 可离线重算。
+
+- 加压后 11 条全期盈利，完整通过 0 条。原组合仍为 172 笔、238 手，净利 188,936.88 元，最大日末回撤 17,194.28 元。生猪 17 笔净利 124,557.20 元，逐笔相同。原组合沪铜仍为 CA。没有补充规则符合新增五品种共仓试验的前置条件。
+- 追加的 C05 周五 14:45 退出属于事后检验。41 笔加压净利 97,539.44 元，比原 C05 少 696.22 元。最大日末回撤从 28,396.80 元降至 11,120.08 元。六个单独年度中回撤五次缩小、一次持平，只有两个年度增收。跳过 2025 年时少赚 30,278.16 元。2024 年仍亏 3,520.02 元，校正后收益下界为负。仅节前退出只改变一次。保留原 C05 与周五退出作研究比较，勿按已见行情改动筛选条件。
+- 棉花后置日内信号保住了原 FL 的全部成交，8 条加压净额均不为正。历史账本按平昨和平今费率较大值收费，实际平今 4.30 元，压力下 8.60 元，额外免收对照不影响准入。聚丙烯 PP4 单独在 2022 至 2025 年连亏，与 AV 同仓时每年回撤扩大，跳过 2026 年比 AV 少赚 4,236 元。
+- `87e8df5` 增加 46 个账户的逐年及跳过一年诊断，电脑端总览可切换。未加入新周度跟踪，聚丙烯 0.10% 与 0.15%、玉米、燃料油仍按原任务验证至 2026-12-25。未改变运行时、交易权限或项目任务状态。独立复核和现场验收仍待完成。
+
+[电脑端总览](../evidence/arch-008/2026-12-29/continuation/compare.html) · [沪铜](../evidence/arch-008/2026-12-29/continuation/products/SHFE.cu-report.html) · [棉花](../evidence/arch-008/2026-12-29/continuation/products/CZCE.CF-report.html) · [聚丙烯](../evidence/arch-008/2026-12-29/continuation/products/DCE.pp-report.html) · [结果与逐年比较](../evidence/arch-008/2026-12-29/continuation/README.md) · [数据与复现方法](../evidence/arch-008/2026-12-29/continuation/METHOD.md) · [年度重算](../evidence/arch-008/2026-12-29/continuation/year-checks.csv) · [复核记录](../evidence/arch-008/2026-12-29/continuation/verification.json)
+
 ## ARCH-008 三个品种的独立策略与单仓机会成本（2026-12-29）
 
 `IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。以 `dfc3dea` 为基准，`6f59486` 固定规则，`1d52880` 在后八个季度的新决策采集前固定名单。2021-01-04 至 2026-12-21，24 个季度，1,446 个交易日。使用 5 分钟和日线，派生 15 分钟、首小时及完整周线。就地复算不需要再次联网，运行 `PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/standalone/verify_standalone.py --stage all`。

@@ -1,3 +1,11 @@
+## ARCH-008 沪铜持仓退出和棉花、聚丙烯补充策略复核（2026-12-29）
+
+`IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。同一研究任务，保留生猪、原组合、交易预算及周度验证。2021-01-04 至 2026-12-21 多周期历史 K 线。每个品种预先固定八条规则，三个重启年份、20 种情形，连同对照共 1,740 份账本。全期双倍手续费、每边两跳后有 11 条盈利，前四年入围 0 条，完整通过 0 条。没有试加五品种组合。
+
+沪铜周五退出是观察到亏损后追加的归因。加压净利 97,539.44 元，较 C05 少 696.22 元，日末最大回撤金额降低 60.84%。逐一跳过一年仍降低回撤，跳过 2025 年少赚 30,278.16 元。棉花免收平今费对照不改变筛选结论。聚丙烯 PP4 与 AV 共用仓位每年都扩大回撤。增加 1,196 份全期、单年和跳过一年的账本，单独展示，不回填此前名单。没有变更风险、成交、评审或周度任务。
+
+[电脑端总览](../evidence/arch-008/2026-12-29/continuation/compare.html) · [沪铜](../evidence/arch-008/2026-12-29/continuation/products/SHFE.cu-report.html) · [棉花](../evidence/arch-008/2026-12-29/continuation/products/CZCE.CF-report.html) · [聚丙烯](../evidence/arch-008/2026-12-29/continuation/products/DCE.pp-report.html) · [结果与逐年比较](../evidence/arch-008/2026-12-29/continuation/README.md) · [数据与复现方法](../evidence/arch-008/2026-12-29/continuation/METHOD.md) · [年度重算](../evidence/arch-008/2026-12-29/continuation/year-checks.csv) · [复核记录](../evidence/arch-008/2026-12-29/continuation/verification.json)
+
 ## ARCH-008 棉花、沪铜与聚丙烯的独立盈利检验（2026-12-29）
 
 `IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。同一研究任务，保持生猪、原风险预算与每周任务，取消年均笔数目标。在 2021-01-04 至 2026-12-21 的多周期 K 线上分别检验 30 条新规则、6 个逐年复选对照、3 个原策略账户和原五品种单仓组合。固定每个单品种账户一手，三个重启年份、20 种情形共 2,400 份账本。

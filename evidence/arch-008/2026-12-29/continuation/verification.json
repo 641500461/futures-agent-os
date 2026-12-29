@@ -1,0 +1,314 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "review_status": "INDEPENDENT_REVIEW_PENDING",
+  "time_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "escalation": "NONE",
+    "trigger": null,
+    "subagents": 0,
+    "reviewer": {
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN",
+      "status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "on_site_acceptance": "PENDING",
+    "decisions": "User-directed pure-script research. Deterministic code decides signal timing, order priority, daily risk, gap execution, rolls, two fee conventions, cash, HS identity and historical screens. No orders, model votes or changes to product routing. Repricing, independent ledger algorithms and local UI checks do not constitute independent review."
+  },
+  "commits": {
+    "parent": "8ab9b14",
+    "registered_rules": "883d732",
+    "signal_and_exit_paths": "d744991",
+    "evaluation": "2f071b5",
+    "paired_design": "a06eddd",
+    "paired_implementation": "3f9a4c1",
+    "empty_shortlist": "ed720dd",
+    "retrospective_break_plan": "0504b6b",
+    "copper_breaks": "fc39ef3",
+    "calendar_rebooking": "eb1f8ea",
+    "observations": "ab0382e",
+    "primary_outputs": "068400e",
+    "retrospective_diagnostics": "b2cc80e",
+    "interpretation": "5399d32",
+    "year_replays_and_panels": "87e8df5"
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "products": [
+      "CZCE.CF",
+      "SHFE.cu",
+      "DCE.pp"
+    ],
+    "controls": [
+      "FL",
+      "C05",
+      "AV"
+    ],
+    "supplemental_control": "CA",
+    "weekly_change": false,
+    "routing_change": false,
+    "promotion_eligible": false,
+    "real_orders": false,
+    "source_permissions": "../../2026-12-23/specialized/use.json",
+    "contracts_and_time": "METHOD.md",
+    "research_rules": "strategy.json",
+    "data_horizon": [
+      "2021-01-04",
+      "2026-12-21"
+    ],
+    "partial_last_year": true,
+    "independent_future_sample": false,
+    "frequency_target": null,
+    "initial_cny": 1000000,
+    "single_account_lots": 1,
+    "budget_pct": {
+      "CZCE.CF": 0.5,
+      "SHFE.cu": 0.5,
+      "DCE.pp": 0.15,
+      "joint": 0.5
+    },
+    "original_sizing": "Original five-product one-seat baseline uses CA and the existing PP sizing up to five lots. Its HS sleeve was reconciled unchanged.",
+    "margin_scenarios_pct": [
+      20,
+      30,
+      40
+    ],
+    "fees": "Base one tick per direction. Stress doubles fees and uses two ticks per direction. CF closing-today fees use the greater of 4.30 and 0 per lot in the base ledger. A separate replay removes the CF same-day closing fee, retaining conservative risk reservation."
+  },
+  "collection": {
+    "source": "TqSdk 3.10.2, read-only closed data under the existing local usage scope",
+    "archive": "collection.json",
+    "period_seconds": [
+      300,
+      86400
+    ],
+    "derived": [
+      "15m",
+      "first session hour",
+      "completed week"
+    ],
+    "ticks": false,
+    "raw_persistence": false,
+    "quarters": 24,
+    "trading_dates": 1446,
+    "warmup": 62,
+    "concurrent_readers": 1,
+    "total_quarter_attempts": 24,
+    "peak_reader_MiB": 847,
+    "main_5m": 330186,
+    "empty_main_5m": 0,
+    "later_pp_5m": 98814,
+    "empty_later_pp_5m": 408,
+    "rolls": {
+      "CZCE.CF": 18,
+      "SHFE.cu": 71,
+      "DCE.pp": 17
+    },
+    "controls": {
+      "FL": 121,
+      "CA": 90,
+      "SA": 61,
+      "AV_in_SA": 46,
+      "prior_C05": 55
+    },
+    "ordering": "The 16-quarter decision file in ed720dd is empty of nominations, before evaluating the current proposal paths from 2025 onward. The same market dates were used in earlier studies. Holiday and Friday exits and skipped-year tests were added retrospectively.",
+    "supplementary_cu": {
+      "quarters_with_proposals": 19,
+      "prior_paths_reconciled": 55,
+      "peak_reader_MiB": 587,
+      "additional_entry_signals": 0
+    }
+  },
+  "result": {
+    "proposed": 24,
+    "positive_stress": {
+      "CF": 0,
+      "CU": 8,
+      "PP": 3
+    },
+    "nominated": [],
+    "qualified": [],
+    "admitted_product_pairs": [],
+    "five_product_supplement_trials": 0,
+    "original_stress": {
+      "trades": 172,
+      "lots": 238,
+      "net_cny": 188936.88,
+      "dd_cny": 17194.28,
+      "HS_trades": 17,
+      "HS_net_cny": 124557.2,
+      "HS_identical": true
+    },
+    "calendar_exit_diagnostics": {
+      "decision": "DESCRIPTIVE_ONLY",
+      "screen_changed": false,
+      "friday": {
+        "trades": 41,
+        "net_cny": 97539.44,
+        "dd_cny": 11120.08,
+        "change_vs_C05_cny": -696.22,
+        "net_2024_cny": -3520.02,
+        "delta_omitting_2025_cny": -30278.16,
+        "annual_lower_dd": 5,
+        "annual_equal_dd": 1,
+        "annual_increased_net": 2,
+        "signal_count": 55,
+        "skipped_budget": 9,
+        "skipped_held": 5,
+        "original_entries_retained": 38,
+        "net_from_released_seats_cny": -2997.04,
+        "net_from_earlier_exits_cny": 2300.82,
+        "exchange_day_transitions": 51
+      }
+    },
+    "limits": "Previously reviewed prices, overlapping windows, 2026 partial, fixed costs and margin, calendar proxies and concentrated gains. No evidence of stable profitability. Independent review and field acceptance outstanding.",
+    "stress_accounts": "summary.csv",
+    "separate_appendix": "diagnostic-summary.csv",
+    "dated_replay": "year-checks.csv",
+    "historical_admission": false
+  },
+  "tests": {
+    "offline": {
+      "cwd": "project root",
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/continuation/verify_continuation.py --stage all",
+      "stages": [
+        "numeric",
+        "reopening",
+        "years",
+        "windows",
+        "reports"
+      ],
+      "archive_paths": [
+        "src",
+        "evidence/arch-008",
+        "pyproject.toml",
+        ".secrets.baseline"
+      ],
+      "revision": "87e8df5",
+      "execution": "Replayed using the installed project environment in a git archive without .runtime inputs or market downloads. No authenticated reads or orders in this offline check. A first reduced export of 5399d32 missed the checked-in scanner baseline required by one test. Restoring that file made the test and report checks pass. The full command was then repeated on the final study tree with all required files.",
+      "local_tests": 83,
+      "original_accounts": 29,
+      "starts": [
+        2021,
+        2023,
+        2025
+      ],
+      "scenarios": 20,
+      "primary_ledgers": 1740,
+      "control_reconciliations": 300,
+      "replica_ledgers": 261,
+      "replica_fills": 7037,
+      "standalone_audits": 168,
+      "individual_missed_orders": 4122,
+      "product_comparisons": 360,
+      "product_effects": 2294,
+      "compared_rolling_restarts": 57360,
+      "all_primary_rolling_windows": 34655,
+      "copper_same_entry_comparisons": 608,
+      "copper_review_decisions": 248,
+      "copper_sessions": {
+        "exchange": 116,
+        "morning": 90,
+        "recess": 207,
+        "total": 413,
+        "over_24h": 18
+      },
+      "fee_periods": 140,
+      "alternative_CF_same_day_fee": 90,
+      "calendar_ledgers": 80,
+      "additional_calendar_scenarios": 180,
+      "additional_calendar_windows": 3585,
+      "calendar_year_checks": 1196,
+      "draws": 200000,
+      "block_widths": [
+        10,
+        20,
+        40
+      ],
+      "comparison_counts": [
+        3000,
+        4000,
+        5000
+      ],
+      "counting": "Many diagnostics use the same dates and fills. Restarts, fee cases and omissions are not new independent observations.",
+      "derived_sources": "Reproduces accounting, screens, eligibility and diagnostics from local derived files. Rebuilding the raw inputs requires the original data access, not used in this verification."
+    },
+    "HTML": {
+      "command": "node evidence/arch-008/2026-12-29/continuation/check-continuation.mjs",
+      "pages": 4,
+      "accounts": 32,
+      "views": 192,
+      "tickets": 2576,
+      "executions": 5314,
+      "marks": 15648,
+      "unfilled": 2232,
+      "scenarios": 1920,
+      "rolls": 106,
+      "year_checks": 1196
+    },
+    "browser": {
+      "command": "node evidence/arch-008/2026-12-29/continuation/check-browser.cjs",
+      "environment": "Desktop Chrome in offline mode via Playwright with PW and CHROME environment paths, 1440x920 and 1120x800. No external resources.",
+      "pages": 4,
+      "views": 192,
+      "rows": 5314,
+      "drilldowns": 192,
+      "charts": 192,
+      "links": 8,
+      "filters": 37,
+      "empty": 0,
+      "year_views": 172
+    },
+    "fixtures": "For integration and project commands use unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"./.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"./.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\"",
+    "integration": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider evidence/arch-008/2026-12-29/continuation evidence/arch-008/2026-12-29/standalone evidence/arch-008/2026-12-29/complement evidence/arch-008/2026-12-29/quality evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      "passed": 1069
+    },
+    "project": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider tests/contract tests/unit tests/property",
+      "passed": 3004
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "through": "2026-12-25",
+      "result": "VERIFIED 2026-12-25 2",
+      "last_exit": 0,
+      "tracked": "PP / corn / fuel oil plus the original PP 0.15% comparison, unchanged.",
+      "runs": 5,
+      "paused": false,
+      "signals": 0,
+      "triggered_orders": 0,
+      "unchanged_scope": [
+        "DCE.pp 0.10%",
+        "DCE.pp 0.15% comparison",
+        "DCE.c",
+        "SHFE.fu vs DCE.pp"
+      ]
+    },
+    "lint": {
+      "command": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/continuation && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/continuation",
+      "python_files": 30
+    },
+    "credential_hygiene": {
+      "snapshot": "ab0382e",
+      "command": "python -B scripts/verify_secret_scan.py in an isolated git archive with installed project tools, then detect-secrets scan --force-use-all-plugins --all-files on subsequent changed paths",
+      "reviewed_sha256_digests": 38,
+      "receipt_checksums": 24,
+      "input_checksums": 14,
+      "exclusions_added": 0
+    },
+    "manual_checks": [
+      "Matched the nine research summary rows and their annual tables to the standalone ledger outputs. Compared each of the six omitted-year DD and net changes to year-checks.csv.",
+      "Verified all 38 C05 stress entries reappear in the additional Friday study and identified the three new entries. The two effects reconcile to the full net change.",
+      "Checked that each local report and table linked in the current study exists. Confirmed contract inputs and historical sources are described separately from simulated execution costs in METHOD.md."
+    ]
+  },
+  "recorded_local": "2026-12-29T23:23:59+08:00"
+}
