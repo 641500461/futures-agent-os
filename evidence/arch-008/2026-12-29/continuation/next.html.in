@@ -45,6 +45,12 @@ hr{height:1px;border:none;background:var(--line);margin:14px 0}
 dialog{width:min(1140px,91vw);max-height:88vh;border:none;box-shadow:0 18px 70px #10243630;border-radius:14px;color:var(--ink);padding:24px 26px}
 dialog::backdrop{background:#0a263b66}dialog .h{position:sticky;top:-24px;background:white;padding:4px 0 10px;z-index:3}dialog .totals{margin-bottom:14px}dialog h3{margin-top:13px}
 footer{border-top:1px solid var(--line);padding:16px 0;color:var(--soft);font-size:12px;margin-top:17px}
+.decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 4px;gap:16px}
+.decisions article{padding:13px 16px 14px;border-top:3px solid #2f7e78;background:#e8f2f1;border-radius:2px 2px 9px 9px}
+.decisions article:nth-child(2){background:#faf2e5;border-color:#b98542}.decisions article:nth-child(2) a{color:#754e24}
+.decisions article:nth-child(3){background:#e9eff6;border-color:#436a8c}.decisions article:nth-child(3) a{color:#244e73}
+.decisions h3{font-size:15px;line-height:1.5}
+.decisions p{margin-top:4px;color:#354a59;font-size:13px;line-height:1.7}
 @media(max-width:1230px){.wrap{padding:0 24px}th,td{padding:7px 7px}.block{padding:16px}.grid{gap:10px}.grid .block{padding:14px}.totals>div+div{padding-left:10px}.totals b{font-size:18px}header .wrap{gap:24px}nav a{padding:5px 10px}.cols{grid-template-columns:1fr}}
 @media print{header{background:none;color:black}nav,button{display:none}body{min-width:0;background:white}.table{overflow:visible;max-height:none}tr{break-inside:avoid}}
 </style></head>

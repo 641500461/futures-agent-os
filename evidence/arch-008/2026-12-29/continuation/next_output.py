@@ -14,6 +14,7 @@ from next_rules import (
     NAMES,
     CORE,
     CU,
+    CF,
     SPECS,
     EXITS,
     BY_PRODUCT,
@@ -29,11 +30,14 @@ from next_rules import (
 from next_collect import INDEX
 from next_audit import OUT as AUDIT
 from next_overlap import LEDGER
-from next_book import build, measured
+from next_book import build, measured, operate
 from next_eval import SUMMARY, CASH, POOL, PRODUCT, schedule, run
 from next_compare import OUT as COMPARISON
 from next_regime import OUT as COPPER
 from next_increment import OUT as PAIRS
+from next_fees import OUT as FEES
+from next_closing import OUT as CLOSING
+from next_calendar_stress import PANEL as ADDITIONAL
 from next_select import SEAL
 from next_windows import SUMMARY_WINDOWS
 from next_placement import OUT as PLACEMENT
@@ -115,6 +119,12 @@ def venue_data():
         v, a = old[p], coverage[p]
         require(v["bars"] == a["main_5m"] and v["ready"] == a["ready"] and v["days"] == len(DAYS), "BARS")
         v["later_empty"] = a.get("later_empty_5m", 0)
+        if p == CF:
+            v["terms"] = {
+                **v["terms"],
+                "configured": list(v["terms"]["fees"]),
+                "fees": ["4.30 元/手", "4.30 元/手", "4.30 元/手"],
+            }
     return {p: old[p] for p in GROUP}
 
 
@@ -163,7 +173,11 @@ def ticket_index(w, b, c, tags, tables, intern):
 
 def period(agendas, k, y, c, m, tables, intern):
     journal = []
-    b = run(agendas, k, c, y, journal=journal, check=True)
+    b = (
+        operate(agendas[k, False], c, y, journal=journal, check=True)
+        if k in CALENDAR_CODES
+        else run(agendas, k, c, y, journal=journal, check=True)
+    )
     check = measured(b)
     require(all(m[f] == amount for f, amount in check.items()) and b.cash - START == m["net"], "LEDGER")
     tags = dict(account=k, restart=y, cost=c)
@@ -260,7 +274,7 @@ def source_data():
         labels=dict(
             why=WHY,
             scenarios=LABEL,
-            reasons={**REASONS, "shield": "14:30 保护退出"},
+            reasons={**REASONS, "shield": "14:30 保护退出", "calendar": "休市前退出"},
             failed=FAILURES,
             early=EARLY,
             late=LATE,
@@ -268,6 +282,8 @@ def source_data():
         comparison=read(COMPARISON),
         copper=read(COPPER),
         paired=read(PAIRS),
+        cost_study=read(FEES),
+        closing=read(CLOSING)["accounts"],
     )
 
 
@@ -285,19 +301,69 @@ def attribution(audit):
     }
 
 
+CALENDAR_CODES = {"audit-H": "非周末休市前退出", "audit-F": "周五退出", "audit-B": "周五和休市前退出"}
+
+
+def supplementary(t, data, agendas):
+    """Surface post-study diagnostics separately, never merge them into the screening set."""
+    from next_closing import calendars, archive
+    from next_calendar_stress import OUT as TESTED
+    from next_eval import levels
+    from solo_audit import context, concentration, ticket
+
+    cases = read(TESTED)["accounts"]
+    variants, _ = calendars(t, archive())
+    diagnostic = {}
+    for code, title in CALENDAR_CODES.items():
+        key = code[-1]
+        r = cases[key]
+        w = agendas[code, False] = variants[key]
+        data["metrics"][code] = r
+        data["rolling"][code] = r["rolling"]
+        details = data["audit"][code] = {}
+        for year, label in PERIOD.items():
+            group = details[str(year)] = {}
+            for c in BOTH:
+                b = operate(w, c, year)
+                rows = [ticket(o) for o in b.orders]
+                m = context(rows)
+                m["double_adverse"] = m["net"] + m["unfavorable"]
+                group[c] = dict(metrics=m, omission=r[label][c]["omission"], concentration=concentration(b, rows))
+        diagnostic[code] = dict(
+            title=title,
+            kind="calendar",
+            product=CU,
+            style="事后诊断",
+            desc="只在 C05 的原信号上改变退出时点。"
+            + title
+            + "，按 14:45 尝试离场。看到 2024 年损失后追加，仅用于检验对休市风险的敏感度，不能参与原规则排名。",
+            screened=False,
+            qualified=False,
+            gate=r["gate"],
+            early_failures=r["early"],
+            late_failures=r["later"],
+            bounds=r["bounds"],
+            recent_bounds=r["recent_bounds"],
+            baseline={str(y): {c: levels(r[label][c]) for c in BOTH} for y, label in PERIOD.items()},
+        )
+    data["diagnostic"] = diagnostic
+
+
 def panel(p, data, agendas, tables, pace):
     individual = p != PORTFOLIO
-    names = (*BY_PRODUCT[p], *(["C05"] if p == CU else []), CORE[p]) if individual else (POOL,)
+    names = (*BY_PRODUCT[p], *(["C05", *CALENDAR_CODES] if p == CU else []), CORE[p]) if individual else (POOL,)
     ref = data["summary"]
     records = {}
     intern = {}
+    auxiliary = defaultdict(list)
     for k in names:
+        book_tables = auxiliary if k in CALENDAR_CODES else tables
         periods = {}
         trials = {}
-        original = ref["accounts"][k]
+        original = data["diagnostic"][k] if k in CALENDAR_CODES else ref["accounts"][k]
         for y, key in PERIOD.items():
             entries = data["metrics"][k][key]
-            periods[str(y)] = {c: period(agendas, k, y, c, entries[c], tables, intern) for c in BOTH}
+            periods[str(y)] = {c: period(agendas, k, y, c, entries[c], book_tables, intern) for c in BOTH}
             trials[str(y)] = {}
             for c in CASES:
                 row = entries[c]
@@ -306,7 +372,7 @@ def panel(p, data, agendas, tables, pace):
                     for f in ("trades", "net", "gross", "fee", "slip", "penalty", "dd", "breach", "ex1", "safe")
                 }
                 trials[str(y)][c] = z
-                tables["scenarios"].append(dict(account=k, restart=y, case=c, **z))
+                book_tables["scenarios"].append(dict(account=k, restart=y, case=c, **z))
         records[k] = dict(
             original,
             periods=periods,
@@ -314,7 +380,7 @@ def panel(p, data, agendas, tables, pace):
             scenarios=trials,
             rolling=data["rolling"][k],
             nomination=data["nomination"].get(k),
-            attribution=attribution(data["audit"][k]) if k in PRODUCT else None,
+            attribution=attribution(data["audit"][k]) if k in data["audit"] else None,
         )
         if k in SPECS:
             e = records[k]["nomination"]
@@ -346,8 +412,12 @@ def panel(p, data, agendas, tables, pace):
             )
         if pace:
             pace.pace()
+    for table, rows in auxiliary.items():
+        tables["diagnostic-" + table].extend(rows)
     return dict(
         page=p,
+        diagnostic=data["diagnostic"] if p == CU else {},
+        calendar_summary=read(ADDITIONAL) if p in (CU, PORTFOLIO) else None,
         days=DAYS,
         labels=data["labels"],
         picks=data["picks"],
@@ -362,6 +432,21 @@ def panel(p, data, agendas, tables, pace):
             if not individual or k in names
         },
         copper=data["copper"] if p in (CU, PORTFOLIO) else None,
+        costs={
+            k: data["cost_study"][k]
+            for k in data["cost_study"]
+            if k in names or (p == PORTFOLIO and k in ("CF2", "FL"))
+        },
+        closures={
+            y: {
+                c: {k: {f: a for f, a in info.items() if f not in ("impact", "flow")} for k, info in rows.items()}
+                for c, rows in by.items()
+                if c in BOTH
+            }
+            for y, by in data["closing"].items()
+        }
+        if p in (CU, PORTFOLIO)
+        else None,
         records=records,
         tickets=[json.loads(v) for v in intern],
         currency="fen",
@@ -397,6 +482,7 @@ def save(check=False, out=HERE):
     t = build()
     a = schedule(t)
     data = source_data()
+    supplementary(t, data, a)
     tables = defaultdict(list)
     pace = src.Pacer()
     for venue in (*GROUP, PORTFOLIO):

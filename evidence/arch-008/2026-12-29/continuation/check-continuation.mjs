@@ -24,13 +24,22 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
  assert.equal(days.length,1446);
  assert.equal(days[0],'2021-01-04');
  assert.equal(days.at(-1),'2026-12-21');
- assert.equal(Object.keys(records).length,p==='pool'?1:p==='SHFE.cu'?10:9);
+ assert.equal(Object.keys(records).length,p==='pool'?1:p==='SHFE.cu'?13:9);
  if(p!=='pool')counts.rolls+=data.venues[p].rolls.length;
  counts.tickets+=tickets.length;
  const used=new Set();
  for(const [key,a] of Object.entries(records)){
    counts.accounts++;
-   const raw=ref.accounts[key];
+   const raw=ref.accounts[key]||data.diagnostic[key];
+   if(a.kind==='calendar'){
+      assert.equal(a.product,'SHFE.cu');assert.ok(!a.qualified&&!a.screened);
+      assert.ok(!ref.accounts[key]&&['audit-H','audit-F','audit-B'].includes(key));
+      for(const y in a.baseline)for(const c in a.baseline[y]){
+        const info=data.closures[y][c][key.at(-1)],m=a.baseline[y][c];
+        for(const name of ['net','trades','dd','ex3'])assert.equal(m[name],info[name]);
+        assert.equal(a.rolling[y][c].positive,data.calendar_summary[key.at(-1)].starts[y][c].positive);
+      }
+   }
    for(const f in raw)assert.deepEqual(a[f],raw[f]);
    for(const [y,entry] of Object.entries(a.periods)){
      assert.equal(Object.keys(a.scenarios[y]).length,20);
@@ -68,7 +77,14 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
          if(/^CU\d/.test(key))assert.equal(t.cut,600);
          for(const [time,profit,room,jump,yes] of t.review){
            assert.equal(time%1440,870);
-           assert.ok(t.start<time&&time<=t.end&&room>=0&&jump>=0);
+           assert.ok(t.start<time&&time<=t.end&&Number.isSafeInteger(profit));
+           if(t.k==='CA'){
+             assert.ok(room==='shield'||room==='');
+             assert.equal(jump,undefined);
+             if(room)assert.ok(t.end<=time+15);
+             continue;
+           }
+           assert.ok(['CU4','CU5','CU7'].includes(t.k)&&room>=0&&jump>=0);
            if(yes)assert.ok(t.end<=time+15);
          }
          for(const [j,mark] of t.marks.entries()){
@@ -139,9 +155,9 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
  assert.equal(used.size,tickets.length);
 }
 assert.equal(counts.pages,4);
-assert.equal(counts.accounts,29);
-assert.equal(counts.views,174);
+assert.equal(counts.accounts,32);
+assert.equal(counts.views,192);
 assert.equal(counts.rolls,106);
-assert.equal(counts.scenarios,1740);
+assert.equal(counts.scenarios,1920);
 assert.equal(dates.size,6);
 console.log(JSON.stringify(counts));

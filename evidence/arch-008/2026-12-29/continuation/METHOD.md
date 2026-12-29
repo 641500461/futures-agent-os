@@ -33,9 +33,11 @@
 
 | 合约参数核对 | 乘数 | 最小变动 | 每跳每手 | 项目开仓 / 平昨 / 平今费用假设 |
 |---|---:|---:|---:|---|
-| [郑商所棉花细则](https://www.czce.com.cn/cn/uploadfile/2024/02/07/20240207153916162.pdf) | 5 吨 | 5 元/吨 | 25 元 | 4.30 / 4.30 / 0 元 |
+| [郑商所棉花细则](https://www.czce.com.cn/cn/uploadfile/2024/02/07/20240207153916162.pdf) | 5 吨 | 5 元/吨 | 25 元 | 4.30 / 4.30 / 4.30 元 |
 | [上期所铜合约](https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/cu_f/appendix/)及[最小变动价位](https://www.shfe.com.cn/regulation/exchangerules/historicalversion/202508/t20250807_828528.html) | 5 吨 | 10 元/吨 | 50 元 | 成交额的 0.005% / 0.005% / 0.01% |
 | [大商所聚丙烯细则](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&secFutrsLawId=2fccbaeb421d4f3997481366e751dfe7) | 5 吨 | 1 元/吨 | 5 元 | 1 / 1 / 1 元 |
+
+**棉花平今的两种口径**　上轮的参数表列示了配置中的平今费 0 元。核对[成交计费程序](../../2026-12-23/swing/fine_ledger.py)发现，历史账本当日平仓取平昨费与平今费的较大值，棉花实际每边 4.30 元，压力情形每边 8.60 元。本轮表格按实际记账展示。另做[平今免收的重跑](cotton-costs.csv)，仅改变当日出场费用，同一保守入场风险预留，独立核算后续现金和成交，原资格不变。
 
 上表交易所资料用于核对乘数和报价单位。费用是项目固定回测参数，不能代替逐日交易所费率、期货公司实收账单或真实可成交量。常规每边滑点 1 跳，压力每边 2 跳并按加压价格重算双倍费率。以整数分记账，按份额先提取开仓费用，逐日盯市，退出时收平仓费用。给定成交手数后用独立的枚举账本复核。
 
@@ -54,6 +56,12 @@
 - **跳空与成本**　把每次持仓合约前收至下一交易日首个可成交开盘的有向金额记为跳空贡献，可能发生在夜盘。单独去掉有利贡献或再扣一次全部不利贡献，均保留原开平仓与费用，不推断放大跳空会导致的后续信号、触发价及新持仓。单笔因跳空实际亏损可能超过初始风险，另按当次品种上限核查。
 - **限制**　前 16 个季度锁定的是本轮规则筛选次序。完整历史已在前几轮研究中出现，2026 年为部分年度。2026-12-21 之后的行情留给原有周度任务，未把本轮新规则加入该任务。任何统计结果均不构成未来盈利保证。
 
+## 看到 2024 年损失后追加的休市归因
+
+`0504b6b` 固定[追加诊断](break-plan.json)，由 `fc39ef3` 核对数据。仅对原有 55 个 C05 信号出现的 19 个季度再读沪铜已闭市的 5 分钟及日线，不产生新的入场信号。每条 C05 历史路径必须和上轮完整相同，随后分别在周五、休市跨过工作日之前、二者任一满足时，按 14:45 退出重算。已存在的提前止损、换月退出和年末截止优先。用历史交易日历模拟可预知的休市日，不代表已逐日还原当时的公告版本。结果单独报告，不加入 24 条初筛或周度观察名单。
+
+[上期所交易时间](https://www.shfe.com.cn/services/calenderandholidays/tradinghours/)区分夜盘和日盘。一个交易日可能从上一工作日 21:00 开始。上文“跨交易日”只计前一交易日收盘至本交易日首个开盘。追加核对时用相邻五分钟 K 线时间检查持仓期间的所有停盘，夜盘结束到日盘第一根和日内短休分别记账。每次只按同一合约、同一方向的前收至重新开盘价差计算，若跳空触发止损则先确认开盘价。休市时长取上根结束至下根开始，超过 24 小时的归为长间隔。跨交易日小计必须等于原 C05 归因。各开盘变化均为毛额，不再计一次手续费。
+
 ## 只读复现
 
 从项目根目录运行。使用项目现有 Python 环境和 Node，下面的复核只读派生证据，不向行情服务发请求，也不新增定时任务。
@@ -63,6 +71,6 @@ D=evidence/arch-008/2026-12-29/continuation
 PYTHONPATH=src .venv/bin/python -B "$D/verify_continuation.py" --stage all
 ```
 
-可将 `all` 换成 `numeric`、`windows` 或 `reports`。已安装 Playwright 和 Chrome 时另可运行 `node "$D/check-browser.cjs"`，可用 `PW` 指向 Playwright 的 package.json，用 `CHROME` 指向浏览器可执行文件。浏览器验证在离线模式下完成。
+可将 `all` 换成 `numeric`、`reopening`、`windows` 或 `reports`。已安装 Playwright 和 Chrome 时另可运行 `node "$D/check-browser.cjs"`，可用 `PW` 指向 Playwright 的 package.json，用 `CHROME` 指向浏览器可执行文件。浏览器验证在离线模式下完成。
 
 [来源索引](collection.json) · [完整复核](overview-result.json) · [同品种比较](product-comparison.csv) · [配对窗口](paired-restarts.csv) · [按日重启](windows.json.gz) · [收益来源](attribution.csv) · [组合资格](placement.json) · [原交易变化](displacement.json)

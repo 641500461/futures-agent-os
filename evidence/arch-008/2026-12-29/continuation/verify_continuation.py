@@ -10,7 +10,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STAGES = {
-    "numeric": ("collect", "select", "eval", "placement", "overlap", "audit", "compare", "regime"),
+    "numeric": ("collect", "select", "eval", "placement", "overlap", "audit", "compare", "regime", "fees"),
+    "reopening": ("breaks", "closing", "calendar_stress"),
     "windows": ("windows", "increment"),
     "reports": ("output",),
 }
@@ -39,7 +40,12 @@ def verify(stage):
             continue
         for name in steps:
             print("Verifying", name, flush=True)
-            run(sys.executable, "-B", HERE / ("next_" + name + ".py"), "--check" if name == "collect" else "--verify")
+            run(
+                sys.executable,
+                "-B",
+                HERE / ("next_" + name + ".py"),
+                "--check" if name in ("collect", "breaks") else "--verify",
+            )
         if key == "reports":
             run("node", HERE / "check-continuation.mjs")
             run(

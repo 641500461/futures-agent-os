@@ -45,8 +45,13 @@ async function verify(){
        const key=await last.getAttribute('data-choose');
        await last.click();assert.equal(await page.inputValue('#account'),key);
      }
+     if(name.includes('SHFE')){
+       await page.locator('#calendar [data-choose="audit-F"]').click();
+       assert.equal(await page.inputValue('#account'),'audit-F');
+       assert.match(await page.locator('#top h1').innerText(),/周五/);
+     }
      const codes=home?['original']:await page.locator('#account option').evaluateAll(z=>z.map(o=>o.value));
-     assert.equal(codes.length,home?1:name.includes('SHFE')?10:9);
+     assert.equal(codes.length,home?1:name.includes('SHFE')?13:9);
      for(const k of codes){
        if(!home)await page.selectOption('#account',k);
        for(const y of ['2021','2023','2025']){
@@ -106,9 +111,10 @@ async function verify(){
      assert.deepEqual(errors,[]);
      console.log('Verified',name,stats.views);
    }
-   assert.equal(stats.views,174);
+   assert.equal(stats.views,192);
    const csv=require('node:fs').readFileSync(path.join(__dirname,'orders.csv'),'utf8').trim().split('\n');
-   assert.equal(stats.rows,csv.length-1);
+   const extra=require('node:fs').readFileSync(path.join(__dirname,'diagnostic-orders.csv'),'utf8').trim().split('\n');
+   assert.equal(stats.rows,csv.length+extra.length-2);
    assert.equal(stats.drilldowns+stats.empty,stats.views);
    console.log(JSON.stringify(stats));
  }finally{await browser.close()}
