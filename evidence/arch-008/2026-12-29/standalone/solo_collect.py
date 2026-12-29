@@ -105,11 +105,11 @@ def assemble(n, x, tape, pace):
             require(p != PP or b is not None, "CURVE")
             slots = {}
             for slot, (cut, _) in SLOTS.items():
-                rows = [v for v in raw if base + 540 <= v[0] < base + cut]
-                obj = features(a, b, h, facts["week"], previous_am, night, rows)
+                prefix = [v for v in raw if base + 540 <= v[0] < base + cut]
+                obj = features(a, b, h, facts["week"], previous_am, night, prefix)
                 slots[slot] = obj
                 for k, side in vote(p, slot, obj).items():
-                    events[k] = proposal(x, tape, i, a, rows, k, side)
+                    events[k] = proposal(x, tape, i, a, prefix, k, side)
             out[p] = dict(slots=slots, events=events)
             stats.update(events.keys())
             stats["ready"] += 1
@@ -159,6 +159,7 @@ def validate(n, doc):
         counts = Counter()
         for i, (r, ref) in enumerate(zip(doc["series"], original["series"], strict=True), lo):
             require(r["day"] == ref["day"] == DAYS[i] and set(r["markets"]) == set(GROUP), "ALIGN")
+            require(set(r) == {"day", "markets"}, "DERIVED_DAY")
             e, prev = r["markets"][p], ref["markets"][p]
             if isinstance(prev, str):
                 require(e == prev, "REASONS")
@@ -169,6 +170,7 @@ def validate(n, doc):
             if control:
                 matched[p] += 1
                 counts["control"] += 1
+            require(set(e) == {"events", "slots"} and set(e["slots"]) == set(SLOTS), "DERIVED_TERMS")
             votes = {}
             for slot in SLOTS:
                 z = e["slots"][slot]
@@ -183,7 +185,8 @@ def validate(n, doc):
             for k, side in votes.items():
                 event = e["events"][k]
                 require(
-                    event["side"] == side
+                    set(event) == {"side", "month", "cut", "distance", "risk", "reserve", "friction", "paths"}
+                    and event["side"] == side
                     and event["cut"] == SLOTS[SPECS[k]["slot"]][0]
                     and event["risk"] == event["distance"] + event["friction"]
                     and event["reserve"] > event["risk"] > 0,
@@ -221,7 +224,9 @@ def worker(n):
     doc = assemble(n, x, tape, pace)
     allowed()
     pace.pace()
-    publish(part(STAGE, n), dict(index=n, **doc))
+    batch = dict(index=n, **doc)
+    validate(n, batch)
+    publish(part(STAGE, n), batch)
 
 
 def fetch(n):
