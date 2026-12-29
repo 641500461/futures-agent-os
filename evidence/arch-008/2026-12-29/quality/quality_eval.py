@@ -46,17 +46,17 @@ def evaluate_gate(v):
     return gate
 
 
-def cash_panel(x, year, refs, pace):
+def cash_panel(x, year, refs, pace, names=SPECS, comparisons=PAIRS, controls=CONTROLS):
     paths = {}
     scores = {}
     totals = Counter()
-    for name in SPECS:
+    for name in names:
         current = scores[name] = {}
         for case in CASES:
             b = operate(x, name, case, first=year)
             m = measure(b)
-            if name in CONTROLS:
-                key = CONTROLS[name]
+            if name in controls:
+                key = controls[name]
                 original = refs[key]["metrics" if year == 2021 else "recent"][case]
                 check = legacy(x, key, case, first=year)
                 require(
@@ -76,7 +76,7 @@ def cash_panel(x, year, refs, pace):
     paths_net = {key: b.net for key, b in paths.items()}
     changes = {}
     base = {}
-    for group, a, b in PAIRS:
+    for group, a, b in comparisons:
         key = a + ">" + b
         base[key] = {"question": group, "from": a, "to": b}
         for c in BOTH:
@@ -87,11 +87,11 @@ def cash_panel(x, year, refs, pace):
             diff["change"] = decomp
             base[key][c] = diff
             changes[key, c] = net
-    daily = {n: {c: dict(net=paths[n, c].net, journey=journey(paths[n, c], scores[n][c])) for c in BOTH} for n in SPECS}
-    require(len(changes) == 2 * len(PAIRS) and len(paths) == 2 * len(SPECS), "CALENDAR_COUNT")
-    print("Reconciled", year, dict(totals), "controls", len(CONTROLS), flush=True)
+    daily = {n: {c: dict(net=paths[n, c].net, journey=journey(paths[n, c], scores[n][c])) for c in BOTH} for n in names}
+    require(len(changes) == 2 * len(comparisons) and len(paths) == 2 * len(names), "CALENDAR_COUNT")
+    print("Reconciled", year, dict(totals), "controls", len(controls), flush=True)
     return (
-        dict(scores=scores, totals=dict(totals), controls=sorted(CONTROLS), daily=daily, paired=base),
+        dict(scores=scores, totals=dict(totals), controls=sorted(controls), daily=daily, paired=base),
         paths_net,
         changes,
     )

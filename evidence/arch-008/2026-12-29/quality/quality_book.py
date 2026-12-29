@@ -2,16 +2,36 @@
 
 from __future__ import annotations
 from collections import Counter
-from quality_rules import DAYS, FIRST, START, TIERS, CASES, SPECS, GROUPS, MODES, PP, CF, Y, scope, require
+from quality_rules import (
+    DAYS,
+    FIRST,
+    START,
+    TIERS,
+    CASES,
+    REGISTRY as SPECS,
+    POLICIES as GROUPS,
+    MODES,
+    PP,
+    CF,
+    Y,
+    scope,
+    require,
+)
 from size_book import Account, Record, costs, settle, validate, measure  # noqa:F401
 
 
 def second(rule, s, used):
     if not used or rule == "all":
         return True
-    if rule == "no":
+    if rule in ("no", "solo"):
         return False
     first = next(iter(used.values()))
+    if rule == "incoming":
+        return s.p == PP
+    if rule == "release":
+        return first.p == PP
+    if rule == "shared":
+        return PP in (first.p, s.p)
     opposite = s.side != first.side
     if rule == "prior":
         return first.i < s.i and opposite
@@ -60,7 +80,7 @@ def schedule(cash, peak, realized, group, mode, events, active, terms):
     plan = []
     for s in events:
         own = TIERS[s.p] * capital // 1_000_000
-        limited = bool(used) and slots == 2 and rule != "all"
+        limited = bool(used) and slots == 2 and rule not in ("all", "shared", "release", "incoming")
         sleeve = capital * 1500 // 1_000_000 if limited else capital // 200
         want = target(s, terms[s.key], mode, capital, peak - cash, realized, committed) if s.p in settings["add"] else 1
         qty = risk = reserve = 0
@@ -102,6 +122,9 @@ def operate(x, name, case, first=2021, *, journal=None, omit=None, exclude=None,
     require(case in CASES and (mix is None or case == "stress"), "EXECUTION_CASE")
     group, mode, p = SPECS[name]
     slots = GROUPS[group]["slots"]
+    if group == "solo":
+        require(exclude in (None, PP), "SOLO")
+        exclude = PP
     agenda = x.agenda(scope(name), case == "reverse", exclude)
     lo, hi = (FIRST[first], len(DAYS)) if span is None else span
     require(0 <= lo < hi <= len(DAYS) and (not audit or hi == len(DAYS)), "CALENDAR")

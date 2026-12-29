@@ -71,6 +71,16 @@ require(
 )
 
 
+ACCESS = read(HERE / "access.json")
+ADDITIONS = {n: (g, m, "pool") for n, g, m in ACCESS["plans"]}
+REGISTRY = {**SPECS, **ADDITIONS}
+POLICIES = {
+    **GROUPS,
+    **{g: dict(scope="old5.one", add=[PP], slots=1 if g == "solo" else 2, secondary=g) for g in ACCESS["groups"]},
+}
+require(len(REGISTRY) == len(SPECS) + 13 and len(POLICIES) == len(GROUPS) + 4, "EXTRA_POLICIES")
+
+
 @dataclass(frozen=True, slots=True)
 class Terms:
     """This object has no access to realized paths, stop times, price extrema or future votes."""
@@ -84,8 +94,8 @@ class Terms:
 
 
 def scope(name):
-    g, _, p = SPECS[name]
-    return GROUPS[g]["scope"] if p == "pool" else p + ".base.one"
+    g, _, p = REGISTRY[name]
+    return POLICIES[g]["scope"] if p == "pool" else p + ".base.one"
 
 
 def build(verify=False):

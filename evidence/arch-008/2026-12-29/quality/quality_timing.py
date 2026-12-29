@@ -112,10 +112,10 @@ def items(b, short):
     return result
 
 
-def compare(x, z, n, case, scope, lo, details):
+def compare(x, z, n, case, scope, lo, details, other=None):
     args = {"span": (lo, lo + SIZE), "audit": False} if lo is not None else {"first": int(scope)}
     first = operate(x, n, "stress", **args)
-    second = operate(z, n, "stress", **args)
+    second = operate(z, other or n, "stress", **args)
     left = items(first, lo is not None)
     right = items(second, lo is not None)
     agg = Counter()

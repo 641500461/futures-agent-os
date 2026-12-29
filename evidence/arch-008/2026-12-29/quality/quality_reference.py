@@ -17,7 +17,8 @@ from quality_rules import (
     START,
     TIERS,
     SPECS,
-    GROUPS,
+    REGISTRY,
+    POLICIES,
     PP,
     CF,
     Y,
@@ -46,6 +47,10 @@ def allowed(g, candidate, previous):
     light = candidate.p in {PP, CF, Y}
     return {
         "no": False,
+        "solo": False,
+        "release": head.p == PP and candidate.p != PP,
+        "incoming": candidate.p == PP and head.p != PP,
+        "shared": (candidate.p == PP) != (head.p == PP),
         "opposite": other,
         "prior": other and candidate.i > head.i,
         "ppOnly": candidate.p == PP,
@@ -70,7 +75,11 @@ def quantity(x, s, book, g, mode, cash, high, settled, margin):
         h = n * ((s.reserve * margin + 1) // 2) + marginal
         if 200 * (risk + r) > capital or r * 1_000_000 > TIERS[s.p] * capital or reserve + h > cash:
             continue
-        if book and g["secondary"] != "all" and 2000 * r > 3 * capital:
+        if (
+            book
+            and g["secondary"] in ("spare", "opposite", "prior", "ppOnly", "lightOnly", "counter")
+            and 2000 * r > 3 * capital
+        ):
             continue
         if n > 1:
             if (
@@ -106,10 +115,10 @@ def replay(x, picks, case, *, tariff=False, margin=2):
     require(sorted(picks) == list(range(min(picks), max(picks) + 1)), "YEARS")
     for y, name in sorted(picks.items()):
         require(not active or all(t.stop < FIRST[y] for t in active), "YEAR_ISOLATION")
-        g, mode, p = SPECS[name]
-        settings = GROUPS[g]
+        g, mode, p = REGISTRY[name]
+        settings = POLICIES[g]
         key = settings["scope"] if p == "pool" else p + ".base.one"
-        agenda = x.agenda(key)
+        agenda = x.agenda(key, exclude=PP if g == "solo" else None)
         for i in range(FIRST[y], FIRST.get(y + 1, len(DAYS))):
             if active:
                 for t in active:
