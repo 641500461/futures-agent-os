@@ -13,7 +13,7 @@ STAGES = {
     "numeric": ("collect", "select", "eval"),
     "comparisons": ("compare", "audit", "funnel"),
     "years": ("annual",),
-    "windows": ("windows",),
+    "windows": ("windows", "blocks"),
     "reports": ("output",),
 }
 
