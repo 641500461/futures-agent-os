@@ -1,0 +1,41 @@
+{
+  "task": "ARCH-008",
+  "type": "post-results diagnostic",
+  "parent": "82d057a",
+  "motivation": "Initial pp.local + CS comparison changed the 17 July 2024 position and later schedule; pp.normal and pp.local can differ at restart. Examine mediation, not optimize the date. Three complementary late withdrawals and the unused capacity are diagnostics.",
+  "starts": [
+    2021,
+    2023
+  ],
+  "base": [
+    "pp.normal",
+    "pp.local"
+  ],
+  "new": "CS.normal",
+  "policy": "Restore the original pp.normal lot rule and only switch CU from CA to CS. Retain identical entry and exposure caps. Not in prespecified accounts. Rebook with a single delayed decision date switched either way, across every copper decision with any different execution from CA. Compare active and shadowed trades. Reuse every 252-day start, both costs, stress delays, extra tick and omitted hog.",
+  "cases": [
+    "base",
+    "stress",
+    "plus5_stress",
+    "plus10_stress",
+    "combined"
+  ],
+  "sample": {
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "draws": 200000,
+    "wide": 5000,
+    "account_family": 1510,
+    "difference_family": 2506
+  },
+  "objectives": [
+    "Full and recent baseline: product-by-product marginal increment with normal schedule versus release of seat, using matched daily blocks, both cost levels. Net gains and DD reported separately.",
+    "Compare three delayed scenarios for CA → CS with matched PP terms in normal and own-earned sizes. Infer only as diagnostics, exclude the known case to measure the remaining difference. Same-day 10:30 anchor always predates the 14:30 decision.",
+    "Each first-round afternoon proposal gets net, gross, own friction, displaced positions, weak hog month offset, and 2023 restart. Compare vs its own immediate matching CU and PP controls. Fixed rules, account effects include all sequential displacement.",
+    "Compare marginal result to removing up to three largest calendar-year/entry gains. Report post-hoc checks separately."
+  ],
+  "promotion_eligible": false
+}
