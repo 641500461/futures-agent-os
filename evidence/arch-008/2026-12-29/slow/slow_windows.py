@@ -6,7 +6,7 @@ from slow_rules import HERE, PREV, YEARS, DAYS, FIRST, BOTH, require, src, read,
 from slow_book import build, view, schedule, operate, ONE, ORIGINAL, ORIGINALS, BENCH
 from slow_compare import comparisons
 from slow_eval import PERIOD, SUMMARY
-from next_years import summarize as describe_year, subsets
+from next_years import summarize as describe_year
 from next_increment import paired
 from solo_windows import SCENARIOS, restarted
 from comp_windows import SIZE, COUNT, summarize
@@ -117,6 +117,17 @@ def windows(check):
     publish(HERE / "windows.csv", content(rows), check)
     publish(PAIR, content(pairs), check)
     print("Starts", len(data) * COUNT, "paired", len(pairs), flush=True)
+
+
+def subsets(t, w):
+    """Preserve the same incumbent tie-break when a year is suppressed."""
+    yield "all", "", w, {}
+    for y in YEARS:
+        yield "only", str(y), w, dict(year=y, last=y)
+        kept = [s for s in w.slots if DAYS[s.i][:4] != str(y)]
+        test = view(t, events=kept)
+        require(all(w.agenda()[i] == group for i, group in test.agenda().items()), "SAME_PRIORITY")
+        yield "skip", str(y), test, {}
 
 
 def calendar(check):
