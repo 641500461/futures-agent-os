@@ -35,6 +35,7 @@ from slow_funnel import STEPS, REGIMES
 from slow_windows import SUMMARY_WINDOWS, DATE_TESTS, PAIR
 from slow_compare import OUT as COMPARISON, PLACEMENT
 from slow_blocks import BLOCKS
+from slow_overlap import OUT as OVERLAP, ORDERS as SHARED_ORDERS
 from slow_intraday import risk_record
 from next_output import (
     ticket_index,
@@ -249,6 +250,8 @@ def source_data():
         venues=venue_data(),
         picks={**best, CU: "C05"},
         placement=read(PLACEMENT),
+        overlap=read(OVERLAP),
+        pooled=read_rows(SHARED_ORDERS),
         comparisons=pairs,
         years=tests,
         funnel=read_rows(STEPS),
@@ -352,6 +355,10 @@ def panel(p, data, agendas, tables, pace):
         years=[r for r in data["years"] if r["account"] in names],
         funnel=[r for r in data["funnel"] if r["account"] in suitable],
         regimes=data["regimes"],
+        overlap={
+            q: v if p == q else {"shared": v["shared"]} for q, v in data["overlap"].items() if p in (PORTFOLIO, q)
+        },
+        pooled=[r for r in data["pooled"] if r["product"] == p],
         cotton=[r for r in data["cotton"] if r["account"] in names],
         nomination={k: v for k, v in data["nomination"].items() if k in suitable},
         tickets=[json.loads(v) for v in intern],

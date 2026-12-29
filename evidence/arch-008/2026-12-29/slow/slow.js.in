@@ -124,10 +124,48 @@ function intro(){
    ${block('延长持有后的变化',badge('独立单仓 · 全期压力成本'),contrastTable('all','2021','stress'),
     '同一入场的差额只比较长持有账户实际成交的信号。后续交易变化包括持仓时间改变带来的新增或错过交易。两项合计等于延长持有后的净额差。','effect')}
    <section class="block"><div class="h"><h2>全部 16 条新规则</h2>${toggles('market',[['all','全部'],[cf,'棉花'],[pp,'聚丙烯']],filter)}</div><div id="screen">${screening(filter)}</div>${decisionNotes()}</section>
+   ${pooled()}
    ${referenceTable()}
    <h2 style="margin-top:24px">原五品种组合的账本</h2>
    <p class="note">本轮没有新增入围者，保留原单仓组合。全期加压下生猪 ${b.hs.count} 笔，净收益 ${money(b.hs.net)} 元，已逐笔比对。只有原组合中的聚丙烯按预算分配手数，最多五手。以下起点和成本只作用于原组合。</p>`;
 }
+function pooled(p='all'){
+ const y=isPool?'2021':year,c=isPool?'stress':cost;
+ const products=markets.filter(n=>p==='all'||p===n);
+ const columns=['品种','提交','成交','毛收益','手续费','滑点','净额','日末回撤','盈利年数','去前三盈利单','2025 年起'];
+ const rows=products.map(q=>{
+   const b=data.overlap[q].shared.books,x=b[y][c];
+   return [V[q].name,x.signals,x.trades,signed(x.gross),money(x.fee),money(x.slip),signed(x.net),money(x.dd),x.positive_years+'/'+(2027-Number(y)),signed(x.ex3),signed(b['2025'][c].net)];
+ });
+ let details='';
+ if(!isPool){
+  const agg=data.overlap[p].shared.books[y][c];
+  const selected=data.pooled.filter(v=>v.restart===Number(y)&&v.cost===c);
+  details=table(['年份','成交','净收益'],Object.entries(agg.annual).map(([a,n])=>[a,agg.counts[a],signed(n)]),'flat')+
+   more('查看合并后的 '+agg.trades+' 笔交易',selected.length?table(['交易日','同时触发的规则','交割合约','方向','入场时间','离场时间','退出方式','计划风险','风险上限','净收益'],selected.map(t=>[
+     t.day,t.rules.split('|').join('、'),t.delivery,t.direction>0?'多':'空',stamp(t.start),stamp(t.end),L.reasons[t.reason],money(t.risk),money(t.cap),signed(t.net)
+   ]),'small'):'<p>本段没有成交。</p>','pooled-orders');
+ }
+ return block('八条新规则合用一个仓位',badge('事后检查 · '+y+' 年起 · '+costLabel(c)),table(columns,rows)+details,
+ '同一品种同日同向信号合为一笔，方向冲突则跳过。棉花合并后每次提交至少间隔 10 个交易日，聚丙烯合并后每周只取第一次提交。各品种独立计账，按原限额最多一手，没有叠加原策略。仅用于解释重复机会，不计入前四年筛选。','pooled');
+}
+function episodes(){
+ if(!markets.includes(page))return '';
+ const analysis=data.overlap[page].exposure[cost],m=analysis.summary;
+ const main=keys(page).map(q=>{
+   const x=m.dominant[q];
+   if(!x||x.net<=0)return [accountLink(q),...Array(7).fill('—')];
+   const g=analysis.groups[x.episode],r=g.removal[q];
+   return [accountLink(q),g.contract,g.start+' 至 '+g.end,g.rules.replaceAll('|','、'),signed(x.net),signed(r.original),signed(r.rebook),r.remaining];
+ });
+ return block('哪些规则赚到了同一段行情',badge('事后检查 · 固定 2021 年起 · '+costLabel(cost)),
+  totals([['独立账户成交记录',m.trades],['实际入场日期',m.dates],['合并后的区间',m.groups],['多条规则重叠',m.common],['涉及成交',m.shared_trades]])+
+  `<h3>各规则贡献最高的盈利区间</h3>`+table(['规则','合约','占用的交易日','同期持仓规则','本规则区间盈利','全期净额','排除后重算','重算笔数'],main,'',keys(page).indexOf(A[k].rule))+
+  more('逐段查看重叠成交',table(['合约','方向','首个交易日','最后交易日','规则数','各自的交易净额（元）'],
+    analysis.groups.filter(g=>g.accounts>1).map(g=>[g.contract,g.side>0?'多':'空',g.start,g.end,g.accounts,'~'+g.trades.map(t=>t.rule+' '+signed(t.net)).join('　')])),'episodes-all'),
+  '把同合约、同方向、持仓时间相交的交易归为一段，允许通过其他成交连续相接。按每条规则在该段的已实现净额排序，排除该段首尾交易日之间所有新入场，再按原信号间隔重算。这些区间在事后才能识别，未用于择时。各规则的净额不可直接相加。','episodes');
+}
+
 function referenceTable(){
  return block('同一品种的原策略对照',badge('全期压力成本'),
  table(['原策略','规则','成交','净额','最大回撤','去前三盈利单','2025 年起净额','新增后净额提高的规则数'],
@@ -293,8 +331,8 @@ function render(){
  if(isPool)intro();else ruleIntro();
  changeBar();
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
- $('report').innerHTML=overview(m,z,b)+family()+intraday(m,z)+splitReview(m)+duration(m)+flow(m)+effects()+partitions()+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
-  (markets.includes(page)?marketAudit(page)+block(V[page].name+'的八条新规则',badge('固定全期压力成本'),screening(page)+decisionNotes())+block('延长持有上限的影响',badge(year+' 年起 · '+costLabel(cost)),contrastTable(page,year,cost)):'');
+ $('report').innerHTML=overview(m,z,b)+family()+intraday(m,z)+splitReview(m)+episodes()+duration(m)+flow(m)+effects()+partitions()+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+  (markets.includes(page)?pooled(page)+marketAudit(page)+block(V[page].name+'的八条新规则',badge('固定全期压力成本'),screening(page)+decisionNotes())+block('延长持有上限的影响',badge(year+' 年起 · '+costLabel(cost)),contrastTable(page,year,cost)):'');
  $('appendix').innerHTML=appendix();
 }
 

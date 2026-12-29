@@ -53,6 +53,10 @@ async function verify(){
           await page.selectOption('#account',symbol);
           await page.locator('#product-audit summary').click();
           assert.match(await page.locator('#product-audit').innerText(),/超预算的月份/);
+          await page.locator('#episodes-all summary').click();
+          assert.equal(await page.locator('#episodes-all tbody tr').count(),name.includes('CZCE')?51:19);
+          await page.locator('#pooled-orders summary').click();
+          assert.equal(await page.locator('#pooled-orders tbody tr').count(),name.includes('CZCE')?78:28);
           assert.equal(await page.locator('#funnel tbody tr').first().locator('td').first().innerText(),'2021');
         }
         assert.equal(await page.inputValue('#account'),symbol);
@@ -92,8 +96,10 @@ async function verify(){
              const net=annual.reduce((n,r)=>n+amount(r.cells[8].textContent),0);
              const cash=amount(pick('#report .totals b').textContent);
              const ids=all('[id]').map(z=>z.id);
+             const agreed=home?all('#pooled tbody tr').length===2:cu?!pick('#episodes'):
+                (all('#pooled-orders tbody tr').length===payload.overlap[payload.page].shared.books[y][c].trades);
              return {
-              count,net,cash,match:extra&&m.trades===count&&net===cash&&m.net===net,
+              count,net,cash,match:extra&&agreed&&m.trades===count&&net===cash&&m.net===net,
               selected:(home||pick('#account').value===k)&&pick('[data-start][aria-pressed=true]').dataset.start===y&&pick('[data-cost][aria-pressed=true]').dataset.cost===c,
               inline:all('#intraday tbody tr').length===(cu?2:1)&&all('[data-fill]').length===count&&annual.length===2027-Number(y)&&all('#cases tbody tr').length===20,
               unique:new Set(ids).size===ids.length,

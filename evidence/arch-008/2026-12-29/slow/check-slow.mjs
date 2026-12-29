@@ -39,6 +39,37 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
      }else if(r.period==='all')assert.equal(r.net,m.net);
      assert.equal(r.gross-r.fee-r.slip,r.net);
     }
+    if(p!=='SHFE.cu'){
+      const o=data.overlap[p];
+      for(const c of ['base','stress']){
+        const exposure=o.exposure[c];
+        const all=exposure.groups.flatMap(g=>g.trades);
+        assert.equal(exposure.summary.trades,all.length);
+        assert.equal(exposure.summary.dates,new Set(all.map(row=>row.entry)).size);
+        const codes=Object.keys(data.nomination);
+        assert.equal(codes.length,8);
+        for(const q of codes){
+          const expected=ref.accounts[q].baseline['2021'][c];
+          assert.equal(sum(all.filter(row=>row.rule===q).map(x=>x.net)),expected.net);
+          for(const g of exposure.groups){
+            const d=g.removal[q];
+            assert.equal(d.original,expected.net);
+            assert.equal(d.delta,d.rebook-expected.net);
+          }
+        }
+        for(const [y,entries] of Object.entries(o.shared.books)){
+          const ledger=entries[c];
+          const trades=data.pooled.filter(row=>row.cost===c&&row.restart===Number(y));
+          assert.equal(ledger.net,sum(trades.map(row=>row.net)));
+          assert.equal(ledger.trades,trades.length);
+          assert.equal(ledger.net,sum(Object.values(ledger.annual)));
+          assert.equal(ledger.trades,sum(Object.values(ledger.counts)));
+          assert.ok(trades.every(t=>t.cap>=t.risk&&t.product===p));
+          counts.shared=(counts.shared||0)+trades.length;
+        }
+      }
+    }
+
     for(const [code,periods] of Object.entries(data.pairs)){
       for(const [y,scenarios] of Object.entries(periods)){
        for(const [c,pairs] of Object.entries(scenarios)){
@@ -235,5 +266,6 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
 }
 assert.deepEqual([counts.pages,counts.accounts,counts.views,counts.rolls,counts.scenarios,counts.year_checks,counts.pairs,dates.size],
  [4,69,414,106,4140,1768,294,6]);
+assert.equal(counts.shared,436);
 assert.equal(counts.executions,text('orders.csv').trim().split('\n').length-1);
 console.log(JSON.stringify(counts));
