@@ -16,8 +16,9 @@ from quality_rules import (
     CORE,
     TIERS,
     NAMES,
-    GROUPS,
-    SPECS,
+    POLICIES as GROUPS,
+    REGISTRY as SPECS,
+    ADDITIONS,
     DAYS,
     REFERENCE,
     PRIMARY,
@@ -29,7 +30,7 @@ from quality_rules import (
     src,
     ss,
 )
-from quality_book import operate
+from quality_book import operate, settle
 import quality_follow as extra_checks
 import quality_challenge as challenge
 import quality_eval as primary
@@ -37,6 +38,8 @@ import quality_reference as independent
 import quality_contrast as contrast
 import quality_windows as rolling
 import quality_stress as stresses
+import quality_access as access
+import quality_timing as timing
 
 from size_output import (
     ticket,
@@ -84,6 +87,10 @@ DETAIL = {
     "local": "只在本品种截至前日已平仓净利足以覆盖本笔新增手数计划风险时，允许加至 0.15%。",
 }
 SHORT = {
+    "solo": "去聚丙烯单仓",
+    "incoming": "仅聚丙烯后入",
+    "release": "仅聚丙烯先入",
+    "shared": "聚丙烯双向共持",
     "old5": "原五品种单仓",
     "old4": "去铜单仓",
     "base": "最多五仓",
@@ -116,6 +123,13 @@ def definition(n):
     limit = rule["slots"]
     if p != "pool":
         intro = NAMES[p] + "独立资金账户。"
+    elif n in ADDITIONS:
+        intro = {
+            "solo": "剔除聚丙烯，四品种共享一仓。",
+            "incoming": "只允许聚丙烯作为第二个品种进入。",
+            "release": "已安排聚丙烯时才允许其他品种进入第二仓。",
+            "shared": "允许一份聚丙烯持仓与一个其他品种共持，任一方都可先入。",
+        }[g] + ("仅聚丙烯可以加手。" if m != "one" else "")
     elif limit == 2:
         intro = SHORT[g] + ("。" if g == "all" else "，第二仓计划风险不得超过 0.15%。")
         if g == "counter":
@@ -138,13 +152,38 @@ def source_data():
     results = read(primary.RESULT)["accounts"]
     funds = read(primary.CASH)
     pairs = read(primary.PAIR)
-    require(set(results) == set(SPECS), "REGISTRY")
+    require(set(results) == set(SPECS) - set(ADDITIONS), "REGISTRY")
     stable = {**read(challenge.OUTPUT), **read(extra_checks.OUTPUT)}
     mixed = read(challenge.MIXED)
     extra = read(independent.REF)["results"]
     for dest, path in ((mixed, extra_checks.MIXED), (extra, extra_checks.FUNDING)):
         for y, rows in read(path).items():
             dest[y].update(rows)
+    added = read(access.OUT)
+    summaries = comparisons()
+    for n in ADDITIONS:
+        result = results[n] = added["accounts"][n]
+        q = added["changes"].get(REFERENCE + ">" + n)
+        if q:
+            summaries["tests"][n] = dict(
+                joint=q["metrics"],
+                deletion=q["tail"],
+                confidence=q["interval"],
+                economic=result["gate"]["cost_and_tail"],
+                level=result["gate"]["full"],
+                complete=result["gate"]["full"] and q["metrics"] and q["tail"] and q["interval"],
+            )
+        for y in map(str, STARTS):
+            funds[y]["daily"][n] = added["daily"][y][n]
+    for k, r in added["changes"].items():
+        summaries["comparisons"][k] = r
+        a, b = k.split(">")
+        for y in map(str, STARTS):
+            pairs[y][k] = {"from": a, "to": b, **{c: r["periods"][y + "_" + c] for c in BOTH}}
+    for y, rows in read(access.CALENDARS).items():
+        for n in ADDITIONS:
+            mixed[y][n] = rows[n]
+    require(set(SPECS) == set(results), "ENLARGED")
     return results, funds, pairs, stable, mixed, extra
 
 
@@ -161,6 +200,11 @@ def restarts():
 @lru_cache(maxsize=1)
 def shocks():
     return read(stresses.OUT)
+
+
+@lru_cache(maxsize=1)
+def access_windows():
+    return read(access.WINDOWS)
 
 
 def describe_mixed(items, ref):
@@ -225,7 +269,17 @@ def row_info(n, year, c, accounts, data, stable, mixed, extra, book):
             "start": DAYS[worst[0]],
             "end": DAYS[worst[0] + rolling.SIZE - 1],
         }
-    out["risk_profile"] = comparisons()["profiles"][y + "_" + c][n]
+    if n in ADDITIONS and c == "stress":
+        out["mixed"] = describe_mixed(mixed[y][n], mixed[y][REFERENCE])
+        lo = FIRST[year]
+        out["shocks"] = {
+            k: stresses.summaries(values, access_windows()[REFERENCE][k], lo, k)
+            for k, values in access_windows()[n].items()
+        }
+    if n in ADDITIONS:
+        out["risk_profile"] = contrast.distribution(book)
+    else:
+        out["risk_profile"] = comparisons()["profiles"][y + "_" + c][n]
     out["peak"] = logged["journey"]["peak"]
     out["bottom"] = logged["journey"]["bottom"]
     out["by_year"] = {k: sum(t.quantity for t in book.orders if DAYS[t.signal.i].startswith(k)) for k in z["annual"]}
@@ -318,9 +372,9 @@ def collect_tables(tables, label, period, n, book, journal):
                     "资金不足日数": margin,
                 }
             )
-    if n not in FOCUS or label["成本"] != LABEL["stress"]:
+    if (n not in FOCUS and n not in ADDITIONS) or label["成本"] != LABEL["stress"]:
         return
-    for p, (net, count, dd, lots, removed) in t["without"].items():
+    for p, (net, count, dd, lots, removed) in t.get("without", {}).items():
         tables["without"].append(
             {
                 **label,
@@ -340,7 +394,7 @@ def collect_tables(tables, label, period, n, book, journal):
         {
             **label,
             "净利元": money(t["net"]),
-            "单次漏单最差总净利元": money(t["omit"]["minimum"]),
+            "单次漏单最差总净利元": money(t.get("omit", {}).get("minimum")),
             "随机日历数": mixed["net"]["n"],
             "盈利次数": mixed["net"]["positive"],
             "随机最小净利元": money(mixed["net"]["minimum"]),
@@ -459,6 +513,24 @@ def compact_pairs(pairs, tables, market):
     return bundle
 
 
+def detail_ticket(x, t, c):
+    """Post-run illustration only. Hold the attempt and its quantity fixed when varying the next tradable open."""
+    row = ticket(t)
+    s = t.signal
+    z = x.terms[s.key]
+    row["facts"] = [z.distance, z.friction, z.gap, z.week, z.move20]
+    row["delays"] = []
+    cases = ("plus5_base", "plus10_base", "delay") if c == "base" else ("plus5_stress", "plus10_stress", "combined")
+    for future in cases:
+        ref = settle(x, s, future, t.quantity)
+        if isinstance(ref, str):
+            row["delays"].append(ref)
+        else:
+            leg, price = ref
+            row["delays"].append([leg.start, leg.end, leg.reason, price.net])
+    return row
+
+
 def rules_for(p):
     return {CORE[p]: [NAMES[p] + "核心", DESCRIPTIONS[CORE[p]]]}
 
@@ -480,7 +552,8 @@ def panel(x, p, raw, pace, tables):
             slots=GROUPS[g]["slots"],
             mode=m,
             group=g,
-            secondary=n in extra_checks.EXTRA_NAMES,
+            secondary=n in ADDITIONS,
+            follow=n in extra_checks.EXTRA_NAMES,
             pass_cost=gate["cost_and_tail"],
             pass_all=gate["full"],
             failed=failed,
@@ -492,6 +565,7 @@ def panel(x, p, raw, pace, tables):
                 "账户": n,
                 "说明": v["name"],
                 "追加细查": int(n in extra_checks.EXTRA_NAMES),
+                "事后共持实验": int(n in ADDITIONS),
                 "四组方向匹配": int(v["joint"]["joint"]) if v["joint"] else "",
                 "差额删减通过": int(v["joint"]["deletion"]) if v["joint"] else "",
                 "差额校正通过": int(v["joint"]["confidence"]) if v["joint"] else "",
@@ -506,14 +580,20 @@ def panel(x, p, raw, pace, tables):
                 book = operate(x, n, c, year, journal=journal)
                 row = row_info(n, year, c, accounts, info, stable, mix, extra, book)
                 entries = []
+                realized_by_product = defaultdict(int)
+                last = {}
                 for t in book.orders:
+                    product = t.signal.p
+                    require(last.get(product, -1) < t.begin, "PRIOR_CLOSE")
+                    last[product] = t.end
                     k = (t.signal.key, t.quantity, c)
                     if k not in seat_map:
                         seat_map[k] = len(tickets)
-                        tickets.append(ticket(t))
+                        tickets.append(detail_ticket(x, t, c))
                     i = seat_map[k]
                     require(tickets[i]["net"] == t.priced.net, "DUPLICATE")
-                    entries.append([i, t.before, t.cap, t.target])
+                    entries.append([i, t.before, t.cap, t.target, realized_by_product[product]])
+                    realized_by_product[product] += t.priced.net
                 row["fills"] = entries
                 row["rejects"] = [
                     [s.i, s.p, s.k, s.cut, s.side, q0, q, s.risk, cap, s.reserve, code, s.role, s.month]
@@ -548,6 +628,12 @@ def panel(x, p, raw, pace, tables):
         reference=REFERENCE if p == "pool" else p + ".one",
         shocks=stresses.LABELS,
         prior=comparisons()["former"] if p == "pool" else {},
+        timing={
+            n: {k: {f: j for f, j in v.items() if f != "masks"} for k, v in z.items()}
+            for n, z in read(timing.OUT).items()
+        }
+        if p == "pool"
+        else {},
         contract_source="TqSdk dated monthly contract archives; main 5m, 15m, hour, daily, closed week features, 2021-01-04 to 2026-12-21",
         featured=PREFERRED if p == "pool" else p + ".normal",
         accounts=views,
@@ -582,7 +668,7 @@ def show(check=False, out=HERE):
         data = json.loads((out / name).read_bytes())
         for tab in ("compare", "report") if p == "pool" else ("report",):
             if tab == "compare":
-                display = "多买几手和多做几笔"
+                display = "加手与增加交易的效果"
                 copy = {**data, "tickets": []}
                 copy["accounts"] = {
                     n: {
