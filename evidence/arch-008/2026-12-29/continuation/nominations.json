@@ -1,0 +1,1476 @@
+{
+  "failure_counts": {
+    "all_delays": 14,
+    "check_net": 20,
+    "check_sample": 2,
+    "discovery_sample": 10,
+    "risk": 0,
+    "winning_years": 15,
+    "without_best": 16
+  },
+  "names": [],
+  "parts": 16,
+  "products": [
+    "CZCE.CF",
+    "SHFE.cu",
+    "DCE.pp"
+  ],
+  "rules": {
+    "CF1": {
+      "check": {
+        "annual": {
+          "2024": -8760
+        },
+        "counts": {
+          "2024": 8
+        },
+        "dd": 55940,
+        "delay": {
+          "combined": 102180,
+          "plus10_stress": 127960,
+          "plus5_stress": 107960
+        },
+        "ex1": -54540,
+        "ex3": -86100,
+        "flow": {
+          "signals": 8,
+          "trades": 8
+        },
+        "net": -8760,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 8
+      },
+      "discovery": {
+        "annual": {
+          "2021": -257200,
+          "2022": -163140,
+          "2023": -370020
+        },
+        "counts": {
+          "2021": 10,
+          "2022": 12,
+          "2023": 16
+        },
+        "dd": 790360,
+        "delay": {
+          "combined": -644420,
+          "plus10_stress": -932860,
+          "plus5_stress": -795360
+        },
+        "ex1": -858640,
+        "ex3": -960200,
+        "flow": {
+          "band": 3,
+          "signals": 41,
+          "trades": 38
+        },
+        "net": -790360,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 38
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CF2": {
+      "check": {
+        "annual": {
+          "2024": -38920
+        },
+        "counts": {
+          "2024": 11
+        },
+        "dd": 89540,
+        "delay": {
+          "combined": -37200,
+          "plus10_stress": -21420,
+          "plus5_stress": -36420
+        },
+        "ex1": -89700,
+        "ex3": -111260,
+        "flow": {
+          "signals": 11,
+          "trades": 11
+        },
+        "net": -38920,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 11
+      },
+      "discovery": {
+        "annual": {
+          "2021": -73760,
+          "2022": 175460,
+          "2023": -45320
+        },
+        "counts": {
+          "2021": 8,
+          "2022": 7,
+          "2023": 6
+        },
+        "dd": 112200,
+        "delay": {
+          "combined": -69400,
+          "plus10_stress": 26380,
+          "plus5_stress": 3880
+        },
+        "ex1": -119400,
+        "ex3": -185960,
+        "flow": {
+          "signals": 21,
+          "trades": 21
+        },
+        "net": 56380,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 21
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CF3": {
+      "check": {
+        "annual": {
+          "2024": -20940
+        },
+        "counts": {
+          "2024": 2
+        },
+        "dd": 20940,
+        "delay": {
+          "combined": -5940,
+          "plus10_stress": -13440,
+          "plus5_stress": -10940
+        },
+        "ex1": -20940,
+        "ex3": -20940,
+        "flow": {
+          "signals": 2,
+          "trades": 2
+        },
+        "net": -20940,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 2
+      },
+      "discovery": {
+        "annual": {
+          "2021": 40620,
+          "2022": -37660,
+          "2023": 53120
+        },
+        "counts": {
+          "2021": 4,
+          "2022": 3,
+          "2023": 4
+        },
+        "dd": 115160,
+        "delay": {
+          "combined": 43580,
+          "plus10_stress": 51080,
+          "plus5_stress": 48580
+        },
+        "ex1": -14700,
+        "ex3": -91260,
+        "flow": {
+          "signals": 11,
+          "trades": 11
+        },
+        "net": 56080,
+        "positive_years": 2,
+        "safe": true,
+        "trades": 11
+      },
+      "failed": [
+        "discovery_sample",
+        "without_best",
+        "check_net"
+      ]
+    },
+    "CF4": {
+      "check": {
+        "annual": {
+          "2024": -113600
+        },
+        "counts": {
+          "2024": 5
+        },
+        "dd": 113600,
+        "delay": {
+          "combined": -85320,
+          "plus10_stress": -98600,
+          "plus5_stress": -113600
+        },
+        "ex1": -113600,
+        "ex3": -113600,
+        "flow": {
+          "band": 1,
+          "signals": 6,
+          "trades": 5
+        },
+        "net": -113600,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 5
+      },
+      "discovery": {
+        "annual": {
+          "2021": 29840,
+          "2022": 0,
+          "2023": 85620
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 0,
+          "2023": 4
+        },
+        "dd": 64220,
+        "delay": {
+          "combined": 189680,
+          "plus10_stress": 184680,
+          "plus5_stress": 115460
+        },
+        "ex1": 52180,
+        "ex3": -54380,
+        "flow": {
+          "signals": 7,
+          "trades": 7
+        },
+        "net": 115460,
+        "positive_years": 2,
+        "safe": true,
+        "trades": 7
+      },
+      "failed": [
+        "discovery_sample",
+        "check_net"
+      ]
+    },
+    "CF5": {
+      "check": {
+        "annual": {
+          "2024": -72040
+        },
+        "counts": {
+          "2024": 7
+        },
+        "dd": 72040,
+        "delay": {
+          "combined": -69540,
+          "plus10_stress": -52820,
+          "plus5_stress": -92040
+        },
+        "ex1": -72820,
+        "ex3": -72820,
+        "flow": {
+          "band": 1,
+          "signals": 8,
+          "trades": 7
+        },
+        "net": -72040,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 7
+      },
+      "discovery": {
+        "annual": {
+          "2021": -349860,
+          "2022": -76260,
+          "2023": -63780
+        },
+        "counts": {
+          "2021": 13,
+          "2022": 8,
+          "2023": 24
+        },
+        "dd": 500520,
+        "delay": {
+          "combined": -353640,
+          "plus10_stress": -253800,
+          "plus5_stress": -396460
+        },
+        "ex1": -660680,
+        "ex3": -784740,
+        "flow": {
+          "band": 5,
+          "signals": 50,
+          "trades": 45
+        },
+        "net": -489900,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 45
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CF6": {
+      "check": {
+        "annual": {
+          "2024": -53440
+        },
+        "counts": {
+          "2024": 2
+        },
+        "dd": 53440,
+        "delay": {
+          "combined": -38440,
+          "plus10_stress": -35940,
+          "plus5_stress": -55940
+        },
+        "ex1": -53440,
+        "ex3": -53440,
+        "flow": {
+          "signals": 2,
+          "trades": 2
+        },
+        "net": -53440,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 2
+      },
+      "discovery": {
+        "annual": {
+          "2021": -95160,
+          "2022": 0,
+          "2023": -3440
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 0,
+          "2023": 2
+        },
+        "dd": 98600,
+        "delay": {
+          "combined": -107820,
+          "plus10_stress": -32040,
+          "plus5_stress": -107820
+        },
+        "ex1": -106880,
+        "ex3": -107660,
+        "flow": {
+          "band": 4,
+          "signals": 9,
+          "trades": 5
+        },
+        "net": -98600,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 5
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CF7": {
+      "check": {
+        "annual": {
+          "2024": -84380
+        },
+        "counts": {
+          "2024": 4
+        },
+        "dd": 84380,
+        "delay": {
+          "combined": -89380,
+          "plus10_stress": -101100,
+          "plus5_stress": -113600
+        },
+        "ex1": -84380,
+        "ex3": -84380,
+        "flow": {
+          "band": 1,
+          "signals": 5,
+          "trades": 4
+        },
+        "net": -84380,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 4
+      },
+      "discovery": {
+        "annual": {
+          "2021": -20940,
+          "2022": 21400,
+          "2023": -100940
+        },
+        "counts": {
+          "2021": 2,
+          "2022": 5,
+          "2023": 2
+        },
+        "dd": 122660,
+        "delay": {
+          "combined": 460,
+          "plus10_stress": 72960,
+          "plus5_stress": -61260
+        },
+        "ex1": -181260,
+        "ex3": -197820,
+        "flow": {
+          "signals": 9,
+          "trades": 9
+        },
+        "net": -100480,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 9
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CF8": {
+      "check": {
+        "annual": {
+          "2024": -92660
+        },
+        "counts": {
+          "2024": 3
+        },
+        "dd": 92660,
+        "delay": {
+          "combined": -80160,
+          "plus10_stress": -75160,
+          "plus5_stress": -75160
+        },
+        "ex1": -92660,
+        "ex3": -92660,
+        "flow": {
+          "signals": 3,
+          "trades": 3
+        },
+        "net": -92660,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 3
+      },
+      "discovery": {
+        "annual": {
+          "2021": -144380,
+          "2022": -45480,
+          "2023": -160
+        },
+        "counts": {
+          "2021": 4,
+          "2022": 9,
+          "2023": 3
+        },
+        "dd": 214080,
+        "delay": {
+          "combined": -103140,
+          "plus10_stress": -133300,
+          "plus5_stress": -170800
+        },
+        "ex1": -210800,
+        "ex3": -239860,
+        "flow": {
+          "signals": 16,
+          "trades": 16
+        },
+        "net": -190020,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 16
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "CU1": {
+      "check": {
+        "annual": {
+          "2024": -462990
+        },
+        "counts": {
+          "2024": 3
+        },
+        "dd": 994010,
+        "delay": {
+          "combined": -422972,
+          "plus10_stress": 616910,
+          "plus5_stress": -457980
+        },
+        "ex1": -462990,
+        "ex3": -462990,
+        "flow": {
+          "signals": 3,
+          "trades": 3
+        },
+        "net": -462990,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 3
+      },
+      "discovery": {
+        "annual": {
+          "2021": -27474,
+          "2022": 3639450,
+          "2023": -241550
+        },
+        "counts": {
+          "2021": 1,
+          "2022": 3,
+          "2023": 5
+        },
+        "dd": 1073118,
+        "delay": {
+          "combined": 3340428,
+          "plus10_stress": 3335420,
+          "plus5_stress": 3355410
+        },
+        "ex1": 1086992,
+        "ex3": -864604,
+        "flow": {
+          "budget": 2,
+          "held": 1,
+          "signals": 12,
+          "trades": 9
+        },
+        "net": 3370426,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 9
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "check_net"
+      ]
+    },
+    "CU2": {
+      "check": {
+        "annual": {
+          "2024": -645384
+        },
+        "counts": {
+          "2024": 4
+        },
+        "dd": 1176404,
+        "delay": {
+          "combined": -605366,
+          "plus10_stress": 434512,
+          "plus5_stress": -640378
+        },
+        "ex1": -645384,
+        "ex3": -645384,
+        "flow": {
+          "signals": 4,
+          "trades": 4
+        },
+        "net": -645384,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 4
+      },
+      "discovery": {
+        "annual": {
+          "2021": 593552,
+          "2022": 4299560,
+          "2023": 1457310
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 3,
+          "2023": 8
+        },
+        "dd": 1185502,
+        "delay": {
+          "combined": 5180482,
+          "plus10_stress": 5332446,
+          "plus5_stress": 6335396
+        },
+        "ex1": 4066988,
+        "ex3": 1435128,
+        "flow": {
+          "budget": 2,
+          "held": 4,
+          "signals": 20,
+          "trades": 14
+        },
+        "net": 6350422,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 14
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU3": {
+      "check": {
+        "annual": {
+          "2024": -639118
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 1176404,
+        "delay": {
+          "combined": -604100,
+          "plus10_stress": 430776,
+          "plus5_stress": -674116
+        },
+        "ex1": -872202,
+        "ex3": -872202,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": -639118,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 910488,
+          "2022": 3670464,
+          "2023": 1457310
+        },
+        "counts": {
+          "2021": 2,
+          "2022": 5,
+          "2023": 8
+        },
+        "dd": 1185502,
+        "delay": {
+          "combined": 4943342,
+          "plus10_stress": 5105300,
+          "plus5_stress": 6048240
+        },
+        "ex1": 3754828,
+        "ex3": 1122968,
+        "flow": {
+          "budget": 2,
+          "held": 2,
+          "signals": 19,
+          "trades": 15
+        },
+        "net": 6038262,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 15
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU4": {
+      "check": {
+        "annual": {
+          "2024": -614640
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 1040080,
+        "delay": {
+          "combined": -574622,
+          "plus10_stress": 470256,
+          "plus5_stress": -629636
+        },
+        "ex1": -614640,
+        "ex3": -614640,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": -614640,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 884804,
+          "2022": 4193784,
+          "2023": 545182
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 5,
+          "2023": 12
+        },
+        "dd": 764340,
+        "delay": {
+          "combined": 4916124,
+          "plus10_stress": 4619696,
+          "plus5_stress": 4919218
+        },
+        "ex1": 3340336,
+        "ex3": 708476,
+        "flow": {
+          "budget": 2,
+          "held": 5,
+          "signals": 27,
+          "trades": 20
+        },
+        "net": 5623770,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 20
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU5": {
+      "check": {
+        "annual": {
+          "2024": -546202
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 1040080,
+        "delay": {
+          "combined": -506184,
+          "plus10_stress": 538694,
+          "plus5_stress": -629636
+        },
+        "ex1": -609302,
+        "ex3": -609302,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": -546202,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 999732,
+          "2022": 3965964,
+          "2023": 1694928
+        },
+        "counts": {
+          "2021": 4,
+          "2022": 7,
+          "2023": 11
+        },
+        "dd": 1018898,
+        "delay": {
+          "combined": 5815352,
+          "plus10_stress": 5327430,
+          "plus5_stress": 6531870
+        },
+        "ex1": 4377190,
+        "ex3": 1340334,
+        "flow": {
+          "budget": 2,
+          "held": 3,
+          "signals": 27,
+          "trades": 22
+        },
+        "net": 6660624,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 22
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU6": {
+      "check": {
+        "annual": {
+          "2024": -359146
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 1176404,
+        "delay": {
+          "combined": -324128,
+          "plus10_stress": 475772,
+          "plus5_stress": -394144
+        },
+        "ex1": -872202,
+        "ex3": -872202,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": -359146,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 3213306,
+          "2022": 3920732,
+          "2023": 811816
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 5,
+          "2023": 11
+        },
+        "dd": 1656012,
+        "delay": {
+          "combined": 6835928,
+          "plus10_stress": 6972888,
+          "plus5_stress": 7935814
+        },
+        "ex1": 4678124,
+        "ex3": 1046170,
+        "flow": {
+          "budget": 2,
+          "held": 6,
+          "signals": 27,
+          "trades": 19
+        },
+        "net": 7945854,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 19
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU7": {
+      "check": {
+        "annual": {
+          "2024": -794080
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 1066392,
+        "delay": {
+          "combined": -754062,
+          "plus10_stress": 290816,
+          "plus5_stress": -809076
+        },
+        "ex1": -794080,
+        "ex3": -794080,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": -794080,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 883538,
+          "2022": 4145710,
+          "2023": 826894
+        },
+        "counts": {
+          "2021": 3,
+          "2022": 5,
+          "2023": 11
+        },
+        "dd": 1107624,
+        "delay": {
+          "combined": 5746130,
+          "plus10_stress": 6253114,
+          "plus5_stress": 5736114
+        },
+        "ex1": 3572708,
+        "ex3": 940848,
+        "flow": {
+          "budget": 2,
+          "held": 6,
+          "signals": 27,
+          "trades": 19
+        },
+        "net": 5856142,
+        "positive_years": 3,
+        "safe": true,
+        "trades": 19
+      },
+      "failed": [
+        "check_net"
+      ]
+    },
+    "CU8": {
+      "check": {
+        "annual": {
+          "2024": 8764
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 151556,
+        "delay": {
+          "combined": 108776,
+          "plus10_stress": 53764,
+          "plus5_stress": 23764
+        },
+        "ex1": -139116,
+        "ex3": -197626,
+        "flow": {
+          "signals": 6,
+          "trades": 6
+        },
+        "net": 8764,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 172598,
+          "2022": 41212,
+          "2023": -241856
+        },
+        "counts": {
+          "2021": 4,
+          "2022": 8,
+          "2023": 13
+        },
+        "dd": 549790,
+        "delay": {
+          "combined": -278044,
+          "plus10_stress": -287612,
+          "plus5_stress": -133076
+        },
+        "ex1": -422936,
+        "ex3": -977984,
+        "flow": {
+          "budget": 2,
+          "signals": 27,
+          "trades": 25
+        },
+        "net": -28046,
+        "positive_years": 2,
+        "safe": true,
+        "trades": 25
+      },
+      "failed": [
+        "without_best",
+        "all_delays"
+      ]
+    },
+    "PP1": {
+      "check": {
+        "annual": {
+          "2024": -29400
+        },
+        "counts": {
+          "2024": 1
+        },
+        "dd": 46700,
+        "delay": {
+          "combined": -29400,
+          "plus10_stress": -29400,
+          "plus5_stress": -29400
+        },
+        "ex1": -29400,
+        "ex3": -29400,
+        "flow": {
+          "signals": 1,
+          "trades": 1
+        },
+        "net": -29400,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 1
+      },
+      "discovery": {
+        "annual": {
+          "2021": 0,
+          "2022": 0,
+          "2023": -59600
+        },
+        "counts": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 4
+        },
+        "dd": 93200,
+        "delay": {
+          "combined": -63700,
+          "plus10_stress": -4800,
+          "plus5_stress": -65200
+        },
+        "ex1": -62700,
+        "ex3": -62700,
+        "flow": {
+          "band": 1,
+          "held": 1,
+          "signals": 6,
+          "trades": 4
+        },
+        "net": -59600,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 4
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "check_sample",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "PP2": {
+      "check": {
+        "annual": {
+          "2024": 33500
+        },
+        "counts": {
+          "2024": 5
+        },
+        "dd": 62400,
+        "delay": {
+          "combined": 1500,
+          "plus10_stress": 1500,
+          "plus5_stress": 3500
+        },
+        "ex1": 400,
+        "ex3": -26300,
+        "flow": {
+          "band": 1,
+          "held": 2,
+          "signals": 8,
+          "trades": 5
+        },
+        "net": 33500,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 5
+      },
+      "discovery": {
+        "annual": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 0
+        },
+        "counts": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 0
+        },
+        "dd": 0,
+        "delay": {
+          "combined": 61100,
+          "plus10_stress": 61100,
+          "plus5_stress": 61600
+        },
+        "ex1": 0,
+        "ex3": 0,
+        "flow": {
+          "band": 1,
+          "signals": 1
+        },
+        "net": 0,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 0
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best"
+      ]
+    },
+    "PP3": {
+      "check": {
+        "annual": {
+          "2024": 84600
+        },
+        "counts": {
+          "2024": 6
+        },
+        "dd": 68600,
+        "delay": {
+          "combined": 12500,
+          "plus10_stress": -4400,
+          "plus5_stress": -400
+        },
+        "ex1": 3500,
+        "ex3": -59200,
+        "flow": {
+          "held": 1,
+          "signals": 7,
+          "trades": 6
+        },
+        "net": 84600,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 6
+      },
+      "discovery": {
+        "annual": {
+          "2021": 0,
+          "2022": -58300,
+          "2023": 26200
+        },
+        "counts": {
+          "2021": 0,
+          "2022": 2,
+          "2023": 2
+        },
+        "dd": 89700,
+        "delay": {
+          "combined": -34100,
+          "plus10_stress": -37100,
+          "plus5_stress": -40600
+        },
+        "ex1": -89700,
+        "ex3": -89700,
+        "flow": {
+          "held": 1,
+          "signals": 5,
+          "trades": 4
+        },
+        "net": -32100,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 4
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "all_delays"
+      ]
+    },
+    "PP4": {
+      "check": {
+        "annual": {
+          "2024": -152700
+        },
+        "counts": {
+          "2024": 8
+        },
+        "dd": 160000,
+        "delay": {
+          "combined": -98800,
+          "plus10_stress": -79300,
+          "plus5_stress": -120200
+        },
+        "ex1": -153800,
+        "ex3": -153800,
+        "flow": {
+          "held": 3,
+          "signals": 11,
+          "trades": 8
+        },
+        "net": -152700,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 8
+      },
+      "discovery": {
+        "annual": {
+          "2021": 204100,
+          "2022": -170300,
+          "2023": -175300
+        },
+        "counts": {
+          "2021": 6,
+          "2022": 12,
+          "2023": 12
+        },
+        "dd": 618200,
+        "delay": {
+          "combined": 27000,
+          "plus10_stress": 73600,
+          "plus5_stress": 66100
+        },
+        "ex1": -334600,
+        "ex3": -679300,
+        "flow": {
+          "band": 1,
+          "held": 14,
+          "signals": 45,
+          "trades": 30
+        },
+        "net": -141500,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 30
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "PP5": {
+      "check": {
+        "annual": {
+          "2024": 0
+        },
+        "counts": {
+          "2024": 0
+        },
+        "dd": 0,
+        "delay": {
+          "combined": 0,
+          "plus10_stress": 0,
+          "plus5_stress": 0
+        },
+        "ex1": 0,
+        "ex3": 0,
+        "flow": {},
+        "net": 0,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 0
+      },
+      "discovery": {
+        "annual": {
+          "2021": 0,
+          "2022": 0,
+          "2023": -30900
+        },
+        "counts": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 1
+        },
+        "dd": 30900,
+        "delay": {
+          "combined": -30900,
+          "plus10_stress": -30900,
+          "plus5_stress": -30900
+        },
+        "ex1": -30900,
+        "ex3": -30900,
+        "flow": {
+          "signals": 1,
+          "trades": 1
+        },
+        "net": -30900,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 1
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "check_sample",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "PP6": {
+      "check": {
+        "annual": {
+          "2024": -129000
+        },
+        "counts": {
+          "2024": 5
+        },
+        "dd": 145300,
+        "delay": {
+          "combined": -103600,
+          "plus10_stress": -128500,
+          "plus5_stress": -128500
+        },
+        "ex1": -129000,
+        "ex3": -129000,
+        "flow": {
+          "held": 1,
+          "signals": 6,
+          "trades": 5
+        },
+        "net": -129000,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 5
+      },
+      "discovery": {
+        "annual": {
+          "2021": -63800,
+          "2022": -269500,
+          "2023": 191400
+        },
+        "counts": {
+          "2021": 2,
+          "2022": 5,
+          "2023": 4
+        },
+        "dd": 495300,
+        "delay": {
+          "combined": 55800,
+          "plus10_stress": 62700,
+          "plus5_stress": -16200
+        },
+        "ex1": -299500,
+        "ex3": -377600,
+        "flow": {
+          "band": 1,
+          "held": 5,
+          "signals": 17,
+          "trades": 11
+        },
+        "net": -141900,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 11
+      },
+      "failed": [
+        "discovery_sample",
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    },
+    "PP7": {
+      "check": {
+        "annual": {
+          "2024": 5500
+        },
+        "counts": {
+          "2024": 5
+        },
+        "dd": 98000,
+        "delay": {
+          "combined": -123000,
+          "plus10_stress": -104100,
+          "plus5_stress": 38000
+        },
+        "ex1": -104600,
+        "ex3": -104600,
+        "flow": {
+          "band": 1,
+          "signals": 6,
+          "trades": 5
+        },
+        "net": 5500,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 5
+      },
+      "discovery": {
+        "annual": {
+          "2021": -31100,
+          "2022": -86300,
+          "2023": -132000
+        },
+        "counts": {
+          "2021": 4,
+          "2022": 2,
+          "2023": 10
+        },
+        "dd": 365200,
+        "delay": {
+          "combined": -202100,
+          "plus10_stress": -178000,
+          "plus5_stress": -144000
+        },
+        "ex1": -334000,
+        "ex3": -425200,
+        "flow": {
+          "band": 1,
+          "signals": 17,
+          "trades": 16
+        },
+        "net": -249400,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 16
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "all_delays"
+      ]
+    },
+    "PP8": {
+      "check": {
+        "annual": {
+          "2024": -154000
+        },
+        "counts": {
+          "2024": 5
+        },
+        "dd": 171300,
+        "delay": {
+          "combined": -154000,
+          "plus10_stress": -122600,
+          "plus5_stress": -154000
+        },
+        "ex1": -154000,
+        "ex3": -154000,
+        "flow": {
+          "signals": 5,
+          "trades": 5
+        },
+        "net": -154000,
+        "positive_years": 0,
+        "safe": true,
+        "trades": 5
+      },
+      "discovery": {
+        "annual": {
+          "2021": 24600,
+          "2022": -367900,
+          "2023": -89700
+        },
+        "counts": {
+          "2021": 6,
+          "2022": 6,
+          "2023": 3
+        },
+        "dd": 694100,
+        "delay": {
+          "combined": -366900,
+          "plus10_stress": -392900,
+          "plus5_stress": -574600
+        },
+        "ex1": -614100,
+        "ex3": -711200,
+        "flow": {
+          "band": 2,
+          "held": 1,
+          "signals": 18,
+          "trades": 15
+        },
+        "net": -433000,
+        "positive_years": 1,
+        "safe": true,
+        "trades": 15
+      },
+      "failed": [
+        "winning_years",
+        "without_best",
+        "check_net",
+        "all_delays"
+      ]
+    }
+  },
+  "through": "2024-12-31"
+}
