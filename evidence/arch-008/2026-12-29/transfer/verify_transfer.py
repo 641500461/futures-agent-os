@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parents[3]
 STEPS = ("transfer_eval", "transfer_audit", "transfer_windows", "transfer_misses", "transfer_calendar")
 MECHANISMS = ("transfer_mixed",)
+CHALLENGES = ("transfer_influence", "transfer_precision")
 REPORTS = ("transfer_tables", "transfer_report", "transfer_compare")
 
 
@@ -28,10 +29,11 @@ def run():
         NUMEXPR_NUM_THREADS="1",
     )
     cli = argparse.ArgumentParser()
-    cli.add_argument("--stage", choices=("all", "numeric", "mechanisms", "reports"), default="all")
+    cli.add_argument("--stage", choices=("all", "numeric", "mechanisms", "challenges", "reports"), default="all")
     stage = cli.parse_args().stage
     source = STEPS if stage in ("all", "numeric") else ()
     source += MECHANISMS if stage in ("all", "mechanisms") else ()
+    source += CHALLENGES if stage in ("all", "challenges") else ()
     pages = REPORTS if stage in ("all", "reports") else ()
     for step in source + pages:
         print("Rebuilding", step, flush=True)
