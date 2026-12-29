@@ -35,6 +35,7 @@ from reg_blocks import BLOCKS
 from reg_states import OUT as STATES, DATES
 from reg_scale import CASES_TABLE, EFFECTS, JOURNAL, VERDICT
 from reg_collect import INDEX
+from reg_sensitivity import RESULT as STABILITY, CUTOFF, COTTON_CHECK
 from reg_family import TABLE as FAMILIES, PANEL as FAMILY_SUMMARY
 from slow_output import period, attribution, read_rows
 from next_output import (
@@ -171,6 +172,9 @@ def source_data():
         placement=read(PLACEMENT),
         families=[r for r in read_rows(FAMILIES) if r["cost"] in BOTH],
         family_gates=read(FAMILY_SUMMARY),
+        stability=read(STABILITY),
+        ages=read_rows(CUTOFF),
+        identical=read_rows(COTTON_CHECK),
         states=read(STATES),
         signals=read_rows(DATES),
         comparisons=pairs,
@@ -283,6 +287,9 @@ def panel(p, data, agendas, tables, pace):
         funnel=[r for r in data["funnel"] if r["account"] in suitable],
         families=data["families"] if p != CU else [],
         family_gates=data["family_gates"] if p != CU else {},
+        stability=data["stability"],
+        ages=data["ages"] if p == PP else [],
+        identical=data["identical"] if p == CF else [],
         states=data["states"] if p in (CU, PORTFOLIO) else {},
         signals=data["signals"] if p == CU else [],
         veto=data["veto"] if p in (CF, PORTFOLIO) else [],

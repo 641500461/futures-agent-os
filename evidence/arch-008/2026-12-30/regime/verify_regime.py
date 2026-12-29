@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STAGES = {
     "numeric": ("collect", "select", "eval"),
-    "comparisons": ("compare", "audit", "funnel", "states", "scale", "family"),
+    "comparisons": ("compare", "audit", "funnel", "states", "scale", "family", "sensitivity"),
     "years": ("annual",),
     "windows": ("windows", "blocks"),
     "reports": ("output",),

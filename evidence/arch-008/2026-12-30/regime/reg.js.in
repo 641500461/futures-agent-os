@@ -400,6 +400,43 @@ function references(){
  return block('固定对照账户',badge(year+' 年起 · '+costLabel(cost)),table(['品种','规则','笔数','净额','日末回撤','胜率','盈利因子','去最高一笔','去前三笔','去最佳年'],rows),
  '四行都从独立的 100 万元账户重跑，不能把净额相加。沪铜两种退出保留对照，原组合继续使用 CA。');
 }
+function stability(){
+ if(page===cu){
+   const by=data.stability.copper;
+   const rows=['low','mid','high','contract','normal','expand','all'].map(g=>{
+      const v=by[g][cost],w=by[g];
+      return [regimeNames[g], ...Object.values(v.years).map(signed),signed(v.delta),signed(v.without_best),signed(v.without_2025)];
+   });
+   const delays=Object.keys(regimeNames).map(g=>{
+     const tests=['stress','plus5_stress','plus10_stress','combined'].map(n=>by[g][n]);
+     return [regimeNames[g],...tests.map(v=>signed(v.delta)),...tests.map(v=>signed(v.dd_delta))];
+   });
+   return block('周五退出的收益是否集中在一年',badge('完整六段年历 · '+costLabel(cost)),
+    table(['入场分组','2021','2022','2023','2024','2025','2026*','总变化','扣最佳年','扣 2025'],rows,'flat',6)+
+    more('相同信号延后 5、10、15 分钟执行　·　固定压力成本',
+    table(['分组','原时点','延 5 分','延 10 分','延 15 分','原回撤差','延 5 分','延 10 分','延 15 分'],delays),'latency'),
+   '比较周五退出减 C05 的原始成交，每年只计算该年变化。扣最佳年与扣 2025 保留其他各年的成交。延后入场的回撤差按该环境对应的日盈亏重新累计，不能相加。','cu-year');
+ }
+ if(page===cf){
+   const x=data.stability.cotton[cost];
+   const rows=data.identical.filter(v=>v.cost===cost);
+   return block('相近的空头规则提供了多少独立信息',badge('固定 2021 年起 · '+costLabel(cost)),
+    totals([['方案数',x.arms],['不同提交日历',x.schedules],['不同成交路径',x.different],['盈利方案',x.profitable],['去重后盈利',x.distinct_positive]])+
+    more('检查相同成交与费用变化',table(['账户','与谁成交相同','笔数','失效退出','毛利变化','成本节省','净额变化','去 2022 净额'],rows.map(r=>[accountLink(r.account,r.account),r.fills===r.account?'—':r.fills,r.trades,r.invalid,signed(r.gross_change),signed(r.cost_saving),signed(r.net_change),signed(r.outside_2022)]),'small'),'duplicates'),
+    '每组变化都相对同一原始信号。成交合约、进出时间、方向和逐日现金流全部相同视为一条路径。不同路径仍有可能共同受益于同一轮行情。');
+ }
+ if(page!==pp)return '';
+ const focus=R[k]?.root||data.picks[pp];
+ const rows=data.ages.filter(r=>r.restart===+year&&[focus,'AV+'+focus].includes(r.account));
+ const list=[];
+ for(const q of [focus,'AV+'+focus])for(const [mode,name] of Object.entries(stageNames)){
+  const v=rows.filter(r=>r.account===q&&r.method===mode).sort((a,b)=>a.horizon-b.horizon);
+  list.push([q,name,...v.map(r=>r.horizon+' 日　'+signed(r.net)),...v.map(r=>money(r.dd)),...v.map(r=>cashChange(r.versus_av))]);
+ }
+ return block('缩短或延长持仓上限',badge(focus+' · '+year+' 年起 · 固定压力成本'),
+ table(['账户','退出','缩短净额','原净额','延长净额','短回撤','原回撤','长回撤','短比 AV','原比 AV','长比 AV'],list),
+ '固定多头信号、风险、止损和成本，分别将原定持有天数缩短或延长四分之一。共仓账户保留原空头的持有规则。不同多头规则使用的信号不同，只比较同一行的持有期。','ages');
+}
 function stream(){
  if(isPool){
   return cards()+references()+copper()+filterStudy()+stageStudy()+
@@ -407,15 +444,15 @@ function stream(){
     '<div id="screen">'+screening(filter)+'</div>','此表固定 2021 年起和压力成本，分段空仓重算。先展示初筛入围方案，再按全期净额排列。初筛后不补录。')+
    pairPanel(pp)+familyPanel(pp)+familyPanel(cf);
  }
- if(page===cu)return copper();
- if(page===cf)return filterStudy()+pairPanel(cf)+familyPanel(cf);
- return stageStudy()+pairPanel(pp)+familyPanel(pp);
+ if(page===cu)return copper()+stability();
+ if(page===cf)return filterStudy()+stability()+pairPanel(cf)+familyPanel(cf);
+ return stageStudy()+stability()+pairPanel(pp)+familyPanel(pp);
 }
 function render(){
  if(isPool)intro();else ruleIntro();
  changeBar();
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
- const primary=overview(m,z,b);
+ const primary='<div id="primary">'+overview(m,z,b)+'</div>';
  const anchor=isPool?'<div class="kicker">原组合　 /　五品种单仓　 /　未作调整</div><h2>生猪等原策略的组合对照</h2>':'';
  $('report').innerHTML=(isPool?stream()+anchor+primary:primary+splitReview(m)+stream())+intraday(m,z)+duration(m)+flow(m)+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
  (markets.includes(page)?block('全部独立方案',badge('固定全期压力成本'),screening(page),'每段单独从空仓重跑。带星号年份仅到 2026 年 12 月 21 日。'):'');
