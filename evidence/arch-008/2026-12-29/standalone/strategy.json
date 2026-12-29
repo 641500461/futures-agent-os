@@ -1,0 +1,369 @@
+{
+  "task": "ARCH-008",
+  "parent": "dfc3dea",
+  "recorded": "2026-12-29T11:03:34+00:00",
+  "mode": "pure_script",
+  "promotion_eligible": false,
+  "order_authority": false,
+  "change_weekly": false,
+  "dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "products": [
+    "CZCE.CF",
+    "SHFE.cu",
+    "DCE.pp"
+  ],
+  "funds": 1000000,
+  "budget_ppm": {
+    "CZCE.CF": 5000,
+    "SHFE.cu": 5000,
+    "DCE.pp": 1500,
+    "joint": 5000
+  },
+  "reference": {
+    "CZCE.CF": "FL",
+    "SHFE.cu": "CA",
+    "DCE.pp": "AV"
+  },
+  "inputs": {
+    "sdk": "3.10.2",
+    "kind": "CLOSED_ARCHIVE",
+    "seconds": [
+      300,
+      86400
+    ],
+    "derive": [
+      900,
+      3600,
+      "prior complete week"
+    ],
+    "scope": "../../2026-12-23/specialized/use.json",
+    "control": "../../2026-12-28/overnight/collection.json",
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "processes": 1,
+    "stop": "On pause, quota, denial, roll mismatch, incomplete main session or unresolved exit. PP deferred only. Reconcile prior derived state and all three original controls before any claim. No new weekly data."
+  },
+  "slots": {
+    "A": [
+      600,
+      630
+    ],
+    "L": [
+      855,
+      870
+    ]
+  },
+  "rules": {
+    "F01": {
+      "p": "CZCE.CF",
+      "title": "持仓扩张突破",
+      "slot": "A",
+      "style": "trend",
+      "desc": "突破前 10 日高低点，周线同向，合约持仓量高于昨收且首小时成交量高于昨早"
+    },
+    "F02": {
+      "p": "CZCE.CF",
+      "title": "周趋势回撤",
+      "slot": "A",
+      "style": "trend",
+      "desc": "20 日趋势与周线同向，过去三日逆向，首小时重新站到五日均价的趋势方向"
+    },
+    "F03": {
+      "p": "CZCE.CF",
+      "title": "假突破回归",
+      "slot": "A",
+      "style": "fade",
+      "desc": "早盘单侧越过前五日极值后收回，末 15 分钟确认反转，持仓量未增"
+    },
+    "F04": {
+      "p": "CZCE.CF",
+      "title": "收缩后首推",
+      "slot": "A",
+      "style": "trend",
+      "desc": "前五日平均真实波幅不超过前二十日的八成，首小时突破昨日区间且收于自身外侧四分位"
+    },
+    "F05": {
+      "p": "CZCE.CF",
+      "title": "夜盘过冲修复",
+      "slot": "A",
+      "style": "day",
+      "desc": "夜盘相对前收超过半个日波幅，早盘回到夜盘中点的另一侧且最后一刻继续修复"
+    },
+    "F06": {
+      "p": "CZCE.CF",
+      "title": "库存换手",
+      "slot": "L",
+      "style": "trend",
+      "desc": "前五天仓增，合约收盘突破二十日收盘区间，下午方向与完整周线一致"
+    },
+    "F07": {
+      "p": "CZCE.CF",
+      "title": "午后吸收抛压",
+      "slot": "L",
+      "style": "fade",
+      "desc": "日盘越过昨日单侧极值后收回，下午反转收进日盘反向外四分位，持仓量未增"
+    },
+    "F08": {
+      "p": "CZCE.CF",
+      "title": "隔夜惯性",
+      "slot": "L",
+      "style": "night",
+      "desc": "日盘同向穿过昨日区间，首小时和午后同向且持仓量增加"
+    },
+    "F09": {
+      "p": "CZCE.CF",
+      "title": "隔夜回归",
+      "slot": "L",
+      "style": "night",
+      "desc": "相对昨收偏离至少 0.75 个日波幅，持仓量未增，末 15 分钟反向"
+    },
+    "F10": {
+      "p": "CZCE.CF",
+      "title": "高低区间回踩",
+      "slot": "L",
+      "style": "trend",
+      "desc": "五日均价与二十日均价、二十日动量同向，日盘触及十日均价后回到趋势一侧，午后确认"
+    },
+    "C01": {
+      "p": "SHFE.cu",
+      "title": "内外时段接力",
+      "slot": "A",
+      "style": "run",
+      "desc": "夜盘涨跌达到前日波幅均值四分之一，首小时突破夜盘区间，周线同向"
+    },
+    "C02": {
+      "p": "SHFE.cu",
+      "title": "夜盘缺口回补",
+      "slot": "A",
+      "style": "day",
+      "desc": "夜盘偏离前收至少 0.4 个日波幅，日盘在首小时收回一半，末 15 分钟同向回补"
+    },
+    "C03": {
+      "p": "SHFE.cu",
+      "title": "开盘扫损回收",
+      "slot": "A",
+      "style": "fade",
+      "desc": "首小时单侧突破夜盘区间后反向收回至夜盘中点另一侧，最后 15 分钟确认"
+    },
+    "C04": {
+      "p": "SHFE.cu",
+      "title": "窄幅平台再启动",
+      "slot": "A",
+      "style": "run",
+      "desc": "前五日波幅收缩，早盘突破五日极值，持仓量增加且首小时量高于昨早"
+    },
+    "C05": {
+      "p": "SHFE.cu",
+      "title": "顺势过夜回撤",
+      "slot": "A",
+      "style": "trend",
+      "desc": "近 20 日与 60 日方向一致，夜盘逆向，首小时回到昨收趋势一侧并同向推进"
+    },
+    "C06": {
+      "p": "SHFE.cu",
+      "title": "日盘趋势接力",
+      "slot": "L",
+      "style": "night",
+      "desc": "日内和夜盘方向一致，下午再突破首小时区间，日盘收于外四分位"
+    },
+    "C07": {
+      "p": "SHFE.cu",
+      "title": "铜价强弱转换",
+      "slot": "L",
+      "style": "night",
+      "desc": "夜盘偏离前收至少四分之一日波幅，日盘穿回昨收，午后同向且日盘收于反向外四分位"
+    },
+    "C08": {
+      "p": "SHFE.cu",
+      "title": "尾盘缩量反转",
+      "slot": "L",
+      "style": "fade",
+      "desc": "相对昨天偏离至少一个日波幅，持仓量缩减，午后已逆向"
+    },
+    "C09": {
+      "p": "SHFE.cu",
+      "title": "区间突破回测",
+      "slot": "L",
+      "style": "run",
+      "desc": "首小时收出前一日区间，此后回试边界但所有十五分钟收盘守住边界，午后再顺势"
+    },
+    "C10": {
+      "p": "SHFE.cu",
+      "title": "周线趋势突破",
+      "slot": "L",
+      "style": "trend",
+      "desc": "突破前十日收盘区间，20 日与完整周线同向，日盘持仓量增加"
+    },
+    "P01": {
+      "p": "DCE.pp",
+      "title": "月差弱化反弹空",
+      "slot": "A",
+      "style": "trend",
+      "desc": "主力贴水且月差近五日继续走弱，20 日下行，首小时高点触及五日均价后向下收回"
+    },
+    "P02": {
+      "p": "DCE.pp",
+      "title": "贴水修复多",
+      "slot": "A",
+      "style": "run",
+      "desc": "主力贴水、五日月差回升、早盘突破昨日上沿且持仓量增加"
+    },
+    "P03": {
+      "p": "DCE.pp",
+      "title": "升水回撤多",
+      "slot": "A",
+      "style": "trend",
+      "desc": "主力升水、近五日月差不弱，周线向上，首小时探及五日均价后收复"
+    },
+    "P04": {
+      "p": "DCE.pp",
+      "title": "月差偏离回归",
+      "slot": "A",
+      "style": "fade",
+      "desc": "昨收月差位于过去 20 日两端各三位，今早月差与主力同向离开极端，主力首小时同向"
+    },
+    "P05": {
+      "p": "DCE.pp",
+      "title": "夜盘弱势延续",
+      "slot": "A",
+      "style": "day",
+      "desc": "夜盘及早盘同向下跌，主力贴水或月差走弱，收于昨低以下且昨低未在早盘开盘前跌穿"
+    },
+    "P06": {
+      "p": "DCE.pp",
+      "title": "趋势跌破持有",
+      "slot": "L",
+      "style": "trend",
+      "desc": "主力月差前收为负或近五日下行，午后收破十日最低收盘，二十日趋势向下"
+    },
+    "P07": {
+      "p": "DCE.pp",
+      "title": "空头回补",
+      "slot": "L",
+      "style": "fade",
+      "desc": "周线向下，日盘下破昨低又收回，合约减仓、尾盘回升，且前五日月差回升"
+    },
+    "P08": {
+      "p": "DCE.pp",
+      "title": "远近月同向",
+      "slot": "L",
+      "style": "night",
+      "desc": "早盘近远月相对昨收同向，午后维持方向并收出首小时区间，五日月差变化同向"
+    },
+    "P09": {
+      "p": "DCE.pp",
+      "title": "隔夜去库存",
+      "slot": "L",
+      "style": "night",
+      "desc": "近五日月差走弱，尾盘跌破昨日区间且合约增仓"
+    },
+    "P10": {
+      "p": "DCE.pp",
+      "title": "低波动重估",
+      "slot": "L",
+      "style": "run",
+      "desc": "日波幅收缩后日盘突破五日极值，主力相对后月的强弱变化与突破方向相同"
+    }
+  },
+  "exits": {
+    "trend": {
+      "label": "中期跟踪",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "lock"
+    },
+    "run": {
+      "label": "短波段跟踪",
+      "age": 5,
+      "dist_pct": [
+        60,
+        40,
+        60
+      ],
+      "kind": "lock"
+    },
+    "fade": {
+      "label": "反转波段",
+      "age": 4,
+      "dist_pct": [
+        50,
+        40,
+        50
+      ],
+      "kind": "cap"
+    },
+    "day": {
+      "label": "日内",
+      "age": 0,
+      "dist_pct": [
+        30,
+        30,
+        30
+      ],
+      "kind": "day"
+    },
+    "night": {
+      "label": "跨夜至次日早盘",
+      "age": 1,
+      "dist_pct": [
+        50,
+        40,
+        50
+      ],
+      "kind": "overnight"
+    }
+  },
+  "execution": [
+    "All independent accounts have their own CNY 1,000,000 ledger. One lot per signal for primary inference. All five original portfolio exposures, including the hog strategy and sizes, are untouched.",
+    "Use latest fully observable same-contract ATR14. Distances are percent of ATR by CF/CU/PP, ceil to tick min 4. Open band 1/4 ATR min 2 ticks. Opening +5/+10/+15, original age 3/4 and 5/4, same exit rule. Day 14:45, 14:30,14:50. Night exit next trading day 10:00, 09:45,10:30. Roll or final day override. 2R trailing stop updated at daily close, lock in cost basis after 1R for trend/run, 2R target for fade, stop first. Include original fee, margin and stressed slippage; next actual open on adverse gap. Record original mark traces only.",
+    "One decision per rule and date. No intra-date reuse. No cross-product P&L or future outcomes in signals. Earlier closed decisions stay frozen. Optional PP sizing only after one-lot evaluation, same cap and impact as previous research."
+  ],
+  "design": {
+    "discovery": [
+      2021,
+      2022,
+      2023
+    ],
+    "check": [
+      2024
+    ],
+    "locked": [
+      2025,
+      2026
+    ],
+    "starts": [
+      2021,
+      2023,
+      2025
+    ],
+    "window": 252,
+    "initial": "Before viewing 2025 onward results, select using flat 2021–23 then separately reset 2024. Use stressed costs, ≥12 closed trades total in discovery, at least 2 winning discovery years, positive without best trade, positive in 2024 with at least two fills, and positive combined net at each of +5/+10/+15 under stress. No risk or funding breach in either baseline. Don’t relax failing rules.",
+    "rotation": "Two algorithmic controls per product from 2023 through 2026. Rank rules using earlier whole years only. Require ≥8 trades, positive stress without best, ≥ half prior years positive, positive in each +5/+10/+15 aggregate. Rank descending min(stress ex1, delay5 net, delay10 net, delay15 net)/max(stress DD, 1 CNY), then rule key. Take the first or the first three on one shared seat, earliest time then lower risk then key. No eligible rules means cash. Never reset past realized prices for choosing tactics. No pooled account profits used.",
+    "validation": "Show every primary result, both resets, two costs, case table, annuals, pre-2025 seal, loss-of-best, leave-three-out, extra tick each side, timing, rolling restarts, and the inherited absolute screen on 2021 and 2023 without reducing multiple test correction. Strict qualification additionally requires prescreen and independent late positive 2025 and 2026, stress ex1>0 there, ≥2 trades each late year, no late funding failure. Research only. Adaptive controls cannot qualify as pre-existing 2021 signals.",
+    "placement": "Only pre-screened standalone rules get supplemental tests. First isolate a rule when no same-symbol original reservation or existing position as observed by then. Then add to the original one-seat portfolio only in original priority order. Base 10:00 signals precede new 10:00 signals. No looking forward to bar completion, PP retests, new hog signals or future exit. No alteration of HS. Record and reject any candidate that changes even one hog posting. Never adopt on slot gains alone. No changes to weekly scope, a live service, orders or admission."
+  },
+  "statistics": {
+    "draws": 200000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "wide": 5000,
+    "account_family": 2000,
+    "difference_family": 3000,
+    "reason": "Include prior 1510 and 2506 family counts plus headroom for every new account and pair. Non-positive raw mean not tested. No standalone trial is evidence of stable future performance."
+  }
+}
