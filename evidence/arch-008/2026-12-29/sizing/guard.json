@@ -1,0 +1,31 @@
+{
+  "context": "Secondary stress follow-up only. After observing reserve-weighted overages and an adverse late copper fill. Treat all controls as in-sample. No change to the primary family, gate, weekly or live policy.",
+  "groups": [
+    "base",
+    "open",
+    "noon",
+    "fade",
+    "flow",
+    "end",
+    "pair",
+    "dual"
+  ],
+  "sizes": {
+    "two": "Equal half of 0.50% aggregate risk for core target",
+    "three": "Equal third for core target"
+  },
+  "rule": "Use dynamic sleeve cap 0.15% for all non-core exposure; cap each non-core order at one lot. For multiple core lots limit to 10% of capital in reserve, plus a target share of the fixed total risk (independent of occupation). Test against the impact charge doubled on additional lots in the target. Use original risk and reserve for the hard caps, including one extra tick each side per additional lot. Soft target may round to one within all hard caps. Preserve all timing, singleton, product and cash constraints.",
+  "comparisons": "Each vs same group dynamic and reserve; every augmented group vs same size base.",
+  "statistics": {
+    "levels": 1140,
+    "contrasts": 1704,
+    "wide": 5000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "draws": 200000
+  },
+  "checks": "Same 20 cases and both starts. Report 16 accounts even on failure. Inspect sleeve effect on P&L, after-year, ex3, single misses, 252-day fresh windows and 1,024 shared late/miss calendars for the two tail-swing follow-ups and the matched pure cores. No promotion."
+}
