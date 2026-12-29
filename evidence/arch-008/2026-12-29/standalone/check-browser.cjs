@@ -1,0 +1,111 @@
+'use strict';
+// Local, offline, desktop-only verification. The module is supplied by the operator's existing Playwright installation.
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PW?path.dirname(process.env.PW):'playwright');
+
+const markets=['CZCE.CF','SHFE.cu','DCE.pp'];
+const names=['compare',...markets.map(p=>'products/'+p+'-report')];
+const stats={pages:0,views:0,rows:0,drilldowns:0,charts:0,links:0,filters:0,empty:0};
+function url(file){return pathToFileURL(path.join(__dirname,file+'.html')).href}
+
+async function verify(){
+ const browser=await chromium.launch({headless:true,...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
+ try{
+   const page=await browser.newPage({locale:'zh-CN',offline:true,viewport:{width:1440,height:920}});
+   const errors=[];
+   page.setDefaultTimeout(4500);
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push('external request')});
+   for(const name of names){
+     await page.goto(url(name));
+     assert.deepEqual(errors,[]);
+     stats.pages++;
+     const home=name==='compare';
+     if(home){
+       for(const [j,market] of ['all',...markets,'all'].entries()){
+         await page.locator('[data-market="'+market+'"]').click();
+         assert.equal(await page.locator('#screen tbody tr').count(),market==='all'?30:10);
+         stats.filters++;
+       }
+       const all=await page.locator('a').evaluateAll(z=>z.map(a=>a.href));
+       assert.equal(all.filter(u=>!u.startsWith('file:')).length,0);
+       for(const m of markets){
+         const l=page.locator('.grid a[href*="'+m+'"]').last();
+         await l.click();assert.ok(page.url().includes(m+'-report.html#'));
+         assert.ok(await page.locator('#account').inputValue());
+         await page.locator('nav a').first().click();
+         assert.equal(page.url(),url('compare'));
+         stats.links+=2;
+       }
+     }else{
+       assert.equal(await page.locator('[data-choose]').count(),10);
+       const last=page.locator('[data-choose]').last();
+       const key=await last.getAttribute('data-choose');
+       await last.click();assert.equal(await page.inputValue('#account'),key);
+     }
+     const codes=home?['original']:await page.locator('#account option').evaluateAll(z=>z.map(o=>o.value));
+     assert.equal(codes.length,home?1:13);
+     for(const k of codes){
+       if(!home)await page.selectOption('#account',k);
+       for(const y of ['2021','2023','2025']){
+         await page.locator('[data-start="'+y+'"]').click();
+         for(const c of ['base','stress']){
+           await page.locator('[data-cost="'+c+'"]').click();
+           const result=await page.evaluate(({k,y,c,home})=>{
+             const pick=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+             const amount=s=>Math.round(Number(s.replaceAll(',',''))*100);
+             const m=JSON.parse(pick('#payload').textContent).records[k].baseline[y][c];
+             const annual=all('#report section:nth-of-type(2) tbody tr');
+             const count=annual.reduce((n,r)=>n+Number(r.cells[1].textContent),0);
+             const net=annual.reduce((n,r)=>n+amount(r.cells[8].textContent),0);
+             const cash=amount(pick('#report .totals b').textContent);
+             const ids=all('[id]').map(z=>z.id);
+             return {
+              count,net,cash,match:m.trades===count&&net===cash&&m.net===net,
+              selected:(home||pick('#account').value===k)&&pick('[data-start][aria-pressed=true]').dataset.start===y&&pick('[data-cost][aria-pressed=true]').dataset.cost===c,
+              inline:all('[data-fill]').length===count&&annual.length===2027-Number(y)&&all('#cases tbody tr').length===20,
+              unique:new Set(ids).size===ids.length,
+              missing:document.body.innerText.match(/NaN|undefined|Infinity|\[object Object\]/g),
+              wide:document.documentElement.scrollWidth>innerWidth
+             }
+           },{k,y,c,home});
+           assert.deepEqual(errors,[]);
+           assert.ok(result.selected&&result.inline&&result.unique&&result.match&&!result.missing&&!result.wide,JSON.stringify({k,y,c,result}));
+           stats.views++;stats.rows+=result.count;
+           await page.locator('#daily-chart').hover({position:{x:255,y:80}});
+           assert.match(await page.locator('#chart-tip').innerText(),/当日/);
+           stats.charts++;
+           if(result.count){
+             const cell=page.locator('[data-fill]').last();
+             const parent=cell.locator('xpath=ancestor::tr');
+             const entry=await parent.locator('td').nth(1).innerText();
+             await cell.click();
+             assert.ok((await page.locator('dialog[open] h2').innerText()).includes(entry));
+             assert.equal(await page.locator('dialog table:last-of-type').count(),2);
+             assert.equal(await page.locator('dialog table').last().locator('tbody tr').count(),3);
+             assert.ok(await page.locator('dialog table').first().locator('tbody tr').count());
+             await page.keyboard.press('Escape');stats.drilldowns++;
+           }else stats.empty++;
+           if(y==='2021'&&c==='stress'){
+             await page.selectOption('#byyear','2025');
+             const n=Number(await page.locator('#report section:nth-of-type(2) tbody tr').nth(4).locator('td').nth(1).textContent());
+             assert.equal(await page.locator('[data-fill]').count(),n);
+             stats.filters++;
+           }
+         }
+       }
+     }
+     await page.setViewportSize({width:1120,height:800});
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     await page.setViewportSize({width:1440,height:920});
+     assert.deepEqual(errors,[]);
+     console.log('Verified',name,stats.views);
+   }
+   assert.equal(stats.views,240);assert.equal(stats.rows,8601);
+   assert.equal(stats.drilldowns+stats.empty,stats.views);
+   console.log(JSON.stringify(stats));
+ }finally{await browser.close()}
+}
+verify().catch(e=>{console.error(e);process.exitCode=1});

@@ -26,6 +26,7 @@ from solo_rules import (
     require,
 )
 from solo_collect import INDEX
+from solo_audit import OUT as AUDIT
 from solo_book import build, measured
 from solo_eval import ROT, SUMMARY, CASH, RANK, POOL, PRODUCT, schedule, run
 from solo_select import SEAL
@@ -53,7 +54,9 @@ LATE = dict(
     without_best="后段去最大盈利单后不赚钱",
     funding="后段风险或资金越限",
 )
-ORIGINAL = {CORE[p]: "原策略 · " + v for p, v in zip(GROUP, ("棉花动量与突破", "沪铜突破保护", "聚丙烯回抽空"), strict=True)}
+ORIGINAL = {
+    CORE[p]: "原策略 · " + v for p, v in zip(GROUP, ("棉花动量与突破", "沪铜突破保护", "聚丙烯回抽空"), strict=True)
+}
 LABEL = {
     **LABEL,
     "delay": "延后 15 分钟",
@@ -88,7 +91,7 @@ def describe(k):
     e = EXITS[r["style"]]
     cap = e["dist_pct"][idx]
     return dict(
-        title=r["title"],
+        title={"C08": "尾盘减仓反转", "F06": "增仓与突破", "P09": "月差走弱隔夜空"}.get(k, r["title"]),
         style=e["label"],
         desc=r["desc"] + "。",
         timing=r["slot"],
@@ -245,6 +248,7 @@ def source_data():
         summary=report,
         metrics=read(CASH)["accounts"],
         rolling=read(SUMMARY_WINDOWS),
+        audit=read(AUDIT),
         placement=read(PLACEMENT),
         nomination=read(SEAL)["rules"],
         venues=venue_data(),
@@ -252,6 +256,20 @@ def source_data():
         labels=dict(why=WHY, scenarios=LABEL, reasons=REASONS, failed=FAILURES, early=EARLY, late=LATE),
         plan=read(HERE / "report-plan.json"),
     )
+
+
+def attribution(audit):
+    return {
+        y: {
+            c: dict(
+                rows["metrics"],
+                missed={f: v for f, v in rows["omission"].items() if f != "series"},
+                sensitivity={f: v for f, v in rows["concentration"].items() if f not in ("halves", "annual")},
+            )
+            for c, rows in z.items()
+        }
+        for y, z in audit.items()
+    }
 
 
 def panel(p, data, agendas, tables, pace):
@@ -283,6 +301,7 @@ def panel(p, data, agendas, tables, pace):
             rolling=data["rolling"][k],
             nomination=data["nomination"].get(k),
             selection=ref["rotation"].get(k),
+            attribution=attribution(data["audit"][k]) if k in PRODUCT else None,
         )
         if k in SPECS:
             e = records[k]["nomination"]
