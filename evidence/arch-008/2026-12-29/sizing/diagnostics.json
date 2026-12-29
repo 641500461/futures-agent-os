@@ -1,0 +1,43 @@
+{
+  "names": [
+    "old4.one",
+    "old5.one",
+    "base.one",
+    "base.reserve",
+    "base.risk",
+    "base.dynamic",
+    "flow.one",
+    "flow.dynamic",
+    "open.dynamic",
+    "noon.dynamic",
+    "day.dynamic",
+    "swing.dynamic",
+    "rotate.dynamic",
+    "pair.dynamic",
+    "dual.dynamic",
+    "balanced.dynamic"
+  ],
+  "cost": "stress",
+  "starts": [
+    2021,
+    2023
+  ],
+  "seed": 20261229,
+  "mixes": 1024,
+  "miss": 0.1,
+  "late": 0.5,
+  "mixed": "Independently per calendar date, 10% skips (full risk stays reserved to close) then conditional 50% delay by 15 minutes. Share the draws across accounts. Recompute holdings, cash, admission and sizing each time. Report distribution, not a significance test.",
+  "omissions": "Replay with one product completely removed, and then separately with each accepted trade omitted on its attempt. Contrast with removing 3 largest winners without freeing risk. Separate missed-order tests preserve the original attempt today.",
+  "windows": [
+    126,
+    252
+  ],
+  "stride": 21,
+  "window_rule": "Fresh 1M capital, flat. Include marked equity to last close only for trades opened within window. Reuse earlier decision features, no liquidation assumption on last day. Anchor backwards from archive end and add first date. Also perform Jan 1 reset per year.",
+  "additional": [
+    "impact",
+    "partial",
+    "supp_delay"
+  ],
+  "extra": "Stress with a further one tick EACH SIDE for every additional lot, stress with only one filled lot, or stress with only supplemental orders delayed. Remain descriptive research even if all checks pass."
+}
