@@ -2,6 +2,7 @@
 
 import csv
 from collections import Counter
+from pathlib import Path
 import re
 import pytest
 from transfer_rules import (
@@ -170,9 +171,20 @@ def test_publication_is_research_only():
         assert result["mode"] == "pure_script" and result["authority"] == "research_only"
         assert not result["promotion"] and not result["schedule_change"]
     for f in ("ROADMAP.md", "HANDOFF.md"):
-        header = (ROOT / "docs" / f).read_text(encoding="utf-8").split("\n## ")[0]
+        # Newer studies prepend sections. Verify this publication by its own directory.
+        sections = (ROOT / "docs" / f).read_text(encoding="utf-8").split("\n## ")
+        marker = f"../{HERE.relative_to(ROOT).as_posix()}/compare.html"
+        (header,) = [s for s in sections if marker in s]
         assert "IN_PROGRESS" in header and "INDEPENDENT_REVIEW_PENDING" in header
-        for link in re.findall(r"\]\(([^)]+)\)", header):
+        links = re.findall(r"\]\(([^)]+)\)", header)
+        assert {Path(s).name for s in links} == {
+            "compare.html",
+            "report.html",
+            "README.md",
+            "METHOD.md",
+            "verification.json",
+        }
+        for link in links:
             t = (ROOT / "docs" / link).resolve()
             assert t.is_file() and t.parent == HERE
 
