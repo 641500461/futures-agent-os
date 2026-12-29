@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STAGES = {
-    "numeric": ("collect", "select", "eval", "placement", "audit"),
+    "numeric": ("collect", "select", "eval", "placement", "overlap", "audit"),
     "windows": ("windows",),
     "reports": ("output",),
 }

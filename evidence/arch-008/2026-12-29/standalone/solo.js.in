@@ -91,7 +91,7 @@ function focus(){
   return S.selected.map(n=>{
     const a=A[n],p=overlay.details[n]['2021'].stress,d=p.delta;
     return block('初筛入围　·　'+tag(n),status(n),totals([['单独做',signed(base(n).net)],['与原策略错开',signed(p.shadow.net)],['组合内新单',signed(p.direct.net)],['原单变化',signed(p.rescheduled)],['组合净增量',signed(d.delta)],['生猪保留',p.hog.same+' / '+p.hog.before]])+
-     `<p class="note">${p.hog.identical?'生猪逐笔结果相同。':'模拟加入后改变了生猪交易，按约定否决。'}${why(n)}。<a href="${link(a.product,n)}">查看所有复核条件 →</a></p>`,
+     `<p class="note">${p.hog.identical?'生猪逐笔结果相同。':'模拟加入后改变了生猪交易，按约定否决。'}${why(n)}。<a href="${link(a.product,n)}">查看交易冲突与复核 →</a></p>`,
     '均为全期压力成本。组合净增量等于组合内新增交易净额加上原交易变化。所有加入测试都在独立副本中完成。');
   }).join('');
 }
@@ -145,6 +145,15 @@ function supplement(){
  '错开交易会跳过已有仓位或已预留时段的信号。组合测试则保留全部原信号，同一时刻原信号优先。两项测试分别运行，不能相加。');
 }
 
+function conflicts(){
+ const a=data.displacement[k]?.[year]?.[cost];
+ if(!a)return '';
+ const names={missed:'未成交',released:'新增成交',resized:'手数变化'};
+ const rows=a.changes.map(v=>[v.day,v.rule,names[v.change],v.seat||'—',v.seat_exit?.replace('T',' ')||'—',signed(v.original),signed(v.current),signed(v.delta)]);
+ return more('原策略成交变化　'+rows.length+' 笔',
+  table(['交易日','原规则','变化','占仓规则','占仓规则离场时刻','原净额','加入后净额','差额'],rows)+
+  `<p class="note">同一日期平仓后不重复使用仓位。未成交行标出加入后的占仓规则，新增成交行标出原组合当时的占仓规则。最大负差额为 ${signed(a.largest_loss)} 元，仅去掉这笔差额，组合总增量仍为 ${signed(a.without_largest)} 元。这是固定账本拆分，没有调整交易条件。</p>`,'conflicts',true);
+}
 function attribution(m){
  const d=m.attribution?.[year]?.[cost];
  if(!d)return '';
@@ -265,7 +274,7 @@ function render(){
  if(isPool)home();else ruleIntro();
  changeBar();
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
- $('report').innerHTML=overview(m,z,b)+splitReview(m)+supplement()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+ $('report').innerHTML=overview(m,z,b)+splitReview(m)+supplement()+conflicts()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
  (isPool?'':block(V[page].name+'的十条独立规则',badge('固定全期压力成本'),screening(page)+decisionNotes()));
  $('appendix').innerHTML=appendix();
 }

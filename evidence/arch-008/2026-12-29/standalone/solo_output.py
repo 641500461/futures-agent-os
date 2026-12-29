@@ -27,6 +27,7 @@ from solo_rules import (
 )
 from solo_collect import INDEX
 from solo_audit import OUT as AUDIT
+from solo_overlap import LEDGER
 from solo_book import build, measured
 from solo_eval import ROT, SUMMARY, CASH, RANK, POOL, PRODUCT, schedule, run
 from solo_select import SEAL
@@ -250,6 +251,7 @@ def source_data():
         rolling=read(SUMMARY_WINDOWS),
         audit=read(AUDIT),
         placement=read(PLACEMENT),
+        displacement=read(LEDGER),
         nomination=read(SEAL)["rules"],
         venues=venue_data(),
         picks={p: chosen(a, p) for p in GROUP},
@@ -341,6 +343,7 @@ def panel(p, data, agendas, tables, pace):
         venues=data["venues"],
         summary=ref,
         placement=data["placement"],
+        displacement=data["displacement"],
         records=records,
         tickets=[json.loads(v) for v in intern],
         currency="fen",
