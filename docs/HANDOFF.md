@@ -1,3 +1,13 @@
+## ARCH-008 三个品种的独立策略与单仓机会成本（2026-12-29）
+
+`IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。以 `dfc3dea` 为基准，`6f59486` 固定规则，`1d52880` 在后八个季度的新决策采集前固定名单。2021-01-04 至 2026-12-21，24 个季度，1,446 个交易日。使用 5 分钟和日线，派生 15 分钟、首小时及完整周线。就地复算不需要再次联网，运行 `PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/standalone/verify_standalone.py --stage all`。
+
+- 原单仓账户加压净利 188,936.88 元，生猪 17 笔、124,557.20 元，原有成交逐笔相同。棉花 F09 单独赚 2,163.60 元，避开原棉花策略亏 1,736.20 元。加入试验里新增交易亏 1,417.40 元，原有交易变化少赚 19,916.98 元。保留原组合。
+- 沪铜 C05 是事后观察重点。38 笔加压盈利 98,235.66 元，去前三笔后为正，但 2024 年亏 6,391.18 元，2023 年重启去前三笔后亏 6,533.52 元，校正下界为负。聚丙烯 P03 全期 16 笔、去前三笔后亏 2,787 元。原 AV 同项仍赚 4,220 元。不要用这些已见年份修改预选条件。
+- 30 条新规则均未通过完整历史检验。原周度聚丙烯、玉米和燃料油跟踪与聚丙烯 0.15% 对照保持原状，验证至 2026-12-25。历史研究之外未建立新任务、未修改交易服务或授予任何执行权限。模型与复核状态见本轮记录。
+
+[三个品种比较](../evidence/arch-008/2026-12-29/standalone/compare.html) · [棉花](../evidence/arch-008/2026-12-29/standalone/products/CZCE.CF-report.html) · [沪铜](../evidence/arch-008/2026-12-29/standalone/products/SHFE.cu-report.html) · [聚丙烯](../evidence/arch-008/2026-12-29/standalone/products/DCE.pp-report.html) · [研究结论](../evidence/arch-008/2026-12-29/standalone/README.md) · [方法](../evidence/arch-008/2026-12-29/standalone/METHOD.md) · [复核记录](../evidence/arch-008/2026-12-29/standalone/verification.json)
+
 ## ARCH-008 生猪的组合贡献与午后补充机会（2026-12-29）
 
 `IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。本轮在同一单仓、100 万元初始资金和原风险预算下研究生猪对组合的实际影响，核查沪铜隔夜保护、聚丙烯加手、棉花和豆油日内与波段补充。只用 2021-01-04 至 2026-12-21 的多周期 K 线及衍生记录。不得把历史筛选视为稳定盈利的证明。

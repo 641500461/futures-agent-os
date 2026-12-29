@@ -1,3 +1,11 @@
+## ARCH-008 棉花、沪铜与聚丙烯的独立盈利检验（2026-12-29）
+
+`IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。同一研究任务，保持生猪、原风险预算与每周任务，取消年均笔数目标。在 2021-01-04 至 2026-12-21 的多周期 K 线上分别检验 30 条新规则、6 个逐年复选对照、3 个原策略账户和原五品种单仓组合。固定每个单品种账户一手，三个重启年份、20 种情形共 2,400 份账本。
+
+费用滑点加压后 10 条全期盈利。只用前四年筛出棉花 F09，2025 年亏损，模拟加入后组合少赚 21,334.38 元。沪铜 C05 加压净利 98,235.66 元，2024 年及完整稳定性检查未过。聚丙烯 P03 只有 16 笔，去前三笔后亏损。新策略完整通过 0 条，未调整准入或加入周度名单。
+
+[三个品种比较](../evidence/arch-008/2026-12-29/standalone/compare.html) · [棉花](../evidence/arch-008/2026-12-29/standalone/products/CZCE.CF-report.html) · [沪铜](../evidence/arch-008/2026-12-29/standalone/products/SHFE.cu-report.html) · [聚丙烯](../evidence/arch-008/2026-12-29/standalone/products/DCE.pp-report.html) · [研究结论](../evidence/arch-008/2026-12-29/standalone/README.md) · [方法](../evidence/arch-008/2026-12-29/standalone/METHOD.md) · [复核记录](../evidence/arch-008/2026-12-29/standalone/verification.json)
+
 ## ARCH-008 五品种收益归因和留仓、补充交易复核（2026-12-29）
 
 `IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。保留生猪原有信号、手数和风险上限，比较固定成交、去品种重排、全部搭配、逐笔遗漏与滚动一年窗口。同时重新读取沪铜、棉花和豆油闭市 K 线，复现 267 个既有信号，再比较三种沪铜留仓条件和十个棉花、豆油午后规则。
