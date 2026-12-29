@@ -43,6 +43,10 @@ GROUPS = PLAN["groups"]
 SPECS = {n: (g, m, p) for n, g, m, p in PLAN["plans"]}
 PAIRS = PLAN["pairs"]
 REFERENCE = PLAN["reference"]
+GUARD = read(HERE / "guard.json")
+SECOND = {f"{g}.{m}": (g, m, "pool") for g in GUARD["groups"] for m in GUARD["sizes"]}
+ALL = {**SPECS, **SECOND}
+require(len(ALL) == len(SPECS) + 16, "DISJOINT")
 TESTS = PLAN["statistics"]
 START = prior.START
 CAP = 5000
@@ -129,7 +133,7 @@ class Panel:
         self.paths[s.key] = paths
 
     def agenda(self, name, reverse=False, exclude=None):
-        g, mode, p = SPECS[name]
+        g, mode, p = ALL[name]
         key = (g, p, reverse, exclude)
         if key not in self.menu:
             seq = defaultdict(list)

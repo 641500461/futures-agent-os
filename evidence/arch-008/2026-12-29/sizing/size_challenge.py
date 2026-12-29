@@ -64,12 +64,12 @@ def describe(values):
     )
 
 
-def execution(x, pace, check):
+def execution(x, pace, check, names=WATCH, path=MIXED):
     calendars = list(random_calendars())
     output = {}
     for year in STARTS:
         rows = output[str(year)] = {}
-        for name in WATCH:
+        for name in names:
             paths = []
             for j, mix in enumerate(calendars):
                 b = operate(x, name, "stress", year, mix=mix, audit=False)
@@ -83,16 +83,16 @@ def execution(x, pace, check):
                 dd=describe([a[2] for a in paths]),
             )
             print("Mixed", year, name, len(paths), flush=True)
-    publish(MIXED, output, check)
+    publish(path, output, check)
 
 
 def windows(size):
     return sorted(set(range(len(DAYS) - size, -1, -EXTRA["stride"])) | {0})
 
 
-def stability(x, pace, check):
+def stability(x, pace, check, names=WATCH, path=OUTPUT):
     result = {}
-    for name in WATCH:
+    for name in names:
         data = result[name] = {}
         for cost in BOTH:
             ref = operate(x, name, cost)
@@ -144,7 +144,7 @@ def stability(x, pace, check):
             )
         print("Rebooked", name, flush=True)
         pace.pace()
-    publish(OUTPUT, result, check)
+    publish(path, result, check)
 
 
 if __name__ == "__main__":

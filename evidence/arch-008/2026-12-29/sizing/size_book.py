@@ -6,10 +6,12 @@ from collections import Counter
 from itertools import accumulate
 from types import SimpleNamespace
 
-from size_rules import START, FIRST, DAYS, TIERS, CAP, CASES, SPECS, GROUPS, require, ss
+from size_rules import START, FIRST, DAYS, TIERS, CAP, CASES, ALL, GROUPS, require, ss
 from cashbook import Account, Record, price
 from protect_book import cost_and_path, source, summary
 from swing_book import Priced
+
+CAPPED = ("dynamic", "two", "three")
 
 
 def costs(s, q):
@@ -22,6 +24,15 @@ def desired(mode, core, base, room, slots, s):
         return 1
     if mode == "reserve":
         return max(1, min(5, (base // 10 + 2 * s.tick) // (s.reserve + 2 * s.tick)))
+    if mode in ("two", "three"):
+        if not core:
+            return 1
+        # Additional headroom on marginal lots. Never expand the original cap.
+        aim = base // (400 if mode == "two" else 600)
+        return max(
+            1,
+            min(5, (aim + 4 * s.tick) // (s.risk + 4 * s.tick), (base // 10 + 2 * s.tick) // (s.reserve + 2 * s.tick)),
+        )
     if mode == "risk":
         target = base // 1000
     elif mode == "dynamic":
@@ -42,7 +53,7 @@ def schedule(cash, mode, slots, events, active):
     plan = []
     for s in events:
         own = TIERS[s.p] * capital // 1_000_000
-        supplemental = mode == "dynamic" and s.role != "core"
+        supplemental = mode in CAPPED and s.role != "core"
         target = desired(mode, s.role == "core", capital, remaining, len(used), s)
         qty = risk = reserve = 0
         if s.p in used or len(active) >= slots:
@@ -57,7 +68,7 @@ def schedule(cash, mode, slots, events, active):
             code = "joint"
         elif s.reserve > free:
             code = "capital"
-        elif (supplemental and s.risk > extra) or (mode == "dynamic" and extra < 0):
+        elif (supplemental and s.risk > extra) or (mode in CAPPED and extra < 0):
             code = "sleeve"
         else:
             affordable = min(own, remaining, extra) if supplemental else min(own, remaining)
@@ -134,7 +145,7 @@ def settle(x, s, case, n):
 
 def operate(x, name, case, first=2021, *, journal=None, omit=None, exclude=None, mix=None, span=None, audit=True):
     require(case in CASES and (mix is None or case == "stress"), "EXECUTION_CASE")
-    group, mode, p = SPECS[name]
+    group, mode, p = ALL[name]
     slots = GROUPS[group]["slots"]
     agenda = x.agenda(name, case == "reverse", exclude)
     lo, hi = (FIRST[first], len(DAYS)) if span is None else span
@@ -269,7 +280,7 @@ def validate(b, slots, mode, case):
         if any(t.begin == i for t in v):
             cohorts += 1
             total = source.budget(CAP, prefix[i])
-            if mode == "dynamic":
+            if mode in CAPPED:
                 require(sum(t.risk for t in v if t.role != "core") <= source.budget(1500, prefix[i]), "SLEEVE")
             require(risk <= total and reserve <= prefix[i], "POOL_ADMISSION")
             # Diagnostic only. Charge every overlapping ticket's final loss in full and ignore offsetting gains.
