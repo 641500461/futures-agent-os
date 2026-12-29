@@ -1,0 +1,271 @@
+{
+  "task": "ARCH-008",
+  "parent": "de5fc45",
+  "mode": "pure_script",
+  "promotion_eligible": false,
+  "order_authority": false,
+  "change_weekly": false,
+  "dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "products": [
+    "CZCE.CF",
+    "SHFE.cu",
+    "DCE.pp"
+  ],
+  "funds": 1000000,
+  "budget_ppm": {
+    "CZCE.CF": 5000,
+    "SHFE.cu": 5000,
+    "DCE.pp": 1500,
+    "joint": 5000
+  },
+  "inputs": {
+    "sdk": "3.10.2",
+    "kind": "CLOSED_ARCHIVE",
+    "seconds": [
+      300,
+      86400
+    ],
+    "derive": [
+      900,
+      3600,
+      "prior complete week"
+    ],
+    "scope": "../../2026-12-23/specialized/use.json",
+    "control": "../../2026-12-28/overnight/collection.json",
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "processes": 1,
+    "stop": "Stop on pause, denial, quota, missing executable session, mismatched control or unresolved trade. Match FL, CA, SA (including AV) and C05. Never request later quotes or live sessions.",
+    "reference": "../../2026-12-29/slow/collection.json",
+    "gather": [
+      "CZCE.CF",
+      "SHFE.cu",
+      "DCE.pp"
+    ]
+  },
+  "anchors": {
+    "SHFE.cu": "C05",
+    "CZCE.CF": "FL",
+    "DCE.pp": "AV"
+  },
+  "slots": {
+    "A": [
+      600,
+      630
+    ]
+  },
+  "rules": {
+    "CS1": {
+      "p": "CZCE.CF",
+      "title": "周线下行反抽",
+      "desc": "复核上轮 S1 的空头方向。4 周均线低于 12 周，40 日下跌，首小时触及昨日 MA10 后收回线下，首小时收阴。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS2": {
+      "p": "CZCE.CF",
+      "title": "下行均线受阻",
+      "desc": "20 日下跌，昨日 MA20 低于五日前，首小时反抽触及昨日 MA20 后收在线下且收阴。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS3": {
+      "p": "CZCE.CF",
+      "title": "波幅收缩破位",
+      "desc": "4 周均线低于 12 周，前 5 日平均真实波幅不超过 20 日的八成，首小时收盘跌破此前 10 日最低。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS4": {
+      "p": "CZCE.CF",
+      "title": "上破失败",
+      "desc": "昨日冲破此前 20 日最高却收回区间内，排除双向破位。首小时收阴且低于昨收。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS5": {
+      "p": "CZCE.CF",
+      "title": "增仓下破",
+      "desc": "20 日下跌，近 5 日持仓增加。首小时持仓继续增加，收盘跌破此前 5 日最低。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS6": {
+      "p": "CZCE.CF",
+      "title": "反弹转弱",
+      "desc": "40 日下跌，最近 3 个收盘连续抬高或最近 5 日涨幅至少达到昨日 ATR14。首小时收阴且低于昨收。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS7": {
+      "p": "CZCE.CF",
+      "title": "前低回抽",
+      "desc": "昨日收盘跌破此前 10 日最低，首小时触及旧支撑后收回其下且收阴。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "CS8": {
+      "p": "CZCE.CF",
+      "title": "弱势延续",
+      "desc": "10、40 日均下行，昨日收盘处于 20 日区间底部四分之一，首小时成交量大于昨日同期且收盘跌破昨低。",
+      "slot": "A",
+      "style": "swing"
+    },
+    "PL1": {
+      "p": "DCE.pp",
+      "title": "短线上行回踩",
+      "desc": "5 日与 20 日都上涨，首小时回踩昨日 MA5 后收回，首小时收阳。",
+      "slot": "A",
+      "style": "short"
+    },
+    "PL2": {
+      "p": "DCE.pp",
+      "title": "周线顺势突破",
+      "desc": "4 周均价高于 8 周，首小时收盘突破此前 10 日最高且收阳。",
+      "slot": "A",
+      "style": "medium"
+    },
+    "PL3": {
+      "p": "DCE.pp",
+      "title": "隔夜下跌收复",
+      "desc": "近 10 日上涨，夜盘收在昨收下方，日盘首小时收阳并收复昨收。",
+      "slot": "A",
+      "style": "short"
+    },
+    "PL4": {
+      "p": "DCE.pp",
+      "title": "日内放量上破",
+      "desc": "首小时收阳，成交量大于昨日同期，持仓增加，收盘升破昨高。",
+      "slot": "A",
+      "style": "medium"
+    },
+    "PL5": {
+      "p": "DCE.pp",
+      "title": "跌破后收回",
+      "desc": "近 5 日下跌，首小时跌破此前 5 日最低，收盘回到昨收上方且收阳。",
+      "slot": "A",
+      "style": "short"
+    },
+    "PL6": {
+      "p": "DCE.pp",
+      "title": "近月转强",
+      "desc": "昨收近远月价差较五日前抬高，5 日上涨，首小时回踩昨日 MA10 后收回且收阳。",
+      "slot": "A",
+      "style": "medium"
+    },
+    "PL7": {
+      "p": "DCE.pp",
+      "title": "空头回补",
+      "desc": "20 日下跌，昨日收盘位于 20 日区间下四分之一，首小时减仓、收阳且升破昨高。",
+      "slot": "A",
+      "style": "short"
+    },
+    "PL8": {
+      "p": "DCE.pp",
+      "title": "收缩后启动",
+      "desc": "近 5 日平均真实波幅不超过 20 日的八成，昨日 MA5 高于 MA20，首小时收阳并升破此前 5 日最高。",
+      "slot": "A",
+      "style": "medium"
+    }
+  },
+  "exits": {
+    "swing": {
+      "label": "棉花 20 日",
+      "age": 20,
+      "dist_pct": [
+        100,
+        50,
+        75
+      ],
+      "kind": "hold"
+    },
+    "short": {
+      "label": "聚丙烯 4 日",
+      "age": 4,
+      "dist_pct": [
+        100,
+        50,
+        75
+      ],
+      "kind": "cap"
+    },
+    "medium": {
+      "label": "聚丙烯 8 日",
+      "age": 8,
+      "dist_pct": [
+        100,
+        50,
+        75
+      ],
+      "kind": "cap"
+    }
+  },
+  "recorded": "2026-12-30T01:00:35+08:00",
+  "execution": [
+    "All earlier 2021–26 studies have been seen. Freeze hypotheses and the protocol before new outcomes. No reassignment of original signals. Match CA, FL, SA including AV, and C05 before using the new data.",
+    "One product or single pooled seat, 1 lot except the separate PP paired tests and frozen original pool. Prior equity capped at seed. Project risk controls, integer lots, time order, ties to incumbents, no same-date cash reuse. No hog change, no pool additions.",
+    "Fixed-cost and stress schedules inherited without changes. Stress = 2x charges and 2 ticks each way. Admission ceiling is not a guarantee about realized gap loss. Reconcile previous 20 cases."
+  ],
+  "design": {
+    "discovery": [
+      2021,
+      2022,
+      2023
+    ],
+    "check": [
+      2024
+    ],
+    "locked": [
+      2025,
+      2026
+    ],
+    "starts": [
+      2021,
+      2023,
+      2025
+    ],
+    "window": 252,
+    "initial": "Before viewing 2025 onward results, select using flat 2021–23 then separately reset 2024. Use stressed costs, ≥12 closed trades total in discovery, at least 2 winning discovery years, positive without best trade, positive in 2024 with at least two fills, and positive combined net at each of +5/+10/+15 under stress. No risk or funding breach in either baseline. Don’t relax failing rules.",
+    "validation": "Replicate inherited 2021/2023 absolute screens plus membership on the sealed list, independent 2025 restart, both years positive in stress with >=2 fills per year and stress ex1 >0, no baseline funding or risk failure. No target trading frequency. Show 2025-26 for all as diagnostic only. Maintain unchanged preselection even if empty.",
+    "comparison": "All 8 cotton shorts in a 2x2: unfiltered, entry veto V, failure exit X, both VX. 8 PP longs with one-lot 2R. All 40 are screened, including joint rebookings with FL or AV as explanatory contrasts, never summing books. Hold hog / CA / AV / FL fixed. Show raw and incremental results, missing or displaced fills, signed annual effects.",
+    "placement": "No replacements, additions to the five-product pool or changes to the weekly watch. Pooled placement is outside this test.",
+    "extra": "Apply standard 20 cases and rolling 252-session checks to single-lot hypotheses. Remove strongest trade(s) and year, apply independent calendar resets. PP dynamic controls must survive the standalone screen; require positive matched exit benefit before considering a scale-out an improvement. Never promote.",
+    "order": "Report all. Within each market show the prescreened candidates first, then descending historical stress net. Sort order cannot change filters."
+  },
+  "statistics": {
+    "draws": 200000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "account_family": 5000,
+    "difference_family": 6000,
+    "wide": 5000,
+    "reason": "Expanded account and difference families including filtered variants, PP paired tests and state comparisons. Report bounds as exploratory sensitivities. All years have been reused."
+  },
+  "copper": {
+    "reference": "../../2026-12-29/slow",
+    "names": [
+      "C05",
+      "audit-F"
+    ],
+    "freeze": "Reproduce 55 signals, original timing and separate Friday rules. No runtime switch. CA unchanged. Compare original fills by entry group, identical entries vs newly accessible orders, and independently rebook each group with prior equity. Report sample sizes, years, resets, costs, delays, drawdown, concentration.",
+    "rank": "61 preceding completed daily observations on the same delivery. Compare ATR14/close at yesterday to each of the preceding 46 such readings. Number strictly below yesterday at most 15 = low, 16..30 middle, 31..46 high. No global percentiles.",
+    "expansion": "Secondary cross-check ATR5/ATR20 using only prior bars. Below 80%, 80% through 120%, above 120%. No group selection."
+  },
+  "definitions": [
+    "All decisions at 10:00 after four completed daytime 15m closes. 10:30 band open. 61 daily observations on yesterday's selected main through yesterday; same-delivery changes for daily signals and far leg. Prior full ISO weeks from previously archived gap-free chain for cotton (4/12); PP uses last 4 vs 8 complete weeks on same delivery. No current week, roll-day or year-end entry. No backfill before 2021. ATR14, four tick floor, 2R EOD trail, prior daily close updated only when held. Roll, cutoff, stop and adverse opening gaps override any projected gain.",
+    "Cotton short: first intent with >=10 trading dates since previous raw submission per rule. All four variants share the same clock even if vetoed or blocked. V vetoes a counter-trend rebound when yesterday closed above yesterday's MA20 with MA5 increasing vs five sessions earlier OR first hour closes above the previous five highs. X covers at the first executable open next trading date if the same delivery closes above its previous five highs OR two consecutive held closes are strictly above each close's preceding 10-close average. No same-close exits. Reverse placebo mirrors failure exit.",
+    "PP long: first intent per ISO week per rule. All standalone 1 lot examples use 2R cap, 0.75 ATR stop. Entry risk is unchanged after accepting the reservation. Integer take-profit thresholds. 5m stop before target for simultaneous intrabar touches. No improved favorable gap. Require one extra tick through targets as stress check.",
+    "Separate PP dynamic comparisons: use two lots only if two stressed risks plus four extra ticks fit both PP and joint risk, and two reserves plus four extra ticks fit both available capital and 10% of capped equity. Otherwise fall back to a single runner. AV remains one lot in product tests. Matched controls all at 2R vs 1R+2R vs all at 1R (only on 2-lot orders). Add one tick each way for lot two, two in the impact test. Partial test fills one only. No early reinvestment; close book at last exit. Report paired effect with same admissions and endogenous repricing separately. Scale-out allowed for study only, never rescues a rejected one-lot rule."
+  ]
+}
