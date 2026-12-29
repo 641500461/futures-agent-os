@@ -116,7 +116,7 @@ def assemble(n, x, tape, pace):
         rows.append(dict(day=day, markets=out))
         if i % 3 == 0:
             pace.pace()
-    return dict(series=rows, bounds=x.bounds(), coverage={p: x.stats[p] for p in GROUP})
+    return dict(series=rows, bounds=list(x.bounds()), coverage={p: x.stats[p] for p in GROUP})
 
 
 def check_path(paths, i, k):
