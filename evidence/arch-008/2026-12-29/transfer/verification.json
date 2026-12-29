@@ -1,0 +1,185 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "recorded_local": "2026-12-29T10:44:29+08:00",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING",
+    "scope": "Research evidence in this repository only. Desktop reports. Frozen arithmetic, fees, admission, funding, thresholds, bootstrap ranks and ledger tests are the deterministic authority. No model inference in the replay or reviewer approval.",
+    "reason_for_preference": "Actual model selection and reasoning effort are not exposed at finer resolution in this session. No delegated or independent review."
+  },
+  "commits": {
+    "base": "2c6576d",
+    "frozen": "7a0174e",
+    "rules": "1343e37",
+    "execution_tests": "b3a91ba",
+    "primary_data": "77da27b",
+    "ledgers": "c6a241e",
+    "secondary_plan": "8414963",
+    "diagnostics": "a14b8f9",
+    "dashboard": "06bb5ac",
+    "clarifications": "9492445"
+  },
+  "scope": {
+    "mode": "pure_script",
+    "funding_cny": 1000000,
+    "first": "2021-01-04",
+    "restart": "2023-01-03",
+    "last": "2026-12-21",
+    "days": [
+      1446,
+      961
+    ],
+    "underlying_main_5m": 493845,
+    "actual_rolls": 152,
+    "skipped_due_to_roll": 149,
+    "symbols": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "source": "24 previously recorded TqSdk quarters of derived K-line observations and trade paths. No tick collection or new download. Earlier years and separate weekly observations excluded.",
+    "fresh_holdout": false,
+    "simulation_activation": false,
+    "live_orders": false,
+    "schedule_change": false,
+    "automatic_promotion": false
+  },
+  "outcomes": {
+    "accounts": 143,
+    "comparisons": 331,
+    "scenarios": 17,
+    "ledgers": 4862,
+    "fill_references": 468295,
+    "old_controls_per_origin": 391,
+    "second_engine_per_origin": 1573,
+    "nonstatistical": 60,
+    "full": 0,
+    "by_group": {
+      "four": 21,
+      "three": 3,
+      "hog": 4,
+      "five": 28,
+      "metal": 3,
+      "DCE.pp": 1
+    },
+    "flattened_windows": 38240,
+    "unfilled_replays": 5691,
+    "mixed": 65536,
+    "same_schedule_deltas": 118784,
+    "prior_schedules_matched": 12288,
+    "yearly_choices": 32,
+    "strict_adoptions": 0,
+    "extra_copper_exclusions": 1080,
+    "precision_accounts": 65,
+    "precision_contrasts": 4,
+    "raw_family_full_stress": 4,
+    "precision_family_full_stress": 1,
+    "precision_family_restart_stress": 0,
+    "detail": "No full passes. Keep comparison rules isolated. All figures from repeated historical research with assumed costs."
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-29T10:42:09+08:00"
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    }
+  },
+  "commands": {
+    "study": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/transfer/verify_transfer.py",
+    "stages": [
+      "numeric",
+      "mechanisms",
+      "challenges",
+      "reports"
+    ],
+    "integration": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+    "project": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short tests/contract tests/unit tests/property",
+    "fixtures": "All three FAO database URL overrides unset. Two existing opt-in actual model-view test fixtures selected locally, excluded from publication.",
+    "weekly": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "node": "node evidence/arch-008/2026-12-29/transfer/check-transfer.mjs",
+    "ruff": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/transfer && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/transfer",
+    "scan": "Clean git archive of 06bb5ac using scripts/verify_secret_scan.py, then scan final study and touched documentation separately. No baseline updates."
+  },
+  "checks": {
+    "project_working_tree": 3004,
+    "staged_archives": [
+      {
+        "commit": "77da27b",
+        "stage": "numeric",
+        "result": "PASS"
+      },
+      {
+        "commit": "b3a91ba",
+        "stage": "mechanisms",
+        "result": "PASS",
+        "details": "Generated all 65,536 mixed paths a second time before first publication. Exact byte comparison against all three outputs."
+      },
+      {
+        "commit": "a14b8f9",
+        "stage": "challenges",
+        "result": "PASS"
+      },
+      {
+        "commit": "06bb5ac",
+        "stage": "reports",
+        "result": "PASS",
+        "study_tests": 92
+      },
+      {
+        "commit": "9492445",
+        "stage": "reports",
+        "result": "PASS",
+        "study_tests": 92
+      }
+    ],
+    "node": {
+      "accounts": 143,
+      "views": 572,
+      "fill_references": 56452,
+      "daily_marks": 252592,
+      "distinct_drills": 1804,
+      "summary_cases": 128,
+      "copper_links": 960
+    },
+    "published_pages": 7,
+    "local_chrome": "PASS. All seven pages opened offline. Desktop widths 1100, 1280, 1440 and 1920. Verified 128 paired controls, five following-year cases, mouse, keyboard, linked year, cost, best and worst fills. No remote requests or script errors.",
+    "weekly_status": "PASS",
+    "tracked_project_scan": {
+      "revision": "06bb5ac",
+      "result": "PASS"
+    },
+    "unchanged_execution": "Compared archived numeric scripts and data, synchronized schedules and challenge diagnostics to the published revision. No change to underlying market services, fees, live simulation, credentials, scheduler or screening thresholds."
+  }
+}
