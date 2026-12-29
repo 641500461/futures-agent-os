@@ -1,0 +1,13 @@
+{
+  "when": "Exploratory attribution after seeing 210 negative pp.normal rolling windows for +10 minutes. No rule or eligibility changes.",
+  "accounts": ["old5.one", "pp.normal"],
+  "shifts": {
+    "plus5_stress": "plus5",
+    "plus10_stress": "plus10",
+    "combined": "delay"
+  },
+  "subsets": 32,
+  "method": "Full factorial on all subsets of five symbols with delay only on subset members. Keep every candidate, original decision order, fees, initial budget and policy. Replay whole account with actual alternative dated paths, including any newly blocked or released positions. Test 2021 and 2023 starts, and all 1195 overlapping 252-session restarts. All-on/off endpoints must reconcile with archived scenario results.",
+  "attribution": "Report direct effects of delaying only product p, change when p alone restored to punctual and exact average of marginal effects over 5! addition orders (Shapley). Explain total change in CNY, count of negative windows, their summed losses and worst common rolling interval at all-on. Counts may be fractional and carry no independent inference. Identify clusters of adjacent negative starts, their common dates, and non-overlapping count. Keep distinct from fixed contribution by product.",
+  "paths": "Enumerate original/changed opportunities for all-on full account and worst common rolling interval net of terminal exit allowance. Keep fill date, entry time, contract, quantity, separately including missed opportunities, account reordering and changed paths. Retrospective sensitivity, no claim of forecast."
+}
