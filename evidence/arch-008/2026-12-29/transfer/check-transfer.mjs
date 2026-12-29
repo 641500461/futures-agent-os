@@ -204,3 +204,81 @@ assert.equal(overview.default,'four');
 
 
 console.log("Verified ledgers",JSON.stringify(counts));
+
+// Check every visible combination of parent, year, cost and calendar mode independently of the ledger rendering.
+function comparison(){
+  const html=read('compare.html'), json=read('compare-result.json').trim();
+  assert(html.includes('<script id="data" type="application/json">'+json+'</script>'));
+  assert(!/@@|https?:\/\/|<script[^>]+src=|fetch\(|XMLHttpRequest|WebSocket\(/.test(html));
+  const d=JSON.parse(json), nodes={};
+  assert.equal(d.mode,'pure_script');
+  assert.equal(d.promotion,false);
+  assert.equal(d.schedule_change,false);
+  assert.deepEqual(d.dates,overview.days);
+  assert.equal(d.count,counts.accounts);
+  assert.equal(d.authority,'research_only');
+  for(const [,id] of html.split('<script>\n')[0].replace(json,'').matchAll(/\bid="([^"]+)"/g)){
+    assert(!nodes[id]);
+    nodes[id]={value:'',html:'',txt:'',clientWidth:1100,
+      set innerHTML(v){assert(!/undefined|NaN|Infinity/.test(v),id);this.html=v;},get innerHTML(){return this.html;},
+      set textContent(v){assert(!/undefined|NaN|Infinity/.test(v),id);this.txt=v;},get textContent(){return this.txt;}};
+  }
+  nodes.data.txt=json;
+  const document={getElementById:id=>nodes[id],documentElement:{dataset:{}}};
+  const ctx=vm.createContext({document});
+  vm.runInContext(html.split('<script>\n')[1].split('</script>')[0],ctx);
+  assert.equal(document.documentElement.dataset.loaded,'yes');
+  let states=0,links=0;
+  for(const y of ['2021','2023'])for(const c of ['base','stress']){
+    const a=d.epoch[y][c];
+    nodes.year.value=y;nodes.cost.value=c;
+    for(const [n,m] of Object.entries(a.books)){
+      const quote=overview.data[d.groups[n]].views[n].periods[y+'_'+c];
+      for(const k of ['net','fee','slip','trades','dd']){
+         assert.equal(quote[k],m[k],n+' '+k);
+      }
+      if(m.daily)assert.equal(sum(m.daily),m.net);
+    }
+    for(const n of d.oil){
+      nodes.focus.value=n;nodes.focus.onchange();
+      const t=a.books[n],z=a.oil[n];
+      assert(nodes.cards.html.includes(yuan(t.net)));
+      assert(nodes.chart.html.includes('<svg') && nodes.chart.html.includes('path fill'));
+      assert(nodes.oilFacts.html.includes(yuan(z.fixed)));
+      assert.equal(z.total,z.fixed+z.allocated);
+      assert.equal(z.total,t.net-a.books[z.before].net);
+      const check=new URLSearchParams(nodes.detail.href.split('#')[1]);
+      for(const [k,v] of Object.entries({group:d.groups[n],rule:n,year:y,cost:c}))assert.equal(check.get(k),v);
+      for(const p of d.parents){
+        nodes.parent.value=p;nodes.parent.onchange();
+        for(const k of d.allCu){
+          const id=p.replace('AV.','AV.'+k+'.'),v=a.copper[id];
+          assert.equal(v.actual,a.books[id].net-a.books[p].net);
+          assert(nodes.copper.html.includes(d.filters[k]));
+          assert(nodes.copper.html.includes(yuan(v.actual)));
+          if(v.miss.low!==null)assert(nodes.cuDetail.html.includes(yuan(v.miss.low)));
+          assert(nodes.copper.html.includes('rule='+id+'&year='+y+'&cost='+c));
+          links++;
+        }
+        for(const mode of Object.keys(d.mixed[y])){
+          nodes.mode.value=mode;nodes.mode.onchange();
+          const change=d.mixed[y][mode].changes[z.before+'>'+n];
+          assert(nodes.mixedNote.txt.includes(yuan(change.net.margins[1])));
+          assert(nodes.mixed.html.includes(yuan(d.mixed[y][mode].summary[n].net[1])));
+          states++;
+        }
+        for(const caseName of ['base',...d.times]){
+          nodes.nextcase.value=caseName;nodes.nextcase.onchange();
+          for(const [year,f] of Object.entries(d.calendar)){
+            const entry=f.items['SHFE.cu:'+p];
+            assert(nodes.future.html.includes(year+' · 沪铜'));
+            assert(nodes.future.html.includes(yuan(entry.values[caseName])));
+          }
+        }
+      }
+    }
+  }
+  assert.equal(states,128);assert.equal(links,960);
+  console.log('Verified comparison',states,'states and',links,'copper links');
+}
+comparison();
