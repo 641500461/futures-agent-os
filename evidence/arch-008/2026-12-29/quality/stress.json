@@ -1,0 +1,7 @@
+{
+  "time": "After first cash, intervals and daily-start windows. Additional stress explanations for the minimum 135.28 CNY rolling net on pp.normal. Descriptive only, no rule search or changes to earlier tests.",
+  "names": ["old5.one", "pp.normal", "pp.local", "pp.trend", "single.normal", "opposite.normal", "lightOnly.normal", "all.one"],
+  "scenarios": ["stress", "impact", "partial", "plus5_stress", "plus10_stress", "combined", "extra_tick_fixed", "without_hog", "loss_of_best"],
+  "description": "Each of the 1195 overlapping 252-session flat restarts. Rebuild from prior features and existing archived paths at stress costs. Include no hog and retrospective skip of the biggest completed profitable opening on each window (specific to each policy, no hindsight admitted into a trading decision). Separately deduct one additional entry and exit tick for EVERY lot with frozen orders. Re-reserve exit on any still-open lots at the last in-window close. For the three delay scenarios redo allocation at original decision times and cash as of previous day. No rebasing to later PnL or using costs outside window. Report all 1195 and subset starting 2023 or later. Compare changes to old5.one where the same shock is meaningful.",
+  "added": "Audit profit concentration, annual P&L, longest losing run, one-position risk, no-hog and rounded-charge headroom, and the first and last dates where PP quantity changes. Equality to old sizing snapshots checked for all common baselines including mixed execution. Rank-free. Weekly files untouched."
+}
