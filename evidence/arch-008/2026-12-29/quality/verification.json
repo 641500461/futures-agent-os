@@ -1,0 +1,247 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING",
+    "scope": "Direct current-session implementation and tests for local research. Deterministic historical signals, calendar, integer-fen cash, pricing, positions and rejection checks. No model inference in the replay. Code-based independent enumeration does not count as independent human/model acceptance.",
+    "reason_for_preference": "Actual model selection and reasoning effort are not exposed at finer resolution in this session. No delegated or independent review."
+  },
+  "commits": {
+    "base": "71e4148",
+    "design": "8853f3c",
+    "rules": "610d357",
+    "after_initial_cash": "0b2302f",
+    "restart_extension": "cb3a9b4",
+    "restart_stress": "584a69b",
+    "timing_design": "1d98246",
+    "access_design": "9b56f74",
+    "engines": "86f5f0d",
+    "reports": "b4414dd",
+    "numerical_tests": "a723c26",
+    "publication_regression": "9c102bc",
+    "notes": "325e00e"
+  },
+  "scope": {
+    "mode": "pure_script",
+    "first": "2021-01-04",
+    "restart": "2023-01-03",
+    "last": "2026-12-21",
+    "days": [
+      1446,
+      961
+    ],
+    "products": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "risk_ppm": {
+      "DCE.pp": 1500,
+      "SHFE.cu": 5000,
+      "DCE.lh": 5000,
+      "CZCE.CF": 5000,
+      "DCE.y": 5000,
+      "joint": 5000
+    },
+    "seed_cny": 1000000,
+    "archive": "Existing TqSdk dated monthly-contract 5m/15m/hour/day/completed week signal and price paths. No per-second data. No history before 2021. No ingestion of subsequent weekly results.",
+    "main_five_minute_bars": 493845,
+    "rolls": 152,
+    "warmup_rolls": 3,
+    "plans": [
+      125,
+      13
+    ],
+    "matched_pair_counts": [
+      265,
+      46
+    ],
+    "cases": 20,
+    "starts": [
+      2021,
+      2023
+    ],
+    "multiple_testing": {
+      "initial": [
+        1390,
+        2234
+      ],
+      "exploratory": [
+        1416,
+        2326
+      ],
+      "wide": 5000,
+      "draws": 200000,
+      "widths": [
+        10,
+        20,
+        40
+      ]
+    }
+  },
+  "outcomes": {
+    "comparison_base": "old5.one",
+    "predeclared": "pp.normal",
+    "economic_and_tail_passes": [
+      82,
+      13
+    ],
+    "distinct_predeclared_series": 69,
+    "four_comparison_matches": [
+      "pp.local",
+      "pp.trend"
+    ],
+    "complete_passes": 0,
+    "eligible": false,
+    "promoted": false,
+    "live_routing": false,
+    "new_scheduled_jobs": 0,
+    "notes": "Already reused historical data. More lots on existing PP trades increased stress net by CNY 9,806.00 and reduced maximum daily-closing drawdown by CNY 57.14. Under a 2023 fresh start proportional drawdown rose marginally. No prospectively independent confirmation."
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-29T15:56:53+08:00",
+    "existing_maintenance_service_runs": 4
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    },
+    "playwright": "1.67.0-alpha-2026-12-17"
+  },
+  "commands": {
+    "study": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/quality/verify_quality.py",
+    "stages": [
+      "numeric",
+      "sensitivity",
+      "reports"
+    ],
+    "integration": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-29/quality evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+    "project": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short tests/contract tests/unit tests/property",
+    "fixtures": "All three FAO database URL overrides unset. Two existing opt-in actual model-view test fixtures selected locally, excluded from publication.",
+    "weekly": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "node": "node evidence/arch-008/2026-12-29/quality/check-quality.mjs",
+    "chrome": "PW and CHROME as in METHOD.md, node evidence/arch-008/2026-12-29/quality/check-browser.cjs",
+    "ruff": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/quality && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/quality",
+    "scan": "In a clean export, run scripts/verify_secret_scan.py. On newer files additionally use detect_secrets scan --force-use-all-plugins --all-files with unchanged repository baseline."
+  },
+  "checks": {
+    "working_tests": 51,
+    "integrated_tests": 849,
+    "contract_unit_property_tests": 3004,
+    "publication_tests": "PASS",
+    "progress": "The study's 51 tests include 9 publication checks. The 849 tests include this study, older research suites and the weekly maintenance contract. Another 3,004 contract, unit and property tests passed separately. The historical header regression was reproduced before this branch and fixed in 9c102bc.",
+    "legacy_baselines": {
+      "original_ledger_checks": 320,
+      "reproduced_mixed_histories": 6144,
+      "archive_snapshot_match": "cb3a9b4"
+    },
+    "historical_header": {
+      "failure_reproduced": "71e4148",
+      "case": "transfer/test_transfer_publication.py::test_publication_is_research_only",
+      "cause": "Prior study assumed it must own the first documentation section. Locate that unique study section instead and require all five links to exist in that directory. No prior results were rewritten."
+    },
+    "independent_cash_replay": [
+      {
+        "ledgers": 500,
+        "account_days": 601750,
+        "tickets": 53956
+      },
+      {
+        "ledgers": 52,
+        "account_days": 62582,
+        "tickets": 8190
+      }
+    ],
+    "selected_diagnostics": {
+      "original": 25,
+      "added": 11,
+      "each_start_mixed_calendars": 1024,
+      "single_fill_omissions": 11004,
+      "fresh_year_windows": 1195,
+      "delay_masks": 32,
+      "delay_orders": 120
+    },
+    "rebuilds": [
+      {
+        "commit": "cb3a9b4",
+        "method": "Separate git archive. Reproduced primary account and paired bounds, funding, past-only ranking, mixed execution, follow-up, rolling and contrast on archived code."
+      },
+      {
+        "commit": "86f5f0d",
+        "method": "Rechecked all current numerical scripts and additional PP access via --check, including the timing, stress and access studies. No individual files overwritten."
+      },
+      {
+        "commit": "a723c26",
+        "method": "Rebuilt all table and page artifacts with --check in a separate export. Node ledger checks and 42 tests passed."
+      }
+    ],
+    "node": {
+      "pages": 7,
+      "accounts": 138,
+      "views": 552,
+      "fill_references": 62146,
+      "daily_marks": 256644,
+      "core_intraday_marks": 256644,
+      "rejected": 59736,
+      "pair_views": 1244
+    },
+    "local_chrome": {
+      "pages": 7,
+      "widths": [
+        1280,
+        1440
+      ],
+      "views": 904,
+      "drill_views": 552,
+      "filters_and_pair_selectors": 900,
+      "charts": 904,
+      "offline": true,
+      "network_requests": 0,
+      "script_errors": 0
+    },
+    "production_paths_changed": false,
+    "weekly_status": "VERIFIED",
+    "ruff": "PASS",
+    "tracked_project_scan": {
+      "revision": "cb3a9b4",
+      "result": "PASS",
+      "subsequent_revision": "9c102bc",
+      "delta_files": 53,
+      "delta_findings": 0,
+      "last_regular_files": "Repository history scan on a named revision above. Final publication files are scanned separately with the same plugins before handoff."
+    },
+    "written_tables": "All four report tables reconciled (23 rows), incl. year-by-year lot counts and 1,195-start execution shocks."
+  },
+  "recorded_local": "2026-12-29T15:58:19+08:00"
+}
