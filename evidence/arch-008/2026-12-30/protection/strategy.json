@@ -1,0 +1,334 @@
+{
+  "task": "ARCH-008",
+  "name": "protection",
+  "parent": "8606f73",
+  "mode": "pure_script",
+  "promotion_eligible": false,
+  "order_authority": false,
+  "change_weekly": false,
+  "dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "products": [
+    "SHFE.cu",
+    "CZCE.CF",
+    "DCE.pp"
+  ],
+  "funds": 1000000,
+  "budget_ppm": {
+    "SHFE.cu": 5000,
+    "CZCE.CF": 5000,
+    "DCE.pp": 1500,
+    "joint": 5000
+  },
+  "inputs": {
+    "kind": "CLOSED_ARCHIVE",
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "derive": [
+      900,
+      3600,
+      "prior completed week"
+    ],
+    "scope": "../../2026-12-23/specialized/use.json",
+    "reference": "../regime/collection.json",
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "raw_persistence": false,
+    "redistribution": false,
+    "local_only": true,
+    "processes": 1,
+    "limitations": "No ticks, backfill before 2021, raw persistence, synthetic prices or live session. Stop on pause, denial, quota, missing executable session, unmatched history or unresolved path."
+  },
+  "controls": {
+    "maintain": [
+      "original",
+      "FL",
+      "AV",
+      "C05",
+      "audit-F"
+    ],
+    "mirror": [
+      "PL3",
+      "PL5",
+      "CS5",
+      "CS6",
+      "CS5X",
+      "CS6X"
+    ],
+    "same_original_fills": [
+      "DCE.lh",
+      "DCE.y"
+    ],
+    "no_portfolio_additions": true
+  },
+  "shared": [
+    "Same prior-mapped main, 61 completed daily prices. Verify original CA, FL, SA including AV and all C05 opportunities against previous derived data. Verify all four focused roots. Fixed prior fees, margin, limits, one seat, one lot outside original account. 1 tick per side base; double charges and two ticks per side stress.",
+    "Every fresh signal evaluated at 10:00 using previous dates, closed overnight and first four daytime 15m bars. Attempt 10:30 in unchanged 0.25 ATR14 band, minimum two ticks. No entry on roll or final dates. Trailing is monotone and effective only on a subsequent bar. Stop before ambiguous target. Gap fills at adverse open. Open and close, including same-day fees, are distinct.",
+    "Observe all raw votes even when throttled. Cotton per-root 10-session separation, PP first per ISO week. Filters on PL3/PL5 share each root's unchanged calendar, even on rejected intents. Combined roots take a single earliest vote per rule's calendar. Copper all C05 dates without additional spacing. Fixed decisions never depend on admission or account state.",
+    "20 inherited scenarios and absolute performance tests, 3 restart years and moving 252-session ledgers. PP and cotton separately rebook with existing incumbent at tie priority. Copper is a replacement-only diagnostic against two independent reference ledgers, never an additional position. Preserve original five-market account in full, no change to weekly, no promotion."
+  ],
+  "copper": {
+    "symbol": "SHFE.cu",
+    "anchor": "C05",
+    "friday": "audit-F",
+    "horizon": 12,
+    "atr_pct": 50,
+    "definition": "Signed prices on the original tick grid. R is initial stop distance. Usual 2R EOD trail from best held close with a gross cost-basis floor at 1R. Keep initial stop. CPQ additionally evaluates every completed quarter-hour, no stop on the originating bar. CPD and CPQ lock half the best completed close profit once at least 1R is observed, at respective daily or 15m closes. Half profit is rounded down to whole ticks. ATR5 from last five completed sessions including held close, rounded up, clamped to 1R to 3R; the resulting stop may never loosen. Tight: 1R trail after best close reaches 2R. F additionally exits Fridays 14:45. At each clock protective stop, annual exit, expiry or roll may happen first. No timezone inference.",
+    "night": "N21, N22, N00 precommit at Friday 14:45 to exit at first executable open at/after 21:00, 22:00 or Saturday 00:45, including fallback to later opening if no night. A single weekend can belong to the next exchange trading date. NW monitors first hour return vs Friday close at 22:00; only on a real first hour of Friday night, act at 22:15 if adverse. Otherwise C05. Weak and strong policies condition only on the just completed 14:30 mark observed on Friday, with exit at 14:45. Earlier hard stop remains active.",
+    "arms": {
+      "CPD": [
+        "日末保留一半浮盈",
+        "half_day",
+        "none"
+      ],
+      "CPQ": [
+        "15 分钟保留一半浮盈",
+        "half_q",
+        "none"
+      ],
+      "CVA": [
+        "动态日波幅跟踪",
+        "atr",
+        "none"
+      ],
+      "CVR": [
+        "盈利后收紧跟踪",
+        "tight",
+        "none"
+      ],
+      "CPDF": [
+        "日末保护并周五退出",
+        "half_day",
+        "friday"
+      ],
+      "CPQF": [
+        "15 分钟保护并周五退出",
+        "half_q",
+        "friday"
+      ],
+      "CVAF": [
+        "波幅跟踪并周五退出",
+        "atr",
+        "friday"
+      ],
+      "CVRF": [
+        "收紧跟踪并周五退出",
+        "tight",
+        "friday"
+      ],
+      "FN21": [
+        "周五夜盘开盘退出",
+        "lock",
+        "n21"
+      ],
+      "FN22": [
+        "周五夜盘首小时后退出",
+        "lock",
+        "n22"
+      ],
+      "FN00": [
+        "周五夜盘结束前退出",
+        "lock",
+        "n00"
+      ],
+      "FNW": [
+        "周五夜盘首小时转弱退出",
+        "lock",
+        "night_weak"
+      ],
+      "FLO": [
+        "周五浮盈不足 1R 退出",
+        "lock",
+        "weak"
+      ],
+      "FHI": [
+        "周五浮盈达到 1R 退出",
+        "lock",
+        "strong"
+      ]
+    }
+  },
+  "cotton": {
+    "symbol": "CZCE.CF",
+    "anchor": "FL",
+    "horizon": 20,
+    "atr_pct": 100,
+    "definition": "Every root uses both a standard 2R trailing distance with no profit cap and X, the previously frozen close invalidation on the next available open. First hour OI change compares to previous daily close. Completed daily data excludes today. A rising rebound means positive net move, not necessarily three positive bars. No weighting by past P&L.",
+    "arms": {
+      "CS5": [
+        "原增仓下破",
+        "20 日下跌，5 日持仓增加，首小时相对昨收继续增仓并收破前 5 日低点。"
+      ],
+      "CB1": [
+        "前期增仓下破",
+        "保留 CS5 的前期增仓与破位，取消首小时增仓要求。"
+      ],
+      "CB2": [
+        "首小时增仓下破",
+        "保留 CS5 的首小时增仓与破位，取消前 5 日增仓要求。"
+      ],
+      "CB3": [
+        "增仓破位后回抽失败",
+        "20 日下跌，前 5 日增仓，昨收跌破此前 5 日低点，首小时触及旧低后收回其下且收阴。"
+      ],
+      "CB4": [
+        "增仓破昨低",
+        "20 日下跌，5 日增仓，首小时继续增仓且收阴，收盘跌破昨日低点。"
+      ],
+      "CS6": [
+        "原弱势反弹转弱",
+        "过去 40 日下跌，前三日连续收高或 5 日反弹至少 1 倍 ATR14，首小时收阴且低于昨收。"
+      ],
+      "CW1": [
+        "三日反弹结束",
+        "20 日下跌，3 日净反弹，首小时收阴且低于昨收。"
+      ],
+      "CW2": [
+        "反弹跌回短均线",
+        "40 日下跌，3 日净反弹，昨收高于昨日 MA5，首小时收阴并收至昨日 MA5 下方。"
+      ],
+      "CW3": [
+        "缩量反弹后转弱",
+        "20 日下跌，3 日净反弹，昨日成交量低于此前 5 日平均，首小时收阴且低于昨收。"
+      ],
+      "CW4": [
+        "反弹失守昨低",
+        "20 日下跌，3 日净反弹，首小时收阴且跌破昨低。"
+      ],
+      "CBU": [
+        "增仓两路径合用",
+        "CS5 或 CB3 的首个信号，共用一个间隔时钟。"
+      ],
+      "CWU": [
+        "下破与反弹合用",
+        "CS5 或 CW1 的首个信号，共用一个间隔时钟。"
+      ]
+    }
+  },
+  "pp": {
+    "symbol": "DCE.pp",
+    "anchor": "AV",
+    "horizon": 4,
+    "atr_pct": 75,
+    "definition": "PL3: prior 10d positive, night close below prior daily close, first hour green, above prior close. PL5: prior 5d negative, first hour trades below previous five-day low, closes green above prior close. 2R target, unchanged 2R close trail. B also protects cost basis at a closed 1R gain. D also flattens at 14:45. Test the two clocks separately, also union at first raw trigger per week. O requires rise in open interest vs yesterday for PL3 or decline for PL5. V requires hour volume above the same period yesterday. W requires completed same-delivery 4wk mean > 8wk mean. All entries stay long. No sizing increase.",
+    "arms": {
+      "PL3": [
+        "隔夜下跌收复",
+        "PL3",
+        "none",
+        "cap"
+      ],
+      "PL5": [
+        "跌破后收回",
+        "PL5",
+        "none",
+        "cap"
+      ],
+      "P35": [
+        "两种收复共用周时钟",
+        "union",
+        "none",
+        "cap"
+      ],
+      "P3O": [
+        "PL3 增仓确认",
+        "PL3",
+        "oi",
+        "cap"
+      ],
+      "P3V": [
+        "PL3 放量确认",
+        "PL3",
+        "volume",
+        "cap"
+      ],
+      "P3W": [
+        "PL3 周线上行",
+        "PL3",
+        "weekly",
+        "cap"
+      ],
+      "P3B": [
+        "PL3 日末保本保护",
+        "PL3",
+        "none",
+        "protect"
+      ],
+      "P3D": [
+        "PL3 日内退出",
+        "PL3",
+        "none",
+        "daycap"
+      ],
+      "P5O": [
+        "PL5 减仓确认",
+        "PL5",
+        "oi",
+        "cap"
+      ],
+      "P5V": [
+        "PL5 放量确认",
+        "PL5",
+        "volume",
+        "cap"
+      ],
+      "P5W": [
+        "PL5 周线上行",
+        "PL5",
+        "weekly",
+        "cap"
+      ],
+      "P5B": [
+        "PL5 日末保本保护",
+        "PL5",
+        "none",
+        "protect"
+      ],
+      "P5D": [
+        "PL5 日内退出",
+        "PL5",
+        "none",
+        "daycap"
+      ]
+    }
+  },
+  "design": {
+    "discovery": [
+      2021,
+      2022,
+      2023
+    ],
+    "check": 2024,
+    "locked": [
+      2025,
+      2026
+    ],
+    "starts": [
+      2021,
+      2023,
+      2025
+    ],
+    "window": 252,
+    "criteria": "As in ../regime. Discovery stressed: >=12 trades, >=2 positive years, outside best trade positive. Separate 2024 restart >=2 trades and net positive. Combined net positive under each stressed 5/10/15-min delay, no funding or risk breach in either standard stressed phase. Freeze membership with earlier 16 parts only. 2025 restart must be positive each year, >=2 closed trades each year, outside best trade positive, both safe; original full gate at both 2021 and 2023 also required. Reused history, diagnostics only. No minimum turnover objective.",
+    "comparisons": "Always include every failed arm, no rescue. Measure same-entry effect vs displaced trades and signed annual increments, 252-day and disjoint panels, DD and cost effects, monthly complementarity. Separately attribute Friday-night and Monday gaps. Compare PL filters and exit changes against their own fixed roots. Audit HS and Y postings in unchanged account. No product addition or executable signal.",
+    "statistics": {
+      "draws": 200000,
+      "widths": [
+        10,
+        20,
+        40
+      ],
+      "accounts": 6000,
+      "differences": 7000,
+      "wider": 10000
+    }
+  },
+  "recorded": "2026-12-30T01:59:24+00:00"
+}
