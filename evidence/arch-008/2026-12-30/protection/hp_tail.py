@@ -49,7 +49,11 @@ def evaluate(check=False):
                             change=change,
                         )
                     )
-    publish(TABLE, content(rows), check)
+    header = (
+        "account,method,restart,case,trade_day,rule,contract,side,quantity,entry,exit,through,gap,"
+        "reason,planned,cap,net,excess\n"
+    ).encode("utf-8-sig")
+    publish(TABLE, content(rows) if rows else header, check)
     publish(MONTHS, content(losses), check)
     dates = sorted({(z["contract"], z["exit"][:10]) for z in rows if z["case"] != "reverse"})
     print("Independent exit dates excluding reverse placebo", dates, "month checks", len(losses))
