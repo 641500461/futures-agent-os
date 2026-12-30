@@ -12,6 +12,7 @@ ROOT = HERE.parents[3]
 STAGES = {
     "numeric": ("collect", "select", "eval"),
     "comparisons": ("compare", "audit", "funnel", "tail", "copper", "cross", "delivery"),
+    "execution": ("open_source", "slippage"),
     "years": ("annual",),
     "windows": ("windows", "blocks"),
     "reports": ("output",),
@@ -42,7 +43,7 @@ def verify(stage):
         for name in steps:
             print("Verifying", name, flush=True)
             module = "windows" if name == "annual" else name
-            flag = "--check" if name == "collect" else "--verify"
+            flag = "--check" if name in ("collect", "open_source") else "--verify"
             extra = ("--annual",) if name == "annual" else ()
             run(sys.executable, "-B", HERE / ("hp_" + module + ".py"), flag, *extra)
         if key == "reports":
