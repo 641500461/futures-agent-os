@@ -335,6 +335,24 @@ def save(check=False, out=HERE):
     print({k: len(r) for k, r in tables.items()})
 
 
+def timing(page, body):
+    """These signed differences are post-screen descriptions, outside the strategy results."""
+    if page == PORTFOLIO:
+        return {}
+    records = body["records"]
+    rules = {"all"} if page == CU else set(body["nomination"])
+    return dict(
+        cross=read_rows(HERE / "friday-groups.csv") if page == CU else [],
+        moves=read_rows(HERE / "friday-dates.csv") if page == CU else [],
+        delivery=[
+            v
+            for v in read_rows(HERE / "delivery-summary.csv")
+            if v["rule"] in (records if v["kind"] == "account" else rules)
+        ],
+        months=[v for v in read_rows(HERE / "paired-months.csv") if v["rule"] in rules],
+    )
+
+
 def show(check=False, out=HERE):
     shell = (HERE / "reg.html.in").read_text()
     js = (HERE / "reg.js.in").read_text()
@@ -343,6 +361,7 @@ def show(check=False, out=HERE):
         dest = "compare.html" if p == PORTFOLIO else "products/" + p + "-report.html"
         title = "波动、趋势失效与分批止盈" if p == PORTFOLIO else NAMES[p] + "历史策略复核"
         page = shell.replace("@@TITLE@@", title).replace("@@SCRIPT@@", js).replace("@@DATA@@", serial(body))
+        page = page.replace("@@TIMING@@", serial(timing(p, body)))
         require("@@" not in page, "TEMPLATE")
         publish(out / dest, page.encode(), check)
         print(dest, len(page), flush=True)

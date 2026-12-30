@@ -62,13 +62,19 @@ async function verify(){
         assert.equal(await page.inputValue('#account'),symbol);
         await page.reload();
         assert.equal(await page.inputValue('#account'),symbol);
-        for(const id of ['effects','partitions','top']){
+        for(const id of [...(name.includes('SHFE')?['friday-moves']:[]),'delivery','effects','partitions','top']){
           await page.locator('[data-jump="'+id+'"]').click();
           if(id==='top')assert.equal(await page.evaluate(()=>window.scrollY),0);
           else {
             const box=await page.locator('#'+id).boundingBox();
             const toolbar=await page.locator('#controls').boundingBox();
             assert.ok(box.y>=toolbar.y+toolbar.height-1 && box.y<600,JSON.stringify({id,box,toolbar}));
+            if(id==='friday-moves'){
+              await page.locator('#joint-states summary').click();
+              assert.equal(await page.locator('#joint-states tbody tr').count(),9);
+              assert.equal(await page.locator('#earlier-exits tbody tr').count(),22);
+            }
+            if(id==='delivery')assert.equal(await page.locator('#delivery tbody tr').count(),5);
             if(id==='partitions'){
               await page.locator('#partitions details summary').first().click();
               assert.equal(await page.locator('#partitions details[open] tbody tr').count(),10);
@@ -105,7 +111,9 @@ async function verify(){
              const payload=JSON.parse(pick('#payload').textContent);
              const m=payload.records[k].baseline[y][c];
              const cu=payload.page==='SHFE.cu';
-             const extra=home?all('#screen tbody tr').length===40:all('#years tbody tr').length===6;
+             const extra=home?all('#screen tbody tr').length===40:
+                 all('#years tbody tr').length===6 && amount(pick('#delivery tbody tr').cells[3].textContent)===m.net &&
+                 (!cu||all('#joint-states tbody tr').length===9);
              const annual=all('#primary section:nth-of-type(2) tbody tr');
              const count=annual.reduce((n,r)=>n+Number(r.cells[1].textContent),0);
              const net=annual.reduce((n,r)=>n+amount(r.cells[8].textContent),0);

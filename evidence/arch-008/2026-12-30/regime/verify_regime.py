@@ -14,7 +14,7 @@ STAGES = {
     "comparisons": ("compare", "audit", "funnel", "states", "scale", "family", "sensitivity", "gap", "tail"),
     "years": ("annual",),
     "windows": ("windows", "blocks"),
-    "reports": ("output",),
+    "reports": ("attribute", "output"),
 }
 
 

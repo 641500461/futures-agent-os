@@ -503,8 +503,41 @@ function partitions(){
   'aligned-'+d.comparison)).join(''),
   `从所选起点开始，最多可容纳 ${f.length} 个互不重叠的 252 交易日窗口，每段独立空仓重启。将第一段起点逐日后移，在能放下同样多段的 ${f.offsets} 种排法中统计最少和最多段数。不同排法共享行情，不累计为独立样本。明细只展示首尾两种排法。`,'partitions');
 }
+const timing=JSON.parse(document.getElementById('timing').textContent);
+function fridayMoves(){
+ const cells=selected(timing.cross);
+ const all=cells.find(d=>d.level==='all'&&d.expansion==='all');
+ const earlier=selected(timing.moves).filter(d=>d.kind==='earlier');
+ const row=d=>[regimeNames[d.level]+' / '+regimeNames[d.expansion],d.signals,d.earlier,...[d.friday_tail,d.next_open,d.later_move,d.friction,d.extra_net+d.removed_net,d.delta,d.without_2025].map(signed)];
+ const header=['波动 / 波幅变化','信号','提前退出','周五尾盘','下次开盘','开盘之后','费用差','增减成交','合计变化','去 2025 年'];
+ const axis=cells.filter(d=>d.level==='all'||d.expansion==='all');
+ const cross=cells.filter(d=>d.level!=='all'&&d.expansion!=='all');
+ return block('周五提前退出，收益差在哪里',badge('全部入场 · 周五版减 C05'),
+ '<p>提前退出 '+all.earlier+' 笔，原仓位有 '+all.same_evening+' 笔跨到周五夜盘。下次开盘这一段带来 '+signed(all.next_open)+' 元差额，开盘之后至原离场的差额为 '+signed(all.later_move)+' 元。</p>'+
+ table(header,axis.map(row),'flat',0)+
+ more('交叉查看波动水平和波幅变化　·　九组不重复',table(header,cross.map(row)),'joint-states')+
+ more('提前退出的每笔差额　·　按开仓日列出',
+ table(['开仓日','合约','周五平仓','下次开盘','原离场','周五尾盘','下次开盘差','开盘之后','费用差','合计变化'],
+ earlier.map(v=>[v.day,v.contract,v.friday_exit.replace('T',' '),v.opened?.replace('T',' ')||'—',v.c05_exit.replace('T',' '),...[v.friday_tail,v.next_open,v.later_move,v.friction,v.delta].map(signed)]),'small'),'earlier-exits'),
+ '周五尾盘从 14:45 算到当日日盘收盘，下次开盘差从日盘收盘算到下一交易日首个开盘，可能就在周五 21:00。正值表示提前退出受益。增减成交单计净额。主体表中两套分组各自加总都等于首行，勿重复相加。分组沿用开仓前信息。','friday-moves');
+}
+function concentration(){
+ if(isPool)return '';
+ const m=A[k], fullCopper=page===cu&&m.kind==='anchor';
+ const focus=fullCopper?'all':page===cu||m.kind==='anchor'?null:m.rule;
+ const display=selected(timing.delivery).filter(r=>r.kind==='account'?r.rule===k:r.rule===focus);
+ const change=display.find(r=>r.kind==='difference');
+ const delivery=table(['范围','合约数','正 / 平 / 负','净额或差额','贡献最大','最高正贡献','去最高后','拖累最大','最低负贡献','去最低后'],
+ display.map(r=>[r.kind==='account'?labelCode(k):changeName(r),r.contracts,[r.positive,r.unchanged,r.negative].join(' / '),signed(r.net),r.best||'—',signed(r.largest_gain),signed(r.less_best),r.worst||'—',signed(r.largest_loss),signed(r.less_worst)]));
+ const dist=selected(timing.months).filter(r=>r.rule===focus);
+ const month=change?'<h3>'+changeName(change)+'　·　按原账户当月净额分组</h3>'+
+ table(['原账户','月份','改善','不变','变差','调整后亏损月','原合计','调整后合计','净额差'],
+ dist.map(r=>[({negative:'亏损',zero:'持平',positive:'盈利'})[r.initial],r.months,r.improved,r.same,r.worse,r.losses_after,signed(r.prior_net),signed(r.net),signed(r.change)])):'';
+ return block('收益是否集中在少数合约',badge('按实际成交合约汇总'),delivery+month,
+ '每个交割月份汇总后单独扣除，保留原来的成交与占仓。差额行按两本账同合约的实际净额相减。'+(change?'月份表采用逐日盯市，跨月持仓的盈亏分属各月。年末截止日之后不计。':'')+'仅用于检查收益来源。','delivery');
+}
 function navigation(){
- const labels={primary:isPool?'原五品种':'账户曲线',states:'波动分组','cu-year':'年度影响',filters:'棉花过滤',stages:'分批结果',gap:'跳空风险',ages:'持有期','pairs-DCE':'空头互补','pairs-CZC':'同仓比较','combined-PP':'多头合用','combined-CF':'空头合用',effects:'逐年增益',partitions:'不重叠区间',trades:'逐笔明细',methods:'数据与费用'};
+ const labels={primary:isPool?'原五品种':'账户曲线',states:'波动分组','friday-moves':'夜盘拆分','cu-year':'年度影响',filters:'棉花过滤',stages:'分批结果',gap:'跳空风险',ages:'持有期','pairs-DCE':'空头互补','pairs-CZC':'同仓比较','combined-PP':'多头合用','combined-CF':'空头合用',delivery:'合约与月份',effects:'逐年增益',partitions:'不重叠区间',trades:'逐笔明细',methods:'数据与费用'};
  const links=Object.entries(labels).filter(([id])=>$(id)).map(([id,title])=>'<button data-jump="'+id+'">'+title+'</button>');
  $('jumps').innerHTML=links.join('')+'<button data-jump="top">回到顶部 ↑</button>';
 }
@@ -515,7 +548,7 @@ function stream(){
     '<div id="screen">'+screening(filter)+'</div>','此表固定 2021 年起和压力成本，分段空仓重算。先展示初筛入围方案，再按全期净额排列。初筛后不补录。')+
    pairPanel(pp)+familyPanel(pp)+familyPanel(cf);
  }
- if(page===cu)return copper()+stability();
+ if(page===cu)return copper()+fridayMoves()+stability();
  if(page===cf)return filterStudy()+stability()+pairPanel(cf)+familyPanel(cf);
  return stageStudy()+gaps()+stability()+pairPanel(pp)+familyPanel(pp);
 }
@@ -525,7 +558,7 @@ function render(){
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
  const primary='<div id="primary">'+overview(m,z,b)+'</div>';
  const anchor=isPool?'<div class="kicker">原组合　 /　五品种单仓　 /　未作调整</div><h2>生猪等原策略的组合对照</h2>':'';
- $('report').innerHTML=(isPool?stream()+anchor+primary:primary+splitReview(m)+stream())+effects()+partitions()+intraday(m,z)+duration(m)+flow(m)+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+ $('report').innerHTML=(isPool?stream()+anchor+primary:primary+splitReview(m)+stream())+concentration()+effects()+partitions()+intraday(m,z)+duration(m)+flow(m)+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
  (markets.includes(page)?block('全部独立方案',badge('固定全期压力成本'),screening(page),'每段单独从空仓重跑。带星号年份仅到 2026 年 12 月 21 日。'):'');
  $('appendix').innerHTML=appendix();
  navigation();

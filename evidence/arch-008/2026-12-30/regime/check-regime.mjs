@@ -20,6 +20,36 @@ for(const p of ['pool','CZCE.CF','SHFE.cu','DCE.pp']){
  assert.equal(data.promotion_eligible,false);
  assert.ok(!/<script\s+src=|<link\s+rel=|https?:\/\//.test(html));
 
+ const extra=JSON.parse(html.split('<script type="application/json" id="timing">')[1].split('</script>')[0]);
+ if(p==='pool')assert.deepEqual(extra,{});
+ else {
+   for(const v of extra.delivery){
+     assert.equal(v.contracts,v.positive+v.negative+v.unchanged);
+     assert.equal(v.net,ref.accounts[v.after].baseline[v.restart][v.cost].net-(v.before?ref.accounts[v.before].baseline[v.restart][v.cost].net:0));
+     assert.equal(v.less_best,v.net-v.largest_gain);
+     assert.equal(v.less_worst,v.net-v.largest_loss);
+     if(v.kind==='difference'){
+       const month=extra.months.filter(m=>m.rule===v.rule&&m.restart===v.restart&&m.cost===v.cost);
+       assert.equal(month.length,3);
+       assert.equal(sum(month.map(m=>m.change)),v.net);
+       assert.equal(sum(month.map(m=>m.months)),12*(2027-v.restart));
+       for(const r of month){
+         assert.equal(r.months,r.improved+r.same+r.worse);
+         assert.equal(r.net-r.prior_net,r.change);
+       }
+     }
+   }
+   for(const u of [...extra.cross,...extra.moves]){
+     assert.equal(u.delta,u.friday_net-u.c05_net);
+     assert.equal(u.delta,u.friday_tail+u.next_open+u.later_move+u.friction+u.extra_net+u.removed_net);
+   }
+   for(const g of extra.cross){
+     const rows=extra.moves.filter(u=>u.cost===g.cost&&u.restart===g.restart&&(g.level==='all'||g.level===u.level)&&(g.expansion==='all'||g.expansion===u.expansion));
+     assert.equal(rows.length,g.signals);
+     assert.equal(sum(rows.map(u=>u.delta)),g.delta);
+   }
+   for(const f of ['cross','moves','months','delivery'])counts[f]=(counts[f]||0)+extra[f].length;
+ }
  const yearly=data.years;
  if(p==='pool'){
     assert.equal(Object.keys(data.nomination).length,40);
@@ -271,4 +301,5 @@ assert.deepEqual([counts.pages,counts.accounts,counts.views,counts.rolls,counts.
  [4,97,582,106,5820,2496,522,6]);
 assert.equal(counts.pp_lots,text('pp-fills.csv').trim().split('\n').length-1);
 assert.equal(counts.executions,text('orders.csv').trim().split('\n').length-1);
+assert.deepEqual([counts.delivery,counts.moves,counts.cross,counts.months],[822,236,96,738]);
 console.log(JSON.stringify(counts));
