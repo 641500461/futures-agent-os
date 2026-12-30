@@ -1,0 +1,66 @@
+{
+  "task": "ARCH-008",
+  "observational": true,
+  "recorded": "2026-12-30 02:20:15 UTC",
+  "after": "4dbd11e",
+  "basis": "Results known. Diagnostic execution sensitivity of the original Friday 14:45 reference and both FN21 and FN22 finalists. No change to historical selection, later tests, risk, weekly validation or execution.",
+  "main_source": "collection.json",
+  "approved": "../../2026-12-23/specialized/use.json",
+  "sdk": "3.10.2",
+  "kind": "CLOSED_ARCHIVE",
+  "products": [
+    "SHFE.cu"
+  ],
+  "seconds": [
+    60,
+    300
+  ],
+  "raw_persistence": false,
+  "local_only": true,
+  "arms": {
+    "audit-F": [
+      "lock.friday",
+      885,
+      [
+        0,
+        1,
+        3,
+        5,
+        10
+      ]
+    ],
+    "FN21": [
+      "lock.n21",
+      1260,
+      [
+        0,
+        1,
+        3,
+        5,
+        10,
+        15
+      ]
+    ],
+    "FN22": [
+      "lock.n22",
+      1320,
+      [
+        0,
+        1,
+        3,
+        5,
+        10,
+        15
+      ]
+    ]
+  },
+  "coverage": "All 77 actually scheduled clock exits in the 55 original paths, including unbooked proposals, over 28 separate Fridays. Stops or a previous forced exit remain unchanged. No ticks, live order queue or assumed quote depth. Unchanged decision and entry time. Earlier Friday through first matching night only.",
+  "checks": [
+    "Check each entry and planned exit open and their five-minute aggregations. Refuse a missing or non-executable opening. Reconstruct baseline charges, initial stop distance, planned gross, margin and cash. Any provider denial, pause, quota or disagreement stops acquisition.",
+    "Replay the waiting period at one-minute granularity with the original protective stop still active. Gap first, clock at open before intrabar move. No later close or future bar can be used at a scheduled open. Rebuild the entire account from eligible signals, enforce funding and quantities. Check both costs and each start and reconcile unchanged entries where applicable.",
+    "In addition to the project cost model, add a full tick to every exit that is still a scheduled fill for an ex-post erosion scenario. Display the entire delay grid, never choose a time by historical result. No late opening handled by next-day substitution in this check."
+  ],
+  "promotion_eligible": false,
+  "change_weekly": false,
+  "order_authority": false
+}
