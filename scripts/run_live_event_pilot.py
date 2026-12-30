@@ -148,9 +148,7 @@ def main():
 
         assert config is not None
         quote_path = (
-            QuoteReviewPath()
-            if bar_review.enabled(json.loads(Path(config["execution_policy"]).read_text()))
-            else None
+            QuoteReviewPath() if bar_review.enabled(json.loads(Path(config["execution_policy"]).read_text())) else None
         )
         ingress = MainMarketIngress(
             account_id=config["account_id"],

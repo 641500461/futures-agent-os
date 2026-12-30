@@ -61,8 +61,9 @@ def run(full_path, compact_path, output_path):
                 assert at.date().isoformat() >= "2026-09-23"
                 forecast = np.r_[1, (np.asarray(prior_features(recent, at)) - means) / scales] @ beta
                 peak = np.maximum(peak, forecast)
-                np.testing.assert_allclose(forecast, [row["predicted_long_net"], row["predicted_short_net"]],
-                                           rtol=0, atol=1e-10)
+                np.testing.assert_allclose(
+                    forecast, [row["predicted_long_net"], row["predicted_short_net"]], rtol=0, atol=1e-10
+                )
                 side = int(np.argmax(forecast)) if max(forecast) > 0 else None
                 if side is None:
                     assert row["status"] == "PREDICTED_NONPOSITIVE"
@@ -76,25 +77,52 @@ def run(full_path, compact_path, output_path):
                     stop = min(bar["low"] for bar in five) - 5 if sign == 1 else max(bar["high"] for bar in five) + 5
                     rejected_loss = -cash_change(current + sign * penalty, stop - sign * penalty, sign)
                     assert rejected_loss > 1000
-                    positives.append({"at": at.isoformat(), "direction": ("LONG", "SHORT")[side],
-                                      "predicted_cny": float(forecast[side]), "initial_loss_cny": str(rejected_loss)})
+                    positives.append(
+                        {
+                            "at": at.isoformat(),
+                            "direction": ("LONG", "SHORT")[side],
+                            "predicted_cny": float(forecast[side]),
+                            "initial_loss_cny": str(rejected_loss),
+                        }
+                    )
                 if key == "near_1tick":
                     verified_predictions[row["decision_at"]] = forecast
-        checks[key] = {"training_direction_outcomes_recomputed": 2 * len(rows), "prediction_peaks_cny": peak.tolist(),
-                       "positive_but_rejected": positives}
+        checks[key] = {
+            "training_direction_outcomes_recomputed": 2 * len(rows),
+            "prediction_peaks_cny": peak.tolist(),
+            "positive_but_rejected": positives,
+        }
     for group in full["tick"].values():
         assert group["summary"]["closed"] == 0
         for row in group["rows"]:
-            np.testing.assert_allclose(verified_predictions[row["decision_at"]],
-                                       [row["predicted_long_net"], row["predicted_short_net"]], rtol=0, atol=1e-10)
+            np.testing.assert_allclose(
+                verified_predictions[row["decision_at"]],
+                [row["predicted_long_net"], row["predicted_short_net"]],
+                rtol=0,
+                atol=1e-10,
+            )
             assert row["status"] == "PREDICTED_NONPOSITIVE"
     assert not full["qualifies_only_for_separate_forward_study"] and not full["activation_allowed"]
     assert {k: len(v["positive_but_rejected"]) for k, v in checks.items()} == {
-        "original_2ticks": 0, "near_1tick": 0, "optimistic_0ticks": 1,
+        "original_2ticks": 0,
+        "near_1tick": 0,
+        "optimistic_0ticks": 1,
     }
-    output_path.write_text(json.dumps({"status": "ACCEPT_RESEARCH_DIAGNOSTIC_ONLY", "checks": checks,
-        "evaluation_slots_per_fit": len(verified_predictions), "qualification": False, "production_writes": 0,
-        "actual_model": "NOT_EXPOSED", "actual_reasoning_effort": "NOT_EXPOSED"}, indent=2) + "\n")
+    output_path.write_text(
+        json.dumps(
+            {
+                "status": "ACCEPT_RESEARCH_DIAGNOSTIC_ONLY",
+                "checks": checks,
+                "evaluation_slots_per_fit": len(verified_predictions),
+                "qualification": False,
+                "production_writes": 0,
+                "actual_model": "NOT_EXPOSED",
+                "actual_reasoning_effort": "NOT_EXPOSED",
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     print(json.dumps(checks))
 
 

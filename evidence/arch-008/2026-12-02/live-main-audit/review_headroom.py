@@ -31,8 +31,12 @@ def qualification_durations(path, roles):
 
 
 def current_cutoff(row):
-    return (D(row["effective_graph_wall_seconds"]) + row["graph_provider_dispatch_seconds"]
-            - row["nominal_graph_wall_seconds"] - row["synthesis_reserve_seconds"])
+    return (
+        D(row["effective_graph_wall_seconds"])
+        + row["graph_provider_dispatch_seconds"]
+        - row["nominal_graph_wall_seconds"]
+        - row["synthesis_reserve_seconds"]
+    )
 
 
 def review_fit(finish, cutoff, duration):
@@ -65,22 +69,36 @@ def main():
         source_end = min(D(300) - row["graph_start_from_snapshot"], row["phase_end_from_graph_start"])
         for endpoint in review_endpoints:
             sensitivity[str(endpoint)] += review_fit(finish, D(endpoint), serial)
-        cases.append(dict(
-            slot=row["slot"], strategy_finished_from_graph_start=finish, pre_synthesis_cutoff=cutoff,
-            pre_synthesis_seconds_left=cutoff - finish, source_seconds_left_after_strategy=source_end - finish,
-            source_seconds_left_after_isolated_graph_wall=source_end - isolated_graph_wall,
-            isolated_review_endpoint_margin=D(isolated_review_endpoint) - finish - serial,
-            serial_extra_seconds_needed=max(D(0), finish + serial - cutoff),
-            serial_fit=review_fit(finish, cutoff, serial),
-            serial_fit_if_planning_saved_3_021_seconds=review_fit(finish - saved_planning_sensitivity, cutoff, serial),
-            parallel_critic_and_portfolio_fit=review_fit(finish, cutoff, partial_parallel),
-            parallel_fit_if_planning_saved_3_021_seconds=review_fit(
-                finish - saved_planning_sensitivity, cutoff, partial_parallel,
-            ),
-        ))
+        cases.append(
+            dict(
+                slot=row["slot"],
+                strategy_finished_from_graph_start=finish,
+                pre_synthesis_cutoff=cutoff,
+                pre_synthesis_seconds_left=cutoff - finish,
+                source_seconds_left_after_strategy=source_end - finish,
+                source_seconds_left_after_isolated_graph_wall=source_end - isolated_graph_wall,
+                isolated_review_endpoint_margin=D(isolated_review_endpoint) - finish - serial,
+                serial_extra_seconds_needed=max(D(0), finish + serial - cutoff),
+                serial_fit=review_fit(finish, cutoff, serial),
+                serial_fit_if_planning_saved_3_021_seconds=review_fit(
+                    finish - saved_planning_sensitivity, cutoff, serial
+                ),
+                parallel_critic_and_portfolio_fit=review_fit(finish, cutoff, partial_parallel),
+                parallel_fit_if_planning_saved_3_021_seconds=review_fit(
+                    finish - saved_planning_sensitivity,
+                    cutoff,
+                    partial_parallel,
+                ),
+            )
+        )
     result = dict(
-        status="COUNTERFACTUAL_HEADROOM_ONLY", run_count=len(cases), production_changes=0, provider_calls=0,
-        source_hashes={str(path): sha256(path.read_bytes()).hexdigest() for path in (OBSERVED, EXPERTS, FULL, CONTRACT)},
+        status="COUNTERFACTUAL_HEADROOM_ONLY",
+        run_count=len(cases),
+        production_changes=0,
+        provider_calls=0,
+        source_hashes={
+            str(path): sha256(path.read_bytes()).hexdigest() for path in (OBSERVED, EXPERTS, FULL, CONTRACT)
+        },
         shadow_role_qualification_seconds=review,
         shadow_serial_qualification_seconds=serial,
         shadow_parallel_critic_and_portfolio_qualification_seconds=partial_parallel,

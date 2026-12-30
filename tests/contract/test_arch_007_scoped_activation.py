@@ -85,7 +85,6 @@ def test_continuous_rejects_unknown_registry_kind_before_io(tmp_path):
         )
 
 
-
 def standing_authority():
     return {
         "mode": "EXPLICIT_INSTALLED_STANDING_AUTHORITY",
@@ -113,8 +112,11 @@ def test_standing_registry_explicit_policy_provenance_and_qualification(tmp_path
         if kind == "expert":
             return ExpertRegistry(path).resolve("main_select", active, at)
         return FullPhaseRegistry(path).resolve(
-            "main_plan", account_id=active["account_id"], decision_scope=active["decision_scope"],
-            strategy_ref=active["strategy_ref"], now=at,
+            "main_plan",
+            account_id=active["account_id"],
+            decision_scope=active["decision_scope"],
+            strategy_ref=active["strategy_ref"],
+            now=at,
         )
 
     resolve()
@@ -125,7 +127,11 @@ def test_standing_registry_explicit_policy_provenance_and_qualification(tmp_path
         with pytest.raises(ValueError, match="activation"):
             resolve()
         active[key] = saved
-    for key, bad in [("mode", "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF"), ("authority_expires_at", now.isoformat()), ("binding_id", "")]:
+    for key, bad in [
+        ("mode", "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF"),
+        ("authority_expires_at", now.isoformat()),
+        ("binding_id", ""),
+    ]:
         saved = active["installed_authority"][key]
         active["installed_authority"][key] = bad
         with pytest.raises(ValueError, match="activation"):
@@ -154,7 +160,17 @@ def test_standing_cli_explicit_sql_validation_and_exclusive_flags(tmp_path, monk
     script = "manage_arch_experts.py" if kind == "expert" else "manage_arch_full_phase.py"
     main = runpy.run_path(str(Path(__file__).parents[2] / "scripts" / script))["main"]
     active = json.loads(path.read_text())["activation"]
-    argv = [script, "activate", "--registry", str(path), "--account-id", active["account_id"], "--decision-scope", active["decision_scope"], "--standing-authority"]
+    argv = [
+        script,
+        "activate",
+        "--registry",
+        str(path),
+        "--account-id",
+        active["account_id"],
+        "--decision-scope",
+        active["decision_scope"],
+        "--standing-authority",
+    ]
     if kind == "full":
         argv += ["--strategy-ref", active["strategy_ref"]]
     before = path.read_text()
@@ -174,7 +190,9 @@ def test_standing_cli_explicit_sql_validation_and_exclusive_flags(tmp_path, monk
         return None, standing_authority()
 
     monkeypatch.setattr(scoped_activation, "continuous_activation", validate)
-    monkeypatch.setattr(sys, "argv", argv + ["--installed-runtime", str(tmp_path / "installed.json"), "--database-url", "isolated"])
+    monkeypatch.setattr(
+        sys, "argv", argv + ["--installed-runtime", str(tmp_path / "installed.json"), "--database-url", "isolated"]
+    )
     assert main() == 0
     assert len(calls) == 1
     current = json.loads(path.read_text())

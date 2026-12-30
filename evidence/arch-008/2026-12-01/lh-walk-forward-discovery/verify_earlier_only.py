@@ -19,8 +19,9 @@ MINUTE = timedelta(minutes=1)
 def source(path):
     with path.open() as stream:
         return {
-            datetime.fromtimestamp(int(row["datetime"]) // 10**9, LOCAL):
-            {key: D(row[key]) for key in ("open", "high", "low", "close", "volume")}
+            datetime.fromtimestamp(int(row["datetime"]) // 10**9, LOCAL): {
+                key: D(row[key]) for key in ("open", "high", "low", "close", "volume")
+            }
             for row in csv.DictReader(stream)
         }
 
@@ -51,7 +52,10 @@ def earlier_path(bars, decision, direction, penalty=10, hold_minutes=10, *, reva
     stop = min(row["low"] for row in past) - 5 if direction == 1 else max(row["high"] for row in past) + 5
     decision_close = past[0]["close"]
     price_cap = stop - direction * penalty
-    if direction * (decision_close - stop) <= 0 or -cash_change(decision_close + direction * penalty, price_cap, direction) > 1000:
+    if (
+        direction * (decision_close - stop) <= 0
+        or -cash_change(decision_close + direction * penalty, price_cap, direction) > 1000
+    ):
         return D(0), "CURRENT_STRUCTURE_OR_RISK_REJECTED"
     if revalidate_wait:
         for offset in range(3):
@@ -115,21 +119,32 @@ def main():
             assert at.date().isoformat() >= "2026-09-23"
             rebuilt = np.concatenate(([1], (np.array(prior_features(later, at)) - mean) / scale)) @ beta
             for state in (row, stressed):
-                np.testing.assert_allclose(rebuilt, [state["predicted_long_net"], state["predicted_short_net"]],
-                                           rtol=0, atol=1e-10)
+                np.testing.assert_allclose(
+                    rebuilt, [state["predicted_long_net"], state["predicted_short_net"]], rtol=0, atol=1e-10
+                )
                 assert max(rebuilt) < 0 and state["status"] == "PREDICTED_NONPOSITIVE"
             predictions.append(rebuilt.tolist())
     assert len(samples) == 1134 and len(predictions) == 616
     assert not result["qualifies_only_for_new_forward_study"] and not result["activation_allowed"]
-    output = {"status": "ACCEPT_NEGATIVE_RESEARCH_DIAGNOSTIC_ONLY", "training_decisions": len(samples),
-              "training_outcomes_recomputed": len(outcomes) * 2,
-              "evaluation_decisions_recomputed": len(predictions),
-              "max_later_predicted_net_cny": np.max(predictions, axis=0).tolist(),
-              "checks": ["source hashes", "prior bar inputs", "independent fee and stop labels",
-                         "training-only standardization", "augmented least squares equivalence",
-                         "same predictions at greater costs"],
-              "qualification": False, "production_writes": 0, "reviewer_model": "NOT_EXPOSED",
-              "reviewer_reasoning_effort": "NOT_EXPOSED"}
+    output = {
+        "status": "ACCEPT_NEGATIVE_RESEARCH_DIAGNOSTIC_ONLY",
+        "training_decisions": len(samples),
+        "training_outcomes_recomputed": len(outcomes) * 2,
+        "evaluation_decisions_recomputed": len(predictions),
+        "max_later_predicted_net_cny": np.max(predictions, axis=0).tolist(),
+        "checks": [
+            "source hashes",
+            "prior bar inputs",
+            "independent fee and stop labels",
+            "training-only standardization",
+            "augmented least squares equivalence",
+            "same predictions at greater costs",
+        ],
+        "qualification": False,
+        "production_writes": 0,
+        "reviewer_model": "NOT_EXPOSED",
+        "reviewer_reasoning_effort": "NOT_EXPOSED",
+    }
     args.output.write_text(json.dumps(output, indent=2) + "\n")
     print(json.dumps(output))
 

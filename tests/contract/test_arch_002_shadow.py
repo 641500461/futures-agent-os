@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import hashlib
 import json
 import threading
@@ -110,7 +111,7 @@ def _profile() -> MainProfile:
         "low",
         60,
         20_000,
-        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+        sys.executable,  # The fake transport only needs a local executable supporting --version.
     )
 
 

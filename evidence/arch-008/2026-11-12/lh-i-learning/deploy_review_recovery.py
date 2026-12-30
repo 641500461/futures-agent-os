@@ -38,11 +38,29 @@ def facts():
         with engine.connect() as connection:
             transaction = connection.begin()
             connection.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
-            for table in ("grok_simulation_account", "grok_simulation_order", "grok_simulation_fill", "grok_simulation_ledger", "grok_simulation_lot", "arch_trade_intent", "arch_producer_binding"):
-                rows = sorted(json.dumps(dict(row), sort_keys=True, default=str) for row in connection.execute(text(f"SELECT * FROM fao.{table}")).mappings())
+            for table in (
+                "grok_simulation_account",
+                "grok_simulation_order",
+                "grok_simulation_fill",
+                "grok_simulation_ledger",
+                "grok_simulation_lot",
+                "arch_trade_intent",
+                "arch_producer_binding",
+            ):
+                rows = sorted(
+                    json.dumps(dict(row), sort_keys=True, default=str)
+                    for row in connection.execute(text(f"SELECT * FROM fao.{table}")).mappings()
+                )
                 result[table] = {"rows": len(rows), "sha256": hashlib.sha256(json.dumps(rows).encode()).hexdigest()}
-            result["working_orders"] = connection.execute(text("SELECT count(*) FROM fao.grok_simulation_order WHERE status IN ('WORKING','PARTIALLY_FILLED')")).scalar_one()
-            result["control"] = [dict(row) for row in connection.execute(text("SELECT paused,request_id FROM fao.grok_operator_control")).mappings()]
+            result["working_orders"] = connection.execute(
+                text("SELECT count(*) FROM fao.grok_simulation_order WHERE status IN ('WORKING','PARTIALLY_FILLED')")
+            ).scalar_one()
+            result["control"] = [
+                dict(row)
+                for row in connection.execute(
+                    text("SELECT paused,request_id FROM fao.grok_operator_control")
+                ).mappings()
+            ]
             transaction.rollback()
     finally:
         engine.dispose()
@@ -54,11 +72,21 @@ def main():
     if not 0 <= now.hour < 8:
         raise RuntimeError("this dated procedure is restricted to the verified closed overnight source period")
     manifest = plistlib.loads(PLIST.read_bytes())
-    expected = [str(ROOT / ".venv/bin/python"), "-u", str(ROOT / "scripts/run_live_event_pilot.py"), "--main-config", str(CONFIG)]
+    expected = [
+        str(ROOT / ".venv/bin/python"),
+        "-u",
+        str(ROOT / "scripts/run_live_event_pilot.py"),
+        "--main-config",
+        str(CONFIG),
+    ]
     if manifest["Label"] != LABEL or manifest["ProgramArguments"] != expected:
         raise RuntimeError("pilot service binding differs")
     config = json.loads(CONFIG.read_text())
-    if config["decision_scope"] != "main-lh-i-simulation" or config["real_routing_enabled"] is not False or set(config["instruments"]) != {"DCE.LH2701", "DCE.I2701"}:
+    if (
+        config["decision_scope"] != "main-lh-i-simulation"
+        or config["real_routing_enabled"] is not False
+        or set(config["instruments"]) != {"DCE.LH2701", "DCE.I2701"}
+    ):
         raise RuntimeError("scope differs")
     before = facts()
     if before["grok_simulation_lot"]["rows"] or before["working_orders"]:
@@ -69,7 +97,13 @@ def main():
     config_sha = hashlib.sha256(CONFIG.read_bytes()).hexdigest()
     log = Path(manifest["StandardOutPath"])
     offset = log.stat().st_size
-    result = {"started_at": now.isoformat(), "scope": config["decision_scope"], "old_pid": old_pid, "config_sha256": config_sha, "before": before}
+    result = {
+        "started_at": now.isoformat(),
+        "scope": config["decision_scope"],
+        "old_pid": old_pid,
+        "config_sha256": config_sha,
+        "before": before,
+    }
     (OUTPUT / "deployment.json").write_text(json.dumps(result, default=str, indent=2) + "\n")
     stop = run("launchctl", "bootout", f"gui/{os.getuid()}", str(PLIST))
     if stop.returncode:
@@ -98,9 +132,30 @@ def main():
     after = facts()
     if after != before:
         raise RuntimeError("business/producer/control facts changed; inspect before further action")
-    result.update(new_pid=new_pid, after=after, business_and_producer_unchanged=True, output_log_offset=offset, completed_at=datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(), execution_readiness="PENDING_NEXT_FRESH_LH_I_SESSION", boundary="RESEARCH_AND_LOCAL_SIMULATION_ONLY")
+    result.update(
+        new_pid=new_pid,
+        after=after,
+        business_and_producer_unchanged=True,
+        output_log_offset=offset,
+        completed_at=datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),
+        execution_readiness="PENDING_NEXT_FRESH_LH_I_SESSION",
+        boundary="RESEARCH_AND_LOCAL_SIMULATION_ONLY",
+    )
     (OUTPUT / "deployment.json").write_text(json.dumps(result, default=str, indent=2) + "\n")
-    print(json.dumps({key: result[key] for key in ("old_pid", "new_pid", "old_pid_exit_verified", "business_and_producer_unchanged", "execution_readiness")}))
+    print(
+        json.dumps(
+            {
+                key: result[key]
+                for key in (
+                    "old_pid",
+                    "new_pid",
+                    "old_pid_exit_verified",
+                    "business_and_producer_unchanged",
+                    "execution_readiness",
+                )
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

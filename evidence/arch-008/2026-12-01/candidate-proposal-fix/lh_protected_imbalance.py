@@ -47,8 +47,17 @@ def simulate(quotes, times, signals, invert, adverse_ticks):
         if 16 * side * (entry - worst_exit) + fees > 1000:
             excluded["one_lot_risk"] += 1
             continue
-        trip = {"signal_ns": decision, "side": "LONG" if side == 1 else "SHORT", "open_ns": event,
-                "entry": entry, "stop": stop, "target": target, "exit_ns": None, "exit": None, "reason": None}
+        trip = {
+            "signal_ns": decision,
+            "side": "LONG" if side == 1 else "SHORT",
+            "open_ns": event,
+            "entry": entry,
+            "stop": stop,
+            "target": target,
+            "exit_ns": None,
+            "exit": None,
+            "reason": None,
+        }
         time_exit = event + 10 * 60 * SECOND
         for i in range(index + 1, len(quotes)):
             now, next_bid, next_ask, _, _ = quotes[i]
@@ -80,8 +89,11 @@ def main():
     args = parser.parse_args()
     source = json.loads(PROTOCOL.read_text())
     days, _ = load(args.minutes, source)
-    phases = {day: [(stamp(p[0].start), stamp(p[-1].start + timedelta(minutes=1))) for p in group]
-              for day, group in days.items() if "2026-11-12" <= day <= "2026-12-01"}
+    phases = {
+        day: [(stamp(p[0].start), stamp(p[-1].start + timedelta(minutes=1))) for p in group]
+        for day, group in days.items()
+        if "2026-11-12" <= day <= "2026-12-01"
+    }
     assert len(phases) == 14
     quotes, coverage, gaps = observations(args.ticks, [p for group in phases.values() for p in group])
     times = [row[0] for row in quotes]
@@ -94,20 +106,46 @@ def main():
             for adverse in (0, 1):
                 rows, skipped = simulate(quotes, times, signals, arm == "fade", adverse)
                 exits = Counter(row["reason"] for row in rows if row["reason"])
-                results[f"{split}/{arm}/{adverse}"] = {"minutes": counts, "skipped": skipped,
-                    "closed": sum(exits.values()), "exit_counts": exits, "all": measures(rows, 1),
-                    "by_side": {direction: measures([row for row in rows if row["side"] == direction], 1)
-                                for direction in ("LONG", "SHORT")}, "trades": rows}
-    possible_forward_study = [arm for arm in ("follow", "fade") if all(
-        results[f"{period}/{arm}/1"]["closed"] >= 10
-        and not results[f"{period}/{arm}/1"]["skipped"].get("unresolved_position")
-        and Decimal(results[f"{period}/{arm}/1"]["all"]["realized_cny"]) > 0 for period in periods)]
-    args.output.write_text(json.dumps({"status": "RESEARCH_ONLY", "activation_allowed": False,
-        "protocol_sha256": sha256(PROTECTED_PROTOCOL.read_bytes()).hexdigest(),
-        "tick_sha256": sha256(args.ticks.read_bytes()).hexdigest(),
-        "dates": periods, "availability_assumption": "provider event time and fixed one second latency",
-        "phases": coverage, "invalid": gaps, "possible_forward_study": possible_forward_study, "results": results},
-        indent=2) + "\n")
+                results[f"{split}/{arm}/{adverse}"] = {
+                    "minutes": counts,
+                    "skipped": skipped,
+                    "closed": sum(exits.values()),
+                    "exit_counts": exits,
+                    "all": measures(rows, 1),
+                    "by_side": {
+                        direction: measures([row for row in rows if row["side"] == direction], 1)
+                        for direction in ("LONG", "SHORT")
+                    },
+                    "trades": rows,
+                }
+    possible_forward_study = [
+        arm
+        for arm in ("follow", "fade")
+        if all(
+            results[f"{period}/{arm}/1"]["closed"] >= 10
+            and not results[f"{period}/{arm}/1"]["skipped"].get("unresolved_position")
+            and Decimal(results[f"{period}/{arm}/1"]["all"]["realized_cny"]) > 0
+            for period in periods
+        )
+    ]
+    args.output.write_text(
+        json.dumps(
+            {
+                "status": "RESEARCH_ONLY",
+                "activation_allowed": False,
+                "protocol_sha256": sha256(PROTECTED_PROTOCOL.read_bytes()).hexdigest(),
+                "tick_sha256": sha256(args.ticks.read_bytes()).hexdigest(),
+                "dates": periods,
+                "availability_assumption": "provider event time and fixed one second latency",
+                "phases": coverage,
+                "invalid": gaps,
+                "possible_forward_study": possible_forward_study,
+                "results": results,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 if __name__ == "__main__":

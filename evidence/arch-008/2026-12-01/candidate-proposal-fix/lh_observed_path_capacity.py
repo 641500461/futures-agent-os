@@ -94,12 +94,25 @@ def path_capacity(raw, times, ready, start, end, side):
         if event <= end_ns and (best is None or realized > best[0]):
             best = (realized, event, exit_price)
         if reason:
-            return {"status": "known_exit", "entry_ns": start_ns, "entry": entry, "stop": stop, "exit_ns": event,
-                    "exit": exit_price, "exit_reason": reason, "exit_net_cny": realized,
-                    "best_earlier_net_cny": None if best is None else best[0],
-                    "best_earlier_ns": None if best is None else best[1]}
-    return {"status": "unresolved_exit", "entry_ns": start_ns, "entry": entry, "stop": stop,
-            "best_earlier_net_cny": None if best is None else best[0]}
+            return {
+                "status": "known_exit",
+                "entry_ns": start_ns,
+                "entry": entry,
+                "stop": stop,
+                "exit_ns": event,
+                "exit": exit_price,
+                "exit_reason": reason,
+                "exit_net_cny": realized,
+                "best_earlier_net_cny": None if best is None else best[0],
+                "best_earlier_ns": None if best is None else best[1],
+            }
+    return {
+        "status": "unresolved_exit",
+        "entry_ns": start_ns,
+        "entry": entry,
+        "stop": stop,
+        "best_earlier_net_cny": None if best is None else best[0],
+    }
 
 
 def main():
@@ -109,8 +122,12 @@ def main():
     args = parser.parse_args()
     all_runs = json.loads(args.frozen.read_text())["runs"]
     cohorts = {item["run_id"]: item for item in json.loads(args.replay.read_text())["rows"]}
-    sample = [item for item in all_runs if item["instrument"] == "DCE.LH2701"
-              and cohorts[item["run_id"]]["stage"] in {"data_pass_defer", "data_pass_no_trade"}]
+    sample = [
+        item
+        for item in all_runs
+        if item["instrument"] == "DCE.LH2701"
+        and cohorts[item["run_id"]]["stage"] in {"data_pass_defer", "data_pass_no_trade"}
+    ]
     assert len(sample) == 17
     tick_days = load_ticks(args.ticks, {item["created_at"][:10] for item in sample})
     rows = []
@@ -121,23 +138,38 @@ def main():
         ready = stamp(item["updated_at"])
         times, quotes = tick_days[item["created_at"][:10]]
         row = {"run_id": item["run_id"], "created_at": item["created_at"], "finished_at": item["updated_at"]}
-        row.update({name: path_capacity(quotes, times, ready, start, end, side)
-                    for name, side in (("LONG", 1), ("SHORT", -1))})
+        row.update(
+            {name: path_capacity(quotes, times, ready, start, end, side) for name, side in (("LONG", 1), ("SHORT", -1))}
+        )
         rows.append(row)
     summary = {}
     for side in ("LONG", "SHORT"):
         states = Counter(row[side]["status"] for row in rows)
-        summary[side] = {"path_states": states, "any_positive_exit_mark_before_stop_or_ten_minutes": sum(
-            (row[side].get("best_earlier_net_cny") or 0) > 0 for row in rows
-        ), "fixed_stop_or_timed_exit_positive": sum((row[side].get("exit_net_cny") or 0) > 0 for row in rows)}
-    output = {"status": "HINDSIGHT_PATH_DIAGNOSTIC_ONLY", "eligible_for_promotion": False,
-              "inputs_sha256": {name: sha256(getattr(args, name).read_bytes()).hexdigest() for name in ("frozen", "replay", "ticks")},
-              "phase_local": True, "qualified_archived_runs": len(sample), "summary": summary, "paths": rows,
-              "boundary": "Counterfactual one-lot executable side price after archived workflow finished plus one second; no choice of side in advance is inferred.",
-              "costs": "Real L1 spread, one adverse tick per leg, current 0.00020 per-side fee, initial modeled stop loss capped at 1000 CNY.",
-              "limits": ["Best observed mark uses the future and is not a realizable strategy estimate.",
-                         "Separate long and short paths overlap across runs; no account or trades constructed.",
-                         "Event time and historical displayed depth are research assumptions; no actual queue/availability proof."]}
+        summary[side] = {
+            "path_states": states,
+            "any_positive_exit_mark_before_stop_or_ten_minutes": sum(
+                (row[side].get("best_earlier_net_cny") or 0) > 0 for row in rows
+            ),
+            "fixed_stop_or_timed_exit_positive": sum((row[side].get("exit_net_cny") or 0) > 0 for row in rows),
+        }
+    output = {
+        "status": "HINDSIGHT_PATH_DIAGNOSTIC_ONLY",
+        "eligible_for_promotion": False,
+        "inputs_sha256": {
+            name: sha256(getattr(args, name).read_bytes()).hexdigest() for name in ("frozen", "replay", "ticks")
+        },
+        "phase_local": True,
+        "qualified_archived_runs": len(sample),
+        "summary": summary,
+        "paths": rows,
+        "boundary": "Counterfactual one-lot executable side price after archived workflow finished plus one second; no choice of side in advance is inferred.",
+        "costs": "Real L1 spread, one adverse tick per leg, current 0.00020 per-side fee, initial modeled stop loss capped at 1000 CNY.",
+        "limits": [
+            "Best observed mark uses the future and is not a realizable strategy estimate.",
+            "Separate long and short paths overlap across runs; no account or trades constructed.",
+            "Event time and historical displayed depth are research assumptions; no actual queue/availability proof.",
+        ],
+    }
     args.output.write_text(json.dumps(output, indent=2, ensure_ascii=False, default=str) + "\n")
 
 

@@ -44,10 +44,16 @@ def collect():
     manifest = json.loads(MANIFEST.read_text())
     assert manifest["scope"] == "main-lh-i-simulation"
     assert manifest["db_url"] == "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp"
-    args = dict(scope=manifest["scope"], account=manifest["account_id"],
-                typed_account="simulation_account_" + manifest["account_id"])
-    engine = create_engine(manifest["db_url"], hide_parameters=True,
-                           connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=7000"})
+    args = dict(
+        scope=manifest["scope"],
+        account=manifest["account_id"],
+        typed_account="simulation_account_" + manifest["account_id"],
+    )
+    engine = create_engine(
+        manifest["db_url"],
+        hide_parameters=True,
+        connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=7000"},
+    )
     try:
         with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
             connection.execute(text("SET TRANSACTION READ ONLY"))

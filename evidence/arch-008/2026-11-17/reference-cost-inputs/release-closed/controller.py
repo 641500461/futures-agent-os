@@ -1,21 +1,26 @@
 """Nov17 post-close control-only resume; deployment uses the frozen active helper."""
-from datetime import UTC,datetime
+
+from datetime import UTC, datetime
 from pathlib import Path
 import importlib.util
 import json
 import sys
-from sqlalchemy import create_engine,text
+from sqlalchemy import create_engine, text
 
-HERE=Path(__file__).resolve().parent
-def load(path,name):
-    spec=importlib.util.spec_from_file_location(name,path)
-    mod=importlib.util.module_from_spec(spec)
+HERE = Path(__file__).resolve().parent
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
-active=load(HERE.parent/'release/controller.py','reference_cost_active')
-session=load(HERE/'session.py','reference_cost_dated_session')
-require,read,sha,now,guard=active.require,active.read,active.sha,active.now,active.guard
+
+active = load(HERE.parent / "release/controller.py", "reference_cost_active")
+session = load(HERE / "session.py", "reference_cost_dated_session")
+require, read, sha, now, guard = active.require, active.read, active.sha, active.now, active.guard
+
 
 class Deployment(active.Deployment):
     def closed(self, c):
@@ -130,23 +135,32 @@ class Deployment(active.Deployment):
 
 
 def main():
-    require(sys.argv[1:] in (['--check-closed'],['--resume-closed']), 'EXPLICIT_CLOSED_MODE_REQUIRED')
-    m=read(HERE.parent/'release/manifest.json')
-    review=read(HERE/'approval.json')
-    require(review['verdict']=='ACCEPT_BOUNDED_CLOSED_CONTROL', 'CLOSED_REVIEW_REQUIRED')
-    for name,digest in review['files'].items():
-        require(sha(HERE/name)==digest, 'REVIEWED_INPUT_CHANGED')
-    require(m['state']=='REVIEWED_READY' and Path.cwd()==Path(m['repository']) and m['old_pid']==794
-            and m['database_name']=='fao_maint003_pilot'
-            and m['db_url']=='postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp', 'PILOT_ONLY')
-    expected=read(HERE.parent/'release/plan.json')
-    require({k:v for k,v in m.items() if k not in ('state','reviews')} ==
-            {k:v for k,v in expected.items() if k not in ('state','reviews')}, 'RELEASE_PLAN_CHANGED')
-    worker=Deployment(m)
-    worker.attestation_sha256=review['files']['dated-session-match.json']
-    session.closed_session_proof(read(HERE/'dated-session-match.json'),datetime.now(UTC))
-    with create_engine(m['db_url'],hide_parameters=True).connect() as c,active.coordination(c):
-        worker.readiness(c,execute=sys.argv[1]=='--resume-closed')
+    require(sys.argv[1:] in (["--check-closed"], ["--resume-closed"]), "EXPLICIT_CLOSED_MODE_REQUIRED")
+    m = read(HERE.parent / "release/manifest.json")
+    review = read(HERE / "approval.json")
+    require(review["verdict"] == "ACCEPT_BOUNDED_CLOSED_CONTROL", "CLOSED_REVIEW_REQUIRED")
+    for name, digest in review["files"].items():
+        require(sha(HERE / name) == digest, "REVIEWED_INPUT_CHANGED")
+    require(
+        m["state"] == "REVIEWED_READY"
+        and Path.cwd() == Path(m["repository"])
+        and m["old_pid"] == 794
+        and m["database_name"] == "fao_maint003_pilot"
+        and m["db_url"] == "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+        "PILOT_ONLY",
+    )
+    expected = read(HERE.parent / "release/plan.json")
+    require(
+        {k: v for k, v in m.items() if k not in ("state", "reviews")}
+        == {k: v for k, v in expected.items() if k not in ("state", "reviews")},
+        "RELEASE_PLAN_CHANGED",
+    )
+    worker = Deployment(m)
+    worker.attestation_sha256 = review["files"]["dated-session-match.json"]
+    session.closed_session_proof(read(HERE / "dated-session-match.json"), datetime.now(UTC))
+    with create_engine(m["db_url"], hide_parameters=True).connect() as c, active.coordination(c):
+        worker.readiness(c, execute=sys.argv[1] == "--resume-closed")
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     main()

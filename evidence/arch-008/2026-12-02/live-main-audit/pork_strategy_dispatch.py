@@ -54,8 +54,11 @@ def collect():
     assert manifest["db_url"] == "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp"
     assert manifest["scope"] == "main-lh-i-simulation" and manifest["generation"] == 25
     args = dict(scope=manifest["scope"], account=manifest["account_id"])
-    engine = create_engine(manifest["db_url"], hide_parameters=True,
-                           connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=15000"})
+    engine = create_engine(
+        manifest["db_url"],
+        hide_parameters=True,
+        connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=15000"},
+    )
     try:
         with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
             connection.execute(text("SET TRANSACTION READ ONLY"))
@@ -68,33 +71,42 @@ def collect():
         if "strategy" not in (row["selected_roles"] or []):
             continue
         strategy = next(item for item in row["fan_in"] if item["task"]["task_key"] == "strategy")
-        selected.append(dict(
-            slot=datetime.fromisoformat(row["slot"]).astimezone(ZoneInfo("Asia/Shanghai")).isoformat(),
-            data=row["data_assessment"], graph_failure=row["graph_failure"],
-            graph_seconds=elapsed(row["graph_finished"], row["graph_started"]),
-            graph_to_selector_seconds=elapsed(row["select_started"], row["graph_started"]),
-            selector_seconds=elapsed(row["select_finished"], row["select_started"]),
-            selector_to_strategy_seconds=elapsed(row["strategy_started"], row["select_finished"]),
-            strategy_seconds=elapsed(row["strategy_finished"], row["strategy_started"]),
-            strategy_finished_from_graph_start=elapsed(row["strategy_finished"], row["graph_started"]),
-            graph_start_from_snapshot=elapsed(row["graph_started"], row["snapshot_at"]),
-            phase_end_from_graph_start=elapsed(row["phase_end"], row["graph_started"]),
-            effective_graph_wall_seconds=float(row["effective_graph_wall"]),
-            nominal_graph_wall_seconds=int(row["nominal_graph_wall"]),
-            graph_provider_dispatch_seconds=int(row["provider_dispatch"]),
-            synthesis_reserve_seconds=int(row["synthesis_reserve"]),
-            strategy_budget_seconds=int(row["allotted"]) if row["allotted"] is not None else None,
-            strategy_status=row["strategy_status"], strategy_decision=row["strategy_decision"],
-            local_timeout_stage=row["wait_stage"], strategy_failure=row["failure"],
-            parallel_status=strategy["status"], parallel_reason=strategy["reason"],
-        ))
+        selected.append(
+            dict(
+                slot=datetime.fromisoformat(row["slot"]).astimezone(ZoneInfo("Asia/Shanghai")).isoformat(),
+                data=row["data_assessment"],
+                graph_failure=row["graph_failure"],
+                graph_seconds=elapsed(row["graph_finished"], row["graph_started"]),
+                graph_to_selector_seconds=elapsed(row["select_started"], row["graph_started"]),
+                selector_seconds=elapsed(row["select_finished"], row["select_started"]),
+                selector_to_strategy_seconds=elapsed(row["strategy_started"], row["select_finished"]),
+                strategy_seconds=elapsed(row["strategy_finished"], row["strategy_started"]),
+                strategy_finished_from_graph_start=elapsed(row["strategy_finished"], row["graph_started"]),
+                graph_start_from_snapshot=elapsed(row["graph_started"], row["snapshot_at"]),
+                phase_end_from_graph_start=elapsed(row["phase_end"], row["graph_started"]),
+                effective_graph_wall_seconds=float(row["effective_graph_wall"]),
+                nominal_graph_wall_seconds=int(row["nominal_graph_wall"]),
+                graph_provider_dispatch_seconds=int(row["provider_dispatch"]),
+                synthesis_reserve_seconds=int(row["synthesis_reserve"]),
+                strategy_budget_seconds=int(row["allotted"]) if row["allotted"] is not None else None,
+                strategy_status=row["strategy_status"],
+                strategy_decision=row["strategy_decision"],
+                local_timeout_stage=row["wait_stage"],
+                strategy_failure=row["failure"],
+                parallel_status=strategy["status"],
+                parallel_reason=strategy["reason"],
+            )
+        )
     completed = [row for row in selected if row["strategy_status"] == "COMPLETED"]
     failed = [row for row in selected if row["strategy_failure"] is not None]
     no_receipt = [row for row in selected if row["strategy_status"] is None]
     assert len(selected) == len(completed) + len(failed) + len(no_receipt)
     successful_seconds = [row["strategy_seconds"] for row in completed]
     return dict(
-        read_only=True, production_changes=0, runs=len(rows), selected_strategy=len(selected),
+        read_only=True,
+        production_changes=0,
+        runs=len(rows),
+        selected_strategy=len(selected),
         selected_data_sufficient=sum(item["data"] == "DATA_SUFFICIENT" for item in selected),
         completed_decisions=dict(Counter(row["strategy_decision"] for row in completed)),
         failed_local_timers=dict(Counter(row["local_timeout_stage"] for row in failed)),

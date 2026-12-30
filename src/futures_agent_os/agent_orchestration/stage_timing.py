@@ -72,7 +72,9 @@ class StageTiming:
             with self._lock:
                 if row is not None and not self._sealed:
                     end = self._millis()
-                    row.update(end_millis=end, duration_millis=max(0, end - cast(int, row["start_millis"])), status=status)
+                    row.update(
+                        end_millis=end, duration_millis=max(0, end - cast(int, row["start_millis"])), status=status
+                    )
 
     def freeze(self) -> dict[str, object]:
         with self._lock:

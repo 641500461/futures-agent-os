@@ -55,23 +55,27 @@ def summarize(rows):
     for (instrument, group), slots in sorted(grouped.items()):
         assessments = Counter(row["data_status"] or "NO_ASSESSMENT" for row in slots)
         thin_quotes = [row for row in slots if row["data_gaps"] == ["NEED_MORE_DATA:quotes"] and row["samples"] < 2]
-        details.append({
-            "instrument": instrument,
-            "local_slot": group,
-            "slots": len(slots),
-            "assessments": dict(assessments),
-            "only_gap_was_quotes_with_under_two_samples": len(thin_quotes),
-            "thin_quote_snapshots_before_second_minute": sum(
-                datetime.fromisoformat(row["snapshot_at"]) < row["due"] + timedelta(minutes=1)
-                for row in thin_quotes if row["snapshot_at"] and group != "later_in_phase"
-            ),
-            "median_enqueue_delay_seconds": round(median(row["enqueue_delay_seconds"] for row in slots), 2),
-            "candidates": sum(row["candidate"] for row in slots),
-            "data_sufficient_snapshot_delay_seconds": [
-                round((datetime.fromisoformat(row["snapshot_at"]) - row["due"]).total_seconds(), 2)
-                for row in slots if group != "later_in_phase" and row["data_status"] == "DATA_SUFFICIENT"
-            ],
-        })
+        details.append(
+            {
+                "instrument": instrument,
+                "local_slot": group,
+                "slots": len(slots),
+                "assessments": dict(assessments),
+                "only_gap_was_quotes_with_under_two_samples": len(thin_quotes),
+                "thin_quote_snapshots_before_second_minute": sum(
+                    datetime.fromisoformat(row["snapshot_at"]) < row["due"] + timedelta(minutes=1)
+                    for row in thin_quotes
+                    if row["snapshot_at"] and group != "later_in_phase"
+                ),
+                "median_enqueue_delay_seconds": round(median(row["enqueue_delay_seconds"] for row in slots), 2),
+                "candidates": sum(row["candidate"] for row in slots),
+                "data_sufficient_snapshot_delay_seconds": [
+                    round((datetime.fromisoformat(row["snapshot_at"]) - row["due"]).total_seconds(), 2)
+                    for row in slots
+                    if group != "later_in_phase" and row["data_status"] == "DATA_SUFFICIENT"
+                ],
+            }
+        )
     totals = {}
     for phase_group in ("opening", "later"):
         items = [row for row in details if (row["local_slot"] == "later_in_phase") == (phase_group == "later")]
@@ -100,10 +104,15 @@ if __name__ == "__main__":
     ) as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         slots = conn.execute(QUERY, {"start": START, "end": END, "contracts": CONTRACTS}).fetchall()
-    print(json.dumps({
-        "start_inclusive": START,
-        "end_exclusive": END,
-        "cohort": "earliest ordinary calendar record for each recorded exact-contract schedule slot",
-        "read_only": True,
-        **summarize(slots),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "start_inclusive": START,
+                "end_exclusive": END,
+                "cohort": "earliest ordinary calendar record for each recorded exact-contract schedule slot",
+                "read_only": True,
+                **summarize(slots),
+            },
+            indent=2,
+        )
+    )

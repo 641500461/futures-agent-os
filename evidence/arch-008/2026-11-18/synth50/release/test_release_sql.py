@@ -327,65 +327,100 @@ def test_complete_lifecycle_current_paired_source_materializes_after_sql_clock(l
     from test_pilot_current_q4 import build_pair
     from futures_agent_os.adapters.pilot_current_q4 import paired_read
     from futures_agent_os.reference_market_data import contract_rule_content_sha256
-    engine,mod,ctl,launch,*_=lifecycle
-    sh=ZoneInfo('Asia/Shanghai')
-    initial=datetime.now(UTC)
-    local=initial.astimezone(sh)
-    phase_start=datetime.combine(local.date(),time(10,30),sh)
-    phase_end=datetime.combine(local.date(),time(11,30),sh)
-    assert phase_start <= initial < phase_end, 'REHEARSE_ONLY_CURRENT_AUTHORIZED_OPEN_WINDOW'
-    ctl.m['resume']={'phase_start':phase_start.isoformat(),'phase_end':phase_end.isoformat()}
-    ingress,rules,fixture_now=build_pair(day=local.date())
-    ctl.m['lh_rule_sha256']=next(contract_rule_content_sha256(r) for r in rules.rules if r.instrument.reference_id=='DCE.LH2701')
-    template=paired_read(ingress,ctl.next_config['config_version'],rules,fixture_now)
-    before_materialization=[]
+
+    engine, mod, ctl, launch, *_ = lifecycle
+    sh = ZoneInfo("Asia/Shanghai")
+    initial = datetime.now(UTC)
+    local = initial.astimezone(sh)
+    phase_start = datetime.combine(local.date(), time(10, 30), sh)
+    phase_end = datetime.combine(local.date(), time(11, 30), sh)
+    assert phase_start <= initial < phase_end, "REHEARSE_ONLY_CURRENT_AUTHORIZED_OPEN_WINDOW"
+    ctl.m["resume"] = {"phase_start": phase_start.isoformat(), "phase_end": phase_end.isoformat()}
+    ingress, rules, fixture_now = build_pair(day=local.date())
+    ctl.m["lh_rule_sha256"] = next(
+        contract_rule_content_sha256(r) for r in rules.rules if r.instrument.reference_id == "DCE.LH2701"
+    )
+    template = paired_read(ingress, ctl.next_config["config_version"], rules, fixture_now)
+    before_materialization = []
+
     def paired(c):
         # This is strictly after the controller's initial SQL clock/identity reads.
-        cutoff=datetime.now(UTC)
+        cutoff = datetime.now(UTC)
         assert cutoff > before_materialization[-1]
-        reply=deepcopy(template)
-        reply.update(pid=ctl.pid,cutoff=cutoff.isoformat(),schedulers={i:{'thread_alive':True,'error_present':False} for i in ctl.config['instruments']})
-        for row in reply['sources']:
-            row.update(phase_start=phase_start.isoformat(),phase_end=phase_end.isoformat(),trading_date=local.date().isoformat(),session='provider-day-2')
-            for key in ['event_time','available_time','ingested_at','as_of']:row[key]=(cutoff-timedelta(milliseconds=1)).isoformat()
+        reply = deepcopy(template)
+        reply.update(
+            pid=ctl.pid,
+            cutoff=cutoff.isoformat(),
+            schedulers={i: {"thread_alive": True, "error_present": False} for i in ctl.config["instruments"]},
+        )
+        for row in reply["sources"]:
+            row.update(
+                phase_start=phase_start.isoformat(),
+                phase_end=phase_end.isoformat(),
+                trading_date=local.date().isoformat(),
+                session="provider-day-2",
+            )
+            for key in ["event_time", "available_time", "ingested_at", "as_of"]:
+                row[key] = (cutoff - timedelta(milliseconds=1)).isoformat()
         return reply
-    original_now=ctl.guard.database_now
+
+    original_now = ctl.guard.database_now
+
     def observed_now(c):
-        value=original_now(c);before_materialization.append(value);return value
-    monkeypatch.setattr(ctl.guard,'database_now',observed_now)
-    original_sources=ctl.current_sources
+        value = original_now(c)
+        before_materialization.append(value)
+        return value
+
+    monkeypatch.setattr(ctl.guard, "database_now", observed_now)
+    original_sources = ctl.current_sources
+
     def production_sources(c):
-        ctl.isolated=False
-        try:return original_sources(c)
-        finally:ctl.isolated=True
-    monkeypatch.setattr(ctl,'current_sources',production_sources)
-    listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-    errors=[]
+        ctl.isolated = False
+        try:
+            return original_sources(c)
+        finally:
+            ctl.isolated = True
+
+    monkeypatch.setattr(ctl, "current_sources", production_sources)
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    errors = []
+
     def serve():
         try:
-            conn,_=listener.accept()
+            conn, _ = listener.accept()
             with conn:
-                assert conn.recv(1)==b'S'
-                conn.sendall((json.dumps(paired(None))+'\n').encode())
-        except BaseException as exc:errors.append(exc)
-    worker=Thread(target=serve,daemon=True)
-    validate=ctl.validate_sources
-    def production_validate(reply,at):
-        ctl.isolated=False
-        try:return validate(reply,at)
-        finally:ctl.isolated=True
-    monkeypatch.setattr(ctl,'validate_sources',production_validate)
+                assert conn.recv(1) == b"S"
+                conn.sendall((json.dumps(paired(None)) + "\n").encode())
+        except BaseException as exc:
+            errors.append(exc)
+
+    worker = Thread(target=serve, daemon=True)
+    validate = ctl.validate_sources
+
+    def production_validate(reply, at):
+        ctl.isolated = False
+        try:
+            return validate(reply, at)
+        finally:
+            ctl.isolated = True
+
+    monkeypatch.setattr(ctl, "validate_sources", production_validate)
+
     def commands():
         for phase in PHASES:
-            if phase=='resume':
-                seed_sources(engine,ctl)
-                listener.bind(str(socket_path(ctl.root/'.runtime/maint004',ctl.pid)))
-                listener.listen(1);worker.start()
+            if phase == "resume":
+                seed_sources(engine, ctl)
+                listener.bind(str(socket_path(ctl.root / ".runtime/maint004", ctl.pid)))
+                listener.listen(1)
+                worker.start()
             yield phase
+
     try:
-        with coordination(engine) as c:ctl.run(c,commands())
+        with coordination(engine) as c:
+            ctl.run(c, commands())
     finally:
         listener.close()
-        if worker.ident is not None:worker.join(timeout=3)
+        if worker.ident is not None:
+            worker.join(timeout=3)
     assert not errors and not worker.is_alive()
-    assert ctl.stage=='resumed'  and not rows(engine)['control']['paused']
+    assert ctl.stage == "resumed" and not rows(engine)["control"]["paused"]

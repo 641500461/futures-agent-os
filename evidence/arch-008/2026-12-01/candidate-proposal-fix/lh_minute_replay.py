@@ -30,9 +30,7 @@ class Bar:
 
 
 def fees(entry, exit_price, cost):
-    return cost["multiplier"] * (
-        D(entry) * D(cost["open_rate"]) + D(exit_price) * D(cost["close_today_rate"])
-    )
+    return cost["multiplier"] * (D(entry) * D(cost["open_rate"]) + D(exit_price) * D(cost["close_today_rate"]))
 
 
 def load(source, spec):
@@ -75,10 +73,15 @@ def load(source, spec):
 
 def blocks(phase):
     for index in range(0, len(phase), 5):
-        group = phase[index:index + 5]
+        group = phase[index : index + 5]
         assert len(group) == 5 and group[-1].start - group[0].start == 4 * MINUTE
-        yield Bar(group[0].start, group[0].open, max(row.high for row in group),
-                  min(row.low for row in group), group[-1].close)
+        yield Bar(
+            group[0].start,
+            group[0].open,
+            max(row.high for row in group),
+            min(row.low for row in group),
+            group[-1].close,
+        )
 
 
 def side(family, bar, context):
@@ -124,7 +127,7 @@ def replay(days, spec, family, extra, *, spread_ticks=1):
             free_at = 0
             for i in range(window, len(five)):
                 decision = five[i]
-                direction = side(family, decision, five[i - window:i])
+                direction = side(family, decision, five[i - window : i])
                 if not direction:
                     continue
                 counts["signal_long" if direction == 1 else "signal_short"] += 1
@@ -153,11 +156,21 @@ def replay(days, spec, family, extra, *, spread_ticks=1):
                 free_at = exit_at + 1
                 price = base_price - direction * penalty
                 net = direction * (price - entry) * cost["multiplier"] - fees(entry, price, cost)
-                trades.append({"day": day, "entry_at": phase[open_at].start.isoformat(),
-                               "exit_bar_start": phase[exit_at].start.isoformat(),
-                               "side": "LONG" if direction == 1 else "SHORT", "entry": entry,
-                               "exit": price, "stop": stop, "target": target, "reason": reason,
-                               "net": net, "modelled_initial_loss": risk})
+                trades.append(
+                    {
+                        "day": day,
+                        "entry_at": phase[open_at].start.isoformat(),
+                        "exit_bar_start": phase[exit_at].start.isoformat(),
+                        "side": "LONG" if direction == 1 else "SHORT",
+                        "entry": entry,
+                        "exit": price,
+                        "stop": stop,
+                        "target": target,
+                        "reason": reason,
+                        "net": net,
+                        "modelled_initial_loss": risk,
+                    }
+                )
     signals = counts["signal_long"] + counts["signal_short"]
     assert 2 * signals == sum(counts.values()) + len(trades)
     return trades, counts
@@ -175,10 +188,14 @@ def measures(rows):
         net += row["net"]
         peak = max(peak, net)
         drawdown = max(drawdown, peak - net)
-    return {"trades": len(rows), "net_cny": money(net), "drawdown_cny": money(drawdown),
-            "wins": sum(row["net"] > 0 for row in rows),
-            "profit_factor": money(gross_up / gross_down) if gross_down else None,
-            "by_exit": dict(Counter(row["reason"] for row in rows))}
+    return {
+        "trades": len(rows),
+        "net_cny": money(net),
+        "drawdown_cny": money(drawdown),
+        "wins": sum(row["net"] > 0 for row in rows),
+        "profit_factor": money(gross_up / gross_down) if gross_down else None,
+        "by_exit": dict(Counter(row["reason"] for row in rows)),
+    }
 
 
 def main():
@@ -197,9 +214,11 @@ def main():
     for family, slip, (segment, subset) in product(spec["families"], range(3), periods.items()):
         rows, counts = replay({day: days[day] for day in subset}, spec, family, slip)
         key = f"{family}/{slip}/{segment}"
-        results[key] = {"counts": counts, "all": measures(rows), **{
-            d: measures([row for row in rows if row["side"] == d]) for d in ("LONG", "SHORT")
-        }}
+        results[key] = {
+            "counts": counts,
+            "all": measures(rows),
+            **{d: measures([row for row in rows if row["side"] == d]) for d in ("LONG", "SHORT")},
+        }
         trades[key] = rows
     eligible = []
     for family in spec["families"]:
@@ -210,12 +229,18 @@ def main():
             for period in periods
         ):
             eligible.append(family)
-    result = {"source_sha256": sha256(paths.source.read_bytes()).hexdigest(),
-              "protocol_sha256": sha256(PROTOCOL.read_bytes()).hexdigest(), "periods": periods,
-              "incomplete_days_missing_minute_counts": excluded, "complete_days": len(days),
-              "complete_minutes": sum(len(phase) for phases in days.values() for phase in phases),
-              "runs": results, "meets_escalation_threshold": eligible, "trades": trades,
-              "activation_allowed": False}
+    result = {
+        "source_sha256": sha256(paths.source.read_bytes()).hexdigest(),
+        "protocol_sha256": sha256(PROTOCOL.read_bytes()).hexdigest(),
+        "periods": periods,
+        "incomplete_days_missing_minute_counts": excluded,
+        "complete_days": len(days),
+        "complete_minutes": sum(len(phase) for phases in days.values() for phase in phases),
+        "runs": results,
+        "meets_escalation_threshold": eligible,
+        "trades": trades,
+        "activation_allowed": False,
+    }
     paths.output.write_text(json.dumps(result, indent=2, default=str) + "\n")
 
 

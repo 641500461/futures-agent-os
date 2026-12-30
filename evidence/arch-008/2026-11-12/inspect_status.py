@@ -30,7 +30,11 @@ QUERIES = {
 def main():
     result = {
         "purpose": "READ_ONLY_STATUS_INSPECTION_NOT_FINAL_ACCEPTANCE",
-        "active_scope": {"instruments": ["DCE.LH2701", "DCE.I2701"], "decision_scope": "main-lh-i-simulation", "authority": "User scope correction on 2026-11-12"},
+        "active_scope": {
+            "instruments": ["DCE.LH2701", "DCE.I2701"],
+            "decision_scope": "main-lh-i-simulation",
+            "authority": "User scope correction on 2026-11-12",
+        },
         "timezone": "Asia/Shanghai",
         "requested_day_interpretation": "2026-11-11 daytime and following night; inspection after midnight on Nov12",
         "nov11_window": "2026-11-11T00:00:00+08:00/2026-11-12T00:00:00+08:00",
@@ -39,7 +43,9 @@ def main():
         "independent_acceptance": "NOT_PERFORMED",
         "tests": "Not run: read-only operational inspection, no behavior changed",
         "task_status": "IN_PROGRESS/PENDING; unchanged",
-        "inspection_history": ["Initial read-only collection rolled back on an incorrect outbox column name (status); corrected to delivery_state before rerun. No business mutation occurred."],
+        "inspection_history": [
+            "Initial read-only collection rolled back on an incorrect outbox column name (status); corrected to delivery_state before rerun. No business mutation occurred."
+        ],
         "queries": QUERIES,
         "databases": {},
         "limits": [
@@ -57,12 +63,37 @@ def main():
                 transaction = connection.begin()
                 connection.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
                 data = {
-                    "snapshot": dict(connection.execute(text("SELECT now() cutoff,current_setting('transaction_read_only') read_only,current_setting('transaction_isolation') isolation")).mappings().one()),
-                    **{key: [dict(row) for row in connection.execute(text(query)).mappings()] for key, query in QUERIES.items()},
+                    "snapshot": dict(
+                        connection.execute(
+                            text(
+                                "SELECT now() cutoff,current_setting('transaction_read_only') read_only,current_setting('transaction_isolation') isolation"
+                            )
+                        )
+                        .mappings()
+                        .one()
+                    ),
+                    **{
+                        key: [dict(row) for row in connection.execute(text(query)).mappings()]
+                        for key, query in QUERIES.items()
+                    },
                 }
                 if database.endswith("pilot"):
-                    data["retained_main_execution_events"] = [dict(row) for row in connection.execute(text("SELECT instrument,event_at,payload->'changes' changes FROM fao.maint004_market_evidence ORDER BY event_at")).mappings()]
-                    data["latest_synthesis"] = [dict(row) for row in connection.execute(text("SELECT run_id,recorded_at,content->'output'->>'decision' decision,content->'output'->>'summary' summary FROM agent_shadow.expert_trace WHERE task_key='main_synthesize' AND content->>'status'='COMPLETED' ORDER BY recorded_at DESC LIMIT 1")).mappings()]
+                    data["retained_main_execution_events"] = [
+                        dict(row)
+                        for row in connection.execute(
+                            text(
+                                "SELECT instrument,event_at,payload->'changes' changes FROM fao.maint004_market_evidence ORDER BY event_at"
+                            )
+                        ).mappings()
+                    ]
+                    data["latest_synthesis"] = [
+                        dict(row)
+                        for row in connection.execute(
+                            text(
+                                "SELECT run_id,recorded_at,content->'output'->>'decision' decision,content->'output'->>'summary' summary FROM agent_shadow.expert_trace WHERE task_key='main_synthesize' AND content->>'status'='COMPLETED' ORDER BY recorded_at DESC LIMIT 1"
+                            )
+                        ).mappings()
+                    ]
                 result["databases"][database] = data
                 transaction.rollback()
         finally:

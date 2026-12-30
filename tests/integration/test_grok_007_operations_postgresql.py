@@ -923,7 +923,15 @@ def test_stop_never_fences_or_bootouts_with_order_or_position(db, tmp_path, caps
     assert code == 1 and response["result"]["guard"]["blocking"] == ["WORKING_ORDERS"]
     with db.begin() as connection:
         connection.execute(text("SET LOCAL ROLE fao_business_owner"))
+        # A paused simulation cannot fill an opening order. Resume for the
+        # fill, then check the stop guard with the resulting position paused.
+        OperatorPort().submit(connection, "resume", "resume-for-fill", {}, strong.as_of.value)
+        OperatorProcessor().process_pending(connection, now=strong.as_of.value)
+        assert _task(connection, "resume-for-fill")["status"] == "COMPLETED"
         assert len(simulation.consume_snapshot(connection, opening, opening.as_of)) == 1
+        OperatorPort().submit(connection, "pause", "pause-with-position", {}, opening.as_of.value)
+        OperatorProcessor().process_pending(connection, now=opening.as_of.value)
+        assert _task(connection, "pause-with-position")["status"] == "COMPLETED"
     code, response = _service(["stop"], capsys)
     assert code == 1 and response["result"]["guard"]["blocking"] == ["OPEN_POSITIONS_NEED_PROTECTION"]
     assert not any(call[1] == "bootout" for call in fake.calls)
@@ -939,7 +947,7 @@ def test_stop_guard_waits_for_inflight_risk_transaction_then_sees_order(db):
     with db.begin() as connection:
         connection.execute(text("SET LOCAL ROLE fao_business_owner"))
         PersistentSimulation().initialize(connection, EntityId.new("simulation_account"), strong.as_of)
-        OperatorPort().submit(connection, "pause", "pause-inflight-risk", {}, strong.as_of.value)
+        OperatorPort().submit(connection, "resume", "resume-before-inflight-risk", {}, strong.as_of.value)
         OperatorProcessor().process_pending(connection, now=strong.as_of.value)
     started = Event()
 
@@ -968,6 +976,10 @@ def test_stop_guard_waits_for_inflight_risk_transaction_then_sees_order(db):
                 )
                 is not None
             )
+            # Commit the order and pause atomically before releasing the guard lock.
+            OperatorPort().submit(connection, "pause", "pause-inflight-risk", {}, strong.as_of.value)
+            OperatorProcessor().process_pending(connection, now=strong.as_of.value)
+            assert _task(connection, "pause-inflight-risk")["status"] == "COMPLETED"
         guard, token = future.result(timeout=5)
     assert token is None and guard["blocking"] == ["WORKING_ORDERS"]
     with db.connect() as connection:

@@ -7,15 +7,20 @@ import pytest
 from futures_agent_os.adapters import pilot_current_q4 as port
 from test_pilot_current_q4 import build_pair
 
-HERE=Path(__file__).resolve().parent
-def load(path,name):
-    spec=importlib.util.spec_from_file_location(name,path)
-    mod=importlib.util.module_from_spec(spec)
+HERE = Path(__file__).resolve().parent
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-install=load(HERE/'controller.py','reference_closed_test_controller')
-active_tests=load(HERE.parent/'release/test_release.py','reference_cost_rehearsal')
-state=active_tests.state
+
+
+install = load(HERE / "controller.py", "reference_closed_test_controller")
+active_tests = load(HERE.parent / "release/test_release.py", "reference_cost_rehearsal")
+state = active_tests.state
+
 
 @pytest.mark.parametrize(
     "clock",
@@ -44,22 +49,22 @@ def test_closed_session_control_is_not_source_readiness(state, monkeypatch, requ
     import json
 
     base, eng, launch = state
-    worker=install.Deployment(base.m)
-    worker.attestation_sha256=install.sha(HERE/'dated-session-match.json')
-    worker.launch=base.launch
-    monkeypatch.setattr(worker,'pid_exists',base.pid_exists)
-    monkeypatch.setattr(worker,'main_health',base.main_health)
+    worker = install.Deployment(base.m)
+    worker.attestation_sha256 = install.sha(HERE / "dated-session-match.json")
+    worker.launch = base.launch
+    monkeypatch.setattr(worker, "pid_exists", base.pid_exists)
+    monkeypatch.setattr(worker, "main_health", base.main_health)
     with eng.connect() as c, install.active.coordination(c):
         worker.deploy(c, active_tests.STEPS)
     local = datetime.fromisoformat("2026-11-17T16:00:00+08:00")
     monkeypatch.setattr(install, "now", lambda c: local)
     monkeypatch.setattr(worker, "read_source", lambda: pytest.fail("CLOSED_SESSION_REQUESTED_CURRENT_QUOTES"))
-    monkeypatch.setattr(worker,'main_health',install.active.Deployment.main_health.__get__(worker))
-    temp = TemporaryDirectory(dir='/tmp',prefix='rc-')
+    monkeypatch.setattr(worker, "main_health", install.active.Deployment.main_health.__get__(worker))
+    temp = TemporaryDirectory(dir="/tmp", prefix="rc-")
     request.addfinalizer(temp.cleanup)
-    alias=Path(temp.name)/'r'
+    alias = Path(temp.name) / "r"
     alias.symlink_to(worker.root)
-    worker.root=alias
+    worker.root = alias
     ingress, release, _ = build_pair()
     statuses = {s: {"thread_alive": True, "error_present": False} for s in ingress.instruments}
     server = port.CurrentQ4Server.start(
@@ -128,28 +133,41 @@ def test_closed_session_control_is_not_source_readiness(state, monkeypatch, requ
         with pytest.raises(install.active.Gate, match="MAIN_SCHEDULER_UNHEALTHY"):
             worker.readiness(c, execute=True)
         statuses["DCE.LH2701"]["thread_alive"] = True
-        original=worker.closed
-        hits=0
+        original = worker.closed
+        hits = 0
+
         def reject_postwrite(connection):
             nonlocal hits
-            hits+=1
-            if hits==2:
-                raise install.active.Gate('POSTWRITE_CLOSED_PROOF_FAILED')
+            hits += 1
+            if hits == 2:
+                raise install.active.Gate("POSTWRITE_CLOSED_PROOF_FAILED")
             return original(connection)
-        monkeypatch.setattr(worker,'closed',reject_postwrite)
-        with pytest.raises(install.active.Gate,match='POSTWRITE_CLOSED_PROOF_FAILED'):
-            worker.readiness(c,execute=True)
+
+        monkeypatch.setattr(worker, "closed", reject_postwrite)
+        with pytest.raises(install.active.Gate, match="POSTWRITE_CLOSED_PROOF_FAILED"):
+            worker.readiness(c, execute=True)
         with c.begin():
-            assert c.execute(text("SELECT paused AND stop_token IS NULL FROM fao.grok_operator_control WHERE singleton")).scalar_one()
-            assert not c.execute(text("SELECT EXISTS(SELECT 1 FROM fao.grok_operator_command WHERE request_id='reference-rehearsal-resume')")).scalar_one()
-        monkeypatch.setattr(worker,'closed',original)
+            assert c.execute(
+                text("SELECT paused AND stop_token IS NULL FROM fao.grok_operator_control WHERE singleton")
+            ).scalar_one()
+            assert not c.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM fao.grok_operator_command WHERE request_id='reference-rehearsal-resume')"
+                )
+            ).scalar_one()
+        monkeypatch.setattr(worker, "closed", original)
         worker.readiness(c, execute=False)
         worker.readiness(c, execute=True)
         worker.readiness(c, execute=True)
     with eng.begin() as c:
         assert c.execute(text("SELECT NOT paused AND stop_token IS NULL FROM fao.grok_operator_control")).scalar_one()
         assert (
-            c.execute(text("SELECT count(*) FROM fao.grok_operator_command WHERE request_id='reference-rehearsal-resume' AND status='COMPLETED'")).scalar_one() == 1
+            c.execute(
+                text(
+                    "SELECT count(*) FROM fao.grok_operator_command WHERE request_id='reference-rehearsal-resume' AND status='COMPLETED'"
+                )
+            ).scalar_one()
+            == 1
         )
         assert c.execute(
             text("SELECT status='RECOVERING' AND last_quote_at IS NULL FROM fao.grok_simulation_service")

@@ -1,15 +1,18 @@
 """Read only the two scoped 14:50 ordinary-run period commitments."""
+
 from pathlib import Path
 import json
-from sqlalchemy import create_engine,text
+from sqlalchemy import create_engine, text
 
-HERE=Path(__file__).resolve().parent
-plan=json.loads((HERE.parent/'release/plan.json').read_bytes())
-with create_engine(plan['db_url'],hide_parameters=True).connect() as c,c.begin():
-    c.execute(text('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'))
-    c.execute(text('SET LOCAL ROLE fao_agent_worker'))
-    recorded=c.execute(text('SELECT clock_timestamp()')).scalar_one()
-    rows=c.execute(text("""
+HERE = Path(__file__).resolve().parent
+plan = json.loads((HERE.parent / "release/plan.json").read_bytes())
+with create_engine(plan["db_url"], hide_parameters=True).connect() as c, c.begin():
+    c.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
+    c.execute(text("SET LOCAL ROLE fao_agent_worker"))
+    recorded = c.execute(text("SELECT clock_timestamp()")).scalar_one()
+    rows = (
+        c.execute(
+            text("""
         SELECT r.run_id, r.created_at, r.trigger_origin,a.content_sha256, a.recorded_at,
           a.content->>'calendar_source_ref' product_source_ref, a.content->>'instrument' instrument,
           a.content->>'trading_date' trading_date, a.content->>'phase_end' phase_end,
@@ -26,6 +29,13 @@ with create_engine(plan['db_url'],hide_parameters=True).connect() as c,c.begin()
           AND pc.content->'producer_claim'->>'producer_id'='internal-main'
           AND pc.content->'producer_claim'->>'config_version'=:config_version
         ORDER BY instrument
-    """), plan).mappings().all()
-    assert len(rows)==2 and {r['instrument'] for r in rows}=={'DCE.LH2701','DCE.I2701'}
-    (HERE/'commitments.json').write_text(json.dumps({'read_at':str(recorded),'rows':[dict(r) for r in rows]},indent=2,default=str)+'\n')
+    """),
+            plan,
+        )
+        .mappings()
+        .all()
+    )
+    assert len(rows) == 2 and {r["instrument"] for r in rows} == {"DCE.LH2701", "DCE.I2701"}
+    (HERE / "commitments.json").write_text(
+        json.dumps({"read_at": str(recorded), "rows": [dict(r) for r in rows]}, indent=2, default=str) + "\n"
+    )

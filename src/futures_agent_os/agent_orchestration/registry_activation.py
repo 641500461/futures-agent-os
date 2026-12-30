@@ -25,8 +25,16 @@ def activation_is_current(active: Mapping[str, Any], now: datetime) -> bool:
         authority.get("mode") == "EXPLICIT_INSTALLED_STANDING_AUTHORITY"
         and "authority_expires_at" in authority
         and authority["authority_expires_at"] is None
-        and all(authority.get(key) for key in (
-            "config_version", "mandate_id", "mandate_version", "binding_id",
-            "binding_version", "run_versions_sha256", "validated_at",
-        ))
+        and all(
+            authority.get(key)
+            for key in (
+                "config_version",
+                "mandate_id",
+                "mandate_version",
+                "binding_id",
+                "binding_version",
+                "run_versions_sha256",
+                "validated_at",
+            )
+        )
     )

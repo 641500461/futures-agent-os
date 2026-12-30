@@ -37,6 +37,10 @@ test-contract:
 	uv run pytest tests/contract
 
 test-integration:
+ifeq ($(GITHUB_ACTIONS),true)
+	uv run python scripts/ci_integration.py
+else
 	uv run pytest tests/integration
+endif
 
 check: lock format lint type scan schema test-unit test-property test-contract health

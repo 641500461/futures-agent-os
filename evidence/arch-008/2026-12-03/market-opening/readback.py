@@ -67,19 +67,33 @@ def compact(row):
     quotes = [quote(record) for record in window["records"]]
     sampled = {item["as_of"][:16] for item in quotes}
     minutes = [OPEN + timedelta(minutes=n) for n in range(11)]
-    missing = [stamp.strftime("%H:%M") for stamp in minutes
-               if stamp + timedelta(minutes=1) <= snapshot_time and stamp.isoformat()[:16] not in sampled]
+    missing = [
+        stamp.strftime("%H:%M")
+        for stamp in minutes
+        if stamp + timedelta(minutes=1) <= snapshot_time and stamp.isoformat()[:16] not in sampled
+    ]
     return {
-        "run_id": row["run_id"], "instrument": row["instrument"], "workflow_status": row["run_status"],
-        "slot": local_time(row["slot"]).isoformat(), "enqueued_at": local_time(row["created_at"]).isoformat(),
-        "finished_at": local_time(row["updated_at"]).isoformat(), "snapshot_at": snapshot_time.isoformat(),
-        "snapshot_sha256": row["snapshot_sha256"], "scan_sha256": row["scan_sha256"],
-        "data_status": assessment["status"], "data_gaps": assessment["gaps"],
-        "window_status": window["status"], "sampled_quotes": quotes, "missing_complete_minutes": missing,
+        "run_id": row["run_id"],
+        "instrument": row["instrument"],
+        "workflow_status": row["run_status"],
+        "slot": local_time(row["slot"]).isoformat(),
+        "enqueued_at": local_time(row["created_at"]).isoformat(),
+        "finished_at": local_time(row["updated_at"]).isoformat(),
+        "snapshot_at": snapshot_time.isoformat(),
+        "snapshot_sha256": row["snapshot_sha256"],
+        "scan_sha256": row["scan_sha256"],
+        "data_status": assessment["status"],
+        "data_gaps": assessment["gaps"],
+        "window_status": window["status"],
+        "sampled_quotes": quotes,
+        "missing_complete_minutes": missing,
         "current_quotes": [quote(record) for record in snapshot["quote_records"]],
-        "graph_duration_ms": scan.get("stage_timing", {}).get("elapsed_millis"), "decision": scan["decision"],
-        "receipts": row["receipts"], "candidate": scan.get("candidate_ready", False),
-        "owner_outcome": row["outcome"], "has_simulated_order": row["has_order"],
+        "graph_duration_ms": scan.get("stage_timing", {}).get("elapsed_millis"),
+        "decision": scan["decision"],
+        "receipts": row["receipts"],
+        "candidate": scan.get("candidate_ready", False),
+        "owner_outcome": row["outcome"],
+        "has_simulated_order": row["has_order"],
     }
 
 
@@ -90,20 +104,42 @@ def main():
     assert manifest["generation"] == 25 and config["binding_version"] == 13
     assert config["decision_scope"] == manifest["scope"] == "main-lh-i-simulation"
     assert not config["real_routing_enabled"]
-    engine = create_engine(manifest["db_url"], hide_parameters=True,
-                           connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=7000"})
+    engine = create_engine(
+        manifest["db_url"],
+        hide_parameters=True,
+        connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=7000"},
+    )
     try:
         with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection, connection.begin():
             connection.execute(text("SET TRANSACTION READ ONLY"))
-            rows = [compact(row) for row in connection.execute(QUERY, {
-                "account": manifest["account_id"], "typed_account": config["account_id"],
-                "scope": manifest["scope"], "config": config["config_version"],
-                "opening": OPEN, "regular": OPEN + timedelta(minutes=10),
-            }).mappings()]
+            rows = [
+                compact(row)
+                for row in connection.execute(
+                    QUERY,
+                    {
+                        "account": manifest["account_id"],
+                        "typed_account": config["account_id"],
+                        "scope": manifest["scope"],
+                        "config": config["config_version"],
+                        "opening": OPEN,
+                        "regular": OPEN + timedelta(minutes=10),
+                    },
+                ).mappings()
+            ]
     finally:
         engine.dispose()
-    print(json.dumps({"observed_at": datetime.now(LOCAL).isoformat(), "generation": 25,
-                      "mode": 13, "read_only": True, "rows": rows}, indent=2))
+    print(
+        json.dumps(
+            {
+                "observed_at": datetime.now(LOCAL).isoformat(),
+                "generation": 25,
+                "mode": 13,
+                "read_only": True,
+                "rows": rows,
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

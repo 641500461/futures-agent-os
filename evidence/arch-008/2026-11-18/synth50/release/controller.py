@@ -137,7 +137,9 @@ class Controller:
             )
             require(m["label"] == "com.qiu.futures-agent-os.event-quote-pilot", "EXACT_PILOT_REQUIRED")
             require(
-                read(m["files"][".runtime/maint004/experts.json"]["source"])["profiles"]["main_synthesize"]["qualification"]
+                read(m["files"][".runtime/maint004/experts.json"]["source"])["profiles"]["main_synthesize"][
+                    "qualification"
+                ]
                 == read(m["real_synthesis_qualification_artifact"]["path"]),
                 "EXACT_REVIEWED_REAL_QUALIFICATION_REQUIRED",
             )
@@ -573,6 +575,7 @@ for kind,name,mode in [('expert','experts','SHADOW'),('full_phase','full','SIMUL
         if self.isolated:
             return self.guard.source_read(c, True)
         from futures_agent_os.adapters.pilot_current_q4 import fetch_pair, CurrentQ4Unavailable
+
         try:
             return fetch_pair(self.root / ".runtime/maint004", self.pid)
         except (FileNotFoundError, ConnectionRefusedError, TimeoutError) as exc:
@@ -589,11 +592,36 @@ for kind,name,mode in [('expert','experts','SHADOW'),('full_phase','full','SIMUL
             phase_start = self.source_guard.stamp(self.m["resume"]["phase_start"])
             phase_end = self.source_guard.stamp(self.m["resume"]["phase_end"])
             require(phase_start <= now < phase_end, "FROZEN_OPEN_WINDOW_REQUIRED")
-            require(all(self.source_guard.stamp(row["phase_start"]) == phase_start and self.source_guard.stamp(row["phase_end"]) == phase_end for row in rows["sources"]), "FROZEN_SOURCE_PHASE_REQUIRED")
-            require(rows["pid"] == self.pid and rows["config_version"] == self.next_config["config_version"], "WRONG_HEALTH_IDENTITY")
+            require(
+                all(
+                    self.source_guard.stamp(row["phase_start"]) == phase_start
+                    and self.source_guard.stamp(row["phase_end"]) == phase_end
+                    for row in rows["sources"]
+                ),
+                "FROZEN_SOURCE_PHASE_REQUIRED",
+            )
+            require(
+                rows["pid"] == self.pid and rows["config_version"] == self.next_config["config_version"],
+                "WRONG_HEALTH_IDENTITY",
+            )
             schedulers = rows["schedulers"]
-            require(set(schedulers) == set(self.config["instruments"]) and all(item["thread_alive"] is True and item["error_present"] is False for item in schedulers.values()), "MAIN_SCHEDULER_UNHEALTHY")
-            return self.source_guard.validate_pair(rows, pid=self.pid, account_id=self.m["account_id"], scope=self.m["scope"], config_version=self.next_config["config_version"], process_started=self.started_time, now=now, lh_rule_sha256=self.m["lh_rule_sha256"])
+            require(
+                set(schedulers) == set(self.config["instruments"])
+                and all(
+                    item["thread_alive"] is True and item["error_present"] is False for item in schedulers.values()
+                ),
+                "MAIN_SCHEDULER_UNHEALTHY",
+            )
+            return self.source_guard.validate_pair(
+                rows,
+                pid=self.pid,
+                account_id=self.m["account_id"],
+                scope=self.m["scope"],
+                config_version=self.next_config["config_version"],
+                process_started=self.started_time,
+                now=now,
+                lh_rule_sha256=self.m["lh_rule_sha256"],
+            )
         except ValueError as exc:
             raise self.guard.ResumeGuardError(str(exc)) from exc
 

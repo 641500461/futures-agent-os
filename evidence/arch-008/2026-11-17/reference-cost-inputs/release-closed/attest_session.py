@@ -7,7 +7,7 @@ import hashlib
 import json
 
 HERE = Path(__file__).resolve().parent
-LEGACY = HERE.parents[2]/'2026-11-16/resumed-validation/strategy-phase/resume-current-sources'
+LEGACY = HERE.parents[2] / "2026-11-16/resumed-validation/strategy-phase/resume-current-sources"
 SH = ZoneInfo("Asia/Shanghai")
 
 
@@ -15,16 +15,19 @@ def make_attestation():
     days = json.loads((LEGACY / "dated-days.json").read_bytes())
     metadata = json.loads(Path(".runtime/maint003/live-metadata.json").read_bytes())
     rules = json.loads(Path(".runtime/maint003/rules.json").read_bytes())["rules"]
-    saved = HERE/'commitments.json'
-    refs = json.loads(saved.read_bytes())['rows']
-    ram = json.loads((HERE.parent/'baseline/predeploy-current-source.json').read_bytes())
-    assert ram['reply']['pid'] == 794 and ram['reply']['kind']=='MAINTENANCE_READ_ONLY'
+    saved = HERE / "commitments.json"
+    refs = json.loads(saved.read_bytes())["rows"]
+    ram = json.loads((HERE.parent / "baseline/predeploy-current-source.json").read_bytes())
+    assert ram["reply"]["pid"] == 794 and ram["reply"]["kind"] == "MAINTENANCE_READ_ONLY"
     found = []
     for row in refs:
-        instrument = row['instrument']
-        at_read = next(x for x in ram['reply']['sources'] if x['instrument']==instrument)
-        assert at_read['calendar_source_ref']==row['product_source_ref'] and at_read['trading_date']==row['trading_date']
-        assert datetime.fromisoformat(at_read['phase_end'])==datetime.fromisoformat(row['phase_end'])
+        instrument = row["instrument"]
+        at_read = next(x for x in ram["reply"]["sources"] if x["instrument"] == instrument)
+        assert (
+            at_read["calendar_source_ref"] == row["product_source_ref"]
+            and at_read["trading_date"] == row["trading_date"]
+        )
+        assert datetime.fromisoformat(at_read["phase_end"]) == datetime.fromisoformat(row["phase_end"])
         raw = next(v for k, v in metadata.items() if k.upper() == instrument)
         symbol = raw["instrument_id"]
         template = raw["trading_time"]
@@ -74,7 +77,7 @@ def make_attestation():
     return {
         "kind": "SESSION_METADATA_ONLY",
         "source_read": saved.name,
-        "ram_predeploy_read_at":ram["read_at"],
+        "ram_predeploy_read_at": ram["read_at"],
         "provider_calendar_acquired_at": days["acquired_at"],
         "source_published_at": None,
         "product_calendar_commitments": found,

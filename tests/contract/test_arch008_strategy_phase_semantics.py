@@ -71,10 +71,12 @@ def _check_frozen_before_profiles(monkeypatch):
     assert checked == 14
 
 
+@pytest.mark.usefixtures("frozen_provider_home")
 def test_frozen_r6_and_other_thirteen_contract_payloads_remain_compatible(monkeypatch):
     _check_frozen_before_profiles(monkeypatch)
 
 
+@pytest.mark.usefixtures("frozen_provider_home")
 def test_compatibility_does_not_read_already_installed_r7_state(tmp_path, monkeypatch):
     installed = tmp_path / ".runtime/maint004/experts.json"
     installed.parent.mkdir(parents=True)

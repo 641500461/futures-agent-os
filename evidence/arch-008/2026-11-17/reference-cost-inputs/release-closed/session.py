@@ -1,9 +1,11 @@
 """Bounded Nov17 dated-session evidence for control restoration."""
-from datetime import UTC,datetime,time
+
+from datetime import UTC, datetime, time
 from zoneinfo import ZoneInfo
 
 SH = ZoneInfo("Asia/Shanghai")
-SYMBOLS = {"DCE.I2701","DCE.LH2701"}
+SYMBOLS = {"DCE.I2701", "DCE.LH2701"}
+
 
 def stamp(raw):
     value = raw if isinstance(raw, datetime) else datetime.fromisoformat(raw)

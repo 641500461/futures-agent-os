@@ -59,6 +59,7 @@ def test_synthesis_invalid_cap_is_rejected(bad):
         profile(cap=bad).payload()
 
 
+@pytest.mark.usefixtures("frozen_provider_home")
 def test_all_frozen_profile_identities_remain_exact(monkeypatch):
     fixture = json.loads((Path(__file__).parents[1] / "fixtures/arch008-phase-before-14-profiles.json").read_text())
     for kind, module in (("expert", expert), ("full_phase", full)):

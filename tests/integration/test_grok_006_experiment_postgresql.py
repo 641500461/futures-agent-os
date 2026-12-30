@@ -89,7 +89,16 @@ def test_completed_experiment_replay_and_conflicting_artifact() -> None:
 
 def test_in_memory_experiment_persists_with_exact_tuple_result_reference() -> None:
     assert DATABASE_URL is not None
-    payload = execute("r003-ag-uptrend")
+    # Rehydrate the sealed experiment when its private normalized market archive is absent.
+    if (ROOT / "datasets/mvp-r-001/normalized").is_dir():
+        payload = execute("r003-ag-uptrend")
+    else:
+        payload = _freeze(json.loads((ROOT / "evidence/grok-006/official-shfe-experiment-2026-09-23.json").read_text()))
+        assert payload["research_episode_id"] == "r003-ag-uptrend"
+        assert (
+            canonical_sha256({k: v for k, v in payload.items() if k not in {"content_sha256", "recorded_at"}})
+            == payload["content_sha256"]
+        )
     walk = next(run for run in payload["result"]["tool_runs"] if run["tool"] == "walk_forward_test")
     metrics = dict(walk["metrics"])
     assert metrics["oos_daily_close_proxy_max_drawdown_ratio_unit"] == "ratio"

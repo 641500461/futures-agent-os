@@ -230,6 +230,7 @@ def test_candidate_contract_policy_is_runtime_identity_input():
     )
 
 
+@pytest.mark.usefixtures("frozen_provider_home")
 def test_all_45_legacy_prompt_schema_tool_and_budget_contracts_match_frozen_baseline():
     from pathlib import Path
 
@@ -237,7 +238,9 @@ def test_all_45_legacy_prompt_schema_tool_and_budget_contracts_match_frozen_base
     assert len(baseline) == 45
     for key, expected in baseline.items():
         role, revision = key.split(":")
-        actual = ExpertProfile(role, role, int(revision), "gpt-6.1-sol", "low", "/bin/echo", max_tokens=32_000).payload()
+        actual = ExpertProfile(
+            role, role, int(revision), "gpt-6.1-sol", "low", "/bin/echo", max_tokens=32_000
+        ).payload()
         assert {field: actual[field] for field in expected} == expected
 
 

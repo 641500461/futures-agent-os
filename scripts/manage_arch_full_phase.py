@@ -26,7 +26,11 @@ def main() -> int:
     duration = parser.add_mutually_exclusive_group()
     duration.add_argument("--active-minutes", type=int, default=120)
     duration.add_argument("--active-until", help="Explicit installed simulation authority cutoff (timezone required)")
-    duration.add_argument("--standing-authority", action="store_true", help="Explicit standing installed simulation authority; requires exact SQL validation")
+    duration.add_argument(
+        "--standing-authority",
+        action="store_true",
+        help="Explicit standing installed simulation authority; requires exact SQL validation",
+    )
     parser.add_argument("--installed-runtime", type=Path)
     parser.add_argument("--database-url")
     args = parser.parse_args()

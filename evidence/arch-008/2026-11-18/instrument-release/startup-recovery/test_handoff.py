@@ -8,7 +8,6 @@ from pathlib import Path
 from uuid import UUID
 import pytest
 from sqlalchemy import create_engine, text
-from futures_agent_os.shared_kernel import RecordedAt
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "release"

@@ -64,7 +64,7 @@ def main():
         mean, std = xx.mean(axis=0), xx.std(axis=0)
         std[std == 0] = 1
         designs = np.c_[np.ones(len(xx)), (xx - mean) / std]
-        ridge = np.c_[np.zeros(6), (len(xx) ** .5) * np.eye(6)]
+        ridge = np.c_[np.zeros(6), (len(xx) ** 0.5) * np.eye(6)]
         beta = np.linalg.lstsq(np.vstack((designs, ridge)), np.vstack((y, np.zeros((6, 2)))), rcond=None)[0]
         np.testing.assert_allclose(beta[1:], full["models"][str(hold)]["slopes"], rtol=0, atol=1e-10)
         np.testing.assert_allclose(beta[0], full["models"][str(hold)]["intercept"], rtol=0, atol=1e-10)
@@ -79,17 +79,28 @@ def main():
                 maximum = np.maximum(maximum, prediction)
                 for row in (base, stressed):
                     assert row["status"] == "PREDICTED_NONPOSITIVE"
-                    np.testing.assert_allclose(prediction, [row["predicted_long_net"], row["predicted_short_net"]],
-                                               rtol=0, atol=1e-10)
+                    np.testing.assert_allclose(
+                        prediction, [row["predicted_long_net"], row["predicted_short_net"]], rtol=0, atol=1e-10
+                    )
         assert max(maximum) < 0
-        verdict[str(hold)] = {"training_direction_paths": len(train) * 2, "training_path_states": training_status,
-                              "peak_predicted_net_cny": maximum.tolist(), "positive_predictions": 0}
+        verdict[str(hold)] = {
+            "training_direction_paths": len(train) * 2,
+            "training_path_states": training_status,
+            "peak_predicted_net_cny": maximum.tolist(),
+            "positive_predictions": 0,
+        }
     assert not full["activation_allowed"] and not full["contenders_for_L1"]
     assert full["L1_validation_status"] == "NOT_REACHED_NO_MINUTE_CONTENDER"
-    result = {"status": "ACCEPT_NEGATIVE_HORIZON_DIAGNOSTIC_ONLY", "common_training_slots": len(train),
-              "common_evaluation_slots": sum(map(len, check.values())), "horizons": verdict,
-              "activation_allowed": False, "production_writes": 0,
-              "actual_model": "NOT_EXPOSED", "actual_reasoning_effort": "NOT_EXPOSED"}
+    result = {
+        "status": "ACCEPT_NEGATIVE_HORIZON_DIAGNOSTIC_ONLY",
+        "common_training_slots": len(train),
+        "common_evaluation_slots": sum(map(len, check.values())),
+        "horizons": verdict,
+        "activation_allowed": False,
+        "production_writes": 0,
+        "actual_model": "NOT_EXPOSED",
+        "actual_reasoning_effort": "NOT_EXPOSED",
+    }
     (HERE / "independent-review.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 

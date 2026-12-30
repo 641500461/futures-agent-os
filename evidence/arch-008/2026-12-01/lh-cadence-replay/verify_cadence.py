@@ -107,8 +107,10 @@ def main():
                     consecutive += 1
                 if consecutive == 2:
                     occurrences.append((instant, end, side, (instant - start) % (10 * MIN) == 0))
-    actual = [(row["decision_ns"], row["phase_end_ns"], row["source_side"], row["captured_10m"])
-              for row in matrix["occurrences"]]
+    actual = [
+        (row["decision_ns"], row["phase_end_ns"], row["source_side"], row["captured_10m"])
+        for row in matrix["occurrences"]
+    ]
     assert occurrences == actual
     approval = {}
     for branch, recorded in matrix["approvals"].items():
@@ -138,10 +140,17 @@ def main():
             total += actual_net
             priced += 1
         assert total == D(compact["accounts"][label]["summary"]["net_cny"])
-    verdict = {"status": "ACCEPT_CADENCE_DIAGNOSTIC_ONLY", "occurrences": len(occurrences),
-               "phase_10minute_captures": sum(row[3] for row in occurrences), "approval_statuses": approval,
-               "account_path_nets_recomputed": priced, "activation_allowed": False,
-               "production_writes": 0, "actual_model": "NOT_EXPOSED", "actual_reasoning_effort": "NOT_EXPOSED"}
+    verdict = {
+        "status": "ACCEPT_CADENCE_DIAGNOSTIC_ONLY",
+        "occurrences": len(occurrences),
+        "phase_10minute_captures": sum(row[3] for row in occurrences),
+        "approval_statuses": approval,
+        "account_path_nets_recomputed": priced,
+        "activation_allowed": False,
+        "production_writes": 0,
+        "actual_model": "NOT_EXPOSED",
+        "actual_reasoning_effort": "NOT_EXPOSED",
+    }
     assert verdict["occurrences"] == 541 and verdict["phase_10minute_captures"] == 52
     (HERE / "independent-review.json").write_text(json.dumps(verdict, indent=2) + "\n")
     print(json.dumps(verdict))

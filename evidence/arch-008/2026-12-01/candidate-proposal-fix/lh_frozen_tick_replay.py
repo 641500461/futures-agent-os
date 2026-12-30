@@ -51,7 +51,7 @@ def observations(source, phases):
             try:
                 raw = [D(row[key]) for key in ("bid_price1", "ask_price1", "bid_volume1", "ask_volume1")]
                 bid, ask, bqty, aqty = map(int, raw)
-            except (ValueError, InvalidOperation, OverflowError):
+            except ValueError, InvalidOperation, OverflowError:
                 invalid["non_decimal_or_unavailable"] += 1
                 continue
             if raw != [bid, ask, bqty, aqty] or not (0 < bid < ask and bqty > 0 and aqty > 0):
@@ -65,8 +65,13 @@ def observations(source, phases):
     phase_stats = []
     for i, (start, end) in enumerate(phases):
         gap = max(gaps[i], end - prior_in_phase.get(i, start))
-        phase_stats.append({"start_utc": datetime.fromtimestamp(start // SECOND, UTC).isoformat(),
-                            "valid_quotes": by_phase[i], "maximum_event_gap_seconds": gap / SECOND})
+        phase_stats.append(
+            {
+                "start_utc": datetime.fromtimestamp(start // SECOND, UTC).isoformat(),
+                "valid_quotes": by_phase[i],
+                "maximum_event_gap_seconds": gap / SECOND,
+            }
+        )
     return quotes, phase_stats, invalid
 
 
@@ -115,8 +120,15 @@ def replay(quotes, times, signals, persistence):
         if (entry - stop) * side <= 0:
             counts["entry_past_structural_stop"] += 1
             continue
-        trip = {"signal_ns": decision, "side": "LONG" if side == 1 else "SHORT", "open_ns": effective,
-                "entry": entry, "stop": stop, "exit_ns": None, "exit": None}
+        trip = {
+            "signal_ns": decision,
+            "side": "LONG" if side == 1 else "SHORT",
+            "open_ns": effective,
+            "entry": entry,
+            "stop": stop,
+            "exit_ns": None,
+            "exit": None,
+        }
         counts["accepted_entries"] += 1
         for quote_index in range(index + 1, len(quotes)):
             event, bid, ask, _, _ = quotes[quote_index]
@@ -161,11 +173,18 @@ def main():
     assert frozen["hypothesis"]["owner_rule_parameters"]["take_profit"] is None
     assert frozen["hypothesis"]["owner_rule_parameters"]["time_exit"] is None
     owner_name = "src/futures_agent_os/accounting_settlement/persistent_simulation.py"
-    assert sha256(Path(owner_name).read_bytes()).hexdigest() == frozen["source_manifest"]["owner_and_research_code"][owner_name]
+    assert (
+        sha256(Path(owner_name).read_bytes()).hexdigest()
+        == frozen["source_manifest"]["owner_and_research_code"][owner_name]
+    )
     spec = json.loads(PROTOCOL.read_text())
     days, _ = load(args.minute_bars, spec)
-    phases = [(stamp(phase[0].start), stamp(phase[-1].start + timedelta(minutes=1)))
-              for day, groups in days.items() if "2026-11-12" <= day <= "2026-12-01" for phase in groups]
+    phases = [
+        (stamp(phase[0].start), stamp(phase[-1].start + timedelta(minutes=1)))
+        for day, groups in days.items()
+        if "2026-11-12" <= day <= "2026-12-01"
+        for phase in groups
+    ]
     quotes, phase_stats, invalid = observations(args.ticks, phases)
     assert quotes and min(item["valid_quotes"] for item in phase_stats) > 0
     times = [row[0] for row in quotes]
@@ -173,24 +192,38 @@ def main():
     arms = {}
     for name, persistence in (("one_observation", False), ("two_consecutive", True)):
         trips, counts, carried = replay(quotes, times, signals, persistence)
-        arms[name] = {"counts": counts, "unclosed": carried,
-                      "performance": {str(mult): measures(trips, mult) for mult in (1, 2)},
-                      "trades": trips}
+        arms[name] = {
+            "counts": counts,
+            "unclosed": carried,
+            "performance": {str(mult): measures(trips, mult) for mult in (1, 2)},
+            "trades": trips,
+        }
     base = arms["one_observation"]
     compare = arms["two_consecutive"]
     denom = base["counts"]["accepted_entries"]
     stress = D(compare["performance"]["2"]["realized_cny"]) - D(base["performance"]["2"]["realized_cny"])
-    output = {"kind": "INCOMPLETE_LH_ONLY_PATH_DIAGNOSTIC", "activation_allowed": False,
-              "minimum_days_frozen": 20, "days_observed": len(phases) // 3, "source_rows_used": len(quotes),
-              "inputs": {key: sha256(getattr(args, key).read_bytes()).hexdigest()
-                         for key in ("ticks", "minute_bars", "frozen")},
-              "coverage": coverage, "invalid": invalid, "phases": phase_stats, "arms": arms,
-              "stress_realized_difference_cny_per_control_entry": str(stress / denom) if denom else None,
-              "limits": ["Provider replay event times stand in for actual local availability; the feed is not original retention.",
-                         "Executable side quotes simulate displayed one-lot liquidity; no actual orders or fills.",
-                         "Realized trade-equity drawdown excludes mark-to-market; no claim to meet frozen drawdown gate.",
-                         "Research mechanics only; current owner limits, runtime latency and instrument release outside this replay.",
-                         "Fewer than 20 complete trading dates and missing I arm; no completion of registered hypothesis."]}
+    output = {
+        "kind": "INCOMPLETE_LH_ONLY_PATH_DIAGNOSTIC",
+        "activation_allowed": False,
+        "minimum_days_frozen": 20,
+        "days_observed": len(phases) // 3,
+        "source_rows_used": len(quotes),
+        "inputs": {
+            key: sha256(getattr(args, key).read_bytes()).hexdigest() for key in ("ticks", "minute_bars", "frozen")
+        },
+        "coverage": coverage,
+        "invalid": invalid,
+        "phases": phase_stats,
+        "arms": arms,
+        "stress_realized_difference_cny_per_control_entry": str(stress / denom) if denom else None,
+        "limits": [
+            "Provider replay event times stand in for actual local availability; the feed is not original retention.",
+            "Executable side quotes simulate displayed one-lot liquidity; no actual orders or fills.",
+            "Realized trade-equity drawdown excludes mark-to-market; no claim to meet frozen drawdown gate.",
+            "Research mechanics only; current owner limits, runtime latency and instrument release outside this replay.",
+            "Fewer than 20 complete trading dates and missing I arm; no completion of registered hypothesis.",
+        ],
+    }
     args.output.write_text(json.dumps(output, indent=2) + "\n")
 
 

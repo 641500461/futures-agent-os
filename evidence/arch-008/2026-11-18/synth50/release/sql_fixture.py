@@ -217,7 +217,10 @@ def build(tmp_path, engine, url):
     receipt = invoke(profile, old["qualification"]["input"], lambda request: response)
     assert receipt["status"] == "COMPLETED"
     receipt["fixture_status"] = "SYNTHETIC_SQL_ONLY_NOT_REAL_QUALIFICATION"
-    new_experts["profiles"]["main_synthesize"] = {"config": dict(receipt["profile"]["config"]), "qualification": receipt}
+    new_experts["profiles"]["main_synthesize"] = {
+        "config": dict(receipt["profile"]["config"]),
+        "qualification": receipt,
+    }
     (candidate / "experts.json").write_text(json.dumps(new_experts, indent=2) + "\n")
     (candidate / "full.json").write_text(json.dumps(full, indent=2) + "\n")
     new_bundle = runtime_versions(
@@ -228,9 +231,9 @@ def build(tmp_path, engine, url):
     rel = "src/futures_agent_os/agent_orchestration/arch_experts.py"
     (root / rel).write_bytes(original.read_bytes())
     files = {rel: {"source": str(CANDIDATE / rel), "sha256": sha(CANDIDATE / rel), "old_sha256": sha(root / rel)}}
-    rel2="src/futures_agent_os/agent_orchestration/arch_model_budget.py"
-    (root/rel2).write_bytes((PROJECT/rel2).read_bytes())
-    files[rel2]={"source":str(CANDIDATE/rel2),"sha256":sha(CANDIDATE/rel2),"old_sha256":sha(root/rel2)}
+    rel2 = "src/futures_agent_os/agent_orchestration/arch_model_budget.py"
+    (root / rel2).write_bytes((PROJECT / rel2).read_bytes())
+    files[rel2] = {"source": str(CANDIDATE / rel2), "sha256": sha(CANDIDATE / rel2), "old_sha256": sha(root / rel2)}
     for name in ["experts", "full"]:
         target = f".runtime/maint004/{name}.json"
         files[target] = {
@@ -261,7 +264,8 @@ def build(tmp_path, engine, url):
         "active_until": CUTOFF.isoformat(),
         "old_installed_sha256": sha(runtime / "installed.json"),
         "helper_hashes": {
-            name: sha(HERE / name) for name in ["controller.py", "resume_guard.py", "check_candidate.py", "source_guard.py"]
+            name: sha(HERE / name)
+            for name in ["controller.py", "resume_guard.py", "check_candidate.py", "source_guard.py"]
         },
         "files": files,
         "unchanged_files": {".runtime/maint004/execution-policy.json": sha(runtime / "execution-policy.json")},

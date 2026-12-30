@@ -35,7 +35,10 @@ def deepest_stage(row):
 
 
 def collect_rows(connection, params):
-    rows = [dict(item) for item in connection.execute(text("""
+    rows = [
+        dict(item)
+        for item in connection.execute(
+            text("""
 SELECT r.run_id::text,r.created_at,r.updated_at,r.run_status,r.trigger_origin,
        r.trigger_payload->>'scheduled_for' AS scheduled_for,r.trigger_payload->>'instrument' AS instrument,
        r.trigger_payload->>'phase_start' AS phase_start,
@@ -92,7 +95,10 @@ WHERE r.trigger_origin IN ('SCHEDULE','MARKET') AND r.created_at >= :resume
       AND pin.content->'producer_claim'->>'generation'=CAST(:generation AS text)
   ))
 ORDER BY r.created_at,r.run_id
-"""), params).mappings()]
+"""),
+            params,
+        ).mappings()
+    ]
     return [dict(row, deepest_stage=deepest_stage(row)) for row in rows]
 
 
@@ -105,39 +111,72 @@ def collect(manifest_path, resume_request=None):
     assert current["qualified_run_versions"] == [manifest["bundle"]]
     account = current["account_id"].removeprefix("simulation_account_")
     assert account == manifest["account_id"]
-    params = dict(account=account, typed_account=current["account_id"], scope=current["decision_scope"], generation=manifest["generation"] + 2,
-                  request=resume_request or manifest["resume_request"], config=current["config_version"],
-                  contracts=current["instruments"])
-    engine = create_engine(manifest["db_url"], hide_parameters=True,
-                           connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=15000"})
+    params = dict(
+        account=account,
+        typed_account=current["account_id"],
+        scope=current["decision_scope"],
+        generation=manifest["generation"] + 2,
+        request=resume_request or manifest["resume_request"],
+        config=current["config_version"],
+        contracts=current["instruments"],
+    )
+    engine = create_engine(
+        manifest["db_url"],
+        hide_parameters=True,
+        connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=15000"},
+    )
     try:
         with engine.connect().execution_options(isolation_level="REPEATABLE READ") as c, c.begin():
             c.execute(text("SET TRANSACTION READ ONLY"))
-            params["resume"] = c.execute(text("""
+            params["resume"] = c.execute(
+                text("""
 SELECT processed_at FROM fao.grok_operator_command
 WHERE request_id=:request AND command='resume' AND status='COMPLETED'
-"""), params).scalar_one()
-            active = c.execute(text("""
+"""),
+                params,
+            ).scalar_one()
+            active = (
+                c.execute(
+                    text("""
 SELECT state, generation, config_version FROM fao.arch_producer_binding
 WHERE account_id::text=:account AND decision_scope=:scope AND producer_id='internal-main'
-"""), params).mappings().one()
+"""),
+                    params,
+                )
+                .mappings()
+                .one()
+            )
             assert active["config_version"] == params["config"] and active["generation"] == params["generation"]
-            control = dict(c.execute(text("""
+            control = dict(
+                c.execute(
+                    text("""
 SELECT paused,stop_token IS NOT NULL AS fenced FROM fao.grok_operator_control WHERE singleton
-""")).mappings().one())
+""")
+                )
+                .mappings()
+                .one()
+            )
             rows = collect_rows(c, params)
     finally:
         engine.dispose()
     pinned = [row for row in rows if row["producer_pinned"]]
     counts = Counter(row["instrument"] for row in pinned if row["run_status"] in TERMINAL)
-    return {"observed_at": datetime.now(UTC), "generation": params["generation"], "resume": params["resume"],
-            "producer_state": active["state"], "control": control, "terminal_runs_by_instrument": counts,
-            "stage_counts": Counter(row["deepest_stage"] for row in rows),
-            "candidates": sum(row["candidate_ready"] for row in pinned),
-            "owner_intents": sum(row["owner_intent"] for row in pinned),
-            "simulated_orders": sum(row["order_created"] for row in pinned),
-            "simulated_fills": sum(row["fill_count"] for row in pinned),
-            "run_count": len(rows), "runs": rows[-25:], "read_only": True}
+    return {
+        "observed_at": datetime.now(UTC),
+        "generation": params["generation"],
+        "resume": params["resume"],
+        "producer_state": active["state"],
+        "control": control,
+        "terminal_runs_by_instrument": counts,
+        "stage_counts": Counter(row["deepest_stage"] for row in rows),
+        "candidates": sum(row["candidate_ready"] for row in pinned),
+        "owner_intents": sum(row["owner_intent"] for row in pinned),
+        "simulated_orders": sum(row["order_created"] for row in pinned),
+        "simulated_fills": sum(row["fill_count"] for row in pinned),
+        "run_count": len(rows),
+        "runs": rows[-25:],
+        "read_only": True,
+    }
 
 
 if __name__ == "__main__":

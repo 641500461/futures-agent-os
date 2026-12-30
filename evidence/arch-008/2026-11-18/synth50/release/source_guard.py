@@ -106,4 +106,3 @@ def validate_pair(reply, *, pid, account_id, scope, config_version, process_star
         )
     require(len(set(phases)) == 1, "DIFFERENT_SIMULTANEOUS_PHASE")
     return {"trading_date": phases[0][0], "phase_end": phases[0][2], "observed_at": now, "proof": reply}
-

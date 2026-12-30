@@ -181,7 +181,10 @@ class Deployment:
                 "OWN_FENCE_CHANGED",
             )
         if self.initial:
-            require(not ctl["paused"] and ctl["request_id"] == self.m["baseline_control_request"], "BASELINE_CONTROL_CHANGED")
+            require(
+                not ctl["paused"] and ctl["request_id"] == self.m["baseline_control_request"],
+                "BASELINE_CONTROL_CHANGED",
+            )
             authority_cutoff(c, self.cfg, datetime.fromisoformat(self.m["active_until"]), now(c), self.m["bundle"])
             return ctl
         require(
@@ -370,13 +373,35 @@ class Deployment:
     def canonical_pause(self, c):
         req = self.m["original_pause"]
         c.execute(text("LOCK TABLE fao.grok_operator_command IN SHARE ROW EXCLUSIVE MODE"))
-        require(not c.execute(text("SELECT EXISTS(SELECT 1 FROM fao.grok_operator_command WHERE status='PENDING' OR request_id=:r)"), {"r": req}).scalar_one(), "PAUSE_REQUEST_NOT_FRESH")
+        require(
+            not c.execute(
+                text("SELECT EXISTS(SELECT 1 FROM fao.grok_operator_command WHERE status='PENDING' OR request_id=:r)"),
+                {"r": req},
+            ).scalar_one(),
+            "PAUSE_REQUEST_NOT_FRESH",
+        )
         c.execute(text("SET LOCAL ROLE fao_runtime"))
         self.port.submit(c, "pause", req, {}, now(c))
         c.execute(text("SET LOCAL ROLE fao_business_owner"))
         require(OperatorProcessor().process_pending(c, limit=1) == 1, "EXACT_PAUSE_NOT_CONSUMED")
-        require(c.execute(text("SELECT command='pause' AND status='COMPLETED' FROM fao.grok_operator_command WHERE request_id=:r"), {"r": req}).scalar_one(), "CANONICAL_PAUSE_FAILED")
-        require(c.execute(text("SELECT paused AND stop_token IS NULL AND request_id=:r FROM fao.grok_operator_control WHERE singleton"), {"r": self.m["control_request"]}).scalar_one(), "PAUSE_READBACK_FAILED")
+        require(
+            c.execute(
+                text(
+                    "SELECT command='pause' AND status='COMPLETED' FROM fao.grok_operator_command WHERE request_id=:r"
+                ),
+                {"r": req},
+            ).scalar_one(),
+            "CANONICAL_PAUSE_FAILED",
+        )
+        require(
+            c.execute(
+                text(
+                    "SELECT paused AND stop_token IS NULL AND request_id=:r FROM fao.grok_operator_control WHERE singleton"
+                ),
+                {"r": self.m["control_request"]},
+            ).scalar_one(),
+            "PAUSE_READBACK_FAILED",
+        )
         require(self.port.service_guard(c, "stop")["allowed"], "NOT_FLAT_PAUSED")
 
     def schema_version(self):
@@ -392,7 +417,14 @@ class Deployment:
     def migrate(self):
         env = dict(os.environ, FAO_DATABASE_URL=self.m["db_url"], PYTHONPATH=str(self.root / "src"))
         with (self.out / "migration.log").open("w") as log:
-            result = subprocess.run([str(self.root / ".venv/bin/alembic"), "upgrade", "0037_arch_008_contract_reference"], env=env, cwd=self.root, stdout=log, stderr=subprocess.STDOUT, timeout=120)
+            result = subprocess.run(
+                [str(self.root / ".venv/bin/alembic"), "upgrade", "0037_arch_008_contract_reference"],
+                env=env,
+                cwd=self.root,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                timeout=120,
+            )
         require(result.returncode == 0, "MIGRATION_FAILED")
 
     def import_references(self, c):
@@ -403,15 +435,27 @@ class Deployment:
         item = self.m["references"]
         require(sha(Path(item["path"])) == item["sha256"], "REFERENCE_FILE_CHANGED")
         rows = read(Path(item["path"]))
-        require(len(rows) == 2 and {r["instrument"] for r in rows} == {"DCE.I2701", "DCE.LH2701"}, "EXACT_TWO_REFERENCES_REQUIRED")
+        require(
+            len(rows) == 2 and {r["instrument"] for r in rows} == {"DCE.I2701", "DCE.LH2701"},
+            "EXACT_TWO_REFERENCES_REQUIRED",
+        )
         # Import installed reviewed code only after source installation.
-        api = load(self.root / "src/futures_agent_os/reference_market_data/proposal_reference.py", "installed_proposal_reference")
-        require(c.execute(text("SELECT count(*) FROM fao.contract_reference_parameter")).scalar_one() == 0, "REFERENCE_BASELINE_CHANGED")
+        api = load(
+            self.root / "src/futures_agent_os/reference_market_data/proposal_reference.py",
+            "installed_proposal_reference",
+        )
+        require(
+            c.execute(text("SELECT count(*) FROM fao.contract_reference_parameter")).scalar_one() == 0,
+            "REFERENCE_BASELINE_CHANGED",
+        )
         refs = [api.publish_reference(c, r) for r in rows]
         for r, ref in zip(rows, refs, strict=True):
             got = api.read_reference(c, instrument=r["instrument"], decision_scope=self.m["scope"], as_of=now(c))
             require(got["reference_sha256"] == ref and got["execution_authority"] is False, "REFERENCE_READBACK_FAILED")
-        require(c.execute(text("SELECT count(*) FROM fao.contract_reference_parameter")).scalar_one() == 2, "EXACT_TWO_REFERENCES_REQUIRED")
+        require(
+            c.execute(text("SELECT count(*) FROM fao.contract_reference_parameter")).scalar_one() == 2,
+            "EXACT_TWO_REFERENCES_REQUIRED",
+        )
         self.emit("reference-readback", references=refs, execution_authority=False)
 
     def read_source(self):

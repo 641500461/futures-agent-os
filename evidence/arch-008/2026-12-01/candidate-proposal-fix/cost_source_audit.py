@@ -26,8 +26,7 @@ def read_book(path, needed):
             ns = int(item["datetime"])
             if ns in needed:
                 assert ns not in found
-                found[ns] = {side: (D(item[side + "_price1"]), D(item[side + "_volume1"]))
-                             for side in ("bid", "ask")}
+                found[ns] = {side: (D(item[side + "_price1"]), D(item[side + "_volume1"])) for side in ("bid", "ask")}
     assert set(found) == needed
     return found
 
@@ -45,11 +44,14 @@ def direction(name):
 
 def probe_rules(path):
     raw = json.loads(path.read_text())
-    rule, = [rule for rule in raw["rules"] if rule["actual_contract"].upper() == "DCE.LH2701"]
+    (rule,) = [rule for rule in raw["rules"] if rule["actual_contract"].upper() == "DCE.LH2701"]
     assert all(rule["fees"][name]["basis"] == "NOTIONAL_RATE" for name in ("open", "close_today"))
-    return (D(rule["tick_size"]["amount"]), D(rule["multiplier"]["amount"]),
-            D(rule["fees"]["open"]["notional_rate"]["value"]),
-            D(rule["fees"]["close_today"]["notional_rate"]["value"]))
+    return (
+        D(rule["tick_size"]["amount"]),
+        D(rule["multiplier"]["amount"]),
+        D(rule["fees"]["open"]["notional_rate"]["value"]),
+        D(rule["fees"]["close_today"]["notional_rate"]["value"]),
+    )
 
 
 def archived_examples(frozen, tick, parameters):
@@ -59,13 +61,16 @@ def archived_examples(frozen, tick, parameters):
             continue
         assert run["instrument"] == "DCE.LH2701"
         name, example_exit, provenance = EXAMPLES[run["run_id"]]
-        trace, = [item["content"] for item in run["traces"] if item["task_key"] == "strategy"]
+        (trace,) = [item["content"] for item in run["traces"] if item["task_key"] == "strategy"]
         snapshot = trace["input"]["snapshot"]
-        quote, = snapshot["quote_records"]
+        (quote,) = snapshot["quote_records"]
         governed = snapshot["proposal_reference_inputs"]["governed_simulation"]["rule_binding"]["parameters"]
         assert D(governed["tick_size"]) == tick
-        assert parameters == (D(governed["multiplier"]), D(governed["fees"]["open"]["value"]),
-                              D(governed["fees"]["close_today"]["value"]))
+        assert parameters == (
+            D(governed["multiplier"]),
+            D(governed["fees"]["open"]["value"]),
+            D(governed["fees"]["close_today"]["value"]),
+        )
         assert trace["status"] == "COMPLETED" and trace["output"]["decision"] == "NO_TRADE"
         assert trace["output"]["strategy_intent"].get("thesis") is not None
         sign, entry_side, _ = direction(name)
@@ -73,10 +78,21 @@ def archived_examples(frozen, tick, parameters):
         exit_price = D(example_exit)
         gross, fee, baseline = money(entry, exit_price, sign, *parameters)
         _, _, stress = money(entry + sign * tick, exit_price - sign * tick, sign, *parameters)
-        results.append({"run_id": run["run_id"], "run_at": run["created_at"], "entry": entry,
-                        "hypothetical_exit": exit_price, "exit_provenance": provenance, "direction": name,
-                        "gross_cny": gross, "governed_fees_cny": fee, "base_net_cny": baseline,
-                        "stress_net_cny": stress, "strategy_output": trace["output"]["decision"]})
+        results.append(
+            {
+                "run_id": run["run_id"],
+                "run_at": run["created_at"],
+                "entry": entry,
+                "hypothetical_exit": exit_price,
+                "exit_provenance": provenance,
+                "direction": name,
+                "gross_cny": gross,
+                "governed_fees_cny": fee,
+                "base_net_cny": baseline,
+                "stress_net_cny": stress,
+                "strategy_output": trace["output"]["decision"],
+            }
+        )
     assert len(results) == len(EXAMPLES)
     return results
 
@@ -91,8 +107,9 @@ def main():
     assert exact_slippage == 0
     observed = json.loads(args.paths.read_text())["paths"]
     assert len(observed) == 17
-    positions = [(row, side, row[side]) for row in observed for side in ("LONG", "SHORT")
-                 if row[side]["status"] == "known_exit"]
+    positions = [
+        (row, side, row[side]) for row in observed for side in ("LONG", "SHORT") if row[side]["status"] == "known_exit"
+    ]
     needed = {path[field] for _, _, path in positions for field in ("entry_ns", "exit_ns")}
     book = read_book(args.ticks, needed)
     rows = defaultdict(list)
@@ -105,22 +122,46 @@ def main():
         _, _, baseline = money(entry, exit_price, sign, *parameters)
         _, _, stress = money(entry + sign * tick, exit_price - sign * tick, sign, *parameters)
         assert stress == D(path["exit_net_cny"])
-        rows[side].append({"run_id": run["run_id"], "exit_reason": path["exit_reason"], "stop_unchanged": path["stop"],
-                           "entry_ns": path["entry_ns"], "exit_ns": path["exit_ns"],
-                           "entry_at_book": entry, "exit_at_book": exit_price,
-                           "book_plus_fees_net_cny": baseline, "one_extra_tick_each_leg_net_cny": stress})
-    metrics = {side: {"trades_with_known_exit": len(items), "baseline_positive": sum(r["book_plus_fees_net_cny"] > 0 for r in items),
-                      "stress_positive": sum(r["one_extra_tick_each_leg_net_cny"] > 0 for r in items),
-                      "baseline_net_cny": sum(r["book_plus_fees_net_cny"] for r in items),
-                      "stress_net_cny": sum(r["one_extra_tick_each_leg_net_cny"] for r in items)}
-               for side, items in rows.items()}
-    result = {"status": "HISTORICAL_COST_SENSITIVITY_ONLY", "baseline_extra_cny_per_tonne_at_book": exact_slippage,
-              "examples": archived_examples(args.frozen, tick, tuple(parameters)), "fixed_paths": metrics,
-              "paths": rows, "activation_allowed": False, "production_writes": 0,
-              "sha256": {name: sha256(getattr(args, name).read_bytes()).hexdigest() for name in ("paths", "ticks", "frozen", "rules")},
-              "limits": ["Same entry/exit timestamps and stop triggers in both cost scenarios; no refit or inference of side before order.",
-                         "Local owner uses an L1 market-price fill model without an extra displacement, but plan and future book prices can differ.",
-                         "Historical paths use available-side quote depth only, no authoritative all-day limits/eligibility or simulated execution proof."]}
+        rows[side].append(
+            {
+                "run_id": run["run_id"],
+                "exit_reason": path["exit_reason"],
+                "stop_unchanged": path["stop"],
+                "entry_ns": path["entry_ns"],
+                "exit_ns": path["exit_ns"],
+                "entry_at_book": entry,
+                "exit_at_book": exit_price,
+                "book_plus_fees_net_cny": baseline,
+                "one_extra_tick_each_leg_net_cny": stress,
+            }
+        )
+    metrics = {
+        side: {
+            "trades_with_known_exit": len(items),
+            "baseline_positive": sum(r["book_plus_fees_net_cny"] > 0 for r in items),
+            "stress_positive": sum(r["one_extra_tick_each_leg_net_cny"] > 0 for r in items),
+            "baseline_net_cny": sum(r["book_plus_fees_net_cny"] for r in items),
+            "stress_net_cny": sum(r["one_extra_tick_each_leg_net_cny"] for r in items),
+        }
+        for side, items in rows.items()
+    }
+    result = {
+        "status": "HISTORICAL_COST_SENSITIVITY_ONLY",
+        "baseline_extra_cny_per_tonne_at_book": exact_slippage,
+        "examples": archived_examples(args.frozen, tick, tuple(parameters)),
+        "fixed_paths": metrics,
+        "paths": rows,
+        "activation_allowed": False,
+        "production_writes": 0,
+        "sha256": {
+            name: sha256(getattr(args, name).read_bytes()).hexdigest() for name in ("paths", "ticks", "frozen", "rules")
+        },
+        "limits": [
+            "Same entry/exit timestamps and stop triggers in both cost scenarios; no refit or inference of side before order.",
+            "Local owner uses an L1 market-price fill model without an extra displacement, but plan and future book prices can differ.",
+            "Historical paths use available-side quote depth only, no authoritative all-day limits/eligibility or simulated execution proof.",
+        ],
+    }
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False, default=str) + "\n")
     print(json.dumps(metrics, default=str))
 
