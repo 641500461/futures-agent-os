@@ -252,7 +252,9 @@ def test_pinned_old_producer_run_never_upgraded_after_crash_and_generation_chang
             ),
             {"account": str(intent.plan.account_id)},
         )
-    s.tick(datetime.now(UTC))
+    # Replay the same ingress instant. A new calendar tick can legitimately
+    # start an unrelated run while the old generation is fenced.
+    s.tick(now)
     assert len(t.calls) == count
     with db.connect() as c:
         assert (

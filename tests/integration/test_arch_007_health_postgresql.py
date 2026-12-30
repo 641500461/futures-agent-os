@@ -1,6 +1,6 @@
 """Installed health from actual owner facts, never an operator true flag."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 from dataclasses import replace
 import pytest
 from sqlalchemy import text
@@ -51,7 +51,7 @@ def test_health_refresh_real_owner_admission_short_ttl(setup):
         assert health["permits"] and timedelta(0) < health["valid_until_at"] - health["recorded_at"] <= timedelta(
             seconds=5
         )
-        assert result["resolved"]["expires_at"] <= health["valid_until_at"].isoformat()
+        assert datetime.fromisoformat(result["resolved"]["expires_at"]) <= health["valid_until_at"]
 
 
 @pytest.mark.parametrize(

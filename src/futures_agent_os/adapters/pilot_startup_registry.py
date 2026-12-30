@@ -110,7 +110,9 @@ def read_pilot_identity(
         try:
             records = api.query_symbol_info(symbol).to_dict("records")
         except Exception as error:
-            from tqsdk.exceptions import TqTimeoutError  # type: ignore[import-untyped]
+            from importlib import import_module
+
+            TqTimeoutError = import_module("tqsdk.exceptions").TqTimeoutError
 
             if isinstance(error, TqTimeoutError):
                 raise IdentityQueryTimeout("pilot identity catalog timed out") from None

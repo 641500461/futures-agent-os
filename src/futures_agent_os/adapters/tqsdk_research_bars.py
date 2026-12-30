@@ -775,7 +775,10 @@ def fetch_research_bars(
         import io
 
         with contextlib.redirect_stdout(io.StringIO()):
-            from tqsdk import TqApi, TqAuth  # type: ignore[import-untyped]
+            from importlib import import_module
+
+            sdk = import_module("tqsdk")
+            TqApi, TqAuth = sdk.TqApi, sdk.TqAuth
 
         def sdk_api(account: str, password: str) -> Any:
             return TqApi(auth=TqAuth(account, password))
