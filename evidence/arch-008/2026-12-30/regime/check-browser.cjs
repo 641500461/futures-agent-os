@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PW?path.dirname(process.env.PW):'playwright
 
 const markets=['CZCE.CF','SHFE.cu','DCE.pp'];
 const names=['compare',...markets.map(p=>'products/'+p+'-report')];
-const stats={pages:0,views:0,rows:0,drilldowns:0,charts:0,links:0,filters:0,empty:0};
+const stats={pages:0,views:0,rows:0,drilldowns:0,charts:0,links:0,filters:0,empty:0,jumps:0};
 function url(file){return pathToFileURL(path.join(__dirname,file+'.html')).href}
 
 async function verify(){
@@ -62,6 +62,21 @@ async function verify(){
         assert.equal(await page.inputValue('#account'),symbol);
         await page.reload();
         assert.equal(await page.inputValue('#account'),symbol);
+        for(const id of ['effects','partitions','top']){
+          await page.locator('[data-jump="'+id+'"]').click();
+          if(id==='top')assert.equal(await page.evaluate(()=>window.scrollY),0);
+          else {
+            const box=await page.locator('#'+id).boundingBox();
+            const toolbar=await page.locator('#controls').boundingBox();
+            assert.ok(box.y>=toolbar.y+toolbar.height-1 && box.y<600,JSON.stringify({id,box,toolbar}));
+            if(id==='partitions'){
+              await page.locator('#partitions details summary').first().click();
+              assert.equal(await page.locator('#partitions details[open] tbody tr').count(),10);
+            }
+            if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,slug+'-'+id+'.png')});
+          }
+          stats.jumps++;
+        }
         await page.locator('#years summary').click();
         assert.equal(await page.locator('#years tbody tr').count(),6);
         if(name.includes('SHFE')){

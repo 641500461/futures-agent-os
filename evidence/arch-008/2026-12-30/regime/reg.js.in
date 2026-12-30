@@ -81,7 +81,8 @@ const accountLink=(q,lab=tag(q),y=year,c=cost)=>isPool?`<a href="${link(A[q].pro
 
 function status(key){
  const a=A[key];
- if(a.kind!=='hypothesis')return badge(modes[a.kind]+' · 只作对照');
+ if(key==='original')return badge('原组合保持不变');
+ if(a.kind!=='hypothesis')return badge(modes[a.kind]);
  return a.qualified?badge('独立检验通过','ok'):badge(a.screened?'后续复核未过':'前四年未入围','warn');
 }
 
@@ -453,6 +454,60 @@ function stability(){
  table(['账户','退出','缩短净额','原净额','延长净额','短回撤','原回撤','长回撤','短比 AV','原比 AV','长比 AV'],list),
  '固定多头信号、风险、止损和成本，分别将原定持有天数缩短或延长四分之一。共仓账户保留原空头的持有规则。不同多头规则使用的信号不同，只比较同一行的持有期。','ages');
 }
+const pairedSet=()=>{
+ if(isPool)return null;
+ if(page===cu)return related(A[k].kind==='state'?k.split('-').at(-1):'all');
+ if(A[k].kind==='anchor')return null;
+ const direct=related(A[k].rule);
+ if(page===cf&&R[k].root!==A[k].rule)return {...related(R[k].root),...direct};
+ return direct;
+};
+const changeName=d=>labelCode(d.before)+' → '+labelCode(d.after);
+function effects(){
+ if(isPool)return '';
+ const entries=pairedSet();
+ if(!entries)return '';
+ const list=Object.values(entries);
+ const names={lost:'原单不再成交',released:'新增机会',direct:'新规则成交',exit:'离场变化'};
+ const rows=list.map(d=>{
+  const v=d.windows;
+  return [changeName(d),signed(d.delta),money(d.delta_dd),v.better,v.tied,v.worse,v.shallower,v.both+' / '+v.count,signed(v.median),signed(v.minimum)];
+ });
+ const annual=Object.keys(list[0].annual);
+ return block('改变规则的实际影响',badge('同一起点 · 差额按新减旧'),
+ table(['改动',...annual,'全期变动'],list.map(d=>[changeName(d),...annual.map(y=>signed(d.annual[y])),signed(d.delta)]))+
+ `<h3>逐日重启，双方均观察 252 个交易日</h3>`+
+ table(['改动','区间净额差','回撤变化','多赚','持平','少赚','回撤下降','多赚且回撤未增','差额中位','最差差额'],rows)+
+ list.map(d=>{
+  const ci=d.interval.length?table(['重采样区块','单侧下界','校正后下界'],d.interval.map(v=>[v.width+' 日',signed(v.low),signed(v.corrected)])):'';
+  return more('逐笔对照 · '+changeName(d)+'　'+d.effects.length+' 处变化',
+   (d.effects.length?table(['入场日','合约','方向','变动','原离场','新离场','调整前','调整后','差额'],d.effects.map(v=>[v.date,v.contract,v.side>0?'多':'空',names[v.change]||v.change,L.reasons[v.old_exit]||'—',L.reasons[v.new_exit]||'—',signed(v.before),signed(v.after),signed(v.delta)]),'small'):'<p>本段没有成交差异。</p>')+ci,'diff-'+d.comparison);
+ }).join(''),
+ '滚动次数彼此重叠。回撤变化为负表示回撤减少。表内前两列金额来自完整区间，次数及差额分布来自配对重启。逐笔对照仅列交易变化。为正的净增量另作 6,000 项校正，限 2021 和 2023 年起点。','effects');
+}
+
+function partitions(){
+ if(isPool)return '';
+ const entries=pairedSet();
+ if(!entries)return '';
+ const series=Object.values(entries);
+ const f=series[0].partition.summary;
+ const range=(b,tag)=>b[tag+'_min']===b[tag+'_max']?b[tag+'_min']+' 段':b[tag+'_min']+' 至 '+b[tag+'_max']+' 段';
+ return block('把相邻窗口的重复影响分开看',badge(f.length+' 段 × 252 日'),
+ table(['规则变化','原账户盈利','调整后盈利','净收益提高','净收益相同','回撤降低','多赚且回撤未增'],
+ series.map(d=>{const b=d.partition.summary;
+  return [changeName(d),...['prior_positive','positive','earned','flat','protected','both'].map(x=>range(b,x))];
+ }))+series.map(d=>more('不重叠区间明细 · '+changeName(d),
+  table(['对齐方式','起点','终点','原净额','新净额','净额差','原回撤','新回撤','回撤差','末日持仓'],
+   ['early','late'].flatMap(which=>d.partition[which].map(r=>[which==='early'?'从首日排':'从末日排',r.first,r.last,signed(r.before),signed(r.after),signed(r.delta),money(r.before_dd),money(r.after_dd),money(r.delta_dd),r.before_open+' → '+r.after_open]))),
+  'aligned-'+d.comparison)).join(''),
+  `从所选起点开始，最多可容纳 ${f.length} 个互不重叠的 252 交易日窗口，每段独立空仓重启。将第一段起点逐日后移，在能放下同样多段的 ${f.offsets} 种排法中统计最少和最多段数。不同排法共享行情，不累计为独立样本。明细只展示首尾两种排法。`,'partitions');
+}
+function navigation(){
+ const labels={primary:isPool?'原五品种':'账户曲线',states:'波动分组','cu-year':'年度影响',filters:'棉花过滤',stages:'分批结果',gap:'跳空风险',ages:'持有期','pairs-DCE':'空头互补','pairs-CZC':'同仓比较','combined-PP':'多头合用','combined-CF':'空头合用',effects:'逐年增益',partitions:'不重叠区间',trades:'逐笔明细',methods:'数据与费用'};
+ const links=Object.entries(labels).filter(([id])=>$(id)).map(([id,title])=>'<button data-jump="'+id+'">'+title+'</button>');
+ $('jumps').innerHTML=links.join('')+'<button data-jump="top">回到顶部 ↑</button>';
+}
 function stream(){
  if(isPool){
   return cards()+references()+copper()+filterStudy()+stageStudy()+gaps()+
@@ -470,9 +525,10 @@ function render(){
  const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
  const primary='<div id="primary">'+overview(m,z,b)+'</div>';
  const anchor=isPool?'<div class="kicker">原组合　 /　五品种单仓　 /　未作调整</div><h2>生猪等原策略的组合对照</h2>':'';
- $('report').innerHTML=(isPool?stream()+anchor+primary:primary+splitReview(m)+stream())+intraday(m,z)+duration(m)+flow(m)+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+ $('report').innerHTML=(isPool?stream()+anchor+primary:primary+splitReview(m)+stream())+effects()+partitions()+intraday(m,z)+duration(m)+flow(m)+years()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
  (markets.includes(page)?block('全部独立方案',badge('固定全期压力成本'),screening(page),'每段单独从空仓重跑。带星号年份仅到 2026 年 12 月 21 日。'):'');
  $('appendix').innerHTML=appendix();
+ navigation();
 }
 
 function select(newK=k,y=year,c=cost) {
@@ -484,6 +540,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(d.jump){
+   if(d.jump==='top')window.scrollTo(0,0);
+   else {const node=$(d.jump);if(node.tagName==='DETAILS')node.open=true;node.scrollIntoView({block:'start'});}
+   return;
+ }
  if(d.market){
    filter=d.market;$('screen').innerHTML=screening(filter);
    document.querySelectorAll('[data-market]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.market===filter)));
