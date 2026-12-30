@@ -1,0 +1,39 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "DYNAMIC_POLICY_ROLLOVER_OFFLINE_SLICE",
+  "implementation_model": "GPT-6 Sol/xhigh assigned identity; runtime variant and effort NOT_EXPOSED",
+  "reviewer_model": "GPT-6 Sol/high assigned independent identity; runtime variant and effort NOT_EXPOSED",
+  "review_result": "ACCEPT for revised offline code only, after initial REQUEST_CHANGES and repair",
+  "initial_review_findings": [
+    "A single active policy could not represent current-day Q4 and separately reviewed next-day daily-limit source authority at once, so policy-boundary OPEN failed closed.",
+    "Snapshot content hash omitted future-policy authority, allowing different next-session OPEN eligibility under the same snapshot digest.",
+    "An empty-account restart could omit a persisted earlier daily-limit policy, then permit OPEN and later block lot recovery.",
+    "Generic calendar-gap validation exposed missing synthetic fixture closures; existing GROK-002 integration initially failed."
+  ],
+  "resolution": [
+    "Dynamic release carries dated future policies and resolves policy by trading date while retaining historical authority.",
+    "Snapshot context selects the separately reviewed next-session source policy, and future-policy digests participate in snapshot identity.",
+    "Startup checks durable daily-limit fact authority for admitted exact contracts even with an empty account, before later OPEN.",
+    "Synthetic test calendars now make intervening closure facts explicit, with a negative unreviewed-gap test preserved."
+  ],
+  "implementation_verification": {
+    "targeted_contract": "15 passed",
+    "combined_isolated_postgresql_grok_002_and_grok_006": "39 passed",
+    "make_check": "PASS; mypy 199 source files, schema 2, unit 1, property 20, contract 1150, health ok",
+    "git_diff_check": "PASS",
+    "disposable_database": "dropped after tests"
+  },
+  "independent_verification": {
+    "focused_contract": "21 passed",
+    "combined_isolated_postgresql_grok_002_and_grok_006": "39 passed",
+    "git_diff_check": "PASS",
+    "disposable_database": "dropped after tests"
+  },
+  "production_effect": "Running production PID was started before this code change and has not been restarted onto this revised code. Production remains paused and close-only on October 8 day-only release v5. No OPEN or Bot field acceptance is claimed.",
+  "remaining": [
+    "Separately review and publish actual current/next trading-date economics and price-limit source policies before OPEN.",
+    "Only a new actual-contract qualified Q4 quote may anchor each day's numeric price bounds.",
+    "Real Bot accepted OPEN, later Q4 fill and close, Bot review, linked experiment and GROK-007 routine field evidence remain unproven."
+  ]
+}

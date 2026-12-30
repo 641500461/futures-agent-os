@@ -1,0 +1,73 @@
+{
+  "schema_version": "arch008-independent-temporal-candidate-review/1",
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_ISOLATED_TEMPORAL_CANDIDATE_ONLY",
+  "reviewer": {
+    "identity": "/root/acceptance_audit",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-09T04:13:06.005892+00:00",
+  "candidate_root": ".runtime/arch008-private/2026-11-09/freshness-candidate",
+  "reviewed_source_sha256": {
+    "src/futures_agent_os/agent_orchestration/research_temporal_coverage.py": "063006f7656eb2022d141b632e2cd00a9c8364fd8e900794099f98ade7e9eac9",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "d9f9987fa70dbcfdbda07a5520b3a745df1b4994767b49d6511a41140a396aea",
+    "tests/test_temporal_coverage.py": "2d089ca189d49f41486db8d5563f184beb612b1f413cdb60578e792c2fc10d38",
+    "tests/fixtures/synthetic-calendar.json": "9392c43b9bc3d54e8942c4c8c4345bf03d404390e8a5165096e98dc153465e0e"
+  },
+  "source_delta": "Production research_proposals.py versus candidate: +10 lines, importing helper and appending separate research_temporal_coverage to result using the same cutoff. New helper and isolated tests/declared synthetic fixture only. No installed runtime edit.",
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.runtime/arch008-private/2026-11-09/freshness-candidate/src .venv/bin/python -m pytest -q -p no:cacheprovider .runtime/arch008-private/2026-11-09/freshness-candidate/tests/test_temporal_coverage.py",
+      "result": "24 PASS; isolated candidate import path; no DB/provider/source calls"
+    },
+    {
+      "method": "Independently built valid synthetic visible early-close/late-close revision and cancellation closure, first required successful strict calendar load, then assessed candidate.",
+      "result": "All three INCOMPLETE after correction. Before correction independently reproduced late-close16:00 successor incorrectly leaving superseded15:00 frozen window DATA_COMPLETE."
+    }
+  ],
+  "review_findings_resolved": [
+    {
+      "issue": "Raw schedule iteration initially ignored supersession/closures, allowing superseded15:00 target for valid16:00 successor.",
+      "resolution": "Conservative INCOMPLETE on selected-window revisions/adjustment_refs, touching closures or selected-date reference events; no new revision-selection authority. Valid loader-accepted regression cases test guard."
+    },
+    {
+      "issue": "Total selected schedule count alone could admit split schedules of same trading date.",
+      "resolution": "Requires two distinct dates with exactly one schedule each; unsupported split/revised calendars fail closed."
+    },
+    {
+      "issue": "Initial revision/closure fixture could fail strict loader before exercising helper.",
+      "resolution": "Final fixtures have valid increasing versions/acquisition; domain loader called successfully before assertions (future-provenance case excepted)."
+    }
+  ],
+  "invariants_reviewed": [
+    "Strict whole-file calendar SHA pin before scope filtering; existing strict domain calendar loader validates aware PIT provenance. No weekday inference or rolling calendar generation.",
+    "SourceQuoteReader.read obtains actual clock_timestamp cutoff inside REPEATABLE READ READ ONLY and passes same now to InstalledResearchProjection; projection supplies identical cutoff to bars and temporal helper. Helper requires coverage.cutoff equality.",
+    "Exact SHFE.AG2612 daily-close scope/horizon/calendar window/date, 40 daily records, latest completed close, sorted unique ends, proposal expiry/future times and bar/publication future times are checked.",
+    "At exact close and unavailable successor/calendar the helper conservatively returns incomplete. Preclose/weekend does not require forming current daily bar.",
+    "No domain account/risk/order/fill/ledger/owner mutation; original bar decision eligibility and market_freshness_evaluated flags not overwritten; new tradable/qualification/execution flags remain false.",
+    "research_model_view starts deep-copying snapshot and final test proves new assessment passes unchanged without modifying original source facts."
+  ],
+  "passive_actual_snapshot_review": {
+    "record": ".runtime/arch008-private/2026-11-09/freshness-candidate/passive-replay.json",
+    "script": ".runtime/arch008-private/2026-11-09/freshness-candidate/passive_replay.py",
+    "run_id": "b951f064-e060-56dc-a5ac-c91e476f7646",
+    "result": "Recorded candidate DATA_COMPLETE_FOR_FROZEN_ADVISORY_WINDOW for frozen Nov6 completed close / Nov9 target, using original source_read_snapshot cutoff Nov9 03:21:11.268203 UTC.",
+    "review_level": "Reviewed script and retained output only; reviewer did not connect DB or independently replay original full snapshot, which is not a retained local input in this record.",
+    "script_scope": "SELECT exact run-id SNAPSHOT under asserted RR READ ONLY; helper uses original snapshot cutoff rather than replay wall clock; no providers/business DB writes.",
+    "limits": "No claim deployed process/model consumed candidate field or new strategy qualification."
+  },
+  "passive_value_error_spot_review": {
+    "record": "evidence/arch-008/2026-11-09/passive-value-error-classification.json",
+    "assessment": "Wording correctly preserves local replay unknown-evidence-reference rejection and22615 observed total token usage; does not claim original historical exception text or provider root. Reviewer did not independently replay that receipt."
+  },
+  "limits": [
+    "Candidate-only review, not installed-source review, new model qualification, deployment readiness or ARCH-008 overall acceptance.",
+    "Existing production refresh calendar selection was not changed or generally validated by this slice; candidate refuses adjusted/closed selected windows instead of implementing revision resolution.",
+    "Synthetic40 timestamps are declared test inputs rather than normalized market dataset.",
+    "Temporal completeness concerns supplied frozen advisory data window; not opportunity freshness/current edge/strategy qualification/trading permission.",
+    "Production files/config/authority, providers, source API, database and business facts untouched by reviewer."
+  ],
+  "reviewer_side_effects": "Only this independent review JSON written; offline pytest and local file inspection."
+}

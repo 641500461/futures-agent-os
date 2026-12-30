@@ -1,0 +1,489 @@
+{
+  "task": "ARCH-008",
+  "record_type": "TECHNICAL_REPAIR_CANDIDATE_QUALIFICATIONS",
+  "observed_at": "2026-11-04T14:31:14.558635+00:00",
+  "production_writes": false,
+  "production_activation": false,
+  "overall_acceptance": "PENDING",
+  "implementation": {
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_metadata": "NOT_EXPOSED",
+    "identity": "/root/arch008_repair"
+  },
+  "role_receipts": [
+    {
+      "kind": "expert",
+      "role": "execution_advisor",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "0c44e9f\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "2f90acf\u2026",
+      "started_at": "2026-11-04T14:28:50.466005+00:00",
+      "finished_at": "2026-11-04T14:29:09.027328+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14637,
+        "outputTokens": 303,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14940
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "5e9f889\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "162d77f\u2026",
+      "started_at": "2026-11-04T14:25:31.893031+00:00",
+      "finished_at": "2026-11-04T14:25:52.078918+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 15247,
+        "outputTokens": 292,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15539
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "f942f2c\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "8971465\u2026",
+      "started_at": "2026-11-04T14:25:52.398392+00:00",
+      "finished_at": "2026-11-04T14:26:10.542551+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 15245,
+        "outputTokens": 268,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15513
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "market_regime",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "d8b9283\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "1b41e18\u2026",
+      "started_at": "2026-11-04T14:26:10.869539+00:00",
+      "finished_at": "2026-11-04T14:26:36.081872+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14645,
+        "outputTokens": 387,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15032
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "portfolio",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "d0ad13c\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "a7081e7\u2026",
+      "started_at": "2026-11-04T14:28:11.663688+00:00",
+      "finished_at": "2026-11-04T14:28:30.696013+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14659,
+        "outputTokens": 237,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14896
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "pre_trade_critic",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "4905152\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "ef86b0f\u2026",
+      "started_at": "2026-11-04T14:27:45.497074+00:00",
+      "finished_at": "2026-11-04T14:28:11.342830+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14717,
+        "outputTokens": 400,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15117
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "research",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "cd76c1d\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "5717b15\u2026",
+      "started_at": "2026-11-04T14:26:36.411467+00:00",
+      "finished_at": "2026-11-04T14:27:02.439154+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14639,
+        "outputTokens": 362,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15001
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "risk_analyst",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "6cafb9d\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "b2dc5be\u2026",
+      "started_at": "2026-11-04T14:28:31.019242+00:00",
+      "finished_at": "2026-11-04T14:28:50.133239+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14671,
+        "outputTokens": 309,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14980
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "expert",
+      "role": "strategy",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "d1e1124\u2026",
+      "input_sha256": "0ffff66\u2026",
+      "output_sha256": "95d64ba\u2026",
+      "started_at": "2026-11-04T14:27:02.761904+00:00",
+      "finished_at": "2026-11-04T14:27:45.180363+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14827,
+        "outputTokens": 338,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15165
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "full-phase",
+      "role": "main_plan",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "e6961fc\u2026",
+      "input_sha256": "1a44846\u2026",
+      "output_sha256": "09d8045\u2026",
+      "started_at": "2026-11-04T14:30:14.577726+00:00",
+      "finished_at": "2026-11-04T14:30:24.552791+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14813,
+        "outputTokens": 158,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14971
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "full-phase",
+      "role": "portfolio",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "52bc413\u2026",
+      "input_sha256": "1a44846\u2026",
+      "output_sha256": "11ee215\u2026",
+      "started_at": "2026-11-04T14:29:52.864294+00:00",
+      "finished_at": "2026-11-04T14:30:02.770666+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14773,
+        "outputTokens": 193,
+        "reasoningOutputTokens": 19,
+        "totalTokens": 14966
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "full-phase",
+      "role": "pre_trade_critic",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "af7a2d2\u2026",
+      "input_sha256": "1a44846\u2026",
+      "output_sha256": "d2238aa\u2026",
+      "started_at": "2026-11-04T14:29:37.462901+00:00",
+      "finished_at": "2026-11-04T14:29:52.543908+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14773,
+        "outputTokens": 252,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15025
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "full-phase",
+      "role": "risk",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "5103d76\u2026",
+      "input_sha256": "1a44846\u2026",
+      "output_sha256": "2c95c3b\u2026",
+      "started_at": "2026-11-04T14:30:03.090909+00:00",
+      "finished_at": "2026-11-04T14:30:14.244939+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14789,
+        "outputTokens": 223,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15012
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    },
+    {
+      "kind": "full-phase",
+      "role": "strategy_plan",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "revision": 2,
+      "profile_sha256": "910c77a\u2026",
+      "input_sha256": "1a44846\u2026",
+      "output_sha256": "385e804\u2026",
+      "started_at": "2026-11-04T14:29:28.237835+00:00",
+      "finished_at": "2026-11-04T14:29:37.145616+00:00",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "provider_status": "completed",
+      "provider_response_observed": true,
+      "timeout_seconds": 60,
+      "max_tokens": 20000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14853,
+        "outputTokens": 162,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15015
+      },
+      "runner_identity": {
+        "runner_binary_sha256": "508388d\u2026",
+        "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d\u2026/CodexCLI.app/Contents/MacOS/codex",
+        "runner_executable_sha256": "508388d\u2026",
+        "runner_version": "codex-cli 0.166.0-alpha.6"
+      }
+    }
+  ],
+  "prior_failed_attempts": [
+    {
+      "kind": "expert",
+      "role": "main_select",
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "started_at": "2026-11-04T14:23:24.763264+00:00",
+      "finished_at": "2026-11-04T14:24:24.836755+00:00",
+      "provider_receipt_present": false
+    },
+    {
+      "kind": "full-phase",
+      "role": "strategy_plan",
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "started_at": "2026-11-04T14:23:24.999481+00:00",
+      "finished_at": "2026-11-04T14:24:25.030204+00:00",
+      "provider_receipt_present": false
+    }
+  ],
+  "all_fourteen_completed": true,
+  "public_digest_format": "Seven hexadecimal characters plus ellipsis; complete values in private raw evidence.",
+  "exact_private_record": ".runtime/arch008-repair/qualifications-raw.json",
+  "exact_runner_lookup": ".runtime/arch008-repair/pinned-runner.json",
+  "reproduce_command": ".venv/bin/python evidence/arch-008/2026-11-04/technical-repair/summarize_qualifications.py"
+}

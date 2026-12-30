@@ -1,0 +1,385 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "review_status": "INDEPENDENT_REVIEW_PENDING",
+  "time_zone": "Asia/Shanghai",
+  "recorded_local": "2026-12-30",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "escalation": "NONE",
+    "trigger": null,
+    "subagents": 0,
+    "reviewer": {
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN",
+      "status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "authority": "Rules, data scope, event time, funding, admissions, integer lots and fill ledgers are deterministic. The model offers interpretation only. No order or admission authority, no execution changes."
+  },
+  "commits": {
+    "parent": "de5fc45",
+    "frozen_design": "2abbd93",
+    "comparison_scope": "b319626",
+    "lot_and_selection": "5890538",
+    "exits": "61a5a0f",
+    "sealed_list": "bdd64d4",
+    "descriptive_all_roots_only": "226d284",
+    "archive": "7e00c0e",
+    "initial_reporter": "e06681c",
+    "sensitivity_plan": "05db142",
+    "account_reconciliation": "dcb2b09",
+    "gap_plan": "08a8b13",
+    "paired_replay": "0d4cadf",
+    "windows_and_complete_replay": "58c2f8f",
+    "navigation": "bfd590e",
+    "post_screen_diagnostic_plan": "3c1db13",
+    "fixed_entry_attribution_and_desktop": "94f53ad",
+    "research_note": "6d49fe1"
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "research_only": true,
+    "requested_products": [
+      "SHFE.cu",
+      "CZCE.CF",
+      "DCE.pp"
+    ],
+    "unchanged_five_product_control": "Original pp.normal allocation with the same five products, including HS and CA. C05 and audit-F remain separate comparators.",
+    "weekly_change": false,
+    "changes_to_routing_or_runtime": false,
+    "promotion_eligible": false,
+    "order_authority": false,
+    "real_orders": false,
+    "frequency_target": null,
+    "initial_cny": 1000000,
+    "budget_pct": {
+      "SHFE.cu": 0.5,
+      "CZCE.CF": 0.5,
+      "DCE.pp": 0.15,
+      "joint": 0.5
+    },
+    "equity": "Previous equity capped at seed",
+    "margin_scenarios_pct": [
+      20,
+      30,
+      40
+    ],
+    "costs": "Frozen research commissions plus one tick per side. Stress doubles commissions and charges two ticks per side. Additional PP lot incurs a further tick each way, two in impact. Historical fees, margin schedules and the order queue are not reconstructed.",
+    "user_unspecified": "Signal definitions, entry volatility cutoffs, holding lengths, V/X, 1R/2R leg targets and diagnostic partitions are research design choices. See strategy.json, METHOD.md and the separate diagnostic plans.",
+    "independent_future_sample": false,
+    "screen": "Discovery 2021-23. Flat 2024 check, sealed PL2 list, separate 2025 restart. Multiple prior studies have used these dates. Failed strategies are diagnostic only."
+  },
+  "collection": {
+    "archive": "collection.json",
+    "authorization": "../../2026-12-23/specialized/use.json",
+    "source": "Local authorized TqSdk 3.10.2 closed historical K lines",
+    "from": "2021-01-04",
+    "through": "2026-12-21",
+    "partial_last_year": true,
+    "period_seconds": [
+      300,
+      86400
+    ],
+    "derived": [
+      "15m",
+      "first daytime hour",
+      "previous completed weeks"
+    ],
+    "ticks": false,
+    "raw_bars_committed": false,
+    "concurrent_readers": 1,
+    "quarters": 24,
+    "total_quarter_attempts": 24,
+    "peak_reader_mib": 849,
+    "trading_dates": 1446,
+    "warmup_common": 62,
+    "main_5m": {
+      "SHFE.cu": 132558,
+      "CZCE.CF": 98814,
+      "DCE.pp": 98814
+    },
+    "main_15m": {
+      "SHFE.cu": 44186,
+      "CZCE.CF": 32938,
+      "DCE.pp": 32938
+    },
+    "empty_main_5m": 0,
+    "later_pp_5m": 98814,
+    "empty_later_pp_5m": 408,
+    "ready": {
+      "SHFE.cu": 1310,
+      "CZCE.CF": 1360,
+      "DCE.pp": 1361
+    },
+    "rolls": {
+      "SHFE.cu": 71,
+      "CZCE.CF": 18,
+      "DCE.pp": 17
+    },
+    "matched_controls": {
+      "FL": 121,
+      "CA": 90,
+      "SA": 61,
+      "C05": 55
+    },
+    "sequence": {
+      "first_capture": "2026-12-29T17:03:40.479258+00:00",
+      "last_2024_part_closed": "2026-12-29T17:13:43.118229+00:00",
+      "sealed_commit_time": "2026-12-30T01:13:55+08:00",
+      "first_2025_part_started": "2026-12-29T17:13:56.137252+00:00",
+      "final_capture": "2026-12-29T17:18:56.983325+00:00"
+    }
+  },
+  "result": {
+    "new_independent": 40,
+    "profitable_stress": 20,
+    "profitable_CF": 15,
+    "profitable_PP": 5,
+    "discovery_sample_failures": 37,
+    "sealed": [
+      "PL2"
+    ],
+    "passed": [],
+    "scale_out_supported": [],
+    "all_97_full_gate_passes": 0,
+    "stress_cny": {
+      "C05": [
+        38,
+        98235.66,
+        28396.8
+      ],
+      "audit-F": [
+        41,
+        97539.44,
+        11120.08
+      ],
+      "CS1V": [
+        16,
+        22024.8,
+        6147
+      ],
+      "PL2": [
+        23,
+        3503,
+        2748
+      ],
+      "AV": [
+        43,
+        7838,
+        1281
+      ],
+      "AV+PL2": [
+        65,
+        11075,
+        1993
+      ],
+      "original": [
+        172,
+        188936.88,
+        17194.28
+      ]
+    },
+    "stress_order": "completed entries, net CNY, maximum EOD drawdown CNY",
+    "original_lots": 238,
+    "hog": {
+      "same_fills": true,
+      "count": 17,
+      "net_cny": 124557.2
+    },
+    "diagnostics": {
+      "friday_earlier": 22,
+      "friday_2100_next_open": 22,
+      "friday_same_entry_difference_cny": 2300.82,
+      "friday_released_difference_cny": -2997.04,
+      "pp_AV_PL2_delta_outside_best_delivery_cny": 35,
+      "pp_AV_loss_months": 7,
+      "pp_AV_PL2_loss_months": 14,
+      "distinct_over_cap_contract_entries_excluding_reverse": [
+        [
+          "DCE.pp2505",
+          "2025-04-02",
+          "normal timing, simulated two lots"
+        ],
+        [
+          "DCE.pp2605",
+          "2026-03-16",
+          "5/10 minute entry-delay stress, one lot"
+        ]
+      ],
+      "cf_schedules": 13,
+      "distinct_cf_paths": 23
+    },
+    "statistics": {
+      "draws": 200000,
+      "blocks": [
+        10,
+        20,
+        40
+      ],
+      "account_family": 5000,
+      "difference_family": 6000,
+      "wider_sensitivity": 10000,
+      "limitation": "After correcting for the search, tail ranks are 2, 2 and 1. The pre-score implementation uses 10000 for the extra sensitivity because the sampler's wider family must include the 6000 contrasts. No threshold was relaxed."
+    }
+  },
+  "tests": {
+    "versions": {
+      "python": "3.14.3",
+      "node": "v22.22.1",
+      "numpy": "2.5.3",
+      "ruff": "0.16.3",
+      "pytest": "8.4.2",
+      "detect_secrets": "1.5.0"
+    },
+    "environment": "export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHON_CPU_COUNT=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1",
+    "project": {
+      "command": "unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$PWD/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$PWD/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" ; nice -n 16 .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider tests/contract tests/unit tests/property",
+      "passed": 3004
+    },
+    "integration": {
+      "command": "unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$PWD/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$PWD/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" ; nice -n 16 .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider \"evidence/arch-008/2026-12-30/regime\" \"evidence/arch-008/2026-12-29/slow\" \"evidence/arch-008/2026-12-29/continuation\" \"evidence/arch-008/2026-12-29/standalone\" \"evidence/arch-008/2026-12-29/complement\" \"evidence/arch-008/2026-12-29/quality\" \"evidence/arch-008/2026-12-29/sizing\" \"evidence/arch-008/2026-12-29/transfer\" \"evidence/arch-008/2026-12-28/balance\" \"evidence/arch-008/2026-12-28/overnight\" \"evidence/arch-008/2026-12-28/five\" \"evidence/arch-008/2026-12-28/shortlist\" \"evidence/arch-008/2026-12-28/rotation\" \"evidence/arch-008/2026-12-27/focus\" \"evidence/arch-008/2026-12-24/spread\" \"evidence/arch-008/2026-12-24/medium\" \"evidence/arch-008/2026-12-23/session-study\" \"evidence/arch-008/2026-12-23/specialized\" tests/contract/test_weekly_maintenance.py",
+      "passed": 1156,
+      "includes_current": 28
+    },
+    "offline": {
+      "inputs": [
+        "src",
+        "evidence/arch-008",
+        "pyproject.toml",
+        ".secrets.baseline"
+      ],
+      "no_dot_runtime": true,
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-30/regime/verify_regime.py --stage all",
+      "checks": [
+        {
+          "snapshot": "58c2f8f",
+          "verified_files": 3526,
+          "stage": "all",
+          "pytest": 21,
+          "status": "PASSED"
+        },
+        {
+          "snapshot": "bfd590e",
+          "verified_files": 3527,
+          "stage": "reports",
+          "pytest": 24,
+          "status": "PASSED"
+        },
+        {
+          "snapshot": "94f53ad",
+          "verified_files": 3535,
+          "stage": "reports",
+          "pytest": 28,
+          "status": "PASSED"
+        }
+      ],
+      "notes": "Separate file copies verified against the specified Git tree. The first four stages and their inputs were unchanged after the full replay. Changes to reporting, its supporting attributions and tests were replayed against the newer copies.",
+      "accounts": 97,
+      "scenarios": 5820,
+      "one_lot_PP_controls": 960,
+      "pp_sizing_cases": 3840,
+      "paired_checks": 1305,
+      "missed_fill_runs": 16856,
+      "year_checks": 2496,
+      "rolling_starts": 115915,
+      "nonoverlap_alignments": 107706,
+      "diagnostic_gap_books": 1296,
+      "concentration_summaries": 828,
+      "month_groups": 738,
+      "cross_groups": 96
+    },
+    "HTML": {
+      "command": "node evidence/arch-008/2026-12-30/regime/check-regime.mjs",
+      "counts": {
+        "pages": 4,
+        "accounts": 97,
+        "views": 582,
+        "tickets": 1802,
+        "executions": 17546,
+        "marks": 88820,
+        "unfilled": 8542,
+        "scenarios": 5820,
+        "rolls": 106,
+        "bounds": 582,
+        "cross": 96,
+        "moves": 236,
+        "months": 738,
+        "delivery": 822,
+        "year_checks": 2496,
+        "pairs": 522,
+        "intervals": 57,
+        "pp_lots": 7347
+      }
+    },
+    "browser": {
+      "command": "Using installed Playwright with PW pointing to its package.json and CHROME pointing to the installed Chrome executable, node evidence/arch-008/2026-12-30/regime/check-browser.cjs",
+      "offline": true,
+      "desktop": [
+        "1440x920",
+        "1120x800"
+      ],
+      "counts": {
+        "pages": 4,
+        "views": 582,
+        "rows": 17546,
+        "drilldowns": 574,
+        "charts": 582,
+        "links": 6,
+        "filters": 101,
+        "empty": 8,
+        "jumps": 13
+      }
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "last_checked_session": "2026-12-30T09:43:28+08:00",
+      "through": "2026-12-25",
+      "result": "VERIFIED 2026-12-25 2",
+      "paused": false,
+      "runs": 5,
+      "last_exit": 0,
+      "changes": false,
+      "unchanged_focus": [
+        "DCE.pp 0.10%",
+        "DCE.pp 0.15% comparison",
+        "DCE.c",
+        "SHFE.fu vs DCE.pp"
+      ],
+      "additional_schedules": 0,
+      "next_week_ending": "2027-01-01"
+    },
+    "lint": {
+      "command": ".venv/bin/ruff check evidence/arch-008/2026-12-30/regime && .venv/bin/ruff format --check evidence/arch-008/2026-12-30/regime",
+      "result": "PASSED"
+    },
+    "credential_hygiene": {
+      "snapshot": "e06681c",
+      "verified_files": 4572,
+      "command": "python -B scripts/verify_secret_scan.py on clean committed snapshot, then detect-secrets scan --force-use-all-plugins --all-files on changed paths",
+      "passed": true,
+      "reviewed_sha256_digests": 40,
+      "input_checksums": 16,
+      "receipt_checksums": 24,
+      "exclusions_added": 0,
+      "incremental_scans": [
+        "e06681c..bfd590e",
+        "bfd590e..94f53ad"
+      ]
+    },
+    "manual_checks": [
+      "Compared roll sequence, original positions and charges, late screens and independent risk limits.",
+      "Checked calendar alignment of first executable session after the Friday cut and distinguished a Friday night from the weekend.",
+      "Verified the four offline desktop reports, all available restarts and cost settings, the navigation, deal detail and filters."
+    ],
+    "note": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-30/regime/check_readme.py",
+      "scope": "11 accounts, 66 annual entries, 6 copper groups, 8 complementary PP rules, 4 integer-lot variants, 2 product submission counts and relative evidence links."
+    }
+  }
+}

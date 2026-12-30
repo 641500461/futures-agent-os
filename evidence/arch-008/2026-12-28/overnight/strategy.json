@@ -1,0 +1,574 @@
+{
+  "task": "ARCH-008",
+  "mode": "pure_script",
+  "base": "14e09e4",
+  "recorded": "2026-12-28T10:28:06+00:00",
+  "scope": "Local point-in-time research on the five shortlisted markets. Dates and shortlist already studied. No untouched holdout, model checkpoint, promotion, orders, client deployment or weekly change. Parameters are research assumptions frozen for falsification.",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "capital": 1000000,
+  "inputs": {
+    "kind": "CLOSED_ARCHIVE",
+    "scope": "../../2026-12-23/specialized/use.json",
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "simulation_promotion": false,
+    "order_authority": false,
+    "limits": "Read main and PP later only. Same 62 session warmup, prior mapping, 1m/5m checks, exchange dates, fee schedule and stop logic. Rebuild 15m, morning hour, daily and completed weeks. No ticks. No weekly inputs. Stop on denial, pause, quota or withdrawal. One read session at a time."
+  },
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "tiers": {
+    "DCE.pp": 1500,
+    "SHFE.cu": 5000,
+    "DCE.lh": 5000,
+    "CZCE.CF": 5000,
+    "DCE.y": 5000
+  },
+  "secondary": {
+    "DCE.pp": 5000
+  },
+  "anchors": [
+    "B2",
+    "B0",
+    "L0",
+    "B0",
+    "B0"
+  ],
+  "primary": [
+    "S2",
+    "GN",
+    "HS",
+    "FC",
+    "YC"
+  ],
+  "strategies": {
+    "DCE.pp": {
+      "B2": [
+        "回踩跟踪",
+        "B2",
+        "hold"
+      ],
+      "P15": [
+        "回踩 1.5R",
+        "B2",
+        "cap15"
+      ],
+      "PT": [
+        "回踩 2R",
+        "B2",
+        "cap"
+      ],
+      "P25": [
+        "回踩 2.5R",
+        "B2",
+        "cap25"
+      ],
+      "S0": [
+        "回踩只空",
+        "B2",
+        "hold",
+        "short"
+      ],
+      "S15": [
+        "只空 1.5R",
+        "B2",
+        "cap15",
+        "short"
+      ],
+      "S2": [
+        "只空 2R",
+        "B2",
+        "cap",
+        "short"
+      ],
+      "S25": [
+        "只空 2.5R",
+        "B2",
+        "cap25",
+        "short"
+      ],
+      "L2": [
+        "只多 2R",
+        "B2",
+        "cap",
+        "long"
+      ],
+      "SV": [
+        "月差排除逆风空头 2R",
+        "PV",
+        "cap",
+        "short"
+      ],
+      "SA": [
+        "固定回踩位空头 2R",
+        "B2",
+        "fixed_cap",
+        "short"
+      ],
+      "PA": [
+        "空头加周日线同向多头 2R",
+        "B2",
+        "cap",
+        "select_long"
+      ]
+    },
+    "SHFE.cu": {
+      "B0": [
+        "直接突破",
+        "B0",
+        "hold"
+      ],
+      "B2": [
+        "突破回踩",
+        "B2",
+        "hold"
+      ],
+      "CD": [
+        "直接突破日内",
+        "B0",
+        "day"
+      ],
+      "CN": [
+        "相对结构止损",
+        "B0",
+        "local"
+      ],
+      "CA": [
+        "相对止损加 1R 隔夜",
+        "B0",
+        "local_shield"
+      ],
+      "CL": [
+        "相对止损日内",
+        "B0",
+        "local_day"
+      ],
+      "CGP": [
+        "相对止损加跳空筛选",
+        "B0",
+        "local_gap"
+      ],
+      "CFX": [
+        "锚定结构止损",
+        "B0",
+        "fixed"
+      ],
+      "CFD": [
+        "锚定止损日内",
+        "B0",
+        "fixed_day"
+      ],
+      "CFS": [
+        "锚定止损加 1R 隔夜",
+        "B0",
+        "fixed_shield"
+      ],
+      "GN": [
+        "锚定止损加跳空筛选",
+        "B0",
+        "fixed_gap"
+      ],
+      "GW": [
+        "跳空筛选且周五退出",
+        "B0",
+        "fixed_week"
+      ],
+      "GR": [
+        "回踩锚定加跳空筛选",
+        "B2",
+        "fixed_gap"
+      ],
+      "GS": [
+        "跳空筛选只空",
+        "B0",
+        "fixed_gap",
+        "short"
+      ]
+    },
+    "DCE.lh": {
+      "L0": [
+        "周初顺势",
+        "L0",
+        "hold"
+      ],
+      "HB": [
+        "饲料相对确认",
+        "HB",
+        "hold"
+      ],
+      "HS": [
+        "饲料确认只空",
+        "HB",
+        "hold",
+        "short"
+      ],
+      "HT": [
+        "饲料确认只空 2R",
+        "HB",
+        "cap",
+        "short"
+      ],
+      "HX": [
+        "多头需趋势与相对强度",
+        "HB",
+        "hold",
+        "strong_long"
+      ]
+    },
+    "CZCE.CF": {
+      "B0": [
+        "收缩突破",
+        "B0",
+        "hold"
+      ],
+      "FC": [
+        "周初动量与突破",
+        "FC",
+        "hold"
+      ],
+      "FT": [
+        "双信号 2R",
+        "FC",
+        "cap"
+      ],
+      "FW": [
+        "双信号顺周线",
+        "FC",
+        "hold",
+        "week"
+      ],
+      "FL": [
+        "双信号收盘保本",
+        "FC",
+        "lock"
+      ]
+    },
+    "DCE.y": {
+      "B0": [
+        "收缩突破",
+        "B0",
+        "hold"
+      ],
+      "YC": [
+        "顺周线突破",
+        "YC",
+        "hold"
+      ],
+      "YT": [
+        "顺周线 2R",
+        "YC",
+        "cap"
+      ],
+      "YL": [
+        "顺周线只多",
+        "YC",
+        "hold",
+        "long"
+      ],
+      "YR": [
+        "周线与油粕相对确认",
+        "YC",
+        "hold",
+        "peer"
+      ]
+    }
+  },
+  "entry": {
+    "base": "Reuse ../five/strategy.json plus five_rules.decide. Each row gives a title, exact parent key, exit, optional filter. Same clocks, expiry and trading dates. PP and CU are priority. All hypotheses fixed before reading new path outcomes. Prior results and dates have already been studied.",
+    "filters": {
+      "short": "sell only",
+      "long": "buy only",
+      "select_long": "shorts unchanged, longs need positive completed week and move20",
+      "strong_long": "shorts unchanged, longs require strong and significant",
+      "week": "direction equals completed weekly sign",
+      "peer": "direction equals sign of prior peer residual"
+    }
+  },
+  "exits": {
+    "base": "As in ../five/strategy.json for hold, day, lock, local, local_shield and cap. Retain original two-distance end-of-day trail, actual adverse gap and stop-first ambiguity. local_day and fixed_day exit from 14:45. fixed_shield requires at least +1R on each completed 14:30 observation. Do not use future session state.",
+    "targets": "cap15, cap and cap25 = 1.5/2/2.5 times actual initial risk in price space, rounded away from entry to nearest whole tick. No improvement through target. fixed_cap = fixed plus cap. Target-through sensitivity needs one extra tick to fill at target, including favorable gaps.",
+    "fixed": "Protect one tick outside confirming quarter adverse extreme or 0.4 prior ATR and four ticks from signal close, whichever is farther. No 0.8 ceiling. Freeze that absolute level before trying to enter. Budget the entire allowed adverse entry band plus stress friction. Actual fill determines effective R and twice-R closing trail. Reverse placebo mirrors level. No fills beyond the entry band.",
+    "gap": "At 14:30 each trading date mark gross gains at last completed 5m close. Retain only if these cover the estimated round-trip stressed friction used in admission, AND the marked distance to current stop covers the 57th sorted absolute intersession gap of prior 60 from the original contract at entry. Missing observation means exit from 14:45. local_gap and fixed_gap use relative or fixed initial structure respectively. fixed_week also exits Fridays. Track every actual between-session opening jump on carried base positions before any exit. Distinguish from lunch and continuous-session jumps."
+  },
+  "comparisons": {
+    "DCE.pp": [
+      [
+        "B2",
+        "PT"
+      ],
+      [
+        "P15",
+        "PT"
+      ],
+      [
+        "PT",
+        "P25"
+      ],
+      [
+        "PT",
+        "S2"
+      ],
+      [
+        "S0",
+        "S2"
+      ],
+      [
+        "S15",
+        "S2"
+      ],
+      [
+        "S2",
+        "S25"
+      ],
+      [
+        "S2",
+        "SV"
+      ],
+      [
+        "S2",
+        "SA"
+      ],
+      [
+        "S2",
+        "PA"
+      ],
+      [
+        "PT",
+        "L2"
+      ]
+    ],
+    "SHFE.cu": [
+      [
+        "B0",
+        "CD"
+      ],
+      [
+        "B0",
+        "CN"
+      ],
+      [
+        "CN",
+        "CA"
+      ],
+      [
+        "CN",
+        "CL"
+      ],
+      [
+        "CN",
+        "CGP"
+      ],
+      [
+        "CN",
+        "CFX"
+      ],
+      [
+        "CA",
+        "CFS"
+      ],
+      [
+        "CGP",
+        "GN"
+      ],
+      [
+        "CFX",
+        "CFD"
+      ],
+      [
+        "CFX",
+        "CFS"
+      ],
+      [
+        "CFX",
+        "GN"
+      ],
+      [
+        "CFS",
+        "GN"
+      ],
+      [
+        "GN",
+        "GW"
+      ],
+      [
+        "GN",
+        "GR"
+      ],
+      [
+        "GN",
+        "GS"
+      ]
+    ],
+    "DCE.lh": [
+      [
+        "L0",
+        "HB"
+      ],
+      [
+        "HB",
+        "HS"
+      ],
+      [
+        "HS",
+        "HT"
+      ],
+      [
+        "HS",
+        "HX"
+      ]
+    ],
+    "CZCE.CF": [
+      [
+        "B0",
+        "FC"
+      ],
+      [
+        "FC",
+        "FT"
+      ],
+      [
+        "FC",
+        "FW"
+      ],
+      [
+        "FC",
+        "FL"
+      ]
+    ],
+    "DCE.y": [
+      [
+        "B0",
+        "YC"
+      ],
+      [
+        "YC",
+        "YT"
+      ],
+      [
+        "YC",
+        "YL"
+      ],
+      [
+        "YC",
+        "YR"
+      ]
+    ]
+  },
+  "tests": {
+    "scenarios": {
+      "names": [
+        "base",
+        "double",
+        "stress",
+        "delay",
+        "combined",
+        "shorter",
+        "longer",
+        "reverse",
+        "thin",
+        "quarter",
+        "legging"
+      ],
+      "draws": 200000,
+      "widths": [
+        10,
+        20,
+        40
+      ],
+      "wider": 5000
+    },
+    "design": "Keep all ../five/five_eval.verdict gates including economics, cost, timing and concentration. Also require fresh 2023 base and stress net after deleting best year plus three largest remaining profits to be positive. Additional fill challenges: 5/10 minutes extra and one-tick-through, each under base and stress. Positive P&L and no account or risk failures required under all challenges and joint delayed stress. Check planned book cap on admission and actual aggregate loss of cohorts at entry. No promotion. Report actual fees, slippage, annual P&L and overnight attribution.",
+    "statistics": "Count all fixed accounts, including secondary tier, portfolios and identical histories. Synchronized circular 10/20/40-trading-day blocks with 200000 draws for each positive path, individual, full-grid and 5000 screens for base and stress, repeated on separate 2023-start dates. For stable classification require all lower bounds positive also on restart. Contrast intervals for prelisted directional rule pairs at primary tier only, using aligned daily cash. No holdout or optimization claims. Additional deletion diagnostics do not select winners."
+  },
+  "portfolios": {
+    "lineups": {
+      "anchor": [
+        "B2",
+        "B0",
+        "L0",
+        "B0",
+        "B0"
+      ],
+      "pp": [
+        "S2",
+        "B0",
+        "L0",
+        "B0",
+        "B0"
+      ],
+      "cu": [
+        "B2",
+        "GN",
+        "L0",
+        "B0",
+        "B0"
+      ],
+      "both": [
+        "S2",
+        "GN",
+        "L0",
+        "B0",
+        "B0"
+      ],
+      "focus": [
+        "S2",
+        "GN",
+        "HS",
+        "FC",
+        "YC"
+      ],
+      "twoway": [
+        "PT",
+        "CA",
+        "HB",
+        "FC",
+        "YC"
+      ]
+    },
+    "books": {
+      "one": [
+        1,
+        5000,
+        false
+      ],
+      "two": [
+        2,
+        5000,
+        false
+      ],
+      "five": [
+        5,
+        5000,
+        false
+      ],
+      "opposite": [
+        2,
+        5000,
+        true
+      ],
+      "wide": [
+        5,
+        10000,
+        false
+      ]
+    },
+    "primary": "focus-two",
+    "allocation": "Cross all lineups and books on 5 products. PP/CU pair controls with anchor, both, twoway on one/two. Separate fresh CNY 1M per account. One lot per market incl exit day, product caps primary tiers. Book = max simultaneous slots, joint planned risk ppm, opposite sides only. Tiers use smaller of initial capital and prior end equity. Reserve original planned risk and capital for all holdings including exit days. No recycling same-day P&L. Sort proposals by completed signal time, planned risk and market. Attempt reserves full day even if later unfilled. Each price scenario rebuilds the full account. Exclude each constituent separately as dependency diagnostics on focus and anchor, without retuning."
+  }
+}

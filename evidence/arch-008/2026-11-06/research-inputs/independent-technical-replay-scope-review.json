@@ -1,0 +1,25 @@
+{
+  "schema_version": "arch008-independent-technical-replay-scope-review/1",
+  "reviewed_at": "2026-11-06T03:42:36.694947+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "CONDITIONALLY_PERMITTED_NEW_EXPLICIT_TECHNICAL_REPAIR_GATE_REQUIRED",
+  "original_gate_exhausted": true,
+  "new_call_authorized_by_this_review": false,
+  "basis": "Existing authorized task includes correcting demonstrated input/wire defects and testing the repaired path. A separately reviewed single technical replay may follow a failed provider turn when no usable research output was obtained; this does not expand automatic per-window origination policy.",
+  "required_conditions": [
+    "Fixed schema verified offline and by separately reviewed synthetic contract qualification before another current-data call.",
+    "Original failed provider observation/local masking exception/null usage remain immutable; no relabel as DECLINE or successful response.",
+    "New attempt explicitly linked to original as TECHNICAL_WIRE_REPAIR_REPLAY; count both attempts honestly, retain provenance and bounded authorization.",
+    "Same frozen40 research facts, policy/thresholds/directions, canonical horizon; only equivalent reviewed wire compatibility/diagnostics correction allowed.",
+    "New source freeze, exact new command/passive preflight and independent one-attempt gate before15CST; no automatic retry.",
+    "Worker remains unable to auto-rerun UNKNOWN; import both original attempt and explicit repair authorization/outcome, retaining consumed same-window budget; no third call.",
+    "Exact historical provider error remains unavailable; confirmed wire incompatibility is separate evidence, not invented recovered cause."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

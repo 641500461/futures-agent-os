@@ -1,0 +1,38 @@
+{
+  "schema_version": "arch-002-requested-model-probe-v1",
+  "observed_at_utc": "2026-10-12T17:53:24.372746+00:00",
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "low",
+  "user_selection": "2026-10-13 explicit runtime model",
+  "purpose": "transport feasibility only; no activation or trading",
+  "result": {
+    "response_id": "01a1313f-57ff-7fe2-8908-1f2f5c3864a1",
+    "model": "gpt-6.1-sol",
+    "model_provider": "openai",
+    "status": "failed",
+    "usage": null,
+    "final_texts": [],
+    "dynamic_calls": [],
+    "server_requests": [],
+    "item_types": [
+      "userMessage"
+    ],
+    "reroutes": [],
+    "timed_out": false,
+    "latencyMs": 8891,
+    "provider_turn_started": true,
+    "provider_response_observed": true,
+    "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+    "cost_available": false,
+    "cost_amount": null,
+    "reasoning_effort": "medium"
+  },
+  "safe_error_metadata": [
+    {
+      "error_present": true,
+      "error_category": "MODEL_UNAVAILABLE",
+      "codex_error_info": "other"
+    }
+  ],
+  "runtime_mutation": false
+}

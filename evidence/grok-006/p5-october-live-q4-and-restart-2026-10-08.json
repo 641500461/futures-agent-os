@@ -1,0 +1,43 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OCTOBER_8_LIVE_Q4_CAPTURE_AND_RECOVERY",
+  "checked_at": "2026-10-08T15:02:30+08:00",
+  "implementation_model": "Codex GPT-6; runtime variant and reasoning effort NOT_EXPOSED",
+  "reviewer_model": "GPT-6 Sol/high assigned identity; actual runtime variant and effort NOT_EXPOSED",
+  "review_result": "ACCEPT for the narrow initial projection fix and recorded October 8 close-only Q4 capture; reviewer did not independently query production SQL or approve OPEN/next-day rules",
+  "incident": "The service heartbeat advanced without October 8 Q4 because the first per-symbol refresh compared a two-symbol startup release digest with a one-symbol projected digest and permanently blocked both symbols. The reviewed economic rule contents had not changed.",
+  "fix": "On the first per-symbol projection only, compare immutable rules for that exact contract and the complete policy lineage without requiring equality of whole-release digests. Subsequent refreshes retain same-version digest and immutable-history checks. Capture and authority-refresh failures now emit bounded diagnostic messages with configured credentials redacted.",
+  "live_production": {
+    "database_schema": "0026_grok_007_stop_fence",
+    "runtime_rule_release": 5,
+    "rule_scope": "October 8 day session, CLOSE only",
+    "daily_limit_facts": [
+      {"instrument": "SHFE.AG2612", "trading_date": "2026-10-08", "lower_limit": "11942", "upper_limit": "17913", "source_time": "2026-10-08T14:54:40.5+08:00"},
+      {"instrument": "SHFE.AU2612", "trading_date": "2026-10-08", "lower_limit": "760.22", "upper_limit": "1049.84", "source_time": "2026-10-08T14:54:41.5+08:00"}
+    ],
+    "market_marks_per_instrument_at_14_55_48": {"SHFE.AG2612": 31, "SHFE.AU2612": 31},
+    "service": "RUNNING with fresh heartbeat and quote through the 15:00 day-session close, launchd PID 18626 after operator service restart; operator stop unloaded launchd after close",
+    "restart_gap": "2026-10-08T14:55:26+08:00 to 2026-10-08T14:55:32+08:00, closed by fresh qualified quote",
+    "prior_open_outages": "October 7 restart gap and September 30 per-symbol capture outages closed at 14:54:42 by fresh qualified quotes",
+    "account": "paused, zero open lots, zero working orders, execution_authority=false; stop fence remained requested after post-close unload",
+    "day_session_final_marks": {"SHFE.AG2612": 155, "SHFE.AU2612": 154},
+    "post_close": "At 15:02, no fresh quote after 15:00:00; service entered RECOVERING. Operator stop acknowledged then launchd unloaded. Immediate stop command returned SERVICE_STOP_UNVERIFIED due launchd poll race, but subsequent status showed loaded=false, running=false; database status remained RECOVERING at its last heartbeat."
+  },
+  "verification": [
+    "pytest -q tests/contract/test_grok_003_capture_source.py -k 'initial_symbol_projection or reviewed_rule_release': 2 passed",
+    "make check: ruff, mypy 199 source files, secret scan, schema 2, unit 1, property 20, contract 1151, health all passed",
+    "Deterministic sorted startup recovery-scope iteration fixed a flaky order assertion; focused startup/capture/candidate tests passed 18/18, ruff and secret scan passed, git diff --check passed",
+    "Production SQL read-back showed two October 8 exact-contract daily-limit facts and 31 market marks for each contract after restart",
+    "operator service status after restart showed RUNNING, fresh quote/heartbeat, PID 18626, paused empty account",
+    "At 14:59 local, Q4 context was proposal_eligible=true for SHFE.AU2612; service remained RUNNING with 128 market marks per contract and fresh quote",
+    "Independent reviewer ran three related contract files 25/25 and ACCEPTED the final first-projection guard; review found and drove a same-version policy-roll negative test and deterministic recovery-scope order fix",
+    "Final make check after reviewer correction passed: mypy 199, contract 1151, schema 2, unit 1, property 20; health ok"
+  ],
+  "remaining": [
+    "Before further production use, restart the service with the final reviewed source code; the stopped PID did not load the final same-version policy guard and sorted startup iteration",
+    "The official October 8 settlement parameter URL still returned HTTP 404 just after the day-session close; October 9 exact-contract economic authority cannot yet be finalized",
+    "A separately reviewed October 9 rule and policy are required before the October 8 night session",
+    "OPEN, Bot fill/close, review and experiment field acceptance remain unproven"
+  ]
+}

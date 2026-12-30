@@ -1,0 +1,41 @@
+{
+  "status": "ACCEPT_RESEARCH_DIAGNOSTIC_ONLY",
+  "checks": {
+    "original_2ticks": {
+      "training_direction_outcomes_recomputed": 2268,
+      "prediction_peaks_cny": [
+        -49.99799651798382,
+        -59.072383919331735
+      ],
+      "positive_but_rejected": []
+    },
+    "near_1tick": {
+      "training_direction_outcomes_recomputed": 2268,
+      "prediction_peaks_cny": [
+        -191.66346244634894,
+        -58.04447895775273
+      ],
+      "positive_but_rejected": []
+    },
+    "optimistic_0ticks": {
+      "training_direction_outcomes_recomputed": 2268,
+      "prediction_peaks_cny": [
+        -37.9161422553687,
+        23.533499617356025
+      ],
+      "positive_but_rejected": [
+        {
+          "at": "2026-10-27T09:30:00+08:00",
+          "direction": "SHORT",
+          "predicted_cny": 23.533499617356025,
+          "initial_loss_cny": "1502.272000"
+        }
+      ]
+    }
+  },
+  "evaluation_slots_per_fit": 616,
+  "qualification": false,
+  "production_writes": 0,
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED"
+}

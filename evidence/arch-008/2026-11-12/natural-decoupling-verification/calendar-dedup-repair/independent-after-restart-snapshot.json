@@ -1,0 +1,77 @@
+{
+  "transaction": [
+    {
+      "observed_at": "2026-11-12 21:51:55.892551+08:00",
+      "read_only": "on",
+      "isolation": "repeatable read",
+      "database": "fao_maint003_pilot"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-calendar-dedup-resume-20261112",
+      "updated_at": "2026-11-12 21:50:31.021972+08:00"
+    }
+  ],
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-12 21:48:36.812750+08:00",
+      "heartbeat_at": "2026-11-12 21:51:55.291268+08:00",
+      "last_quote_at": "2026-11-12 21:51:55.291268+08:00"
+    }
+  ],
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 5,
+      "state": "ACTIVE",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+    }
+  ],
+  "counts": [
+    {
+      "lots": 0,
+      "working": 0
+    }
+  ],
+  "schedule_slot_counts": [
+    {
+      "scheduled_for": "2026-11-12T13:50:00+00:00",
+      "run_count": 1,
+      "calendar_identities": 1,
+      "first_run": "2026-11-12 21:50:07.260098+08:00",
+      "last_run": "2026-11-12 21:50:07.260098+08:00"
+    }
+  ],
+  "latest_runs": [
+    {
+      "run_id": "ed3d08e6-c1d1-5be9-8ea6-5c90dc07b4e1",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-11-12 21:50:07.260098+08:00",
+      "run_status": "ACTIVE",
+      "scheduled_for": "2026-11-12T13:50:00+00:00",
+      "calendar_sha256": "7eb05ceacf7e88654f0eed7078a839bdd46f0456b48e0a7d5c23de01668df061"
+    },
+    {
+      "run_id": "6d2be012-f8d8-5065-9a36-9a937f576c41",
+      "trigger_origin": "SYSTEM",
+      "created_at": "2026-11-12 21:50:07.252391+08:00",
+      "run_status": "DEFERRED",
+      "scheduled_for": "2026-11-12T13:50:02.566119+00:00",
+      "calendar_sha256": "7eb05ceacf7e88654f0eed7078a839bdd46f0456b48e0a7d5c23de01668df061"
+    },
+    {
+      "run_id": "0c3dc595-a013-56ba-beed-458ba21cebc4",
+      "trigger_origin": "ACCOUNT",
+      "created_at": "2026-11-12 21:50:07.216715+08:00",
+      "run_status": "COMPLETED",
+      "scheduled_for": "2026-11-12T13:47:19.770787+00:00",
+      "calendar_sha256": "7eb05ceacf7e88654f0eed7078a839bdd46f0456b48e0a7d5c23de01668df061"
+    }
+  ],
+  "process": "10725 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py --main-config /Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json",
+  "calendar_source_sha256": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a"
+}

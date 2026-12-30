@@ -1,0 +1,532 @@
+{
+  "observed_at": "2026-12-07 01:43:30.269251+00:00",
+  "resume": "2026-12-04 15:02:42.035984+08:00",
+  "read_only": true,
+  "regular_terminals": 22,
+  "classification": {
+    "DATA_STOP": 3,
+    "NO_TRADE": 14,
+    "DEFER": 5
+  },
+  "candidates": 0,
+  "owner_intents": 0,
+  "orders": 0,
+  "fills": 0,
+  "regular_by_instrument": {
+    "DCE.I2701": 17,
+    "DCE.LH2701": 5
+  },
+  "regular": [
+    {
+      "run_id": "de3dc0bc-ed37-5083-a84a-699f49ca3885",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:00:00+00:00",
+      "created_at": "2026-12-04 21:03:27.769406+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "BLOCKED",
+      "data_gaps": [
+        "NEED_MORE_DATA:quotes"
+      ],
+      "samples": 1,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "d21f6cf0-35c5-5487-bbd7-b188d145b65b",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:10:00+00:00",
+      "created_at": "2026-12-04 21:16:44.728055+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": null,
+      "data_gaps": null,
+      "samples": null,
+      "decision": "DEFER",
+      "failure": "EXPIRED_OR_NO_SOURCE",
+      "roles": []
+    },
+    {
+      "run_id": "fe1ffc25-2141-59d5-a8db-d071e3cbfb07",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:20:00+00:00",
+      "created_at": "2026-12-04 21:20:20.594930+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 7,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "5426292d-e1ef-5e7a-99fa-637ec703c5df",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:30:00+00:00",
+      "created_at": "2026-12-04 21:33:51.373587+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "BLOCKED",
+      "data_gaps": [
+        "NEED_MORE_DATA:quotes"
+      ],
+      "samples": 12,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "3756928b-c580-5cac-8175-7c41b697971e",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:40:00+00:00",
+      "created_at": "2026-12-04 21:40:01.192904+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 13,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        },
+        {
+          "task_key": "strategy",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        },
+        {
+          "task_key": "main_synthesize",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "8a59433c-9a01-5678-af5b-eba57eba0a77",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T13:50:00+00:00",
+      "created_at": "2026-12-04 21:50:00.209160+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "f0611261-3edb-5c9a-9500-8005e1dde54b",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:00:00+00:00",
+      "created_at": "2026-12-04 22:00:04.627811+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "a5f003d8-2515-513f-9bc5-cfda4eba48d4",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:10:00+00:00",
+      "created_at": "2026-12-04 22:10:04.693312+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "cf88e7f0-f8fb-570d-b55a-4d01ad576405",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:20:00+00:00",
+      "created_at": "2026-12-04 22:20:03.793385+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "2fa17852-8695-5997-ae4a-e73a5045b796",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:30:00+00:00",
+      "created_at": "2026-12-04 22:30:03.153171+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "0c20dc2f-cf3d-54fb-a1a9-8478c0ced56d",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:40:00+00:00",
+      "created_at": "2026-12-04 22:40:00.704262+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "05ecf0e5-a2ce-5875-9cf1-afa456083bb7",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-04T14:50:00+00:00",
+      "created_at": "2026-12-04 22:50:07.103753+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "fcc1ecfd-0ab1-5204-8178-2c4916171ea4",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-07T01:00:00+00:00",
+      "created_at": "2026-12-07 09:01:31.162664+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 2,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "a40214c4-2bb8-563a-85b6-c7e3c62daca9",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-07T01:00:00+00:00",
+      "created_at": "2026-12-07 09:01:33.919446+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 2,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "6df0e5fa-9595-5706-b1a9-b6edf069a302",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-07T01:10:00+00:00",
+      "created_at": "2026-12-07 09:10:00.507528+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 11,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        },
+        {
+          "task_key": "strategy",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        },
+        {
+          "task_key": "main_synthesize",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "c00bf8d2-7067-5eb7-9745-6b1a986edc86",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-07T01:10:00+00:00",
+      "created_at": "2026-12-07 09:10:03.673321+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 11,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        },
+        {
+          "task_key": "strategy",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        },
+        {
+          "task_key": "main_synthesize",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "7ee44a92-1ede-57c6-a920-6934b79d0ae7",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-07T01:20:00+00:00",
+      "created_at": "2026-12-07 09:20:02.501244+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "a4a19f5b-ad2d-5e30-b742-51279d16eef9",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-07T01:20:00+00:00",
+      "created_at": "2026-12-07 09:20:05.050462+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-07T01:30:00+00:00",
+      "created_at": "2026-12-07 09:30:00.590266+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "89939b4e-3ff5-52ce-a928-e6ff4f59c520",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-07T01:30:00+00:00",
+      "created_at": "2026-12-07 09:30:05.360569+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "DEFER",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        },
+        {
+          "task_key": "strategy",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        },
+        {
+          "task_key": "main_synthesize",
+          "role_status": "COMPLETED",
+          "role_decision": "DEFER",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+      "instrument": "DCE.LH2701",
+      "slot": "2026-12-07T01:40:00+00:00",
+      "created_at": "2026-12-07 09:40:02.091947+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    },
+    {
+      "run_id": "b2075330-a617-517a-9a22-532866a2505a",
+      "instrument": "DCE.I2701",
+      "slot": "2026-12-07T01:40:00+00:00",
+      "created_at": "2026-12-07 09:40:04.110576+08:00",
+      "trigger_origin": "SCHEDULE",
+      "data_status": "DATA_SUFFICIENT",
+      "data_gaps": [],
+      "samples": 16,
+      "decision": "NO_TRADE",
+      "failure": null,
+      "roles": [
+        {
+          "task_key": "main_select",
+          "role_status": "COMPLETED",
+          "role_decision": "NO_TRADE",
+          "role_failure": null
+        }
+      ]
+    }
+  ],
+  "recovery_events": [
+    {
+      "run_id": "ed17c9b7-517e-5da4-8e9e-0c3638017c82",
+      "created_at": "2026-12-04 21:03:27.750303+08:00",
+      "instrument": "DCE.I2701",
+      "event_reason": "SERVICE_RESTART_GAP",
+      "samples": 1,
+      "failure": "RECOVERY_STRATEGY_DATA_BLOCKED",
+      "data_status": "BLOCKED",
+      "data_gaps": [
+        "NEED_MORE_DATA:quotes"
+      ],
+      "task_key": null
+    }
+  ],
+  "installed_product_profile": {
+    "model": "GPT-6.2 Sol",
+    "effort": "low",
+    "main_select_prompt_revision": 6,
+    "strategy_prompt_revision": 7
+  },
+  "audit_metadata": {
+    "assigned_independent_review": "GPT-6.1 Sol / medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_effort": "NOT_EXPOSED"
+  }
+}

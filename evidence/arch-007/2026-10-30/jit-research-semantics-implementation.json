@@ -1,0 +1,29 @@
+{
+  "configured_implementation_model": "GPT-6.1 Sol",
+  "configured_reasoning_effort": "medium",
+  "actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "source_hashes": "jit-research-semantics-source-hashes.json",
+  "scope": "Read-only owner research JIT health semantics only",
+  "actual_schema": {
+    "risk_facts.last_admission_evaluation.record_type": "LAST_ADMISSION_EVALUATION",
+    "risk_facts.last_admission_evaluation.stored_health_permit": "Unchanged original SQL row including permits, recorded_at, state_version",
+    "risk_facts.last_admission_evaluation.current_intent_health": "NOT_EVALUATED",
+    "risk_facts.last_admission_evaluation.evaluation_mode": "JIT_ON_COMPLETE_INTENT"
+  },
+  "execution_authority": false,
+  "health_or_authority_rows_written_by_projection": false,
+  "prompt_or_qualification_changed": false,
+  "execution_guards_changed": false,
+  "production_actions_by_implementation": false,
+  "checks": {
+    "owner_projection_suite": {
+      "passed": 13,
+      "failed": 0,
+      "log": "owner-research-jit-semantics-tests.log"
+    },
+    "ruff": "PASS",
+    "mypy": "PASS"
+  },
+  "positive_and_negative_jit_tests": "Original false/recorded_at/state_version preserved through read-only RR projection. Actual BoundPlanRuntime + refresh_internal_health then resolves a complete intent online, or rejects offline with zero orders. True is written only by canonical JIT admission, not by research projection.",
+  "deployment": "Root-owned guarded paused restart after independent review; no resume."
+}

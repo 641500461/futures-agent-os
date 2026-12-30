@@ -1,0 +1,55 @@
+{
+  "status": "ACCEPT",
+  "scope": "Private200ms opt-in stream candidate correctness review; not deployment approval or installed-ingress certificate",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "bindings": {
+    ".runtime/main-future-lead-20261207/freeze.json": "a1c40ff2f8ddd252cc93042345adbab93cb1e01334e6f92ae8cd218709caed4f",
+    ".runtime/main-future-lead-20261207/candidate.patch": "832a75004343c403848b16b6306702448317931bd3d1fd9d67673c296cb9ef2b",
+    ".runtime/main-future-lead-20261207/staged/src/futures_agent_os/adapters/tqsdk_ram_stream.py": "02a73a652fea28bbeaa3513ef793c5e7a0deaad392559ebd2bd378e95d401b46",
+    "evidence/arch-008/2026-12-07/post-release/parallel-reread-comparison.json": "55462b946b272738fe5f8b55f09b4efcd84fd5d0cde73b7fb552e0a9b5291455"
+  },
+  "checks": [
+    "All frozen file/input hashes match. New source equals baseline with exactly two0.100→0.200 replacements; no other edits. Existing exact-scope opt-in/defaultFalse unchanged.",
+    "Initial future quote is still rejected by unchanged normalizer; only bounded SDK wait/reread eligibility widens. Each reread uses actual new wall clock/current SDK reference; no cached payload, source-time relabel, future admission or max-age relaxation.",
+    "200ms inclusive pending bound;200.001ms retains genuine unavailable/normal wait. Existing per-symbol processing, actual chronology, grant checks, deadline clipping, <=1ms anti-spin floor, due-passed reread before SDK update and stop/duration behavior retained.",
+    "Independent39 mocked tests pass with exact frozen command, including actual-clock boundaries/replacement/multisymbol/early True andFalse/wall backstep/payload error/default/shutdown. No SDK/account connection used."
+  ],
+  "observed_trial": {
+    "scope": "independent receive-only Tq quote source, actual same-ref reread, original validator; no installed ingress replay or execution certificate",
+    "observed_from": "2026-12-07T10:04:11.705360+08:00",
+    "observed_until": "2026-12-07T10:04:56.846716+08:00",
+    "by_instrument": {
+      "DCE.LH2701": {
+        "unique_first_updates": 44,
+        "over_old_bound_under_trial_bound": 43,
+        "same_source_normalized_at_actual_reread": 43,
+        "minimum_lead_ms": 116.148,
+        "maximum_lead_ms": 167.08
+      },
+      "DCE.I2701": {
+        "unique_first_updates": 58,
+        "over_old_bound_under_trial_bound": 58,
+        "same_source_normalized_at_actual_reread": 58,
+        "minimum_lead_ms": 116.14,
+        "maximum_lead_ms": 168.601
+      }
+    }
+  },
+  "trial_interpretation": "101 of102 unique first updates had >100ms and <=200ms leads, and all101 normalized same source at actual same-reference reread; LH43/44 andI58/58. Short45s independent receive-only sample, not installed ingress replay, Q4/account/candidate/order proof or durability guarantee. Larger leads still refused.",
+  "risks": [
+    "Twice the per-wait maximum may delay next SDK update by up to200ms in explicit opt-in mode; other subscribed references are processed before the wait.",
+    "NTP/provider cadence can differ outside observed116–169ms range; actual validation must remain authoritative."
+  ],
+  "no_operations": {
+    "network_calls": 0,
+    "provider_calls": 0,
+    "model_calls": 0,
+    "database_access": 0,
+    "production_writes": 0,
+    "source_or_process_mutations": 0
+  },
+  "test_command": "PYTHONPATH=\"$PWD/.runtime/main-future-lead-20261207/staged/src:$PWD/.runtime/main-capture-cadence-20261202/combined-check/tests/contract\" .venv/bin/python -m pytest -q .runtime/main-future-lead-20261207/staged/tests/test_future_lead_200ms.py -k \"not live_script\" .runtime/main-capture-cadence-20261202/combined-check/tests/contract/test_maint003_ram_stream.py"
+}

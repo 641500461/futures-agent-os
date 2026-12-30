@@ -1,0 +1,500 @@
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent);
+const {page,summary:S,records:R,labels:L,venues:V,days,tickets:T,placement:overlay}=data;
+const A={...S.accounts,...data.diagnostic}, products=['SHFE.cu','CZCE.CF','DCE.pp'], isPool=page==='pool';
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?'—':n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const money=n=>n==null?'—':fmt(n/100), signed=n=>`<span class="${n>0?'up':n<0?'down':''}">${n>0?'+':''}${money(n)}</span>`;
+const pct=(a,d=2)=>a==null?'—':a.toFixed(d)+'%', fraction=(a,b)=>b?pct(a*100/b,1):'—';
+const badge=(t,s='')=>`<span class="chip ${s}">${t}</span>`;
+const labelCode=q=>q?.startsWith("audit-")?"追加 "+q.slice(-1):q;
+const tag=(key)=>labelCode(key)+'　'+A[key].title;
+const block=(title,aside,body,sub='',id='')=>`<section class="block"${id?' id="'+id+'"':''}><div class="h"><h2>${title}</h2>${aside||''}</div>${body}${sub?`<p class="note">${sub}</p>`:''}</section>`;
+const totals=items=>`<div class="totals">${items.map(([label,num])=>`<div><small>${label}</small><b>${num}</b></div>`).join('')}</div>`;
+const more=(title,body,id='',open=false)=>`<details ${id?`id="${id}"`:''} ${open?'open':''}><summary>${title}</summary>${body}</details>`;
+const table=(heads,rows,cls='',active=-1)=>`<div class="table ${cls}"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((v,i)=>`<tr${i===active?' class="chosen"':''}>${v.map(a=>`<td${typeof a==='string'&&a.startsWith('~')?' class="long"':''}>${typeof a==='string'&&a.startsWith('~')?a.slice(1):a}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const base=(k,y='2021',c='stress')=>A[k].baseline[y][c];
+const order=(a,b)=>Number(A[b].screened)-Number(A[a].screened)||base(b).net-base(a).net||a.localeCompare(b);
+const keys=p=>Object.keys(A).filter(k=>A[k].product===p&&A[k].kind==='new').sort(order);
+const link=(p,hash='')=>p==='pool'?(isPool?'compare.html':'../compare.html'):(isPool?'products/':'')+p+'-report.html'+(hash?'#'+hash:'');
+const stamp=t=>new Date(60000*t).toISOString().slice(0,16).replace('T',' ');
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const groups=['new','control','calendar'];
+const codes=Object.keys(R).sort((a,b)=>groups.indexOf(A[a].kind)-groups.indexOf(A[b].kind)||(A[a].kind==='new'?order(a,b):a.localeCompare(b)));
+const def=isPool?'original':data.picks[page];
+let k=def, year='2021', cost='stress', filter='all', showYear='all';
+function initial(){
+  const h=location.hash.slice(1).split('/');
+  k=codes.includes(h[0])?h[0]:def;
+  year=['2021','2023','2025'].includes(h[1])?h[1]:'2021';
+  cost=h[2]==='base'?'base':'stress';
+}
+initial();
+$('nav').innerHTML=['pool',...products].map(v=>`<a href="${link(v)}" class="${v===page?'current':''}" ${v===page?'aria-current="page"':''}>${v==='pool'?'比较总览':V[v].name}</a>`).join('');
+function status(key){
+  const a=A[key];
+  if(a.kind==='calendar')return badge('事后诊断 · 不参与筛选','warn');
+  if(a.kind==='control')return badge(key==='C05'?'上轮研究对照':'原策略对照');
+  if(a.qualified)return badge('通过独立检查','ok');
+  return a.screened?badge('初筛通过 · 复核未过','warn'):badge('未入围');
+}
+function why(key){
+  const a=A[key];
+  if(a.kind!=='new')return '仅作对照';
+  if(!a.screened) return a.early_failures.map(f=>L.early[f]).join('、');
+  if(a.late_failures.length)return a.late_failures.map(f=>L.late[f]).join('、');
+  return a.qualified?'独立检查通过':a.gate.failed.slice(0,3).map(f=>L.failed[f]||f).join('、');
+}
+function bars(annual){
+  const vals=Object.values(annual), width=300, h=64;
+  const den=Math.max(1,...vals.map(Math.abs));
+  return `<div class="spark"><svg role="img" aria-label="分年净收益" viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M0 24H300" stroke="#c8d4d9"/>${Object.entries(annual).map(([y,v],i)=>{
+    const d=width/vals.length, amt=Math.abs(v)*22/den;
+    return `<rect x="${d*(i+.2)}" width="${.60*d}" y="${v>0?24-amt:24}" height="${Math.max(amt,.55)}" fill="${v>=0?'#168579':'#c75e3c'}" rx="2"><title>${y} 年　${money(v)} 元</title></rect><text x="${d*(i+.5)}" y="61" text-anchor="middle">${y.slice(2)}${y==='2026'?'*':''}</text>`}).join('')}</svg></div>`;
+}
+function chart(pair){
+  const map=new Map(pair.net),start=days.findIndex(d=>d.startsWith(year));
+  let total=0,high=0;
+  const v=days.slice(start).map((d,i)=>{total+=map.get(i+start)||0;high=Math.max(high,total);return [total,total-high]});
+  const vals=v.flat(),lo=Math.min(...vals,0),hi=Math.max(...vals,0),w=1120,h=203;
+  const x=i=>90+i*(w-108)/Math.max(v.length-1,1),z=n=>13+(hi-n)*148/Math.max(hi-lo,1);
+  const grid=[...new Set([lo,0,hi])].filter(n=>n===0||Math.abs(z(n)-z(0))>14).map(n=>`<line x1="90" x2="1102" y1="${z(n)}" y2="${z(n)}" stroke="${n===0?'#b0c4cc':'#e7edef'}"/><text x="81" y="${z(n)+4}" text-anchor="end">${money(n)}</text>`).join('');
+  const axis=days.slice(start).map((d,i)=>!i||d.slice(0,4)!==days[start+i-1].slice(0,4)?`<text x="${x(i)}" y="190">${d.slice(0,4)}</text>`:'').join('');
+  const line=i=>v.map((p,j)=>x(j).toFixed(1)+','+z(p[i]).toFixed(2)).join(' ');
+  return `<div class="chart"><svg id="daily-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="累计净盈亏和逐日回撤">${grid}${axis}<polyline points="${line(1)}" fill="none" stroke="#c96845" stroke-width="1.6"/><polyline points="${line(0)}" fill="none" stroke="#0c7a6f" stroke-width="2.2"/></svg><small id="chart-tip">在图中移动鼠标，查看逐日净收益、累计净收益与回撤。</small></div>`;
+}
+function cards(){
+  return `<div class="grid">${products.map(p=>{
+    const key=data.picks[p],a=A[key],s=base(key),late=base(key,'2025');
+    const list=keys(p);
+    return `<article class="block"><div class="h"><h2><a href="${link(p,key)}">${V[p].name}　↗</a></h2>${badge('压测盈利 '+list.filter(n=>base(n).net>0).length+' / '+list.length)}</div>
+    <small>${a.screened?'初筛入围':'事后净额最高'}　·　${tag(key)}</small>
+    <span class="big">${signed(s.net)}</span>
+    <small>全期 ${s.trades} 笔　/　${s.positive_years} 年盈利　/　回撤 ${money(s.dd)} 元</small>
+    ${bars(s.annual)}
+    <div class="h"><small>2025 年重启</small><b>${signed(late.net)}</b></div>
+    <div class="h"><small>全期剔除最大盈利单</small><b>${signed(s.ex1)}</b></div>
+    <hr><div class="h">${status(key)}<a href="${link(p,key)}">查看成交明细 →</a></div></article>`;
+  }).join('')}</div>`;
+}
+
+function screening(p='all'){
+  const list=products.filter(q=>q===p||p==='all').flatMap(keys);
+  const rows=list.map(n=>{
+    const a=A[n],v=base(n),l=base(n,'2025'),lab=tag(n);
+    return [isPool?`<a href="${link(a.product,n)}">${lab}</a>`:`<button class="link" data-choose="${n}">${lab}</button>`,a.style,v.trades,signed(v.net),v.positive_years+'/6',signed(v.ex1),signed(l.annual['2025']),signed(l.annual['2026']),status(n),'~'+why(n)];
+  });
+  return table(['规则','持有方式','笔数','全期净额','盈利年数','去最大盈利单','2025','2026*','结论','主要原因'],rows,'',list.indexOf(k));
+}
+function decisionNotes(){
+  return `<p class="note">表内为压力成本。年度 2025 和 2026 来自 2025 年独立重启的同一账户。点击规则名查看交易。入围仅依据 2021 至 2024 年的结果，未入围规则的后两年只作事后描述。</p>`;
+}
+function focus(){
+  if(!S.selected.length)return '';
+  return S.selected.map(n=>{
+    const a=A[n],p=overlay.details[n]['2021'].stress,d=p.delta;
+    return block('初筛入围　·　'+tag(n),status(n),totals([['单独做',signed(base(n).net)],['与原策略错开',signed(p.shadow.net)],['组合内新单',signed(p.direct.net)],['原单变化',signed(p.rescheduled)],['组合净增量',signed(d.delta)],['生猪保留',p.hog.same+' / '+p.hog.before]])+
+     `<p class="note">${p.hog.identical?'生猪逐笔结果相同。':'模拟加入后改变了生猪交易，按约定否决。'}${why(n)}。<a href="${link(a.product,n)}">查看交易冲突与复核 →</a></p>`,
+    '均为全期压力成本。组合净增量等于组合内新增交易净额加上原交易变化。所有加入测试都在独立副本中完成。');
+  }).join('');
+}
+
+
+
+function insight(){
+ const c=base('C05'),r=base('CU3'),w=base('CU6'),d=base('PP4'),f=data.costs.CF2.discount.full.stress;
+ const points=[
+   ['SHFE.cu','CU3','沪铜 · CU3 对比 C05',`CU3 的回撤少 ${money(c.dd-r.dd)} 元，同时少赚 ${money(c.net-r.net)} 元。全期净额最高的 CU6 在 2024 和 2025 年分别亏 ${money(-w.annual['2024'])}、${money(-w.annual['2025'])} 元。`],
+   ['CZCE.CF','CF2','棉花 · CF2 能否补充 FL',`八条日内补充都没挤掉 FL 原成交，但加压后无一增加净收益。平今免收时，CF2 独立净额 ${signed(f.net)} 元，去掉最大盈利单后 ${signed(f.ex1)} 元。`],
+   ['DCE.pp','PP4','聚丙烯 · PP4 能否补充 AV',`多头 PP4 在 2022–2025 年连续亏损。去掉 2026 年后净额 ${signed(d.net-d.annual['2026'])} 元。与 AV 共仓后回撤从 ${money(base('AV').dd)} 元升至 ${money(data.comparison.PP4['2021'].stress.after.dd)} 元。`]
+ ];
+ return `<section class="decisions" aria-label="本轮结论">${points.map(([p,q,title,line])=>`<article><h3><a href="${link(p,q)}">${title} ↗</a></h3><p>${line}</p></article>`).join('')}</section>`;
+}
+
+function cotton(){
+ if(page!=='CZCE.CF')return '';
+ const key={'2021':'full','2023':'recent','2025':'late'}[year],u=data.costs[k],a=u.ordinary[key][cost],b=u.discount[key][cost];
+ const baseline=data.costs.FL.discount[key][cost],dual=u.combined?.[key]?.[cost];
+ const rows=[['平今按平昨收取',a],['平今免收',b]].map(([q,r])=>[q,r.trades,r.today,money(r.fee),money(r.slip),signed(r.net),signed(r.ex1),signed(r.extra_tick)]);
+ return block('棉花平今费对结果的影响',badge('独立重算 · 当前期间与成本'),
+  table(['账户口径','成交','平今笔数','手续费','滑点','净收益','去最大盈利','再多一跳 / 边'],rows)+
+  (dual?`<p class="note">平今免收时，FL 单独运行 ${signed(baseline.net)} 元，与 ${k} 共仓后为 ${signed(dual.net)} 元，净增量 ${signed(dual.net-baseline.net)} 元。</p>`:''),
+  '主结果保留历史撮合的保守约定，平今按平昨费率收取。另按配置中平今 0 元重算，风险预留、信号、滑点及隔夜平仓费率不变。','cotton');
+}
+
+function calendar(){
+ if(!data.closures)return '';
+ const which=isPool?'2021':year,c=isPool?'stress':cost;
+ const view=data.closures[which][c],q=view.C05,s=q.sessions;
+ const names={exchange:'前收 → 新交易日首个开盘',morning:'夜盘结束 → 当日日盘',recess:'上午休息及午间',long:'其中休市超过 24 小时'};
+ const periods=Object.entries(names).map(([n,label])=>{
+  const v=s[n];return [label,v.n,v.positive,signed(v.net),signed(v.favorable),signed(v.unfavorable),signed(v.lowest),v.stop];
+ });
+ const titles={C05:'C05 原路径',H:'非周末休市前',F:'每周五',B:'二者任一'};
+ const go=(code,title)=>{
+   const target=code==='C05'?'C05':'audit-'+code;
+   return isPool?`<a href="${link('SHFE.cu',target)}">${title} ↗</a>`:`<button data-choose="${target}" class="link">${title} ↗</button>`;
+ };
+ const tests=Object.entries(titles).map(([key,title])=>{
+   const m=view[key];
+   return [go(key,title),m.trades,m.calendar,signed(m.net),signed(m.net-q.net),money(m.dd),signed(m.ex3),signed(m.ex2024-q.ex2024),m.breach];
+ });
+ const audit=['F','H','B'].map(x=>{
+    const m=data.calendar_summary[x].starts[which][c];
+    return [titles[x],m.positive+' / '+m.n,m.both,signed(m.median),signed(m.missed),signed(m.three),...m.stress_delay.map(signed)];
+ });
+ const f=data.calendar_summary.F.starts[which][c];
+ const ref=data.closures['2024'][c].C05;
+ const head=`<p class="note">周五退出的 ${f.positive} 个窗口盈利，${f.both} 个比 C05 增收且没有扩大回撤。周五和节前同时退出在全期压力账本中与只做周五退出结果相同。点击平仓条件查看单独曲线、分年成交和单笔明细。</p>`;
+ return block('沪铜休市风险与提前离场',badge('C05 · 事后诊断 · '+which+' 年起 · '+L.scenarios[c]),
+   table(['持仓中断','次数','有利次数','净变动','有利变动','不利变动','最差一次','开盘跳空止损'],periods)+
+   `<p class="note">最后一行是前三行的子集。以相邻可交易 5 分钟 K 线的收盘与开盘计算，同一开盘不重复记账。2024 年单独重启时，C05 交易 ${ref.trades} 笔，净额 ${signed(ref.net)} 元，跨交易日开盘变动合计 ${signed(ref.sessions.exchange.net)} 元。</p>`+
+   table(['14:45 平仓条件','成交','按日历退出','净收益','较 C05','回撤','去前三笔盈利','剔除 2024 后增量','实亏超预算'],tests)+head+
+   more('滚动一年、漏单和延迟入场的对照',table(['退出条件','盈利窗口','增收且回撤未扩大','中位净额','漏一笔最差','漏前三笔重跑','加压延后 5 分','加压延后 10 分','加压延后 15 分'],audit),'calendar-stress'),
+   '“非周末休市前”指下一个交易日之前会跨过至少一个休市的周一至周五。仅使用历史交易日历作代理，遇到过损失后才追加，未用于原筛选。原年末规则和止损继续生效。','calendar');
+}
+
+function baselineCards(){
+ const list=['C05','FL','AV'];
+ return block('原策略和上轮候选',badge('每次一手 · 全期压力成本'),
+ table(['参考','单独交易','笔数','净收益','最大回撤','2025 年重启','去前三笔盈利','全期胜率','成交成本'],list.map(q=>{
+    const a=A[q],v=base(q);
+    return [`<a href="${link(a.product,q)}">${V[a.product].name} · ${q} ↗</a>`,a.title,v.trades,signed(v.net),money(v.dd),signed(base(q,'2025').net),signed(v.ex3),pct(v.winrate,1),money(v.fee+v.slip)];
+ })),'沪铜以 C05 作为改善目标。五品种原组合仍用 CA，棉花保留 FL，聚丙烯保留 AV。各个独立账户从 100 万元起步，收益和笔数不可相加。');
+}
+
+function copperInfo(){
+ if(!data.copper)return '';
+ const c=isPool?'stress':cost;
+ const {buckets:v,fixed:f}=data.copper[c],all=v.all;
+ const terms={all:'C05 合计',directional:'方向效率 ≥ 25%',range:'方向效率 < 25%',range_break:'　低效率且突破夜盘',range_inside:'　低效率且未突破',long:'多头',short:'空头'};
+ const compare=Object.keys(terms).map(key=>{
+    const z=v[key];
+    return [terms[key],z.signals,z.trades,signed(z.net),money(z.dd),z.night_count,signed(z.gap_net),signed(z.ex1),signed(z.double_adverse)];
+ });
+ const details=Object.keys(f).sort().map(q=>{
+   const u=f[q],name=isPool?`<a href="${link('SHFE.cu',q)}">${tag(q)} ↗</a>`:`<button data-choose="${q}" class="link">${tag(q)}</button>`;
+   return [name,u.trades,u.nights,signed(u.fixed),signed(u.delta),signed(u.reentry),signed(u.booked),signed(u.booked-u.before),u.better+' / '+u.worse];
+ });
+ return block('沪铜 C05 的震荡与隔夜表现',badge('固定全期 · '+L.scenarios[c]),
+  table(['入场条件','信号','成交','净收益','回撤','跨日次数','跳空净变动','去最大盈利','不利跳空翻倍'],compare)+
+  `<p class="note">按开仓前 20 个交易日的净位移占每日绝对变动之和划分。方向效率、夜盘突破和多空分组有重叠。分组只拆分原账本，不重排成交。共 ${all.gap_losses} 次不利开盘，合计 ${signed(all.unfavorable)} 元，最大一次 ${signed(all.worst_gap)} 元。剔除所有有利跳空后，净额为 ${signed(all.remove_favorable)} 元。</p>`+
+  more('锁定 C05 的 '+all.trades+' 笔入场，分离规则变化和后续占仓影响',
+   table(['变体','保留入场','跨日次数','固定入场净额','规则影响','重排影响','独立重跑净额','相对 C05','改善 / 变差'],details,'',Object.keys(f).sort().indexOf(k))+
+   '<p class="note">固定入场逐笔计算，过滤掉的交易记为零，持仓可能重叠，仅作归因。重排影响是独立单仓重跑与固定入场净额的差，含重新获得或错过的机会。改善和变差只比较固定入场的盈亏。</p>','exits',!isPool),'','copper');
+}
+
+function combinedWindows(){
+ const z=R[k].paired?.[year]?.[cost];
+ if(!z)return '';
+ const w=z.windows,m=z.months,ref=data.anchors[page];
+ const rows=z.monthly.filter(a=>a[1]<0).map(([d,x,v])=>[d,signed(x),signed(v),signed(x+v)]);
+ return block('不同起点能否改善 '+ref+' 的结果',badge('同日起跑 · 252 个交易日'),totals([
+   ['比较窗口',fmt(w.count)],['增收',w.better],['持平',w.tied],['减收',w.worse],['增收且回撤未扩大',w.both],['增量中位数',signed(w.median)]
+ ])+`<p class="note">窗口增量区间为 ${signed(w.minimum)} 至 ${signed(w.maximum)} 元。${ref} 亏损的 ${w.original_negative} 个窗口中，${w.when_negative} 个改善、${w.hurt_negative} 个恶化。相邻窗口重叠 251 天，不能当成独立样本。自所选起点每隔 252 日取一次的增量为 ${w.disjoint.map(signed).join('、')} 元。</p>`+
+  more(ref+' 亏损月份的逐月变化　'+m.losing_months+' 个月',table(['月份',ref+' 单独','净变化','变化后净收益'],rows)+
+   `<p class="note">原策略在 ${m.months} 个月中有 ${m.losing_months} 个月亏损，当中 ${m.helped} 个月改善、${m.hurt} 个月恶化，累计变化 ${signed(m.on_losses)} 元。去掉对增量贡献最大的月份后，剩余变化 ${signed(m.except_best)} 元。</p>`,'months'),
+   '各窗口起始均空仓，期末用当时盯市并预留离场费用。月份按连续账户当月盈亏分组，只做事后归因。','increment');
+}
+
+function pairReview(){
+ const z=data.comparison[k]?.[year]?.[cost];
+ if(!z)return '';
+ const e=z.effect,d=e.amounts,n=e.counts,s=z.shadow,h=z.available,cu=!s;
+ const choose=`<button class="link" data-choose="${z.ref}">查看 ${z.ref} 的交易 ↗</button>`;
+ const intro=cu?
+  totals([['C05 净收益',signed(z.before.net)],['变体净收益',signed(z.after.net)],['同入场退出差',signed(d.exit||0)],['未再成交的影响',signed(d.lost||0)],['新获机会',signed(d.released||0)],['实际增量',signed(z.delta)]]) :
+  totals([['原策略净收益',signed(z.before.net)],['空仓时补充',signed(s.net)],['合用时新增交易',signed(d.direct||0)],['原交易变化',signed(e.indirect)],['合用后账户',signed(z.after.net)],['实际增量',signed(z.delta)]]);
+ const note=cu?`重跑后，${e.same} 笔结果相同，${n.exit||0} 笔同次入场的退出结果改变，少了 ${n.lost||0} 笔，另有 ${n.released||0} 笔新成交。`:
+ `原策略持仓挡住 ${h.held||0} 个信号，先到或同时预留挡住 ${h.earlier_or_equal||0} 个。剩余 ${h.free||0} 个信号单独模拟成交 ${s.trades} 笔，剔除最大盈利单后 ${signed(s.ex1)} 元。真实时间顺序下共仓新增 ${n.direct||0} 笔，原策略少 ${n.lost||0} 笔、多 ${n.released||0} 笔。空仓筛选单独计算，不能再加进账户。`;
+ const types={direct:'新增交易',exit:'同入场改变退出',lost:'原交易未成交',released:'腾出仓位后成交'};
+ const changes=e.changes.map(u=>[u.date,u.contract,u.side===1?'多':'空',types[u.change],signed(u.before),signed(u.after),signed(u.delta)]);
+ const bounds=z.interval.length?`增量按 10、20、40 日区块重采样，4,000 项校正下界分别为 ${z.interval.map(u=>money(u.corrected)).join('、')} 元。`:year==='2025'?'2025 年重启只做后段复核。':'增量未为正，未计算重采样下界。';
+ const annual=Object.keys(z.increment).map(y=>[y,signed(z.before.annual[y]),signed(base(k,year,cost).annual[y]),...(s?[signed(s.annual[y])]:[]),signed(z.after.annual[y]),signed(z.increment[y])]);
+ return block(cu?'相对 C05 的单仓变化':'与 '+z.ref+' 共用一个仓位',choose,
+  intro+`<p class="note">${note}账户最大回撤从 ${money(z.before.dd)} 元变为 ${money(z.after.dd)} 元。${bounds}</p>`+
+  more('逐年增量与成交变化　'+changes.length+' 项',
+    table(['年份',z.ref+' 单独',k+' 单独',...(s?['空仓时补充']:[]),cu?'变体重跑':'合用后','相对增量'],annual)+
+    (changes.length?table(['交易日','合约','方向','变化','原净额','新净额','增量'],changes,'small'):'<p>无变化</p>'),'changes'),
+  cu?'同一品种单独运行 C05 和变体。变体不会加到 C05 的持仓上。':'按信号实际出现时间竞争一手仓位，同一时刻原策略先判断，离场当天不复用仓位。','pair');
+}
+
+// Calendar-year replays are retrospective. They never change the screened accounts.
+let yearChoice='audit-F', yearCost='stress', yearMode='only';
+const auditTitles={'audit-F':'每周五退出','audit-H':'休市跨工作日前退出','audit-B':'周五或休市前退出'};
+function yearBar(x, m){
+ const width=Math.abs(x)*50/m;
+ return `<div class="change-bar" aria-hidden="true"><i class="${x<0?'worse':'better'}" style="width:${width}%"></i></div>`;
+}
+function yearGrid(){
+ const checks=data.year_checks, pick=checks[yearChoice], anchor=pick.anchor;
+ const before=checks[anchor][yearCost], after=pick[yearCost], current=after[yearMode];
+ const a=before.all.full, b=after.all.full, skip=yearMode==='skip';
+ const parts=Object.keys(current).sort().map(y=>{
+    const u=before[yearMode][y], v=current[y];
+    return {y,u,v,net:v.net-u.net,risk:u.dd-v.dd};
+ });
+ const maxNet=Math.max(1,...parts.map(r=>Math.abs(r.net))), maxDD=Math.max(1,...parts.map(r=>Math.abs(r.risk)));
+ const rows=parts.map(({y,u,v,net,risk})=>[
+   (skip?'跳过 ':'')+y+(y==='2026'?' *':''),
+   u.trades+' / '+v.trades, u.nights+' / '+v.nights,
+   signed(v.net), signed(net)+yearBar(net,maxNet), money(v.dd), signed(risk)+yearBar(risk,maxDD), signed(v.ex3)
+ ]);
+ const code=yearChoice.split('+').at(-1), extra=yearChoice.includes('+');
+ const title=skip?'逐一跳过某一年后':'逐年空仓重启时';
+ const target=link(A[anchor].product,code+'/2021/'+yearCost);
+ const description=skip?'跳过指定年份的全部信号，保留历史指标并按原风险预算重新排仓。剩余五个年份按时间顺序连续记账。':'每年以 100 万元空仓起跑，沿用当时已知的指标和原来的费用、滑点。';
+ return `<p class="note">${V[A[anchor].product].name}${title}，6 组中有 <b>${parts.filter(p=>p.net>0).length}</b> 组比 ${anchor} 多赚，<b>${parts.filter(p=>p.risk>0).length}</b> 组回撤更小，<b>${parts.filter(p=>p.risk===0).length}</b> 组回撤持平。　<a href="${target}">查看 ${labelCode(code)} 单独账户 ↗</a></p>`+
+ table(['年份','笔数 · 原 / 新','跨日次数 · 原 / 新',extra?'共仓净额':'净收益','净额增加','最大回撤','回撤减少','扣除三笔最大盈利后'],rows,'flat')+
+ `<p class="note">${description} * 2026 年截至 12 月 21 日。条形向右为改善，各列独立缩放，金额单位为元。回撤按交易日日末权益计算。</p>
+ <p class="note">全期连续账户从 ${anchor} 到 ${labelCode(yearChoice)}，持仓涉及 ${a.exposed_sessions} → ${b.exposed_sessions} 个交易日，跨交易日 ${a.nights} → ${b.nights} 次，净额 ${money(a.net)} → ${money(b.net)} 元，最大回撤 ${money(a.dd)} → ${money(b.dd)} 元。</p>`;
+}
+function perYear(){
+ const list=products.map(p=>{
+    const anchor=data.anchors[p], codes=keys(p), entries=[];
+    const add=(q,label)=>entries.push(`<option value="${q}" ${q===yearChoice?'selected':''}>${label}</option>`);
+    if(p==='SHFE.cu')Object.keys(auditTitles).forEach(q=>add(q,'沪铜 '+labelCode(q)+' · '+auditTitles[q]));
+    if(p!=='SHFE.cu')codes.forEach(q=>add(anchor+'+'+q,anchor+' + '+q+' · '+A[q].title));
+    codes.forEach(q=>add(q,q+' 单独 · '+A[q].title));
+    return `<optgroup label="${V[p].name}　对照 ${anchor}">${entries.join('')}</optgroup>`;
+ }).join('');
+ return block('逐年看收益和回撤',badge('历史归因 · 不参与筛选'),
+   `<div class="toolbar"><label>研究账户<select id="year-account">${list}</select></label>
+   ${toggles('period',[['only','逐年重启'],['skip','跳过一年']],yearMode)}
+   ${toggles('tariff',[['base','常规成本'],['stress','压力成本']],yearCost)}</div>
+   <div id="year-result">${yearGrid()}</div>`,'','annual-review');
+}
+function showYearGrid(){
+ $('year-result').innerHTML=yearGrid();
+ for(const [field,value] of [['period',yearMode],['tariff',yearCost]]){
+  document.querySelectorAll('[data-'+field+']').forEach(b=>b.setAttribute('aria-pressed',String(value===b.dataset[field])));
+ }
+}
+
+function home(){
+  const n=S.qualified.length, list=products.flatMap(keys),h=base('original').hs;
+  $('top').innerHTML=`<div class="kicker">2021 — 2026　 /　沪铜 · 棉花 · 聚丙烯</div><div class="h"><h1>${list.length} 条新规则，${n} 条通过完整独立检验</h1>${badge("仅研究　·　原组合保持不变")}</div>
+    <p class="muted">${list.filter(n=>base(n).net>0).length} 条全期加压后盈利，${S.selected.length} 条通过前四年初筛。原组合生猪 ${h.count} 笔逐笔一致。下方三张卡片各取一条全期净额最高的规则，展示一手扣费及滑点后的结果。</p>
+    ${insight()}
+    <p class="note"><a href="${link('SHFE.cu','audit-F')}">沪铜追加对照 · 周五 14:45 平仓 ↗</a>　${signed(data.closures['2021'].stress.F.net)} 元，最大回撤 ${money(data.closures['2021'].stress.F.dd)} 元。2024 年仍亏损，未进入原筛选。</p>
+    ${cards()}<p class="note">卡片为事后排序。柱形图展示分年净收益，各品种纵轴独立。* 2026 年截至 12 月 21 日。</p>
+    ${perYear()}
+    ${baselineCards()}
+    ${focus()}
+    ${copperInfo()}
+    ${calendar()}
+    <section class="block"><div class="h"><h2>全部新规则</h2><div class="toggle" role="group" aria-label="按品种筛选">${['all',...products].map(v=>`<button data-market="${v}" aria-pressed="${filter===v}">${v==='all'?'全部':V[v].name}</button>`).join('')}</div></div>
+    <div id="screen">${screening(filter)}</div>${decisionNotes()}</section>
+    <h2 style="margin-top:23px">原组合对照</h2><p class="note">以下展示原有五品种组合账本，未加入任何本轮新规则。仅聚丙烯按风险预算最多配置五手。生猪的交易、手数和盈亏均与上轮一致。</p>`;
+}
+function toggles(field,values,active){
+ return `<div class="toggle">${values.map(([v,t])=>`<button data-${field}="${v}" aria-pressed="${active===v}">${t}</button>`).join('')}</div>`;
+}
+function changeBar(){
+  $('controls').innerHTML=`<div class="toolbar">${isPool?'':`<label>账户 <select id="account">${codes.map(q=>`<option value="${q}" ${k===q?'selected':''}>${tag(q)}</option>`).join('')}</select></label>`}
+    ${toggles('start',[['2021','2021 起'],['2023','2023 重启'],['2025','2025 重启']],year)}
+    ${toggles('cost',[['base','常规成本'],['stress','压力成本']],cost)}
+    <span class="end">${status(k)}</span></div>`;
+}
+function ruleIntro(){
+ const v=V[page],u=A[k],m=R[k],newEntry=u.kind==='new';
+ const slot={A:'10:00 判断，10:30 尝试成交',B:'10:45 判断，11:00 尝试成交',D:'11:30 判断，13:45 尝试成交'}[u.timing];
+ const timing=u.exit==='overnight'?'次日 10:00 计划平仓':u.exit==='day'?'14:45 计划平仓':`最长 ${u.age} 个交易日后退出`;
+ const flags=newEntry?`<div class="lead"><b>${u.screened?'前四年入围':'前四年未入围'}　·　${why(k)}</b><p>${m.desc}${slot}。止损为 14 日平均真实波幅的 ${u.distance}%，${timing}。</p></div>`:`<p class="muted">${m.desc}</p>`;
+ $('top').innerHTML=`<div class="kicker">${v.name}　 /　${page}　 /　独立账户</div><div class="h"><h1>${tag(k)}</h1>
+ <a href="${link('pool')}">← 返回比较总览</a></div>${flags}
+ <p class="note">一手 · 风险上限 ${fmt(v.budget/10000)}% · 单品种不叠仓。${!S.selected.some(q=>A[q].product===page)?'本品种没有入围规则，默认展示事后全期压力净额最高者。':''}切换起点时按 100 万元重新计算仓位和资金。</p>`;
+}
+function splitReview(m){
+ const n=m.nomination;
+ if(!n)return '';
+ const a=base(k,'2025');
+ return block('按时间分段复核',badge('固定压力成本'),
+ table(['区间','交易笔数','盈利年数','净额','去掉最大盈利','最大回撤','结果'],[[n.discovery,'2021–2023','规则初筛'],[n.check,'2024','单年复核'],[a,'2025–2026*',m.screened?'入围后复核':'仅事后描述']].map(([s,t,l])=>[t,s.trades,s.positive_years,signed(s.net),signed(s.ex1),money(s.dd),l])),
+ '这三段分别从空仓和 100 万元开始。历史行情在此前的研究中已使用，本轮按时间锁定了名单。后两年的新策略结果与未来实际新增行情属于不同的证据。');
+}
+function supplement(){
+ const z=overlay.details[k]?.[year]?.[cost];
+ if(!z)return '';
+ const d=z.delta,v=z.shadow;
+ return block('加入五品种原组合的模拟结果',z.hog.identical?badge('生猪逐笔相同','ok'):badge('改变生猪交易 · 否决','warn'),
+ totals([['原品种空仓时',signed(v.net)],['错开后笔数',v.trades],['组合内新单笔数',z.direct.trades],['新单净额',signed(z.direct.net)],['原单变化',signed(z.rescheduled)],['组合净增量',signed(d.delta)]]),
+ '错开交易会跳过该品种原策略已有仓位或已预留时段的信号。组合测试则保留全部原信号，同一时刻原信号优先。两项测试分别运行，不能相加。');
+}
+
+function conflicts(){
+ const a=data.displacement[k]?.[year]?.[cost];
+ if(!a)return '';
+ const names={missed:'未成交',released:'新增成交',resized:'手数变化'};
+ const rows=a.changes.map(v=>[v.day,v.rule,names[v.change],v.seat||'—',v.seat_exit?.replace('T',' ')||'—',signed(v.original),signed(v.current),signed(v.delta)]);
+ return more('原策略成交变化　'+rows.length+' 笔',
+  table(['交易日','原规则','变化','占仓规则','占仓规则离场时刻','原净额','加入后净额','差额'],rows)+
+  `<p class="note">同一日期平仓后不重复使用仓位。未成交行标出加入后的占仓规则，新增成交行标出原组合当时的占仓规则。最大负差额为 ${signed(a.largest_loss)} 元，仅去掉这笔差额，组合总增量仍为 ${signed(a.without_largest)} 元。这是固定账本拆分，没有调整交易条件。</p>`,'conflicts',true);
+}
+function attribution(m){
+ const d=m.attribution?.[year]?.[cost];
+ if(!d)return '';
+ const s=d.sensitivity,l=d.missed;
+ const best=s.two_years.length?'去掉 '+s.two_years.join('、'):'去掉最佳两年';
+ const scenario=`<div class="cols"><div><h3>收益从哪里来</h3>${table(['分解','净额或变动'],[
+ ['持有原合约时的跨日开盘变动',signed(d.gap_net)],['扣除跨日开盘变动后的净额',signed(d.remove_all_gaps)],
+ ['主力切换当天离场的 '+d.switch_trades+' 笔',signed(d.switch_net)],['其中最后一次开盘变动',signed(d.switch_open)],
+ ['不利跳空额外重复一次',signed(d.double_adverse)],['剔除有利跳空',signed(d.remove_favorable)],['多单净额',signed(d.long_net)],['空单净额',signed(d.short_net)]
+ ])}</div><div><h3>少掉关键盈利后</h3>${table(['固定交易或重跑','结果'],[
+ ['盈利的半年数',s.positive_halves+' / '+({'2021':12,'2023':8,'2025':4})[year]],
+ [best,signed(s.after_two_years)],['去掉最赚钱月份的盯市收益',signed(s.after_month)],
+ ['逐一漏掉一笔后仍盈利',l.positive+' / '+l.attempts],['逐一漏掉一笔后最差净额',signed(l.worst)],
+ ['撤掉盈利前三笔并重跑',signed(l.without_three)]
+ ])}</div></div>`;
+ return block('跨日持仓与漏单检验',badge('事后分析'),scenario,'跨日开盘变动指同一合约从上一交易日收盘到下一交易日首次成交开盘的变动，包含夜盘。切换主力时按旧合约平仓，未赚取新旧合约的价差。跳空情形固定交易估算，各项不能相加。漏单重跑会保留当日预留，从次日重新竞争仓位。');
+}
+
+function rolling(m){
+ const w=m.rolling[year];
+ const tags={base:'常规成本',stress:'压力成本',extra_tick_fixed:'加压后每边再多一跳',omit_best:'错过最大单后重跑',plus5_stress:'延后 5 分钟并加压',plus10_stress:'延后 10 分钟并加压',combined:'延后 15 分钟并加压'};
+ return block('任意交易日从空仓重启',badge('每次 252 个交易日'),table(['情形','盈利窗口','盈利占比','零收益','中位净额','最差净额','最差窗口起止'],Object.entries(tags).map(([c,lab])=>{
+  const v=w[c];return [lab, v.positive+' / '+v.n,fraction(v.positive,v.n),v.zero,signed(v.median),signed(v.minimum),v.worst_start+' 至 '+v.worst_end]
+ })),'窗口按一个交易日移动，彼此重叠，比例不代表未来胜率。窗口结束时仍持仓的按当日收盘估值并预留平仓成本。错过最大单只从该窗口已平仓的盈利交易中选择。');
+}
+function checkTable(m){
+ const rows=m.scenarios[year];
+ return more('查看 20 种成本与成交情形',table(['情形','笔数','毛收益','手续费','滑点','薄量扣减','净额','最大回撤','超预算亏损次数'],Object.entries(L.scenarios).map(([c,l])=>{
+ const r=rows[c];return [l,r.trades,signed(r.gross),money(r.fee),money(r.slip),money(r.penalty),signed(r.net),money(r.dd),r.breach]
+ }), 'flat', Object.keys(L.scenarios).indexOf(cost))+
+ '<p class="note">各情形重跑账户。单手策略与单腿策略在部分对照中结果相同，不能当作多次独立验证。延后成交仍按首次判断时的价格范围检查。</p>','cases');
+}
+function gate(m){
+ const fail=m.gate.failed;
+ const rows=[];
+ for(const [name,z] of [['2021 年起',m.bounds],['2023 年起',m.recent_bounds]])for(const [c,arr] of Object.entries(z)) {
+  if(arr.length)for(const b of arr)rows.push([name,L.scenarios[c],b.width,signed(b.low),signed(b.corrected),signed(b.joint),fraction(b.below,b.draws)]);
+  else rows.push([name,L.scenarios[c],'—','净额非正','跳过','跳过','—']);
+ }
+ return more('完整筛选与统计下界',`<p>${fail.length?'历史检验未通过的项目包括 '+fail.map(q=>L.failed[q]||q).join('、')+'。':'原有历史检验全部通过。独立策略还需通过前四年初筛及后两年复核。'}</p>`+
+ table(['重启时间','情形','区块天数','单项下界','3,000 项校正','5,000 项校正','重采样非正比例'],rows)+
+ '<p class="note">历史交易日按 10、20、40 天区块循环重采样各 20 万次。展示日盈亏合计的单侧下界及多重比较校正，金额单位元。重采样保留部分时间相关性，不能替代新增行情。</p>','gates');
+}
+function overview(m,z,b){
+ const pf=b.factor==null?'—':fmt(b.factor);
+ return block('账户表现',`<small>${year} 年起　 ·　 ${L.scenarios[cost]}　 ·　 人民币元</small>`,
+  totals([['净收益',signed(b.net)],['累计收益率',pct(b.pct,3)],['最大回撤',money(b.dd)],['成交笔数',b.trades],['胜率',pct(b.winrate,1)],['盈利因子 PF',pf]])+
+  chart(z)+`<div class="h"><small><span class="up">━ 累计净收益</span>　<span class="down">━ 回撤</span>　逐日收盘计价</small><small>毛收益 ${signed(b.gross)}　手续费 ${money(b.fee)}　滑点 ${money(b.slip)}　回撤比例 ${pct(b.dd_pct,3)}</small></div>`)+
+ block('分年成交与收益',badge('2026 年截至 12 月 21 日'),table(['年度','成交笔数','手数','盈利笔数','胜率','毛收益','手续费','滑点','净收益'],z.annual.map(a=>[a.year,a.count,a.lots,a.wins,fraction(a.wins,a.count),signed(a.gross),money(a.fee),money(a.slip),signed(a.net)])))+
+ block('收益对少数交易和成本的敏感度',badge('当前起点与成本'),totals([['去最大盈利单',signed(b.ex1)],['去前三盈利单',signed(b.ex3)],['去最佳年份',signed(b.after_year)],['跳过最佳单重跑',signed(b.omit_best)],['每边再多一跳',signed(b.extra_tick_fixed)]]),
+ '去掉盈利单仅从结果中扣除这些交易。跳过最佳单重跑会重新计算后续交易和资金。额外滑点按原成交及手数扣减。');
+}
+
+function fillRows(z){
+ const rows=[];
+ z.orders.forEach(([id,_,cap],i)=>{
+   const t=T[id];
+   if(showYear!=='all'&&!t.date.startsWith(showYear))return;
+   rows.push([`<button class="link" data-fill="${i}">${stamp(t.start)} ↗</button>`,t.contract,t.k,t.side>0?'多':'空',t.n,stamp(t.end),L.reasons[t.why]||t.why,money(t.used),money(t.margin),money(t.gross),money(t.gross-t.net),signed(t.net)]);
+ });
+ return rows.length?table(['入场时间 · 展开','合约','规则','方向','手数','离场时间','离场','计划风险','保证金峰值','毛收益','总成本','净额'],rows,'small'):'<p class="note">这一段没有交易。</p>';
+}
+function executions(m,z,b){
+ const all=z.annual.map(a=>a.year);
+ const options=['all',...all].map(v=>`<option value="${v}" ${showYear===v?'selected':''}>${v==='all'?'所有年份':v+' 年'}</option>`).join('');
+ const rejected=z.rejected.map(([i,key,t,r,h,cap,why])=>[days[i],key,clock(t),money(r),money(cap),money(h),L.why[why]||why]);
+ const funding=[[20,b.net,b.peak_margin,b.margin_days],...[30,40].map(n=>{const a=z.checks[n];return[n,a.net,a.peak_margin_bound,a.margin_days]})];
+ return block('成交明细',`<label>按交易年筛选　<select id="byyear">${options}</select></label>`,`<div id="fills">${fillRows(z)}</div>`,
+  '点击入场时间可查看逐日盯市、盘中浮盈亏和延后成交。夜盘以实际北京时间标注，归属交易日按交易所日历统计。','trades')+
+ block('信号与资金占用',badge('只计已完成的历史交易'),totals([['信号数',b.flow.signals||0],['已成交',b.trades],['持仓或同日占用',(b.flow.held||0)+(b.flow.competing||0)],['一手超预算',b.flow.budget||0],['价格超范围',b.flow.band||0],['亏损超预算',b.breach]])+
+ table(['模拟保证金率','净收益','保证金峰值','保证金不足天数'],funding.map(([n,v,h,d])=>[n+'%',signed(v),money(h),d])),
+ '按入场价格范围预留资金。盘中价格变化会改变保证金，跳空止损可能超过开仓时的风险预算。保证金率是模拟假设。')+
+ more('未成交信号　'+rejected.length+' 次',rejected.length?table(['交易日','规则','判断时刻','一手计划风险','品种上限','一手预留','原因'],rejected):'<p>没有未成交的信号。</p>','rejected');
+}
+function trade(index){
+ const [id,before,cap]=R[k].periods[year][cost].orders[index];
+ const t=T[id];let cash=0;
+ const diary=t.trace.map(([lo,low,hi,high,last],i)=>{
+   cash+=t.marks[i];return [days[t.i+i],stamp(lo),signed(low),stamp(hi),signed(high),stamp(last),signed(t.marks[i]),signed(cash)];
+ });
+ const lag=t.delays.map((a,i)=>typeof a==='string'?[(i+1)*5+' 分钟',L.why[a]||a,'—','—','—']:[(i+1)*5+' 分钟',stamp(a[0]),stamp(a[1]),L.reasons[a[2]]||a[2],signed(a[3])]);
+ const box=$('trade');
+ box.innerHTML=`<div class="h"><h2 id="trade-title">${t.contract}　${t.side>0?'多':'空'} ${t.n} 手　·　${labelCode(t.k)}</h2><button data-close>关闭　×</button></div>
+ <p>${t.date}　${clock(t.cut)} 判断　 /　${stamp(t.start)} 成交　 →　${stamp(t.end)} 离场　 ·　${L.reasons[t.why]||t.why}　${t.gap?badge('跳空止损','warn'):''}${t.tie?badge('同柱止损优先','warn'):''}${t.thin?badge('薄量或平价'):''}</p>
+ ${totals([['毛收益',signed(t.gross)],['开平手续费',money(t.cost[0]+t.cost[1])],['双边滑点',money(t.cost[2]+t.cost[3])],['净收益',signed(t.net)],['计划风险',money(t.used)],['风险上限',money(cap)]])}
+ <small>开仓前权益 ${money(before)}　资金预留 ${money(t.funded)}　保证金峰值 ${money(t.margin)}　每手止损距离折算 ${money(t.facts[0])} 元。</small>
+ <h3>盘中记录与逐日盯市</h3>${table(['交易日','低点时间','最低浮盈亏','高点时间','最高浮盈亏','最后记录','当日净额','累计净额'],diary,'small')}
+ <p class="note">盘中高低点是相对入场价的 5 分钟收盘浮盈亏及最终退出记录，按全部手数、未扣成本计算。它们不代表逐笔行情的真实极值。当日和累计净额已扣对应成本。</p>
+ ${t.review.length&&t.k==='CA'?'<h3>14:30 原策略保护判断</h3>'+table(['判断时间','未扣费浮盈亏','计划'],t.review.map(a=>[stamp(a[0]),signed(a[1]),a[2]==='shield'?'14:45 退出':'继续持仓'])):''}
+ ${t.review.length&&t.k!=='CA'?'<h3>14:30 保护判断</h3>'+table(['判断时间','未扣费浮盈亏','止损空间','过去 20 日不利跳空上限','计划'],t.review.map(a=>[stamp(a[0]),signed(a[1]),money(a[2]),money(a[3]),a[4]?'14:45 退出':'继续持仓']))+'<p class="note">只用 14:30 前已收盘的 K 线。保护单执行前原止损仍有效。</p>':''}
+ ${t.carry.length?'<h3>同合约跨日开盘变动</h3>'+table(['下个交易日首个可成交时刻','开盘变动','前收至止损空间'],t.carry.map(a=>[stamp(a[0]),signed(a[1]*t.n),money(a[2]*t.n)])):''}
+ <h3>同一信号延后成交</h3>${table(['延后','实际入场','实际离场','原因','净额'],lag)}
+ <p class="note">单笔对照固定尝试和手数。完整策略延迟还会影响后续交易。</p>`;
+ box.showModal();
+}
+
+function appendix(){
+ const markets=isPool?products:[page];
+ const metadata=markets.map(p=>{
+  const a=V[p],t=a.terms;
+  return [a.name,t.mult,t.steps.join('、'),fmt(t.steps[0]*t.mult),...t.fees,fmt(a.budget/10000)+'%',a.rolls.length];
+ });
+ const terms=table(['品种','吨/手','每跳元/吨','每跳元/手','开仓费','平昨费','平今费','风险预算','换月次数'],metadata,'flat');
+ const foot=`<p class="note">主力和后月由项目既有合约映射给出。只交易主力，换月时平旧合约，不拼接两个合约的价格。棉花主账本平今保守地按平昨费率计收，另列免收敏感度。费率沿用项目统一假设，并非期货公司逐日账单。模拟保证金采用名义金额的 20%，压力成本使用双倍手续费和每边两跳滑点，常规成本每边一跳。</p>`;
+ const line=table(['主力合约','交易日','5 分钟 K 线','15 分钟 K 线','预热日','换月跳过','可判断日','后月 5 分钟 K 线'],markets.map(p=>{
+  const a=V[p];return [a.name,fmt(a.days),fmt(a.bars),fmt(a.bars15),a.warm,a.roll_skipped,fmt(a.ready),fmt(a.later_bars)];
+ }));
+ const rolls=table(['品种','交易日','原主力','新主力','原后月','新后月'],markets.flatMap(p=>V[p].rolls.map(v=>[V[p].name,...v])),'small');
+ const list=`<ul>
+ <li>本地授权 TqSdk ${data.source.sdk} 历史 K 线，主力交易与后月价差使用分开数据。5 分钟撮合、15 分钟触发、首小时确认，日线和已完成周线给出趋势与波动信息。未使用逐笔行情。</li>
+ <li>2021 年初预热 62 个交易日。每年末不新开仓，已有仓位在截止前了结。沪铜有三次换月在预热期，已计入换月次数。聚丙烯后月只用于观察，空成交的 5 分钟 K 线不用于撮合。</li>
+ <li>入场前按实际合约乘数、波幅、手续费和滑点算一手风险。单独账户最多一手，组合合计风险上限 0.5%，当日已用过的仓位不能重复使用。止损与止盈同一根 K 线触发时止损优先，跳空按不利开盘价处理。</li>
+ <li>初筛看 2021–2023 年压力成本下交易至少 12 笔、至少两年盈利、剔除最大盈利单后仍为正。2024 年至少两笔且赚钱，两段没有资金及实际亏损超预算，延后 5、10、15 分钟的各档合计也须赚钱。</li>
+ <li>后两年逐年为正且每年至少两笔、合计去最大盈利单仍为正、资金和风险合格，还要通过原有年度、成本、回撤相关检查及多重比较校正。不按年均 50 笔筛选。</li>
+ <li>沪铜以同一批 C05 信号研究过滤和退出，原组合沿用 CA。棉花日内平仓，聚丙烯新增规则只做多。新增与原策略同品种合用、加入完整组合、独立账户三个试验分开计算。早期入围者才参与五品种共仓试验。</li>
+ </ul>`;
+ return more('研究方法、合约与费用',terms+foot+list+line+more('换月明细',rolls,'rolls'),'methods');
+}
+function render(){
+ if(isPool)home();else ruleIntro();
+ changeBar();
+ const m=R[k],z=m.periods[year][cost],b=base(k,year,cost);
+ $('report').innerHTML=overview(m,z,b)+pairReview()+combinedWindows()+cotton()+splitReview(m)+(isPool?'':copperInfo()+calendar())+supplement()+conflicts()+attribution(m)+executions(m,z,b)+rolling(m)+checkTable(m)+gate(m)+
+ (isPool?'':block(V[page].name+'的八条独立规则',badge('固定全期压力成本'),screening(page)+decisionNotes()));
+ $('appendix').innerHTML=appendix();
+}
+function select(newK=k,y=year,c=cost) {
+ k=newK;year=y;cost=c;showYear='all';
+ history.replaceState(null,'','#'+[k,year,cost].join('/'));
+ render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const d=b.dataset;
+ if(d.period){yearMode=d.period;showYearGrid();}
+ if(d.tariff){yearCost=d.tariff;showYearGrid();}
+ if(d.market){
+   filter=d.market;$('screen').innerHTML=screening(filter);
+   document.querySelectorAll('[data-market]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.market===filter)));
+ }
+ if(d.choose){select(d.choose);window.scrollTo(0,0);}
+ if(d.start)select(k,d.start);
+ if(d.cost)select(k,year,d.cost);
+ if(d.fill!==undefined)trade(+d.fill);
+ if(d.close!==undefined)$('trade').close();
+});
+document.addEventListener('pointermove',e=>{
+ const box=e.target.closest('#daily-chart'),tip=$('chart-tip');
+ if(!box||!tip)return;
+ const bounds=box.getBoundingClientRect(),first=days.findIndex(d=>d.startsWith(year));
+ const i=first+Math.round(Math.max(0,Math.min(1,((e.clientX-bounds.left)*1120/bounds.width-90)/1012))*(days.length-first-1));
+ let cash=0,high=0,today=0;
+ for(const [j,v] of R[k].periods[year][cost].net){
+   if(j>i)break;
+   if(i===j)today=v;
+   cash+=v;high=Math.max(high,cash);
+ }
+ tip.innerHTML=`${days[i]}　当日 ${signed(today)}　累计 ${signed(cash)}　回撤 ${money(high-cash)} 元`;
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='year-account'){yearChoice=e.target.value;showYearGrid();}
+ if(e.target.id==='account')select(e.target.value);
+ if(e.target.id==='byyear'){showYear=e.target.value;$('fills').innerHTML=fillRows(R[k].periods[year][cost]);}
+});
+window.addEventListener('hashchange',()=>{initial();showYear='all';render();});
+render();

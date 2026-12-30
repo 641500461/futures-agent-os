@@ -1,0 +1,15 @@
+{
+  "status": "REJECTED",
+  "worker": "1fe0732",
+  "plan": "feefe6b",
+  "primary": "62983c1",
+  "year": 2021,
+  "last_window_end": "2021-12-31",
+  "product_days_read": 2425,
+  "first_failed_aggregate": ["DCE.pp", "2021-12-20", "r+base"],
+  "fields": ["end_minute", "bars", "marks"],
+  "fault": "FINE_AGGREGATION",
+  "failure_time_utc": "2026-12-23T10:29:25+00:00",
+  "cause": "The verification-only clock applied >= 14:45 to the hour component. The preceding night at 21:00 belongs to the last trading date but must remain tradable. The original quarter-hour receipt correctly used a 2021-12-31 14:45 cut. The original evaluation is preserved without modification.",
+  "recovery": "Bound the cut to the final day session, test the year-end evening explicitly, and restart all six years of the five-minute check. Reuse each in-memory window for the registered follow-up. No records from the failed attempt count as validated."
+}

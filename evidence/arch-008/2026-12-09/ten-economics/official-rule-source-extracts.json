@@ -1,0 +1,180 @@
+{
+  "acquired_at": "2026-12-09T06:55:35.386337+00:00",
+  "sources": [
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractBaseInfo20261209.dat",
+      "response_sha256": "3146ea76b43931fceafd99955953ab0b228ebcdaca4549268a6d618630ffacdd",
+      "report_date": "20261209",
+      "update_date": "20261208 20:55:06",
+      "selected_rule_rows": [
+        {
+          "INSTRUMENTID": "cu2701",
+          "OPENDATE": "20260116",
+          "STARTDELIVDATE": "20270118",
+          "EXCHANGEID": "SHFE",
+          "TRADINGDAY": "20261209",
+          "COMMODITYNAME": "铜",
+          "ENDDELIVDATE": "20270119",
+          "EXPIREDATE": "20270115",
+          "COMMODITYID": "cu"
+        },
+        {
+          "INSTRUMENTID": "au2702",
+          "OPENDATE": "20260116",
+          "STARTDELIVDATE": "20270216",
+          "EXCHANGEID": "SHFE",
+          "TRADINGDAY": "20261209",
+          "COMMODITYNAME": "黄金",
+          "ENDDELIVDATE": "20270216",
+          "EXPIREDATE": "20270215",
+          "COMMODITYID": "au"
+        },
+        {
+          "INSTRUMENTID": "fu2701",
+          "OPENDATE": "20260105",
+          "STARTDELIVDATE": "20270104",
+          "EXCHANGEID": "SHFE",
+          "TRADINGDAY": "20261209",
+          "COMMODITYNAME": "燃料油",
+          "ENDDELIVDATE": "20270105",
+          "EXPIREDATE": "20261231",
+          "COMMODITYID": "fu"
+        }
+      ]
+    },
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261209.dat",
+      "response_sha256": "139b10169618d202e745ab84706b848967c3cbc6bc42a8ec5a7fabba3fd88d16",
+      "report_date": "20261209",
+      "update_date": "20261208 20:55:06",
+      "selected_rule_rows": [
+        {
+          "INSTRUMENTID": "cu2701",
+          "SPEC_SHORTMARGINRATIO": "0.11",
+          "LOWER_VALUE": "0.09",
+          "HDEGE_SHORTMARGINRATIO": "0.1",
+          "PRICE_LIMITS": "",
+          "UPPER_VALUE": "0.09",
+          "SPEC_LONGMARGINRATIO": "0.11",
+          "TRADINGDAY": "20261209",
+          "HDEGE_LONGMARGINRATIO": "0.1"
+        },
+        {
+          "INSTRUMENTID": "au2702",
+          "SPEC_SHORTMARGINRATIO": "0.16",
+          "LOWER_VALUE": "0.14",
+          "HDEGE_SHORTMARGINRATIO": "0.15",
+          "PRICE_LIMITS": "",
+          "UPPER_VALUE": "0.14",
+          "SPEC_LONGMARGINRATIO": "0.16",
+          "TRADINGDAY": "20261209",
+          "HDEGE_LONGMARGINRATIO": "0.15"
+        },
+        {
+          "INSTRUMENTID": "fu2701",
+          "SPEC_SHORTMARGINRATIO": "0.2",
+          "LOWER_VALUE": "0.18",
+          "HDEGE_SHORTMARGINRATIO": "0.19",
+          "PRICE_LIMITS": "",
+          "UPPER_VALUE": "0.18",
+          "SPEC_LONGMARGINRATIO": "0.2",
+          "TRADINGDAY": "20261209",
+          "HDEGE_LONGMARGINRATIO": "0.19"
+        }
+      ]
+    },
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20261208.dat",
+      "response_sha256": "cc0c3574a2b7edbb052f127c59b7c5899a43d21cd71507730717369876544448",
+      "report_date": "20261208",
+      "update_date": "20261208 16:00:00",
+      "selected_rule_rows": [
+        {
+          "INSTRUMENTID": "cu2701",
+          "TRADEFEERATION": "0.00005",
+          "SPEC_LONGMARGINRATIO": "0.11",
+          "TRADINGDAY": "20261208",
+          "DISCOUNTRATE": "2",
+          "TRADEFEEUNIT": "0",
+          "SPEC_SHORTMARGINRATIO": "0.11"
+        },
+        {
+          "INSTRUMENTID": "au2702",
+          "TRADEFEERATION": "0",
+          "SPEC_LONGMARGINRATIO": "0.16",
+          "TRADINGDAY": "20261208",
+          "DISCOUNTRATE": "0",
+          "TRADEFEEUNIT": "20",
+          "SPEC_SHORTMARGINRATIO": "0.16"
+        },
+        {
+          "INSTRUMENTID": "fu2701",
+          "TRADEFEERATION": "0.00005",
+          "SPEC_LONGMARGINRATIO": "0.2",
+          "TRADINGDAY": "20261208",
+          "DISCOUNTRATE": "0",
+          "TRADEFEEUNIT": "0",
+          "SPEC_SHORTMARGINRATIO": "0.2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261208/FutureDataReferenceData.xml",
+      "response_sha256": "5fed078936fec0a1a7a5cd76e796c4f4d400f7edb43438daf259fbeecc9a55d2",
+      "report_date": "20261208",
+      "selected_rule_rows": [
+        {
+          "Name": "棉花期货",
+          "CtrCd": "CF701",
+          "PrdCd": "CF",
+          "PrdTp": "期货",
+          "ExchCd": "XZCE",
+          "SegTp": "电子",
+          "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+          "TrdCtyCd": "CN",
+          "TrdCcyCd": "CNY",
+          "ClrngCcyCd": "CNY",
+          "ExpiryTime": "2027-01-14 15:00 北京时间",
+          "SettleTp": "实物",
+          "Duration": "月度",
+          "TckSz": "5.00元/吨",
+          "TckVal": "25.00元",
+          "CtrSz": "5吨/手",
+          "MsrmntUnt": "吨",
+          "MaxOrdSz": "限价指令1000手|市价指令200手",
+          "MnthPosLmt": "非期货公司会员和客户43511手",
+          "MinBlckTrdSz": "n.a.",
+          "CesrEaaFl": "否",
+          "FlexElgblFl": "否",
+          "ListCy": "1,3,5,7,9,11",
+          "DlvryNtcDt": "2027-01-18",
+          "FrstTrdDt": "2026-01-19",
+          "LstTrdDt": "2027-01-14",
+          "DlvrySettleDt": "2027-01-19",
+          "MnthCd": "01",
+          "YrCd": "2027",
+          "LstDlvryDt": "2027-01-19",
+          "LstDlvryDtBoard": "n.a.",
+          "DlvryMnth": "01",
+          "Margin": "7.00%",
+          "PxLim": "±6%",
+          "FeeCcy": "CNY",
+          "TrdFee": "4.30",
+          "FeeCollectionType": "绝对值",
+          "DlvryFee": "0.00",
+          "IntraDayTrdFee": "0.00",
+          "TradingLimit": "10000"
+        }
+      ]
+    }
+  ],
+  "shfe_fee_semantics": {
+    "source_url": "https://www.shfe.com.cn/reports/businessdata/prmsummary/",
+    "field_labels": {
+      "TRADEFEERATION": "general transaction notional rate (raw fraction; UI multiplies1000 for per-mille)",
+      "TRADEFEEUNIT": "general transaction fee CNY per lot",
+      "DISCOUNTRATE": "close-today factor (raw fraction; UI multiplies100 for percent)"
+    },
+    "close_today_computation": "base fee times DISCOUNTRATE; confirmed official product page notes example factor1 means same base fee."
+  }
+}

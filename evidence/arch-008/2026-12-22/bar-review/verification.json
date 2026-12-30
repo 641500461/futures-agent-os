@@ -1,0 +1,267 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "change": "Historical screening of multi-timeframe proposals on ten exact contracts. Deterministic terms and model vetoes in an opt-in simulation policy.",
+  "branch": "codex/grok-offline-closure",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "commit": "UNCOMMITTED",
+  "workspace": "Preserved the existing modified and untracked project files. File hashes identify the tested working versions.",
+  "development": {
+    "executor": "Codex, current session only",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "escalated": false,
+    "subagents": 0,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "simulation_only": true,
+    "changed_installed_policy": false,
+    "changed_scheduled_services": false,
+    "actual_model_calls": 0,
+    "real_order_calls": 0,
+    "simulation_orders_in_running_instance": 0,
+    "external_messages": 0,
+    "owner_database_writes": "Disposable PostgreSQL databases only. Existing pilot source selected read-only.",
+    "market_access": "Native historical 60 and 86400 second bars only, using TqBacktest and TqSim. Source rows in memory only. L1 quotes remain simulation execution guards. Earlier quote study stopped and archived separately."
+  },
+  "environment": {
+    "python": "3.14.3",
+    "sdk": "3.10.2",
+    "migration_head": "0040_arch008_standing_authority",
+    "evidence_dir": "evidence/arch-008/2026-12-22/bar-review",
+    "postgres": "Three local scratch databases from template0. Phase and owner databases applied .venv/bin/alembic upgrade head. The bar fixture installed and removed 0034 in an empty schema for each case.",
+    "cleaned_up": "Removed all three session-created databases after tests. Final pg_database count for their exact names was zero.",
+    "phase_db_name": "fao_arch007_* (disposable, no owner or order fixtures)",
+    "owner_db_name": "fao_arch007_shadow_* (separate disposable database for order, fill and ledger tests)",
+    "bar_db_name": "fao_arch008_bars_* (separate empty database without Alembic head)",
+    "project_root": "futures-agent-os",
+    "B": "evidence/arch-008/2026-12-22/bar-review",
+    "E": "evidence/arch-008/2026-12-22/deterministic-review"
+  },
+  "reproducers": [
+    "A new minute publication is not visible to a reader whose snapshot predates the commit. Observe minute and daily series together at the original cutoff.",
+    "An incomplete 15-minute block, current daily OHLC and current week must be excluded. Test native 60s and 86400s publications, authorization of each series, and unavailable or late daily successors across night and restart.",
+    "A stale, incomplete or mismatched review policy cannot invoke a selector. A new current quote cannot introduce direction or change a fixed proposal.",
+    "A halted path cannot earn zero by continuing with the next date. An overlapping signal must match the contract, exchange date, direction and instant on the frozen path.",
+    "Earlier acceptance could submit twice after a closed lot. Guard same-day fills by authoritative trading-date mark plus working orders while holding the account lock.",
+    "Two synthetic long/short post-approval cases filled with the liquidation quote at the stop. Others cancelled without a reason. Check liquidation, spread, both depths, expiry, later return to band, duplicates and restart.",
+    "Changing fees, tick size or multiplier during approval invalidates the original study economics. Verify earlier cuts and later vetoes."
+  ],
+  "judgments": [
+    "The deterministic rule owns direction, entry, quantity, stop, target, risk estimate and expiration. No selector, strategy role or strategy_plan generates those terms.",
+    "Both initial and full-stage vetoes, exact subject, history, independent approval and durable review checks are mandatory. Prior history, a policy flag or an agent output cannot authorize an order.",
+    "Ten complete synthetic chains through the PostgreSQL owner included protected closing and ledger reconciliation. They are functional tests only, not historical trading performance.",
+    "The historical screen uses fee estimates frozen on 2026-12-22 and one lot per contract per day. Minute-bar openings at +180s, +60s, +240s are proxies. No real queue, publication latency, historical portfolio or model approvals were inferred.",
+    "No statistically eligible contract. Stopped corn and copper paths remain interrupted. The fresh flat-start cases and comparison with prior deferrals are diagnostic only. Historical dates partly overlap the stopped diagnostic study.",
+    "The archived results initially compared a Python tuple to a JSON list of date segments. The in-memory representation was corrected without changing stored results, strategy logic or dates."
+  ],
+  "resources": {
+    "measurement": "macOS /usr/bin/time -l on separate processes. Source operations ran at nice -n 15, one contract at a time. Offline validation ran at nice -n 12, average logical cores = (user + sys) / real. Initialization, SDK timing and OS scheduling can vary. Not a CPU or memory ceiling.",
+    "historical": {
+      "source_rows_1m": 429060,
+      "contracts": 10,
+      "sessions_each": 118,
+      "throttle_cpu_share": 0.25,
+      "command": "nice -n 15 /usr/bin/time -l .venv/bin/python -B \"$B/stream.py\" all",
+      "wall_seconds": 1225.86,
+      "user_seconds": 275.61,
+      "system_seconds": 21.23,
+      "mean_cores": 0.2421,
+      "peak_resident_bytes": 635060224,
+      "peak_resident_mib": 605.64,
+      "swaps": 0,
+      "counts_by_symbol": {
+        "DCE.LH2701": 26550,
+        "DCE.I2701": 40470,
+        "CZCE.CF701": 40470,
+        "DCE.C2701": 40470,
+        "DCE.M2701": 40470,
+        "DCE.PP2701": 40470,
+        "DCE.Y2705": 40470,
+        "SHFE.AU2702": 64830,
+        "SHFE.CU2701": 54390,
+        "SHFE.FU2701": 40470
+      }
+    },
+    "cross_check": {
+      "source_rows_1m": 14640,
+      "contracts": 10,
+      "sessions_each": 4,
+      "command": "nice -n 15 /usr/bin/time -l .venv/bin/python -B \"$B/repeat_bars.py\"",
+      "wall_seconds": 91.34,
+      "user_seconds": 15.34,
+      "system_seconds": 0.97,
+      "mean_cores": 0.1786,
+      "peak_resident_bytes": 763658240,
+      "peak_resident_mib": 728.28,
+      "swaps": 0,
+      "counts_by_symbol": {
+        "DCE.lh2701": 900,
+        "DCE.i2701": 1380,
+        "CZCE.CF701": 1380,
+        "DCE.c2701": 1380,
+        "DCE.m2701": 1380,
+        "DCE.pp2701": 1380,
+        "DCE.y2705": 1380,
+        "SHFE.au2702": 2220,
+        "SHFE.cu2701": 1860,
+        "SHFE.fu2701": 1380
+      }
+    },
+    "offline": {
+      "command": "nice -n 12 /usr/bin/time -l .venv/bin/python -B \"$B/verify.py\"",
+      "wall_seconds": 2.3,
+      "user_seconds": 1.94,
+      "system_seconds": 0.2,
+      "mean_cores": 0.9304,
+      "peak_resident_bytes": 170131456,
+      "peak_resident_mib": 162.25,
+      "swaps": 0,
+      "source_fetches": 0,
+      "result": "Verified without historical queries, simulation database or model port."
+    }
+  },
+  "manual_checks": [
+    "Local browser rendered the study, corn interruption and gold two-tick net loss of CNY 400. Temporary loopback preview closed. No external dashboard.",
+    "Detached review policy matched all ten historical results and preserved the installed profile. No scheduled worker or grant was modified."
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/ruff check src scripts/run_live_event_pilot.py tests/contract/test_quote*.py tests/contract/test_{multiframe_candidate,bar_review}.py tests/integration/test_quote_review*.py tests/integration/test_bar_review*.py tests/contract/test_{main_research_window,arch_008_daily_bars,tqsdk_research_bar_worker}.py tests/integration/test_arch_008_research_bars_postgresql.py tests/unit/test_feishu_main_activity.py \"$B\" --output-format concise",
+      "result": "All checks passed!"
+    },
+    {
+      "command": "nice -n 12 .venv/bin/mypy src",
+      "result": "Success: no issues found in 273 source files"
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B -m pytest -o addopts='' -q -x \"$B\"",
+      "result": "42 passed in 1.89s"
+    },
+    {
+      "command": "FAO_DATABASE_URL=\"$FAO_ISOLATED_PHASE_URL\" nice -n 12 .venv/bin/python -B -m pytest -o addopts='' -q -x tests/integration/{test_arch_007_full_phase_postgresql,test_lh_trigger_full_plan_postgresql,test_ten_simulation_full_phase_postgresql,test_bar_review_postgresql}.py",
+      "result": "30 passed in 17.16s"
+    },
+    {
+      "command": "FAO_DATABASE_URL=\"$FAO_ISOLATED_OWNER_URL\" nice -n 12 .venv/bin/python -B -m pytest -o addopts='' -q -rs -x tests/integration/{test_grok_002_simulation_postgresql,test_arch_004_plan_owner_postgresql,test_quote_review_owner_postgresql,test_bar_review_chain_postgresql,test_arch_007_producer_postgresql,test_arch_007_scheduler_events_postgresql,test_arch_007_owner_research_postgresql}.py",
+      "result": "123 passed in 14.43s"
+    },
+    {
+      "command": "env -u FAO_DATABASE_URL -u FAO_BAR_TEST_DATABASE_URL FAO_ARCH008_MODEL_VIEW_CAPTURE=\".runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\".runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" nice -n 12 .venv/bin/python -B -m pytest -o addopts='' -q -rs tests/unit tests/property tests/contract",
+      "result": "2988 passed in 65.84s (0:01:05)"
+    },
+    {
+      "command": "PYTHONPATH=tests/contract:tests/unit FAO_BAR_TEST_DATABASE_URL=\"$FAO_ISOLATED_BAR_URL\" nice -n 12 .venv/bin/python -B -m pytest -o addopts='' -q -rs -x tests/integration/test_arch_008_research_bars_postgresql.py",
+      "result": "12 passed in 1.50s"
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B \"$B/screen.py\" verify",
+      "result": [
+        "CZCE.CF701 PULLBACK_RESUME HOLD 146 44 -2264.20",
+        "DCE.C2701 PULLBACK_RESUME HOLD 68 0 INTERRUPTED",
+        "DCE.I2701 RANGE_BREAKOUT HOLD 71 39 -4872.505000",
+        "DCE.LH2701 RANGE_BREAKOUT HOLD 20 8 -19.072000",
+        "DCE.M2701 RANGE_BREAKOUT HOLD 80 30 -670.0",
+        "DCE.PP2701 RANGE_BREAKOUT HOLD 119 23 -216.0",
+        "DCE.Y2705 RANGE_BREAKOUT HOLD 110 34 -80.0",
+        "SHFE.AU2702 PULLBACK_RESUME HOLD 122 12 80.00",
+        "SHFE.CU2701 RANGE_BREAKOUT HOLD 59 0 INTERRUPTED",
+        "SHFE.FU2701 RANGE_BREAKOUT HOLD 126 32 272.709500"
+      ]
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B \"$B/audit.py\"",
+      "result": [
+        "Verified 10 contracts, 1180 contract-days, 8429 closed paths including controls"
+      ]
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B \"$B/verify.py\"",
+      "result": "OK 429060 source minutes, 1268 original inputs, 15 time-aligned triggers, 249 disconnected replays, {'HISTORICAL_SCREEN_NOT_PASSED': 10}"
+    },
+    {
+      "command": "node \"$B/check-report.mjs\"",
+      "result": [
+        "OK 90 contract/scenario selections, 3 curve widths each."
+      ]
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B \"$B/prepare.py\" compare-installed",
+      "result": [
+        "Source policy unchanged"
+      ]
+    },
+    {
+      "command": "nice -n 12 .venv/bin/python -B \"$E/verify_six.py\"",
+      "result": [
+        "CZCE.CF701 118 3514960 HOLD",
+        "DCE.C2701 118 2949429 HOLD",
+        "DCE.I2701 118 3402961 HOLD",
+        "DCE.LH2701 118 2028041 HOLD",
+        "DCE.M2701 118 4472645 HOLD",
+        "DCE.PP2701 118 4608481 HOLD"
+      ]
+    }
+  ],
+  "tested_workspace_sha256": {
+    "scripts/run_live_event_pilot.py": "b8d2ddc11e7cadba47cd6297cb92f78c760bb9ab45434477c9beb597568fa8de",
+    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "91f71ef88250d360bff9c534b68c20c5a0bb5fa8b911a21f072f84916898e164",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "857c53564c674f587549bd8b6b8026656bc24f0a50ece356131eef2fe45d95e2",
+    "src/futures_agent_os/adapters/internal_deployment.py": "8bf233a6873a858127c580418037991371e2b0eb7a0c9b441001dce29ae3b5b3",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "8e0df30df0b485171f164f0525895dd96014a6ed10e78068e2c27fc593fa9a2d",
+    "src/futures_agent_os/adapters/quote_review_path.py": "87e3434635bf1e5d3c6b5c6e5c876bc802ce5c1a9a7dc9aec073fc0a6eddbd40",
+    "src/futures_agent_os/adapters/tqsdk_quotes.py": "8c7c46679a74d99ccd3da7737a72edad96eeb04ab07ea31d0413a4f7bb274f64",
+    "src/futures_agent_os/adapters/tqsdk_research_bar_worker.py": "cc75a66d21a7955ee7d8294ec6e733d3a0fd6127f6e6e6087ee4f97d2f88cfcf",
+    "src/futures_agent_os/adapters/tqsdk_research_bars.py": "d1acb223bfb09961add0770d63a356cc86a65dc0b57c98f69b403d3726523e54",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "9740319decaf981a0c930e1384e7dcce9ca84fbc6e09401ca7d537ddd320007b",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "48336c6c66f47caed0c1922cc58af2f0e261cb6393b53fd01124c6435a017c05",
+    "src/futures_agent_os/agent_orchestration/bar_candidate.py": "2d3968a2a2f6d681ce7bfd2b8efb6b3d6d485536a7381bf505cd19c0b62e16ef",
+    "src/futures_agent_os/agent_orchestration/bar_inputs.py": "dacbdfd4c9fd4de9ece0423528247568b4362f5c95f24199ea6082c72001281a",
+    "src/futures_agent_os/agent_orchestration/bar_intent.py": "b5a2719d630b534da4a33c0d37ecf88aa1f55ba4436097905f7c86adc594d0a9",
+    "src/futures_agent_os/agent_orchestration/bar_review.py": "a4dad96f7e6f0ee1f31549e758c5938ccecafba1a3f0a4a8f0f8d6162c92d3a8",
+    "src/futures_agent_os/agent_orchestration/bar_screen.py": "7493f2a7f2ff4756490a74f1a81705855fa59e99778e6cc6f96e6b880904ecde",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "6bbb8c8409562e713a26cb1db6302e93907f657dd5ca3e67c9fca807710b6c76",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "5266d84aafa8a1adef601b8c9f3c4d61b53e532d9e7030a19af191c399a88a45",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "878d33e23665277151f56cbc1f3851c6af59c7c7919d988e79a8920d1a5dbbde",
+    "src/futures_agent_os/agent_orchestration/simulation_review_facts.py": "f0dad3fce9aa7a47841c984b85d497409d150758e841915667dab1eec0d4a711",
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "ecd737ee32abb07c927f01bbf54cd5f3dcb66bd6f568d7194dae373c1e5d2bb2",
+    "tests/contract/test_arch_008_daily_bars.py": "0df6ebbb98258d370342bf23b218e33a87a1c99e0bf4c9cca745911da980bc4e",
+    "tests/contract/test_bar_review.py": "2b43568802a51b64985d63e524aa464f1aaefa46ca78cac42d78d5bb321eb831",
+    "tests/contract/test_main_research_window.py": "72858866aadeab43c97e6674e962f0fb85364919bc2c39f215630ee97ac87b4a",
+    "tests/contract/test_multiframe_candidate.py": "34f38f2aebaba3ab9e5de05e9e77be01d6cbb8b924095f175e2b961ffdf46503",
+    "tests/contract/test_quote_review_path.py": "e3b2da7f6d201365787dcf163f4ec5b4cbbd32dd3e3f08444e28a62cbd70c490",
+    "tests/contract/test_tqsdk_research_bar_worker.py": "470e923518d76ec2526cb35a7078944df9ad8a5a376adc572ab960534c12d76f",
+    "tests/integration/test_arch_008_research_bars_postgresql.py": "939f9edfb2069a18859bdb90257714170d85d3456f2594ae85b77e4204dbed4f",
+    "tests/integration/test_bar_review_chain_postgresql.py": "83e883dd81c93547c67be4eebfc6509c03d089036a31aac5af5a1c79ecb4b905",
+    "tests/integration/test_bar_review_postgresql.py": "a87dfc501b98f8e14773b0d6993654ca3ece74da0eecaf39511d61c4ac004919",
+    "tests/integration/test_quote_review_owner_postgresql.py": "a2d678bc31ebad00a9d19bc886599cebb0395242f3ddf62d0f120ac36619cb2d",
+    "tests/unit/test_feishu_main_activity.py": "905c9b3698f2e7178e6875fba008b7fa09703c042d821ed59ae06c01d1db915f",
+    "evidence/arch-008/2026-12-22/bar-review/audit.py": "7eb1306eefd2b291a4a1d6d120c29c060151391c0c9b49908937351cd89c1438",
+    "evidence/arch-008/2026-12-22/bar-review/check-report.mjs": "3f131587ceb91bb78ea1a1d9d1f133a0f1e7e3ff02bed967a55d4e800f6aa45f",
+    "evidence/arch-008/2026-12-22/bar-review/compare_source.py": "5be70565825012a036aa8e2cdad3c9b25a066db39c5c4fff2b914d7392e73c5f",
+    "evidence/arch-008/2026-12-22/bar-review/historical.py": "ef032b9e1fee3c2e9863886605601290651dca0d42d4497df79850c309da62c7",
+    "evidence/arch-008/2026-12-22/bar-review/overlap.py": "de46025a2b060f8b9e7f8b0894d1d29d72695242b9725b934eb71720f14d3d3f",
+    "evidence/arch-008/2026-12-22/bar-review/prepare.py": "276c6942dac6916fedb0b9a2d3fc0361de50720d79c4c35e6e64b1123785aa3e",
+    "evidence/arch-008/2026-12-22/bar-review/repeat_bars.py": "bffa11aaa48c6d482b6fb9f6219a0df13558ef81436a60a1ea32c6b09da98ace",
+    "evidence/arch-008/2026-12-22/bar-review/report-template.html": "309ccebdb05a7a653a9db85894e722425551457b6b2d1f52e789440885eaf0ba",
+    "evidence/arch-008/2026-12-22/bar-review/report.py": "8b1df60126fe736f6d40fc503fbc393fa84b1460ff723652eeafdff41ff68685",
+    "evidence/arch-008/2026-12-22/bar-review/retained.py": "6ebb0adda84a746bccf6debf136563b7104eb9df9e514b3df8a987903b7ef019",
+    "evidence/arch-008/2026-12-22/bar-review/screen.py": "f0c5df55521805754e7a3393c56448639288053bb310a493985741a1133016f1",
+    "evidence/arch-008/2026-12-22/bar-review/stream.py": "07ecf59254342e4e98441eaab54fd1ba0d808a78412151516d719ce7a034428e",
+    "evidence/arch-008/2026-12-22/bar-review/test_audit.py": "feeb6900b09c8dd5803937997335e2acbd3d427de36c7f026d02ac8d749d856e",
+    "evidence/arch-008/2026-12-22/bar-review/test_historical.py": "0c0c3e05cd41667c9f1e56495029295adab58d9f19d0e1583be1aa8bbce161f8",
+    "evidence/arch-008/2026-12-22/bar-review/test_overlap.py": "26bcda0b6b699eac09afa50c593a886dc74ee237e5be93df77e3e7c698e5e38e",
+    "evidence/arch-008/2026-12-22/bar-review/test_prepare.py": "4a68a5ce8ad0c06b14710acab3126a86556d4800ce368faa2f1236994aff8e4e",
+    "evidence/arch-008/2026-12-22/bar-review/test_report.py": "b8d2a26ee7f6460d023a522e6b891ab142348a958c006e51ac26c86a48872b42",
+    "evidence/arch-008/2026-12-22/bar-review/test_screen.py": "f5aef94b410e2026eb33ee01ae0e89b94b95cd5165512b264ab89cd22683ebc4",
+    "evidence/arch-008/2026-12-22/bar-review/verify.py": "aad174bd9bbf56441815d818647d7bf66cb81fce6ec0265f665a02894c1ae97d"
+  }
+}

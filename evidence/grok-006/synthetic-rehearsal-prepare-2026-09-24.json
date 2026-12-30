@@ -1,0 +1,229 @@
+{
+  "_note": "Output of scripts/run_grok_synthetic_rehearsal.py prepare on fao_grok_synthetic_rehearsal_20260924; *sha256 fields removed for the secret scan and remain readable via the report action.",
+  "account": [
+    {
+      "account_id": "simulation_account_00000000-0000-7c9a-a005-62f05f1deac2",
+      "cash": "999968.00",
+      "created_at": "2026-08-24T21:59:59+08:00",
+      "fees": "2.00",
+      "initial_cash": "1000000",
+      "realized_pnl": "-30.0"
+    }
+  ],
+  "alembic_revision": "0019_grok_006_research_baseline",
+  "commands": [
+    {
+      "command": "account.init",
+      "error_code": null,
+      "processed_at": "2026-08-24T21:59:59+08:00",
+      "request_id": "synthetic-rehearsal-account-init",
+      "status": "COMPLETED",
+      "submitted_at": "2026-08-24T21:59:59+08:00"
+    },
+    {
+      "command": "proposal.submit",
+      "error_code": null,
+      "processed_at": "2026-08-24T22:00:00.800000+08:00",
+      "request_id": "synthetic-rehearsal-open-1",
+      "status": "COMPLETED",
+      "submitted_at": "2026-08-24T22:00:00.800000+08:00"
+    }
+  ],
+  "counts": {
+    "grok_learning_episode": 0,
+    "grok_learning_lesson_candidate": 0,
+    "grok_learning_source_fact": 0,
+    "grok_learning_trade_review": 0,
+    "grok_operator_review": 0,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "grok_simulation_market_event": 3,
+    "grok_simulation_order": 2
+  },
+  "database": "fao_grok_synthetic_rehearsal_20260924",
+  "episodes": [
+    {
+      "episode": {
+        "entry_fill_id": "fill_00000000-0000-705e-a375-3f5abc9535ec",
+        "entry_quantity": "1",
+        "episode_id": "trade_episode_00000000-0000-7c87-baa9-82768a52b640",
+        "fees": "2.00",
+        "instrument": "SHFE.AG2606",
+        "missing": [],
+        "net_pnl": "-32.00",
+        "ready": true,
+        "realized_pnl": "-30.0",
+        "review": null,
+        "review_facts_total": 7,
+        "stop_price": "5999.0"
+      },
+      "fill_id": "fill_00000000-0000-7a4b-86a5-fb4d0b84257a",
+      "reviewed_at": null
+    }
+  ],
+  "execution_authority": false,
+  "fills": [
+    {
+      "direction": "LONG",
+      "fee": "1.00",
+      "fill_id": "fill_00000000-0000-705e-a375-3f5abc9535ec",
+      "filled_at": "2026-08-24T22:00:02.500000+08:00",
+      "instrument": "SHFE.AG2606",
+      "order_source": "local-simulation:grok-002",
+      "price": "6001.0",
+      "quantity": "1"
+    },
+    {
+      "direction": "SHORT",
+      "fee": "1.00",
+      "fill_id": "fill_00000000-0000-7a4b-86a5-fb4d0b84257a",
+      "filled_at": "2026-08-24T22:00:07.500000+08:00",
+      "instrument": "SHFE.AG2606",
+      "order_source": "local-simulation:protection",
+      "price": "5999.0",
+      "quantity": "1"
+    }
+  ],
+  "ledger": [
+    {
+      "amount": "-1.00",
+      "currency": "CNY",
+      "entry_type": "FEE"
+    },
+    {
+      "amount": "-1.00",
+      "currency": "CNY",
+      "entry_type": "FEE"
+    },
+    {
+      "amount": "-30.0",
+      "currency": "CNY",
+      "entry_type": "REALIZED_PNL"
+    }
+  ],
+  "marker": "FAO SYNTHETIC REHEARSAL: synthetic fixtures only; not production, not live market evidence",
+  "orders": [
+    {
+      "direction": "SHORT",
+      "order_id": "order_00000000-0000-795b-ac82-99fd19868975",
+      "quantity": "1",
+      "source_ref": "local-simulation:protection",
+      "status": "FILLED"
+    },
+    {
+      "direction": "LONG",
+      "order_id": "order_00000000-0000-7f95-b8ae-5ad43f72bd3b",
+      "quantity": "1",
+      "source_ref": "local-simulation:grok-002",
+      "status": "FILLED"
+    }
+  ],
+  "prepare": {
+    "account_init_task": {
+      "error_code": null,
+      "protocol_version": "grok-operator-v1",
+      "request_id": "synthetic-rehearsal-account-init",
+      "result": {
+        "account_id": "simulation_account_00000000-0000-7c9a-a005-62f05f1deac2",
+        "cash": "1000000",
+        "command": "account.init",
+        "created_at": "2026-08-24T13:59:59+00:00",
+        "initial_cash": "1000000",
+        "initialized_once": true,
+        "task_id": "operator_task_00000000-0000-7e05-bdf5-2ce3912e5476",
+        "updated_at": "2026-08-24T13:59:59+00:00"
+      },
+      "status": "COMPLETED"
+    },
+    "proposal_task": {
+      "error_code": null,
+      "protocol_version": "grok-operator-v1",
+      "request_id": "synthetic-rehearsal-open-1",
+      "result": {
+        "command": "proposal.submit",
+        "created_at": "2026-08-24T14:00:00.800000+00:00",
+        "decision": "TRADE",
+        "order_id": "order_00000000-0000-7f95-b8ae-5ad43f72bd3b",
+        "review_market_context": {
+          "as_of": "2026-08-24T14:00:00+00:00",
+          "ask_price": "6001.0",
+          "ask_size": "1",
+          "bid_price": "5999.0",
+          "bid_size": "2",
+          "instrument": "SHFE.AG2606",
+          "quality": "Q4_EXECUTION",
+          "snapshot_id": "market_snapshot_01a0d299-9a1e-759d-a3e1-9a6a2bd3cea7",
+          "source_ref": "market_snapshot_01a0d299-9a1e-759d-a3e1-9a6a2bd3cea7"
+        },
+        "snapshot_id": "market_snapshot_01a0d299-9a1e-759d-a3e1-9a6a2bd3cea7",
+        "task_id": "operator_task_00000000-0000-74c8-8015-bcad6d1766e8",
+        "updated_at": "2026-08-24T14:00:00.800000+00:00"
+      },
+      "status": "COMPLETED"
+    },
+    "synthetic_snapshots": [
+      {
+        "as_of": "2026-08-24T14:00:00+00:00",
+        "ask": "6001.0",
+        "bid": "5999.0",
+        "snapshot_id": "market_snapshot_01a0d299-9a1e-759d-a3e1-9a6a2bd3cea7",
+        "source": "synthetic",
+        "source_uri": "memory://v1-004"
+      },
+      {
+        "as_of": "2026-08-24T14:00:02+00:00",
+        "ask": "6001.0",
+        "bid": "5999.0",
+        "snapshot_id": "market_snapshot_01a0d299-9a42-711a-9b17-3417597cc269",
+        "source": "synthetic",
+        "source_uri": "memory://v1-004"
+      },
+      {
+        "as_of": "2026-08-24T14:00:07+00:00",
+        "ask": "6001.0",
+        "bid": "5999.0",
+        "snapshot_id": "market_snapshot_01a0d299-9a4c-76ad-9b62-e5e67a5c357f",
+        "source": "synthetic",
+        "source_uri": "memory://v1-004"
+      }
+    ]
+  },
+  "work": [
+    {
+      "claim_request_id": null,
+      "created_at": "2026-08-24T22:00:00.500000+08:00",
+      "kind": "RESEARCH_CONTEXT",
+      "payload": {
+        "as_of": "2026-08-24T14:00:07+00:00",
+        "ask_price": "6001.0",
+        "ask_size": "1",
+        "bid_price": "5999.0",
+        "bid_size": "2",
+        "execution_authority": false,
+        "expires_at": "2026-08-24T14:00:37+00:00",
+        "instrument": "SHFE.AG2606",
+        "quality": "Q4_EXECUTION",
+        "snapshot_id": "market_snapshot_01a0d299-9a4c-76ad-9b62-e5e67a5c357f",
+        "source_ref": "market_snapshot_01a0d299-9a4c-76ad-9b62-e5e67a5c357f"
+      },
+      "status": "PENDING",
+      "updated_at": "2026-08-24T22:00:07.500000+08:00",
+      "work_id": "agent_work_task_00000000-0000-7395-9da8-3067314f9698"
+    },
+    {
+      "claim_request_id": null,
+      "created_at": "2026-08-24T22:00:07.500000+08:00",
+      "kind": "TRADE_REVIEW",
+      "payload": {
+        "episode_id": "trade_episode_00000000-0000-7c87-baa9-82768a52b640",
+        "episode_ready": true,
+        "fill_id": "fill_00000000-0000-7a4b-86a5-fb4d0b84257a",
+        "missing": []
+      },
+      "status": "PENDING",
+      "updated_at": "2026-08-24T22:00:07.500000+08:00",
+      "work_id": "agent_work_task_00000000-0000-7fe6-8a68-430891f50dd2"
+    }
+  ]
+}

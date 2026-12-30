@@ -1,0 +1,67 @@
+{
+  "schema_version": "arch008-research-calendar-proof/1",
+  "recorded_at": "2026-11-04T16:01:58.343284+00:00",
+  "status": "REVIEWABLE_RETROSPECTIVE_RESEARCH_ONLY",
+  "scope": "SHFE.AG research trading dates2026-08-01 through2026-11-13",
+  "calendar_private_path": ".runtime/arch008-research-bars/research-calendar-20260801-20261113-v1.json",
+  "calendar_hash_prefix7": "3ce3d01",
+  "calendar_acquired_at": "2026-11-04T15:59:32.302208+00:00",
+  "compiled_trading_dates": 69,
+  "first_trading_date": "2026-08-03",
+  "last_trading_date": "2026-11-13",
+  "source_snapshots": [
+    {
+      "name": "tradinghours",
+      "url": "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/",
+      "acquired_at": "2026-11-04T15:57:45.373134+00:00",
+      "hash_prefix7": "050d8b3",
+      "bytes": 138870,
+      "private_snapshot_ref": ".runtime/arch008-research-bars/source-snapshots/tradinghours.html"
+    },
+    {
+      "name": "holiday2026",
+      "url": "https://www.shfe.com.cn/services/calenderandholidays/holiday/",
+      "acquired_at": "2026-11-04T15:57:46.588096+00:00",
+      "hash_prefix7": "a402566",
+      "bytes": 129125,
+      "private_snapshot_ref": ".runtime/arch008-research-bars/source-snapshots/holiday2026.html"
+    },
+    {
+      "name": "holidaynotice",
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "acquired_at": "2026-11-04T15:57:45.884335+00:00",
+      "hash_prefix7": "a29147a",
+      "bytes": 129382,
+      "private_snapshot_ref": ".runtime/arch008-research-bars/source-snapshots/holidaynotice.html"
+    },
+    {
+      "name": "tradingrules",
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/rules/202606/t20260603_831934.html",
+      "acquired_at": "2026-11-04T15:57:47.501495+00:00",
+      "hash_prefix7": "41b7ac7",
+      "bytes": 294912,
+      "private_snapshot_ref": ".runtime/arch008-research-bars/source-snapshots/tradingrules.html"
+    }
+  ],
+  "reviewed_source_facts": {
+    "tradingrules": "SHFE trading days Monday-Friday except national holidays/exchange exceptions; sourceJune2026rules.",
+    "tradinghours": "AG night21:00-02:30 belongs next trading date from prior working day; day09-10:15/10:30-11:30/13:30-15.",
+    "holiday2026": "Sep25-27 andOct1-7 closed;Sep24/Sep30 no night; working-weekendSep20/Oct10 remain exchange closed.",
+    "holidaynotice327": "Sep28 resumes;Oct8 day auction08:55-09 and night resumes that evening."
+  },
+  "compiler_interpretations": [
+    "Explicit occurrences compiled from reviewed rules, hours and holiday notices, not independently obtained official dated calendar rows.",
+    "Friday night belongs Monday; no fabricated Sunday-night session.",
+    "Sep28 andOct8 DAY_ONLY due stated prior-day no-night exceptions.",
+    "Saturday full-day closure is omitted when Friday overnight continues intoSaturday02:30; weekend DAY closure is represented by absence ofSaturday trading-day schedule.",
+    "Current acquisition and compilation timestamps prohibit historical contemporaneous use. Future dated entries throughNov13 are current-rule candidates, not observed future trading.",
+    "FirstAug3 night anchorJul31 retained as required session provenance outside trading-date coverage start."
+  ],
+  "execution_calendar_changed": false,
+  "production_configuration_changed": false,
+  "tests": [
+    "Friday→Monday/Sep28DAY_ONLY/Oct8DAY_ONLY/noSundaynight/Saturdayovernight/actualhours",
+    "Retrospective acquired-at blocks earlier as-of"
+  ],
+  "next_gate": "Independent exact research calendar/grant/source review before one61nativeDAILYrows no-publication source capture."
+}

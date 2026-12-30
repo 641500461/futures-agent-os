@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.qiu.futures-agent-os.simulation</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/qiu/work/futures-agent-os/.venv/bin/python</string>
+    <string>/Users/qiu/work/futures-agent-os/scripts/run_grok_simulation_service.py</string>
+    <string>--symbols</string><string>KQ.m@SHFE.ag</string><string>KQ.m@SHFE.au</string>
+    <string>--credentials-file</string><string>/Users/qiu/work/futures-agent-os/.runtime/tqsdk.toml</string>
+    <string>--grant-file</string><string>/Users/qiu/work/futures-agent-os/.runtime/tqsdk-grant.json</string>
+    <string>--rule-file</string><string>/Users/qiu/work/futures-agent-os/.runtime/tqsdk-rules-precious-metals.json</string>
+    <string>--calendar-template</string><string>/Users/qiu/work/futures-agent-os/.runtime/tqsdk-calendar-precious-metals.json</string>
+    <string>--calendar-output</string><string>/Users/qiu/work/futures-agent-os/.runtime/tqsdk-calendar-rolling.json</string>
+    <string>--root</string><string>/Users/qiu/work/futures-agent-os/.runtime/grok-tq-data</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>FAO_DATABASE_URL</key><string>postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp</string>
+  </dict>
+  <key>WorkingDirectory</key><string>/Users/qiu/work/futures-agent-os</string>
+  <key>KeepAlive</key><true/>
+  <key>RunAtLoad</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/qiu/work/futures-agent-os/.runtime/grok-simulation.stdout.log</string>
+  <key>StandardErrorPath</key><string>/Users/qiu/work/futures-agent-os/.runtime/grok-simulation.stderr.log</string>
+</dict>
+</plist>

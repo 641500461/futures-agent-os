@@ -1,0 +1,76 @@
+{
+  "schema": "futures-agent-os.local-008.live-readonly-reconfirmation.v1",
+  "task": "LOCAL-008",
+  "status": "READ_ONLY_METADATA_RECONFIRMED",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "commands": {
+    "contract_probe": "uv run futures-agent-os market-data contract-probe --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20 --max-age-seconds 3600 --credentials-file .runtime/tqsdk.toml",
+    "identity_probe": "uv run futures-agent-os market-data identity-probe --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20 --max-age-seconds 3600 --credentials-file .runtime/tqsdk.toml"
+  },
+  "actual_contracts": [
+    {
+      "variety": "SHFE.RB",
+      "actual_contract": "SHFE.rb2701",
+      "source_time": "2026-09-18T13:24:10+00:00",
+      "price_tick": "1.0",
+      "volume_multiple": 10,
+      "position_limit": 164236,
+      "open_limit": 32000,
+      "rules_eligible": false,
+      "decision_eligible": false,
+      "execution_authority": false
+    },
+    {
+      "variety": "DCE.I",
+      "actual_contract": "DCE.i2701",
+      "source_time": "2026-09-18T13:24:10+00:00",
+      "price_tick": "0.5",
+      "volume_multiple": 100,
+      "position_limit": 7500,
+      "open_limit": 5000,
+      "rules_eligible": false,
+      "decision_eligible": false,
+      "execution_authority": false
+    },
+    {
+      "variety": "CZCE.MA",
+      "actual_contract": "CZCE.MA610",
+      "source_time": "2026-09-18T13:24:11+00:00",
+      "price_tick": "1.0",
+      "volume_multiple": 10,
+      "position_limit": 3000,
+      "open_limit": 25000,
+      "rules_eligible": false,
+      "decision_eligible": false,
+      "execution_authority": false
+    }
+  ],
+  "identity_probe": {
+    "status": "PIT_INSTRUMENT_IDENTITY_ONLY",
+    "release_version": 1,
+    "aliases_include_actual_contracts": true,
+    "rules_eligible": false,
+    "decision_eligible": false,
+    "execution_authority": false
+  },
+  "unresolved_rule_fields_all_varieties": [
+    "source_data_use_terms",
+    "physical_underlying_unit",
+    "complete_margin_rates",
+    "open_close_close_today_fee_schedule",
+    "dated_trading_calendar",
+    "last_trading_date_and_delivery_restrictions",
+    "position_and_daily_open_close_limits",
+    "offset_eligibility"
+  ],
+  "side_effects": {
+    "order_api_called": false,
+    "paper_or_real_order_submitted": false,
+    "raw_quote_bytes_persisted": false,
+    "source_rights_grant_created": false
+  },
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

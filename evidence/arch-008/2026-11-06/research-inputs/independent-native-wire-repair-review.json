@@ -1,0 +1,42 @@
+{
+  "schema_version": "arch008-independent-native-wire-repair-review/1",
+  "reviewed_at": "2026-11-06T03:45:09.337729+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_SOURCE_WIRE_REPAIR_ONLY_HOLD_ACTUAL_REPLAY_FOR_SYNTHETIC_QUALIFICATION",
+  "source_freeze_ref": ".runtime/arch008-research-inputs/current-critical-freeze-20261106-wire-repair.json",
+  "all26_source_hashes_match": true,
+  "preflight_ref": ".runtime/arch008-research-inputs/current-native-20261106-wire-repair-preflight.json",
+  "request_sha_prefix7": "cd71ebf",
+  "equivalence": {
+    "original_episode_identical": true,
+    "all40_observations_identical": true,
+    "criteria_threshold_directions_horizon_policy_source_identical": true,
+    "compiler_changes_only": [
+      "contract /2 to /3",
+      "explicit family_direction_mapping in input"
+    ],
+    "output_schema": "Unsupported allOf/if/then/else removed; flat family/direction enums remain, exact pair mapping checked locally before HypothesisSpec conversion."
+  },
+  "diagnostics": [
+    "Failed provider status retained before nullable usage parsing; no AttributeError masking",
+    "Completed response missing usage raises typed evidence; failed response reaches typed STATUS_NOT_COMPLETED",
+    "Shared transport retains allowlisted error code/httpstatus only, no free-text message or secret fields"
+  ],
+  "independent_tests": {
+    "command": ".venv/bin/pytest -q tests/contract/test_arch_008_native_wire_compatibility.py tests/contract/test_arch_008_native_failure_observation.py tests/contract/test_arch_008_current_daily.py tests/contract/test_mvp_r_002_capability_probe_contracts.py",
+    "result": "58 PASS"
+  },
+  "limitations": [
+    "No new model/provider/replay action authorized by this review.",
+    "Separate exact synthetic profile qualification and fresh explicit second-attempt technical replay gate required.",
+    "Original provider failure exact cause remains unobserved; confirmed unsupported schema is separate repair evidence.",
+    "Original failed attempt budget/provenance retained; no automatic same-window rerun or third call."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

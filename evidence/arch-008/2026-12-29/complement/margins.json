@@ -1,0 +1,34 @@
+{
+  "task": "ARCH-008",
+  "parent": "be74724",
+  "nature": "After examining baseline exclusion and drawdown, before admitting any new account. Mechanism and opportunity-cost diagnostics only, no revised signals, tuning, selection or promotion.",
+  "profiles": [
+    "pp.normal",
+    "pp.local"
+  ],
+  "periods": [
+    2021,
+    2023
+  ],
+  "scenarios": [
+    "base",
+    "stress",
+    "plus5_stress",
+    "plus10_stress",
+    "combined"
+  ],
+  "groups": 32,
+  "orderings": 120,
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "rule": "For every subset of retained original signals, repeat admissions from the same previous-equity and reservations. Compute net and max daily closing drawdown marginal of each asset in all subsets without that asset. Show each edge, signs, and mean over 120 orders (exact numerators). Empty outcome 0. Deleting a position never reallocates its cash retroactively.",
+  "units": "fen; DD increment >0 means a larger absolute drawdown.",
+  "drawdown": "Decompose original maximum peak-to-trough into actual changes by holding. Display full trade result separately. Reconcile exact sum against account and mark ledger. Compare realized profit shares with marked losses and marginal values.",
+  "stress": "For initial pp.normal and pp.local stressed ledgers, omit each admitted LH position, and every set of 2 or 3 of them in isolation. Skip only its individual scheduled attempt; reschedule the rest. Preserve full set of 17 original attempts as population; this is a historical missing-order experiment, not a forecast. Track the removed original profits, replacement profits and losses, new drawdowns and quantities. Run both historical starts.",
+  "promotion_eligible": false
+}

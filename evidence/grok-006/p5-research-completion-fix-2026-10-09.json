@@ -1,0 +1,102 @@
+{
+  "task": "GROK-006",
+  "slice": "Prevent research completion after failed proposal submission",
+  "status": "SCOPED_FIX_REVIEWED_TESTED_AND_DEPLOYED",
+  "executor": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "identity": "/root/research_completion_fix",
+    "model_self_report": "NOT_EXPOSED",
+    "reasoning_effort_self_report": "NOT_EXPOSED"
+  },
+  "observed_bug": {
+    "work_id": "agent_work_task_00000000-0000-7bae-8602-e9ddcc671c15",
+    "failed_proposals": [
+      "prop-au2612-20261009-1130",
+      "prop-au2612-20261009-1131"
+    ],
+    "error_code": "SNAPSHOT_UNAVAILABLE",
+    "incorrect_completion": "complete-research-20261009-1131",
+    "historical_record": "Preserved without rewriting business state"
+  },
+  "boundary": "Research and simulation only; no real routing, risk rules or economic rules changes",
+  "verification": [
+    {
+      "command": "Fresh isolated database migrated to0026; pytest tests/integration/test_grok_004_operator_postgresql.py tests/integration/test_grok_004_runtime_postgresql.py tests/integration/test_grok_006_learning_postgresql.py tests/integration/test_grok_007_operations_postgresql.py",
+      "result": "50 passed",
+      "setup": "createdb -h /tmp -U qiu fao_research_completion_gate_20261009; FAO_DATABASE_URL=<that isolated local database> uv run alembic upgrade head"
+    },
+    {
+      "command": "Independent isolated database: pytest tests/integration/test_grok_004_operator_postgresql.py tests/contract/test_grok_004_operator_schema.py",
+      "result": "20 passed twice; reviewer database removed"
+    },
+    {
+      "command": "make check after final timing guard/format repair",
+      "result": "PASS: format/lint/mypy200/secret scan/schema2/unit1/property20/contract1154/health"
+    }
+  ],
+  "deployment": {
+    "pause_request_id": "pause-research-completion-fix-20261009",
+    "pause_cst": "2026-10-09 13:27:03",
+    "pause_status": "COMPLETED",
+    "restart_cst": "2026-10-09 13:30",
+    "restart_status": "OK",
+    "guard_allowed": true,
+    "fresh_pre_restart_quote_cst": "2026-10-09 13:30:22",
+    "old_pid": 29195,
+    "new_pid": 74193,
+    "post_restart_fresh_quote_cst": "2026-10-09 13:30:55",
+    "resume_request_id": "resume-research-completion-fix-20261009",
+    "resume_cst": "2026-10-09 13:31:01",
+    "resume_status": "COMPLETED",
+    "final_service_status": "RUNNING",
+    "final_heartbeat_cst": "2026-10-09 13:31:07",
+    "final_quote_cst": "2026-10-09 13:31:07",
+    "paused": false,
+    "open_lots": 0,
+    "working_orders": 0,
+    "execution_authority": false,
+    "cash": "1000000",
+    "fees": "0",
+    "realized_pnl": "0",
+    "no_real_order_route": true,
+    "live_bot_completion_after_restart": "Not yet observed; no synthetic business commands injected in production."
+  },
+  "reviewer": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "high",
+    "identity": "/root/research_completion_review",
+    "model_self_report": "NOT_EXPOSED",
+    "reasoning_effort_self_report": "NOT_EXPOSED",
+    "verdict": "ACCEPT scoped completion repair"
+  },
+  "review_repairs": [
+    "Reject completion submitted before proposal decision processed_at; regression added."
+  ],
+  "semantics": [
+    "RESEARCH_CONTEXT completion requires outcome.proposal_request_id referencing a COMPLETED persisted proposal/decision.",
+    "Verify exact contract/day and current claim window; one proposal completes at most one research work item.",
+    "Missing, failed, pending, preclaim, wrong contract/day, reused or premature reference is rejected; failed work can record original cause through tasks.fail.",
+    "NO_TRADE may complete; no obligation to trade."
+  ],
+  "bot_sync": {
+    "request_cst": "2026-10-09 13:10:13",
+    "acknowledged_cst": "2026-10-09 13:10:34",
+    "read_latest_skill": true,
+    "read_only_probe": "OK at13:10:22, IDLE",
+    "manual_research_or_checkin": false,
+    "bot_reported_local_connection_failure_cst": "2026-10-09 13:07:27",
+    "local_connection_recovered": true
+  },
+  "limitations": [
+    "Prior scheduler/local connectivity failures remain separate; no exact stable cadence claimed.",
+    "Existing OPEN/no-plan DEFER persistence violates0025 lineage constraint; not changed here. Gate supports a persisted DEFER by inspection; no end-to-end proof for that existing path.",
+    "Historical wrong completed AU work is preserved.",
+    "GROK-006 whole acceptance is not complete."
+  ],
+  "migration_required": false,
+  "isolated_database_cleanup": {
+    "implementation": "fao_research_completion_gate_20261009 dropped; absence verified",
+    "review": "fao_research_completion_review_20261009 dropped"
+  }
+}

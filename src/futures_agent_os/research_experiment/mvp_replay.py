@@ -33,6 +33,7 @@ from .validation_tools import (
 )
 from .walk_forward import (
     WALK_FORWARD_ACCURACY_SOURCE,
+    OosFoldEvaluation,
     evaluate_oos_folds,
     fold_manifest_json,
 )
@@ -316,6 +317,7 @@ def issue_replay_tool_results(
         label_times=label_times,
         config_sha256=config.content_sha256,
     )
+    oos_proxy_drawdown = _oos_daily_close_proxy_max_drawdown(oos_folds, signals, forward_returns, per_signal_cost)
     populated = tuple(item for item in oos_folds if item.signal_count)
     if populated:
         positive_fold_ratio = _ratio(sum(item.follow_net > 0 for item in populated), len(populated))
@@ -329,6 +331,9 @@ def issue_replay_tool_results(
         "counterfactual_positive_fold_ratio_unit": "ratio",
         "positive_fold_ratio": positive_fold_ratio,
         "positive_fold_ratio_unit": "ratio",
+        "oos_daily_close_proxy_max_drawdown_ratio": oos_proxy_drawdown,
+        "oos_daily_close_proxy_max_drawdown_ratio_unit": "ratio",
+        "oos_daily_close_proxy_max_drawdown_method": "additive_oos_daily_close_net_return.v1",
         "fold_count": len(oos_folds),
         "fold_count_unit": "folds",
         "planned_fold_count": len(oos_folds),
@@ -547,6 +552,24 @@ def _result(
 
 def _metrics(**values: object) -> tuple[tuple[str, str], ...]:
     return tuple(sorted((key, _metric_text(value)) for key, value in values.items()))
+
+
+def _oos_daily_close_proxy_max_drawdown(
+    folds: tuple[OosFoldEvaluation, ...],
+    signals: tuple[int, ...],
+    forward_returns: tuple[Decimal, ...],
+    per_signal_cost: Decimal,
+) -> Decimal:
+    """Peak-to-trough of additive net daily-close proxy returns on OOS test bars."""
+    equity = peak = Decimal(1)
+    maximum = Decimal(0)
+    for fold in folds:
+        for index in range(fold.window.test_start, fold.window.test_end):
+            if signals[index]:
+                equity += Decimal(signals[index]) * forward_returns[index] - per_signal_cost
+            peak = max(peak, equity)
+            maximum = max(maximum, (peak - equity) / peak)
+    return maximum
 
 
 class ChronologicalFoldDiagnostics(NamedTuple):

@@ -1,0 +1,908 @@
+{
+  "task": "ARCH-008",
+  "base": "b5f5db7",
+  "mode": "pure_script",
+  "recorded": "2026-12-28 13:34:04 UTC",
+  "market_dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "starts": [
+    2021,
+    2023
+  ],
+  "calendar": "Existing 24 validated quarters of ../overnight/collection.json on concrete delivery months. No fresh provider reads, no 2020 or weekly increments. Same 62-session readiness, 125 returns for peers, and all original signals and exits unless expressly varied. 2026 incomplete. Studied dates, no untouched holdout.",
+  "scope": "Historical research only, only the requested five-market universe. No model trading decisions, promotion, order, automation, or runtime change.",
+  "markets": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "capital": 1000000,
+  "tiers": {
+    "DCE.pp": 1500,
+    "SHFE.cu": 5000,
+    "DCE.lh": 5000,
+    "CZCE.CF": 5000,
+    "DCE.y": 5000
+  },
+  "books": {
+    "one": [
+      1,
+      5000,
+      false
+    ],
+    "two": [
+      2,
+      5000,
+      false
+    ],
+    "opposite": [
+      2,
+      5000,
+      true
+    ]
+  },
+  "rules": {
+    "DCE.pp": {
+      "SA": [
+        "固定回踩位空头 2R",
+        "SA",
+        "same"
+      ],
+      "S2": [
+        "只空 2R",
+        "S2",
+        "same"
+      ],
+      "SV": [
+        "月差排除逆风空头 2R",
+        "SV",
+        "same"
+      ],
+      "AV": [
+        "固定空头 · 排除月差逆风",
+        "SA",
+        "veto5"
+      ],
+      "AN": [
+        "固定空头 · 月差不为正",
+        "SA",
+        "notpositive"
+      ],
+      "AW": [
+        "固定空头 · 五日不走强",
+        "SA",
+        "weak5"
+      ],
+      "AC": [
+        "固定空头 · 水平及五日双确认",
+        "SA",
+        "confirm5"
+      ],
+      "AM": [
+        "固定空头 · 排除中期逆风",
+        "SA",
+        "veto20"
+      ],
+      "AD": [
+        "固定空头 · 五日与二十日不走强",
+        "SA",
+        "weak_both"
+      ],
+      "AP": [
+        "固定空头 · 负月差持续",
+        "SA",
+        "persist"
+      ]
+    },
+    "SHFE.cu": {
+      "CN": [
+        "相对结构止损",
+        "CN",
+        "same"
+      ],
+      "CA": [
+        "相对止损加 1R 隔夜",
+        "CA",
+        "same"
+      ],
+      "CL": [
+        "相对止损日内",
+        "CL",
+        "same"
+      ],
+      "CFS": [
+        "锚定止损加 1R 隔夜",
+        "CFS",
+        "same"
+      ],
+      "CGP": [
+        "相对止损加跳空筛选",
+        "CGP",
+        "same"
+      ],
+      "CR": [
+        "相对结构 · 1R 与跳空保护",
+        "CA",
+        "joint_exit"
+      ],
+      "CW": [
+        "相对结构 · 周线同向才准过夜",
+        "CA",
+        "weekly"
+      ],
+      "CFri": [
+        "相对结构 · 周五入场当日平",
+        "CA",
+        "friday_entry"
+      ],
+      "CP": [
+        "相对结构 · 跳空高于初始风险则日内",
+        "CA",
+        "room_entry"
+      ],
+      "CX": [
+        "相对结构 · 跳空差额计入预算",
+        "CA",
+        "excess_reserve"
+      ],
+      "CB": [
+        "相对结构 · 跳空全额计入预算",
+        "CA",
+        "full_reserve"
+      ]
+    },
+    "DCE.lh": {
+      "HS": [
+        "饲料确认只空",
+        "HS",
+        "same"
+      ],
+      "HB": [
+        "饲料相对确认",
+        "HB",
+        "same"
+      ],
+      "HT": [
+        "饲料确认只空 2R",
+        "HT",
+        "same"
+      ],
+      "HF": [
+        "饲料确认只空 · 趋势效率",
+        "HS",
+        "efficient"
+      ]
+    },
+    "CZCE.CF": {
+      "FC": [
+        "周初动量与突破",
+        "FC",
+        "same"
+      ],
+      "FL": [
+        "双信号收盘保本",
+        "FL",
+        "same"
+      ],
+      "B0": [
+        "收缩突破",
+        "B0",
+        "same"
+      ],
+      "FP": [
+        "动量与突破 · 只留周初动量",
+        "FC",
+        "peer_only"
+      ],
+      "FB": [
+        "动量与突破 · 只留收缩突破",
+        "FC",
+        "breakout_only"
+      ]
+    },
+    "DCE.y": {
+      "YC": [
+        "顺周线突破",
+        "YC",
+        "same"
+      ],
+      "YT": [
+        "顺周线 2R",
+        "YT",
+        "same"
+      ],
+      "YL": [
+        "顺周线只多",
+        "YL",
+        "same"
+      ]
+    }
+  },
+  "definitions": {
+    "inherited": "Fields are title, archived event in ../overnight/strategy.json, operation. same keeps that event. Always use existing exchange times, nearby delivery contract, pre-entry risk, mark-to-market and transaction costs. PP budget 0.15%, others 0.50%, portfolio 0.50%, one lot/product. Entries reserve through the entire exit date. Sort by completed signal time then planned risk then code. No reallocation on a failed opening attempt during that date.",
+    "pp": "Use only SA short signals for new filters. Curve is sign of main minus later at 10:00. slope5/slope20 use the previous close versus 5 or 20 sessions earlier in the same two deliveries. neg is the prior five strictly negative closes. Require curve present, no roll splicing. Rules never touch future execution paths.",
+    "filters": {
+      "veto5": "reject level>0 and slope5>0",
+      "notpositive": "level<=0",
+      "weak5": "slope5<=0",
+      "confirm5": "level<0 and slope5<=0",
+      "veto20": "reject level>0 and slope20>0",
+      "weak_both": "slope5<=0 and slope20<=0",
+      "persist": "level<0 and neg>=4",
+      "efficient": "previous 20-session direction efficiency at least 30%, as archived strong",
+      "peer_only": "branch peer only",
+      "breakout_only": "branch B0 only"
+    },
+    "cu": "Use CA entry and its original relative structural stop, 0.4 to 0.8 daily true range with four-tick minimum. Every new branch keeps CA overnight policy unless further restricted. Frozen buffer at entry is the 57th sorted absolute gap from 60 preceding same-contract session opens. No Friday exit inferred for positions carried from other days.",
+    "copper": {
+      "joint_exit": "Require both CA and CGP at every completed 14:30 check to carry. Exit on the first triggered exit (same entries and initial stop), with CA priority on ties. Never use payoff to select a path. CA requires gross gain >= actual R. CGP requires estimated stress friction and available room >= buffer. Failures start liquidation at 14:45.",
+      "weekly": "If completed weekly direction differs at entry, take CL instead of CA (force intraday exit).",
+      "friday_entry": "Use CL for Friday entries only.",
+      "room_entry": "Use CL if buffer exceeds structural R at entry.",
+      "excess_reserve": "Reserve max(0, buffer - distance) on top of CA, never loosen stop.",
+      "full_reserve": "Reserve full buffer on top of CA, never loosen stop."
+    }
+  },
+  "singles": [
+    10,
+    11,
+    4,
+    5,
+    3
+  ],
+  "composition_format": [
+    "family",
+    "PP",
+    "CU",
+    "LH",
+    "CF",
+    "Y",
+    "slots"
+  ],
+  "lineups": [
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FC",
+      "-",
+      "one"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FC",
+      "-",
+      "two"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FC",
+      "-",
+      "opposite"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FL",
+      "-",
+      "one"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FL",
+      "-",
+      "two"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HS",
+      "FL",
+      "-",
+      "opposite"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FC",
+      "-",
+      "one"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FC",
+      "-",
+      "two"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FC",
+      "-",
+      "opposite"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FL",
+      "-",
+      "one"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FL",
+      "-",
+      "two"
+    ],
+    [
+      "pair",
+      "-",
+      "-",
+      "HT",
+      "FL",
+      "-",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "SA",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "CA",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "grid",
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FC",
+      "YC",
+      "one"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FC",
+      "YC",
+      "two"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FC",
+      "YC",
+      "opposite"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FL",
+      "YC",
+      "two"
+    ],
+    [
+      "benchmark",
+      "SA",
+      "CFS",
+      "HS",
+      "FL",
+      "YC",
+      "opposite"
+    ],
+    [
+      "auxiliary",
+      "SV",
+      "-",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "-",
+      "HT",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "-",
+      "HS",
+      "FL",
+      "YT",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "-",
+      "HS",
+      "FL",
+      "-",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "-",
+      "-",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "-",
+      "HS",
+      "-",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "SV",
+      "CR",
+      "HS",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "CR",
+      "HT",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "YT",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "-",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "CR",
+      "-",
+      "FL",
+      "YC",
+      "one"
+    ],
+    [
+      "auxiliary",
+      "AV",
+      "CR",
+      "HS",
+      "-",
+      "YC",
+      "one"
+    ]
+  ],
+  "primary": {
+    "singles": [
+      "AV",
+      "CR",
+      "HS",
+      "FL",
+      "YC"
+    ],
+    "pair": "HS.FL.one",
+    "four": "AV.HS.FL.YC.one",
+    "five": "AV.CR.HS.FL.YC.one",
+    "low_drawdown_comparison": "Primary four vs primary five and four SA.HS.FC.YC.one under identical one slot. Also compare two and opposite under same risk. Record peak-to-trough, longest below high, 252-day loss windows, and displaced opportunities."
+  },
+  "statistical": {
+    "names": [
+      "base",
+      "double",
+      "stress",
+      "delay",
+      "combined",
+      "shorter",
+      "longer",
+      "reverse",
+      "thin",
+      "quarter",
+      "legging"
+    ],
+    "draws": 200000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "wider": 5000,
+    "extras": [
+      "plus5_base",
+      "plus5_stress",
+      "plus10_base",
+      "plus10_stress",
+      "through_base",
+      "through_stress"
+    ],
+    "account_correction": "Separate flat starts. Count both costs across ALL currently listed books including duplicate outcomes and controls PLUS all 158 prior designs, even if previously counted. No change to protect_eval.verdict. Also test wider 5,000 comparisons.",
+    "paired": "For each matched comparison in contrasts.json, use later cash minus earlier on aligned daily ledgers. Use the same dates and block settings. Compare added value separately from level. Do not reinterpret an increment as a new portfolio."
+  },
+  "diagnostics": "Report the complete panel and all gate failures. Decompose PP veto and CU admission and exit differences, including missed and replacement opportunities. For LH and CF compare separate return calendars, signs, overlaps, drawdown offsets, simultaneous risk and actual one/two-slot replay under the same capital, including the cost of blocking each leg. Compare the primary and benchmark books under earlier adverse-entry sensitivities, remove each component by replay, inspect calendar months, annual and rolling results. Apply latency, individual missed-fill and dropped-signal checks to the two main portfolios, the two fixed unfiltered single-seat references with and without copper, and all new shared books passing economic and concentration checks. New diagnostics do not change eligibility."
+}

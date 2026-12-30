@@ -1,0 +1,36 @@
+{
+  "task": "LOCAL-008",
+  "status": "READINESS_READY_CAPTURE_PENDING",
+  "date": "2026-09-21",
+  "command": "uv run futures-agent-os market-data readiness --credentials-file .runtime/tqsdk.toml --grant-file .runtime/tqsdk-grant.json --rule-file .runtime/tqsdk-rules.json --calendar-file .runtime/tqsdk-calendar.json --timeout-seconds 15 --max-age-seconds 1000000",
+  "readiness": {
+    "status": "READINESS_READY",
+    "identity_ready": true,
+    "source_use_grant_present": true,
+    "rules_eligible": true,
+    "decision_eligible": true,
+    "simulation_ready": true,
+    "execution_authority": false,
+    "actual_contracts": ["SHFE.rb2701", "DCE.i2701", "CZCE.MA610"],
+    "varieties": ["SHFE.RB", "DCE.I", "CZCE.MA"]
+  },
+  "capture_attempt": {
+    "command": "market-data capture --duration-seconds 8 --min-samples 1 --max-age-seconds 1000000",
+    "status": "FAILED_CLOSED",
+    "reason": "No fresh quote-window updates were available during the bounded attempt; no Q2/Q4 data was promoted.",
+    "orders_created": false,
+    "execution_authority": false
+  },
+  "configuration_files": [
+    ".runtime/tqsdk-grant.json",
+    ".runtime/tqsdk-rules.json",
+    ".runtime/tqsdk-calendar.json",
+    "evidence/local-008/operator-local-use-2026-09-21.json",
+    "evidence/local-008/operator-simulation-rules-calendar-2026-09-21.json"
+  ],
+  "notes": [
+    "The grant records the operator's local-only simulation authorization and contains no credentials.",
+    "Rules and calendar are explicit operator simulation profiles; they are not Paper or real-order permissions.",
+    "A fresh market-session window is still required to prove Q2/Q4 capture and the live three-variety cycle."
+  ]
+}

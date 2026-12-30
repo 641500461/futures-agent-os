@@ -1,0 +1,30 @@
+{
+  "schema": "futures-agent-os.local-005.live-probe-evidence.v1",
+  "task": "LOCAL-005",
+  "status": "COMPLETE_READ_ONLY_QUOTE_FOUNDATION",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_LOCAL_TASK",
+  "source_commit_before_completion": "1e6251d",
+  "runtime": "Python 3.14; TqSdk 3.10.2; python-socks 2.8.2",
+  "credentials": "New-project local ignored 0600 TOML; no values recorded",
+  "probe_command": "uv run --extra market-data futures-agent-os market-data probe --credentials-file .runtime/tqsdk.toml --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --timeout-seconds 20",
+  "probe_result": {
+    "status": "READ_ONLY_QUOTES_VALIDATED",
+    "execution_authority": false,
+    "acquired_at_utc": "2026-09-18T06:25:35.210725+00:00",
+    "quotes": [
+      {"requested_symbol": "KQ.m@SHFE.rb", "actual_contract": "SHFE.rb2701", "source_time_utc": "2026-09-18T06:25:35.008000+00:00", "book_valid": true},
+      {"requested_symbol": "KQ.m@DCE.i", "actual_contract": "DCE.i2701", "source_time_utc": "2026-09-18T06:25:35.008000+00:00", "book_valid": true},
+      {"requested_symbol": "KQ.m@CZCE.MA", "actual_contract": "CZCE.MA610", "source_time_utc": "2026-09-18T06:25:34.700000+00:00", "book_valid": true}
+    ]
+  },
+  "tests": {
+    "uv run --extra market-data pytest -q tests/contract/test_local_005_tqsdk_quotes.py": "26 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 994 contract; format/lint/type/secret scan/health passed"
+  },
+  "boundary": "No order API called. Source quotes do not grant MarketObservation decision eligibility, Agent simulation, Paper, or real-money trading.",
+  "acceptance_decision": "COMPLETE_READ_ONLY_FOUNDATION"
+}

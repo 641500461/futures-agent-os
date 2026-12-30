@@ -1,0 +1,33 @@
+{
+  "schema": "futures-agent-os.local-008.manifest-purpose-quality-gate-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_MANIFEST_GATE",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_PARTIAL_TASK",
+  "gate_semantics": {
+    "display": "requires DISPLAY and at least Q1",
+    "research": "requires RESEARCH and at least Q2",
+    "backtest": "requires BACKTEST and at least Q2",
+    "simulation_execution": "requires both SIMULATION_DECISION and SIMULATION_EXECUTION and Q4",
+    "unknown_license_prose": "DENY",
+    "quality_checked_after_snapshot_as_of": "DENY_AT_FREEZE"
+  },
+  "compatibility": "The existing exact internal research-and-replay sentence remains research/backtest only and cannot grant execution",
+  "source_rights": "No real TqSdk provider grant installed; no real quote bytes persisted",
+  "tests": {
+    "uv run pytest -q tests/contract/test_market_snapshot_contracts.py": "19 passed",
+    "uv run mypy": "PASS: no issues in 180 source files",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1049 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry for SHFE.RB, DCE.I and CZCE.MA",
+    "explicit dated TradingCalendar for all three varieties",
+    "Q3/Q4 real quote datasets",
+    "real quote-driven agent proposal, owner risk, deterministic simulation, protection, settlement and review"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

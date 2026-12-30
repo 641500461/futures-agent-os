@@ -1,0 +1,69 @@
+{
+  "status": "DEPLOYED",
+  "scope": "Feishu Main activity digest presentation",
+  "implementation": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "observed_model": "NOT_EXPOSED",
+    "observed_effort": "NOT_EXPOSED"
+  },
+  "independent_review": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "observed_model": "NOT_EXPOSED",
+    "observed_effort": "NOT_EXPOSED",
+    "status": "ACCEPT",
+    "targeted_tests_passed": 42,
+    "projector_identical_to_previous": true
+  },
+  "coordinator_runtime_model": "NOT_EXPOSED",
+  "coordinator_runtime_effort": "NOT_EXPOSED",
+  "regression": {
+    "command": ".venv/bin/python -m pytest -o addopts='' -q tests/unit tests/contract tests/property",
+    "passed": 2196,
+    "skipped": 2
+  },
+  "isolated_postgresql": {
+    "test": "tests/integration/test_feishu_main_activity_postgresql.py",
+    "passed": 1
+  },
+  "source_sha256": {
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "e5e8a8b5d2d202318fbd5b6e31bbe6e5b13e65e3d1d544cda2927fa84b17f5e0",
+    "tests/unit/test_feishu_main_activity.py": "5efc75dec0ae0e31544f14a6f057529dd85085272ee321f974ce00ba12c3545d",
+    "tests/integration/test_feishu_main_activity_postgresql.py": "96e90c73137fe42474b6bbc1556779ca553a0a88d41a84a43b82f050e04f1596",
+    "tests/unit/test_feishu_main_night.py": "f3485b38194088e160b9b8ed5a2bb4b01c6b8912fed74fc5e26354be9af1ab78"
+  },
+  "read_only_production_replays": {
+    "morning_restart": {
+      "run_count": 6,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 11:28—11:30（北京时间）\n\n生猪：新增3轮分析。\n• 暂缓2轮；最近11:30：未找到符合条件的交易机会。\n• 数据不足或过期1轮；最近11:28：当时缺少可用行情或资料，未作判断。\n\n铁矿石：新增3轮分析。\n• 主动不交易1轮；最近11:28：未找到符合条件的交易机会。\n• 暂缓1轮；最近11:28：未找到符合条件的交易机会。\n• 数据不足或过期1轮；最近11:28：当时缺少可用行情或资料，未作判断。"
+    },
+    "original_unreadable_brief": {
+      "run_count": 1,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 13:30（北京时间）\n\n生猪：新增1轮分析。\n• 暂缓1轮；最近13:30：未找到符合条件的交易机会。"
+    },
+    "afternoon_mixed": {
+      "run_count": 12,
+      "orders": 0,
+      "fills": 0,
+      "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n分析结束时间：11月30日 13:30—14:20（北京时间）\n\n生猪：新增6轮分析。\n• 主动不交易2轮；最近14:20：未找到符合条件的交易机会。\n• 暂缓4轮；最近14:01：未找到符合条件的交易机会。\n\n铁矿石：新增6轮分析。\n• 主动不交易4轮；最近14:20：未找到符合条件的交易机会。\n• 暂缓2轮；最近14:01：未找到符合条件的交易机会。"
+    }
+  },
+  "channel_readback": {
+    "status": "FEISHU_RELOADED",
+    "observed_at": "2026-11-30T06:31:58.523211+00:00",
+    "old_pid": 33738,
+    "new_pid": 52229,
+    "source_projection_startup": "NO_DEGRADATION_OBSERVED",
+    "durable_projection_bindings": 3,
+    "routing_file_preserved": true,
+    "direct_messages_sent_by_repair": 0
+  },
+  "main_pid_before_and_after": 33719,
+  "last_pre_release_generated_at": "2026-11-30T06:31:18.950080+00:00",
+  "new_format_natural_delivery": "PENDING_NEXT_SCHEDULED_DIGEST"
+}

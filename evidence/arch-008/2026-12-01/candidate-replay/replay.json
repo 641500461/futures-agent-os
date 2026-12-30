@@ -1,0 +1,3454 @@
+{
+  "summary": {
+    "start": "2026-11-30T11:27:56+08:00",
+    "cutoff": "2026-12-01T11:39:27.534824+08:00",
+    "frozen_sha256": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+    "new_orders": 0,
+    "runs_by_stage": {
+      "data_gate": 9,
+      "data_pass_defer": 16,
+      "data_pass_no_trade": 21,
+      "model_failure": 10,
+      "runtime_error_without_receipt": 2
+    },
+    "strict_assessment_all_inputs": {
+      "BLOCKED": 12,
+      "DATA_SUFFICIENT": 46
+    },
+    "matched_recorded_assessments": 58,
+    "all_input_gate_failures": {
+      "too_few_samples": 7,
+      "nonconsecutive_sample_minutes": 3,
+      "latest_event_outside_sample_minute": 2
+    },
+    "one_sample_recovered_inputs": 10,
+    "age_180_recovered_inputs": 0,
+    "older_still_fresh_pair_inputs": 2,
+    "model_receipts": {
+      "main_select:DEFER": 23,
+      "strategy:NO_TRADE": 16,
+      "main_synthesize:DEFER": 11,
+      "main_select:NO_TRADE": 25,
+      "research:NO_TRADE": 1,
+      "main_synthesize:NO_TRADE": 4,
+      "main_select:LocalProviderDeadlineExceeded": 5,
+      "main_select:ValueError": 3,
+      "main_synthesize:LocalProviderDeadlineExceeded": 2
+    },
+    "model_calls_executed_in_this_replay": 0
+  },
+  "rows": [
+    {
+      "run_id": "c9d7d75b-958d-54f0-83a5-55b84f9fd191",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 13:30:05.042817+08:00",
+      "updated_at": "2026-11-30 13:30:36.376389+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-11-30T05:30:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:30:03.092000+00:00",
+          "as_of": "2026-11-30T05:30:03.467451+00:00",
+          "sample_minute": "2026-11-30T05:30:00+00:00"
+        },
+        "latest_age_seconds": 1.975477
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 23802
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered intraday current-quote binding is blocked by NEED_MORE_DATA:quotes. The window contains only one partial-minute sample: 10035 bid for 5 and 10040 ask for 45. That shows ask-heavy displayed size at one instant, not persistence or a directional edge after costs. No specialist selection is needed to decide this deferral. "
+    },
+    {
+      "run_id": "c000e432-197e-5876-82e7-85a5707ec526",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 13:30:41.756295+08:00",
+      "updated_at": "2026-11-30 13:31:11.395445+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-11-30T05:30:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:30:40.592000+00:00",
+          "as_of": "2026-11-30T05:30:40.609995+00:00",
+          "sample_minute": "2026-11-30T05:30:00+00:00"
+        },
+        "latest_age_seconds": 1.185237
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 23781
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered intraday quote binding is blocked by NEED_MORE_DATA:quotes. The 666.5 bid / 667.0 ask is a single observation in a partial-minute warmup window, not evidence of persistence or a cost-covering move. "
+    },
+    {
+      "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 13:40:02.145416+08:00",
+      "updated_at": "2026-11-30 13:41:45.380115+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 7,
+        "last_sample_minutes": [
+          "2026-11-30T05:38:00+00:00",
+          "2026-11-30T05:39:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:39:59.598000+00:00",
+          "as_of": "2026-11-30T05:39:59.983318+00:00",
+          "sample_minute": "2026-11-30T05:39:00+00:00"
+        },
+        "latest_age_seconds": 2.577295
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 27603
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 27510
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 52,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 29805
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred: the rebound did not clear the earlier sampled high, and the earlier reversal does not justify shorting into the rebound. Neither direction has a falsifiable thesis and invalidation, a defensible entry band and structural stop, a cost-adjusted exit target and deadline, or a justified target risk and maximum loss. The exact registered quote contract is data-sufficient for analysis, not for establishing an edge. No standalone Strategy artifact ID or expert conflict was supplied; the fan-in Strategy opinion cites the snapshot. Independent Critic, Portfolio and Risk were skipped because Strategy produced no usable candidate; no approval is inferred. "
+    },
+    {
+      "run_id": "aa11a232-094c-5c74-b5d8-3beeee4b409d",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 13:40:02.978044+08:00",
+      "updated_at": "2026-11-30 13:40:36.868363+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 8,
+        "last_sample_minutes": [
+          "2026-11-30T05:38:00+00:00",
+          "2026-11-30T05:39:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:39:53.098000+00:00",
+          "as_of": "2026-11-30T05:39:53.479543+00:00",
+          "sample_minute": "2026-11-30T05:39:00+00:00"
+        },
+        "latest_age_seconds": 9.913341
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 27456
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient, but the latest bid/ask was 666.0/666.5 and all five observed minute samples from 05:35 through 05:39 UTC showed that same pair. Separately, the last four completed one-minute trade bars closed at 666.0. These observations do not establish either a directional thesis that can clear costs or a defensible stop and exit. No applicable specialist support was supplied. "
+    },
+    {
+      "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 13:50:03.158942+08:00",
+      "updated_at": "2026-11-30 13:51:32.621072+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T05:48:00+00:00",
+          "2026-11-30T05:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:49:54.100000+00:00",
+          "as_of": "2026-11-30T05:49:54.440079+00:00",
+          "sample_minute": "2026-11-30T05:49:00+00:00"
+        },
+        "latest_age_seconds": 9.089636
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 31168
+        },
+        {
+          "role": "research",
+          "profile_sha256": "9478fad2294a8c46b4e676be0e6de70957a9b1feecfffd79299bc47115098ae6",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 30122
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 63,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 33165
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE at the snapshot cutoff. The quote passes the 30-second freshness limit, but the sampled bid rebound from 10015 to 10025 to 10030 remains below the earlier 10050. Neither the rebound nor the larger displayed ask size establishes a directional edge after costs. Background Research deferred; its opinion is advisory for this binding, and no fan-in conflicts were reported. Required Strategy, independent Pre-trade Critic, Portfolio and Risk Analyst opinions are absent. No protected strategy intent is issued: a directional thesis, invalidation, stop, target risk, max loss and exit are not justified. "
+    },
+    {
+      "run_id": "121a0dcb-c14b-5aa7-8643-6bd6b67324e3",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 13:50:03.835485+08:00",
+      "updated_at": "2026-11-30 13:50:32.607535+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T05:48:00+00:00",
+          "2026-11-30T05:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:49:52.600000+00:00",
+          "as_of": "2026-11-30T05:49:52.932483+00:00",
+          "sample_minute": "2026-11-30T05:49:00+00:00"
+        },
+        "latest_age_seconds": 11.27019
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 30918
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered current-quote contract is data-sufficient, but the latest one-tick rebound after 13 consecutive minute samples at 666.0 bid / 666.5 ask does not establish a directional edge after costs or justify a protected entry and exit. No required specialist opinions were supplied. "
+    },
+    {
+      "run_id": "59eb1284-2c17-5d04-b15e-b2ff94677f4c",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:00:00.669721+08:00",
+      "updated_at": "2026-11-30 14:01:42.611901+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T05:58:00+00:00",
+          "2026-11-30T05:59:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:59:57.608000+00:00",
+          "as_of": "2026-11-30T05:59:57.943533+00:00",
+          "sample_minute": "2026-11-30T05:59:00+00:00"
+        },
+        "latest_age_seconds": 3.092861
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32022
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31951
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 53,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 34141
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred without a candidate artifact; its cited input is the market snapshot, and no conflicts were reported. The exact registered quote contract is data-sufficient, but neither direction has a defensible net-of-cost exit. No sampled bid reaches the 667.0 long entry ask. For a short at 666.5, the typical sampled ask of 666.5 gives zero gross P&L; the lowest sampled ask of 666.0 gives 50 CNY gross per lot but turns negative under one adverse tick per leg even before fees. These comparisons are not replayed fills. Independent Pre-trade Critic, Portfolio, and Risk were skipped because no usable candidate was produced, not because they cleared or rejected a proposal. "
+    },
+    {
+      "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:00:01.808223+08:00",
+      "updated_at": "2026-11-30 14:01:41.169103+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T05:58:00+00:00",
+          "2026-11-30T05:59:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T05:59:59.108000+00:00",
+          "as_of": "2026-11-30T05:59:59.441663+00:00",
+          "sample_minute": "2026-11-30T05:59:00+00:00"
+        },
+        "latest_age_seconds": 2.723008
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32010
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31940
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 54,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 34070
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The DCE.LH2701 quote contract is satisfied, but Strategy deferred and produced no usable candidate. The sampled bid fell from 10030 to 9995, then rebounded to 10005, weakening the case for short continuation. The latest displayed size favors the bid (37 versus 12), but the bid only returned to its 05:56 sampled level, so long follow-through is unconfirmed. Separate research bars show the earlier decline but do not establish an executable exit path. Neither direction supports an entry band, a structural stop, and a plausible exit that clears governed costs. "
+    },
+    {
+      "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:10:01.830544+08:00",
+      "updated_at": "2026-11-30 14:10:33.125878+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:09:00+00:00",
+          "2026-11-30T06:10:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:10:01.110000+00:00",
+          "as_of": "2026-11-30T06:10:01.448492+00:00",
+          "sample_minute": "2026-11-30T06:10:00+00:00"
+        },
+        "latest_age_seconds": 0.742297
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32427
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient for analysis, but the 10015/10020 quote and the retreat after the 06:05 one-minute close of 10030 do not establish a directional thesis with a defensible stop and an exit that clears governed costs. No protected candidate or required specialist support is supplied. "
+    },
+    {
+      "run_id": "3bb46d07-0409-50e8-895c-f4208ba16546",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:10:04.694452+08:00",
+      "updated_at": "2026-11-30 14:10:37.020353+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:08:00+00:00",
+          "2026-11-30T06:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:09:58.610000+00:00",
+          "as_of": "2026-11-30T06:09:58.947157+00:00",
+          "sample_minute": "2026-11-30T06:09:00+00:00"
+        },
+        "latest_age_seconds": 6.116509
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32323
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient, but the sampled rise to 667.5 bid / 668.0 ask and four consecutive one-minute trade-bar closes at 667.5 do not establish a directional edge after costs or justify a structural stop and exit. No specialist referral is needed for this no-trade decision. "
+    },
+    {
+      "run_id": "1d514742-a59a-5bdc-be6f-5d0a7e6dca77",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:20:04.199942+08:00",
+      "updated_at": "2026-11-30 14:20:34.722065+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:18:00+00:00",
+          "2026-11-30T06:19:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:19:46.110000+00:00",
+          "as_of": "2026-11-30T06:19:46.463131+00:00",
+          "sample_minute": "2026-11-30T06:19:00+00:00"
+        },
+        "latest_age_seconds": 18.120967
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32357
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered discretionary binding has sufficient data for current quote analysis, but neither the unchanged top-of-book prices across the last six samples nor the separate trade bars establish a directional thesis with a plausible exit after costs and an evidence-based stop. No protected candidate is proposed. "
+    },
+    {
+      "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:20:04.451299+08:00",
+      "updated_at": "2026-11-30 14:20:37.010927+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:19:00+00:00",
+          "2026-11-30T06:20:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:20:04.110000+00:00",
+          "as_of": "2026-11-30T06:20:04.456895+00:00",
+          "sample_minute": "2026-11-30T06:20:00+00:00"
+        },
+        "latest_age_seconds": 0.380753
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32794
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is data-sufficient for proposal analysis, but the snapshot does not establish a cost-adjusted directional thesis with a defensible stop and exit. Sampled bids declined from 10020 to 10005, with intervening rebounds; the last three completed one-minute trade bars closed at 10010. The current 10005/10010 quote implies a CNY 144.048 one-lot flat-price crossing cost before slippage. No required specialist opinions were supplied. The owner fills and ledger show three prior one-lot simulated stop-outs from maint003-live-pilot, limited to this same simulation account and DCE.LH2701: long 9645→9635, long 9640→9625, and short 9630→9640, net of fees -CNY 221.696, -301.648, and -221.664 respectively. They reinforce the need to test costs and executable exits rather than reuse the pilot imbalance signal; they neither establish strategy performance nor replace current risk checks. "
+    },
+    {
+      "run_id": "61cc92fd-13d6-5a7c-9db1-da331d1dfcf5",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:30:01.872620+08:00",
+      "updated_at": "2026-11-30 14:30:30.463075+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:28:00+00:00",
+          "2026-11-30T06:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:29:57.110000+00:00",
+          "as_of": "2026-11-30T06:29:57.459417+00:00",
+          "sample_minute": "2026-11-30T06:29:00+00:00"
+        },
+        "latest_age_seconds": 4.797671
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32595
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is data-sufficient, but the sampled bid/ask fell from 667.5/668.0 to 666.0/666.5 while displayed depth shifted toward the bid. Recent one-minute trade closes also fell to 666.0. Neither continuation nor reversal has a supported target and invalidation that justify the governed crossing cost and uncertain slippage. "
+    },
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:30:01.900692+08:00",
+      "updated_at": "2026-11-30 14:31:44.366621+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T06:28:00+00:00",
+          "2026-11-30T06:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:29:59.610000+00:00",
+          "as_of": "2026-11-30T06:29:59.963319+00:00",
+          "sample_minute": "2026-11-30T06:29:00+00:00"
+        },
+        "latest_age_seconds": 2.326471
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32805
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32809
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 49,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 35011
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered quote contract is data-sufficient, but Strategy deferred on the setup itself. Earlier weakness favors investigating a short, yet the latest 9970/9975 quote, down from 9980/9985, remained above the 06:27 sample of 9965/9970. A hypothetical short from 9970 covered at 9955 would gross CNY 240 per lot and leave about CNY 16 after governed fees and illustrative one-adverse-tick-per-leg stress. The 9955 print was a trade low, not evidence of an executable cover. The rebound does not establish a long reversal either. Neither side supports an entry band, falsifiable thesis and invalidation, cost-aware exit, structural stop, or defensible target risk and max loss; no strategy intent is proposed. "
+    },
+    {
+      "run_id": "7644e9a0-0aad-5109-a124-bab7c6d9ab5a",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:40:04.096243+08:00",
+      "updated_at": "2026-11-30 14:41:43.752707+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:39:00+00:00",
+          "2026-11-30T06:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:40:02.110000+00:00",
+          "as_of": "2026-11-30T06:40:02.445174+00:00",
+          "sample_minute": "2026-11-30T06:40:00+00:00"
+        },
+        "latest_age_seconds": 2.020184
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32884
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32802
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 54,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 35031
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact DCE.I2701 binding has sufficient data for current-quote analysis, but Strategy deferred without a usable proposal. Neither direction has a supported cost-aware exit or structural stop. A hypothetical long from the latest ask to the highest sampled bid would gross CNY 50 per lot before fees and added slippage; that bid is not a forecast. No expert conflicts were reported. Independent Pre-trade Critic, Portfolio and Risk were skipped because there was no usable proposal; none provided clearance. Regime and Research are not required for this binding. Full-plan qualification and canonical owner checks remain required.\n\n"
+    },
+    {
+      "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:40:34.325685+08:00",
+      "updated_at": "2026-11-30 14:42:15.162950+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:39:00+00:00",
+          "2026-11-30T06:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:40:31.610000+00:00",
+          "as_of": "2026-11-30T06:40:31.772685+00:00",
+          "sample_minute": "2026-11-30T06:40:00+00:00"
+        },
+        "latest_age_seconds": 2.757305
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 33335
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 33362
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 50,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 35386
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred despite sufficient data for the exact current-quote binding; it produced no candidate artifact. The required independent Pre-trade Critic, Portfolio, and Risk Analyst reviews were skipped because there was no usable proposal. No fan-in conflicts were reported. Sampled bids fell from 9975 to 9915, but a hypothetical cover at 9910, the latest completed trade-bar low and not an executable ask, yields only CNY 80 gross versus roughly CNY 63 in governed fees and turns negative under one adverse tick per leg. There is no supported deeper target or structural stop. The close at 9920 above that low does not confirm a long reversal, and falling trade-bar open interest does not establish continuation.\n\n"
+    },
+    {
+      "run_id": "28e140d7-36f2-5cdb-9d7d-5dee36a51f6e",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 14:50:04.398367+08:00",
+      "updated_at": "2026-11-30 14:50:35.267364+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:48:00+00:00",
+          "2026-11-30T06:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:49:52.613000+00:00",
+          "as_of": "2026-11-30T06:49:52.905974+00:00",
+          "sample_minute": "2026-11-30T06:49:00+00:00"
+        },
+        "latest_age_seconds": 11.824873
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32978
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is data-sufficient, but the latest bid/ask is unchanged across the last ten minute samples, and the last five completed one-minute trade bars stayed between 666.0 and 666.5. Neither side has a supported thesis with enough room to cover costs and justify a structural stop and exit. "
+    },
+    {
+      "run_id": "ba17b0cf-02cd-5d53-adc9-5fab4a744ca3",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-11-30 14:50:16.280439+08:00",
+      "updated_at": "2026-11-30 14:51:51.215903+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T06:49:00+00:00",
+          "2026-11-30T06:50:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T06:50:11.116000+00:00",
+          "as_of": "2026-11-30T06:50:11.416793+00:00",
+          "sample_minute": "2026-11-30T06:50:00+00:00"
+        },
+        "latest_age_seconds": 5.181611
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 33353
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 33308
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 56,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 35486
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred and produced no candidate artifact; no fan-in conflicts were reported. The sampled decline favors investigating a short, but separate completed trade bars show two tests of 9910 and a rebound to 9965. A short from the 9935 bid has only 25 points to that prior low, even if the exit ask reaches 9910, versus more than 30 points to a stop trigger above the rebound high. The latest bid-size advantage does not confirm a long reversal. With less than ten minutes to phase end, neither side supports a falsifiable thesis with a structural invalidation and stop, cost-aware exit, target risk, and defensible max loss. Critic, Portfolio, and Risk were skipped because no candidate was available, not because owner facts were missing. "
+    },
+    {
+      "run_id": "74d4c02d-6561-57fa-9cbf-44f23517520f",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:01:14.643681+08:00",
+      "updated_at": "2026-11-30 21:01:52.045956+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-11-30T13:01:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:01:13.205000+00:00",
+          "as_of": "2026-11-30T13:01:14.306023+00:00",
+          "sample_minute": "2026-11-30T13:01:00+00:00"
+        },
+        "latest_age_seconds": 1.481618
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 23755
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered intraday current-quote contract is blocked by NEED_MORE_DATA:quotes. The fresh 665.0 bid / 665.5 ask is a single observation in a warming quote window, not enough to justify a directional thesis or a protected entry. No specialist review is needed to establish this data block. "
+    },
+    {
+      "run_id": "c515666f-9996-57b4-936e-6af4431e920f",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:10:01.800401+08:00",
+      "updated_at": "2026-11-30 21:12:12.554396+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "nonconsecutive_sample_minutes",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 8,
+        "last_sample_minutes": [
+          "2026-11-30T13:07:00+00:00",
+          "2026-11-30T13:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:09:48.711000+00:00",
+          "as_of": "2026-11-30T13:09:48.844870+00:00",
+          "sample_minute": "2026-11-30T13:09:00+00:00"
+        },
+        "latest_age_seconds": 13.127612
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "GRAPH_DEADLINE",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "6c1daba2-afe8-58fb-b1e3-507c564ffc9c",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:20:01.066843+08:00",
+      "updated_at": "2026-11-30 21:21:58.630054+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 14,
+        "last_sample_minutes": [
+          "2026-11-30T13:18:00+00:00",
+          "2026-11-30T13:19:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:19:50.721000+00:00",
+          "as_of": "2026-11-30T13:19:50.723328+00:00",
+          "sample_minute": "2026-11-30T13:19:00+00:00"
+        },
+        "latest_age_seconds": 10.373066
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "7dbc09de-6387-5987-856e-7d3cb40c37eb",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:30:04.892861+08:00",
+      "updated_at": "2026-11-30 21:32:02.142628+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 14,
+        "last_sample_minutes": [
+          "2026-11-30T13:28:00+00:00",
+          "2026-11-30T13:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:29:37.724000+00:00",
+          "as_of": "2026-11-30T13:29:38.721306+00:00",
+          "sample_minute": "2026-11-30T13:29:00+00:00"
+        },
+        "latest_age_seconds": 27.327031
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 112,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "74f9025e-9b6c-546e-9baa-bdaa6e7afd4a",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:40:09.881996+08:00",
+      "updated_at": "2026-11-30 21:40:37.011571+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T13:39:00+00:00",
+          "2026-11-30T13:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:40:03.226000+00:00",
+          "as_of": "2026-11-30T13:40:04.452833+00:00",
+          "sample_minute": "2026-11-30T13:40:00+00:00"
+        },
+        "latest_age_seconds": 6.718506
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "DEFERRED",
+          "failure_code": "ValueError",
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": {
+            "code": "other",
+            "error_observed": true,
+            "http_status": null,
+            "stage": "PROVIDER_TURN_COMPLETED"
+          },
+          "provider_status": "failed",
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "5249edbc-0943-5bd0-bdff-8751a8d780dd",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 21:50:09.628006+08:00",
+      "updated_at": "2026-11-30 21:51:51.487997+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T13:48:00+00:00",
+          "2026-11-30T13:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T13:49:56.742000+00:00",
+          "as_of": "2026-11-30T13:49:57.737923+00:00",
+          "sample_minute": "2026-11-30T13:49:00+00:00"
+        },
+        "latest_age_seconds": 13.170619
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "DEFERRED",
+          "failure_code": "ValueError",
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": {
+            "code": "other",
+            "error_observed": true,
+            "http_status": null,
+            "stage": "PROVIDER_TURN_COMPLETED"
+          },
+          "provider_status": "failed",
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "8aa3300b-8c4c-54b4-b52f-a1fa7ab12c7d",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:00:08.709902+08:00",
+      "updated_at": "2026-11-30 22:00:53.534178+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T13:59:00+00:00",
+          "2026-11-30T14:00:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:00:08.761000+00:00",
+          "as_of": "2026-11-30T14:00:08.882317+00:00",
+          "sample_minute": "2026-11-30T14:00:00+00:00"
+        },
+        "latest_age_seconds": 0.211349
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "DEFERRED",
+          "failure_code": "ValueError",
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": {
+            "code": "other",
+            "error_observed": true,
+            "http_status": null,
+            "stage": "PROVIDER_TURN_COMPLETED"
+          },
+          "provider_status": "failed",
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "40415e7b-8f4a-5842-abe6-d78bcca1d14c",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:11:17.268341+08:00",
+      "updated_at": "2026-11-30 22:11:47.989155+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "nonconsecutive_sample_minutes",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T14:08:00+00:00",
+          "2026-11-30T14:11:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:11:15.263000+00:00",
+          "as_of": "2026-11-30T14:11:16.154727+00:00",
+          "sample_minute": "2026-11-30T14:11:00+00:00"
+        },
+        "latest_age_seconds": 2.026089
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32586
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is BLOCKED for NEED_MORE_DATA:quotes. The current 663.5 bid / 664.0 ask and ready 1- and 5-minute research trade bars do not clear that gate. Confidence applies to the gate, not to price direction. "
+    },
+    {
+      "run_id": "d6bebbbf-89c1-5702-b337-c85541d75486",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:20:01.987912+08:00",
+      "updated_at": "2026-11-30 22:20:36.695824+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 14,
+        "last_sample_minutes": [
+          "2026-11-30T14:18:00+00:00",
+          "2026-11-30T14:19:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:19:45.774000+00:00",
+          "as_of": "2026-11-30T14:19:46.681614+00:00",
+          "sample_minute": "2026-11-30T14:19:00+00:00"
+        },
+        "latest_age_seconds": 16.249478
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32555
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient for simulation proposal analysis, but the snapshot does not support a directional thesis with a defensible stop and a target that clears costs. The trade bars show a selloff to 662.0 followed by a partial rebound; the last five sampled quotes show 664.0 bid / 664.5 ask, not a confirmed breakout or renewed selloff. "
+    },
+    {
+      "run_id": "923156ac-3939-5955-8346-de0b35f0490e",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:30:01.607127+08:00",
+      "updated_at": "2026-11-30 22:30:35.810903+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T14:28:00+00:00",
+          "2026-11-30T14:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:29:55.783000+00:00",
+          "as_of": "2026-11-30T14:29:56.687276+00:00",
+          "sample_minute": "2026-11-30T14:29:00+00:00"
+        },
+        "latest_age_seconds": 6.103569
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32900
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact discretionary binding qualifies for current quote analysis, but neither direction has a supported protected thesis. The 14:26–14:27 UTC one-minute trade bar reached 661.5, the next two bars closed at 662.5, and the latest bid/ask recovered from 662.0/662.5 to 662.5/663.0. That rebound weakens an immediate continuation short without establishing a durable reversal long. The governed one-lot flat-price crossing hurdle is CNY 63.255 before unknown slippage; the snapshot does not establish a favorable move after costs or a defensible stop and exit. "
+    },
+    {
+      "run_id": "c9ab0355-4ef3-59ff-b1d5-9f7a68fa6aaf",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:40:01.013845+08:00",
+      "updated_at": "2026-11-30 22:40:30.814161+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-11-30T14:38:00+00:00",
+          "2026-11-30T14:39:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:39:56.287000+00:00",
+          "as_of": "2026-11-30T14:39:57.187170+00:00",
+          "sample_minute": "2026-11-30T14:39:00+00:00"
+        },
+        "latest_age_seconds": 4.750838
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 33005
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE at this cutoff. The exact registered current-quote contract is data-sufficient for analysis, but the fresh 663.5/664.0 quote returned to the 14:24–14:25 sampled level after a dip and recovery. The separate trade bars show a rebound from 661.5 but no break above the recent 664.5 high. Neither observation establishes a directional thesis with a defensible stop and exit that clears costs. All three owner-recorded one-lot simulation closes were for DCE.I2701 in the same account under source scope maint003-live-pilot, not Main trades. The long from 682.0 exited at 678.5 versus a 681.0 stop (CNY -350 gross, 13.605 fees); the short from 682.5 exited at its 683.5 stop (-100 gross, 13.660 fees); the long from 682.5 exited at its 681.5 stop (-100 gross, 13.640 fees). These reinforce the need to model fees and fills beyond stop triggers, not to infer strategy performance. "
+    },
+    {
+      "run_id": "f22f653e-fb46-58d4-a0eb-b74765b91460",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-11-30 22:50:03.069258+08:00",
+      "updated_at": "2026-11-30 22:50:37.939113+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "latest_event_outside_sample_minute",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "BLOCKED",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": [
+          "2026-11-30T14:48:00+00:00",
+          "2026-11-30T14:49:00+00:00"
+        ],
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-11-30T14:49:00+00:00",
+          "2026-11-30T14:50:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-11-30T14:49:59.787000+00:00",
+          "as_of": "2026-11-30T14:50:00.621608+00:00",
+          "sample_minute": "2026-11-30T14:50:00+00:00"
+        },
+        "latest_age_seconds": 3.323038
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 28979
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The deterministic assessment blocks the exact registered intraday current-quote binding. A fresh top-of-book quote and ready research bars do not clear NEED_MORE_DATA:quotes. The minute samples show a lower quoted level late in the window, not a validated trade thesis or exit path. "
+    },
+    {
+      "run_id": "525d6029-4bdb-5daf-b876-52c5c285755b",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:04:33.344930+08:00",
+      "updated_at": "2026-12-01 09:09:10.918212+08:00",
+      "stage": "runtime_error_without_receipt",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-12-01T01:04:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:04:32.043000+00:00",
+          "as_of": "2026-12-01T01:04:32.513111+00:00",
+          "sample_minute": "2026-12-01T01:04:00+00:00"
+        },
+        "latest_age_seconds": 1.330992
+      },
+      "calls": [],
+      "recorded_failure_code": "RuntimeError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "4a8a13d8-55aa-5fe3-8044-ecd245aced3d",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:04:38.522107+08:00",
+      "updated_at": "2026-12-01 09:09:16.513380+08:00",
+      "stage": "runtime_error_without_receipt",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-12-01T01:04:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:04:33.043000+00:00",
+          "as_of": "2026-12-01T01:04:33.218597+00:00",
+          "sample_minute": "2026-12-01T01:04:00+00:00"
+        },
+        "latest_age_seconds": 5.509551
+      },
+      "calls": [],
+      "recorded_failure_code": "RuntimeError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "deee9bc6-86c8-5846-8505-8439a9124005",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:10:03.147210+08:00",
+      "updated_at": "2026-12-01 09:12:07.216018+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 3,
+        "last_sample_minutes": [
+          "2026-12-01T01:08:00+00:00",
+          "2026-12-01T01:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:09:42.545000+00:00",
+          "as_of": "2026-12-01T01:09:42.596207+00:00",
+          "sample_minute": "2026-12-01T01:09:00+00:00"
+        },
+        "latest_age_seconds": 20.633561
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 112,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "GRAPH_DEADLINE",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "32408da3-62a1-5137-8066-07fe3dd27195",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:10:13.366647+08:00",
+      "updated_at": "2026-12-01 09:12:17.180568+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 4,
+        "last_sample_minutes": [
+          "2026-12-01T01:08:00+00:00",
+          "2026-12-01T01:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:09:02.045000+00:00",
+          "as_of": "2026-12-01T01:09:02.519902+00:00",
+          "sample_minute": "2026-12-01T01:09:00+00:00"
+        },
+        "latest_age_seconds": 72.041568
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 112,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "ValueError",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "10eda645-622d-54aa-85d2-7d3dbcfc5667",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:20:02.908176+08:00",
+      "updated_at": "2026-12-01 09:22:31.394974+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 13,
+        "last_sample_minutes": [
+          "2026-12-01T01:18:00+00:00",
+          "2026-12-01T01:19:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:19:54.552000+00:00",
+          "as_of": "2026-12-01T01:19:55.501351+00:00",
+          "sample_minute": "2026-12-01T01:19:00+00:00"
+        },
+        "latest_age_seconds": 8.394852
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 111,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 29917
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 55,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 29974
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 27,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "GRAPH_DEADLINE",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "bcf19928-0275-51d9-955f-17b0709d2f5e",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:20:04.738514+08:00",
+      "updated_at": "2026-12-01 09:22:31.403039+08:00",
+      "stage": "model_failure",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-12-01T01:19:00+00:00",
+          "2026-12-01T01:20:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:20:05.052000+00:00",
+          "as_of": "2026-12-01T01:20:05.682382+00:00",
+          "sample_minute": "2026-12-01T01:20:00+00:00"
+        },
+        "latest_age_seconds": 0.643379
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 112,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 30750
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 56,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 30651
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": null,
+          "effort": null,
+          "status": "DEFERRED",
+          "failure_code": "LocalProviderDeadlineExceeded",
+          "timeout": {
+            "origin": "LOCAL_TRANSPORT_TIMER",
+            "original_error_type": "TransportClosedError",
+            "wait_stage": "turn_notification"
+          },
+          "wall_budget_seconds": 31,
+          "provider_failure": null,
+          "provider_status": null,
+          "decision": null,
+          "usage_total": null
+        }
+      ],
+      "recorded_failure_code": "GRAPH_DEADLINE",
+      "model_decision_context": "Required specialist evidence unavailable"
+    },
+    {
+      "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:30:00.753237+08:00",
+      "updated_at": "2026-12-01 09:31:46.707982+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-12-01T01:28:00+00:00",
+          "2026-12-01T01:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:29:58.067000+00:00",
+          "as_of": "2026-12-01T01:29:58.084477+00:00",
+          "sample_minute": "2026-12-01T01:29:00+00:00"
+        },
+        "latest_age_seconds": 2.720765
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 31943
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31965
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 54,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 34087
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred on the exact registered DCE.LH2701 binding and emitted no candidate artifact; no fan-in conflict was reported. The decline warrants testing short continuation, but the last two samples held at 9895 bid / 9900 ask, confirming neither continuation nor reversal. A hypothetical 9895 short covered at 9885 grosses CNY 160 per lot before fees and slippage, but 9885 was a trade-bar low, not an observed cover ask. No supported exit and structural stop establish a cost-adjusted payoff. Independent Pre-trade Critic, Portfolio and Risk were skipped because there was no usable upstream candidate; none gave approval.\n\n"
+    },
+    {
+      "run_id": "99f4695f-12c7-5bda-93a8-e01a152d41fd",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:30:03.269627+08:00",
+      "updated_at": "2026-12-01 09:31:45.380605+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:28:00+00:00",
+          "2026-12-01T01:29:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:29:58.067000+00:00",
+          "as_of": "2026-12-01T01:29:58.084477+00:00",
+          "sample_minute": "2026-12-01T01:29:00+00:00"
+        },
+        "latest_age_seconds": 5.248821
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31882
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31845
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 59,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 34013
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact DCE.I2701 intraday binding meets its quote-data contract, but Strategy deferred without a protected proposal. The quote decline and thinning displayed bid size warrant caution on a long; the four unchanged closing samples do not confirm further downside. Neither side has a supported exit that clears modeled costs or a defensible structural stop. No conflicts were supplied. The independent Critic, Portfolio and Risk tasks were skipped because no usable proposal was produced; none supplied approval. "
+    },
+    {
+      "run_id": "75ca4dfb-a4fc-548f-b2ab-16d0a70ac18d",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:40:01.058301+08:00",
+      "updated_at": "2026-12-01 09:40:30.583338+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "latest_event_outside_sample_minute",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "BLOCKED",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": [
+          "2026-12-01T01:38:00+00:00",
+          "2026-12-01T01:39:00+00:00"
+        ],
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:39:00+00:00",
+          "2026-12-01T01:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:39:59.584000+00:00",
+          "as_of": "2026-12-01T01:40:00.036040+00:00",
+          "sample_minute": "2026-12-01T01:40:00+00:00"
+        },
+        "latest_age_seconds": 1.496801
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32155
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The only registered binding is blocked by NEED_MORE_DATA:quotes. The fresh bid/ask and separate research trade bars provide market context but do not clear that gate. No specialist review is needed to establish this deferral. "
+    },
+    {
+      "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:40:03.114456+08:00",
+      "updated_at": "2026-12-01 09:40:37.475995+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:39:00+00:00",
+          "2026-12-01T01:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:40:02.584000+00:00",
+          "as_of": "2026-12-01T01:40:02.591866+00:00",
+          "sample_minute": "2026-12-01T01:40:00+00:00"
+        },
+        "latest_age_seconds": 0.57476
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32547
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered current-quote contract is data-sufficient for analysis only. The 9900/9905 quote shows 52 bid versus 2 ask, but that one-sided depth does not establish a durable rebound against the recent bar decline, and that decline alone does not justify a short after the bounce from 9885. Neither side has a supported thesis with falsifiable invalidation, a structural stop, target risk, a maximum-loss budget and an exit rule. No qualifying specialist opinions are supplied. "
+    },
+    {
+      "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 09:50:00.087165+08:00",
+      "updated_at": "2026-12-01 09:50:29.049335+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:48:00+00:00",
+          "2026-12-01T01:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:49:52.102000+00:00",
+          "as_of": "2026-12-01T01:49:53.044534+00:00",
+          "sample_minute": "2026-12-01T01:49:00+00:00"
+        },
+        "latest_age_seconds": 8.023662
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32711
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract has sufficient data for analysis, but the 9895/9900 quote has balanced displayed size (35/35), and the nearby trade bars show rebounds from 9885 as well as renewed weakness. Neither side has a defensible thesis with an exit and stop that account for the governed crossing cost and uncertain slippage. "
+    },
+    {
+      "run_id": "ce012ad4-cbb7-5411-bc57-0f3403e5fb84",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 09:50:03.827204+08:00",
+      "updated_at": "2026-12-01 09:50:30.503956+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:48:00+00:00",
+          "2026-12-01T01:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T01:49:56.102000+00:00",
+          "as_of": "2026-12-01T01:49:56.539210+00:00",
+          "sample_minute": "2026-12-01T01:49:00+00:00"
+        },
+        "latest_age_seconds": 7.753969
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32307
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient for analysis, but the 662.5/663.0 quote and recent weakness in the separate trade bars do not establish a directional thesis with a defensible stop and exit after costs. The one-lot flat-price crossing hurdle is CNY 63.255 before slippage. For this simulation account and DCE.I2701 only, the three closed one-lot maint003-live-pilot episodes were not Main trades: the long from 682.0 exited at 678.5 against a 681.0 stop (CNY -350 gross, 13.605 fees); the short from 682.5 exited at its 683.5 stop (-100 gross, 13.660 fees); and the long from 682.5 exited at its 681.5 stop (-100 gross, 13.640 fees). These fills reinforce caution about costs and stop overruns, not a performance conclusion. "
+    },
+    {
+      "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 10:00:01.998236+08:00",
+      "updated_at": "2026-12-01 10:00:31.355019+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:59:00+00:00",
+          "2026-12-01T02:00:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:00:01.121000+00:00",
+          "as_of": "2026-12-01T02:00:01.563978+00:00",
+          "sample_minute": "2026-12-01T02:00:00+00:00"
+        },
+        "latest_age_seconds": 0.910665
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32911
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered discretionary quote contract has sufficient data for analysis, but the rebound in sampled quotes to 9920/9925 does not establish a directional edge after costs or support a protected candidate. Separate trade bars show an earlier decline and a late bounce with falling open interest, not clear confirmation of continuation. "
+    },
+    {
+      "run_id": "324aa553-a642-5d6d-bcb6-7c5d67aec8f2",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 10:00:04.591525+08:00",
+      "updated_at": "2026-12-01 10:00:35.998453+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T01:59:00+00:00",
+          "2026-12-01T02:00:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:00:03.621000+00:00",
+          "as_of": "2026-12-01T02:00:04.061955+00:00",
+          "sample_minute": "2026-12-01T02:00:00+00:00"
+        },
+        "latest_age_seconds": 1.002761
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32722
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding is data-sufficient for simulation proposal analysis only. The 663.5 bid / 664.0 ask shows more displayed size on the ask, while the latest one-minute trade closes rebounded from 662.5 to 663.5. That mixed evidence does not establish a directional thesis that can clear costs, a defensible stop and exit, or a supported loss budget. The owner-recorded one-lot DCE.I2701 simulation trades from maint003-live-pilot, on account simulation_account_00000000-0000-7636-a58b-971d39e5c4f2, reinforce caution: the long from 682.0 stopped at 678.5 versus a 681.0 trigger (CNY 350 loss plus 13.605 fees); the short from 682.5 stopped at 683.5 (100 plus 13.660); and the long from 682.5 stopped at 681.5 (100 plus 13.640). These are historical execution and cost observations, not Main trades or strategy performance evidence. "
+    },
+    {
+      "run_id": "9fa5b723-760a-51fc-85f0-c3e15680ef25",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 10:10:00.945769+08:00",
+      "updated_at": "2026-12-01 10:10:35.048350+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T02:08:00+00:00",
+          "2026-12-01T02:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:09:52.623000+00:00",
+          "as_of": "2026-12-01T02:09:52.997964+00:00",
+          "sample_minute": "2026-12-01T02:09:00+00:00"
+        },
+        "latest_age_seconds": 8.354
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 33209
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered discretionary contract has sufficient data for current quote analysis, not evidence of a trading edge. The latest 9935/9940 quote returns to a level seen earlier in the sampled window. Separately, completed one-minute trade bars show the rebound stalling near 9940 before the latest close at 9930. This does not establish a directional thesis with a structural stop and an exit that justifies governed costs. "
+    },
+    {
+      "run_id": "88ecd970-dda6-5c96-bb2e-ed190d5eae41",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 10:10:05.250663+08:00",
+      "updated_at": "2026-12-01 10:10:35.052951+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T02:08:00+00:00",
+          "2026-12-01T02:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:09:58.124000+00:00",
+          "as_of": "2026-12-01T02:09:58.495833+00:00",
+          "sample_minute": "2026-12-01T02:09:00+00:00"
+        },
+        "latest_age_seconds": 7.147822
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32855
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered discretionary quote contract has sufficient data for analysis, but not a supported trade: the sampled bid/ask rose to 664.5/665.0 and is now 664.0/664.5, while the separate one-minute trade bars show closes at 665.0, then 664.0 and 664.5. That rebound and pullback do not establish a directional thesis with a defensible stop and exit after costs. "
+    },
+    {
+      "run_id": "39205ee2-d3c0-5cb0-83e7-20bb10f3b07e",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 10:30:04.737148+08:00",
+      "updated_at": "2026-12-01 10:30:35.310327+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-12-01T02:30:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:30:04.141000+00:00",
+          "as_of": "2026-12-01T02:30:04.151898+00:00",
+          "sample_minute": "2026-12-01T02:30:00+00:00"
+        },
+        "latest_age_seconds": 0.632053
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 23849
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered intraday quote binding is blocked by NEED_MORE_DATA:quotes. The 9915/9920 bid/ask is the only observation in a window still warming up; it shows the quoted spread, not a directional thesis or a defensible stop and exit. No specialist review can resolve this data gate. "
+    },
+    {
+      "run_id": "270a9143-69d1-5217-987a-107d1544399d",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 10:30:16.464189+08:00",
+      "updated_at": "2026-12-01 10:30:44.604718+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "too_few_samples",
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 1,
+        "last_sample_minutes": [
+          "2026-12-01T02:30:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:30:12.141000+00:00",
+          "as_of": "2026-12-01T02:30:13.027256+00:00",
+          "sample_minute": "2026-12-01T02:30:00+00:00"
+        },
+        "latest_age_seconds": 4.35146
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 23658
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered intraday current-quote binding is blocked by NEED_MORE_DATA:quotes. The single warmup observation (663.5 bid / 664.0 ask) describes the current spread, not a directional setup or a basis for a structural stop. That deterministic block is sufficient to defer without specialist selection. "
+    },
+    {
+      "run_id": "b122a750-bed2-5782-bad9-2ea3ae2a51c2",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 10:40:02.413699+08:00",
+      "updated_at": "2026-12-01 10:40:35.049081+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 10,
+        "last_sample_minutes": [
+          "2026-12-01T02:38:00+00:00",
+          "2026-12-01T02:39:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:39:49.146000+00:00",
+          "as_of": "2026-12-01T02:39:50.013737+00:00",
+          "sample_minute": "2026-12-01T02:39:00+00:00"
+        },
+        "latest_age_seconds": 13.292125
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 27926
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is data-sufficient for analysis, but the sampled rise reversed to its starting bid/ask. The snapshot does not support a falsifiable directional thesis with a structural stop and a target that clears costs. "
+    },
+    {
+      "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 10:40:03.470761+08:00",
+      "updated_at": "2026-12-01 10:41:53.127799+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 11,
+        "last_sample_minutes": [
+          "2026-12-01T02:39:00+00:00",
+          "2026-12-01T02:40:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:40:02.646000+00:00",
+          "as_of": "2026-12-01T02:40:03.010620+00:00",
+          "sample_minute": "2026-12-01T02:40:00+00:00"
+        },
+        "latest_age_seconds": 0.857523
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 112,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 28474
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 28442
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 53,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 30693
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE at this cutoff. Strategy deferred on market evidence despite a data-sufficient quote contract: the sampled bid/ask rose from 9900/9905 to 9925/9930, but the bid has only reached the repeated high of completed one-minute trade bars. There is no confirmed follow-through to justify paying the ask, and the ask-heavy display does not confirm a reversal or justify a short. Neither side has a defensible entry band, structural stop and cost-covering exit. No separate Strategy artifact ID or fan-in conflict was supplied. Independent Pre-trade Critic, Portfolio and Risk were skipped because Strategy produced no usable candidate; none endorsed it. Regime and Research are not required for this binding. "
+    },
+    {
+      "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 10:50:01.439961+08:00",
+      "updated_at": "2026-12-01 10:51:41.728363+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 15,
+        "last_sample_minutes": [
+          "2026-12-01T02:48:00+00:00",
+          "2026-12-01T02:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:49:54.155000+00:00",
+          "as_of": "2026-12-01T02:49:54.499535+00:00",
+          "sample_minute": "2026-12-01T02:49:00+00:00"
+        },
+        "latest_age_seconds": 7.314983
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 30956
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 30980
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 54,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 33219
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered LH2701 quote contract is sufficient for analysis, but Strategy deferred without a protected candidate. The recent pullback weakens a continuation long, while the earlier rise argues against a confirmed short. A hypothetical long from the 9955 ask to the prior 9965 bid nets about CNY 96 per lot after governed fees and before slippage, and turns negative with one additional adverse tick per leg. That historical bid is not a validated exit. The independent Pre-trade Critic, Portfolio and Risk reviews were skipped because no usable candidate was produced; none supplied clearance. No fan-in conflicts were reported. "
+    },
+    {
+      "run_id": "ffb1a2be-5ce1-53df-8442-8a9d8ec0c83a",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 10:50:04.600763+08:00",
+      "updated_at": "2026-12-01 10:51:39.638905+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T02:48:00+00:00",
+          "2026-12-01T02:49:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:49:54.655000+00:00",
+          "as_of": "2026-12-01T02:49:55.008522+00:00",
+          "sample_minute": "2026-12-01T02:49:00+00:00"
+        },
+        "latest_age_seconds": 9.975989
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 30928
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 30911
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 58,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 33097
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. At 663.5 bid / 664.0 ask, the rebound from 663.0/663.5 had stalled after reaching 664.0/664.5. Revisiting the sampled low ask would give a short no gross gain; revisiting the rebound bid would give a long no gross gain. The earlier decline and partial recovery do not support a cost-aware continuation thesis in either direction. Strategy returned DEFERRED with no candidate artifact; no conflicts were reported. The independent Pre-trade Critic, Portfolio and Risk reviews were skipped because no usable candidate existed, not because they were optional.\n\n"
+    },
+    {
+      "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 11:00:01.398036+08:00",
+      "updated_at": "2026-12-01 11:00:34.026378+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T02:58:00+00:00",
+          "2026-12-01T02:59:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:59:59.164000+00:00",
+          "as_of": "2026-12-01T02:59:59.453243+00:00",
+          "sample_minute": "2026-12-01T02:59:00+00:00"
+        },
+        "latest_age_seconds": 2.256821
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32243
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The registered DCE.LH2701 current-quote contract has sufficient data for analysis, not a qualified trade. The sampled bid/ask fell from 9965/9970 to 9925/9930, then recovered one tick to 9930/9935. The pullback and small rebound do not establish either a continuation or reversal with enough room after costs. No defensible protected setup or required specialist support was supplied. "
+    },
+    {
+      "run_id": "10320fba-453c-5580-92a9-7b2d30644c61",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 11:00:03.970770+08:00",
+      "updated_at": "2026-12-01 11:00:34.353073+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T02:58:00+00:00",
+          "2026-12-01T02:59:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T02:59:34.164000+00:00",
+          "as_of": "2026-12-01T02:59:34.950105+00:00",
+          "sample_minute": "2026-12-01T02:59:00+00:00"
+        },
+        "latest_age_seconds": 29.843953
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 31902
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote contract is data-sufficient for analysis, but the 663.5/664.0 quote with 162/847 displayed size does not establish a durable short signal. The latest completed one-minute trade bar rebounded from 663.0 to close at 664.5, and four consecutive five-minute bars closed at 664.0. Neither direction has a supported thesis with a structural invalidation and a plausible exit after costs. No strategy intent is proposed. "
+    },
+    {
+      "run_id": "4a445487-9697-51c8-9cd4-214e985a9863",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 11:10:03.009761+08:00",
+      "updated_at": "2026-12-01 11:10:32.186773+08:00",
+      "stage": "data_pass_no_trade",
+      "output": "NO_TRADE",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T03:08:00+00:00",
+          "2026-12-01T03:09:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T03:09:57.169000+00:00",
+          "as_of": "2026-12-01T03:09:57.438297+00:00",
+          "sample_minute": "2026-12-01T03:09:00+00:00"
+        },
+        "latest_age_seconds": 5.869968
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32191
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered current-quote binding has sufficient data for analysis, but the last five minute samples show the same 664.5/665.0 touch despite changing displayed sizes. The separate one-minute trade bars show a rise to 665.5 that faded to a 664.5 close. Neither establishes a directional thesis with a defensible stop and exit after costs. "
+    },
+    {
+      "run_id": "d50083b3-cb65-50d7-af55-207b1111f385",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 11:10:19.917265+08:00",
+      "updated_at": "2026-12-01 11:10:51.869519+08:00",
+      "stage": "data_gate",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "BLOCKED",
+        "recorded_assessment": true,
+        "gaps": [
+          "NEED_MORE_DATA:quotes"
+        ],
+        "failure": "nonconsecutive_sample_minutes",
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "BLOCKED"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 14,
+        "last_sample_minutes": [
+          "2026-12-01T03:08:00+00:00",
+          "2026-12-01T03:10:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T03:10:18.669000+00:00",
+          "as_of": "2026-12-01T03:10:18.939635+00:00",
+          "sample_minute": "2026-12-01T03:10:00+00:00"
+        },
+        "latest_age_seconds": 1.276985
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32212
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. The exact registered intraday quote-discretionary binding is deterministically BLOCKED on quotes. The fresh 9855/9860 quote and separately sourced trade bars describe current conditions, not a qualified entry: five-minute closes fell from 9960 to 9870, while the last one-minute close rebounded from 9860 to 9870. Neither resolves the quote gap or establishes an edge after costs. No specialist escalation is needed to defer on this blocker. "
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "instrument": "DCE.LH2701",
+      "created_at": "2026-12-01 11:20:04.034710+08:00",
+      "updated_at": "2026-12-01 11:21:52.733259+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "6011cb5c8d8d4b0d3f793d37d261da411b21ddee00d95599dc051433dcd9e0fe",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 14,
+        "last_sample_minutes": [
+          "2026-12-01T03:19:00+00:00",
+          "2026-12-01T03:20:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T03:20:03.172000+00:00",
+          "as_of": "2026-12-01T03:20:03.434093+00:00",
+          "sample_minute": "2026-12-01T03:20:00+00:00"
+        },
+        "latest_age_seconds": 0.899142
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 114,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32292
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32388
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 52,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 34510
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE. Strategy deferred without producing a candidate: the earlier selloff is countered by the latest rebound, and the unchanged, nearly balanced 9865/9870 sampled quote confirms neither renewed downside nor a long breakout. The 9840 trade low does not establish an executable cover ask. The exact registered quote contract is data-sufficient, but neither side has a supported entry, structural stop and cost-aware exit. Independent Critic, Portfolio and Risk were skipped after Strategy deferred; no fan-in conflicts were reported. "
+    },
+    {
+      "run_id": "d6b607ab-a68f-544d-b672-e3cc7b1ccf94",
+      "instrument": "DCE.I2701",
+      "created_at": "2026-12-01 11:20:42.935394+08:00",
+      "updated_at": "2026-12-01 11:22:21.106374+08:00",
+      "stage": "data_pass_defer",
+      "output": "DEFER",
+      "candidate_ready": false,
+      "assessment": {
+        "strict": "DATA_SUFFICIENT",
+        "recorded_assessment": true,
+        "gaps": [],
+        "failure": null,
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "variants": {
+          "one_sample_only": "DATA_SUFFICIENT",
+          "age_limit_180_only": "DATA_SUFFICIENT"
+        },
+        "older_still_fresh_pair": null,
+        "sample_count": 16,
+        "last_sample_minutes": [
+          "2026-12-01T03:19:00+00:00",
+          "2026-12-01T03:20:00+00:00"
+        ],
+        "last_quote_clock": {
+          "event_time": "2026-12-01T03:20:39.672000+00:00",
+          "as_of": "2026-12-01T03:20:39.934910+00:00",
+          "sample_minute": "2026-12-01T03:20:00+00:00"
+        },
+        "latest_age_seconds": 3.301327
+      },
+      "calls": [
+        {
+          "role": "main_select",
+          "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 113,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 32589
+        },
+        {
+          "role": "strategy",
+          "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 60,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "NO_TRADE",
+          "usage_total": 32645
+        },
+        {
+          "role": "main_synthesize",
+          "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452",
+          "provider_model": "gpt-6.2-sol",
+          "effort": "low",
+          "status": "COMPLETED",
+          "failure_code": null,
+          "timeout": null,
+          "wall_budget_seconds": 52,
+          "provider_failure": null,
+          "provider_status": "completed",
+          "decision": "DEFER",
+          "usage_total": 34702
+        }
+      ],
+      "recorded_failure_code": null,
+      "model_decision_context": "NO_ELIGIBLE_CANDIDATE at the cutoff. The exact DCE.I2701 quote contract is data-sufficient, but Strategy deferred: neither direction has a supported entry, exit and stop. Bid/ask rebounded from 660.5/661.0 to 661.5/662.0 after a five-minute trade bar fell from 664.0 to 662.5 on 8,426 lots. The rebound remains below the earlier 663.5/664.0 quote, and the latest size skew does not establish persistence. A short to the earlier 661.0 ask grosses CNY 50 per lot; a long back to the earlier 663.5 bid leaves about CNY 37 after fees and one illustrative adverse tick per leg. Neither historical quote establishes a reachable exit. "
+    }
+  ]
+}

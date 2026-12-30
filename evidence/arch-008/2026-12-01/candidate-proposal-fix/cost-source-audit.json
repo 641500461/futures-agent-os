@@ -1,0 +1,388 @@
+{
+  "status": "HISTORICAL_COST_SENSITIVITY_ONLY",
+  "baseline_extra_cny_per_tonne_at_book": "0",
+  "examples": [
+    {
+      "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+      "run_at": "2026-11-30 14:30:01.900692+08:00",
+      "entry": "9970.0",
+      "hypothetical_exit": "9955",
+      "exit_provenance": "Earlier trade low, no cover ask implied",
+      "direction": "SHORT",
+      "gross_cny": "240.0",
+      "governed_fees_cny": "63.760000",
+      "base_net_cny": "176.240000",
+      "stress_net_cny": "16.240000",
+      "strategy_output": "NO_TRADE"
+    },
+    {
+      "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+      "run_at": "2026-12-01 10:50:01.439961+08:00",
+      "entry": "9955.0",
+      "hypothetical_exit": "9965",
+      "exit_provenance": "Prior observed bid, not shown as repeatable exit",
+      "direction": "LONG",
+      "gross_cny": "160.0",
+      "governed_fees_cny": "63.744000",
+      "base_net_cny": "96.256000",
+      "stress_net_cny": "-63.744000",
+      "strategy_output": "NO_TRADE"
+    },
+    {
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "run_at": "2026-12-01 11:20:04.034710+08:00",
+      "entry": "9865.0",
+      "hypothetical_exit": "9840",
+      "exit_provenance": "Earlier trade low, no cover ask implied",
+      "direction": "SHORT",
+      "gross_cny": "400.0",
+      "governed_fees_cny": "63.056000",
+      "base_net_cny": "336.944000",
+      "stress_net_cny": "176.944000",
+      "strategy_output": "NO_TRADE"
+    }
+  ],
+  "fixed_paths": {
+    "LONG": {
+      "trades_with_known_exit": 14,
+      "baseline_positive": 2,
+      "stress_positive": 1,
+      "baseline_net_cny": "-5532.160000",
+      "stress_net_cny": "-7772.160000"
+    },
+    "SHORT": {
+      "trades_with_known_exit": 14,
+      "baseline_positive": 10,
+      "stress_positive": 6,
+      "baseline_net_cny": "1187.776000",
+      "stress_net_cny": "-1052.224000"
+    }
+  },
+  "paths": {
+    "LONG": [
+      {
+        "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+        "exit_reason": "stop",
+        "stop_unchanged": 10010,
+        "entry_ns": 1796017306598000128,
+        "exit_ns": 1796017667600000000,
+        "entry_at_book": "10055.0",
+        "exit_at_book": "10010.0",
+        "book_plus_fees_net_cny": "-784.208000",
+        "one_extra_tick_each_leg_net_cny": "-944.208000"
+      },
+      {
+        "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+        "exit_reason": "stop",
+        "stop_unchanged": 9990,
+        "entry_ns": 1796017894600000000,
+        "exit_ns": 1796018063608000000,
+        "entry_at_book": "10035.0",
+        "exit_at_book": "9990.0",
+        "book_plus_fees_net_cny": "-784.080000",
+        "one_extra_tick_each_leg_net_cny": "-944.080000"
+      },
+      {
+        "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9970,
+        "entry_ns": 1796018502609999872,
+        "exit_ns": 1796019102609999872,
+        "entry_at_book": "10015.0",
+        "exit_at_book": "10005.0",
+        "book_plus_fees_net_cny": "-224.064000",
+        "one_extra_tick_each_leg_net_cny": "-384.064000"
+      },
+      {
+        "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9980,
+        "entry_ns": 1796019036110000128,
+        "exit_ns": 1796019636609999872,
+        "entry_at_book": "10025.0",
+        "exit_at_book": "10010.0",
+        "book_plus_fees_net_cny": "-304.112000",
+        "one_extra_tick_each_leg_net_cny": "-464.112000"
+      },
+      {
+        "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+        "exit_reason": "stop",
+        "stop_unchanged": 9970,
+        "entry_ns": 1796019638110000128,
+        "exit_ns": 1796019932609999872,
+        "entry_at_book": "10015.0",
+        "exit_at_book": "9970.0",
+        "book_plus_fees_net_cny": "-783.952000",
+        "one_extra_tick_each_leg_net_cny": "-943.952000"
+      },
+      {
+        "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+        "exit_reason": "stop",
+        "stop_unchanged": 9935,
+        "entry_ns": 1796020305609999872,
+        "exit_ns": 1796020768110000128,
+        "entry_at_book": "9980.0",
+        "exit_at_book": "9935.0",
+        "book_plus_fees_net_cny": "-783.728000",
+        "one_extra_tick_each_leg_net_cny": "-943.728000"
+      },
+      {
+        "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9895,
+        "entry_ns": 1796020936611000064,
+        "exit_ns": 1796021536617999872,
+        "entry_at_book": "9940.0",
+        "exit_at_book": "9945.0",
+        "book_plus_fees_net_cny": "16.368000",
+        "one_extra_tick_each_leg_net_cny": "-143.632000"
+      },
+      {
+        "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9870,
+        "entry_ns": 1796088708072999936,
+        "exit_ns": 1796089308591000064,
+        "entry_at_book": "9915.0",
+        "exit_at_book": "9900.0",
+        "book_plus_fees_net_cny": "-303.408000",
+        "one_extra_tick_each_leg_net_cny": "-463.408000"
+      },
+      {
+        "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9855,
+        "entry_ns": 1796089238584000000,
+        "exit_ns": 1796089838609999872,
+        "entry_at_book": "9900.0",
+        "exit_at_book": "9890.0",
+        "book_plus_fees_net_cny": "-223.328000",
+        "one_extra_tick_each_leg_net_cny": "-383.328000"
+      },
+      {
+        "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9850,
+        "entry_ns": 1796089830110000128,
+        "exit_ns": 1796090430120999936,
+        "entry_at_book": "9895.0",
+        "exit_at_book": "9935.0",
+        "book_plus_fees_net_cny": "576.544000",
+        "one_extra_tick_each_leg_net_cny": "416.544000"
+      },
+      {
+        "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9900,
+        "entry_ns": 1796090432620999936,
+        "exit_ns": 1796091032624000000,
+        "entry_at_book": "9945.0",
+        "exit_at_book": "9930.0",
+        "book_plus_fees_net_cny": "-303.600000",
+        "one_extra_tick_each_leg_net_cny": "-463.600000"
+      },
+      {
+        "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9910,
+        "entry_ns": 1796092914145999872,
+        "exit_ns": 1796093514156999936,
+        "entry_at_book": "9955.0",
+        "exit_at_book": "9940.0",
+        "book_plus_fees_net_cny": "-303.664000",
+        "one_extra_tick_each_leg_net_cny": "-463.664000"
+      },
+      {
+        "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9900,
+        "entry_ns": 1796093503156999936,
+        "exit_ns": 1796094103664000000,
+        "entry_at_book": "9945.0",
+        "exit_at_book": "9915.0",
+        "book_plus_fees_net_cny": "-543.552000",
+        "one_extra_tick_each_leg_net_cny": "-703.552000"
+      },
+      {
+        "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+        "exit_reason": "stop",
+        "stop_unchanged": 9880,
+        "entry_ns": 1796094035164000000,
+        "exit_ns": 1796094164164000000,
+        "entry_at_book": "9925.0",
+        "exit_at_book": "9880.0",
+        "book_plus_fees_net_cny": "-783.376000",
+        "one_extra_tick_each_leg_net_cny": "-943.376000"
+      }
+    ],
+    "SHORT": [
+      {
+        "run_id": "e73fb3c9-5707-5850-9f06-81a1df943768",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10095,
+        "entry_ns": 1796017306598000128,
+        "exit_ns": 1796017906600000000,
+        "entry_at_book": "10050.0",
+        "exit_at_book": "10035.0",
+        "book_plus_fees_net_cny": "175.728000",
+        "one_extra_tick_each_leg_net_cny": "15.728000"
+      },
+      {
+        "run_id": "03d9fbc6-2967-5d94-9a08-b3656c670c2a",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10075,
+        "entry_ns": 1796017894600000000,
+        "exit_ns": 1796018494609999872,
+        "entry_at_book": "10030.0",
+        "exit_at_book": "10015.0",
+        "book_plus_fees_net_cny": "175.856000",
+        "one_extra_tick_each_leg_net_cny": "15.856000"
+      },
+      {
+        "run_id": "502dd31f-7a2d-5bee-b4c5-6cb81b903c70",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10055,
+        "entry_ns": 1796018502609999872,
+        "exit_ns": 1796019102609999872,
+        "entry_at_book": "10010.0",
+        "exit_at_book": "10010.0",
+        "book_plus_fees_net_cny": "-64.064000",
+        "one_extra_tick_each_leg_net_cny": "-224.064000"
+      },
+      {
+        "run_id": "6b496d44-a073-5a29-a9de-e80d79f80be6",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10065,
+        "entry_ns": 1796019036110000128,
+        "exit_ns": 1796019636609999872,
+        "entry_at_book": "10020.0",
+        "exit_at_book": "10015.0",
+        "book_plus_fees_net_cny": "15.888000",
+        "one_extra_tick_each_leg_net_cny": "-144.112000"
+      },
+      {
+        "run_id": "63635007-7529-52ba-9b7f-02e33f76a920",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10055,
+        "entry_ns": 1796019638110000128,
+        "exit_ns": 1796020238110000128,
+        "entry_at_book": "10010.0",
+        "exit_at_book": "9975.0",
+        "book_plus_fees_net_cny": "496.048000",
+        "one_extra_tick_each_leg_net_cny": "336.048000"
+      },
+      {
+        "run_id": "105f9cff-6fbd-5dd8-947d-ec32967b36bb",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 10020,
+        "entry_ns": 1796020305609999872,
+        "exit_ns": 1796020905609999872,
+        "entry_at_book": "9975.0",
+        "exit_at_book": "9940.0",
+        "book_plus_fees_net_cny": "496.272000",
+        "one_extra_tick_each_leg_net_cny": "336.272000"
+      },
+      {
+        "run_id": "3fc16ca2-a56c-538f-b3d3-c32897f65700",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9980,
+        "entry_ns": 1796020936611000064,
+        "exit_ns": 1796021536617999872,
+        "entry_at_book": "9935.0",
+        "exit_at_book": "9950.0",
+        "book_plus_fees_net_cny": "-303.632000",
+        "one_extra_tick_each_leg_net_cny": "-463.632000"
+      },
+      {
+        "run_id": "32e702ba-77a8-5328-8ac2-e81e4139a031",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9955,
+        "entry_ns": 1796088708072999936,
+        "exit_ns": 1796089308591000064,
+        "entry_at_book": "9910.0",
+        "exit_at_book": "9905.0",
+        "book_plus_fees_net_cny": "16.592000",
+        "one_extra_tick_each_leg_net_cny": "-143.408000"
+      },
+      {
+        "run_id": "d90b560c-580b-519e-a294-cc8daa7aeb3c",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9940,
+        "entry_ns": 1796089238584000000,
+        "exit_ns": 1796089838609999872,
+        "entry_at_book": "9895.0",
+        "exit_at_book": "9895.0",
+        "book_plus_fees_net_cny": "-63.328000",
+        "one_extra_tick_each_leg_net_cny": "-223.328000"
+      },
+      {
+        "run_id": "9c4fc683-fc5c-5eab-bccb-6126b03d1af1",
+        "exit_reason": "stop",
+        "stop_unchanged": 9935,
+        "entry_ns": 1796089830110000128,
+        "exit_ns": 1796090340120999936,
+        "entry_at_book": "9890.0",
+        "exit_at_book": "9935.0",
+        "book_plus_fees_net_cny": "-783.440000",
+        "one_extra_tick_each_leg_net_cny": "-943.440000"
+      },
+      {
+        "run_id": "6b153f37-263b-59c0-bcab-c6d6ed96b74a",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9985,
+        "entry_ns": 1796090432620999936,
+        "exit_ns": 1796091032624000000,
+        "entry_at_book": "9940.0",
+        "exit_at_book": "9935.0",
+        "book_plus_fees_net_cny": "16.400000",
+        "one_extra_tick_each_leg_net_cny": "-143.600000"
+      },
+      {
+        "run_id": "57856580-12c7-5a79-8a19-2f8cdffc952e",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9995,
+        "entry_ns": 1796092914145999872,
+        "exit_ns": 1796093514156999936,
+        "entry_at_book": "9950.0",
+        "exit_at_book": "9945.0",
+        "book_plus_fees_net_cny": "16.336000",
+        "one_extra_tick_each_leg_net_cny": "-143.664000"
+      },
+      {
+        "run_id": "6ac7c87f-a888-5b38-b5a6-f18f3e72d656",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9985,
+        "entry_ns": 1796093503156999936,
+        "exit_ns": 1796094103664000000,
+        "entry_at_book": "9940.0",
+        "exit_at_book": "9920.0",
+        "book_plus_fees_net_cny": "256.448000",
+        "one_extra_tick_each_leg_net_cny": "96.448000"
+      },
+      {
+        "run_id": "12b14657-bf8b-510c-8d4c-f6c62961b727",
+        "exit_reason": "ten_minute",
+        "stop_unchanged": 9965,
+        "entry_ns": 1796094035164000000,
+        "exit_ns": 1796094635168999936,
+        "entry_at_book": "9920.0",
+        "exit_at_book": "9870.0",
+        "book_plus_fees_net_cny": "736.672000",
+        "one_extra_tick_each_leg_net_cny": "576.672000"
+      }
+    ]
+  },
+  "activation_allowed": false,
+  "production_writes": 0,
+  "sha256": {
+    "paths": "ff427111590928c93f3fa352cf1bfa28ce19f7446bee06d215fd2a0b7d293c02",
+    "ticks": "5c7720f1899ffe36dab7623f688bdd20fec8d6d151ec1c547d6ea9e53c367f98",
+    "frozen": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+    "rules": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4"
+  },
+  "limits": [
+    "Same entry/exit timestamps and stop triggers in both cost scenarios; no refit or inference of side before order.",
+    "Local owner uses an L1 market-price fill model without an extra displacement, but plan and future book prices can differ.",
+    "Historical paths use available-side quote depth only, no authoritative all-day limits/eligibility or simulated execution proof."
+  ]
+}

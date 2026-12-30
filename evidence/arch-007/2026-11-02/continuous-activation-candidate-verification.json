@@ -1,0 +1,37 @@
+{
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_DEPLOYED",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "production_writes": false,
+  "provider_calls": 0,
+  "checks": {
+    "expert_profiles_and_receipts_unchanged": true,
+    "expert:execution_advisor_resolve_after24h": true,
+    "expert:main_select_resolve_after24h": true,
+    "expert:main_synthesize_resolve_after24h": true,
+    "expert:market_regime_resolve_after24h": true,
+    "expert:portfolio_resolve_after24h": true,
+    "expert:pre_trade_critic_resolve_after24h": true,
+    "expert:research_resolve_after24h": true,
+    "expert:risk_analyst_resolve_after24h": true,
+    "expert:strategy_resolve_after24h": true,
+    "full_phase_profiles_and_receipts_unchanged": true,
+    "full_phase:main_plan_resolve_after24h": true,
+    "full_phase:portfolio_resolve_after24h": true,
+    "full_phase:pre_trade_critic_resolve_after24h": true,
+    "full_phase:risk_resolve_after24h": true,
+    "full_phase:strategy_plan_resolve_after24h": true
+  },
+  "same_runtime_bundle": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+  "new_config_version": "4323e4ea271527da789e106a0986067e5176eb3beb31a4ae61c963d552e77a15",
+  "mandate_mode_ids_unchanged": true,
+  "expected_generation": 9,
+  "transition_only": "g9\u2192g10PAUSED_NEW_OPEN then independentlyready g11ACTIVE, canonical resume; NO apply/NO new SQL authority",
+  "candidate_files_sha256": {
+    "evidence/arch-007/2026-11-02/expert-profiles-continuous-candidate.json": "b279850cbf704cfa718eddd5b8d232366a605858654714f8e263e7588dc8c1ac",
+    "evidence/arch-007/2026-11-02/full-phase-profiles-continuous-candidate.json": "7375beca239ba1bd4f0368a5a614a044e1a6a16bbc8ddd1e11c8b88f0bf235a8",
+    "evidence/arch-007/2026-11-02/installed-runtime-continuous-candidate.json": "e337e9716fc498eee373f5d8822bdddd5fd4fd99cc9aaf9900f3e7378d8d5638",
+    "evidence/arch-007/2026-11-02/continuous-config-version-material.json": "cb20cb7a9503019a6147219268ffa7821244b9fe722dc03d596f7815b730e4f0",
+    "evidence/arch-007/2026-11-02/producer-continuous-transition-candidate.json": "5d54f1dccb8c666c689b30252d536ae20d63718e70cd3477e71c8b88c21e24c3"
+  }
+}

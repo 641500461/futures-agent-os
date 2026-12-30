@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-11-06T06:44:53.552744+00:00",
+  "task": "ARCH-008",
+  "decision_owner": "root coordinator",
+  "user_direct_instruction": {
+    "per_call_total_tokens": 32000,
+    "warning_at_tokens": 28000,
+    "warning_blocks": false,
+    "native_research_output_tokens": 4000,
+    "validate_complete_expert_aggregation": true
+  },
+  "derived_implementation_decision": {
+    "specialist_calls": 7,
+    "main_calls": 2,
+    "specialist_reservation_tokens": 224000,
+    "graph_reservation_tokens": 288000,
+    "derivation": "Existing static plan admission sums each specialist ceiling:7*32000; existing whole graph has2main+7specialist calls:9*32000.",
+    "user_provided_these_aggregate_numbers": false,
+    "user_informed_in_commentary": true
+  },
+  "unchanged": {
+    "maximum_model_calls": 9,
+    "maximum_specialist_calls": 7,
+    "parallel_specialists": 3,
+    "graph_wall_seconds": 120,
+    "specialist_wall_seconds": 65,
+    "tools": 0,
+    "model": "gpt-6.1-sol",
+    "effort": "low"
+  },
+  "scope": "ARCH-specific derived reservations, generic scheduler semantics unchanged; no new calls or trading authority",
+  "production_changed": false,
+  "historical_20k_receipts": "PRESERVED_NOT_RECLASSIFIED"
+}

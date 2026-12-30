@@ -1,0 +1,136 @@
+{
+  "task": "ARCH-003",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "product_model": "gpt-6.1-sol",
+  "product_effort": "low",
+  "date": "2026-10-28",
+  "status": "READY_FOR_INDEPENDENT_REVIEW",
+  "source_changes": "No implementation source changes in 1028 followup; runbook clarifies explicit version/revision binding. Prior implementation remains uncommitted and preserved.",
+  "qualification": {
+    "execution_advisor": {
+      "revision": 2,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:31:10.230411+00:00",
+      "finished_at": "2026-10-28T10:31:20.474247+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 10207
+    },
+    "main_select": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:32:08.708157+00:00",
+      "finished_at": "2026-10-28T10:32:17.135513+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 8388
+    },
+    "main_synthesize": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:32:17.156991+00:00",
+      "finished_at": "2026-10-28T10:32:30.773731+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 13578
+    },
+    "market_regime": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:32:30.794425+00:00",
+      "finished_at": "2026-10-28T10:32:43.151977+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 12339
+    },
+    "portfolio": {
+      "revision": 2,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:30:49.123176+00:00",
+      "finished_at": "2026-10-28T10:30:57.505189+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 8343
+    },
+    "pre_trade_critic": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:33:13.252747+00:00",
+      "finished_at": "2026-10-28T10:33:29.434236+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 16140
+    },
+    "research": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:32:43.168432+00:00",
+      "finished_at": "2026-10-28T10:32:58.794694+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 15588
+    },
+    "risk_analyst": {
+      "revision": 2,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:30:57.526896+00:00",
+      "finished_at": "2026-10-28T10:31:10.211666+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 12646
+    },
+    "strategy": {
+      "revision": 3,
+      "status": "COMPLETED",
+      "started_at": "2026-10-28T10:32:58.816060+00:00",
+      "finished_at": "2026-10-28T10:33:13.233552+00:00",
+      "runner_version": "codex-cli 0.164.0-alpha.11.1",
+      "latency_ms": 14379
+    }
+  },
+  "graph": {
+    "run_id": "f2294d3c-4519-5059-9a31-2b14cfeb8cde",
+    "database": "fao_arch003_shadow_20261028_impl",
+    "source_as_of": "2026-10-12T18:14:06.412271+00:00",
+    "started_at": "2026-10-28T10:33:41.362706+00:00",
+    "finished_at": "2026-10-28T10:34:25.456385+00:00",
+    "decision": "DEFER",
+    "failure_code": null,
+    "candidate_ready": false,
+    "trace_status": {
+      "main_select": "COMPLETED",
+      "main_synthesize": "COMPLETED",
+      "market_regime": "COMPLETED"
+    },
+    "fan_in_tasks": {
+      "market_regime": {
+        "status": "DEFERRED",
+        "reason": null
+      },
+      "research": {
+        "status": "SKIPPED",
+        "reason": "dependency did not produce a usable artifact"
+      }
+    },
+    "usage": {
+      "new_provider_turns": 3,
+      "reused_provider_turns": 0,
+      "tokens_including_checkpoint_receipts": 45782,
+      "tokens_new_observed": 45782,
+      "unknown_usage_receipts": []
+    },
+    "committed_trace_roles": [
+      "main_select",
+      "market_regime",
+      "main_synthesize"
+    ]
+  },
+  "order_fill_counts": {
+    "grok_simulation_order": 0,
+    "grok_simulation_fill": 0
+  },
+  "tests": {
+    "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch003_shadow_20261028_impl?host=/tmp' .venv/bin/pytest tests/contract/test_arch_003_experts.py tests/integration/test_arch_003_shadow_postgresql.py -q",
+    "passed": 51
+  },
+  "limitations": [
+    "Frozen historical bid/ask research only, no current trading opportunity or service deployment.",
+    "All nine independent roles callable with exact current provider identity; natural required graph completed with a blocking market assessment and dependency skip, not a full candidate/owner chain.",
+    "No source OHLCV, traded volume, open interest, portfolio or risk owner facts invented.",
+    "No production account/service/Bot/global model configuration changed; no order authority.",
+    "Full repository make check and independent acceptance tracked by coordinator/reviewer."
+  ]
+}

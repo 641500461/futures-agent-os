@@ -1,0 +1,73 @@
+{
+  "schema_version": "arch008-independent-repair-source-gate/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T14:23:11.032255+00:00",
+  "verdict": "ACCEPT_SOURCE_FOR_FRESH_QUALIFICATION",
+  "task_complete": false,
+  "production_deployment_approved_by_this_gate": false,
+  "arch008_acceptance_restarted": false,
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "source_scope": [
+    "src/futures_agent_os/agent_orchestration/runner_identity.py",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py",
+    "tests/contract/test_arch_008_runtime_failures.py"
+  ],
+  "diagnosis_ref": "evidence/arch-008/2026-11-04/repair-independent-diagnosis.json",
+  "independent_tests": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/test_arch_008_runtime_failures.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_005_learning_consumer.py tests/contract/test_arch_007_full_phase.py",
+      "result": "PASS",
+      "exit_code": 0,
+      "count": 88,
+      "timing": "First8new +80existing; ninthfixture added afterward"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/test_arch_008_runtime_failures.py",
+      "result": "PASS",
+      "exit_code": 0,
+      "count": 9,
+      "timing": "Final9new tests after explicit freeze"
+    }
+  ],
+  "unique_independently_passed_tests": 89,
+  "review_checks": [
+    "Knownshipped launcher bytehash now binds real delegated executable identity in expert and fullphase payloads; samewrapper/sameversion targetbyte changes detected",
+    "Identity probe retries only one transient2second timeout; persistent versionprobe failure sanitized and stage/role preserved, no invented providerreceipt",
+    "Executable update during versionprobe failsclosed; new immutable copiedapp directexecutable avoids future mutableapp pointer",
+    "Stored qualifications retain exactprofilepayload/activation digest and providerreceipt revalidation; new identity fields intentionally invalidate oldqualification for new source",
+    "Binding failures beforeturn and midgraph preserve root code/role/context rather than generic ValueError; graph result remainsDEFER/notcandidate",
+    "Postgres journal requesthash still includes currentprofile/input, lease/fence writes unchanged; existing checkpoint/inputdrift/recovery tests remainpass",
+    "Learning scope, rejectedhypothesis protection, exactfullphase reviews, budgets, profilemodel/effort and domainauthority unchanged"
+  ],
+  "independent_pitfall_resolutions": [
+    {
+      "finding": "Initial delegatedbinary test only mutateddirectscript,missing fieldfailurebranch",
+      "resolution": "Finalfixtures include unchanged knownlauncher/version with changed delegatedbytes, midprobeupdatefailclosed and copiedrunner unaffectedbysourceupdate"
+    }
+  ],
+  "open_source_blockers": [],
+  "next_gate_requirements": [
+    "Fresh real qualification for all14required roles on copieddirectrunner with exactnewpayload and sameproductSol/low/budgets/historycontext; never rewrite oldreceipts",
+    "Review qualification receipts and newbundle/version identity before any runtime activation/deployment",
+    "Official controlled deployment must preserve existingeconomic scope/cutoff/singleproducer/generation fences; no acceptance restart implied",
+    "Postdeployment natural provider execution and currentqualification/health must be verified separately before claiming repair operationallycomplete"
+  ],
+  "historical_uncertainty": [
+    "Executable versiondrift is evidenced; exacthistorical09:01TimeoutExpired origin and3ValueError messages were not retained, so do not relabel them with fabricatedspecific causes"
+  ],
+  "review_actions": {
+    "production_mutations": false,
+    "provider_calls": false,
+    "external_messages": false,
+    "implementation_edits": false,
+    "broad_scans": false
+  },
+  "remaining_task_status": "ARCH-008 IN_PROGRESS/PENDING"
+}

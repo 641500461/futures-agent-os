@@ -1,0 +1,34 @@
+{
+  "task": "GROK-006",
+  "slice": "Exact-contract capture binding after first simulated fill",
+  "status": "OFFLINE_FIX_ACCEPTED_NOT_DEPLOYED",
+  "recorded_at": "2026-10-12T09:54:12+08:00",
+  "executor": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "identity": "/root/oct12_rules",
+    "actual_model_self_report": "NOT_EXPOSED"
+  },
+  "independent_reviewer": {
+    "identity": "/root/oct12_review",
+    "actual_model_self_report": "NOT_EXPOSED",
+    "verdict": "ACCEPT",
+    "scope": "Only the offline direct-subscription authority binding fix; deployment and live CLOSE remain unproven."
+  },
+  "production_observation_source": "evidence/grok-006/p5-first-flowtest-2026-10-12.json",
+  "problem": "A main-symbol-only startup admitted AG2612 metadata. A later durable order/lot added SHFE.ag2612 to ProtectedCapture.source.symbols, but startup symbol_rule_loader's admitted dict and source.symbol_contracts had only KQ.m@SHFE.ag. Direct authority refresh raised KeyError and blocked the direct symbol for the running service.",
+  "change": "capture_symbol_candidates derives a canonical direct alias solely from each unique exact-contract candidate already admitted at startup; an explicitly admitted direct candidate keeps its own binding. Both symbol_rule_loader and source.symbol_contracts consume the same binding map. ProtectedCapture still adds a direct subscription only when durable_exposure reports that exact contract. Unknown or newly rolled main contracts receive no borrowed binding and fail closed. Rule, calendar, trade, risk, stop, fill and ledger semantics are unchanged.",
+  "red_green": {
+    "red": "The new empty-startup-to-direct capture test first failed with AttributeError because capture_symbol_candidates did not exist.",
+    "green": "The test runs real ProtectedCapture with no exposure, then a newly exposed AG2612 direct symbol through the reviewed scoped rule loader and calendar scope. After simulated main rollover failure, the old AG2612 direct quote still captures. A second test verifies an already admitted direct symbol retains its own metadata candidate.",
+    "focused_contract": "15/15 local selected contract tests passed; independent reviewer reported 17/17 relevant contract tests and ACCEPT.",
+    "existing_live_fill_regression": "The existing PostgreSQL integration test for actual proposal, fill, main rollover, old-contract stop CLOSE and ledger remains in the suite. No additional production order or fabricated market event was generated."
+  },
+  "validation": {
+    "make_check": "PASS: uv lock, ruff format/check, mypy 200 source files, secret scan, schema 2, unit 1, property 20, contract 1162, health ok",
+    "git_diff_check": "PASS"
+  },
+  "production_boundary": "No service restart, deployment, production database write, Bot retry or additional test order by this executor. Root reported one real simulated SHORT lot still open while qualified main AG Q4 continued to feed the existing protective stop. Do not restart around the occupied-account guard; root may deploy only after independent safety conditions are met.",
+  "roadmap_status": "GROK-006 IN_PROGRESS; the first field order proves OPEN and fill only. Real CLOSE, review and strategy experiment acceptance remain pending.",
+  "deployment": "LOADED after flat account; real direct Q4 closed original outage at10:03:58; original main-only config restored, final PID37740 RUNNING, resume completed10:06:52. See p5-first-flowtest-2026-10-12.json."
+}

@@ -1,0 +1,17 @@
+{
+  "task": "ARCH-008",
+  "status": "Diagnostic only, added after seeing the primary outcomes and the endpoint delay attribution, before the 16-minute summaries. Never contributes to ranking, selection, admission or weekly policy.",
+  "question": "Does missing an opportunity really cost as much as its final P&L once released capacity, later signals and equity are replayed? Do profits depend on a few entries being filled on time?",
+  "targets": {
+    "DCE.lh": ["H1-10000"],
+    "DCE.pp": ["F3-1500"],
+    "SHFE.cu": ["C1-5000", "C5-5000", "C5-10000"]
+  },
+  "origin": [2021, 2023],
+  "cases": ["base", "stress"],
+  "drop": "Replay the original 5-minute fills from initial cash separately in each period. Veto one actually filled entry date at a time and rerun the complete simulation. Show the trade released, replacement trades and losses relative to baseline. Also skip the three largest positive original net trades and, separately, all entries in the best positive year plus the largest three positive original fills outside that year. Do not choose replacements using future information. These deletions use hindsight for stress only.",
+  "experiments": "Place calendar-level arbitrary simulated availability masks, independent of the market and of other dates, on all original signals before admission. Use the same masks and opening clocks across costs, budgets and periods of a product; common calendar random numbers across products too. Replicate the deterministic controls. Independent random suppression of 5%, 10% and 20% of signals; no retry or rescaling. Additionally for CU C5 only, sample uniformly from the 16 minute openings between 10:30 and 10:45 separately on each date, with zero or 10% independent suppression. Keep decision, fees and entire repriced path for that clock. Compare all six years, 2025 and 2026, losses beyond per-trade budget, and aggregate. Empirical sensitivities under invented scenarios, not frequencies of real misses, future probabilities or new gates.",
+  "replicates": 20000,
+  "seed": 20261227,
+  "integrity": "Match scalar ledger on deterministic plus selected random columns, every calendar year and signal count. Keep control price grid; day of exit stays occupied. Use a date-aligned 20,000-column replay, random draws per signal date, not an array of market data. No new provider reads."
+}

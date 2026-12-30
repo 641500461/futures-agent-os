@@ -1,0 +1,43 @@
+{
+  "task": "ARCH-007",
+  "status": "IN_PROGRESS",
+  "implementation_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "provider_runtime_metadata": "NOT_EXPOSED",
+  "design_correction": "Remove required24hourmanual role renewal from continuously authorized simulation; architecture plan\u00a73 preserves prior no daily renewal user decision.",
+  "api": "Existing activate --active-minutes default120/max1440 unchanged; mutuallyexclusive --active-until timezone cutoff requires --installed-runtime + --database-url. Fullphase still exactstrategy.",
+  "authority_validation": [
+    "Current installed simulation-only config/account/scope/strategy and internal-mainproducer mapping/config",
+    "All14roles exact currentprofile payload, qualification status/input hash/output/usage/provider receipt frozen replay; candidateprofiles equalinstalled",
+    "Exact installed bundle equals Mode runversions, rolepayload and bundle unchanged",
+    "Repeatable-read READONLY SQL latest Mandate/Mode exactIDs/version/account/links/scope and typed hashes/status/environment",
+    "Database now between both recorded timestamps and both expiries; requested explicituntil>now and<=both existing expiry",
+    "Activation contains existing authority references/bundle/oldproducerconfig validationprovenance; no renewal or authority mutation"
+  ],
+  "changes": [
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py",
+    "scripts/manage_arch_experts.py",
+    "scripts/manage_arch_full_phase.py",
+    "tests/contract/test_arch_007_scoped_activation.py",
+    "tests/integration/test_arch_007_scoped_activation_postgresql.py",
+    "docs/ARCH-003-EXPERT-SHADOW.md",
+    "docs/runbooks/ARCH007-PRODUCER-CUTOVER.md"
+  ],
+  "validation": {
+    "targeted_combination": "16passed:12PG+4initialcontract; continuous-activation-tests.log",
+    "final_contract": "5passed incl explicit unknownkindrejection; continuous-activation-contract-final.log",
+    "total_distinct_targeted_cases": 17,
+    "mypy": "Final whole-repository mypyPASS",
+    "ruff": "Final whole-repository formatting574files+lintPASS",
+    "final_make_check": "PENDING_FINAL_FROZEN_FULL_RUN_AFTER_PUBLIC_HASH_AUDIT; reviewer requested legacy runbook1440wording correction, final49sourcehashoverlayupdated. Previous finalattempt format/lint/type passed and scan awaitingpublichashaudit.",
+    "source_freeze": "continuous-activation-source-hashes.json49files",
+    "real_candidate_CLI": "BothCLIsucceededusingcurrentofficialversionwithoutcachedidentityorproviderturns;14+2daysresolvePASS; no requalificationneeded",
+    "independent_probes": "10PASS; evidence/arch-007/review/2026-11-02-independent-continuity-probes.log"
+  },
+  "deployment_candidate": "continuous-activation-candidate-verification.json",
+  "deployment": "NOT_EXECUTED_BY_IMPLEMENTER; rootmustcanonicalpause/guardedstop/reviewedtransitiong9\u2192g10PAUSED_NEW_OPEN/newconfig4323e4ea...e77a15,install/restart3workers,naturalMainindependentreview,g11ACTIVE/canonicalresume",
+  "sql_authority": "ExistingMandate/ModeIDs+fdfbundle+economic scope+Dec1cutoffunchanged; TRANSITION_ONLY noapply or newSQLauthority",
+  "production_mutations": false,
+  "provider_calls": 0,
+  "task_complete": false
+}

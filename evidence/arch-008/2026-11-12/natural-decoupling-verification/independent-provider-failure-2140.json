@@ -1,0 +1,79 @@
+{
+  "run_id": "acebad83-7088-5f50-8d35-368e3c90b046",
+  "raw_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/acebad83-7088-5f50-8d35-368e3c90b046/083dde42a5ac013118cadfc0cedd40d1256351a188bfe02f80a2fbbece9700fd.json",
+  "created_at": "2026-11-12 21:40:04.697501+08:00",
+  "origin": "SCHEDULE",
+  "assessment": {
+    "binding": {
+      "horizon": "intraday",
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "scope": {
+        "decision_scope": "main-lh-i-simulation",
+        "instrument": "DCE.I2701"
+      },
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1"
+    },
+    "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+    "gaps": [],
+    "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+    "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+    "required_roles": [
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst"
+    ],
+    "source": "qualified_ram_q4_bid_ask_quotes",
+    "status": "DATA_SUFFICIENT",
+    "version": "arch008-strategy-data/1"
+  },
+  "traces": [
+    {
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-12T13:40:06.255401+00:00",
+      "finished_at": "2026-11-12T13:40:44.503421+00:00",
+      "provider_receipt": {
+        "status": "completed",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 0,
+          "inputTokens": 26293,
+          "outputTokens": 894,
+          "reasoningOutputTokens": 77,
+          "totalTokens": 27187
+        }
+      },
+      "role": "main_select"
+    },
+    {
+      "status": "COMPLETED",
+      "failure_code": null,
+      "started_at": "2026-11-12T13:40:45.337210+00:00",
+      "finished_at": "2026-11-12T13:41:31.136888+00:00",
+      "provider_receipt": {
+        "status": "completed",
+        "usage": {
+          "cacheWriteInputTokens": 0,
+          "cachedInputTokens": 3840,
+          "inputTokens": 25818,
+          "outputTokens": 880,
+          "reasoningOutputTokens": 91,
+          "totalTokens": 26698
+        }
+      },
+      "role": "strategy"
+    },
+    {
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "started_at": "2026-11-12T13:41:31.947061+00:00",
+      "finished_at": "2026-11-12T13:42:00.056401+00:00",
+      "provider_receipt": null,
+      "role": "main_synthesize"
+    }
+  ],
+  "interpretation": "Actual synthesis transport failure, not missing strategy data. Cause beyond exposed exception class NOT_OBSERVED. Later natural success only proves recovery, not permanent provider repair; no model or budget changes.",
+  "overall": "IN_PROGRESS/PENDING"
+}

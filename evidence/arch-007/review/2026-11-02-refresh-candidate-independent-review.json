@@ -1,0 +1,376 @@
+{
+  "task": "ARCH-007",
+  "observed_at": "2026-11-02 22:05:16.067205+08:00",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "identity": "/root/arch007_review"
+  },
+  "verdict": "ACCEPT_CANDIDATE_FOR_ROOT_GUARDED_PAUSED_APPLY",
+  "checks": {
+    "expert_registry_same_roles": true,
+    "expert_registry_same_activation_scope": true,
+    "expert_registry_activation_current_le1440": true,
+    "expert_registry:execution_advisor": true,
+    "expert_registry:main_select": true,
+    "expert_registry:main_synthesize": true,
+    "expert_registry:market_regime": true,
+    "expert_registry:portfolio": true,
+    "expert_registry:pre_trade_critic": true,
+    "expert_registry:research": true,
+    "expert_registry:risk_analyst": true,
+    "expert_registry:strategy": true,
+    "full_phase_registry_same_roles": true,
+    "full_phase_registry_same_activation_scope": true,
+    "full_phase_registry_activation_current_le1440": true,
+    "full_phase_registry:main_plan": true,
+    "full_phase_registry:portfolio": true,
+    "full_phase_registry:pre_trade_critic": true,
+    "full_phase_registry:risk": true,
+    "full_phase_registry:strategy_plan": true,
+    "manifest_exact": true,
+    "bundle_exact": true,
+    "configversion_exact_new": true,
+    "runtime_changes_only_reviewed_keys": true,
+    "new_authority_ids": true,
+    "same_economic_scope_and_cutoff": true,
+    "expected_g7_and_simonly": true,
+    "calendar_exact": true,
+    "source35_exact": true,
+    "production_g7paused_unmodified": true,
+    "no_exposure": true,
+    "readonly": true
+  },
+  "roles": {
+    "expert_registry:execution_advisor": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c92-b8e9-71e2-988f-54429783960a",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 9344,
+        "inputTokens": 14414,
+        "outputTokens": 306,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14720
+      }
+    },
+    "expert_registry:main_select": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-7a50-75c3-9e94-734ad7a0ad65",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 15026,
+        "outputTokens": 229,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15255
+      }
+    },
+    "expert_registry:main_synthesize": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-ac9f-73d0-a059-0f4d573cab48",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 15024,
+        "outputTokens": 270,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15294
+      }
+    },
+    "expert_registry:market_regime": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-dfdf-7dc3-9cac-622a51fb371f",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14424,
+        "outputTokens": 347,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14771
+      }
+    },
+    "expert_registry:portfolio": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c91-fd95-7503-8569-838f1f47030d",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14434,
+        "outputTokens": 235,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14669
+      }
+    },
+    "expert_registry:pre_trade_critic": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c91-b01a-7c41-b264-dff72e9ab274",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14492,
+        "outputTokens": 494,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14986
+      }
+    },
+    "expert_registry:research": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c91-1b0f-71d2-a227-6789d87de24f",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14422,
+        "outputTokens": 347,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14769
+      }
+    },
+    "expert_registry:risk_analyst": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c92-34fd-7d91-8d47-292701899452",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14448,
+        "outputTokens": 293,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14741
+      }
+    },
+    "expert_registry:strategy": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c91-6e24-7011-8a9e-84a1e5223eee",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14719,
+        "outputTokens": 329,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15048
+      }
+    },
+    "full_phase_registry:main_plan": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c91-271c-70f2-ba04-0aacd42c161b",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14590,
+        "outputTokens": 171,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14761
+      }
+    },
+    "full_phase_registry:portfolio": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-cf39-7570-bfc0-b2cbbef89793",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14552,
+        "outputTokens": 188,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14740
+      }
+    },
+    "full_phase_registry:pre_trade_critic": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-9b61-7300-9847-1f35fbdf7664",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14556,
+        "outputTokens": 317,
+        "reasoningOutputTokens": 28,
+        "totalTokens": 14873
+      }
+    },
+    "full_phase_registry:risk": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-f32d-7040-ac34-d4caa296c204",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14568,
+        "outputTokens": 239,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14807
+      }
+    },
+    "full_phase_registry:strategy_plan": {
+      "exact_provider_receipt_revalidated": true,
+      "config_unchanged": true,
+      "frozen_input_unchanged": true,
+      "payload_diff": {
+        "runner_version": {
+          "old": "codex-cli 0.165.0-alpha.1.2",
+          "new": "codex-cli 0.166.0-alpha.5.1"
+        }
+      },
+      "response_id": "01a19c90-7e17-7953-b7e4-40e104df0852",
+      "provider_status": "completed",
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14632,
+        "outputTokens": 147,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14779
+      }
+    }
+  },
+  "candidate_file_hashes": {
+    "evidence/arch-007/2026-11-02/expert-profiles-current-runner.json": "8edbfabb13671d3be68ac9bd0cbd72afe915edf9b5d26b8fcad6b837ec685d05",
+    "evidence/arch-007/2026-11-02/full-phase-profiles-current-runner.json": "11ece6a48e94aa2fa5c8b5c96d1ae58494aef86322e05e85f1534e44ad45d2a3",
+    "evidence/arch-007/2026-11-02/qualified-manifest-current.json": "5cb834548e05f61b5ae6a970ebdaf6e2ed04428af0735f5f660d3f0c98d3640e",
+    "evidence/arch-007/2026-11-02/refresh-config-version-material.json": "2ab56372b67b82743a76220f0fe4f4ac1e0d65ec8364f6e6ed50780210605617",
+    "evidence/arch-007/2026-11-02/producer-refresh-candidate.json": "c96d4d56fa28a777f2a5eae27dde0f1712f281b27ddedc0ba7243bcef949876d",
+    "evidence/arch-007/2026-11-02/installed-runtime-current-candidate.json": "01d169c555111c849aec17c8a853de050003b39a822837fb6e9cbfdfbd01ab9b"
+  },
+  "runtime_bundle": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+  "producer": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "producer_id": "internal-main",
+    "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+    "generation": 7,
+    "state": "ACTIVE",
+    "evidence_ref": "evidence:arch007-20261030",
+    "updated_at": "2026-10-30 13:38:18.796905+08:00"
+  },
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "counts": {
+    "lot": 0,
+    "order": 2,
+    "fill": 2,
+    "ledger": 3
+  },
+  "production_writes": false,
+  "provider_calls": false,
+  "resume_permission": false,
+  "task_complete": false,
+  "root_sequence": "guarded stop and unloaded; backup exact prior config/registries; install candidate registry/config and official apply g7=>g8 PAUSED_NEW_OPEN; guarded start; restart learning/delivery matching new config; new natural current Main/readbacks; independently ready before g9 ACTIVE/canonical guarded resume"
+}

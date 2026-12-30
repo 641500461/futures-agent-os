@@ -1,0 +1,39 @@
+{
+  "schema": "maint002-migration/1",
+  "completed_on": "2026-11-10",
+  "window": "11:34–13:20 Asia/Shanghai, lunch, account paused",
+  "report": {
+    "manifests_removed": 1167597,
+    "objects_removed": 1167597,
+    "scanned": 1167597,
+    "selected": 1167597,
+    "source_allocated_bytes_removed": 9564954624,
+    "verified": 1167597
+  },
+  "exit_code": 0,
+  "integrity": {
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_violations": [],
+    "records_by_layer": {
+      "normalized_pit": 667155,
+      "raw": 500442
+    },
+    "batches": 4561,
+    "packed_file_bytes": 532598784,
+    "packed_file_allocated_bytes": 537096192,
+    "remaining_legacy_manifests": 0,
+    "remaining_legacy_objects": 0
+  },
+  "root_allocated_approx_bytes": 536870912,
+  "logical_datasets_preserved": true,
+  "source_removal_precondition": "each immutable dataset transaction committed and exact normal representation readback before unlink",
+  "source_preallocated_bytes": 9564954624,
+  "packed_allocated_bytes": 537096192,
+  "net_allocated_saving_bytes": 9027858432,
+  "capacity_correction": "Earlier 5.1GB fifty-contract estimate used gzip stream only. Actual backend also stores random lookup index and durable active rows. Use 15–20GB planning range for50active contracts/7trading-day detailed data, conditional on equivalent quote rates; actual retention uses7elapsed24h days. Minute-bar estimate remains unmeasured.",
+  "live_write_verification": "PASS live-packed-verification.json, final-runtime.json"
+}

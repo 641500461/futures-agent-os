@@ -1,0 +1,160 @@
+{
+  "cutoff": "2026-11-18 11:11:27.165052+08:00",
+  "settings": {
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-synth50-20261118-resume"
+  },
+  "resumed_at": "2026-11-18 11:04:45.158697+08:00",
+  "proofs": [
+    {
+      "run_id": "aeaf792b-1f96-5ef2-9234-ae4e35583b9c",
+      "created_at": "2026-11-18 11:10:01.671069+08:00",
+      "instrument": "DCE.LH2701",
+      "trigger_origin": "SCHEDULE",
+      "recorded_at": "2026-11-18 11:11:20.892580+08:00",
+      "trace_sha256": "22f1a2631ffb988ab3af936f2662f6befcc3b4aeff0f929de6d5ae1aa6b9897c",
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "input_sha256": "b8c883008ae65bc975ec2b5b6e3be765e967028a8943971e9a7730a4284c511f",
+      "budget": {
+        "tools": 0,
+        "tokens": 50000,
+        "wall_seconds": 61
+      },
+      "usage": {
+        "inputTokens": 30199,
+        "totalTokens": 31212,
+        "outputTokens": 1013,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "decision": "DEFER",
+      "summary": "Research-only DEFER: preserve Strategy's blocker; no complete protected candidate exists. The three reviewed LH2701 owner fill/ledger episodes lost 221.696, 301.648 and 221.664 CNY net respectively. These simulation-account observations from source scope maint003-live-pilot reinforce cost/protection caution, not a performance verdict on the current hypothesis. Directional edge, defensible exits and slippage still need research.",
+      "warnings": [
+        {
+          "code": "ARCH_TOKEN_BUDGET_WARNING",
+          "role": "main_synthesize",
+          "input_bytes": 67417,
+          "nonblocking": true,
+          "input_tokens": 30199,
+          "total_tokens": 31212,
+          "output_tokens": 1013,
+          "max_total_tokens": 50000,
+          "input_bytes_scope": "SERIALIZED_CONTEXT_EXCLUDES_PROVIDER_INSTRUCTIONS_AND_SCHEMA",
+          "input_field_bytes": {
+            "as_of": 34,
+            "fan_in": 4786,
+            "blocking": 4,
+            "snapshot": 58080,
+            "expires_at": 34,
+            "source_ref": 47,
+            "allowed_refs": 454,
+            "parent_run_id": 38,
+            "learning_inputs": 2,
+            "execution_policy": 1630,
+            "expert_artifacts": 2,
+            "background_research": 2,
+            "strategy_data_registry": 1031,
+            "strategy_data_assessment": 751,
+            "selected_research_binding": 252
+          },
+          "warning_total_tokens": 28000
+        }
+      ]
+    },
+    {
+      "run_id": "f1ea0df9-95af-5355-87b2-0178c855bafa",
+      "created_at": "2026-11-18 11:10:02.469708+08:00",
+      "instrument": "DCE.I2701",
+      "trigger_origin": "SCHEDULE",
+      "recorded_at": "2026-11-18 11:11:23.350064+08:00",
+      "trace_sha256": "44cd6a4e04675b7160567e0f693531141e6016cfb5e6ae3a7bf419b3f4769e5c",
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "input_sha256": "852ba6d119fd94c7bd55d8e2d6ab1f51f520e9340f363afef97becc0c95e3c48",
+      "budget": {
+        "tools": 0,
+        "tokens": 50000,
+        "wall_seconds": 64
+      },
+      "usage": {
+        "inputTokens": 30071,
+        "totalTokens": 31051,
+        "outputTokens": 980,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: preserve Strategy's deferral; no complete, cost-aware protected proposal exists despite sufficient contract data. The three owner-backed prior simulation reviews show realized losses of 350, 100 and 100 CNY before respective fees of 13.605, 13.660 and 13.640 CNY. The first exit filled below its recorded stop, reinforcing caution about protection assumptions—not proving strategy performance. These DCE.I2701 episodes belong to maint003-live-pilot in the supplied simulation account, not new Main trades. Directional support and executable exits still require research; the separate frozen persistence experiment remains NEED_MORE_DATA and does not gate this current-quote contract.",
+      "warnings": [
+        {
+          "code": "ARCH_TOKEN_BUDGET_WARNING",
+          "role": "main_synthesize",
+          "input_bytes": 67499,
+          "nonblocking": true,
+          "input_tokens": 30071,
+          "total_tokens": 31051,
+          "output_tokens": 980,
+          "max_total_tokens": 50000,
+          "input_bytes_scope": "SERIALIZED_CONTEXT_EXCLUDES_PROVIDER_INSTRUCTIONS_AND_SCHEMA",
+          "input_field_bytes": {
+            "as_of": 34,
+            "fan_in": 4794,
+            "blocking": 4,
+            "snapshot": 58158,
+            "expires_at": 34,
+            "source_ref": 47,
+            "allowed_refs": 454,
+            "parent_run_id": 38,
+            "learning_inputs": 2,
+            "execution_policy": 1630,
+            "expert_artifacts": 2,
+            "background_research": 2,
+            "strategy_data_registry": 1029,
+            "strategy_data_assessment": 750,
+            "selected_research_binding": 251
+          },
+          "warning_total_tokens": 28000
+        }
+      ]
+    }
+  ],
+  "paired_instruments": [
+    "DCE.I2701",
+    "DCE.LH2701"
+  ],
+  "economics_exact_baseline": true,
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "new_provider_calls": 0,
+  "production_writes": 0
+}

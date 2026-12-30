@@ -1,0 +1,23 @@
+{
+  "schema": "futures-agent-os.local-008.pit-dataset-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_Q2_PIPELINE",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_PARTIAL_TASK",
+  "validated_path": "test-only grant and test-only DCE.I2701 complete rule -> admitted quote -> immutable RAW manifest -> immutable NORMALIZED_PIT manifest -> PIT MarketObservation",
+  "source_rights": "No real TqSdk provider grant installed; no real quote bytes persisted",
+  "quality_level": "Q2_RESEARCH_ONLY",
+  "event_available_ingested_times_distinct": true,
+  "raw_normalized_lineage_bound": true,
+  "idempotent_replay_verified": true,
+  "pre_write_denials": ["different grant", "missing raw-retention right", "invalid contract tick or limit", "source mismatch", "rule unavailable at ingestion"],
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_008_tqsdk_pit_dataset.py": "2 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1045 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": ["real provider rights and scoped grant", "complete current rules and dated calendar for three varieties", "Q3/Q4 snapshot validation", "real quote-driven agent proposal, deterministic simulation, protection, settlement and review"],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

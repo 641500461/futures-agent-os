@@ -1,0 +1,35 @@
+{
+  "status": "PASS_ISOLATED_OWN_FENCE_HANDOFF_NOT_FIELD_RECOVERY",
+  "recorded_at": "2026-11-18T12:41:49.832562+00:00",
+  "controller_sha256": "16f8cd43ad0b360d1ee0a0487e9662217b80cae9fe7a3e5e43fd88d31a1f9700",
+  "checks": [
+    {
+      "name": "sole_original_advisory_lock_prevents_other_takeover_then_exact_known_token_hash_handoff",
+      "pass": true
+    },
+    {
+      "name": "wrong_fence_hash_refuses_before_private_token_acceptance",
+      "pass": true
+    },
+    {
+      "name": "postclear_injected_failure_rolls_back_own_token_clear",
+      "pass": true
+    },
+    {
+      "name": "changed_original_canonical_pause_refuses",
+      "pass": true
+    }
+  ],
+  "test_count": 2,
+  "log": "evidence/arch-008/2026-11-18/instrument-release/startup-recovery/handoff-tests-final.log",
+  "production_writes": 0,
+  "launchd_actions": 0,
+  "provider_calls": 0,
+  "no_new_authority_or_activation": true,
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "limitations": [
+    "Actual SQL lock/facts/clear rollback with mock service and images; original closed full lifecycle separately tested",
+    "Original controller and same-own-fence attestation must be validated before its clean exit; no unknown fence adoption"
+  ]
+}

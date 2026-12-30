@@ -1,0 +1,194 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "created_at": "2026-12-22T10:58:11.561937+00:00",
+  "change": "Historical one-lot research on ten products. Worktree recovery and sequential bar-based comparisons with separate fees and slippage.",
+  "branch": "codex/arch008-variety-research",
+  "target": "main (local only)",
+  "commit": "05a1cdd",
+  "base_commit": "64a7175",
+  "checkpoints": {
+    "existing_project": "06ae6af",
+    "primary_plan": "2810546",
+    "supplemental_plan": "86614f8",
+    "development_freeze": "854fc4f",
+    "selection_freeze": "7d06c5b",
+    "holdout_freeze": "25ce5ec",
+    "exploratory_timing_code_after_holdout": "6444118",
+    "seen_freeze": "3018eea",
+    "worktree_code_9d6b": "ba7ce15",
+    "worktree_code_d0ff": "42a99f2"
+  },
+  "development": {
+    "executor": "Codex in the current session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "escalated": false,
+    "subagents": 0,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "deterministic_checks": [
+      "Prior contract and complete time windows",
+      "Frozen choices and chronological stage order",
+      "Gap, fee, tick-size and stop mechanics",
+      "Cash, exposure, budget and report reconciliation",
+      "Unqualified and previously seen periods cannot promote a rule"
+    ]
+  },
+  "scope": {
+    "research_only": true,
+    "trading_model_calls": 0,
+    "order_calls": 0,
+    "changed_running_simulation": false,
+    "database_writes": 0,
+    "service_changes": 0,
+    "remote_push": false,
+    "native_tick_queries": 0,
+    "source": "TqSim/TqBacktest. The primary study reads 60 s and daily bars. Additional 300 s and 900 s bars for fixed cross-check dates. No raw source bars retained in the study.",
+    "limits": "Project fee snapshot with conservative same-day charges and cost shocks. No daily brokerage bills, queue reconstruction, margin accounting or executable live policy.",
+    "recovery": "Two 60 s provider initialization timeouts before collecting holdout batches 7 and 8. Resumed from each failed window after checking completed windows. No missing or duplicate dates.",
+    "pack_check": "12,052 unique Git objects and all refs compared identically before and after incremental compression. git fsck --no-dangling passed."
+  },
+  "environment": {
+    "python": "3.14.3",
+    "packages": {
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "tqsdk": "3.10.2"
+    },
+    "node": "v22.22.1",
+    "R": "evidence/arch-008/2026-12-22/variety-research",
+    "B": "evidence/arch-008/2026-12-22/bar-review",
+    "isolation": "Clean tracked snapshot. Compared each file with the recorded commit before testing. No untracked market files in the snapshot. Absolute project tool paths replaced below by .venv/bin, PYTHONPATH set to the clean src. Two opt-in inputs referenced only by the project regression suite."
+  },
+  "checks": [
+    {
+      "command": "git fsck --no-dangling",
+      "result": "OK"
+    },
+    {
+      "command": ".venv/bin/python -B scripts/verify_secret_scan.py",
+      "result": "OK"
+    },
+    {
+      "command": ".venv/bin/ruff check src scripts tests \"$R\" --no-cache --output-format=concise",
+      "result": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/ruff format --check \"$R\"",
+      "result": "34 files already formatted"
+    },
+    {
+      "command": ".venv/bin/python -B -m pytest -p no:cacheprovider -o tmp_path_retention_policy=failed -o addopts='' -q -x --tb=short \"$R\"",
+      "result": "67 passed in 1.86s"
+    },
+    {
+      "command": ".venv/bin/python -B \"$R/verify.py\"",
+      "result": "Four primary and supplemental phases, second ledger, source counts, monthly and quarterly diagnostics, 20,000 timing controls, tables, and 120 report choices agree."
+    },
+    {
+      "command": ".venv/bin/python -B -m pytest -p no:cacheprovider -o tmp_path_retention_policy=failed -o addopts='' -q -x --tb=short \"$B\"",
+      "result": "42 passed in 1.87s"
+    },
+    {
+      "command": ".venv/bin/python -B \"$B/verify.py\"",
+      "result": "OK 429060 source minutes, 1268 original inputs, 15 time-aligned triggers, 249 disconnected replays, {'HISTORICAL_SCREEN_NOT_PASSED': 10}"
+    },
+    {
+      "command": "env -u FAO_DATABASE_URL -u FAO_BAR_TEST_DATABASE_URL FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$FAO_ROOT/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$FAO_ROOT/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' -q -x -rfEs --tb=no tests/contract/test_mvp_r_002_capability_probe_contracts.py",
+      "result": "24 passed in 1.17s"
+    },
+    {
+      "command": "env -u FAO_DATABASE_URL -u FAO_BAR_TEST_DATABASE_URL FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$FAO_ROOT/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$FAO_ROOT/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" .venv/bin/python -B -m pytest -p no:cacheprovider -o tmp_path_retention_policy=failed -o addopts='' -q -x -rfEs --tb=no tests/contract tests/unit tests/property --ignore=tests/contract/test_mvp_r_002_capability_probe_contracts.py",
+      "result": "2964 passed in 67.84s (0:01:07)",
+      "coverage": "2,988 total project tests. The 24 tests in the module excluded here run in the previous command. No change to the tests, code or assertions.",
+      "retry": "On the first combined run pytest tmp_path_retention_policy=failed attempted cleanup while a test still patched os.open. Reproduced the teardown TypeError on dir_fd. A second combined run with default retention reached the volume write limit. Reran the probe module with default retention, then the other modules with immediate cleanup after passing tests. Used a dedicated TMPDIR.",
+      "portable_variant": "Omit the two FAO_ARCH008_MODEL_VIEW_* references to skip the two private fixture tests. FAO_ROOT is the original project root."
+    }
+  ],
+  "interactive_checks": {
+    "tool": "Desktop browser, local read-only report",
+    "viewports_css_px": [
+      1280,
+      355
+    ],
+    "observed": "Desktop and narrow layouts, switching product and stress assumptions. PP stress net +594 CNY in holdout and +493 CNY in the later descriptive period.",
+    "scripted_cases": 120
+  },
+  "results": {
+    "products": [
+      "DCE.lh",
+      "DCE.i",
+      "CZCE.CF",
+      "DCE.c",
+      "DCE.m",
+      "DCE.pp",
+      "DCE.y",
+      "SHFE.au",
+      "SHFE.cu",
+      "SHFE.fu"
+    ],
+    "collection_batches": 116,
+    "minutes": 6800820,
+    "product_days": 18838,
+    "source_validation": {
+      "samples": 8,
+      "trading_dates_by_product": 56,
+      "rolls": 6,
+      "minutes": 19320,
+      "m5": 3864,
+      "m15": 1288,
+      "day": 56,
+      "weekly": 56,
+      "preceding_changes": 336,
+      "intervals": 1664,
+      "mismatches": 0
+    },
+    "stage_counts": [
+      {
+        "stage": "fit",
+        "freeze": "2026-12-22T09:36:51.795688+00:00",
+        "qualified": 38
+      },
+      {
+        "stage": "check",
+        "freeze": "2026-12-22T10:00:43.798137+00:00",
+        "qualified": 4
+      },
+      {
+        "stage": "test",
+        "freeze": "2026-12-22T10:35:11.246156+00:00",
+        "qualified": 0
+      },
+      {
+        "stage": "seen",
+        "freeze": "2026-12-22T10:47:12.440620+00:00",
+        "qualified": 4
+      }
+    ],
+    "stage_count_units": "Fit counts qualified candidate pairs, check counts eligible product choices, test and seen count passed rows in their respective windows. Seen is descriptive only.",
+    "cash_paths": 2340,
+    "halted": 0,
+    "exported": {
+      "deals": 4614,
+      "records": 2280,
+      "paths": 120
+    },
+    "eligible_products": [
+      "CZCE.CF",
+      "DCE.pp",
+      "SHFE.au",
+      "SHFE.cu"
+    ],
+    "primary_passed": [],
+    "common_passed": [],
+    "promotion": false
+  }
+}

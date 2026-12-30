@@ -1,0 +1,227 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-24",
+  "local_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "escalated_model": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "operator_boundary": "Current project, deterministic historical research only. No sub-agents, no model review calls, no trading service, accounts, real or simulation orders, credentials, admission rules, recurring work or tracked-candidate changes. No external push."
+  },
+  "commits": {
+    "base": "c5838c8",
+    "pre_collection_design": "86753b0",
+    "signals_and_criteria": "0bd8e01",
+    "funding": "6d493a1",
+    "pair_plan": "6175dda",
+    "testing": "78c55c3",
+    "watch_control_plan": "56ba3bb",
+    "annual_frozen": {
+      "2023": "833b93f",
+      "2024": "0eaa0a5",
+      "2025": "b416bf2",
+      "2026": "92827b3"
+    },
+    "matched_open_plan": "e8f5e15",
+    "results_and_overlap_plan": "b876796",
+    "overlap_and_pp_review_plan": "f7d56ba",
+    "pp_and_exit_time_check": "6dcbe02",
+    "release": "4170f60"
+  },
+  "weekly": {
+    "profile": "arch008-specialized-c275905-v1",
+    "first_score": {
+      "DCE.pp/band": "2026-12-24",
+      "DCE.c/retake": "2026-12-24",
+      "SHFE.fu/fu_pp": "2026-12-25",
+      "shared_comparisons": "2026-12-25"
+    },
+    "first_friday": "2026-12-25",
+    "earliest_due": "2026-12-26",
+    "state": "WAITING",
+    "forward_days_scored": 0,
+    "read_only_check": "2026-12-24 16:53:00 Shanghai · weekly VERIFIED None 0. Existing operator workflow remains. No new recurring task or scored data. Original PP band, corn retake and fuel-vs-PP retry only as priority.",
+    "paths": [
+      ".runtime/arch008-weekly/weekly.md",
+      ".runtime/arch008-weekly/priority.csv",
+      ".runtime/arch008-weekly/priority-capacity.csv",
+      ".runtime/arch008-weekly/status.json"
+    ]
+  },
+  "reproduction": {
+    "directory": "Project root with matching virtual environment and Node on PATH. Uses pinned local year-derived files. No SDK access or runtime state required for offline check.",
+    "versions": {
+      "Python": "3.14.3",
+      "numpy": "2.5.3",
+      "TqSdk": "3.10.2",
+      "pytest": "8.4.2",
+      "Node": "22.22.1",
+      "ruff": "0.16.3",
+      "mypy": "1.20.2"
+    },
+    "offline": [
+      ".venv/bin/python -B evidence/arch-008/2026-12-24/medium/verify_medium.py"
+    ],
+    "local_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "origin_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-24/medium/medium_collect.py --through 2026",
+    "origin_note": "Already collected, single connection, SDK permission check each window. Do not rerun for verification. The original stage supplied medium_audit.py --assemble. Offline replay uses the committed derived receipts, not uncommitted bar files.",
+    "regression_environment": "Clean git archive with its own src first on PYTHONPATH and the project virtual environment. No FAO_DATABASE_URL or FAO_BAR_TEST_DATABASE_URL. Existing project-local captures are listed below relative to the operator's project root. No order permissions or production database required.",
+    "test_inputs": {
+      "FAO_ARCH008_MODEL_VIEW_CAPTURE": ".runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json",
+      "FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS": ".runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json"
+    },
+    "checks": [
+      "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' -q tests/contract tests/unit tests/property",
+      ".venv/bin/ruff check src scripts tests evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+      ".venv/bin/ruff format --check evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py",
+      "MYPYPATH=src .venv/bin/mypy --cache-dir=/dev/null src scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py",
+      "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py"
+    ],
+    "observed": [
+      "Clean 4170f60 git archive, offline verification OK. Annual choices 2023..2026 recomputed with prior cutoffs. 4,140 ledgers and 156,979 debit checks. 32 CSVs with 22,316 data rows read back. 5,680 trades including 12 annual selections. 384 paired episodes.",
+      "11 HTML reports, 231 distinct selections. Node exercised 442 selections including repeats, 4,420 scenario rows, 1,728 graphs and 9,418 position details. Manual in-app desktop and 320px checks included the original PP view and the combined account through trade 58.",
+      "183 targeted tests passed and 3,004 contract, unit and property tests passed on clean 4170f60 with existing local captures. Project tests require local socket permissions. No new database integration run.",
+      "Ruff check passed, 131 files already formatted. mypy passed on 275 source files. Clean 6dcbe02 full secret scan passed, changed files through 4170f60 scanned separately with zero findings."
+    ]
+  },
+  "scope": {
+    "through": "2026-12-21",
+    "first": "2021-01-04",
+    "first_lh": "2021-01-11",
+    "products": [
+      "DCE.pp",
+      "CZCE.CF",
+      "DCE.c",
+      "SHFE.fu",
+      "SHFE.au",
+      "SHFE.cu",
+      "DCE.lh",
+      "DCE.i",
+      "DCE.m",
+      "DCE.y"
+    ],
+    "data": "TqSdk 3.10.2. Project's prior dated calendar, main mapping, completed intraday and weekly features. Read-only annual windows for dated 5m bars, same-contract daily prices and old contract exits. Derived receipts only.",
+    "intervals": [
+      "1m",
+      "5m",
+      "15m",
+      "60m",
+      "1d",
+      "1w"
+    ],
+    "tick_data": false,
+    "trading_days": 1446,
+    "market_days": 14455,
+    "dated_mains": 285,
+    "rolls": 275,
+    "main_5m": 1046967,
+    "derived_main_15m": 348989,
+    "additional_5m_for_rolls": 21147,
+    "warmup_per_product": 126,
+    "eligible_days": 12876,
+    "week_starts": 2717,
+    "paths": 189952,
+    "matching_coarse_fine": 21736,
+    "base_cash_CNY": 1000000,
+    "fees": "Project snapshot 2026-12-22, entry plus exit, with one adverse tick on both fills. Stress doubles fees (x4 for DCE.i) with two adverse ticks on each fill. See METHOD.md for multiplier, tick, margin, closing fees, changing DCE.y tick and exceptions."
+  },
+  "results": {
+    "units": "CNY for monetary fields in this file",
+    "fixed": {
+      "single": 200,
+      "shared": 20,
+      "total": 220,
+      "with_trades": 159,
+      "gross_positive": 65,
+      "after_commission_positive": 62,
+      "net_positive": 51,
+      "stress_positive": 43,
+      "without_top_3_positive": 1,
+      "stress_without_top_3_positive": 1,
+      "economic_pass": 0,
+      "complete_pass": 0,
+      "base_trades": 5668,
+      "overnight": 2628,
+      "over_budget_losses": 40,
+      "unique_over_budget_losses": 10
+    },
+    "single_market_frequency": {
+      "active_pairs": 144,
+      "base_daily": 9644,
+      "base_weekly": 3610,
+      "median_saving": 1205.23,
+      "stress_positive_daily": 41,
+      "stress_positive_weekly": 41
+    },
+    "horizon": {
+      "matched": 3111,
+      "changed_exit_bars": 459,
+      "changed_net": 463,
+      "improved": 137,
+      "worsened": 326
+    },
+    "protection": {
+      "hour_opens": 3007,
+      "daily_opens": 603,
+      "admissible_both_at_hour_open": 865,
+      "distinct_both_opens": 287
+    },
+    "pair_diagnostic": {
+      "books": 8,
+      "episodes": 384,
+      "one_sided": 20,
+      "positive_after_top_3": 0
+    },
+    "prior_year_only": {
+      "opportunities": 40,
+      "selected": 1,
+      "product": "DCE.m",
+      "year": 2023,
+      "trades": 12,
+      "net": 654
+    },
+    "pp_weekly_fade": {
+      "trades": 24,
+      "net": 7787,
+      "stress": 7499,
+      "stress_without_top_3": 926,
+      "year_2025": -58
+    },
+    "pp_post_selection": {
+      "part_of_fixed_220": false,
+      "pp_original_only": 6150,
+      "pp_combined_trades": 58,
+      "pp_combined": 12644,
+      "stress": 11948,
+      "stress_without_top_3": 5375,
+      "stress_delayed": 10171,
+      "family_adjusted_lower_bounds": [
+        -3361,
+        -3117,
+        -2312
+      ],
+      "increment_without_new_top_3": -115,
+      "shared_old": 18567.55,
+      "shared_new": 12417.48,
+      "shared_delta": -6150.07
+    },
+    "admission_changes": 0
+  },
+  "limitations": [
+    "All historical dates were seen in earlier work. Prior-year choices restrict temporal information without providing an independent sample. The PP combination is exploratory.",
+    "Fees are a project snapshot, not reconstructed historical customer charges. K-line execution cannot confirm queue position or fills. Daily close drawdown omits intraday extremes. Gap losses may exceed initial risk.",
+    "Accounts and controls can reuse the same trade or bar. Do not pool their returns or count repeats as independent evidence.",
+    "No fresh complete scoring week, independent review, natural simulation fill or live review. ARCH-008 stays IN_PROGRESS. No strategy has been accepted."
+  ]
+}

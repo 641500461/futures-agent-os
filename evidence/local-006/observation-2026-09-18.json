@@ -1,0 +1,35 @@
+{
+  "schema": "futures-agent-os.local-006.observation-evidence.v1",
+  "task": "LOCAL-006",
+  "status": "COMPLETE_SOURCE_ONLY_OBSERVATION",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_APPLICABLE_LOCAL_TASK",
+  "source_commit_before_work": "d490584",
+  "probe_command": "uv run --extra market-data futures-agent-os market-data observe --credentials-file .runtime/tqsdk.toml --symbols KQ.m@SHFE.rb KQ.m@DCE.i KQ.m@CZCE.MA --duration-seconds 5 --max-updates 30",
+  "probe_result": {
+    "status": "READ_ONLY_OBSERVATION_COMPLETED",
+    "quality_status": "SOURCE_UPDATES_OBSERVED",
+    "decision_eligible": false,
+    "execution_authority": false,
+    "accepted_updates": 27,
+    "symbols": [
+      {"requested_symbol": "KQ.m@SHFE.rb", "actual_contract": "SHFE.rb2701", "sample_count": 11, "first_source_time_utc": "2026-09-18T06:37:57+00:00", "last_source_time_utc": "2026-09-18T06:38:02+00:00"},
+      {"requested_symbol": "KQ.m@DCE.i", "actual_contract": "DCE.i2701", "sample_count": 8, "first_source_time_utc": "2026-09-18T06:37:56.517000+00:00", "last_source_time_utc": "2026-09-18T06:38:02.017000+00:00"},
+      {"requested_symbol": "KQ.m@CZCE.MA", "actual_contract": "CZCE.MA610", "sample_count": 11, "first_source_time_utc": "2026-09-18T06:37:57.200000+00:00", "last_source_time_utc": "2026-09-18T06:38:02.200000+00:00"}
+    ]
+  },
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_006_quote_observation.py": "12 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1006 contract; format/lint/type/secret scan/health passed"
+  },
+  "not_proven": [
+    "TqSdk quote data-use/retention rights for Agent simulation",
+    "Current contract rule and trading-calendar registry coverage",
+    "Immutable PIT data manifest with Q3 decision and Q4 execution eligibility",
+    "Agent-mediated multi-variety simulation and review"
+  ],
+  "acceptance_decision": "COMPLETE_SOURCE_ONLY_OBSERVATION"
+}

@@ -1,0 +1,51 @@
+{
+  "session_source": "TqSdk read-only real-time DCE dominant contracts",
+  "scope_limit": "independent local pilot, no Main authorization changes",
+  "bounded_seconds": 25,
+  "bounded_accepted_updates": 95,
+  "bounded_events": 2,
+  "bounded_quote_rows": 2,
+  "bounded_journal_bytes": 20480,
+  "live_results": [
+    {
+      "contract": "DCE.I2701",
+      "when": "2026-11-11T01:45:15.314444+00:00",
+      "outcome": "DEFER",
+      "source_grant_linked": true
+    },
+    {
+      "contract": "DCE.LH2701",
+      "when": "2026-11-11T01:45:15.314444+00:00",
+      "outcome": "NO_TRADE",
+      "source_grant_linked": true
+    }
+  ],
+  "operator_grant_until": "2026-12-11T01:41:09.486058+00:00",
+  "previous_running_pid": 81863,
+  "restart_pid": 3595,
+  "events_verified_after_restart": 3,
+  "first_launch": "intermediate constructor NameError; corrected; first bootout/bootstrap retry also recorded",
+  "simulated_fills_in_live_pilot": 0,
+  "storage_policy": {
+    "memory_per_instrument": {
+      "duration_minutes": 15,
+      "max_records": 2048,
+      "max_payload_bytes": 4194304
+    },
+    "live_evaluation_interval_seconds": 60,
+    "selected_lookback_seconds": 3,
+    "quote_imbalance_threshold": "0.20",
+    "scenario_record_custody": "separate local database",
+    "long_run_capacity_measured": false
+  },
+  "post_restart_current": {
+    "LH": "2026-11-11T01:47:19.671656Z",
+    "I": "2026-11-11T01:47:19.676631Z"
+  },
+  "source_quality": "brief stale/future source status seen and returned to current; only admitted observations enter decisions",
+  "final_source_restart": {
+    "pid": 65579,
+    "both_sources_current_local": "2026-11-11T09:51:36+08:00",
+    "older_events_read_identically": 10
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "scope": "Independent production read-only paused deployment; no service/Bot operations",
+  "facts": {
+    "clock": [
+      {
+        "now": "2026-10-30 12:32:41.330231+08:00"
+      }
+    ],
+    "migration": [
+      {
+        "version_num": "0033_arch_007_producer"
+      }
+    ],
+    "account": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "initial_cash": "1000000",
+        "cash": "999872.61775",
+        "realized_pnl": "-105",
+        "fees": "22.38225",
+        "config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89"
+      }
+    ],
+    "producer": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "decision_scope": "prod-ag2612-simulation",
+        "producer_id": "internal-main",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "generation": 1,
+        "state": "PAUSED_NEW_OPEN",
+        "evidence_ref": "evidence:arch007-20261030",
+        "updated_at": "2026-10-30 12:28:40.972981+08:00"
+      }
+    ],
+    "strategies": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "strategy_ref": "grok-bot-discretionary-v1",
+        "decision_scope": "prod-ag2612-simulation"
+      }
+    ],
+    "history": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "decision_scope": "prod-ag2612-simulation",
+        "generation": 1,
+        "content": {
+          "state": "PAUSED_NEW_OPEN",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "generation": 1,
+          "producer_id": "internal-main",
+          "evidence_ref": "evidence:arch007-20261030",
+          "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+          "decision_scope": "prod-ag2612-simulation",
+          "legacy_work_indexed": 1499,
+          "cancelled_open_orders": 0
+        },
+        "recorded_at": "2026-10-30 12:28:40.972981+08:00"
+      }
+    ],
+    "control": [
+      {
+        "paused": true,
+        "stop_token": null,
+        "stop_ack_token": null
+      }
+    ],
+    "service": [
+      {
+        "singleton": true,
+        "status": "RECOVERING",
+        "started_at": "2026-10-30 12:30:03.335930+08:00",
+        "heartbeat_at": "2026-10-30 12:32:15.951414+08:00",
+        "last_quote_at": "2026-10-22 00:26:55.505654+08:00",
+        "last_snapshot_id": "00000000-0000-748f-9481-1a1127d869f4",
+        "updated_at": "2026-10-30 12:32:15.951414+08:00",
+        "heartbeat_age": "0:00:25.390062"
+      }
+    ],
+    "health": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "environment_policy_ref": "environment://simulation-only",
+        "permits": false,
+        "valid_until_at": "2026-12-01 00:00:00+08:00",
+        "state_version": 1,
+        "recorded_at": "2026-10-30 11:57:45.028636+08:00"
+      }
+    ],
+    "work_status": [
+      {
+        "kind": "DAILY_REPORT",
+        "status": "COMPLETED",
+        "count": 8
+      },
+      {
+        "kind": "DAILY_REPORT",
+        "status": "PENDING",
+        "count": 8
+      },
+      {
+        "kind": "RESEARCH_CONTEXT",
+        "status": "COMPLETED",
+        "count": 21
+      },
+      {
+        "kind": "RESEARCH_CONTEXT",
+        "status": "EXPIRED",
+        "count": 2179
+      },
+      {
+        "kind": "RESEARCH_CONTEXT",
+        "status": "FAILED",
+        "count": 6
+      },
+      {
+        "kind": "STRATEGY_COMPARISON",
+        "status": "COMPLETED",
+        "count": 3
+      },
+      {
+        "kind": "STRATEGY_COMPARISON",
+        "status": "PENDING",
+        "count": 2
+      },
+      {
+        "kind": "TRADE_REVIEW",
+        "status": "COMPLETED",
+        "count": 1
+      }
+    ],
+    "legacy_transfer": [
+      {
+        "disposition": "RESEARCH_REVOKED",
+        "count": 1489
+      },
+      {
+        "disposition": "PRESERVED_DELIVERY_PENDING",
+        "count": 10
+      }
+    ],
+    "counts": [
+      {
+        "lots": 0,
+        "orders": 2,
+        "fills": 2,
+        "ledger": 3
+      }
+    ],
+    "completed_records": [
+      {
+        "grok_operator_review": 1,
+        "grok_learning_trade_review": 1,
+        "grok_operator_daily_report": 16,
+        "grok_operator_weekly_report": 5
+      }
+    ],
+    "shadow": [
+      {
+        "artifacts": 22,
+        "workflows": 11
+      }
+    ]
+  },
+  "transaction_read_only": "on",
+  "preserved_work_comparison": {
+    "records": 10,
+    "mismatches": []
+  },
+  "initial_pending_research_expired": {
+    "initial_count": 1489,
+    "all_expired": true
+  },
+  "launchd_plist": {
+    "label": "com.qiu.futures-agent-os.simulation",
+    "internal_config": "/Users/qiu/work/futures-agent-os/.runtime/arch007-installed-runtime.json",
+    "script": "/Users/qiu/work/futures-agent-os/scripts/run_grok_simulation_service.py",
+    "sha256": "f08882229eab85160776228c3e14bb0ba3d00b91381dbc83e2eb7dc1350e44dc"
+  },
+  "matching_pids": [
+    "76971"
+  ],
+  "economic_baseline_exact_match": true,
+  "completed_records_baseline_match": true
+}

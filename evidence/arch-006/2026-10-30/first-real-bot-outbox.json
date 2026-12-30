@@ -1,0 +1,101 @@
+{
+  "outbox_id": "0a165942-80ac-4f61-9124-9f28b881f804",
+  "topic": "channel:grok",
+  "aggregate_type": "Notification",
+  "aggregate_id": null,
+  "event_id": null,
+  "correlation_id": "fcaddb67-9a39-42f0-8c23-1f85c7f5ca8f",
+  "idempotency_key": "arch006:a324fbf5a66ffccbfb4ee4d3598765e56ca6302e025f3f0c906d776638c566d7:execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+  "payload": {
+    "text": "futures-agent-os 模拟 | ENTRY_FILL | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab | trading_date=2026-10-30",
+    "channel": "grok",
+    "payload": {
+      "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+      "schema": "arch006.grok-source.v1",
+      "source": {
+        "kind": "ENTRY_FILL",
+        "facts": {
+          "fee": "1.00",
+          "price": "6001.0",
+          "ledger": [
+            {
+              "amount": -1.0,
+              "fill_id": "00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+              "currency": "CNY",
+              "entry_id": "00000000-0000-7f86-b609-2587ba1bbc9a",
+              "account_id": "01a18ab1-e347-7072-86cd-c58f36f1fb22",
+              "entry_type": "FEE",
+              "recorded_at": "2026-10-30T10:44:38.293672+08:00"
+            }
+          ],
+          "fill_id": "00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+          "plan_id": "01a18ab1-e384-77cd-8cb3-83bbc69ee690",
+          "rule_id": "01a18ab1-e345-721c-9fc3-d159303ec404",
+          "order_id": "00000000-0000-76da-9a71-73157fd32505",
+          "quantity": "1",
+          "direction": "LONG",
+          "filled_at": "2026-10-30 10:44:38.293672+08:00",
+          "account_id": "01a18ab1-e347-7072-86cd-c58f36f1fb22",
+          "fill_model": "L1_QUOTE_MARKET_V1",
+          "instrument": "SHFE.AG2606",
+          "source_ref": "local-simulation:quote",
+          "request_key": "arch:arch006-channel-canonical-seed",
+          "snapshot_id": "01a18ab1-e3b3-710a-bba6-a3c681b97fa5",
+          "order_source": "local-simulation:grok-002",
+          "rule_version": 1,
+          "trading_date": "2026-10-30"
+        },
+        "severity": "TRADE",
+        "source_ref": "execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+        "trading_date": "2026-10-30",
+        "source_sha256": "c9905cab3f1944dbf0f5c84884b9664b919bde1ff1c0f5b931c11a11cfb1e61f",
+        "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+        "trading_date_status": "OWNER_RECORDED"
+      },
+      "account_id": "01a18ab1-e347-7072-86cd-c58f36f1fb22",
+      "binding_key": "a324fbf5a66ffccbfb4ee4d3598765e56ca6302e025f3f0c906d776638c566d7",
+      "decision_scope": "arch006-channel-acceptance",
+      "supervision_card": {
+        "config": {
+          "wide_screen_mode": true
+        },
+        "header": {
+          "title": {
+            "tag": "plain_text",
+            "content": "futures-agent-os 模拟 | ENTRY_FILL"
+          },
+          "template": "trade"
+        },
+        "card_id": "arch006:a324fbf5a66ffccbfb4ee4d3598765e56ca6302e025f3f0c906d776638c566d7:execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "Facts: execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab, sha256:c9905cab3f1944dbf0f5c84884b9664b919bde1ff1c0f5b931c11a11cfb1e61f"
+          }
+        ],
+        "content_digest": "8b0a88957c518d5882e2c2a7e3f844449071ffce0fbb57ebe0c3150e5cf7a69e"
+      },
+      "delivery_boundary": "PULL_ONLY_BOT_CONFIRMATION_MAX_SENT",
+      "user_read_supported": false,
+      "provider_ack_supported": false
+    },
+    "severity": "TRADE",
+    "conversation_id": "futures-agent-os",
+    "idempotency_key": "arch006:a324fbf5a66ffccbfb4ee4d3598765e56ca6302e025f3f0c906d776638c566d7:execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab"
+  },
+  "payload_sha256": "8cfb6599d39719a4553370f72321bc2e380e172e9641496ce0d2f69570694d6e",
+  "available_at": "2026-10-30 10:46:55.986216+08:00",
+  "delivery_state": "DELIVERED",
+  "delivery_attempts": 1,
+  "last_attempt_at": "2026-10-30 10:48:16.290779+08:00",
+  "delivered_at": "2026-10-30 10:48:38.306765+08:00",
+  "created_at": "2026-10-30 10:46:55.950898+08:00",
+  "channel": "grok",
+  "conversation_id": "futures-agent-os",
+  "severity": "TRADE",
+  "delivery_key": "grok:arch006:a324fbf5a66ffccbfb4ee4d3598765e56ca6302e025f3f0c906d776638c566d7:execution-fill:00000000-0000-7cd5-a7b4-32b7c81fd2ab",
+  "lease_owner": null,
+  "lease_expires_at": null,
+  "max_attempts": 8,
+  "last_error": null
+}

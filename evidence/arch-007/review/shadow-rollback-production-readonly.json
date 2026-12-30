@@ -1,0 +1,97 @@
+{
+  "read_only": "on",
+  "producer": [
+    {
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "decision_scope": "prod-ag2612-simulation",
+      "producer_id": "internal-main",
+      "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+      "generation": 4,
+      "state": "SHADOW",
+      "evidence_ref": "evidence:arch007-20261030",
+      "updated_at": "2026-10-30 12:39:54.307018+08:00"
+    }
+  ],
+  "history": [
+    {
+      "generation": 1,
+      "content": {
+        "state": "PAUSED_NEW_OPEN",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 1,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 1499,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:28:40.972981+08:00"
+    },
+    {
+      "generation": 2,
+      "content": {
+        "state": "SHADOW",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 2,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:40.834873+08:00"
+    },
+    {
+      "generation": 3,
+      "content": {
+        "state": "PAUSED_NEW_OPEN",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 3,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:48.030908+08:00"
+    },
+    {
+      "generation": 4,
+      "content": {
+        "state": "SHADOW",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 4,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:54.307018+08:00"
+    }
+  ],
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225"
+  },
+  "health": [
+    false
+  ],
+  "lots": 0,
+  "working_orders": 0,
+  "preserved_work_modified": 0,
+  "history_expected_states_match": true,
+  "all_history_internal_same_scope_config": true,
+  "each_root_readback_paused": true,
+  "verdict": "ACCEPT_CONTROL_PAUSED_SHADOW_ROLLBACK_STAGE_ONLY",
+  "does_not_authorize_active_or_resume": true
+}

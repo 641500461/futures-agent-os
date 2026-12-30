@@ -1,0 +1,139 @@
+{
+  "task": "ARCH-008 authorized LH/I six-round learning followup only",
+  "verdict": "ACCEPT_REPAIR_REPORT_RESEARCH_FEEDBACK_AND_RESTORED_RUNTIME_ONLY",
+  "recorded_at": "2026-11-11T17:31:58.907486+00:00",
+  "reviewer": {
+    "identity": "/root/independent_lh_i_review",
+    "independent_from_implementation": true,
+    "configured_model": "GPT-6.1 Sol",
+    "configured_reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "provider_reasoning_metadata": "NOT_EXPOSED",
+    "model_escalation": false
+  },
+  "scope": {
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "decision_scope": "main-lh-i-simulation",
+    "source_decision_scope": "maint003-live-pilot",
+    "research_and_simulation_only": true,
+    "other_instruments_inspected": false
+  },
+  "independent_tests": [
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch008_ind_review_20261112?host=/tmp' .venv/bin/alembic upgrade head",
+      "result": "PASS isolated disposable DB migrated"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch008_ind_review_20261112?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py tests/unit/test_lh_i_trade_report.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_lh_i_followup.py tests/contract/test_maint004_trade_review_context.py tests/unit/test_lh_i_trade_report.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_local_007_contract_metadata.py",
+      "result": "42 PASS"
+    },
+    {
+      "command": ".venv/bin/ruff check (15 reviewed source/test paths; focused source/test sets)",
+      "result": "PASS"
+    }
+  ],
+  "source_findings": {
+    "blocking_findings": [],
+    "legacy_recovery": "Only committed owner-fact review events appended. Entry remains legacy pilot; deterministic stable-ID and publisher advisory lock provide idempotency. No canonical Main episode/result fabricated.",
+    "report": "Read-only repeatable snapshot; six closed rounds and twelve fills; gross/fees/net reconcile to account and ledger. Dated losing one-lot and stop difference narrative guarded.",
+    "stop_comparison": "Final I entry682 stop681 actual exit678.5 at Nov11 21:16:48.416344+08. Gross -350 vs stop-level arithmetic -100, difference -250; no alternate-fill availability or cause asserted.",
+    "research": "Two separately scoped frozen prospective hypotheses, subsequent committed reproducible retained-event sufficiency results NEED_MORE_DATA, zero future opportunities and no backtest completion or activation.",
+    "point_in_time": "New research wrapper availability uses result publication, nesting original review refs/source hashes/publication. Original execution/ledger facts preserved.",
+    "startup": "Initial incomplete quote retry remains bounded and strict normalizers unchanged. Pilot-only cached registry contains identity provenance only, exact contract/rule/age/expiry checks, no historical execution quote or restored daily limits."
+  },
+  "operational_recovery": {
+    "legacy_preview_apply_idempotency_files": [
+      "recovery-preview.json",
+      "recovery-applied.json",
+      "recovery-idempotency.json"
+    ],
+    "legacy_business_tables_before_after": "all10 original fingerprints equal",
+    "research_events_and_actual_subsequent_main": {
+      "DCE.LH2701": {
+        "review_count": 3,
+        "result_replay": "PASS",
+        "verdict": "NEED_MORE_DATA",
+        "wrapper_available_at": "2026-11-12T01:19:02.057230+08:00",
+        "actual_main_run_id": "fefee00b-a2b1-522e-ba7e-bbb89ff8b0fc",
+        "actual_main_recorded_at": "2026-11-12T01:30:48.148384+08:00",
+        "actual_main_summary": "These three closed simulated trades lost CNY 745.008 including fees, supporting continued non-activation but not proving strategy failure. Research still requires complete observations, executable exit paths, a registered replayer and an untouched post-freeze candidate/control sample.",
+        "actual_main_consumed_review_refs": [
+          "trade-review-followup:maint003:00000000-0000-71f0-b7e9-9481342e7de0:a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+          "trade-review-followup:maint003:00000000-0000-724f-8484-033c8ff97ca7:1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+          "trade-review-followup:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18"
+        ]
+      },
+      "DCE.I2701": {
+        "review_count": 3,
+        "result_replay": "PASS",
+        "verdict": "NEED_MORE_DATA",
+        "wrapper_available_at": "2026-11-12T01:19:02.047022+08:00",
+        "actual_main_run_id": "36a5950e-1788-51d9-9efb-d145fa9ed7aa",
+        "actual_main_recorded_at": "2026-11-12T01:30:49.834200+08:00",
+        "actual_main_summary": "The three historical simulated trades all lost after fees, supporting continued non-activation, not a general strategy-performance verdict. Their source scope remains maint003-live-pilot, limited to the supplied account and DCE.I2701. The embedded follow-up reports NEED_MORE_DATA with zero future opportunities tested. Next research requires approved complete observation/exit-path retention, pinned calendar/data/rule versions, and a registered intraday replayer before evaluating the frozen persistence comparison on untouched post-freeze dates.",
+        "actual_main_consumed_review_refs": [
+          "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+          "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+          "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274"
+        ]
+      }
+    },
+    "current_fact_counts": {
+      "grok_simulation_order": 12,
+      "grok_simulation_fill": 12,
+      "grok_simulation_ledger": 18,
+      "grok_simulation_lot": 0,
+      "arch_trade_intent": 0,
+      "arch_learning_episode": 0,
+      "arch_learning_freeze": 0,
+      "arch_learning_result": 0
+    },
+    "first_restart": "FAILED: PID51366 exited before Main STARTED; LH metadata last_price nonfinite. Reviewer found launchctl spawn scheduled/exit1. Original deployment.json and startup-source-probe.json retained; first restart not accepted as recovery.",
+    "bounded_retry_actual_probe": "LH still timed out; I metadata candidate ready. This did not prove LH fresh readiness.",
+    "restored_runtime": {
+      "evidence_file": "deployment-restored.json",
+      "new_pid": 57086,
+      "independently_observed_process": "ps PID57086 running with exact pilot --main-config argv; launchctl running",
+      "main_started": true,
+      "business_producer_control_unchanged": true,
+      "restored_source_hashes_match": true,
+      "identity_source": "LH historical approved identity cache only; I fresh metadata candidate",
+      "fresh_execution_readiness": "PENDING_NEXT_FRESH_LH_I_SESSION"
+    }
+  },
+  "limitations": [
+    "No claim of full ARCH-008 completion or a complete qualified live trading day.",
+    "No new Main-origin trade/closed-trade learning episode has occurred; legacy trades retain original provenance.",
+    "No strategy-return backtest, OOS validation, causal loss explanation, activation or memory publication is claimed.",
+    "Source metadata cache cannot establish current tradable quote freshness, current execution readiness or provider stability.",
+    "Reviewer original pilot DB access was SELECT/read-only only; disposable isolated DB used for mutations/tests."
+  ],
+  "reviewed_source_sha256": {
+    "scripts/export_lh_i_trade_report.py": "fc44debb31701a424e6646fb8027ce8ffd5fa579de7ae82dab62ad3cf6268103",
+    "scripts/recover_legacy_pilot_reviews.py": "0eca174f370b5c8e4b0437d33b19931789eba410c743744f21bd1ec23b10263b",
+    "scripts/publish_lh_i_followup.py": "997e9c6a2751916d4f94aa12d6273511201c36717f76d9586b9be60f40fcd22a",
+    "scripts/run_live_event_pilot.py": "bba5388ab2872808e9513393a7b601e30e1befd2bd62a36da34d363bec63222d",
+    "src/futures_agent_os/learning_review/legacy_pilot_reviews.py": "2820cad99d79a0ca889f1877e5a7975467753f2fa2d6ca47004e35b98179e597",
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "9fd69f1d608cb8cb07db82ba70b05c4145d6c61abf54198e9965c108c27e69e0",
+    "src/futures_agent_os/learning_review/lh_i_followup_inputs.py": "caa3e3c1888b642d710d598b87479d2a931804a7bc19eb596ab726b5dd306a18",
+    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+    "src/futures_agent_os/adapters/tqsdk_contract_metadata.py": "94e4c07a9a69d08016aef3213559803c1c1d9dbfabe78d6b5407234c9b05f8c3",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+    "tests/unit/test_lh_i_trade_report.py": "cfab73d83abc875095306e68f06a056a696cda58474b25c418831f3c88bf0861",
+    "tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py": "6dbd452cf9ae5a58ce33d77dc2e8ea13cf23220af62aeeac3b5e5885c34b229b",
+    "tests/contract/test_lh_i_followup.py": "a9e5664b15583c00c89c5382dd88d608451ec728b3df809968efba1657a2697d",
+    "tests/contract/test_arch008_pilot_startup_registry.py": "cc0d68b4c103a06036eb0399129548283b10886725741c6a531a061b0608f9d1",
+    "tests/contract/test_local_007_contract_metadata.py": "762820dddb88cf654d3fc82df3c453bf23bf802ed0b65824f076a06be424c27d"
+  }
+}

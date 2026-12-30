@@ -1,0 +1,91 @@
+{
+  "boundary": "CLOSED_INSTALL_WINDOW_ONLY_NOT_EXECUTION_READINESS_OR_FUTURE_CALENDAR",
+  "source_templates": {
+    "DCE.LH2701": {
+      "file": ".runtime/maint003/seed-DCE.LH2701.json",
+      "file_sha256": "27827de5e007b96dda5203ee91fcc69842eb3286e3f025ed708cae826b725323",
+      "actual_contract": "DCE.lh2701",
+      "source_time": "2026-11-11T03:22:09.547000+00:00",
+      "acquired_at": "2026-11-11T03:22:09.693486+00:00",
+      "source_ref": "tqsdk:quote:v1",
+      "trading_time": {
+        "day": [
+          [
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "13:30:00",
+            "15:00:00"
+          ]
+        ],
+        "night": []
+      },
+      "limitation": "Historical Nov11 provider session template; no future dated release or trading authority."
+    },
+    "DCE.I2701": {
+      "file": ".runtime/maint003/seed-DCE.I2701.json",
+      "file_sha256": "5200cddb7896bec0d0d69dc208f45fa8dcb9cb284af84054e8d48b47c25d980f",
+      "actual_contract": "DCE.i2701",
+      "source_time": "2026-11-11T03:22:09.547000+00:00",
+      "acquired_at": "2026-11-11T03:22:09.693486+00:00",
+      "source_ref": "tqsdk:quote:v1",
+      "trading_time": {
+        "day": [
+          [
+            "09:00:00",
+            "10:15:00"
+          ],
+          [
+            "10:30:00",
+            "11:30:00"
+          ],
+          [
+            "13:30:00",
+            "15:00:00"
+          ]
+        ],
+        "night": [
+          [
+            "21:00:00",
+            "23:00:00"
+          ]
+        ]
+      },
+      "limitation": "Historical Nov11 provider session template; no future dated release or trading authority."
+    }
+  },
+  "latest_actual_snapshots": [
+    {
+      "run_id": "ae18e4d8-c4ce-543a-8a49-37b9904ca51c",
+      "recorded_at": "2026-11-12 14:56:43.659825+08:00",
+      "content_sha256": "e9290b6ef54e41d9e033f6490128a1ea97d5f8853904bc34f53349cf90ab324b",
+      "instrument": "DCE.LH2701",
+      "snapshot_at": "2026-11-12T06:56:43.580223+00:00",
+      "phase_start": "2026-11-12T05:30:00+00:00",
+      "phase_end": "2026-11-12T07:00:00+00:00",
+      "source": "qualified_ram_q4_bid_ask_quotes"
+    },
+    {
+      "run_id": "5206b35b-0346-5738-a3b6-1cdbf7db5555",
+      "recorded_at": "2026-11-12 14:57:09.328852+08:00",
+      "content_sha256": "948d7b5b3f0e9ac0bad1059720ddc1e57444f3738fff04995e1c01295f6094b5",
+      "instrument": "DCE.I2701",
+      "snapshot_at": "2026-11-12T06:57:09.185514+00:00",
+      "phase_start": "2026-11-12T05:30:00+00:00",
+      "phase_end": "2026-11-12T07:00:00+00:00",
+      "source": "qualified_ram_q4_bid_ask_quotes"
+    }
+  ],
+  "snapshot": {
+    "cutoff": "2026-11-12 17:52:14.558587+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "assessment": "NOV12_DAY_PHASE_ENDED_BEFORE_I_NIGHT_TEMPLATE",
+  "pending": "Actual next fresh source/calendar and natural judgments; execution READY unproven."
+}

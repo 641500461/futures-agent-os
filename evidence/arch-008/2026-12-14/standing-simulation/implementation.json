@@ -1,0 +1,77 @@
+{
+  "task": "ARCH-008",
+  "status": "TESTED_AND_DEPLOYED",
+  "working_tree_base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "coordinator": {
+    "identity": "/root",
+    "model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "implementation": [
+    {
+      "identity": "/root/authority_implementation",
+      "assigned_model": "gpt-6.1-sol",
+      "assigned_reasoning_effort": "medium",
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    },
+    {
+      "identity": "/root/registry_implementation",
+      "assigned_model": "gpt-6.1-sol",
+      "assigned_reasoning_effort": "medium",
+      "actual_model": "NOT_EXPOSED",
+      "actual_reasoning_effort": "NOT_EXPOSED"
+    }
+  ],
+  "full_non_database_regression": {
+    "command": ".venv/bin/pytest -q -o addopts=\"\" tests/unit tests/property tests/contract",
+    "passed": 2475,
+    "skipped": 2
+  },
+  "standing_sql_test": {
+    "path": "tests/integration/test_arch008_standing_authority_postgresql.py",
+    "passed": 6,
+    "scope": "isolated SQL owner runtime",
+    "negative_expiry_test": "Automatic expiry refused for both standing source types; explicit operator revocation persists."
+  },
+  "standing_clone_rehearsal": {
+    "baseline_schema": "0038_arch008_instrument_scope",
+    "target_schema": "0040_arch008_standing_authority",
+    "mandate_version": 3,
+    "mode_version": 16,
+    "mode_expiry": null,
+    "mandate_expiry": null,
+    "historical_v2_v15_row_fingerprints_unchanged": true,
+    "historical_fills_preserved": 12,
+    "registry_activation_expiry": null,
+    "expected_role_count": 14,
+    "control_resume_with_fake_launchd": true,
+    "economic_fingerprints_identical": true,
+    "downgrade_refused_with_standing_rows": true,
+    "natural_current_market_scenarios_counted": 0
+  },
+  "profiles": {
+    "role_replays_completed": 14,
+    "bundle_sha256": "d387066093d085b36a41836abb413cb268f404e4743a0e2b1e7bd62b9ab2556e",
+    "external_provider_calls": 0
+  },
+  "private_rehearsal_artifacts": {
+    "standing_successor": {
+      "path": ".runtime/arch008-standing-simulation-20261214/release/rehearsal-authority.json",
+      "sha256": "2beccf868a79b3879966ff4016f818b0bf92d0c9040dc736999d16cf32c20135"
+    },
+    "fake_launchd_control": {
+      "path": ".runtime/arch008-standing-simulation-20261214/release/rehearsal-control/control-events.jsonl",
+      "sha256": "487c57a15737011aaf1547c0e1dcb7e9c2af0fa80ef9fd916a71dab482d01305"
+    },
+    "model_qualification_replay": {
+      "path": ".runtime/arch008-standing-simulation-20261214/release/passive-qualification-replay.json",
+      "sha256": "f86ca7b870cbcc629f402bd14718796c0dd2d6fc3e01bd3a8567c34835bbe05c"
+    }
+  },
+  "canonical_owner_regression": {
+    "path": "tests/integration/test_arch_004_plan_owner_postgresql.py",
+    "passed": 27
+  },
+  "release_evidence": "release.json"
+}

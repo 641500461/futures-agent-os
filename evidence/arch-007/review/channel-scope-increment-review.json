@@ -1,0 +1,45 @@
+{
+  "task": "ARCH-007",
+  "verdict": "ACCEPT_INSTALLED_SCOPE_LABEL_INCREMENT_READY_FOR_DELIVERY_ONLY_RESTART",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "source_hashes": {
+    "src/futures_agent_os/channel_gateway/grok_pull.py": "cd6b6e69b2081668ea0aa703822dc818036873829947602f63fa42b9ddde5e41",
+    "src/futures_agent_os/channel_gateway/grok_cli.py": "a3cbb6669d567cb7a98dedcf9a9048bfa2f6417a70be888ce32d2091b69042e8",
+    "src/futures_agent_os/channel_gateway/grok_inbound.py": "52c40bca3ee8d1c9d5218370d520cd6147384e25a4b2ae7a137ddd6dc13947ca",
+    "scripts/run_arch_grok_channel.py": "bca5a8041b79524bfe092b289357f6e4ddf833a3abcf5725895e0f666da13035",
+    "tests/integration/test_arch_007_channel_scope_postgresql.py": "44871ea6543ace6e8a5f26c30b5dbdcb2af1d8620f491cea080dd314e3fd2c1b"
+  },
+  "all_29_final_source_hashes_match": true,
+  "test_result": "8 passed in1.55s;2 mechanismPG+1 independent actualCLI/workerPG+5 wrappercontracts",
+  "test_log": "channel-scope-final.log",
+  "independent_probe_sha256": "770d0d9a977ee82932debe055a0f007b7cdca339977ca9a480e2bc6706a01f56",
+  "closed_findings": [
+    {
+      "issue": "Installed instance inherited isolated/synthetic default scope badge",
+      "resolution": "After require_installed_config exact SQLproof, immutable binding replace to INSTALLED_LOCAL_RESEARCH_AND_SIMULATION; original key/account/scope/Bot unchanged. CLI/worker use bridge.binding; why/report/normalinbound already bound."
+    },
+    {
+      "issue": "Protocol-error inbound fallback omitted scope",
+      "resolution": "REJECTED fallback includes bridge.binding account/decision_scope/evidence_scope and scope text; rejection semantics unchanged."
+    }
+  ],
+  "preservation": [
+    "No UPDATE existing outbox payload/hash/receipt",
+    "Existing oldSENT and pending payload/hash remain immutable; sync is idempotent",
+    "No changes to capture/canonicalowner/health/producer/learningauthorities"
+  ],
+  "historical_limit": "Initial25 installed notices have wrong historical ISOLATED badge, including10 SENT and15 pending. Preserve all old contents and add explicit correction; new normalized output only gets corrected label. No retroactive truth rewriting.",
+  "next_deployment_scope": "Root may restart only independent delivery worker, then verify new PID/newinstalledlabel/newcorrective source receipt; capturePID76971 remains untouched",
+  "unclosed_findings": [],
+  "not_authorized": [
+    "ACTIVE/resume",
+    "realrouting",
+    "oldBot research timers",
+    "capture/service restart by reviewer"
+  ],
+  "task_complete": false
+}

@@ -1,0 +1,60 @@
+{
+  "task": "ARCH-008",
+  "record_type": "EXACT_RECORDED_G18_DIRECT_FIELD_TARGET_PRESERVATION_NOT_OBSERVER_SAMPLING",
+  "status": "COMPLETE_FOR_SEVEN_DERIVED_RECORDED_TARGETS",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "source_recorded_trace_file": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/ag2612-feed-pin-v1/root-direct-data-natural-traces.json",
+  "source_recorded_at": "2026-11-06 23:09:56.448708+08:00",
+  "recorded_quote_references": 19,
+  "unique_derived_targets": 7,
+  "DB_readback": "All7exactAG2612/CONSUMED/snapshotUUID+asof match under READ_ONLY REPEATABLE_READ",
+  "target_snapshot_count": 7,
+  "preserved_count": 7,
+  "unmatched_snapshot_ids": [],
+  "scan_entries": 559053,
+  "scan_seconds": 44.36760695907287,
+  "bounds": {
+    "scan_seconds": 120,
+    "scan_entries": 1000000,
+    "total_preserved_bytes": 134217728
+  },
+  "archive_file_count": 98,
+  "archive_bytes": 106536,
+  "license": "LOCAL_ONLY",
+  "full_stream_preserved": false,
+  "full_day_or_new_sampling_claim": false,
+  "new_observer_samples": 0,
+  "private_base": ".runtime/arch008-private/2026-11-06/g18-direct-field-preservation",
+  "private_closure_record": ".runtime/arch008-private/2026-11-06/g18-direct-field-preservation/quote-preservation.json",
+  "derived_samples_filename_note": "samples.jsonl is only the existing resolver input; each row explicitly EXTRACTED_RECORDED_TRACE_QUOTE_TARGETS_NOT_OBSERVER_SAMPLES/new_samplingfalse, never observer samples.",
+  "old_g16_outputs": "NOT_TOUCHED",
+  "four_product_sources": "NOT_EDITED",
+  "future_recorded_target_helper": {
+    "path": ".runtime/arch008-private/2026-11-06/g18-direct-field-preservation/preserve_additional_recorded_target.py",
+    "status": "STAGED_ONLY_COMPILE_AND_HELP_CHECKED_NO_FUTURE_TARGET_RUN",
+    "required_actual_evidence": "ActualCOMPLETEDSOURCE_REPLACEMENTreceipt with exactreplacement_snapshot_id/hash + actualCONSUMEDAG2612asof; nofutureIDguesses",
+    "default": "Appendvalidatedrecordedtarget only; --preserve explicitly repeats reviewedboundedresolver and retainspriorpreservationrecord",
+    "command_template": [
+      ".venv/bin/python",
+      ".runtime/arch008-private/2026-11-06/g18-direct-field-preservation/preserve_additional_recorded_target.py",
+      "--snapshot-id",
+      "ACTUAL_RECORDED_RESOLUTION_SNAPSHOT_ID",
+      "--as-of",
+      "ACTUAL_CONSUMED_AWARE_ASOF",
+      "--receipt-json",
+      "ACTUAL_COMPLETED_CANONICAL_RECEIPT_JSON",
+      "--preserve"
+    ]
+  },
+  "actions": {
+    "SQL": "READ_ONLY_EXACT_TARGET_VALIDATION",
+    "feed_calls": 0,
+    "LLM_calls": 0,
+    "business_operations": 0,
+    "observer_started": false,
+    "automation_created": false
+  },
+  "ARCH008_overall": "PENDING"
+}

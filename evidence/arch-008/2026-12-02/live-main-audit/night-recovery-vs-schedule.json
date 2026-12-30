@@ -1,0 +1,94 @@
+{
+  "read_only": true,
+  "pid": 3884,
+  "source_session": "DCE.I2701 2026-12-03 trading_date",
+  "order_or_candidate_exists": false,
+  "frozen_sources_verified": 4,
+  "first_slot_enqueued": false,
+  "recovery_event": "simulation-outage:20:ended",
+  "recovery_data_status": "BLOCKED",
+  "recovery_provider_wall_millis": 58155,
+  "recovery_graph_wall_millis": 63623,
+  "schedule_quote_age_seconds": 60.737,
+  "schedule_primary_quote_records": 0,
+  "schedule_result": "EXPIRED_OR_NO_SOURCE",
+  "natural_same_tick_batch": [
+    {
+      "trigger_origin": "SYSTEM",
+      "created_at": "2026-12-02 21:10:31.141114+08:00",
+      "updated_at": "2026-12-02 21:11:38.584692+08:00",
+      "snapshot_hash": "4fd276bf228e4ec048d9cdf7274679b528b99025d0c3526f23e47e2b0e46ab6b",
+      "graph_hash": "945d2b7fe3b7300e64102a94db9b9cd1ca22afe2105cf9f1a3b2cb7ad2717c07"
+    },
+    {
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-12-02 21:10:31.203166+08:00",
+      "updated_at": "2026-12-02 21:11:39.715762+08:00",
+      "snapshot_hash": "d084c4bfb2a34cf30d0fa94c3424c81b4c3fbe99f9cfa5236d9f219d986314a9",
+      "graph_hash": "8c24adc02ae09fb699399b840d6f7a221e68a8a53624d215001caa9f77f94a60"
+    }
+  ],
+  "opening_observed_through": "2026-12-02 21:12:03.580608+08:00",
+  "controller_restarted": false,
+  "normal_schedule_stopped_before_model": true,
+  "recovery_timing": [
+    {
+      "role": "main_select",
+      "stage": "provider_transport",
+      "start_ms": 2285,
+      "observed_end_ms": 60440,
+      "elapsed_ms": 58155,
+      "still_in_flight": false
+    },
+    {
+      "role": "graph",
+      "stage": "final_validation",
+      "start_ms": 60463,
+      "observed_end_ms": 63623,
+      "elapsed_ms": 3160,
+      "still_in_flight": false
+    },
+    {
+      "role": "main_select",
+      "stage": "role_resolve",
+      "start_ms": 58,
+      "observed_end_ms": 2281,
+      "elapsed_ms": 2223,
+      "still_in_flight": false
+    },
+    {
+      "role": "main_select",
+      "stage": "journal_put",
+      "start_ms": 60443,
+      "observed_end_ms": 60463,
+      "elapsed_ms": 20,
+      "still_in_flight": false
+    },
+    {
+      "role": "graph",
+      "stage": "compaction",
+      "start_ms": 47,
+      "observed_end_ms": 52,
+      "elapsed_ms": 5,
+      "still_in_flight": false
+    },
+    {
+      "role": "main_select",
+      "stage": "journal_get",
+      "start_ms": 2282,
+      "observed_end_ms": 2284,
+      "elapsed_ms": 2,
+      "still_in_flight": false
+    },
+    {
+      "role": "main_select",
+      "stage": "request_prepare",
+      "start_ms": 2281,
+      "observed_end_ms": 2282,
+      "elapsed_ms": 1,
+      "still_in_flight": false
+    }
+  ],
+  "current_primary_quote_max_age_seconds": 30,
+  "limitation": "No schedule row exists for the original 21:00 slot. Log confirms multiple quote freshness and source-gap refusals, but does not preserve every per-tick ingress readiness sample."
+}

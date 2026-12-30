@@ -1,0 +1,121 @@
+{
+  "schema_version": "arch008-research-bars-implementation/1",
+  "status": "ACTUAL60_NATIVE_DAILY_SOURCE_VERIFIED_PENDING_BACKEND_ISSUER_AND_RUNTIME_REVIEW",
+  "task": "ARCH-008",
+  "implementation_identity": "/root/arch008_prepare",
+  "instructed_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "recorded_at": "2026-11-04T16:03:07.217983+00:00",
+  "baseline_commit": "ed076e5",
+  "baseline_is_deployed_identity": false,
+  "files": [
+    "migrations/versions/0034_arch_008_research_bars.py",
+    "src/futures_agent_os/adapters/tqsdk_research_bars.py",
+    "scripts/capture_tqsdk_research_bars.py",
+    "tests/contract/test_arch_008_research_bars.py",
+    "tests/integration/test_arch_008_research_bars_postgresql.py",
+    "docs/runbooks/ARCH008-RESEARCH-BARS.md",
+    "tests/contract/test_arch_008_daily_raw_inspection.py",
+    "tests/contract/test_arch_008_daily_bars.py",
+    "scripts/prepare_arch008_research_calendar.py",
+    "tests/contract/test_arch_008_research_calendar.py"
+  ],
+  "checks": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch_008_research_bars.py",
+      "passed": 48
+    },
+    {
+      "command": "FAO_BAR_TEST_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch008_bars_20261105_impl?host=/tmp' .venv/bin/pytest -q tests/contract/test_arch_008_research_bars.py tests/integration/test_arch_008_research_bars_postgresql.py",
+      "passed": 55,
+      "disposable_postgresql_passed": 7
+    },
+    {
+      "command": ".venv/bin/mypy src/futures_agent_os/adapters/tqsdk_research_bars.py",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/capture_tqsdk_research_bars.py --help",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/ruff check src/futures_agent_os/adapters/tqsdk_research_bars.py scripts/capture_tqsdk_research_bars.py tests/contract/test_arch_008_research_bars.py tests/integration/test_arch_008_research_bars_postgresql.py",
+      "result": "PASS"
+    },
+    {
+      "check": "ruff format scoped files + git diff --check scoped files",
+      "result": "PASS"
+    }
+  ],
+  "proven": [
+    "Exact source grant before credentials/network",
+    "Current provider newest row never marked closed; future successor rejected",
+    "Canonical next continuous phase, no skipped sessions/dates interpreted as rest",
+    "Raw+normalized immutable typed Q2 research provenance, local availability actual acquisition",
+    "Files-before-commit publication, same-RR cutoff excludes later commits",
+    "Idempotent publication timestamp and correction lineage; same-acquisition conflicts fail",
+    "Corrupt or absent files cannot enter publication"
+  ],
+  "remaining": [
+    "Independent actual history/source review",
+    "Exact40 real-dataset issuer and native hypothesis experiment validation",
+    "Reviewed production migration/publication/installation",
+    "Natural trade/review/experiment/scoped-consumption ARCH008 evidence remains pending"
+  ],
+  "recorded_at_shanghai": "2026-11-04T23:27:37.481151+08:00",
+  "execution_date": "2026-11-04",
+  "disposable_database_name_note": "20261105 is an isolated test database identifier, not claimed execution date or observed trading day",
+  "source_freeze": {
+    "migrations/versions/0034_arch_008_research_bars.py": "143333c",
+    "src/futures_agent_os/adapters/tqsdk_research_bars.py": "146198a",
+    "scripts/capture_tqsdk_research_bars.py": "fdd306c",
+    "tests/contract/test_arch_008_research_bars.py": "5dbb17b",
+    "tests/integration/test_arch_008_research_bars_postgresql.py": "522eebd",
+    "docs/runbooks/ARCH008-RESEARCH-BARS.md": "35c6e32",
+    "tests/contract/test_arch_008_daily_raw_inspection.py": "5213866",
+    "tests/contract/test_arch_008_daily_bars.py": "323d196",
+    "scripts/prepare_arch008_research_calendar.py": "3a2f7bf",
+    "tests/contract/test_arch_008_research_calendar.py": "210744e"
+  },
+  "source_freeze_reproduce": "shasum -a 256 migrations/versions/0034_arch_008_research_bars.py src/futures_agent_os/adapters/tqsdk_research_bars.py scripts/capture_tqsdk_research_bars.py tests/contract/test_arch_008_research_bars.py tests/integration/test_arch_008_research_bars_postgresql.py docs/runbooks/ARCH008-RESEARCH-BARS.md tests/contract/test_arch_008_daily_raw_inspection.py tests/contract/test_arch_008_daily_bars.py scripts/prepare_arch008_research_calendar.py tests/contract/test_arch_008_research_calendar.py",
+  "test_log_refs": [
+    "evidence/arch-008/2026-11-04/research-inputs/research-bar-targeted.log",
+    "evidence/arch-008/2026-11-04/research-inputs/research-bar-lint.log",
+    "evidence/arch-008/2026-11-04/research-inputs/research-bar-type.log"
+  ],
+  "source_use_fact_ref": "evidence/arch-008/2026-11-04/research-inputs/bar-source-use-evidence.json",
+  "private_source_grant_path": ".runtime/arch008-research-bars/source-use-grant.json",
+  "vendor_contract_status": "NOT_VERIFIED",
+  "daily_hypothesis_gap": {
+    "required_final_daily_bars": 40,
+    "supported_duration_seconds": 86400,
+    "normalizer_status": "CANDIDATE_OFFLINE_REPLAY_PROVEN",
+    "actual_closed_day_candidates": 60,
+    "current_pin_ag_schedules": 22,
+    "history_and_backend_ready": false,
+    "additional_provider_calls_by_this_worker": false,
+    "current_research_calendar_schedules": 69,
+    "original_execution_pin_ag_schedules": 22,
+    "history_warmup_ready": true
+  },
+  "minute_capability_ref": "evidence/arch-008/2026-11-04/research-inputs/minute-capability-verification.json",
+  "source_delta_private_ref": ".runtime/arch008-research-bars/minute-probe-source-delta-private.json",
+  "not_performed_by_implementation_identity": [
+    "Live TqSdk login or fetch",
+    "Production migration or data publication",
+    "Runtime configuration/profile/authority/service/Bot changes",
+    "Strategy qualification or trading",
+    "ARCH008 overall acceptance"
+  ],
+  "daily_semantic_verification_ref": "evidence/arch-008/2026-11-04/research-inputs/daily-semantic-verification.json",
+  "appended_backtest_grant_evidence_ref": "evidence/arch-008/2026-11-04/research-inputs/bar-backtest-source-use-evidence-v2.json",
+  "research_calendar_proof_ref": "evidence/arch-008/2026-11-04/research-inputs/research-calendar-proof.json",
+  "daily_history_private_plan_ref": ".runtime/arch008-research-bars/daily-history-probe-plan.json",
+  "actual_history_verification_ref": "evidence/arch-008/2026-11-04/research-inputs/daily-history-verification.json",
+  "frozen_source_post_capture_check": {
+    "checked_at": "2026-11-04T16:10:31.340250+00:00",
+    "all_prefixes_match": true,
+    "files": 10
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "ISOLATED_TESTS_PASSED_RELEASE_PREPARATION_IN_PROGRESS",
+  "candidate_version": 2,
+  "patch_sha256": "2c78fa81a114cfa9b5fac72ae600ae11c03e9161d0cb32d85e3eaf41916bbca7",
+  "scope": "main-lh-i-simulation",
+  "instruments": ["DCE.LH2701", "DCE.I2701"],
+  "first_schedule_delay_seconds": 90,
+  "implementation_assigned_model": "GPT-6.1 Sol",
+  "implementation_assigned_effort": "medium",
+  "independent_assigned_model": "GPT-6.1 Sol",
+  "independent_assigned_effort": "medium",
+  "host_actual_model": "NOT_EXPOSED",
+  "host_actual_effort": "NOT_EXPOSED",
+  "focused_implementation_tests_passed": 71,
+  "independent_contract_tests_passed": 79,
+  "independent_replay_snapshots_checked": 126,
+  "full_unit_property_contract_tests": {"passed": 2335, "skipped": 2},
+  "existing_real_postgresql_scheduler_tests_passed": 7,
+  "isolated_postgresql_database": "fao_arch007_shadow_opening_warmup_20261201",
+  "existing_qualification_receipts_passive_replayed": 14,
+  "provider_calls": 0,
+  "source_release_target": "running pilot repository files; validated using an isolated copy",
+  "live_runtime_sources_changed": false,
+  "live_strategy_or_order_facts_changed": false,
+  "live_workflows_started_for_test": false,
+  "real_q4_or_natural_orders_proven": false,
+  "natural_readback": {
+    "new_fields": ["phase_start", "quote_window_status", "quote_window_samples"],
+    "tests_passed": 13,
+    "historical_runs_with_all_new_fields_checked_read_only": 18
+  },
+  "earlier_full_suite_scaffolding_failures": "Partial overlay omitted repo-owned assets and resolved a different repository root. All tests reran successfully in a complete isolated copy with the final candidate.",
+  "local_evidence": {
+    "freeze": ".runtime/main-opening-warmup-20261201/freeze.json",
+    "full_tests": ".runtime/main-opening-warmup-20261201/root-full-regression-v2-complete-fixture.log",
+    "sql_tests": ".runtime/main-opening-warmup-20261201/root-sql-regression-v2.log",
+    "passive_replay": ".runtime/main-opening-warmup-20261201/root-passive-replay.json"
+  }
+}

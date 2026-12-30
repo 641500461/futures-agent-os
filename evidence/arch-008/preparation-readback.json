@@ -1,0 +1,44 @@
+{
+  "schema_version": "arch008-preparation-readback/1",
+  "task": "ARCH-008",
+  "purpose": "PREPARATION_ONLY",
+  "transaction_read_only": "on",
+  "transaction_isolation": "repeatable read",
+  "production_writes": false,
+  "formal_observation_evidence": false,
+  "exact_contract_q4_qualification_verified": false,
+  "complete_readiness_verified": false,
+  "queries": {
+    "observed_at": "select transaction_timestamp()",
+    "producer": "select producer_id,generation,state,left(config_version,12) as config_version_prefix, config_version=:installed_config as installed_config_match from fao.arch_producer_binding",
+    "control": "select paused,stop_token is not null as stop_fence_present from fao.grok_operator_control",
+    "service": "select status,started_at,heartbeat_at,last_quote_at from fao.grok_simulation_service"
+  },
+  "query_parameters": "installed_config read privately from installed runtime file; not exported",
+  "observed_at": "2026-11-03 02:28:07.903598+08:00",
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 11,
+      "state": "ACTIVE",
+      "config_version_prefix": "4323e4ea2715",
+      "installed_config_match": true
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "stop_fence_present": false
+    }
+  ],
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-03 00:17:25.034091+08:00",
+      "heartbeat_at": "2026-11-03 02:28:05.900718+08:00",
+      "last_quote_at": "2026-11-03 02:28:05.765748+08:00"
+    }
+  ],
+  "installed_config_match": true,
+  "real_routing_enabled_in_installed_config": false
+}

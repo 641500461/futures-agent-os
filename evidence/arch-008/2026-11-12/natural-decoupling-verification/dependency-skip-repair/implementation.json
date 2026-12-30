@@ -1,0 +1,62 @@
+{
+  "task": "ARCH-008",
+  "status": "CANDIDATE_IMPLEMENTED_TESTED_NOT_DEPLOYED",
+  "overall_arch008": "IN_PROGRESS/PENDING",
+  "recorded_at": "2026-11-12T13:08:50.410970+00:00",
+  "implementation": {
+    "identity": "/root/lh_i_natural_observer",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "source": {
+    "path": "/Users/qiu/work/futures-agent-os/src/futures_agent_os/agent_orchestration/v3_parallel.py",
+    "before_sha256": "ac29a1643be10d25f0c487a58721c3a4f146a6648505eebc6ca492e384666c52",
+    "after_sha256": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9"
+  },
+  "problem": "Single blocked pass skipped Critic after Strategy DEFER, then existence-only ready check dispatched Portfolio despite missing Strategy artifact, yielding deterministic KeyError with zero provider compute. Natural first I run retained unchanged.",
+  "change": "Propagate dependency skips to a fixed point before ready dispatch, preserving original DEFER/failure and zero-cost SKIPPED descendants. No prompt/model/schema/tool/budget/strategy/risk/owner changes.",
+  "tests": {
+    "red_graph": "2 expected failures, NO_TRADE/DEFER: KeyError strategy as portfolio FAILED",
+    "red_diamond": "4 expected failures: downstream dispatched under DEFER/FAILED root",
+    "green_command": ".venv/bin/python -m pytest -q tests/contract/test_v3_008_structured_parallel.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_requirements.py",
+    "green_result": "106 PASS, exit 0",
+    "ruff": "PASS",
+    "mypy": "PASS: no issues found in 1 source file",
+    "real_source_replay": "recorded-topology-replay.json (isolated topology/status only; no inference/model/field validation)",
+    "new_tests": "11 regression cases: multi-level diamond/reverse order; NO_TRADE/DEFER; real required failures; successful upstream artifact references"
+  },
+  "runtime_identity": {
+    "current_bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "installed_qualified_run_versions": [
+      "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22"
+    ],
+    "unchanged": true,
+    "contract_files": {
+      "expert_registry": {
+        "path": "/Users/qiu/work/futures-agent-os/.runtime/maint004/experts.json",
+        "sha256": "f48e35cbffe352e36d56e4ba0da8ff3f8644903eef0c800a0115532c6f15da77"
+      },
+      "full_phase_registry": {
+        "path": "/Users/qiu/work/futures-agent-os/.runtime/maint004/full.json",
+        "sha256": "6a88d48dfb3888fbf2507dbc53440356369439977a1ed6b4a82fb7c7342b12b6"
+      },
+      "execution_policy": {
+        "path": "/Users/qiu/work/futures-agent-os/.runtime/maint004/execution-policy.json",
+        "sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+      }
+    },
+    "new_qualification_needed": false,
+    "new_economic_runtime_bundle_needed": false,
+    "rationale": "runtime_manifest hashes exact profile qualification payloads and execution policy; scheduler source is outside that identity. All prompt/profile/schema/tool and execution-policy files remain unchanged; deterministic skip propagation fixes dispatch only. Controlled installation and independent source audit remain required.",
+    "source_release_change": "v3_parallel.py code hash must be recorded for deployment; existing producer/config/binding must not silently change"
+  },
+  "production_changes": false,
+  "model_calls": 0,
+  "db_calls": 0,
+  "limitations": [
+    "Requires independent review and ROOT controlled deployment before field fix claim",
+    "Original source evidence, Strategy DEFER and all existing natural failures remain unchanged",
+    "No positive candidate, trade or ARCH008 completion claim"
+  ]
+}

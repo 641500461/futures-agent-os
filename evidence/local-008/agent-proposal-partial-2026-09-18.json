@@ -1,0 +1,34 @@
+{
+  "schema": "futures-agent-os.local-008.agent-proposal-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_PROPOSAL_ONLY",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "validated_path": "Q4 MarketSnapshot -> snapshot ArtifactRef -> bounded Strategy task -> StrategyCandidate",
+  "proposal_policy": {
+    "signal": "bid/ask size imbalance",
+    "minimum_imbalance": "0.20",
+    "target_exposure": "1",
+    "max_loss": "100"
+  },
+  "invariants": [
+    "snapshot must be EXECUTION-purpose and eligible",
+    "task must name exactly the snapshot artifact and strategy role",
+    "proposal evidence must bind the exact snapshot artifact identity",
+    "output is only StrategyCandidate; no TradePlan, Order, fill, or risk authority"
+  ],
+  "source_rights": "Synthetic test grant and synthetic Q4 snapshot only; no real TqSdk grant or real quote bytes",
+  "tests": {
+    "uv run pytest -q tests/contract/test_market_snapshot_contracts.py": "21 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1053 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry and dated TradingCalendar for SHFE.RB, DCE.I and CZCE.MA",
+    "real Q3/Q4 quote evidence",
+    "owner risk, deterministic simulation fill, protection, settlement and review Journal for three varieties"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

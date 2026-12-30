@@ -1,0 +1,136 @@
+{
+  "task": "ARCH-008",
+  "at": "2026-11-16T07:35:51.194142+00:00",
+  "status": "DEPLOYED_CLOSED_SESSION_CONTROL_RESTORED_NEW_POST_RESUME_NATURAL_VALIDATION_PENDING",
+  "scope": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "decision_scope": "main-lh-i-simulation",
+  "boundary": "RESEARCH_AND_SIMULATION_ONLY",
+  "current_runtime": {
+    "pid": 70912,
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-strategy7-20261116-resume"
+    },
+    "command": {
+      "request_id": "arch008-strategy7-20261116-resume",
+      "command": "resume",
+      "status": "COMPLETED",
+      "submitted_at": "2026-11-16 15:31:08.781749+08:00",
+      "processed_at": "2026-11-16 15:31:08.787008+08:00"
+    },
+    "producer": {
+      "producer_id": "internal-main",
+      "generation": 7,
+      "state": "ACTIVE",
+      "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119"
+    },
+    "service": {
+      "status": "RECOVERING",
+      "started_at": "2026-11-16 15:28:27.844000+08:00",
+      "heartbeat_at": "2026-11-16 15:28:27.844000+08:00",
+      "last_quote_at": "2026-11-16 14:59:59.795999+08:00"
+    },
+    "readiness": "NOT_CERTIFIED",
+    "certified_instruments": [],
+    "economic_fingerprints_unchanged": true
+  },
+  "changes": [
+    "Explicit local provider timer deadline versus genuine provider transport error; preserve original failure/unknown usage and deterministic required-role deferral.",
+    "Exact current Strategy data contract sufficiency, not unrelated frozen experiment requirements; earlier per-scope/minute-window/skip fixes retained.",
+    "Strategy revision7 explicitly proposes before downstream independent reviews; absence of review opinions is not itself reason to withhold proposal; no forced candidate or waived reviews.",
+    "Same-PID on-demand read-only RAM source certificate decoupled from queued workflow SNAPSHOT artifacts; current quote timestamps/30-second/ownerJIT unchanged.",
+    "Narrow dated-source-verified closed control restoration separated from current execution readiness; no fake quote, health or model result.",
+    "Versioned I2701 metadata corrected to current supplier January15 identity with preserved historicalv1 and original Dec11 authority cutoff."
+  ],
+  "verification": {
+    "latest_full_suite": "1776 passed,2 preexisting skips",
+    "actual_installed_latest": "72 passed",
+    "source_control_sql": "22 implementation +22 independent full lifecycle passed",
+    "additional_independent_edges": 7,
+    "strategy7_qualification": {
+      "status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "tokens": 26775,
+      "other_receipts_unchanged": 13,
+      "all_receipts_passive_replay": 14
+    },
+    "typing": "Changed-source mypy passed; prior two unrelated repository JsonValue errors remain, no full makecheck-green claim."
+  },
+  "natural_evidence_segments": {
+    "g5_deadline_installed_after13_40_resume": {
+      "ordinary_runs_per_instrument": 2,
+      "slots": [
+        "13:50",
+        "14:00"
+      ],
+      "real_provider_receipts": 12,
+      "review": "independent-review/final-field-review.json",
+      "scope": "Data-autonomy narrow PASS; no performance/order/fullARCH008 conclusion"
+    },
+    "g7_strategy7_before_control_resume": {
+      "ordinary_runs_per_instrument": 1,
+      "slot": "14:50",
+      "real_provider_receipts": 6,
+      "review": "independent-review/strategy7-paused-natural-semantic-review.json",
+      "scope": "Data and proposal-stage semantic narrow PASS; account paused; not post-resume counts"
+    },
+    "g7_after15_31_control_resume": {
+      "ordinary_runs_per_instrument": 0,
+      "scope": "Pending actual applicable next phase; no current execution-certified instrument in closed session"
+    }
+  },
+  "models": {
+    "deadline_and_strategy7_implementation": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "complex_deployment_identity_and_RAM_readiness_recovery": {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "escalation": "Policy rule7 repeated critical controlled-restore acceptance after complete rework"
+    },
+    "independent_reviewer": {
+      "identity": "/root/resume_independent_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "root_model": "NOT_EXPOSED",
+    "root_effort": "NOT_EXPOSED"
+  },
+  "installed_source_hashes": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "158d203bd32ab30348a14827be667cc88f5b7677d273678f285fc94778bcefb0",
+    "src/futures_agent_os/adapters/pilot_current_q4.py": "da83f861966c8078db89bfbccc20d8d9e71b41d7a74920d869773dd9cd0d7dee",
+    "scripts/run_live_event_pilot.py": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4"
+  },
+  "observers": {
+    "old_g5": "Stopped14:28 after narrow2+2;closure retained",
+    "new_g7": "Original15:10 hard stop reached;exit0;closure retained",
+    "background_watcher_active": false,
+    "automation_created": false,
+    "Bot_routine_and23to09_quiet": "Unchanged; one remote temporaryJSON write approved once, actual natural feedback recovered, no new persistent permission"
+  },
+  "remaining": [
+    "Newly restored g7 ordinary post-resume two runs per applicable LH/I still pending actual market session",
+    "Live active-phase same-PID RAM readiness certification not claimed from this closed-session restoration",
+    "Real protected Strategy proposal→independent reviewer dispatch/full-plan/owner/new trade-learning loop remains conditional, not forced"
+  ],
+  "overall_ARCH008": "IN_PROGRESS/PENDING_NOT_COMPLETE",
+  "commit_created": false,
+  "at_final_independent_confirmation": "2026-11-16T07:37:48.756782+00:00",
+  "production_read_only_independent_review": {
+    "path": "independent-review/production-control-restored-review.json",
+    "sha256": "4a54cf19390ccd1d4bd70884b48136e43e72330ff3c006498f3d18ac8eef833d",
+    "scope": "Source-only installation and closed-session control restoration limited PASS; no active quote or new ordinary2+2 field claim"
+  }
+}

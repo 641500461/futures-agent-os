@@ -1,0 +1,49 @@
+{
+  "schema_version": "arch008-independent-refresh-qualification-observation/1",
+  "reviewed_at": "2026-11-06T04:01:41.518292+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_ACTUAL_SYNTHETIC_PROFILE_QUALIFICATION_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "qualification_ref": ".runtime/arch008-research-inputs/refresh-qualification-20261106-v1.json",
+  "attempt_ref": ".runtime/arch008-research-inputs/refresh-qualification-20261106-v1.attempt",
+  "profile_sha_prefix7": "7a56f87",
+  "request_sha_prefix7": "6610cd5",
+  "response_sha_prefix7": "102e2e7",
+  "exact_recorded_response_offline_replay_equal": true,
+  "actual_observation": {
+    "status": "completed",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "latency_ms": 15704,
+    "input_tokens": 15992,
+    "output_tokens": 488,
+    "total_tokens": 16480,
+    "generation_status": "PROPOSED",
+    "synthetic_proposals": 1,
+    "timed_out": false,
+    "tool_calls": [],
+    "reroutes": [],
+    "server_requests": []
+  },
+  "checks": {
+    "all15_worker_and_private_freeze_hashes_match": true,
+    "all26_wire_freeze_hashes_match": true,
+    "full_attempt_request_passive_completed_matches_final_artifact": true,
+    "before_and_after_profile_equal": true,
+    "request_response_digests_match": true,
+    "typed_schema_and_direction_family_constraints_replayed": true,
+    "activation_still_inactive_candidate": true
+  },
+  "limitations": [
+    "Synthetic fixture only, no actual market evidence, current edge, deterministic experiment or strategy qualification.",
+    "No runtime research activation or worker deployment authorized here; explicit new ACTIVE research-only file and production operation gates remain required.",
+    "No SQL/source/provider capture or production actions by reviewer."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

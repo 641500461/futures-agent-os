@@ -1,0 +1,17 @@
+{
+  "task": "ARCH-008 existing feedback preference follow-up",
+  "user_request": "夜盘到11点就行了，后面的我们就不看了，包括那些到凌晨2点半的品种，我们就少做吧",
+  "status": "SAVED_AND_BOT_READ_BACK; NATURAL_RUN_PENDING",
+  "policy": "Asia/Shanghai all-instrument observation cap23:00 inclusive; no routine host connection/retry/wake/overview/reminder until09:00, including instruments whose exchange session continues to02:30; actual-time check for late/catch-up runs. User preference, not exchange-calendar modification.",
+  "current_scope": "LH2701/I2701 only; future instrument scope not expanded",
+  "observed_cst": "2026-11-13 10:02:24",
+  "evidence": "Native Grok Bot UI updated-task card and final Bot quote of saved added paragraph; enabled custom schedule. Not independently exported backend artifact.",
+  "cron_readback": "CRON_TZ=Asia/Shanghai */15 9,10,11,13,14,21,22 * * 1-5",
+  "unchanged": "Original Dec1 expiry; existing day/break/weekend/calendar gates; old two routines paused; deterministic existing position protection.",
+  "limits": "Only routine configuration changed. No all-instrument runtime new-open cutoff or forced close implemented; current instruments already have no applicable session after23:00. ARCH-008 implementation/watch remains USER_PAUSED.",
+  "validation": "Saved-text readback review; no manual routine or local business query; previous23 session tests do not verify this new preference.",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_effort": "NOT_EXPOSED",
+  "bot_model_and_effort": "NOT_EXPOSED",
+  "review": "Coordinator UI readback only; no independent reviewer"
+}

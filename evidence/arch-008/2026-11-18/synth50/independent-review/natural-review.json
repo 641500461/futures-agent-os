@@ -1,0 +1,87 @@
+{
+  "task": "ARCH-008",
+  "decision": "ACCEPT_SYNTHESIS_50000_CAP_REPAIR_DEPLOYMENT_AND_FIRST_PAIRED_NATURAL_INPUT_ONLY",
+  "reviewer_identity": "/root/review",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "reviewed_at": "2026-11-18T03:12:14.936266+00:00",
+  "snapshot_cutoff": "2026-11-18 11:11:27.165052+08:00",
+  "findings": [],
+  "natural_calls": [
+    {
+      "run_id": "aeaf792b-1f96-5ef2-9234-ae4e35583b9c",
+      "instrument": "DCE.LH2701",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-11-18 11:10:01.671069+08:00",
+      "recorded_at": "2026-11-18 11:11:20.892580+08:00",
+      "trace_sha256": "22f1a2631ffb988ab3af936f2662f6befcc3b4aeff0f929de6d5ae1aa6b9897c",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "input_sha256": "b8c883008ae65bc975ec2b5b6e3be765e967028a8943971e9a7730a4284c511f",
+      "budget": {
+        "tools": 0,
+        "tokens": 50000,
+        "wall_seconds": 61
+      },
+      "usage": {
+        "inputTokens": 30199,
+        "totalTokens": 31212,
+        "outputTokens": 1013,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "Research-only DEFER: preserve Strategy's blocker; no complete protected candidate exists. The three reviewed LH2701 owner fill/ledger episodes lost 221.696, 301.648 and 221.664 CNY net respectively. These simulation-account observations from source scope maint003-live-pilot reinforce cost/protection caution, not a performance verdict on the current hypothesis. Directional edge, defensible exits and slippage still need research."
+    },
+    {
+      "run_id": "f1ea0df9-95af-5355-87b2-0178c855bafa",
+      "instrument": "DCE.I2701",
+      "trigger_origin": "SCHEDULE",
+      "created_at": "2026-11-18 11:10:02.469708+08:00",
+      "recorded_at": "2026-11-18 11:11:23.350064+08:00",
+      "trace_sha256": "44cd6a4e04675b7160567e0f693531141e6016cfb5e6ae3a7bf419b3f4769e5c",
+      "profile_sha256": "48f6eb657d2bee004e28b69693eaee066ff7eb4da635f29011163ed439090ea5",
+      "input_sha256": "852ba6d119fd94c7bd55d8e2d6ab1f51f520e9340f363afef97becc0c95e3c48",
+      "budget": {
+        "tools": 0,
+        "tokens": 50000,
+        "wall_seconds": 64
+      },
+      "usage": {
+        "inputTokens": 30071,
+        "totalTokens": 31051,
+        "outputTokens": 980,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "status": "COMPLETED",
+      "passive_replay_status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE: preserve Strategy's deferral; no complete, cost-aware protected proposal exists despite sufficient contract data. The three owner-backed prior simulation reviews show realized losses of 350, 100 and 100 CNY before respective fees of 13.605, 13.660 and 13.640 CNY. The first exit filled below its recorded stop, reinforcing caution about protection assumptions—not proving strategy performance. These DCE.I2701 episodes belong to maint003-live-pilot in the supplied simulation account, not new Main trades. Directional support and executable exits still require research; the separate frozen persistence experiment remains NEED_MORE_DATA and does not gate this current-quote contract."
+    }
+  ],
+  "checks": [
+    "Both ordinary SCHEDULE workflow runs created11:10 CST after canonical resume11:04:45, exact main-lh-i-simulation account/currentconfig/g9 producer claims. Source query never forces an Agent or submits owner work.",
+    "Both actual synthesis traces match complete current50k profile payload and qualification identity; input hashes match. Passive receipt/output validator independently completes both with exact stored outputs; provider model/tool/environment/usage gates re-run locally without dispatching provider.",
+    "Both returned DEFER retained. Actual31212/31051 tokens below old32000 threshold; this proves current natural calls bind50k configuration and complete, not a new naturally observed >32000 boundary. Above32000 validation is separately supported by six historical receipt replays, actual33314-token new qualification, and deterministic boundary tests.",
+    "Both >=28000 warnings retained nonblocking and explicitly report50000 maximum. No deadline exceeded; low effort/model/toolset/prompt/schema behavior unchanged.",
+    "Forced read-only repeatable-read11:11:27 snapshot control unpaused/nofence/exact canonical resume; all5 economic fingerprints remain exactly baseline1account/12orders/12fills/18ledger/0lots. No new trades or business changes."
+  ],
+  "source_snapshot": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/synth50/independent-review/natural-snapshot-031127234390.json",
+    "sha256": "cdd1912d5bd7de7c8e30a9818df7a5c695bc58ab01853b2a0f0e4edb362b7857"
+  },
+  "prior_control_review": "production-review.json",
+  "production_writes": 0,
+  "new_provider_calls": 0,
+  "limits": [
+    "Only first paired natural synthesis validates this repair. No broad provider stability/full trading day or repeated natural boundary claim.",
+    "DEFER is not a candidate or trade. Natural positive-candidate→review→owner→fill→learning chain remains unproven.",
+    "Overall ARCH008 remains IN_PROGRESS/PENDING; do not mark entire roadmap task complete.",
+    "50000 remains observed total-token acceptance cap; provider hard consumption cap NOT_EXPOSED."
+  ]
+}

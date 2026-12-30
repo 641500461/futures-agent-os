@@ -1,0 +1,46 @@
+{
+  "schema_version": "arch-002-field-progress-v1",
+  "observed_at_utc": "2026-10-12T18:15:38.586108+00:00",
+  "actual_main_runs": [
+    {
+      "run_id": "ad29ef81-cb1a-5507-b109-d890c8edea74",
+      "trigger_origin": "SCHEDULE",
+      "trigger_payload": {
+        "session": "NIGHT",
+        "phase_end": "2026-10-12T18:30:00+00:00",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "instrument": "SHFE.AG2612",
+        "phase_start": "2026-10-12T13:00:00+00:00",
+        "trading_date": "2026-10-13",
+        "scheduled_for": "2026-10-12T18:11:00+00:00",
+        "decision_scope": "arch002-ag-research-shadow",
+        "calendar_sha256": "58dc698d128b67d44a6e5af53b428283c460e7b8db08a915071b7f52812c82a3",
+        "calendar_version": 3,
+        "calendar_assumption": "SIMULATION_CALENDAR_ASSUMPTION",
+        "calendar_source_ref": "local-simulation:weekday-calendar-assumption-v1"
+      },
+      "run_status": "COMPLETED",
+      "current_stage": "OPPORTUNITY_SCAN",
+      "delivery_state": "RECORDED",
+      "decision": "NO_TRADE",
+      "summary": "Sampled bid/ask marks alone do not establish a trading signal; research shadow has no execution authority.",
+      "binding_id": "arch-shadow:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:v1",
+      "actual_model": "gpt-6.1-sol",
+      "actual_effort": "low",
+      "provider_status": "completed",
+      "usage": {
+        "inputTokens": 13641,
+        "totalTokens": 13764,
+        "outputTokens": 123,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "tool_calls": [],
+      "reroutes": []
+    }
+  ],
+  "shadow_order_rows": 0,
+  "daemon_expected_later_tick": "2026-10-13T02:21:00+08:00",
+  "completion_status": "IN_PROGRESS; waiting natural tick after daemon start"
+}

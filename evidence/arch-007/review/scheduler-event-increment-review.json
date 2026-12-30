@@ -1,0 +1,53 @@
+{
+  "task": "ARCH-007",
+  "verdict": "ACCEPT_SOURCE_EVENT_RECOVERY_INCREMENT_READY_FOR_GUARDED_PAUSED_RESTART",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "source_hashes": {
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "e2e37910fd9f44774c63e8ab29f1b41374f9f8b7a7aa775e8a47f94af663be8c",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "10f6fe6b2a31eecf0ab9bc05beff993b7252963f0cd7bda1da318507ae7a606f",
+    "tests/integration/test_arch_007_scheduler_events_postgresql.py": "fa90857b83b059afc8041bce7d53e28b7b3fcd418f8c2ea9c0c77b6dd35a9484",
+    "docs/runbooks/ARCH007-SOURCE-EVENT-RECOVERY.md": "15e31c5e10bdbf2408414d9f85b866958d89fd8bc6786dee2fb99833b323bec3"
+  },
+  "all_31_current_frozen_source_hashes_match": true,
+  "tests": {
+    "final": "37 passed in6.47s",
+    "composition": "scheduler7 + independent scheduler4 + producer12 + health12 + channel scope2",
+    "log": "scheduler-event-independent-final.log",
+    "independent_probe_sha256": "18e4dc43090627df653d87413e9105a37f0cf0da3182dba2e29f6259a330df21"
+  },
+  "independent_checks": [
+    "129 earlier foreign-scope rows do not starve exact-scope recoverable/pending-finalization LIMIT1",
+    "Actual persisted MARKET/OperatorPort ACCOUNT/SYSTEM outage-recovery origins all queued before first synthetic-provider call",
+    "Unpinned workflow created before current generation DEFER RESEARCH_PRODUCER_FENCED with zero model traces/calls",
+    "Real PostgreSQL generation2 commit between generation1 binding-read and pin cannot mix old timestamp with newclaim; journal/artifact stay g1/v1 and canonical owner actually rejects its stale claim"
+  ],
+  "closed_findings": [
+    {
+      "issue": "Installed scheduler omitted already completed source event/recovery assembly",
+      "resolution": "Reuses SourceEventReader exactaccount/instrument/phase guards, atomic source cooldown, event ingress before slow calls, scoped recovery/finalization independent of due-calendar3h horizon"
+    },
+    {
+      "issue": "Frozen snapshot could be resumed after continuous phase close",
+      "resolution": "InternalOwner checks current stage time against frozen phase bounds before any new model work; real checkpoint recovery test noMain"
+    },
+    {
+      "issue": "P1 pin binding timestamp/claim used two SQL reads permitting generation mix",
+      "resolution": "Claim uses same single binding row as generation timestamp; independent real transition race and actual stale canonical submit verified"
+    }
+  ],
+  "source_limits": [
+    "SourceEventReader remains bounded recent-source adapter with existing windows and per-origin10min cooldown; no new unbounded watcher/timer/strategy",
+    "Producer pin implementation_kind DETERMINISTIC_PRODUCER_FENCE is not a provider/model trace",
+    "Synthetic provider fixtures only prove mechanisms; actual current qualified Main field trace remains root pending evidence",
+    "No changes to capture, canonical owner, risk/health authority or mandate expiry"
+  ],
+  "next_safe_deployment": "Root may guardedstop/start reviewed mainservice while g4SHADOW/controlpaused, preserving recovery/stopfence semantics. Verify same economic facts, workingorders/lots, exact new process/config/sourcehash and real qualified Q4/LLM traces after restart.",
+  "active_rollout_assessment": "No mechanical blocker to g5ACTIVE\u2192g6PAUSED_NEW_OPEN\u2192g7ACTIVE while control remains paused and no workingorders/lots; each transition increments generation and cannot resume control. Fresh Q4/Main/uniqueproducer/oldroute guard and per-step readbacks still required before existing operator resume. This source verdict alone does not authorize resume.",
+  "unclosed_findings": [],
+  "task_complete": false,
+  "production_writes_by_reviewer": false
+}

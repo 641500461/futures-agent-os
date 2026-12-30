@@ -1,0 +1,125 @@
+{
+  "schema": "arch008.feishu-private-field-acceptance/1",
+  "recorded_at": "2026-11-19T11:34:49.927414+08:00",
+  "status": "ACCEPT_FEISHU_PRIVATE_CHANNEL_SLICE",
+  "arch008_overall_status": "IN_PROGRESS",
+  "base_commit": "ed076e5",
+  "development": {
+    "delegated_implementation_configuration": "gpt-6.1-sol/medium",
+    "independent_reviewer_configuration": "gpt-6.1-sol/medium",
+    "coordinator_model_and_effort": "NOT_EXPOSED",
+    "delegated_runtime_model_and_effort_readback": "NOT_EXPOSED",
+    "independent_recheck": "Prior P2 findings fixed; 48 focused tests and four independent additional probes passed. Earlier independent gateway PostgreSQL regressions: seven passed.",
+    "independent_projection_optimization_review": "Accepted. 49 focused tests passed. Disposable PostgreSQL verified immutable seen IDs, late commits, scope filtering, and mutable fact handling."
+  },
+  "deployment": {
+    "app": "超人",
+    "feishu_mode": "p2p",
+    "single_operator_mapping": true,
+    "launch_agent": "com.futures-agent-os.feishu-main",
+    "old_gateway_launch_agent": "unloaded_and_disabled_reversibly",
+    "transport_database_revision": "0039_arch008_feishu_private",
+    "main_source_database_revision": "0038_arch008_instrument_scope",
+    "source_engine_mode": "default_read_only_and_explicit_read_only_transactions",
+    "main_process_restarted": false,
+    "business_or_trading_controls_changed": false,
+    "projection_sequence_at_verification": 0,
+    "historical_baseline_backfill_sent": false,
+    "push_fixture": "isolated PostgreSQL canonical source/lineage, projection and delivery; field send uses operator-authorized transport test",
+    "final_channel_agent_reloaded_for_read_optimization": true
+  },
+  "private_chat_receipts": [
+    {
+      "observation": "operator_authorized_transport_test",
+      "outbox_id": "f8ec2451-eabc-4e9f-aadd-41efcabca947",
+      "delivery_state": "DELIVERED",
+      "attempts": 2,
+      "delivered_at": "2026-11-19T11:12:17.211475+08:00",
+      "provider_message_id_sha256": "adf86c42f1c1567a695ccf7c754d80bd2e793260d13d7ed5b02cdfeeba05e32f",
+      "observed_in_feishu_private_chat": true
+    },
+    {
+      "observation": "fresh_main_reply",
+      "outbox_id": "5e2cfdc9-4cd7-4aa0-85d5-082b2013a0c7",
+      "delivery_state": "DELIVERED",
+      "attempts": 1,
+      "delivered_at": "2026-11-19T11:23:01.432990+08:00",
+      "provider_message_id_sha256": "95b3b0fb39c3678a467fdac2be6ac0c5bf6f4f62452c24347f1212599b024301",
+      "observed_in_feishu_private_chat": true
+    },
+    {
+      "observation": "historical_fact_reply",
+      "outbox_id": "5ae0c779-38e5-450d-aa38-8d94bbc5e028",
+      "delivery_state": "DELIVERED",
+      "attempts": 1,
+      "delivered_at": "2026-11-19T11:23:53.586884+08:00",
+      "provider_message_id_sha256": "e94cd0d08819b1651eb2ec052c388ef9093afb0516cf112ccc22771f084d8304",
+      "observed_in_feishu_private_chat": true
+    }
+  ],
+  "fresh_main": {
+    "actual_model": "gpt-6.1-sol",
+    "actual_reasoning_effort": "low",
+    "total_tokens": 47644,
+    "instrument": "DCE.I2701",
+    "dispatched_workflow_or_tools": false,
+    "evidence_observed": "Chinese answer cited newly published native bars, distinguished historical evidence cutoff and current SQL observations, declared RAM freshness unknown.",
+    "earlier_attempts": [
+      "Qualified provider returned 48707 tokens, but strict presentation check withheld the summary.",
+      "Transient source read failed before model invocation."
+    ]
+  },
+  "fact_followup": {
+    "additional_model_call": false,
+    "scope": "DCE.I2701",
+    "observed": "Historical Main summary and original evidence gaps with original timestamp, labeled historical because current configuration had no readable judgment."
+  },
+  "grok": {
+    "bot": "futures-agent-os",
+    "routine": "futures-agent-os 运行反馈",
+    "pre_cutover": "on",
+    "post_cutover": "paused/off",
+    "verification": "Grok native accessibility state showed 已暂停 and Value: off for the requested routine after click. Two older simulation routines were also already off.",
+    "paused_after_all_three_private_chat_receipts": true
+  },
+  "reproducible_checks": {
+    "focused_contracts_and_unit": "pytest -q tests/contract/test_feishu_main_conversation.py tests/contract/test_arch008_main_on_demand.py tests/contract/test_arch008_local_provider_deadline.py tests/unit/test_feishu_main_push.py tests/contract/test_v3_001_gateway_contracts.py tests/contract/test_local_gateway_runtime.py tests/contract/test_gateway_readiness.py",
+    "transport_postgresql": "FAO_FEISHU_DM_TEST_URL=<dedicated migrated disposable DB> pytest -q tests/integration/test_feishu_main_conversation_postgresql.py (2 passed)",
+    "source_postgresql": "test_feishu_main_push_postgresql.py and test_arch008_main_research_postgresql.py in separate disposable fixture databases (1 passed each)",
+    "migration": "dedicated transport database upgrade to 0039, downgrade to 0038, re-upgrade to 0039 passed",
+    "static": "Ruff passed; Mypy passed for the five modified gateway modules; LaunchAgent plutil lint passed",
+    "non_integration_regression": "pytest -o addopts=\"\" -q tests/contract tests/unit tests/property: 1979 passed, 2 skipped before final query optimization",
+    "focused_contracts_and_unit_result_after_query_optimization": "101 passed",
+    "all_suites_database_note": "A bare pytest run reached existing integration fixtures without their required per-scenario database settings and raised setup errors. Relevant PostgreSQL suites were run separately in disposable databases."
+  },
+  "source_sha256": {
+    "migrations/versions/0039_arch_008_feishu_private_channel.py": "8c862aa5bf4726b2d02540bdf2da6e4c628d2ee29c2ef7f1265ceef95577f779",
+    "src/futures_agent_os/channel_gateway/durable.py": "fc73148525ee5046df128025576d42e1786dbe556f975cb7f69a949d4771300f",
+    "src/futures_agent_os/channel_gateway/feishu.py": "0ab10dd1870980b4ac55b722272511fbe8ba423798a19684523a6fb2fc4508a1",
+    "src/futures_agent_os/channel_gateway/feishu_main_conversation.py": "20d2f1fadd9592459096110ef3a918861765906bd29aa23a6eb6e065fdb42bba",
+    "src/futures_agent_os/channel_gateway/feishu_main_push.py": "bfbc8530cd4bce04e705ebb0ef6b47149a650807cd358ddf571f6201cfd5da59",
+    "src/futures_agent_os/channel_gateway/main_on_demand.py": "caa99186388ead3708c0b90d9bf2c5068ca7b3cbe6c7aab9ccd4841874f8751e",
+    "scripts/run_feishu_main_channel.py": "4fd81927d9d2a8461897ddbe7d371dfb4af3895d2b92156a5b7476a61615650d",
+    "deploy/launchd/com.futures-agent-os.feishu-main.plist.example": "6fa3e92b0e4d8e28bc8bdbbd8fab1d5f9674b32e3d587a9d4b2ad3943105827d"
+  },
+  "production_source_performance": {
+    "before_observed_seconds": [
+      11.65,
+      12.39
+    ],
+    "before_postgresql_timeout_sqlstate": "57014",
+    "known_immutable_calls": 1257,
+    "incremental_snapshot_seconds": [
+      0.367,
+      0.132,
+      0.119,
+      0.074
+    ],
+    "bounded_two_instrument_historical_source_query_seconds": 0.96,
+    "exact_source_query_seconds": [
+      0.059,
+      0.054
+    ],
+    "scope_and_late_commit_evidence": "Independent temporary PostgreSQL verification and focused planner tests passed."
+  }
+}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{color-scheme:light;--ink:#112c36;--sub:#526771;--line:#d5e0df;--navy:#10303a;--mint:#3cc2a3;--good:#026352;--bad:#a13c29;--bg:#f2f5f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{margin:auto;max-width:1280px;padding:0 30px}header{background:var(--navy);color:white;padding:29px 0 26px}header strong{color:#88e1ca;letter-spacing:.13em}header span{color:#bdd0d5}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.8vw,37px);font-weight:680;line-height:1.4;margin:10px 0 6px;letter-spacing:-.035em}
+h2{font-size:18px;line-height:1.4;margin-bottom:8px}h3{font-size:15px;margin:14px 0 6px}.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.muted,small,label{color:var(--sub)}small{font-size:12.5px;display:block}.muted{font-size:13px}
+section,details.panel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:21px 23px;margin:15px 0;min-width:0}
+summary{cursor:pointer;font-weight:600;font-size:16px}details>summary+*{margin-top:12px}button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #b7c9cb;border-radius:6px;padding:7px 10px;max-width:100%;min-height:37px}
+button:hover,button.on{color:var(--good);background:#e6f5ef;border-color:#7cbcaa}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #008da5;outline-offset:2px}
+.controls{display:grid;grid-template-columns:minmax(165px,1fr) minmax(235px,2fr) 1fr 1.25fr;gap:12px;margin:4px 0 16px}.controls select{margin-top:4px;display:block;width:100%;font-size:14px;color:var(--ink)}label{font-size:12px;font-weight:550;min-width:0}#definition{padding:12px 14px;background:#f3f8f7;border-left:3px solid #62ad99}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px}.kpi>div{border-right:1px solid var(--line);padding-right:10px}.kpi>div:last-child{border:0}.kpi b{font-size:clamp(19px,2vw,29px);line-height:1.5;display:block;letter-spacing:-.02em}
+.up{color:var(--good)}.down{color:var(--bad)}.flag{background:#fef0db;color:#884908;font-weight:630;border-radius:4px;padding:4px 9px;white-space:nowrap}.flag.ok{color:var(--good);background:#e1f8f0}
+.scroller{overflow:auto;max-width:100%}.scroller.tall{max-height:390px;scrollbar-gutter:stable}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap;text-align:right}
+th,td{border-bottom:1px solid #e4ebec;padding:9px 10px}th{position:sticky;top:0;background:#f2f6f6;font-size:12px;color:#526669;font-weight:570;z-index:1}td:first-child,th:first-child{text-align:left}td button{padding:1px 8px;min-height:27px;font-weight:600}tr.active td{background:#e9f8f4}tr:hover td{background:#f2f7f6}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:16px}.split>div{min-width:0}#curve{margin:12px 0 0;min-width:680px}svg{display:block;width:100%;height:auto}svg text{font-family:inherit;fill:#526771}.list{display:flex;gap:8px 18px;flex-wrap:wrap;margin:8px 0}.list span{white-space:nowrap}
+.note{border-radius:6px;padding:12px 14px;background:#fff6e8;color:#714617;font-size:13px;margin-top:12px}.card{padding:16px;background:#f3f8f7;border-radius:8px;margin-top:12px}.pad{margin:10px 0 3px}footer{padding:6px 2px 38px;color:var(--sub)}.short{max-width:410px}.tabs{display:flex;gap:8px;flex-wrap:wrap}#entry{width:100%}#drill h3{margin:0 0 5px}#drill .scroller{max-height:315px}code{font-family:ui-monospace,monospace}
+@media(max-width:920px){.split{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1.5fr}.kpi{grid-template-columns:repeat(2,1fr)}.kpi>div:nth-child(2){border:0}main,.wrap{padding:0 16px}section,details.panel{padding:15px}}
+@media(max-width:540px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.controls label:first-child,.controls label:nth-child(2){grid-column:1/-1}.row{gap:6px}.kpi{gap:15px 8px}.kpi b{font-size:20px}.muted,small{font-size:12px}main,.wrap{padding:0 9px}section,details.panel{padding:13px}th,td{padding:8px}}
+@media print{body{background:white}.scroller,.scroller.tall{max-height:none;overflow:visible}section{break-inside:avoid}.controls,.tabs{display:none}th,td{padding:3px;font-size:9px}}
+</style></head><body>
+<header><div class="wrap"><div class="row"><strong>期货研究　/　历史模拟</strong><span id="dates"></span></div><h1 id="heading"></h1>
+<span>一手上限 · 初始 100 万元 · 含开平仓费用与滑点 · 2026 年截至 12 月 21 日</span></div></header>
+<main>
+<section><div class="row"><h2 id="overviewTitle">五个品种同口径比较</h2><span class="flag" id="verdict"></span></div>
+<p id="intro" class="muted"></p><div class="pad scroller" id="overview"></div><small id="overviewNote" class="pad"></small><div id="standout" class="pad"></div></section>
+<section id="inspector"><div class="controls">
+<label>研究对象<select id="group"></select></label><label>策略与风险预算<select id="rule"></select></label>
+<label>账户起点<select id="period"><option value="all">按原方案</option><option value="recent">2023 年重新开始</option></select></label>
+<label>成本情景<select id="cost"><option value="base">基础 · 每边一跳</option><option value="stress">加压 · 双费双滑点</option></select></label></div>
+<div class="row"><h2 id="name"></h2><span id="gate" class="flag"></span></div><p id="definition"></p><div id="totals" class="kpi"></div>
+<div class="row"><h3>累计净损益与日末回撤</h3><span id="range" class="muted"></span></div><div class="scroller"><div id="curve"></div></div>
+<div id="accounting" class="list"></div><div class="split"><div><h3>各年盈亏</h3><div class="scroller" id="years"></div></div>
+<div><h3>利润集中度与执行风险</h3><div class="scroller" id="fragility"></div></div></div>
+<div class="card" id="missed"></div><div id="risks" class="note"></div><p class="pad muted" id="bounds"></p>
+</section>
+<section><h2>同一研究对象的规则对照</h2><small>点击规则编号查看对应的账户与交易。各行分别回放，不能加总。滚动选择从 2023 年开始。</small>
+<div class="scroller tall pad" id="grid"></div></section>
+<section><div class="row"><h2>逐笔成交与日内复核</h2><span class="muted" id="tradeCount"></span></div>
+<div class="row"><div class="tabs"><button id="prev" type="button">上一笔</button><button id="next" type="button">下一笔</button><button id="worst" type="button">最大亏损</button><button id="best" type="button">最大盈利</button></div>
+<label class="short">交易记录<select id="entry"></select></label></div>
+<div id="drill" aria-live="polite"></div>
+<details><summary class="pad">全部成交与开平时间</summary><div class="scroller tall" id="fills"></div></details></section>
+<section><h2>每年重选是否改善结果</h2>
+<p class="muted">仅使用上年末已结束的交易日，按主预算择一。没有合格规则的年份保留现金。年度选择与固定对照都从 2023 年开始算。</p>
+<div id="annualChoice" class="scroller pad"></div><p id="annualCompare" class="pad"></p><div id="annualStats" class="muted"></div></section>
+<details class="panel"><summary>原方案的成本、执行与合约集中度对照</summary>
+<p class="muted">按原方案起点，所有项均重新撮合或定价。改变持有期、延后入场等仅用于检查结果是否敏感。</p>
+<div class="split"><div class="scroller" id="scenarios"></div><div id="more"></div></div></details>
+<section id="extraSlots" hidden><div class="row"><h2>补充测试 · 共用仓位时更换退出方式</h2><label>组合　<select id="slot"><option value="five">五种共用</option><option value="first2">聚丙烯与沪铜</option></select></label></div>
+<p class="muted" id="scopeSlot"></p><div class="scroller pad" id="factorial"></div>
+<small class="pad">聚丙烯 B2 以回踩为信号，PT 加两倍止盈。沪铜 B0 为收缩突破，CA 采用结构止损并限制隔夜，CD 日内退出。1500 与 5000 分别是 0.15% 和 0.50% 的初始风险上限。其余品种使用原规则。这些对照在看到原结果后提出，单独列示，不计入原账户数量。</small></section>
+<details class="panel"><summary>合约、换月、保证金和费用假设</summary><div id="terms"></div></details>
+<footer>本地离线研究 · 已研究过这些历史区间及入选品种。结果不能视为全新样本验证，未调整任何交易准入或每周验证配置。金额单位为元。未计现金利息和税费，实际成交与账户费率可能不同。</footer>
+</main>
+<script type="application/json" id="source">@@JSON@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),data=JSON.parse(el('source').textContent),groups=data.groups;
+const put=(id,val)=>{el(id).innerHTML=val},say=(id,val)=>{el(id).textContent=val};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt=n=>(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const amount=n=>n==null?'—':fmt(n);
+const val=n=>n==null?'—':`<span class="${n>0?'up':n<0?'down':''}">${fmt(n)}</span>`;
+const percent=n=>Number(n).toFixed(2)+'%';
+const stamp=n=>new Date(n*60000).toISOString().slice(0,16).replace('T',' ');
+const code=(p,t)=>`<button data-group="${esc(p)}" data-tag="${esc(t)}">${t==='rolling'?'年度重选':esc(t)}</button>`;
+const table=(head,body)=>`<table><thead><tr>${head.map(k=>'<th>'+k+'</th>').join('')}</tr></thead><tbody>${body.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+const tags=list=>list.map(x=>'<span>'+x+'</span>').join('');
+const card=(label,main,sub)=>`<div><small>${label}</small><b>${main}</b><small>${sub}</small></div>`;
+const fill=(id,options,key)=>{put(id,options.map(([k,name])=>`<option value="${esc(k)}">${esc(name)}</option>`).join(''));el(id).value=key};
+let p=data.default,tag=data.data[p].primary,active=0;
+const cost=()=>el('cost').value,recent=()=>el('period').value==='recent',group=()=>data.data[p],rule=()=>group().views[tag];
+const scope=(n,c)=>recent()&&n!=='rolling'?'recent_'+c:c;
+const metric=(v,n,c=cost())=>v.periods[scope(n,c)];
+const current=()=>metric(rule(),tag);
+const yr=m=>Object.values(m.annual).filter(n=>n>0).length+' / '+Object.keys(m.annual).length;
+const words=(p,n)=>{const v=data.data[p].views[n];return (n==='rolling'?'':n+'　')+v.name+'　'+v.limit};
+function overview(){
+ const single=groups.length===1,lookup=single?[p]:groups.filter(q=>data.market[q]),body=[];
+ let count=0,pass=0;const candidates=[];
+ groups.forEach(q=>Object.entries(data.data[q].views).forEach(([n,v])=>{count++;pass+=Number(v.full);if(v.economic)candidates.push([q,n])}));
+ put('standout',candidates.map(([q,n])=>{
+  const v=data.data[q].views[n],b=metric(v,n,'base'),s=metric(v,n,'stress');
+  return '<div class="card"><strong>通过原方案经济、执行与集中度检查</strong>　'+code(q,n)+'　'+data.names[q]+' · '+v.name+' · '+v.limit+
+  '<p>当前区间共 '+b.trades+' 笔，净额 '+val(b.net)+' 元，加压后 '+val(s.net)+' 元。'+(v.full?'':'多重比较后证据不足。')+'</p></div>'
+ }).join(''));
+ say('heading',single?data.names[p]+'策略复核':'五个品种，哪些利润经得起检验？');
+ say('dates',data.dates+'　/　'+data.days.length+' 个交易日');
+ say('overviewTitle',single?'三种研究方案':'预先指定的五条策略');
+ say('verdict',pass+' / '+count+' 个账户通过全部检验');
+ say('intro',single?'原规则、预设新规则与逐年选择并列。':'按研究优先顺序列示。下方可切换原规则、其余候选、逐年选择及共用资金账户。');
+ for(const q of lookup){
+  const h=data.data[q];
+  for(const n of single?[h.anchor,h.primary,'rolling']:[h.primary]){
+   const v=h.views[n],a=metric(v,n,'base'),s=metric(v,n,'stress');
+   body.push([data.names[q],code(q,n),v.name,a.trades,val(a.net),val(s.net),fmt(a.dd),yr(a),val(s.after_both),a.breach]);
+  }
+ }
+ put('overview',table(['品种','方案','规则','笔数','净额','加压净额','日末回撤','盈利年','加压双剔后','超预算'],body));
+ say('overviewNote',(recent()?'按 2023 年统一起算。':'固定规则从 2021 年起，年度重选从 2023 年起。')+'双剔先去掉最好盈利年，再扣除其余最大的三笔盈利。通过数按完整研究方案统计。');
+}
+function chart(m,h){
+ const days=data.days.slice(m.start),daily=new Array(days.length).fill(0);
+ for(const [i,,,before,net] of m.fills){
+  const f=h.ledger[i],costs=f.costs[cost()],at=f.day-m.start;
+  let prev=0;
+  f.trace.forEach((r,j)=>{
+    daily[at+j]+=r[5]-prev-(j===0?costs[0]+costs[2]:0)-(j===f.trace.length-1?costs[1]+costs[3]:0);
+    prev=r[5];
+  });
+  if(prev-costs.reduce((a,b)=>a+b,0)!==net||before<=0)throw Error('单笔现金不符');
+ }
+ let total=0,peak=0;
+ const series=[0],dd=[0];
+ daily.forEach(n=>{total+=n;peak=Math.max(peak,total);series.push(total);dd.push(total-peak)});
+ if(total!==m.net||Math.min(...dd)!==-m.dd)throw Error('账户对账失败');
+ const W=1020,H=243,high=Math.max(100,...series),floor=Math.min(0,...series),maxdd=Math.max(1,m.dd);
+ const X=i=>80+924*i/days.length,Y=n=>16+(high-n)*129/(high-floor);
+ const line=(vs,axis)=>vs.map((n,i)=>[X(i).toFixed(1),axis(n).toFixed(1)].join(',')).join(' ');
+ const mark=n=>(n/100).toLocaleString('zh-CN',{maximumFractionDigits:0});
+ let grid='';
+ days.forEach((d,i)=>{if(i===0||d.slice(0,4)!==days[i-1].slice(0,4)){
+   grid+=`<line x1="${X(i)}" x2="${X(i)}" y1="8" y2="211" stroke="#dce6e6"/><text x="${X(i)+4}" y="233">${d.slice(0,4)}</text>`;
+ }});
+ const ticks=[high,floor].map(n=>`<text x="70" y="${Y(n)+5}" text-anchor="end">${mark(n)}</text>`).join('');
+ put('curve',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="按交易日记账的累计净损益与回撤"><g font-size="14">${grid}${ticks}
+ <path d="M80 ${Y(0)}H1004" stroke="#91a6a6" stroke-dasharray="4,4"/><polyline points="${line(series,Y)}" fill="none" stroke="#007663" stroke-width="2.3" stroke-linejoin="round"/>
+ <rect x="80" y="164" width="924" height="47" fill="#fbf3ed"/><text x="70" y="178" text-anchor="end">回撤</text>
+ <text x="70" y="210" text-anchor="end">${mark(-m.dd)}</text>
+ <polygon points="80,164 ${line(dd,n=>164-n*47/maxdd)} 1004,164" fill="#c66a43" opacity=".82"/></g></svg>`);
+ return [total,-Math.min(...dd)];
+}
+function summary(){
+ const h=group(),v=rule(),m=current(),s=metric(v,tag,'stress'),k=cost(),own=v.bounds[(recent()?'recent_':'')+k];
+ const a=v.omitted[m.first.slice(0,4)][k],z=a.cushion;
+ put('missed','<b>漏单敏感性</b>　'+a.days+' 个信号日，每十个漏掉一个。十种起点中 '+a.positive+' 种盈利，'+a.annual_positive+' 种逐年盈利，最差净额 '+val(a.low)+' 元。<br>每年错过最赚钱的一笔再回放，净额 '+val(a.every_year.new.net)+' 元。'+(z?'每笔净额最低的是 '+z.year+' 年，平均 '+val(z.amount/z.count)+' 元。':'')+'<small>这是回放后的压力测试。第二项使用已知盈亏，只作归因。</small>');
+ say('name',data.names[p]+'　'+v.name+'　'+v.limit);
+ el('gate').className='flag'+(v.full?' ok':'');
+ say('gate',v.full?'通过完整研究条件':v.economic?'经济与集中度通过，完整检验未过':'完整检验未过');
+ say('definition',v.definition);
+ put('totals',[
+ card('扣费后净额 · 元',val(m.net),'累计收益 '+percent(m.pct)),
+ card('最大日末回撤 · 元',fmt(m.dd),m.dd?'发生于 '+m.trough:'无日末回撤'),
+ card('成交笔数',m.trades,'盈利 '+m.wins+' 笔 · 胜率 '+(m.trades?percent(m.winrate):'—')),
+ card('加压双剔后 · 元',val(s.after_both),'加压原净额 '+fmt(s.net))].join(''));
+ say('range',m.first+' 至 '+m.last+'　'+m.n+' 个交易日');
+ chart(m,h);
+ put('accounting',tags(['毛额 '+val(m.gross),'手续费 '+fmt(m.fee),'滑点 '+fmt(m.slip),'多头 '+val(m.long_net),'空头 '+val(m.short_net),'隔夜 '+m.overnights+' 次']));
+ put('years',table(['交易年','成交','净额','加压净额'],Object.keys(m.annual).map(y=>[y==='2026'?y+' *':y,m.counts[y],val(m.annual[y]),val(s.annual[y])])));
+ put('fragility',table(['检验','结果'],[
+  ['去三笔最大盈利',val(m.ex3)],['去最好年 '+(m.best_year||''),val(m.after_year)],['先去最好年再去三笔',val(m.after_both)],
+  ['最差单笔',val(m.trades?m.worst:null)],['亏损超预算 / 开盘越过止损',m.breach+' / '+m.gaps],
+  ['252 日盈利窗口',m.rolling.positive+' / '+m.rolling.count],['最弱 252 日窗口',val(m.rolling.weakest)]]));
+ put('risks','原方案未过项目　'+(v.failed.length?v.failed.join('、'):'无')+'<br>候选 '+m.signals+' 个　'+Object.entries(data.flow).filter(([k])=>m.flow[k]).map(([k,n])=>n+' '+m.flow[k]).join('　'));
+ say('bounds',(recent()?'同起点 170 项比较':'原方案 142 项比较')+'。10、20、40 日区块各重抽 20 万次。'+(own[0]==null?'净额非正，不计算下界。':'三种区块中最低的单项、组内和扩大到 5,000 项的下界分别为 '+own.map(amount).join('、')+' 元。')+' * 2026 年只计至 12 月 21 日。');
+}
+function alternatives(){
+ const h=group(),body=h.order.map(n=>{
+  const v=h.views[n],m=metric(v,n),s=metric(v,n,'stress');
+  return [code(p,n),v.name,v.limit,m.trades,val(m.net),val(s.net),fmt(m.dd),yr(m),m.breach,val(s.after_both),v.full?'通过':v.economic?'经济通过':'未通过'];
+ });
+ put('grid',table(['编号','策略','预算','成交','当前净额','加压净额','日末回撤','盈利年','超预算','加压双剔后','原方案检验'],body));
+ const steps=Object.entries(h.choices).flatMap(([y,q])=>Object.entries(q.selection).map(([m,r])=>[y,data.names[m],q.through,q.days,r.eligible,r.key||'—',r.name]));
+ put('annualChoice',table(['检验年','品种','使用至','交易日','合格数','编号','选择'],steps));
+ const results=Object.entries(h.paired).map(([n,t])=>{
+  const [diff,low,corr]=t[cost()];
+  return '重选相对'+h.views[n.slice(8)].name+'的净变化为 '+val(diff)+' 元'+(low==null?'':'，组内最低下界 '+amount(corr)+' 元');
+ });
+ put('annualCompare',results.join('。')+'。');
+ const a=h.fixed?.[cost()];
+ say('annualStats',a?'只看 2024 年至末日，固定 2024 年选择（'+(a.key||'空仓')+'）净额为 '+fmt(a.locked.net)+' 元，逐年重选为 '+fmt(a.annual.net)+' 元。':'共用资金同时最多占用一手，同日先看可准入信号出现的时间，再看计划风险和品种代码。');
+}
+function orderIndex(index){
+ const m=current(),h=group();
+ active=Math.min(Math.max(index,0),m.fills.length-1);
+ el('entry').value=String(active);
+ if(active<0){say('drill','所选期间无成交。');return}
+ const [i,name,cap,before,net]=m.fills[active],f=h.ledger[i],k=cost(),[a,b,c,d]=f.costs[k];
+ const steps=f.trace.map(([lo,u,hi,v,last,close],j)=>[data.days[f.day+j],stamp(lo),val(u),stamp(hi),val(v),stamp(last),val(close),val(close-a-c-(j===f.trace.length-1?b+d:0))]);
+ const checks=f.checks.map(([n,v,label])=>[stamp(n),val(v),label]);
+ put('drill',`<div class="card"><h3>${active+1}　${f.contract} · ${f.side===1?'多':'空'} · ${name} ${f.branch}　净额 ${val(net)} 元</h3>
+ <p>${data.days[f.day]} ${Math.floor(f.cut/60)}:${String(f.cut%60).padStart(2,'0')} 形成信号　${stamp(f.start)} 开仓 → ${stamp(f.end)} ${f.reason}${f.gap?'，跳空越过止损':''}${f.tie?'，同根冲突按止损':''}</p>
+ <div class="list">${tags(['开仓前权益 '+fmt(before),'风险预算 '+fmt(cap),'计划风险 '+fmt(f.risk),'止损距离 '+fmt(f.distance),'跳空预留 '+fmt(f.buffer),'资金预留 '+fmt(f.reserve)])}</div>
+ <p>毛额 ${val(net+a+b+c+d)}　开 / 平手续费 ${fmt(a)} / ${fmt(b)}　开 / 平滑点 ${fmt(c)} / ${fmt(d)}${net < -cap?'　<span class="down">超预算 '+fmt(-cap-net)+'</span>':''}</p></div>
+ <p class="pad muted">逐日列出持仓内已观察到的 5 分钟收盘或退出成交标记，时间按北京时间的 K 线起点。低高值为累计毛损益的观测范围。夜盘属于下一交易日，末列按当时已付成本计算。</p>
+ <div class="scroller">${table(['交易日','低值时刻','低值','高值时刻','高值','末次时刻','末次毛额','累计净额'],steps)}</div>
+ ${checks.length?'<h3>14:30 退出判断</h3><div class="scroller">'+table(['判断时间','当时毛额','决定'],checks)+'</div>':''}`);
+ return [net,steps.length];
+}
+function trades(){
+ const m=current(),h=group();
+ say('tradeCount',m.trades+' 笔 · 点击记录查看持仓过程');
+ const list=m.fills.map(([i,key,cap,before,n],j)=>{const f=h.ledger[i];return [j,`${j+1} · ${data.days[f.day]} · ${f.contract} · ${fmt(n)}`]});
+ fill('entry',list,0);
+ ['prev','next','best','worst','entry'].forEach(s=>{el(s).disabled=!list.length});
+ put('fills',table(['查看','实际合约','方向','规则','入场','退出','退出原因','风险预算','净额'],m.fills.map(([i,key,cap,before,n],j)=>{
+   const f=h.ledger[i];return [`<button data-fill="${j}">第 ${j+1} 笔</button>`,f.contract,f.side===1?'多':'空',key,stamp(f.start),stamp(f.end),f.reason,fmt(cap),val(n)];
+ })));
+ orderIndex(0);
+}
+function extreme(sign){
+ const m=current().fills;
+ if(!m.length)return;
+ const values=m.map(r=>sign*r[4]);
+ orderIndex(values.indexOf(Math.max(...values)));
+}
+function sensitivities(){
+ const h=group(),v=rule();
+ put('scenarios',table(['情景','成交','净额','最大回撤','超预算'],Object.entries(data.labels).map(([k,label])=>{
+  const [total,num,over,dd]=v.cases[k];return [label,num,val(total),fmt(dd),over];
+ })));
+ const audit=v.diagnostics[cost()],d=audit.delivery;
+ const ids=Object.keys(d.removed).join('、');
+ let extra='<h3>合约贡献</h3><p>'+(d.year?'去掉 '+d.year+' 年，再去掉其余':'去掉')+'最多三个正贡献最大的合约（'+(ids||'无')+'），直接扣减后 '+val(d.direct)+' 元。重算持仓占用和后续机会后 '+val(d.resimulated.net)+' 元。</p>';
+ if(audit.dated)extra+='<h3>部分历史费率调整</h3><p>保留计划风险及年初规则，重算后净额 '+val(audit.dated.altered)+' 元，净变化 '+val(audit.dated.delta)+' 元。</p>';
+ if(audit.minute)extra+='<h3>额外延迟</h3>'+Object.entries(audit.minute).map(([lag,r])=>'再等 '+lag+' 分钟，成交 '+r.trades+' 笔，净额 '+val(r.net)+' 元，超预算 '+r.breach+' 笔。').join('<br>');
+ put('more',extra);
+ const list=Object.keys(data.market).filter(q=>!data.market[p]||q===p);
+ put('terms',list.map(q=>{
+  const a=data.market[q],t=a.terms,c=a.coverage;
+  return `<h3>${data.names[q]} · ${q}</h3><p>合约乘数 ${t.mult}，保证金假设 ${t.margin}%，每跳 ${t.steps.length===1?t.steps[0]:'先 2、2026 年 4 月 10 日起 1'}。开仓 / 平昨 / 平今费率快照为 ${t.fees.join(' / ')}。</p>
+  <small>主力交易日 ${c.main_days}，主力 5 分钟线 ${c.main_5m} 根，15 分钟线 ${c.main_bars} 根，可判断 ${c.ready} 天。${a.later?'后月合约仅用于生成信号。':''}</small>
+  <details><summary>${a.rolls.length} 次主力切换</summary><div class="scroller tall">${table(['交易日','原主力','新主力','原后月','新后月'],a.rolls)}</div></details>`;
+ }).join('')+'<p class="pad muted">使用真实月份合约与事前可见的日线、已完成周线、首小时、15 分钟线。以 5 分钟线回放，止损和止盈同根触及时先止损。平今按平今与平昨费率中较高者收费。交易成本以项目快照估算，实际账户可能不同。</p>');
+}
+function slots(){
+ if(!data.secondary)return;
+ el('extraSlots').hidden=false;
+ const year=recent()?'2023':'2021',group=el('slot').value;
+ const items=data.secondary[group][year][cost()];
+ say('scopeSlot',year+' 年起，'+data.labels[cost()]+'。延后列将组内全部品种入场推迟一个可交易的 15 分钟时段。');
+ put('factorial',table(['聚丙烯 / 沪铜','成交','净额','回撤','盈利年','双剔后','超预算','延后净额','延后超限','漏单最低','五千项下界'],
+ Object.entries(items).map(([k,[n,net,dd,yrs,ex,over,late,breach,worst,bound]])=>[k.replace('_',' / '),n,val(net),fmt(dd),yrs,val(ex),over,val(late),breach,val(worst),val(bound)])));
+}
+el('slot').onchange=slots;
+function update(){
+ overview();summary();alternatives();trades();sensitivities();slots();
+}
+function select(q,n){
+ p=q;tag=n;el('group').value=q;
+ fill('rule',group().order.map(id=>[id,words(p,id)]),tag);
+ update();
+}
+fill('group',groups.map(q=>[q,data.names[q]]),p);
+el('group').onchange=e=>select(e.target.value,data.data[e.target.value].primary);
+el('rule').onchange=e=>select(p,e.target.value);
+el('period').onchange=el('cost').onchange=update;
+el('entry').onchange=e=>orderIndex(Number(e.target.value));
+el('prev').onclick=()=>orderIndex(active-1);
+el('next').onclick=()=>orderIndex(active+1);
+el('best').onclick=()=>extreme(1);
+el('worst').onclick=()=>extreme(-1);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');
+ if(!t)return;
+ if(t.dataset.tag){select(t.dataset.group,t.dataset.tag);el('inspector').scrollIntoView({block:'start'});}
+ if(t.dataset.fill!==undefined){orderIndex(Number(t.dataset.fill));el('drill').scrollIntoView({block:'center'});}
+});
+select(p,tag);
+document.documentElement.dataset.loaded='yes';
+</script></body></html>

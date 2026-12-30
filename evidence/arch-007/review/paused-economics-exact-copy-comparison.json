@@ -1,0 +1,62 @@
+{
+  "read_only_connection": true,
+  "baseline": "private pre-cutover-business-facts.sql COPY data",
+  "comparison": {
+    "grok_learning_trade_review": {
+      "baseline_rows": 1,
+      "current_rows": 1,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "ab8e8b1f7c8970a5cca4df0037dd1d68e504ad77cf05dac9aa6042501bc12bfb",
+      "current_sha256": "ab8e8b1f7c8970a5cca4df0037dd1d68e504ad77cf05dac9aa6042501bc12bfb"
+    },
+    "grok_operator_daily_report": {
+      "baseline_rows": 16,
+      "current_rows": 16,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "a116d0006ffe7c7c5f3aceb7fa5ddd597dc8fd64ef29341a994ecfb9f7436090",
+      "current_sha256": "a116d0006ffe7c7c5f3aceb7fa5ddd597dc8fd64ef29341a994ecfb9f7436090"
+    },
+    "grok_operator_weekly_report": {
+      "baseline_rows": 5,
+      "current_rows": 5,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "57bae8db3ef933f7c3321b47d4dbcf1621ec957699a95e25da6370d4937a7387",
+      "current_sha256": "57bae8db3ef933f7c3321b47d4dbcf1621ec957699a95e25da6370d4937a7387"
+    },
+    "grok_simulation_account": {
+      "baseline_rows": 1,
+      "current_rows": 1,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "4499a806698bff36130cb77102bfb9be05e685d902d78d1a1a965bf660d7361e",
+      "current_sha256": "4499a806698bff36130cb77102bfb9be05e685d902d78d1a1a965bf660d7361e"
+    },
+    "grok_simulation_order": {
+      "baseline_rows": 2,
+      "current_rows": 2,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "0bb165c60ba6c71e4514dc550c9c3be8cdcd0e3fe1915b35c8e7fb96c3a43f8d",
+      "current_sha256": "0bb165c60ba6c71e4514dc550c9c3be8cdcd0e3fe1915b35c8e7fb96c3a43f8d"
+    },
+    "grok_simulation_fill": {
+      "baseline_rows": 2,
+      "current_rows": 2,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "d9bb83bd9c16bfd57b08c38a82cde66498f16d2f26d9cd61bff06fb6688a27f8",
+      "current_sha256": "d9bb83bd9c16bfd57b08c38a82cde66498f16d2f26d9cd61bff06fb6688a27f8"
+    },
+    "grok_simulation_ledger": {
+      "baseline_rows": 3,
+      "current_rows": 3,
+      "exact_original_columns_match": true,
+      "baseline_sha256": "b0ba9de4284ce3315bf60f0b2b18417813be033aec81c29c64d27fa43acd0a2e",
+      "current_sha256": "b0ba9de4284ce3315bf60f0b2b18417813be033aec81c29c64d27fa43acd0a2e"
+    }
+  },
+  "order_status_counts": [
+    [
+      "FILLED",
+      2
+    ]
+  ],
+  "working_orders": 0
+}

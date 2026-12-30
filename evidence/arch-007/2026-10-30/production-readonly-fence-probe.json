@@ -1,0 +1,34 @@
+{
+  "evidence_scope": "PRODUCTION_READ_ONLY_CANONICAL_GUARD_PROBE; NOT_A_SUBMITTED_TRADE_OR_OWNER_TRANSACTION",
+  "current_claim": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "producer_id": "internal-main",
+    "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+    "generation": 4
+  },
+  "cases": [
+    {
+      "case": "old_unstamped_proposal",
+      "rejected": "PRODUCER_FENCE_STALE"
+    },
+    {
+      "case": "old_bot_even_current_claim",
+      "rejected": "PRODUCER_FENCE_STALE"
+    },
+    {
+      "case": "pre_rollback_main_claim",
+      "rejected": "PRODUCER_FENCE_STALE"
+    },
+    {
+      "case": "unmapped_strategy",
+      "rejected": "PRODUCER_SCOPE_UNBOUND"
+    },
+    {
+      "case": "current_main_still_paused",
+      "rejected": "PRODUCER_NEW_OPEN_PAUSED"
+    }
+  ],
+  "legacy_research_enabled": false,
+  "business_writes": 0
+}

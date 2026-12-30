@@ -1,0 +1,76 @@
+{
+  "schema_version": "arch008-independent-hypothesis-lifecycle-audit/1",
+  "task": "ARCH-008",
+  "observed_at": "2026-11-04 23:04:09.105503+08:00",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "query": "select b.strategy_ref,b.hypothesis_ref,b.instrument,b.state,b.activation_allowed,b.registered_at,e.verdict,e.recorded_at as experiment_recorded_at,b.plan_ref,b.source_code_ref from fao.grok_learning_strategy_baseline b join fao.grok_learning_experiment e on e.content_sha256=b.experiment_sha256 order by b.registered_at limit 100",
+  "transaction_read_only": true,
+  "isolation": "repeatable read",
+  "baseline_rows": [
+    {
+      "strategy_ref": "strategy-version://489bf37…",
+      "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7…",
+      "instrument": "SHFE.AG.DOMINANT_OI",
+      "state": "REGISTERED_RESEARCH_ONLY",
+      "activation_allowed": false,
+      "registered_at": "2026-09-24 11:26:33.419132+08:00",
+      "verdict": "REJECT",
+      "experiment_recorded_at": "2026-09-24 11:26:33.419132+08:00",
+      "plan_ref": "experiment-plan://mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0/1bc8673…",
+      "source_code_ref": "source-sha256:dce3051…"
+    },
+    {
+      "strategy_ref": "strategy-version://571a5d4…",
+      "hypothesis_ref": "hypothesis://r003-ag-noise-follow-uptrend/v1/4cccd7b…",
+      "instrument": "SHFE.AG.DOMINANT_OI",
+      "state": "REGISTERED_RESEARCH_ONLY",
+      "activation_allowed": false,
+      "registered_at": "2026-10-12 14:25:30.746080+08:00",
+      "verdict": "REJECT",
+      "experiment_recorded_at": "2026-10-12 14:25:30.746080+08:00",
+      "plan_ref": "experiment-plan://mvp-r-003-12a7caa8-ebae-78ed-a645-934524de6493/11ad155…",
+      "source_code_ref": "source-sha256:354946f…"
+    }
+  ],
+  "baseline_limit": 100,
+  "truncation_possible": false,
+  "findings": [
+    "Installedlearningbindingregistry is exact posttrade experiment mapping, not a generalMainhypothesiscatalog; entriesempty alone doesnotprovenohypothesisanywhere",
+    "Main bindingmay beproposedwhensnapshot hasnofixedtarget; currentvalidation checkscompleteexactshape/learningconsumption but notcatalogmembership",
+    "Strategyoutput mustcopy Mainselectedresearchbinding; no binding meanscandidateblocked",
+    "ResearchFalsifiableHypothesis lifecycle is research-only and cannot serveasexecutionqualification; governance/strategyactivation remainindependent",
+    "REGISTERED_RESEARCH_ONLY baseline withactivation_allowedfalse is non-executing, even ifexperimentisACCEPT; REJECT baseline remains scopednegativeevidence and cannot be promoted byrelabelling",
+    "A researchinput repairmust preserve PIT/dataauthorization/exactcontract+strategy+version+horizon bindings, and mustnot createapprovededge/forcedtrades forfieldacceptance"
+  ],
+  "production_mutations": false,
+  "provider_calls": false,
+  "external_messages": false,
+  "status": "AUDIT_ONLY_PENDING_REPAIR_CANDIDATE",
+  "candidate_contract_risks": [
+    {
+      "risk": "Direction-sensitive verdict",
+      "source": "mvp_r_003/experiment_adapter.py + treatment_binding.py + scripts/run_mvp_r_003_discovery.py::_deterministic_verdict",
+      "constraint": "RawToolRunResult remainsFOLLOW; explicitINVERT must use validatedtreatmentview or be rejected, not receive rawFOLLOWverdict. Preserve oldresultbytes."
+    },
+    {
+      "risk": "Criterion policy scope propagation",
+      "source": "scripts/run_arch_learning_worker.py prepare/run + learning_review/arch_learning.py::read_learning_inputs",
+      "constraint": "Limitedcriterionpolicy/verdictscope must survive freeze→experimentpayload→assessment→Maininput, not only be logged in freeze. FixedrelativecomparisonPASS is not unrestrictedprosefalsifiertruth."
+    },
+    {
+      "risk": "Horizon and compiledplan mismatch",
+      "source": "GovernedReplayBackend::_prepare and MvpR003ExperimentAdapter::instantiate",
+      "constraint": "Existingengine uses historicalPITdailybars, fixedV1config andpriorcloseoperator. Do not silently validate intradayTqKlinehypothesis bydailyhistoricalengine."
+    },
+    {
+      "risk": "Research graph blocked by uncertainty",
+      "source": "arch_experts.py roledependencies/candidateguard",
+      "constraint": "NontradingDRAFTorigination may acceptuncertainregime/evidencegaps through separate researchpath; requiredregime/critic/fullplan/ownertradegates remainfailclosed."
+    }
+  ]
+}

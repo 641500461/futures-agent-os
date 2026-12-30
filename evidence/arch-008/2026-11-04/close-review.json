@@ -1,0 +1,103 @@
+{
+  "schema_version": "arch008-independent-close-review/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T07:55:44.937792+00:00",
+  "verdict": "ACCEPT_COLLECTION_ASSESSMENT_ONLY",
+  "task_complete": false,
+  "overall_task_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "reviewed_refs": [
+    "evidence/arch-008/2026-11-04/report.md",
+    "evidence/arch-008/2026-11-04/assessment.json",
+    "evidence/arch-008/2026-11-04/assess.py",
+    "evidence/arch-008/2026-11-04/preservation.json",
+    "evidence/arch-008/2026-11-04/preserve_sampled.py",
+    "docs/HANDOFF.md leading close summary",
+    "docs/ROADMAP.md ARCH008 close entry"
+  ],
+  "independent_evidence_refs": [
+    "evidence/arch-008/2026-11-04/independent-sample-coverage.json",
+    "evidence/arch-008/2026-11-04/independent-incident-recovery.json",
+    "evidence/arch-008/2026-11-04/independent-preservation-check.json"
+  ],
+  "checks": [
+    {
+      "check": "Raw full file and selected envelope independently recounted",
+      "result": "PASS",
+      "facts": "1643 total/1083 window rows;20:55:14.410427→14:59:28.899680;max gap62.307578sec;all1083server readonlyRR/pin/current soleg11ACTIVE/controlstopclear"
+    },
+    {
+      "check": "Natural workflow and actual provider trace evidence independently deduplicated",
+      "result": "PASS",
+      "facts": "121runs56MARKET/56SCHEDULE/9SYSTEM;348LLM_PROVIDER COMPLETED117select/115regime/116synthesize;121producer fences excluded;all121DEFERRED"
+    },
+    {
+      "check": "Economic facts and absence of natural positive trade chain accurate",
+      "result": "PASS",
+      "facts": "All sampled cash999872.61775/PnL-105/fees22.38225,orders2/lots0;scopedDB confirms0neworders/fills,empty learning episode/results"
+    },
+    {
+      "check": "Formal preadmission absence versus actual observed envelope distinguished",
+      "result": "PASS",
+      "facts": "Original null started_at/NOT_STARTED not overwritten;cadence coverage stands as evidence, not full qualification certificate;no automatic demand to repeat another day for paperwork alone"
+    },
+    {
+      "check": "Service RECOVERING and real feed incidents not hidden",
+      "result": "PASS",
+      "facts": "3continuous-phase RECOVERING samples;full readonlyDB overlap21AG/AU incidents,AG10(4rest/reopen residuals+6intradayshortgaps),allended;sampler continuity not feed continuity"
+    },
+    {
+      "check": "Technical DEFER causes and unresolved operational root causes exposed",
+      "result": "PASS",
+      "facts": "116no technicalfailurecode;5technicalruns09:01TimeoutExpired/14:41PROFILE_CHANGED(expertqualificationbindingchanged)/3ValueError;not market opportunity diagnosis"
+    },
+    {
+      "check": "Sampled source closure locally preserved and independently verified",
+      "result": "PASS",
+      "facts": "557/558asofs matched,3899manifests/7798archive members;all objectdigests and upstreamrefs verified;one oldprewindowstalequoteunmatched;fullstreamnotclaimed"
+    },
+    {
+      "check": "Acceptance scope, no business mutations and notification levels truthful",
+      "result": "PASS",
+      "facts": "A03–A12necessary gaps remainPENDING;correct conversation query134DELIVERED/69IN_FLIGHT/221PENDING is currentDBstatusonly,not providerACK/userREAD/allwindowdelivery"
+    }
+  ],
+  "resolved_assessment_issues": [
+    {
+      "finding": "Initial outbox filter used BotUUID as conversation,returnedempty",
+      "resolution": "Corrected futures-agent-os conversation scoped readback;report explicitly current DB local statusonly"
+    },
+    {
+      "finding": "Minute samples undercount short feed outages;AU incident could be misattributed toAG",
+      "resolution": "Independent full scoped overlapinventory persisted;AGintraday6 and restresidual4 distinguished,AU separate"
+    },
+    {
+      "finding": "Regenerated compact artifact must not omit technical failurecodes",
+      "resolution": "Latestassessment preserves5exactrunrefs, failurecodes,researchfailurecodes and specialistbindingchanged reason"
+    }
+  ],
+  "remaining_task_blockers": [
+    "5technical DEFER workflows need scoped runner/profile/qualification and exception diagnosis before claiming healthyfullpath",
+    "No natural completeplan→owner→open/fill/protect/close→review→frozenexperiment→later scopedconsumption evidence",
+    "Botdisconnect/reconnect, delivery/report fullacceptance and restart/in-position protection drills unexecuted",
+    "Original pin remains weekday simulation assumption;current primarycorroboration and missing final pre-envelope notice/admission checks are caveats,not retrospectively fabricatedfacts",
+    "Sampled source closure is not full tickstream retention; preserve additional exactsourcefacts needed by any subsequent diagnosis before7dayTTL"
+  ],
+  "open_assessment_corrections": [],
+  "review_actions": {
+    "production_read_connections": "Forced readonly repeatableread exact outage/recovery SELECTs only;queries and cutoff saved",
+    "production_writes": false,
+    "provider_calls": false,
+    "external_messages": false,
+    "service_config_authority_changes": false,
+    "source_changes": false,
+    "broad_scans_or_help_suite": false
+  },
+  "conclusion": "The candidate time envelope did finish and useful autonomous fail-closed evidence is real. Accept factual collection/assessment only. Preserve completed coverage; next work diagnoses concrete technical/data gaps and supplies missing acceptance evidence, without blindly waiting another day or claiming taskcompletion."
+}

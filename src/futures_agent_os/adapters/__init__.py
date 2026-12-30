@@ -36,6 +36,37 @@ from .official_daily_dataset import (
     OfficialDailyDatasetBundle,
     materialize_official_daily_datasets,
 )
+from .tqsdk_quote_quality import (
+    LOCAL_SIMULATION_Q4_POLICY_V1,
+    TqCertifiedQuoteWindow,
+    TqQuoteWindowQualityPolicy,
+    assemble_tq_market_snapshot,
+    certify_tq_quote_window,
+)
+from .tqsdk_strategy_agent import TqQuoteStrategyAgent, TqQuoteStrategyPolicy, snapshot_artifact_ref
+from .tqsdk_owner_gate import OwnerPlanPolicy, OwnerPlanResult, owner_materialize_trade_plan
+from .tqsdk_simulation import (
+    OwnerSimulationResult,
+    SimulationReviewResult,
+    TqSimulationCycleResult,
+    review_simulation_episode,
+    run_tq_simulation_cycle,
+    simulate_owner_plan,
+)
+from .tqsdk_readiness import (
+    REQUIRED_VARIETIES,
+    TqThreeVarietyReadiness,
+    TqVarietyReadiness,
+    assess_tq_variety_readiness,
+    apply_tq_reference_release,
+    apply_tq_reference_releases,
+    build_tq_three_variety_readiness,
+    load_tq_source_use_grants,
+)
+from .tqsdk_reference_gate import TqReferenceReleaseCheck, check_tq_reference_release
+from .tqsdk_rule_release import TQ_RULE_RELEASE_SCHEMA, load_tq_contract_rule_registry
+from .tqsdk_calendar_release import TQ_CALENDAR_RELEASE_SCHEMA, load_tq_trading_calendar
+from .tqsdk_quote_capture import CapturedTqQuoteWindow, TqQuoteCaptureResult, capture_tq_quote_windows
 from .openai_responses import OpenAIResponsesProvider, ResponseTransport
 from .research_model_payload import (
     R002_EXPERIMENT_DESIGN_SCHEMA,
@@ -64,6 +95,40 @@ __all__ = [
     "OFFICIAL_DAILY_NORMALIZER",
     "OfficialDailyDatasetBundle",
     "materialize_official_daily_datasets",
+    "LOCAL_SIMULATION_Q4_POLICY_V1",
+    "TqCertifiedQuoteWindow",
+    "TqQuoteWindowQualityPolicy",
+    "assemble_tq_market_snapshot",
+    "certify_tq_quote_window",
+    "TqQuoteStrategyAgent",
+    "TqQuoteStrategyPolicy",
+    "snapshot_artifact_ref",
+    "OwnerPlanPolicy",
+    "OwnerPlanResult",
+    "owner_materialize_trade_plan",
+    "OwnerSimulationResult",
+    "SimulationReviewResult",
+    "TqSimulationCycleResult",
+    "review_simulation_episode",
+    "run_tq_simulation_cycle",
+    "simulate_owner_plan",
+    "REQUIRED_VARIETIES",
+    "TqThreeVarietyReadiness",
+    "TqVarietyReadiness",
+    "assess_tq_variety_readiness",
+    "apply_tq_reference_release",
+    "apply_tq_reference_releases",
+    "build_tq_three_variety_readiness",
+    "load_tq_source_use_grants",
+    "TqReferenceReleaseCheck",
+    "check_tq_reference_release",
+    "TQ_RULE_RELEASE_SCHEMA",
+    "load_tq_contract_rule_registry",
+    "TQ_CALENDAR_RELEASE_SCHEMA",
+    "load_tq_trading_calendar",
+    "CapturedTqQuoteWindow",
+    "TqQuoteCaptureResult",
+    "capture_tq_quote_windows",
     "IwencaiEvidence",
     "IwencaiHttpResult",
     "IwencaiOpenApiClient",

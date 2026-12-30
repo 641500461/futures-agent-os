@@ -1,0 +1,1647 @@
+[
+  {
+    "run_id": "fefee00b-a2b1-522e-ba7e-bbb89ff8b0fc",
+    "recorded_at": "2026-11-12 01:30:48.148384+08:00",
+    "status": "COMPLETED",
+    "failure_code": null,
+    "profile": {
+      "config": {
+        "role": "main_synthesize",
+        "model": "gpt-6.1-sol",
+        "effort": "low",
+        "revision": 5,
+        "max_tokens": 32000,
+        "profile_id": "arch003-main_synthesize",
+        "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "timeout_seconds": 120
+      },
+      "provider": "codex_app_server",
+      "prompt_sha256": "ebf36d4a722dd100b7a56863fd5926041a2ea1ab3a3eda1518549412b09beacb",
+      "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+      "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+      "runner_version": "codex-cli 0.166.0-alpha.6",
+      "schema_binding": "arch-005.learning-consumer.v1",
+      "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+      "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+      "model_budget_policy": {
+        "version": "arch-single-call-token-budget/2",
+        "main_calls": 2,
+        "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+        "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+        "max_total_tokens": 32000,
+        "specialist_calls": 7,
+        "warning_total_tokens": 28000,
+        "native_max_output_tokens": 4000,
+        "graph_aggregate_token_cap": 288000,
+        "specialist_aggregate_token_cap": 224000
+      },
+      "provider_environment": {
+        "policy": {
+          "version": "codex-empty-tool-environment/1",
+          "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+          "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+          "config_overrides": {
+            "web_search": "disabled",
+            "features.apps": false,
+            "features.goals": false,
+            "features.hooks": false,
+            "features.plugins": false,
+            "features.shell_tool": false,
+            "features.sleep_tool": false,
+            "features.view_image": false,
+            "features.browser_use": false,
+            "features.multi_agent": false,
+            "features.computer_use": false,
+            "features.skill_search": false,
+            "features.tool_suggest": false,
+            "skills.bundled.enabled": false,
+            "features.code_mode_host": false,
+            "features.in_app_browser": false,
+            "mcp_servers.rea.enabled": false,
+            "features.image_generation": false,
+            "skills.max_context_tokens": 1,
+            "skills.include_instructions": false,
+            "mcp_servers.node_repl.enabled": false,
+            "mcp_servers.computer-use.enabled": false
+          },
+          "effective_config_check": "BEFORE_THREAD_START"
+        },
+        "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+      },
+      "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+      "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+    },
+    "snapshot": {
+      "source": "committed_closed_trade_owner_facts",
+      "expired": false,
+      "purpose": "POST_TRADE_REVIEW",
+      "work_kind": "POST_TRADE_REVIEW",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "instrument": "DCE.LH2701",
+      "review_only": true,
+      "review_refs": [
+        "trade-review-followup:maint003:00000000-0000-71f0-b7e9-9481342e7de0:a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+        "trade-review-followup:maint003:00000000-0000-724f-8484-033c8ff97ca7:1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+        "trade-review-followup:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18"
+      ],
+      "snapshot_at": "2026-11-11T17:30:20.823495+00:00",
+      "quote_records": [],
+      "scheduled_for": "2026-11-11T17:30:20.648368+00:00",
+      "decision_scope": "main-lh-i-simulation",
+      "learning_inputs": [],
+      "execution_authority": false,
+      "trade_review_inputs": [
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-30.864000",
+                "fill_id": "00000000-0000-7046-9642-8db6c2222724",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-713e-8b16-79fee6d23a96",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:22:18.059766+08:00"
+              },
+              {
+                "amount": "-160.0",
+                "fill_id": "00000000-0000-7e6c-97b4-b0bce35d1715",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7673-b1ec-9bf960c66d8d",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 11:22:48.035599+08:00"
+              },
+              {
+                "amount": "-30.832000",
+                "fill_id": "00000000-0000-7e6c-97b4-b0bce35d1715",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7b9a-884f-ad4b24385312",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:22:48.035599+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮使用未验证收益表现的盘口量差试验策略。",
+                "所有模拟成交均使用委托接受后实际收到的报价，按可见对手挂单量限制数量。",
+                "本轮已平仓，账本记录已实现盈亏-160.0元，费用61.696000元。",
+                "连续市场路径只保留了重点事件附近的已观察报价，无法据此证明策略具有长期收益。"
+              ],
+              "episode_id": "maint003:00000000-0000-71f0-b7e9-9481342e7de0",
+              "evidence_refs": [
+                "decision:00000000-0000-71f0-b7e9-9481342e7de0",
+                "execution:00000000-0000-7046-9642-8db6c2222724",
+                "execution:00000000-0000-7e6c-97b4-b0bce35d1715",
+                "accounting:00000000-0000-713e-8b16-79fee6d23a96",
+                "accounting:00000000-0000-7673-b1ec-9bf960c66d8d",
+                "accounting:00000000-0000-7b9a-884f-ad4b24385312"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "30.864000",
+                "price": "9645.0",
+                "fill_id": "00000000-0000-7046-9642-8db6c2222724",
+                "plan_id": "00000000-0000-71f0-b7e9-9481342e7de0",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-7298-8d80-429b560ee652",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 11:22:18.059766+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "9635.0",
+                "accepted_at": "2026-11-11 11:22:14.066858+08:00",
+                "snapshot_id": "00000000-0000-706c-89d2-e1d7aa281840",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "30.832000",
+                "price": "9635.0",
+                "fill_id": "00000000-0000-7e6c-97b4-b0bce35d1715",
+                "plan_id": "00000000-0000-71f0-b7e9-9481342e7de0",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-741b-aab3-ec5e6cd1a289",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 11:22:48.035599+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "9635.0",
+                "accepted_at": "2026-11-11 11:22:18.059766+08:00",
+                "snapshot_id": "00000000-0000-7320-82a3-0635b2803ba0",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.055673+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.LH2701",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a": "c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890": "3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6": "dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                  "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                  "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-71f0-b7e9-9481342e7de0",
+                  "maint003:00000000-0000-724f-8484-033c8ff97ca7",
+                  "maint003:00000000-0000-72b9-9a58-59df84d5a2f3"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.LH2701",
+                "assessed_at": "2026-11-11T17:19:02.057024+00:00",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "result_sha256": "dac6e9a2c5a345eec2524c701d26c0e2baea2c9dc1d98d462c838505ca4838b4",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.057230+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+              "result_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+              "recorded_at": "2026-11-11T07:01:03.935675+00:00",
+              "source_sha256": "c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+              "source_event_ref": "derived-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:publication-maint004"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.LH2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-71f0-b7e9-9481342e7de0:a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+          "recorded_at": "2026-11-12T01:19:02.057230+08:00",
+          "source_sha256": "a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-71f0-b7e9-9481342e7de0",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        },
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-30.848000",
+                "fill_id": "00000000-0000-7a12-8f17-c427faa7bdec",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7e33-8519-adf6f7242444",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:28:08.051814+08:00"
+              },
+              {
+                "amount": "-240.0",
+                "fill_id": "00000000-0000-7e77-9f7c-1e8101247b3f",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-74fd-9bd4-45c448745599",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 13:36:03.673130+08:00"
+              },
+              {
+                "amount": "-30.800000",
+                "fill_id": "00000000-0000-7e77-9f7c-1e8101247b3f",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7c59-bd56-073fdbd038b7",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 13:36:03.673130+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮使用未验证收益表现的盘口量差试验策略。",
+                "所有模拟成交均使用委托接受后实际收到的报价，按可见对手挂单量限制数量。",
+                "本轮已平仓，账本记录已实现盈亏-240.0元，费用61.648000元。",
+                "连续市场路径只保留了重点事件附近的已观察报价，无法据此证明策略具有长期收益。"
+              ],
+              "episode_id": "maint003:00000000-0000-724f-8484-033c8ff97ca7",
+              "evidence_refs": [
+                "decision:00000000-0000-724f-8484-033c8ff97ca7",
+                "execution:00000000-0000-7a12-8f17-c427faa7bdec",
+                "execution:00000000-0000-7e77-9f7c-1e8101247b3f",
+                "accounting:00000000-0000-7e33-8519-adf6f7242444",
+                "accounting:00000000-0000-74fd-9bd4-45c448745599",
+                "accounting:00000000-0000-7c59-bd56-073fdbd038b7"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "30.848000",
+                "price": "9640.0",
+                "fill_id": "00000000-0000-7a12-8f17-c427faa7bdec",
+                "plan_id": "00000000-0000-724f-8484-033c8ff97ca7",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-7e2e-ae00-404ffc44c17e",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 11:28:08.051814+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "9625.0",
+                "accepted_at": "2026-11-11 11:28:07.548207+08:00",
+                "snapshot_id": "00000000-0000-7a50-a4eb-be4aa244903e",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "30.800000",
+                "price": "9625.0",
+                "fill_id": "00000000-0000-7e77-9f7c-1e8101247b3f",
+                "plan_id": "00000000-0000-724f-8484-033c8ff97ca7",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-7327-b32d-60c8ed43e660",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 13:36:03.673130+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "9625.0",
+                "accepted_at": "2026-11-11 11:28:08.051814+08:00",
+                "snapshot_id": "00000000-0000-7fbb-9541-af97efbb801e",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.055673+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.LH2701",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a": "c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890": "3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6": "dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                  "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                  "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-71f0-b7e9-9481342e7de0",
+                  "maint003:00000000-0000-724f-8484-033c8ff97ca7",
+                  "maint003:00000000-0000-72b9-9a58-59df84d5a2f3"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.LH2701",
+                "assessed_at": "2026-11-11T17:19:02.057024+00:00",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "result_sha256": "dac6e9a2c5a345eec2524c701d26c0e2baea2c9dc1d98d462c838505ca4838b4",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.057230+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+              "result_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+              "recorded_at": "2026-11-11T13:36:03.673130+08:00",
+              "source_sha256": "3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+              "source_event_ref": "maint003:market_snapshot_00000000-0000-7fbb-9541-af97efbb801e"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.LH2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-724f-8484-033c8ff97ca7:1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+          "recorded_at": "2026-11-12T01:19:02.057230+08:00",
+          "source_sha256": "1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-724f-8484-033c8ff97ca7",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        },
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-30.816000",
+                "fill_id": "00000000-0000-726a-9d07-e16f73b3ca1e",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7b94-a791-ff838d90d6cc",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:25:19.534087+08:00"
+              },
+              {
+                "amount": "-160.0",
+                "fill_id": "00000000-0000-7eec-b324-de8c4f1b2b1a",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7063-bc2d-c2ad426c6162",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 11:25:34.039329+08:00"
+              },
+              {
+                "amount": "-30.848000",
+                "fill_id": "00000000-0000-7eec-b324-de8c4f1b2b1a",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-78f0-9eb8-17389ef11a77",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:25:34.039329+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮使用未验证收益表现的盘口量差试验策略。",
+                "所有模拟成交均使用委托接受后实际收到的报价，按可见对手挂单量限制数量。",
+                "本轮已平仓，账本记录已实现盈亏-160.0元，费用61.664000元。",
+                "连续市场路径只保留了重点事件附近的已观察报价，无法据此证明策略具有长期收益。"
+              ],
+              "episode_id": "maint003:00000000-0000-72b9-9a58-59df84d5a2f3",
+              "evidence_refs": [
+                "decision:00000000-0000-72b9-9a58-59df84d5a2f3",
+                "execution:00000000-0000-726a-9d07-e16f73b3ca1e",
+                "execution:00000000-0000-7eec-b324-de8c4f1b2b1a",
+                "accounting:00000000-0000-7b94-a791-ff838d90d6cc",
+                "accounting:00000000-0000-7063-bc2d-c2ad426c6162",
+                "accounting:00000000-0000-78f0-9eb8-17389ef11a77"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "30.816000",
+                "price": "9630.0",
+                "fill_id": "00000000-0000-726a-9d07-e16f73b3ca1e",
+                "plan_id": "00000000-0000-72b9-9a58-59df84d5a2f3",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-79f4-8dc2-cc11640e0a39",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 11:25:19.534087+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "9640.0",
+                "accepted_at": "2026-11-11 11:25:18.595392+08:00",
+                "snapshot_id": "00000000-0000-7843-9d04-f5a717c7cb8e",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "30.848000",
+                "price": "9640.0",
+                "fill_id": "00000000-0000-7eec-b324-de8c4f1b2b1a",
+                "plan_id": "00000000-0000-72b9-9a58-59df84d5a2f3",
+                "rule_id": "00000000-0000-767b-8ea5-83552ffaf032",
+                "order_id": "00000000-0000-72cc-a97f-0ff806807b65",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 11:25:34.039329+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.LH2701",
+                "multiplier": "16",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "9640.0",
+                "accepted_at": "2026-11-11 11:25:19.534087+08:00",
+                "snapshot_id": "00000000-0000-7d85-859f-2ead051ca4e1",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.055673+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.LH2701",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a": "c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890": "3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6": "dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                  "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                  "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-71f0-b7e9-9481342e7de0",
+                  "maint003:00000000-0000-724f-8484-033c8ff97ca7",
+                  "maint003:00000000-0000-72b9-9a58-59df84d5a2f3"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.LH2701",
+                "assessed_at": "2026-11-11T17:19:02.057024+00:00",
+                "freeze_sha256": "52920c2383e75aad650a01d9a1d7cfaf35e06995f8cff6f2461a95a2d4f83dbd",
+                "result_sha256": "dac6e9a2c5a345eec2524c701d26c0e2baea2c9dc1d98d462c838505ca4838b4",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "20f74854e3892d70f0bc34e1a810a07f7c30b08379110ac724d9315b27c11562",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.057230+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+              "result_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+              "recorded_at": "2026-11-11T07:01:03.935675+00:00",
+              "source_sha256": "dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+              "source_event_ref": "derived-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:publication-maint004"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.LH2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18",
+          "recorded_at": "2026-11-12T01:19:02.057230+08:00",
+          "source_sha256": "bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-72b9-9a58-59df84d5a2f3",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        }
+      ]
+    },
+    "output": {
+      "roles": [],
+      "claims": [
+        {
+          "scope": "DCE.LH2701; source_decision_scope=maint003-live-pilot",
+          "value": "Owner fills and ledgers reconcile: LONG 9645→9635 lost CNY 221.696 net; LONG 9640→9625 lost CNY 301.648 net; SHORT 9630→9640 lost CNY 221.664 net. Total realized PnL before fees was -560, fees 185.008",
+          "subject": "Closed simulated rounds"
+        },
+        {
+          "scope": "main-lh-i-simulation; DCE.LH2701",
+          "value": "The repeated follow-up is one data-sufficiency assessment, not three independent experiments. It reports NEED_MORE_DATA, zero tested future opportunities and no completed strategy backtest; it neither",
+          "subject": "Follow-up research"
+        },
+        {
+          "scope": "Research only",
+          "value": "Subject to separate authorization, obtain complete selected and unselected decision observations and continuous eligible executable exit quotes; register an intraday counterfactual replayer and pin",
+          "subject": "Next work"
+        }
+      ],
+      "summary": "These three closed simulated trades lost CNY 745.008 including fees, supporting continued non-activation but not proving strategy failure. Research still requires complete observations, executable exit paths, a registered replayer and an untouched post-freeze candidate/control sample.",
+      "decision": "NO_TRADE",
+      "severity": "LOW",
+      "unknowns": [
+        "Opportunity denominator, persistence-control outcomes and first eligible stop-crossing quotes cannot be reconstructed from selected events.",
+        "Execution, market-path, process and outcome quality remain UNKNOWN; causal loss explanations and generalizable performance are unestablished.",
+        "The persistence hypothesis has no out-of-sample result."
+      ],
+      "warnings": [
+        "Historical review only; no current session, fresh quotes, specialist artifacts or execution authority are supplied.",
+        "Findings are limited to simulation_account_00000000-0000-7636-a58b-971d39e5c4f2 and DCE.LH2701; source scope maint003-live-pilot is preserved, not transferable authority.",
+        "Recorded stop fills do not establish guaranteed stop execution. Sampled quotes are not OHLCV, volume or open interest.",
+        "Selected losses do not establish negative expected return; recorded protection closures likewise do not establish robust protection or strategy performance.",
+        "Freeze, assessment and review timestamps precede the snapshot. Qualification remains unchanged and activation is prohibited."
+      ],
+      "confidence": "0.75",
+      "evidence_refs": [
+        "trade-review-followup:maint003:00000000-0000-71f0-b7e9-9481342e7de0:a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+        "trade-review-followup:maint003:00000000-0000-724f-8484-033c8ff97ca7:1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+        "trade-review-followup:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18"
+      ],
+      "research_binding": null,
+      "learning_consumption": [],
+      "counter_evidence_refs": []
+    }
+  },
+  {
+    "run_id": "36a5950e-1788-51d9-9efb-d145fa9ed7aa",
+    "recorded_at": "2026-11-12 01:30:49.834200+08:00",
+    "status": "COMPLETED",
+    "failure_code": null,
+    "profile": {
+      "config": {
+        "role": "main_synthesize",
+        "model": "gpt-6.1-sol",
+        "effort": "low",
+        "revision": 5,
+        "max_tokens": 32000,
+        "profile_id": "arch003-main_synthesize",
+        "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+        "timeout_seconds": 120
+      },
+      "provider": "codex_app_server",
+      "prompt_sha256": "ebf36d4a722dd100b7a56863fd5926041a2ea1ab3a3eda1518549412b09beacb",
+      "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+      "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+      "runner_version": "codex-cli 0.166.0-alpha.6",
+      "schema_binding": "arch-005.learning-consumer.v1",
+      "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+      "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+      "model_budget_policy": {
+        "version": "arch-single-call-token-budget/2",
+        "main_calls": 2,
+        "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+        "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP",
+        "max_total_tokens": 32000,
+        "specialist_calls": 7,
+        "warning_total_tokens": 28000,
+        "native_max_output_tokens": 4000,
+        "graph_aggregate_token_cap": 288000,
+        "specialist_aggregate_token_cap": 224000
+      },
+      "provider_environment": {
+        "policy": {
+          "version": "codex-empty-tool-environment/1",
+          "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+          "unified_exec": "NOT_DISABLED_BACKEND_ONLY",
+          "config_overrides": {
+            "web_search": "disabled",
+            "features.apps": false,
+            "features.goals": false,
+            "features.hooks": false,
+            "features.plugins": false,
+            "features.shell_tool": false,
+            "features.sleep_tool": false,
+            "features.view_image": false,
+            "features.browser_use": false,
+            "features.multi_agent": false,
+            "features.computer_use": false,
+            "features.skill_search": false,
+            "features.tool_suggest": false,
+            "skills.bundled.enabled": false,
+            "features.code_mode_host": false,
+            "features.in_app_browser": false,
+            "mcp_servers.rea.enabled": false,
+            "features.image_generation": false,
+            "skills.max_context_tokens": 1,
+            "skills.include_instructions": false,
+            "mcp_servers.node_repl.enabled": false,
+            "mcp_servers.computer-use.enabled": false
+          },
+          "effective_config_check": "BEFORE_THREAD_START"
+        },
+        "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+      },
+      "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+      "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+    },
+    "snapshot": {
+      "source": "committed_closed_trade_owner_facts",
+      "expired": false,
+      "purpose": "POST_TRADE_REVIEW",
+      "work_kind": "POST_TRADE_REVIEW",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "instrument": "DCE.I2701",
+      "review_only": true,
+      "review_refs": [
+        "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+        "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+        "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274"
+      ],
+      "snapshot_at": "2026-11-11T17:30:20.823305+00:00",
+      "quote_records": [],
+      "scheduled_for": "2026-11-11T17:30:20.649264+00:00",
+      "decision_scope": "main-lh-i-simulation",
+      "learning_inputs": [],
+      "execution_authority": false,
+      "trade_review_inputs": [
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-6.820000",
+                "fill_id": "00000000-0000-7585-8560-bf49049ebe59",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-79b1-b60d-5324fc7b074d",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 13:37:04.668051+08:00"
+              },
+              {
+                "amount": "-6.785000",
+                "fill_id": "00000000-0000-7273-a61b-e2b016a5dabd",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7be9-bf56-bc9627cc6178",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 21:16:48.416344+08:00"
+              },
+              {
+                "amount": "-350.0",
+                "fill_id": "00000000-0000-7273-a61b-e2b016a5dabd",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7e1e-b91b-a645d466be9d",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 21:16:48.416344+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮来自接管前未验证收益表现的盘口量差模拟试验，不是Main新交易。",
+                "本轮已平仓，账本记录已实现盈亏-350.0元，费用13.605000元。",
+                "依据已提交的订单、成交、账本及重点事件留存补发复盘；连续市场路径与策略收益尚未验证。"
+              ],
+              "episode_id": "maint003:00000000-0000-7337-8efd-6c7136cbb67e",
+              "evidence_refs": [
+                "decision:maint003:market_snapshot_00000000-0000-7067-b7a1-2d6fc37bb2b9",
+                "execution:00000000-0000-7585-8560-bf49049ebe59",
+                "execution:00000000-0000-7273-a61b-e2b016a5dabd",
+                "accounting:00000000-0000-79b1-b60d-5324fc7b074d",
+                "accounting:00000000-0000-7be9-bf56-bc9627cc6178",
+                "accounting:00000000-0000-7e1e-b91b-a645d466be9d",
+                "maint003_event_evidence:maint003:market_snapshot_00000000-0000-7743-bf84-e535da134458",
+                "maint004_market_evidence:06796088561e289e44a2d876b6e64163ec6995197b90d0b1137982ab18ecda7c"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "6.820000",
+                "price": "682.0",
+                "fill_id": "00000000-0000-7585-8560-bf49049ebe59",
+                "plan_id": "00000000-0000-7337-8efd-6c7136cbb67e",
+                "rule_id": "00000000-0000-779e-b497-ea1a9fc31370",
+                "order_id": "00000000-0000-7546-b94c-e8799506fc22",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 13:37:04.668051+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "681.0",
+                "accepted_at": "2026-11-11 13:37:04.173665+08:00",
+                "snapshot_id": "00000000-0000-7743-bf84-e535da134458",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "6.785000",
+                "price": "678.5",
+                "fill_id": "00000000-0000-7273-a61b-e2b016a5dabd",
+                "plan_id": "00000000-0000-7337-8efd-6c7136cbb67e",
+                "rule_id": "00000000-0000-7922-bb8b-2ee5119cfe9a",
+                "order_id": "00000000-0000-7778-bd1c-e461f7aa1ee9",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 21:16:48.416344+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "681.0",
+                "accepted_at": "2026-11-11 13:37:04.668051+08:00",
+                "snapshot_id": "00000000-0000-797b-9504-b9b704282065",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.043998+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.I2701",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb": "8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba": "60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49": "8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                  "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                  "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-7337-8efd-6c7136cbb67e",
+                  "maint003:00000000-0000-7636-a430-b68d48764d1c",
+                  "maint003:00000000-0000-7cc9-8a5a-c65628464aba"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.I2701",
+                "assessed_at": "2026-11-11T17:19:02.046838+00:00",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.047022+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+              "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+              "recorded_at": "2026-11-12T01:16:05.347230+08:00",
+              "source_sha256": "8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+              "source_event_ref": "derived-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:legacy-recovery-v1"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.I2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+          "recorded_at": "2026-11-12T01:19:02.047022+08:00",
+          "source_sha256": "aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-7337-8efd-6c7136cbb67e",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        },
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-6.825000",
+                "fill_id": "00000000-0000-755c-ac71-108b85c323b0",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7de2-b627-8fd7b72305b5",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:23:14.583799+08:00"
+              },
+              {
+                "amount": "-6.835000",
+                "fill_id": "00000000-0000-78e6-ab3f-2aae31f476da",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7937-b062-33f3f3d22d49",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 11:24:44.040371+08:00"
+              },
+              {
+                "amount": "-100.0",
+                "fill_id": "00000000-0000-78e6-ab3f-2aae31f476da",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7be1-9125-4c4e6c533f55",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 11:24:44.040371+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮使用未验证收益表现的盘口量差试验策略。",
+                "所有模拟成交均使用委托接受后实际收到的报价，按可见对手挂单量限制数量。",
+                "本轮已平仓，账本记录已实现盈亏-100.0元，费用13.660000元。",
+                "连续市场路径只保留了重点事件附近的已观察报价，无法据此证明策略具有长期收益。"
+              ],
+              "episode_id": "maint003:00000000-0000-7636-a430-b68d48764d1c",
+              "evidence_refs": [
+                "decision:00000000-0000-7636-a430-b68d48764d1c",
+                "execution:00000000-0000-755c-ac71-108b85c323b0",
+                "execution:00000000-0000-78e6-ab3f-2aae31f476da",
+                "accounting:00000000-0000-7de2-b627-8fd7b72305b5",
+                "accounting:00000000-0000-7937-b062-33f3f3d22d49",
+                "accounting:00000000-0000-7be1-9125-4c4e6c533f55"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "6.825000",
+                "price": "682.5",
+                "fill_id": "00000000-0000-755c-ac71-108b85c323b0",
+                "plan_id": "00000000-0000-7636-a430-b68d48764d1c",
+                "rule_id": "00000000-0000-779e-b497-ea1a9fc31370",
+                "order_id": "00000000-0000-7475-98cc-b8c760bb018d",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 11:23:14.583799+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "683.5",
+                "accepted_at": "2026-11-11 11:23:14.106244+08:00",
+                "snapshot_id": "00000000-0000-7b20-a6b4-f4ae0a49ddf1",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "6.835000",
+                "price": "683.5",
+                "fill_id": "00000000-0000-78e6-ab3f-2aae31f476da",
+                "plan_id": "00000000-0000-7636-a430-b68d48764d1c",
+                "rule_id": "00000000-0000-779e-b497-ea1a9fc31370",
+                "order_id": "00000000-0000-74e0-8e19-b6080dda87c5",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 11:24:44.040371+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "683.5",
+                "accepted_at": "2026-11-11 11:23:14.583799+08:00",
+                "snapshot_id": "00000000-0000-7904-b1e9-8a22e5a13ef1",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.043998+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.I2701",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb": "8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba": "60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49": "8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                  "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                  "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-7337-8efd-6c7136cbb67e",
+                  "maint003:00000000-0000-7636-a430-b68d48764d1c",
+                  "maint003:00000000-0000-7cc9-8a5a-c65628464aba"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.I2701",
+                "assessed_at": "2026-11-11T17:19:02.046838+00:00",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.047022+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+              "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+              "recorded_at": "2026-11-11T07:01:03.935675+00:00",
+              "source_sha256": "60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+              "source_event_ref": "derived-review:maint003:00000000-0000-7636-a430-b68d48764d1c:publication-maint004"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.I2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+          "recorded_at": "2026-11-12T01:19:02.047022+08:00",
+          "source_sha256": "12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-7636-a430-b68d48764d1c",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        },
+        {
+          "facts": {
+            "ledger": [
+              {
+                "amount": "-6.825000",
+                "fill_id": "00000000-0000-7934-a69a-24f4f736fb05",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-780d-962b-1fb126e31fda",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 13:36:05.178143+08:00"
+              },
+              {
+                "amount": "-100.0",
+                "fill_id": "00000000-0000-7740-af60-c5571bb53da5",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-738b-9ccd-6a1552540547",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "REALIZED_PNL",
+                "recorded_at": "2026-11-11 13:37:03.672088+08:00"
+              },
+              {
+                "amount": "-6.815000",
+                "fill_id": "00000000-0000-7740-af60-c5571bb53da5",
+                "currency": "CNY",
+                "entry_id": "00000000-0000-7d97-8876-785a97c78193",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "entry_type": "FEE",
+                "recorded_at": "2026-11-11 13:37:03.672088+08:00"
+              }
+            ],
+            "review": {
+              "findings": [
+                "本轮使用未验证收益表现的盘口量差试验策略。",
+                "所有模拟成交均使用委托接受后实际收到的报价，按可见对手挂单量限制数量。",
+                "本轮已平仓，账本记录已实现盈亏-100.0元，费用13.640000元。",
+                "连续市场路径只保留了重点事件附近的已观察报价，无法据此证明策略具有长期收益。"
+              ],
+              "episode_id": "maint003:00000000-0000-7cc9-8a5a-c65628464aba",
+              "evidence_refs": [
+                "decision:00000000-0000-7cc9-8a5a-c65628464aba",
+                "execution:00000000-0000-7934-a69a-24f4f736fb05",
+                "execution:00000000-0000-7740-af60-c5571bb53da5",
+                "accounting:00000000-0000-780d-962b-1fb126e31fda",
+                "accounting:00000000-0000-738b-9ccd-6a1552540547",
+                "accounting:00000000-0000-7d97-8876-785a97c78193"
+              ],
+              "outcome_quality": "UNKNOWN",
+              "process_quality": "UNKNOWN",
+              "execution_quality": "UNKNOWN",
+              "market_path_quality": "UNKNOWN",
+              "verifiable_cause_hypotheses": []
+            },
+            "executions": [
+              {
+                "fee": "6.825000",
+                "price": "682.5",
+                "fill_id": "00000000-0000-7934-a69a-24f4f736fb05",
+                "plan_id": "00000000-0000-7cc9-8a5a-c65628464aba",
+                "rule_id": "00000000-0000-779e-b497-ea1a9fc31370",
+                "order_id": "00000000-0000-7525-aa4a-a0cc0d3ba753",
+                "quantity": "1",
+                "direction": "LONG",
+                "filled_at": "2026-11-11 13:36:05.178143+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_MARKET_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:quote",
+                "stop_price": "681.5",
+                "accepted_at": "2026-11-11 13:36:03.673130+08:00",
+                "snapshot_id": "00000000-0000-7ab7-9e34-744d974e3ea4",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:grok-002"
+              },
+              {
+                "fee": "6.815000",
+                "price": "681.5",
+                "fill_id": "00000000-0000-7740-af60-c5571bb53da5",
+                "plan_id": "00000000-0000-7cc9-8a5a-c65628464aba",
+                "rule_id": "00000000-0000-779e-b497-ea1a9fc31370",
+                "order_id": "00000000-0000-7c1f-96ac-84df708dabac",
+                "quantity": "1",
+                "direction": "SHORT",
+                "filled_at": "2026-11-11 13:37:03.672088+08:00",
+                "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+                "fill_model": "L1_QUOTE_STOP_V1",
+                "instrument": "DCE.I2701",
+                "multiplier": "100",
+                "source_ref": "local-simulation:protection",
+                "stop_price": "681.5",
+                "accepted_at": "2026-11-11 13:36:05.178143+08:00",
+                "snapshot_id": "00000000-0000-77ec-813c-5e54877687ca",
+                "rule_version": 1,
+                "order_source_ref": "local-simulation:protection"
+              }
+            ],
+            "later_research": {
+              "freeze": {
+                "status": "FROZEN_RESEARCH_REQUEST",
+                "contract": "lh-i-persistence-followup/v1",
+                "frozen_at": "2026-11-12T01:19:02.043998+08:00",
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "hypothesis": {
+                  "costs": {
+                    "stress": "2x fees; executable bid/ask spread included",
+                    "DCE.I2701": "0.0001 per side",
+                    "DCE.LH2701": "0.0002 per side"
+                  },
+                  "control": "Single eligible observation with absolute imbalance >=0.20, same next-quote entry convention.",
+                  "candidate": "At the second consecutive eligible same-side observation, enter at the next eligible executable quote; missing observations or a session break reset persistence.",
+                  "execution": "Each contract is researched separately with one candidate and one control simulated account, each with at most one total one-lot position. Identical version-frozen original pilot protective-exit rules; no substitution of stop price for executable exit quote. This is not a shared-account portfolio test.",
+                  "falsifier": "Difference <=0 under 2x fees, or candidate maximum drawdown exceeds control, in either contract rejects support for the combined hypothesis.",
+                  "imbalance": "(bid_size-ask_size)/(bid_size+ask_size)",
+                  "statement": "Requiring two consecutive same-direction 60-second observations with absolute bid/ask size imbalance >=0.20 improves net return per baseline opportunity over the original single-observation rule.",
+                  "future_sample": "Asia/Shanghai timezone. Use the first 20 complete exchange trading dates whose earliest applicable session starts strictly after freeze; include all pinned exact-contract day/night session windows belonging to each trading date, including prior civil-date night trading. If either contract has fewer than 30 control accepted-entry opportunities, extend by whole trading dates without interim tuning, to at most 60 complete trading dates; remaining shortfall is NEED_MORE_DATA. Pin exact start/end instants and calendar/rules/data versions before any future replay; absent versions block execution.",
+                  "primary_metric": "candidate minus control aggregate net PnL divided by baseline opportunities; skipped candidate opportunities contribute zero candidate PnL",
+                  "observation_clock": "UTC minute boundaries within the exact-contract source trading calendar/session; use latest eligible observation at or before each boundary, at most 30 seconds old. No quote means missing observation. Session boundary resets persistence.",
+                  "development_data_use": "Six original rounds are post-hoc motivation only; excluded from future evaluation.",
+                  "owner_rule_parameters": {
+                    "time_exit": null,
+                    "sample_end": "Stop new entries after sample end; retain already open positions until normal protection closes them; unclosed positions leave NEED_MORE_DATA.",
+                    "stop_ticks": 2,
+                    "stop_anchor": "Decision observation ask for LONG or bid for SHORT, minus/plus two rule-valid ticks; anchor remains the decision quote even when next-quote entry differs.",
+                    "take_profit": null,
+                    "exit_trigger": "Owner market_price <= recorded stop for LONG or >= stop for SHORT; first eligible bid/ask executable exit and available depth, following frozen persistent owner code.",
+                    "strategy_ref": "tqsdk-q4-imbalance-v1",
+                    "entry_expiry_seconds": 30,
+                    "max_snapshot_age_seconds": 30
+                  },
+                  "opportunity_and_ordering": "For this contract, control opportunities are control-arm accepted entries while flat. Candidate and control accounts each allow one total position. Process timestamp order, ties by source sequence. Candidate numerator is all candidate-arm net PnL over the same calendar sample; denominator is control opportunity count, including skipped candidate entries."
+                },
+                "instrument": "DCE.I2701",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "decision_scope": "main-lh-i-simulation",
+                "source_manifest": {
+                  "report_path": "evidence/arch-008/2026-11-12/lh-i-learning/development-source-before-research.json",
+                  "grant_sha256": "3d63117b9da4ba8118078b40c3db5f3e6380ef6bd9fc48f912afd5f0a0913ae1",
+                  "coverage_kind": "SELECTED_EVENTS_ONLY",
+                  "report_sha256": "497f55f6cdae53607f1573987a41569341f0288fff14d04a02fce20bccb3c7a2",
+                  "review_source_hashes": {
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb": "8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba": "60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49": "8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  },
+                  "ordinary_quote_policy": "RAM_ONLY_NO_COMPLETE_STREAM_RETAINED",
+                  "owner_and_research_code": {
+                    "src/futures_agent_os/adapters/tqsdk_owner_gate.py": "3bef6f394119f844d19ff4cb802e847920ce129c365ec1476cb938dc5260bee7",
+                    "src/futures_agent_os/adapters/tqsdk_strategy_agent.py": "4023da83c7a263892552610bd493b06766ff44c53f7051ccea98a47cec9371d3",
+                    "src/futures_agent_os/adapters/live_pilot_simulation.py": "effd02f74ab2886b503bb1b8635c7caffe1e1ec48619640c29bcdd10226422ec",
+                    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+                    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "55ab1d25f5e6999bdf84c44369d1f3c23a726af6ebece77b372977424c01025d"
+                  },
+                  "all_six_original_review_refs": [
+                    "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+                    "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+                    "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6",
+                    "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                    "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                    "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                  ]
+                },
+                "activation_allowed": false,
+                "qualification_changed": false,
+                "source_decision_scope": "maint003-live-pilot",
+                "source_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_review_refs": [
+                  "trade-review:maint003:00000000-0000-7337-8efd-6c7136cbb67e:8ac1b1ab9dbb0e360ae80bf11ef19f04525ae5e8c4d2b7490e45072f178ad9bb",
+                  "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba",
+                  "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49"
+                ],
+                "development_episode_keys": [
+                  "maint003:00000000-0000-7337-8efd-6c7136cbb67e",
+                  "maint003:00000000-0000-7636-a430-b68d48764d1c",
+                  "maint003:00000000-0000-7cc9-8a5a-c65628464aba"
+                ],
+                "strategy_backtest_completed": false
+              },
+              "result": {
+                "verdict": "NEED_MORE_DATA",
+                "contract": "lh-i-persistence-followup/v1",
+                "data_gaps": [
+                  "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+                  "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+                  "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+                  "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+                ],
+                "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+                "instrument": "DCE.I2701",
+                "assessed_at": "2026-11-11T17:19:02.046838+00:00",
+                "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+                "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+                "decision_scope": "main-lh-i-simulation",
+                "interpretation": "Selected event retention cannot reconstruct the opportunity denominator, persistence control or first eligible stop-crossing quote. No return, OOS or causal performance verdict is available. This result requests data and an intraday replayer; it does not authorize collection or deployment.",
+                "experiment_kind": "RETAINED_EVENT_DATA_SUFFICIENCY",
+                "activation_allowed": false,
+                "hypothesis_supported": false,
+                "qualification_changed": false,
+                "observed_manifest_sha256": "ce3cf60d1c0a526097c1118145709815c6175fd08023f6c78ea6097567eb1f0a",
+                "development_closed_rounds": 3,
+                "strategy_backtest_completed": false,
+                "tested_future_opportunities": 0
+              },
+              "available_at": "2026-11-12T01:19:02.047022+08:00",
+              "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+              "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec"
+            },
+            "original_trade_review_provenance": {
+              "review_ref": "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49",
+              "recorded_at": "2026-11-11T13:37:03.672088+08:00",
+              "source_sha256": "8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49",
+              "source_event_ref": "maint003:market_snapshot_00000000-0000-77ec-813c-5e54877687ca"
+            }
+          },
+          "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+          "instrument": "DCE.I2701",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274",
+          "recorded_at": "2026-11-12T01:19:02.047022+08:00",
+          "source_sha256": "e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274",
+          "decision_scope": "main-lh-i-simulation",
+          "source_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "activation_allowed": false,
+          "source_episode_key": "maint003:00000000-0000-7cc9-8a5a-c65628464aba",
+          "implementation_kind": "DETERMINISTIC_OWNER_FACT_REVIEW",
+          "experimental_strategy": true,
+          "qualification_changed": false,
+          "source_decision_scope": "maint003-live-pilot"
+        }
+      ]
+    },
+    "output": {
+      "roles": [],
+      "claims": [
+        {
+          "scope": "maint003-live-pilot; DCE.I2701; supplied simulation account only",
+          "value": "Owner fills and ledgers reconcile to CNY -550 gross realized PnL, CNY 40.905 fees, and CNY -590.905 net.",
+          "subject": "Three committed closed simulation trades"
+        },
+        {
+          "scope": "Historical episode ending 7337-8efd-6c7136cbb67e",
+          "value": "The long entered at 682.0 and exited at 678.5 against a recorded 681.0 stop. The executable exit was 2.5 price units below the stop; the retained evidence cannot establish why or identify the first a­",
+          "subject": "Protection outcome"
+        }
+      ],
+      "summary": "The three historical simulated trades all lost after fees, supporting continued non-activation, not a general strategy-performance verdict. Their source scope remains maint003-live-pilot, limited to the supplied account and DCE.I2701. The embedded follow-up reports NEED_MORE_DATA with zero future opportunities tested. Next research requires approved complete observation/exit-path retention, pinned calendar/data/rule versions, and a registered intraday replayer before evaluating the frozen persistence comparison on untouched post-freeze dates.",
+      "decision": "NO_TRADE",
+      "severity": "LOW",
+      "unknowns": [
+        "Complete selected and unselected observations, opportunity denominator, and first eligible stop-crossing executable quotes.",
+        "Execution, process, market-path and outcome quality; causal explanations for losses.",
+        "Whether persistence improves net return or drawdown: no completed backtest or untouched future sample exists."
+      ],
+      "warnings": [
+        "The stop-price difference is observable but does not establish execution failure or its cause; stop prices are not guaranteed loss caps.",
+        "Three selected development trades cannot establish long-term performance or reject the persistence hypothesis.",
+        "The repeated embedded follow-up is one data-sufficiency assessment, not three independent experiments.",
+        "All supplied review timestamps precede snapshot_at. No current quotes, specialist artifacts or trading authority are supplied.",
+        "Research only: no activation, collection authorization, executable intent or replacement of current risk checks."
+      ],
+      "confidence": "0.75",
+      "evidence_refs": [
+        "artifact_00000000-0000-7a61-b204-91d50d5283f6",
+        "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+        "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+        "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274"
+      ],
+      "research_binding": null,
+      "learning_consumption": [],
+      "counter_evidence_refs": []
+    }
+  }
+]

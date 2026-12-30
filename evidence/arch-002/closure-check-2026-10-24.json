@@ -1,0 +1,90 @@
+{
+  "schema_version": "arch-002-closure-check-v1",
+  "task": "ARCH-002",
+  "checked_at_utc": "2026-10-23T16:04:26.458920+00:00",
+  "local_date": "2026-10-24",
+  "status": "CHECKS_PASSED_INDEPENDENT_REVIEW_ACCEPT",
+  "implementation_executor": {
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "low",
+    "role": "closure verification and secret scanner regression",
+    "user_override": "HANDOFF latest user direction as supplied by coordinator"
+  },
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "scope": "Finish ARCH-002 checks; preserve existing dirty architecture and maintenance work; no ARCH-003 implementation.",
+  "changes": [
+    "Existing secret-scan pruning now has seven regression cases covering original exclusion semantics, untracked source, excluded subtree traversal and unaudited findings.",
+    "Walk errors now propagate instead of silently omitting unreadable included directories.",
+    "No scan exclusion or baseline policy change."
+  ],
+  "verification": [
+    {
+      "command": "uv run pytest tests/contract/test_secret_scan.py",
+      "result": "PASS",
+      "tests_passed": 7
+    },
+    {
+      "command": "make check",
+      "result": "PASS",
+      "exit_code": 0,
+      "format_files": 481,
+      "mypy_source_files": 203,
+      "schema_tests": 2,
+      "unit_tests": 1,
+      "property_tests": 20,
+      "contract_tests": 1190,
+      "log": "evidence/arch-002/closure-check-2026-10-24.log"
+    },
+    {
+      "command": "createdb fao_arch002_review_20261024_close; FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch002_review_20261024_close uv run alembic upgrade head",
+      "result": "PASS",
+      "migration_head": "0028_arch_002_shadow_events",
+      "scope": "new disposable database only"
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch002_review_20261024_close uv run pytest tests/contract/test_arch_002_shadow.py tests/integration/test_arch_002_shadow_postgresql.py tests/contract/test_arch_001_interface_contract.py tests/contract/test_mvp_r_002_capability_probe_contracts.py tests/contract/test_v3_002_autonomy_workflow.py tests/integration/test_v3_002_autonomy_workflow_postgresql.py tests/contract/test_mvp_r_pivot_contracts.py tests/contract/test_mvp_r_002_runtime_adapter_contracts.py tests/contract/test_mvp_r_002_phase0_contracts.py",
+      "result": "PASS",
+      "tests_passed": 137,
+      "log": "evidence/arch-002/closure-regression-2026-10-24.log"
+    },
+    {
+      "command": "psql -d fao_arch002_review_20261024_close -Atc SELECT counts of fao.grok_simulation_order and fao.grok_simulation_fill",
+      "result": "PASS",
+      "orders": 0,
+      "fills": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/verify_secret_scan.py": "05af9a234939f6ba0176f08eb7e7a2ffa572c248249a17bd7c92a63775198f4b",
+    "tests/contract/test_secret_scan.py": "6ca9fb913784d28a4fd5aba6412eb1ba233264319aa7db004e29e55e0cc08315",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "f913c6d36deb60536277d33204972dd3ee2e26b0bec7b97f5542197801beec0a",
+    "src/futures_agent_os/agent_orchestration/arch_shadow_events.py": "b1738bb961b735832ea48e87fac6ebf9b6b70ceef92d1a07f319117404eb7c2b",
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": "0816be5b2e2c3143f7dd2df40a35ac3db5eeb6c2676f69bd2dfe1f842057ed2a",
+    "src/futures_agent_os/adapters/codex_app_server.py": "1b01a40133d3c6a480f82c12ba1d7c85d2b5028ea0121a60e7425410cabb0117",
+    "scripts/run_arch_shadow_service.py": "65a4cdfe15a0dc2164855bf1865645cffc111baa6693c2ffda39aa7a99427db4"
+  },
+  "arch002_runtime_source_matches_oct16_review": {
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": true,
+    "src/futures_agent_os/agent_orchestration/arch_shadow_events.py": true,
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": true,
+    "src/futures_agent_os/adapters/codex_app_server.py": true,
+    "scripts/run_arch_shadow_service.py": true
+  },
+  "historical_field_evidence": "evidence/arch-002/field-verification-2026-10-16.json",
+  "limitations": [
+    "October 13 real autonomous gpt-6.1-sol/low shadow calls remain historical evidence; this check does not prove current deployment or current ACTIVE binding.",
+    "No live provider call was made in closure regression; injected transport tests demonstrate mechanisms.",
+    "RECORDED means local durable outbox only, not Grok delivery or user receipt."
+  ],
+  "production_mutations": false,
+  "production_restarts": 0,
+  "business_database_migrations": 0,
+  "provider_calls": 0,
+  "real_order_routing": false,
+  "model_escalation": null,
+  "initial_check_failure": {
+    "reason": "KeywordDetector identified test variable assignment as credential-like",
+    "resolution": "Renamed fake audit variable without baseline or detector changes; full make check rerun passed"
+  },
+  "independent_review": "evidence/arch-002/closure-review-2026-10-24.json"
+}

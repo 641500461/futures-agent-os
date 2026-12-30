@@ -1,0 +1,307 @@
+{
+  "verdict": "ACCEPT_REPAIR_QUALIFICATION_CLOSED_WINDOW_DEPLOYMENT_BOT_VISIBLE_NATURAL_PENDING",
+  "reviewed_at": "2026-11-12T09:58:11.731194+00:00",
+  "reviewer": {
+    "delegation_identity": "/root/strategy_data_decoupling_review",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "scope": "ARCH-008 strategy-data applicability repair; LH2701/I2701 main-lh-i-simulation only; simulation only",
+  "findings": [
+    {
+      "id": "UI-001",
+      "priority": "P2",
+      "state": "RESOLVED_INSTALLED_HASH_VERIFIED",
+      "discovered_by": "ROOT deployment observation",
+      "location": "channel_gateway/lh_i_operator_overview.py::summarize_strategy_data",
+      "description": "Projection searched only EXPERT_RESULT, a nonexistent persisted artifact kind in this runtime. Real candidate result is persisted as OPPORTUNITY_SCAN. Three fixture helper tests used an invented kind, so prior UI acceptance did not prove real artifact integration. Current UI falsely reports NOT_OBSERVED despite an available assessment.",
+      "required_fix": "Use actual OPPORTUNITY_SCAN shape and add isolated SQL projection regression using real persisted structure; re-review updated UI manifest.",
+      "impact": "UI assessment/background visibility; core strategy gating and real qualification unaffected.",
+      "resolution": "Candidate selects real OPPORTUNITY_SCAN. Independently reviewed actual arch_shadow persistence and InternalOwner candidate spread. Corrected 3 helpers independently pass; release JUnit proves actual isolated SQL projection including latest empty workflow/no-assessment no fallback, 4/4 pass.",
+      "resolution_artifact": "release/ui-kind-correction-tests.xml"
+    }
+  ],
+  "unresolved_blocking_findings": 0,
+  "acceptance": [
+    "Trusted locally configured exact hypothesis/strategy/version/instrument/scope/horizon contracts determine required fields and Regime/Research applicability; nonempty contracts required, unknown/default blocked. Model snapshot requirements or changed bindings cannot waive gates.",
+    "ROOT-authorized architecture role matrix permits contract requires_regime=false. Strategy, independent pre-trade Critic, Portfolio, Risk, full plan reviews and deterministic canonical owner remain mandatory; ADVISOR_REQUIRED remains mandatory when configured.",
+    "Unrelated background research actually runs without mandatory Regime dependency; its failure/DEFER is retained separately and does not contaminate independent candidate branches. Exact bound insufficient/rejected research continues blocking.",
+    "Native quote suffix validates PIT, scope/session/phase, prices/sizes, unique observations and cadence. A new complete suffix recovers without repairing all old gaps. Quote inputs cannot satisfy trade OHLCV/volume/OI. Data eligibility never establishes profitability or execution permission.",
+    "Full phase recomputes assessment from trusted execution policy, checks policy identity and required artifacts; candidate self-asserted assessment or stripped marker is rejected. Owner currentQ4 freshness and existing risk/account/review invariants remain intact.",
+    "Runtime manifest already hashes full execution policy, therefore contracts alter runtime bundle. Revision6 exact role qualification required; older revisions unchanged. New qualification is engineering compatibility, not complete natural graph or trading evidence."
+  ],
+  "current_registered_scope_readonly_sql": {
+    "read_only": true,
+    "isolation": "REPEATABLE READ",
+    "producer": "internal-main",
+    "generation": 3,
+    "state": "ACTIVE",
+    "strategy_refs": [
+      "grok-bot-discretionary-v1"
+    ],
+    "instruments": [
+      "DCE.I2701",
+      "DCE.LH2701"
+    ],
+    "quantity_ceiling": "1",
+    "authority_expires": "2026-12-11T00:00:00+08:00",
+    "interpretation": "Sole code-approved proposal protocol per GROK-OPERATOR.md, not multiple economic strategies or promoted frozen persistence experiment."
+  },
+  "frozen_candidate": {
+    "manifest": "/Users/qiu/work/futures-agent-os/.runtime/arch008-strategy-data-candidate/manifest.json",
+    "manifest_sha256": "e345de920b7053a2c6984a60aba91e0f119478ca0db8ebaf289c62acd7ed23ea",
+    "files": [
+      {
+        "path": "config/execution-policy.json",
+        "source_before_sha256": "14bf4df20857298b658e6f6b52a802c30f21c67543bb5a70f510958a5b235ab4",
+        "candidate_sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+      },
+      {
+        "path": "src/futures_agent_os/agent_orchestration/arch_experts.py",
+        "source_before_sha256": "c89c51dca9504d074bd1b8799c9a5f1e22bb4756c2395053277d049f0cc352f9",
+        "candidate_sha256": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce"
+      },
+      {
+        "path": "src/futures_agent_os/agent_orchestration/arch_full_phase.py",
+        "source_before_sha256": "988caa8933c610df5366e6a93cbc69a798f78478660ceffac09308365f2fb0e5",
+        "candidate_sha256": "0e54642a32725e83d112d065c3bc270610a9d7f114c2866a922f32a7f9728f99"
+      },
+      {
+        "path": "src/futures_agent_os/agent_orchestration/internal_runtime.py",
+        "source_before_sha256": "a18ce90e2992744ee5f56ba5ac6eb449f06ce3e3527d5aef327eb2f81fecd3aa",
+        "candidate_sha256": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5"
+      },
+      {
+        "path": "src/futures_agent_os/agent_orchestration/research_proposals.py",
+        "source_before_sha256": "1329c00251775fc2b9f09d859ce578c18a131f45edbdb0cec7a9fe6db2b16a44",
+        "candidate_sha256": "d1419c76b45270e9d331c5488d66e02aaaf768fba0691e205dc5b704de7da8af"
+      },
+      {
+        "path": "src/futures_agent_os/agent_orchestration/strategy_data_requirements.py",
+        "source_before_sha256": null,
+        "candidate_sha256": "70a53ca4ad37f1029441eb63e7a475993c3fb3216742ec2c17e807957e65c8fa"
+      },
+      {
+        "path": "tests/contract/test_arch_008_strategy_data_graph.py",
+        "source_before_sha256": null,
+        "candidate_sha256": "d19eadaea7ef613a2ba200cf78952dac97ffb32c573fed46dea7ee39320779df"
+      },
+      {
+        "path": "tests/contract/test_arch_008_strategy_data_requirements.py",
+        "source_before_sha256": null,
+        "candidate_sha256": "05ca4dbd40fa454631cefa32affb879dd3e6424d6348e3d51b6bca16fb8b0766"
+      },
+      {
+        "path": "tests/fixtures/arch008-legacy-expert-contracts.json",
+        "source_before_sha256": null,
+        "candidate_sha256": "595ad1003ed5c9c7ef0fbf9a3684aef41dca82993b1392c8e8bc783b428fa865"
+      },
+      {
+        "path": "tests/fixtures/arch008-strategy-data-policy.json",
+        "source_before_sha256": null,
+        "candidate_sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+      },
+      {
+        "path": "tests/integration/test_arch_008_strategy_data_owner_postgresql.py",
+        "source_before_sha256": null,
+        "candidate_sha256": "dc58824cadacd1445b285fd7e01fd93b190432fc0bf06573566393e1f0870f02"
+      }
+    ],
+    "all_11_hashes_independently_matched": true
+  },
+  "validation": [
+    {
+      "executor": "independent reviewer",
+      "command": "PYTHONPATH=.runtime/arch008-strategy-data-candidate/src:tests/contract:.runtime/arch008-strategy-data-candidate/tests/contract .venv/bin/pytest -q .runtime/arch008-strategy-data-candidate/tests/contract tests/contract/test_arch_003_experts.py tests/contract/test_arch_007_full_phase.py tests/contract/test_arch_008_research_proposals.py",
+      "passed": 123,
+      "exit_code": 0
+    },
+    {
+      "executor": "independent reviewer",
+      "command": "PYTHONPATH=.runtime/arch008-strategy-data-candidate/src:tests/contract:.runtime/arch008-strategy-data-candidate/tests/contract .venv/bin/pytest -q evidence/arch-008/2026-11-12/strategy-data-decoupling/review/independent_probes.py",
+      "passed": 5,
+      "exit_code": 0,
+      "cases": [
+        "missing revision6 policy fail closed",
+        "required Regime DEFER blocks",
+        "invalid advisor algorithms block",
+        "synthesis binding replacement blocks",
+        "full phase stripped policy marker blocks"
+      ]
+    },
+    {
+      "executor": "independent reviewer",
+      "command": ".venv/bin/pytest -q evidence/arch-008/2026-11-12/strategy-data-decoupling/release/ui-candidate/tests/unit/test_strategy_data_overview.py",
+      "passed": 3,
+      "exit_code": 0
+    },
+    {
+      "executor": "independent reviewer",
+      "check": "Five real new qualification receipts replayed through current exact candidate invoke/profile payload; all payload hashes match and outputs identical; no new provider calls. Nine other receipts exact preserved by release summary.",
+      "result": "PASS"
+    },
+    {
+      "executor": "ROOT, independently read XML and source",
+      "artifact": "isolated-tests-v2.xml",
+      "tests": 44,
+      "passed": 33,
+      "skipped": 11,
+      "failures": 0,
+      "new_policy_graph_fullphase_owner_cases": 4,
+      "note": "Original failure kept in isolated-tests.xml; corrected fixture passes complete.intent to owner, no owner weakening."
+    },
+    {
+      "executor": "ROOT, independently read XML",
+      "artifact": "isolated-arch007-tests.xml",
+      "tests": 11,
+      "passed": 11,
+      "skipped": 0,
+      "failures": 0
+    }
+  ],
+  "CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION": {
+    "approved_for_reviewed_release_policy": true,
+    "policy_sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    "contracts": 2,
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "strategy_version": "intraday-quote-discretionary-v1",
+    "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+    "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+    "requirements": "2 latest distinct 60-second quote samples, max age 90 seconds; owner execution freshness remains <=30 seconds",
+    "not_profitability_validation": true,
+    "not_frozen_experiment_activation": true
+  },
+  "ui_review": {
+    "verdict": "ACCEPT_CORRECTED_INSTALLED_PROJECTION",
+    "manifest": "release/ui-source-manifest-v2.json",
+    "manifest_sha256": "b72416c1517caca358930b69494f511dd553db11505e65d0898a3c046494d4bb",
+    "files": [
+      {
+        "path": "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py",
+        "candidate": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/strategy-data-decoupling/release/ui-candidate/src/futures_agent_os/channel_gateway/lh_i_operator_overview.py",
+        "candidate_sha256": "8ff8680ffd77e9894e9c2174db6730eda377a67f944f87b2eed5085e61aafccf",
+        "installed_sha256": "cbc8727b9ed5fc8d6f029e2c8d48520a263f3a7d581b0e4edfef40a431bac023"
+      },
+      {
+        "path": "skills/futures-agent-os-installed-channel/SKILL.md",
+        "candidate": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/strategy-data-decoupling/release/ui-candidate/skills/futures-agent-os-installed-channel/SKILL.md",
+        "candidate_sha256": "d28efa02446a8ce639a08e60e6f2a082f6f6571ab878fd5d693cc3ed11fc1749",
+        "installed_sha256": "d28efa02446a8ce639a08e60e6f2a082f6f6571ab878fd5d693cc3ed11fc1749"
+      },
+      {
+        "path": "tests/unit/test_strategy_data_overview.py",
+        "candidate": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/strategy-data-decoupling/release/ui-candidate/tests/unit/test_strategy_data_overview.py",
+        "candidate_sha256": "9f3b9adfac86f9076e69e97e90c18e668debd1ec4d71c8a082cb1eb0fefa9cf1",
+        "installed_sha256": "88de375482c5778b88b14367f43d1e82d170c77b8613df0899471e0116bea493"
+      },
+      {
+        "path": "tests/integration/test_strategy_data_overview_postgresql.py",
+        "candidate": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-12/strategy-data-decoupling/release/ui-candidate/tests/integration/test_strategy_data_overview_postgresql.py",
+        "candidate_sha256": "bb288f5dd8d58fb1b82c5f719700554d95e6b3780db3bf9ff6c61b4edf875162",
+        "installed_sha256": null
+      }
+    ],
+    "independent_unit_passed": 3,
+    "release_isolated_sql_and_unit_junit": {
+      "artifact": "release/ui-kind-correction-tests.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "actual_persistence_verified": "arch_shadow OPPORTUNITY_SCAN; InternalOwner spreads candidate fields at top level and retains research_result.",
+    "finding": "UI-001 resolved; corrected installed source/tests/skill hashes match v2 manifest."
+  },
+  "limits": [
+    "No production writes, process control, routing, or Bot messages performed by reviewer.",
+    "Not installation acceptance, current-market readiness, complete natural graph, profitable strategy, frozen persistence experiment completion, or ARCH-008 overall completion.",
+    "Generic trade-field positive fixtures validate contract applicability against metadata owned by existing qualified adapters; no new trade-field adapter or production trade-field contract introduced.",
+    "Production activation, new bundle/binding consistency, old AG profile preservation and installed source readback require separate ROOT evidence."
+  ],
+  "post_review_format_only_independent_verification": {
+    "path": "tests/integration/test_arch_008_strategy_data_owner_postgresql.py",
+    "old_sha256": "fc4d2f6c658df78667c4221807bf5fbe7add361d980c85b9869783bf7ef65f66",
+    "new_sha256": "dc58824cadacd1445b285fd7e01fd93b190432fc0bf06573566393e1f0870f02",
+    "old_bytes_reconstructed_and_match_original_review_hash": true,
+    "ast_dump_equal": true,
+    "candidate_installed_hashes_equal": true,
+    "all_other_10_manifest_entries_unchanged": true,
+    "installed_tests_xml_readback": {
+      "tests": 1705,
+      "passed": 1703,
+      "skipped": 2,
+      "failures": 0
+    },
+    "scope": "Formatting-only acceptance; deployment readiness remains pending"
+  },
+  "deployment_review": {
+    "verdict": "ACCEPT_CLOSED_WINDOW_DEPLOYMENT_ONLY",
+    "independent_snapshot": "review/independent-installed-snapshot.json",
+    "installed_core_and_ui_hashes_match": true,
+    "runtime_bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "config_hash_valid": true,
+    "mode_binding_version": 3,
+    "producer_generation": 5,
+    "producer_state": "ACTIVE",
+    "original_mandate_scope_quantity_expiry_preserved": true,
+    "expert_and_full_activations_match_installed_config_bundle_binding": true,
+    "economic_five_table_fingerprints_unchanged": true,
+    "old_ag_four_files_unchanged": true,
+    "process": "12559 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py --main-config /Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json",
+    "control": [
+      {
+        "paused": false,
+        "fenced": false
+      }
+    ],
+    "new_config_natural_model_calls": 0,
+    "closed_window_proof": "release/closed-window-candidate.json; provider observed day phase ended, I night template starts 21:00; boundary is local closed interval only, not future dated execution permission.",
+    "current_service_state": "RECOVERING",
+    "current_quote_last_at": "2026-11-12 14:59:59.555482+08:00",
+    "interpretation": "RECOVERING/old last quote explicitly retained; no executionREADY claim. Canonical resume restored authorized unpaused state during closure without refreshing source/health. Next fresh natural session remains PENDING.",
+    "historical_graph_probe": {
+      "artifact": "real-historical-graph-probe.json",
+      "real_provider_calls": 3,
+      "actual_tokens": 81143,
+      "provider_failures": 0,
+      "data_assessment": "DATA_SUFFICIENT gaps=[]",
+      "final_decision": "DEFER",
+      "reason": "Strategy did not establish a defensible complete protected candidate; independent required reviews unavailable. Background frozen experiment is not extra gate for this contract.",
+      "business_database_writes": false,
+      "owner_port_present": false,
+      "not_natural_or_execution_evidence": true
+    },
+    "bot_readonly_acceptance": {
+      "verdict": "ACCEPT_VISIBLE_MANUAL_REPLY_ONLY",
+      "artifact": "native-bot-verification.json",
+      "observed_by": "ROOT direct native UI observation; reviewer read the recorded evidence, no independent extra message sent",
+      "visible_at": "2026-11-12T18:12:18+08:00",
+      "checks": "Current unpaused rather than old pause; no new natural-generation model call observed; frozen research not global gate; absent latest assessment not backfilled; fresh-session pending; scope LH/I.",
+      "external_requests": 1,
+      "routines_changed": false,
+      "old_notifications_acked": false,
+      "does_not_prove": "Exact Bot CLI execution, automated delivery SLA, fresh market readiness, natural trading or profitability."
+    },
+    "overall_ARCH008": "IN_PROGRESS/PENDING"
+  },
+  "final_consistency_review": {
+    "reviewed_at": "2026-11-12T10:15:45.937868+00:00",
+    "implementation_status": "DEPLOYED_PENDING_NATURAL_SESSION",
+    "overall_ARCH008": "IN_PROGRESS/PENDING",
+    "all_14_installed_source_test_skill_hashes_match_implementation": true,
+    "docs_and_evidence_levels_consistent": true,
+    "docs_sha256": {
+      "docs/HANDOFF.md": "209c3045ffd1ccbd1728109ff3f7469ee266088522cc1b09d909acc5817db2bb",
+      "docs/ROADMAP.md": "6a7d873c42a45740b3e3e5d17f24969e9963ead88f6db837a2fdbf02d0c6038c",
+      "docs/ARCH-003-EXPERT-SHADOW.md": "846018c2aee9b3c0628f4ae5b9a2f625cfefbbd67a1b0d0c578f0eb6cec8b9e1",
+      "docs/ARCH-004-OWNER-RUNBOOK.md": "adcf4b104f33e74672edb879e644b18a49f6ebb3923622f683fab4c205a2d78e"
+    },
+    "implementation_sha256": "c4ed7df89f7d6beb14d89e8dbd2e374c489f478ada0a243199c0f33ef7048cb8",
+    "native_bot_verification_sha256": "e588c98f6b911b8656264ca9d41391a94c3d67f029583fa8e8f60552d145a276",
+    "cleanup_evidence": "disposable-database-cleanup.json: only two ROOT-created isolated SQL DBs; both dropdb returncode0. No production cleanup action by reviewer.",
+    "no_tests_rerun_or_production_actions_during_closeout": true,
+    "remaining": "Next fresh LH/I natural session and full ARCH-008 field/trade/learning acceptance remain PENDING. This repair deployment does not complete ARCH-008."
+  }
+}

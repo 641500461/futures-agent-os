@@ -1,0 +1,39 @@
+{
+  "kind": "REAL_LLM_FROZEN_RESEARCH_GRAPH_PROBE",
+  "not_current_market_cycle": true,
+  "workflow_run_id": "b236f178-07ea-5f85-9e68-a39ebbb952ff",
+  "database": "fao_arch003_shadow_20261028_impl",
+  "source_as_of": "2026-10-12T18:14:06.412271+00:00",
+  "probe_started_at": "2026-10-28T10:31:35.466815+00:00",
+  "result": {
+    "bindings": {},
+    "candidate_ready": false,
+    "catalog_version": "1.6",
+    "contract_version": "arch-003.expert-shadow.v1",
+    "decision": "DEFER",
+    "execution_authority": false,
+    "failure_code": "ValueError",
+    "finished_at": "2026-10-28T10:31:35.487792+00:00",
+    "graph_budget": {
+      "main_turns": 2,
+      "max_model_calls": 9,
+      "max_tokens": 180000,
+      "max_tools": 0,
+      "max_wall_seconds": 120,
+      "specialist_wall_seconds": 65
+    },
+    "side_effects": [],
+    "snapshot_sha256": "3f7a69a95b9adb2d3200f1df6a20efe5f1f07b687b14cccb7dbee9c88243f649",
+    "started_at": "2026-10-28T10:31:35.466815+00:00",
+    "summary": "Required specialist evidence unavailable",
+    "traces": {},
+    "usage": {
+      "new_provider_turns": 0,
+      "reused_provider_turns": 0,
+      "tokens_including_checkpoint_receipts": 0,
+      "tokens_new_observed": 0,
+      "unknown_usage_receipts": []
+    }
+  },
+  "checkpoint_note": "Research probe artifacts committed under fenced lease; not a completed service cycle or Bot delivery."
+}

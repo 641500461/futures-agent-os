@@ -1,0 +1,117 @@
+{
+  "task": "ARCH-008",
+  "status": "G16_ACTIVE_RESUMED_FIELD_ACCEPTANCE_PENDING",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "independent_readiness_ref": "evidence/arch-008/2026-11-06/research-inputs/independent-night-fresh-readiness-final.json",
+  "independent_verdict": "ACCEPT_FRESH_PAUSED_READINESS",
+  "initial_hold_ref": "evidence/arch-008/2026-11-06/research-inputs/night-readiness-checkpoint.json",
+  "initial_hold_preserved": true,
+  "readiness_reassessment": "Latest two naturally selected MainSelect/Regime/Synth chains allCOMPLETED under32k, consume new40D1/proposal/result with exactbinding; no individual RiskAnalyst recovery or zero historicalproviderfailures claimed.",
+  "root_canonical_transition": "g15 PAUSED_NEW_OPEN -> g16 ACTIVE",
+  "root_guarded_resume": "COMPLETED",
+  "resume_effective_at": "2026-11-06T21:14:52.720222+08:00",
+  "resume_immediate_response": "PENDING preserved; later canonicaltasksstatusCOMPLETED",
+  "actual_readback_at": "2026-11-06 21:15:37.993310+08:00",
+  "generation": 16,
+  "producer_state": "ACTIVE",
+  "config_prefix": "273b20d",
+  "bundle_prefix": "8e0c6a7",
+  "control": {
+    "paused": false,
+    "stop_fence_present": false
+  },
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-06 15:21:59.574351+08:00",
+      "heartbeat_at": "2026-11-06 21:15:37.219986+08:00",
+      "last_quote_at": "2026-11-06 21:15:37.151826+08:00"
+    }
+  ],
+  "all_four_jobs_present": true,
+  "actual_pids": [
+    41197,
+    41398,
+    41401,
+    41404
+  ],
+  "economic_rows_unchanged_since_night_baseline": true,
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "daily_trading_date": "2026-11-09"
+  },
+  "counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0,
+    "arch_learning_result": 0
+  },
+  "historical_unknown_exact_unchanged": true,
+  "research_catalog": {
+    "source": 2,
+    "proposal": 1,
+    "result": 1
+  },
+  "scientific_scope": "New natural successor ACCEPT only stopped-treatment retrospective comparisons, nontradable/noactivation; originalUNKNOWNsealed.",
+  "private_root_operation_refs": [
+    ".runtime/arch008-research-inputs/provider-environment-v4/replacement/root-night-active-operation.json",
+    ".runtime/arch008-research-inputs/provider-environment-v4/replacement/root-night-resume-operation.json",
+    ".runtime/arch008-research-inputs/provider-environment-v4/replacement/root-night-resume-task-status.json",
+    ".runtime/arch008-research-inputs/provider-environment-v4/replacement/root-night-resumed-readback.json"
+  ],
+  "observer_status": "RUNNING_FIRST_ACTUAL_SAMPLE_VERIFIED",
+  "limitations": [
+    "Root operations only; this evidence executor performed readonly investigation/local evidence writes and no provider/forcedtrigger/production operations.",
+    "No new g16 naturalworkflow outcome yet claimed in this21:15readback; fieldpartialnight does not replace or rewrite historical Nov4 fullcandidatewindow.",
+    "ARCH008 overall IN_PROGRESS/PENDING; no naturalnewtrade-review-learning-experiment-laterconsumption or fault/Botdrill claim."
+  ],
+  "model_calls_by_executor": 0,
+  "production_mutations_by_executor": 0,
+  "observer": {
+    "wrapper_pid": 26098,
+    "first_sample_at": "2026-11-06T21:16:32.993341+08:00",
+    "sample_count": 1,
+    "consecutive_errors": 0,
+    "actual_generation": 16,
+    "config_match": true,
+    "transaction_read_only": "on",
+    "isolation": "repeatable read",
+    "stop_at": "2026-11-07T02:40:00+08:00",
+    "max_samples": 400,
+    "cadence_seconds": 60,
+    "max_sample_bytes": 67108864,
+    "max_preserved_bytes": 134217728,
+    "max_consecutive_errors": 5,
+    "private_base": ".runtime/arch008-private/2026-11-06/night-observer",
+    "post_exit_preservation": "Reviewed wrapper sequentially runs --preserve-recorded-quotes once after bounded observer exits. Futureexit/preservationstatus not yet observed or claimed complete.",
+    "prestart_failed_attempt": "ROOT first datetime conversion TypeError occurred beforePopen; fixed strconversion, no observerstarted byfailedattempt/noSQLchange.",
+    "partial_night_only": true
+  },
+  "validation": {
+    "night_observer_offline_tests": 10,
+    "format_lint": "PASS",
+    "scoped_scan": "NO_FINDINGS",
+    "scan_private_ref": ".runtime/arch008-research-inputs/night-20261106/scoped-secret-scan-final.json"
+  },
+  "one_shot_automation": {
+    "id": "arch-008",
+    "delete_status": "deleted",
+    "subsequent_periodic_schedule_created": false,
+    "bounded_observer_continues_until_existing_stop": true
+  },
+  "first_sample_q4_preservation": {
+    "command_returncode": 0,
+    "target_snapshot_count": 1,
+    "preserved_count": 1,
+    "unmatched_snapshot_ids": [],
+    "full_stream_preserved": false,
+    "private_record": ".runtime/arch008-private/2026-11-06/night-observer/quote-preservation.json",
+    "future_samples_preservation": "SEQUENTIAL_POST_OBSERVER_COMMAND_PENDING_NOT_CLAIMED_COMPLETE"
+  }
+}

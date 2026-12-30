@@ -1,0 +1,40 @@
+{
+  "scope": "Descriptive follow-up after inspecting historical stress totals and the apparent concentration in hogs. No eligibility changes or expansion of production. Preserve all primary tests and account definitions.",
+  "additional": [
+    "end.one",
+    "end.risk",
+    "end.dynamic",
+    "end.reserve",
+    "cash4.reserve",
+    "fade.reserve",
+    "noon.reserve",
+    "flow.reserve"
+  ],
+  "extras": "Extend same restarts, omitted trades/products and shared random execution study to tail swing, reserve-weighted contrasts and a four-member reserve control. The primary account remains flow.dynamic.",
+  "fees": "Repeat prior historical tariff check. Re-run with higher simulated margin (1.5x and 2x across all five at both proposal and holding, reserve includes opening fees). For sizing-only risk basis unchanged. Also double margin after admission only. Test an extra tick on each side of all trades on fixed fills and pro-rata ad valorem fee rounding for impact. Do not reinterpret as historical rates.",
+  "reselection": {
+    "starts": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "training": "Cumulative earlier calendar years only, flat at the turn. Candidates are 48 original five-product core-plus-optional-sleeve pooled accounts covering these twelve groups and all four size rules. No single-market, reduced-universe or day-only accounts. Require positive stressed and base net and no realized cap breaches on training data. Normalize cadence by year count including 2021 warm-up. If no eligible account, hold cash. Apply one fixed choice per year to all dated execution variants, carry marked equity between years.",
+    "groups": [
+      "base",
+      "open",
+      "noon",
+      "day",
+      "fade",
+      "flow",
+      "swing",
+      "rotate",
+      "end",
+      "pair",
+      "dual",
+      "balanced"
+    ],
+    "rank": "Maximize stress net after three largest winning trades are zeroed divided by maximum EOD stress drawdown, then smallest alphabetical account id. Also report a version requiring average counts within [40,60] on stress and a training version accepting an added sleeve only if it beats the same-size core after costs AND its own net contribution is positive at both execution cost levels. Never gate realized counts.",
+    "disclosure": "Retrospective, only 4 overlapping training prefixes and 4 non-overlapping assessment segments. Cross-check of selection instability only. The candidate library itself was built on this data. No significance claim."
+  }
+}

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import asdict
+from uuid import uuid4
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import cast
@@ -17,8 +19,9 @@ import run_mvp_r_005 as runner
 
 from futures_agent_os.adapters import OfficialCodexAppServerTransport
 from futures_agent_os.reference_market_data import DatasetLayer, LocalFileDataStore
-from futures_agent_os.research_experiment.mvp_r_005 import MvpR005ModelWorkloads
+from futures_agent_os.research_experiment.mvp_r_005 import MvpR005ModelWorkloads, assess_correction_v5_episode
 from futures_agent_os.research_experiment.mvp_r_003 import StructuredModelConfig
+from futures_agent_os.agent_orchestration.arch_model_budget import CURRENT_TOTAL_TOKEN_CAP
 from futures_agent_os.shared_kernel import EntityId, canonical_json_text, canonical_sha256
 from futures_agent_os.shared_kernel.observability import JsonValue
 
@@ -39,7 +42,12 @@ def _load_authorized_shfe():
         or manifest.get("real_money_or_order_routing") is not False
     ):
         raise RuntimeError("research manifest has an unsafe use boundary")
+    expires = datetime.fromisoformat(cast(str, manifest["review_expires_at"]).replace("Z", "+00:00"))
+    if expires.tzinfo is None or datetime.now(UTC) >= expires:
+        raise RuntimeError("SHFE research manifest review has expired")
     dataset = cast(dict[str, object], manifest["dataset"])
+    if dataset.get("quality") != "Q2_RESEARCH" or manifest.get("redistribution") != "FORBIDDEN":
+        raise RuntimeError("research manifest quality/use boundary is invalid")
     instruments = frozenset(cast(list[str], dataset["instrument_universe"]))
     if instruments != ALLOWED_INSTRUMENTS:
         raise RuntimeError("research manifest instrument scope is not exactly SHFE AG/CU")
@@ -83,8 +91,17 @@ def run(
     provider: str = "custom",
     timeout_seconds: int = 300,
 ) -> dict[str, object]:
-    if limit < 1 or timeout_seconds < 1:
-        raise ValueError("limit and timeout_seconds must be positive")
+    if type(limit) is not int or limit < 1:
+        raise ValueError("limit must be a positive integer")
+    if type(timeout_seconds) is not int or timeout_seconds < 1:
+        raise ValueError("timeout_seconds must be a positive integer")
+    model_config = StructuredModelConfig(
+        model,
+        effort,
+        expected_provider=provider,
+        timeout_seconds=timeout_seconds,
+        max_output_tokens=CURRENT_TOTAL_TOKEN_CAP,
+    )
     dataset = _load_authorized_shfe()
     filtered = _filtered_roster(dataset.manifest.content_hash)
     episodes = cast(tuple[object, ...], filtered["episodes"])
@@ -93,16 +110,18 @@ def run(
         if not episodes:
             raise ValueError("episode is not an approved SHFE episode")
     episodes = episodes[:limit]
-    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
     run_root = DATA_ROOT / "runs" / "restricted-shfe" / run_id
     evidence_root = ROOT / "evidence" / "restricted-shfe" / run_id
     evidence_root.mkdir(parents=True, exist_ok=False)
     run_root.mkdir(parents=True, exist_ok=False)
-    roster_payload = {**filtered, "episodes": episodes}
+    roster_payload = {key: value for key, value in filtered.items() if key != "content_sha256"}
+    roster_payload["episodes"] = episodes
     roster = {**roster_payload, "content_sha256": canonical_sha256(cast(JsonValue, roster_payload))}
     (evidence_root / "roster.json").write_text(canonical_json_text(cast(JsonValue, roster)) + "\n", encoding="utf-8")
     summary: dict[str, object] = {
         "schema_version": "restricted-shfe-research.run.v1",
+        "quality_claim": "RETROSPECTIVE_SMOKE_ONLY_NOT_FORMAL_EVAL_OR_GO",
         "run_id": run_id,
         "status": "PLANNED" if not execute else "RUNNING",
         "manifest": str(MANIFEST_PATH.relative_to(ROOT)),
@@ -118,66 +137,101 @@ def run(
     }
     if not execute:
         summary["status"] = "PLAN_READY"
-        (evidence_root / "run.json").write_text(canonical_json_text(cast(JsonValue, summary)) + "\n", encoding="utf-8")
+        (evidence_root / "run.json").write_text(canonical_json_text(runner._freeze(summary)) + "\n", encoding="utf-8")
         return summary
 
-    original_stored = runner._stored_datasets
-    original_run_root = runner.RUN_ROOT
-    original_evidence_root = runner.EVIDENCE_ROOT
-    original_active_mode = runner.ACTIVE_EXECUTION_MODE
-    original_suite = runner._suite
+    overrides = {
+        "_stored_datasets": lambda: (dataset,),
+        "RUN_ROOT": run_root,
+        "EVIDENCE_ROOT": evidence_root,
+        "ACTIVE_EXECUTION_MODE": "RESTRICTED_SHFE_RESEARCH",
+        "_suite": lambda refs, authority: _restricted_suite(refs, authority, model_config),
+        "CORRECTION_V2": False,
+        "CORRECTION_V3": True,
+        "CORRECTION_V4": False,
+        "CORRECTION_V5": True,
+        "CODE_REF": "local-002-correction-v5",
+    }
+    originals = {key: getattr(runner, key) for key in overrides}
+    current_episode = None
+    checks = []
     try:
-        runner._stored_datasets = lambda: (dataset,)
-        runner.RUN_ROOT = run_root
-        runner.EVIDENCE_ROOT = evidence_root
-        runner.ACTIVE_EXECUTION_MODE = "RESTRICTED_SHFE_RESEARCH"
-        runner._suite = _restricted_suite
+        for key, value in overrides.items():
+            setattr(runner, key, value)
         issued, result_port, config = runner._issue_episodes(roster)
+        issued = tuple(issued)
+        if tuple(item.contract.episode_id for item in issued) != summary["episode_ids"]:
+            raise RuntimeError("issued episodes do not match the restricted roster")
         workloads = MvpR005ModelWorkloads(OfficialCodexAppServerTransport())
         for item in issued:
-            try:
-                runner._run_episode(
-                    item,
-                    config,
-                    result_port,
-                    workloads,
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
-                    StructuredModelConfig(model, effort, expected_provider=provider, timeout_seconds=timeout_seconds),
-                )
-            except Exception as error:
-                failure: dict[str, object] = {
-                    "schema_version": "restricted-shfe-research.failure.v1",
-                    "status": "FAILED_CLOSED",
-                    "episode_id": item.contract.episode_id,
-                    "error_type": type(error).__name__,
-                    "error": str(error),
-                    "model": model,
-                    "reasoning_effort": effort,
-                    "expected_provider": provider,
-                    "research_only": True,
-                    "real_money_or_order_routing": False,
-                }
-                evidence_payload = getattr(error, "evidence_payload", None)
-                if callable(evidence_payload):
-                    failure["observation"] = evidence_payload()
-                (evidence_root / f"{item.contract.episode_id}-failure.json").write_text(
-                    json.dumps(failure, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-                )
-                raise
+            current_episode = item.contract.episode_id
+            runner._run_episode(
+                item,
+                config,
+                result_port,
+                workloads,
+                model_config,
+                model_config,
+                model_config,
+            )
+            roster_item = next(raw for raw in episodes if raw["episode_id"] == current_episode)
+            check = _verify_episode(run_root / current_episode, roster_item, config)
+            checks.append(check)
         summary["status"] = "COMPLETED"
         summary["output_root"] = str(run_root.relative_to(ROOT))
+    except Exception as error:
+        summary["status"] = "FAILED_CLOSED"
+        summary["failed_episode"] = current_episode
+        summary["error_type"] = type(error).__name__
+        summary["reason_code"] = "RESEARCH_RUN_FAILED"
+        raise
     finally:
-        runner._stored_datasets = original_stored
-        runner.RUN_ROOT = original_run_root
-        runner.EVIDENCE_ROOT = original_evidence_root
-        runner.ACTIVE_EXECUTION_MODE = original_active_mode
-        runner._suite = original_suite
-    (evidence_root / "run.json").write_text(canonical_json_text(cast(JsonValue, summary)) + "\n", encoding="utf-8")
+        summary["episode_checks"] = tuple(checks)
+        for key, value in originals.items():
+            setattr(runner, key, value)
+        (evidence_root / "run.json").write_text(canonical_json_text(runner._freeze(summary)) + "\n", encoding="utf-8")
+
     return summary
 
 
-def _restricted_suite(dataset_refs, authority_id):
+def _verify_episode(directory, roster_item, config):
+    def payload(arm):
+        return json.loads((directory / f"{arm}.json").read_text(encoding="utf-8"))
+
+    outcome = assess_correction_v5_episode(
+        roster_item=roster_item,
+        agent_payload=payload("research_agent_loop"),
+        single_payload=payload("single_prompt_analyst"),
+        agent_markdown=(directory / "research_agent_loop.md").read_text(encoding="utf-8"),
+        single_markdown=(directory / "single_prompt_analyst.md").read_text(encoding="utf-8"),
+        overlapping_predecessor=False,
+        config=config,
+    )
+    if (
+        not all(
+            (
+                outcome.complete,
+                outcome.raw_tool_result_lineage,
+                outcome.predicate_metric_binding,
+                outcome.verdict_predicate_congruent,
+                outcome.four_block_report,
+                outcome.stopped_folds_invisible,
+                outcome.treatment_view_bound,
+            )
+        )
+        or outcome.pre_experiment_critic_gate
+        or outcome.critic_blocked_experiment
+    ):
+        raise RuntimeError("correction-v5 artifact checks failed")
+    return {
+        "episode_id": outcome.episode_id,
+        "correction_v5_passed": True,
+        "agent_verdict": outcome.agent_verdict,
+        "single_prompt_verdict": outcome.single_prompt_verdict,
+    }
+
+
+def _restricted_suite(dataset_refs, authority_id, model_config):
     """Build a research-only suite whose universe is exactly AG/CU.
 
     The normal MVP evaluation suite intentionally requires 3–4 instruments.
@@ -185,7 +239,6 @@ def _restricted_suite(dataset_refs, authority_id):
     two-instrument deployment lane to run without smuggling CZCE into scope.
     """
 
-    model_config = runner._model_config()
     tools = runner.frozen_mvp_tool_specs(runner.REQUEST_SHA256)
     runtime = runner.FrozenRuntimeIdentity(
         runner.canonical_sha256({"prompt": "restricted-shfe-research"}),
@@ -195,7 +248,7 @@ def _restricted_suite(dataset_refs, authority_id):
     return runner.EvaluationSuite(
         runner.semantic_entity_id("evaluation_suite", {"task": "restricted-shfe-research", "roster": "v1"}),
         1,
-        model_config.content_sha256,
+        canonical_sha256(runner._freeze(asdict(model_config))),
         runtime.agent_sha256,
         runner.canonical_sha256(
             tuple(
@@ -232,21 +285,19 @@ def main() -> None:
     args = parser.parse_args()
     if args.limit < 1 or args.timeout_seconds < 1:
         raise SystemExit("--limit and --timeout-seconds must be positive")
-    print(
-        json.dumps(
-            run(
-                episode=args.episode,
-                limit=args.limit,
-                execute=args.execute,
-                model=args.model,
-                effort=args.effort,
-                provider=args.provider,
-                timeout_seconds=args.timeout_seconds,
-            ),
-            ensure_ascii=False,
-            indent=2,
+    try:
+        result = run(
+            episode=args.episode,
+            limit=args.limit,
+            execute=args.execute,
+            model=args.model,
+            effort=args.effort,
+            provider=args.provider,
+            timeout_seconds=args.timeout_seconds,
         )
-    )
+    except Exception as error:
+        raise SystemExit(f"RESEARCH_RUN_FAILED ({type(error).__name__})") from None
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

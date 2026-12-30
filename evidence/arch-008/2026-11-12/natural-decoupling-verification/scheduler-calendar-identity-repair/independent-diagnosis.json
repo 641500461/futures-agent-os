@@ -1,0 +1,46 @@
+{
+  "task": "ARCH-008",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "status": "DETERMINISTIC_CALENDAR_IDENTITY_DEFECT_CONFIRMED",
+  "observed_examples": [
+    {
+      "raw": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/184edb26-c83a-50ad-9e83-58d0e8f2aacb/20d597500ac64fac81cf54fa8ab225555e32623b998409e929740564e87d1838.json",
+      "run_id": "184edb26-c83a-50ad-9e83-58d0e8f2aacb",
+      "created_at": "2026-11-12 21:38:24.340289+08:00",
+      "scheduled_for": "2026-11-12T13:30:00+00:00",
+      "calendar_sha256": "3d23976a064d1e3b07e6b93054466c560681fd8ace041facd59aa1d67ce20f06",
+      "calendar_source_ref": "tqsdk:quote:observed-day-session:63f79264f5a3426468c3bd2acceb877a325588412aba66fe0db177d307c2baed:tqsdk:api:get_trading_calendar",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "llm_count": 0
+    },
+    {
+      "raw": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/630795a9-3690-523f-9ea8-a0303a36cdbf/3fe4ddf1259ed96332393c51bf3082eba97dd709d12711d9aae8080c9d198285.json",
+      "run_id": "630795a9-3690-523f-9ea8-a0303a36cdbf",
+      "created_at": "2026-11-12 21:38:29.578506+08:00",
+      "scheduled_for": "2026-11-12T13:30:00+00:00",
+      "calendar_sha256": "a59b5d187556fce595dda1194e4a93db2cfdb8ef0080c449f11f204878a71d18",
+      "calendar_source_ref": "tqsdk:quote:observed-day-session:febe94582c55a22730560f3bda364adcef5627fd9afe7bb3c67110a4178a26c2:tqsdk:api:get_trading_calendar",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "llm_count": 0
+    },
+    {
+      "raw": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/b144b736-bc47-5ae1-8ff4-44a4c6af4758/6a09a4d7545ce49c911aa0d36613c4047b9589aa124c91d29c395c248486315f.json",
+      "run_id": "b144b736-bc47-5ae1-8ff4-44a4c6af4758",
+      "created_at": "2026-11-12 21:38:34.869486+08:00",
+      "scheduled_for": "2026-11-12T13:30:00+00:00",
+      "calendar_sha256": "6001e7195558ff397310b372a81b920def49e2656188d5339438aa9691469de8",
+      "calendar_source_ref": "tqsdk:quote:observed-day-session:56bc39771af365325f455cd50ce4b4f7d839962e7fb35ba1ae543b7ab3cc49e5:tqsdk:api:get_trading_calendar",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "llm_count": 0
+    }
+  ],
+  "root_cause": "observed_open_calendar source_ref hashes whole quote fact; MainMarketIngress occurrence identity embeds source_ref; CalendarEvent.key embeds that resulting calendar_sha, so each quote creates new same-slot calendar trigger.",
+  "correct_preserved_behavior": "Owner max_lateness refuses expired slot, provider not called. Preserve PIT/source times and stale gates.",
+  "candidate_pending": true,
+  "overall": "IN_PROGRESS/PENDING"
+}

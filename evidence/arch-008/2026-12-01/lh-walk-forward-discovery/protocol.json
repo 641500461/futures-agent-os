@@ -1,0 +1,23 @@
+{
+  "version": "lh-prior-only-ridge-net/1",
+  "status": "PREDECLARED_OFFLINE_RESEARCH_ONLY",
+  "contract": "DCE.LH2701",
+  "train_dates": ["2026-06-01", "2026-09-22"],
+  "evaluation_dates": ["2026-09-23", "2026-12-01"],
+  "split": "First22 and later22 observed minute-grid-complete evaluation dates; no fitting, normalization, model update, feature selection or threshold tuning on either half. Earlier training labels may overlap one another but never cross into evaluation.",
+  "decisions": "Every10minutes aligned from actual continuous phase starts09:00,10:30,13:30; require15completed same-phase1m bars and entry+3m plus10m time-exit no later than phase end. No partial lookback or overnight.",
+  "features": ["last completed close minus open5bars ago, divided by tick", "last close minus open15bars ago, divided by tick", "last5bar high-low range divided by tick", "last15bar high-low range divided by tick", "2*(lastclose-low15)/(high15-low15)-1 or0 if flat", "mean volume last5 / mean volume last15 -1 or0 if zero"],
+  "estimator": "Two transparent linear ridge regressions, LONG and SHORT netCNY targets. Training-feature mean/std only; zero std becomes1. Unpenalized intercept; solve minimize mean squared residual + lambda*sum(slope^2), lambda=1. No hyperparameter search, no crossvalidated selection, no nonlinear interactions.",
+  "lambda": 1,
+  "labels": "Each training opportunity has both sides independently simulated under baseline costs; inadmissible current plan or delayed entry records outcome0, not omitted. Initial plan uses latest completed close adjusted for baseline crossing/adverse ticks. Planned stop one tick outside previous5bar low for LONG / high for SHORT. Actual delayed entry must remain correct side of that frozen stop and one-lot initial modeled loss including fees and exit adjustment <=1000. Zero labels mean no fill rather than profitable exit.",
+  "selection": "At each decision choose side with strictlypositive predicted baseline netCNY, larger ifboth, LONG on exactpositive tie. Ifboth<=0, abstain. No changing side after delayed entry. Stress uses exactlysame predictions and decision selection; stress price/risk may reject different fills. Shared oneposition account per evaluated arm: decision before or at prior exit cannot start another intent.",
+  "entry": "3minutes after decision, minute open with adverse price adjustment. Reject instead of chasing if current or delayed structural stop invalid or modeled initial loss exceeds1000. Stop remains frozen; never widen or relocate to fit budget.",
+  "exit": "Fixed10minutes after entry at that minute OPEN, or first prior minute touching stop. Stop first; gap at less favorable of stop and minute open. At time-exit minute inspect OPEN only, stop-gap priority; do not inspect future high/low/close. No profit target, phase/overnight carry or synthetic unpriced exits.",
+  "cost": {"tick": 5, "multiplier": 16, "open_rate": "0.00020", "close_today_rate": "0.00020", "risk_cap_cny": "1000", "baseline_crossing_ticks_each_leg": 1, "baseline_adverse_ticks_each_leg": 1, "stress_additional_ticks_each_leg": 1},
+  "source": "Exact real earlier/history CSVs already captured locally. Current governed LH schedule as constant historical cost assumption. Finalized bars assume timely availability; no L1/fill certification.",
+  "controls": ["always_long", "always_short"],
+  "controls_role": "Fixed same slot/path/cost/risk controls, never chosen from results.",
+  "escalation": "Merely earn separately predeclared NEW forward study if ridge arm has >=20 actual closed trades in each22day half AND positive net in each half under baseline AND stress. No missing/unpriced outcomes; no archive-based qualification, promotion or activation even on pass.",
+  "report": "Persist all training labels/features, standardization, coefficients, evaluation predictions and decisions, all nofill/rejection reasons, slots and input hashes. Highlight zero-trade arms as abstention, never robustness or profit. Current risk cap is a research assumption; actual gap losses may exceed1000.",
+  "boundary": "Local offline only. No product calls, production changes, orders, old futures_workflow dependency or side effects. One research design; no retries with tuned alternative after outcome."
+}

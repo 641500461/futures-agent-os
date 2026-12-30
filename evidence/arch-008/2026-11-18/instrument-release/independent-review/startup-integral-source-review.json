@@ -1,0 +1,52 @@
+{
+  "decision": "ACCEPT_STARTUP_INTEGRAL_CATALOG_SOURCE_FIX_ONLY",
+  "reviewer_identity": "/root/review",
+  "configured_model": "gpt-6.1-sol",
+  "configured_reasoning_effort": "medium",
+  "reviewed_at": "2026-11-18T12:36:22.387137+00:00",
+  "preimage_sha256": "52969a9d5de6d1f79b02c827a5cbf90f563a2cdadd73d507c03551e164aa46b2",
+  "candidate_sha256": "fed1731875e8e2582998c2a792549e1709a9a1799fa5710e0480b9b92602f3db",
+  "test_sha256": "821c1bb1c13df0aa94955c8d99bfe0ff8952e1ba7d05ae2b213477d8d9feacf9",
+  "actual_fixture_sha256": "7a611dbaa6e8d425f3b6c830964faf935168b38616d92019eeca5412ec2fa2c9",
+  "exact_rules_sha256": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+  "findings": [],
+  "checks": [
+    "Independent AST equality after replacing only _delivery_matches function; all direct identity/catalog/expiry/tick/rule/cache/quote/authority code semantics unchanged.",
+    "Exact int or finite mathematically integral float normalize; bool/string/missing/fractional/nonfinite reject, year1..9999/month1..12, exact delivery suffix retained.",
+    "Independent61 contract tests passed and actual saved SDK catalog replay reproduces original failure and validates both candidates against exact governed rules; no provider, SQL or production action.",
+    "Existing timeout-only bounded identity cache, source age/expiry and governed bounds retained; float support never issues execution quote/current market evidence."
+  ],
+  "actual_replays": [
+    {
+      "instrument": "DCE.lh2701",
+      "source_acquired_at": "2026-11-18T12:32:35.159301+00:00",
+      "raw_year": 2027.0,
+      "raw_month": 1.0,
+      "preimage": "REJECT",
+      "candidate": "STATIC_IDENTITY_ONLY_PASS",
+      "execution_quote": false,
+      "execution_authority": false,
+      "daily_limits_restored": false
+    },
+    {
+      "instrument": "DCE.i2701",
+      "source_acquired_at": "2026-11-18T12:32:36.240790+00:00",
+      "raw_year": 2027.0,
+      "raw_month": 1.0,
+      "preimage": "REJECT",
+      "candidate": "STATIC_IDENTITY_ONLY_PASS",
+      "execution_quote": false,
+      "execution_authority": false,
+      "daily_limits_restored": false
+    }
+  ],
+  "test_log_sha256": "d9f8511863d42bc539a0c00c77f0ba7b1251956af8701c5ec9f9dd46879aa133",
+  "production_writes": 0,
+  "provider_calls": 0,
+  "SQL_calls": 0,
+  "process_control": 0,
+  "limits": [
+    "Only reviewed startup source and corresponding test file may change; recovery ownership/process/control workflow requires separate review.",
+    "No Mode/generation/activation/profile/model/token/risk/quantity/expiry/scope change; original closed restore still strictly before20:55 CST."
+  ]
+}

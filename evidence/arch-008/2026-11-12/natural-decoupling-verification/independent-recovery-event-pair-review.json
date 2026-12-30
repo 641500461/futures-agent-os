@@ -1,0 +1,359 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_RECOVERY_EVENT_DERIVED_ANALYSIS_ONLY_PENDING_ORDINARY_NATURAL_CYCLES",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-12T13:38:42.665444+00:00",
+  "records": [
+    {
+      "run_id": "1b26c3bd-cced-5ba6-9ad4-c14a55afac1a",
+      "raw_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/1b26c3bd-cced-5ba6-9ad4-c14a55afac1a/d521c0dd3b67c020ee6c352856033f9a659da4308bbc421348c0e05284ae2b7d.json",
+      "sha256": "d521c0dd3b67c020ee6c352856033f9a659da4308bbc421348c0e05284ae2b7d",
+      "created_at": "2026-11-12 21:33:02.554122+08:00",
+      "trigger_origin": "ACCOUNT",
+      "event_ref": "operator-control:arch008-dependency-skip-resume-20261112:2026-11-12T13:31:41.448574+00:00",
+      "event_facts": {
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "paused": false,
+        "request_id": "arch008-dependency-skip-resume-20261112",
+        "updated_at": "2026-11-12T13:31:41.448574+00:00"
+      },
+      "claim": {
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+        "decision_scope": "main-lh-i-simulation",
+        "generation": 5,
+        "producer_id": "internal-main"
+      },
+      "snapshot_at": "2026-11-12T13:33:02.611338+00:00",
+      "snapshot_sha256": "fdad3090c2876d64448bf8d4d7aea3a08a7171111328d56a2538a1519b500312",
+      "window": [
+        {
+          "minute": "2026-11-12T13:30:00+00:00",
+          "observation_sha256": "ed55864387e1dcf35b58cb8b8d1c0d8677960cda21b2b3f368975683d1171c3c"
+        },
+        {
+          "minute": "2026-11-12T13:31:00+00:00",
+          "observation_sha256": "9c80a6de493a30988bc6070dd8f96b5d86f81dc4a7a8cc572ad13de43f6980a8"
+        },
+        {
+          "minute": "2026-11-12T13:32:00+00:00",
+          "observation_sha256": "4cdaf9b32a5e0c5bf3f98230eed8bd2dc4dc40a36f8a43ddd4422a2839a97138"
+        },
+        {
+          "minute": "2026-11-12T13:33:00+00:00",
+          "observation_sha256": "1b6673f782f4040278437042f36cc55c7ae601f5422760ff3eb0c0b772b99016"
+        }
+      ],
+      "assessment": {
+        "version": "arch008-strategy-data/1",
+        "binding": {
+          "horizon": "intraday",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "scope": {
+            "decision_scope": "main-lh-i-simulation",
+            "instrument": "DCE.I2701"
+          },
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "status": "DATA_SUFFICIENT",
+        "gaps": [],
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY"
+      },
+      "chain": [
+        {
+          "role": "main_select",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "Defer pending the four contract-required specialist assessments and a protected candidate. The three reviewed DCE.I2701 simulation trades from source scope maint003-live-pilot lost CNY 590.905 including fees; one stop filled below its trigger. These account-specific facts warrant cost and executable-exit scrutiny, not a strategy-performance verdict. The separate frozen persistence experiment remains NEED_MORE_DATA and needs complete opportunity/exit replay and untouched post-freeze research; its gaps do not block this distinct current-quote contract."
+        },
+        {
+          "role": "strategy",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "Data eligibility is established, but no complete protected candidate or required independent reviews are supplied. Defer candidate advancement."
+        },
+        {
+          "role": "main_synthesize",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "Research-only DEFER: data eligibility does not overcome Strategy's deferral and missing required reviews. The three supplied prior simulation fills and ledgers show realized losses of CNY 350, 100 and 100, plus fees of 13.605, 13.660 and 13.640 respectively. These DCE.I2701 trades, limited to the supplied simulation account and source scope maint003-live-pilot, reinforce caution about costs and executable stop outcomes, but do not establish strategy performance. A protected candidate and independent reviews remain necessary; predictive advantage and complete opportunity/exit replay still need research."
+        }
+      ],
+      "retained_old_research": [
+        {
+          "path": "SNAPSHOT.trade_review_inputs[0].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        },
+        {
+          "path": "SNAPSHOT.trade_review_inputs[1].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        },
+        {
+          "path": "SNAPSHOT.trade_review_inputs[2].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        }
+      ],
+      "fan_in": [
+        {
+          "role": "strategy",
+          "status": "DEFERRED",
+          "reason": null
+        },
+        {
+          "role": "pre_trade_critic",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        },
+        {
+          "role": "portfolio",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        },
+        {
+          "role": "risk_analyst",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        }
+      ],
+      "owner": {
+        "outcome": "DEFER",
+        "reason": "FULL_PLAN_PHASE_REQUIRED"
+      }
+    },
+    {
+      "run_id": "f294d228-67fa-55c7-85c5-b6091933ce41",
+      "raw_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-identity-fixed/runs/f294d228-67fa-55c7-85c5-b6091933ce41/c2a969cf8d2928f1045be64b0652b7e371036f03c41eb43b76b26726d3f10022.json",
+      "sha256": "c2a969cf8d2928f1045be64b0652b7e371036f03c41eb43b76b26726d3f10022",
+      "created_at": "2026-11-12 21:33:02.562318+08:00",
+      "trigger_origin": "SYSTEM",
+      "event_ref": "simulation-outage:5:ended",
+      "event_facts": {
+        "ended_at": "2026-11-12T13:30:36.289208+00:00",
+        "outage_id": 5,
+        "reason": "SERVICE_RESTART_GAP",
+        "recovered_snapshot_id": "00000000-0000-7051-943f-1fb87924f608",
+        "started_at": "2026-11-12T13:15:54.073707+00:00",
+        "symbol": null
+      },
+      "claim": {
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+        "decision_scope": "main-lh-i-simulation",
+        "generation": 5,
+        "producer_id": "internal-main"
+      },
+      "snapshot_at": "2026-11-12T13:34:47.068189+00:00",
+      "snapshot_sha256": "2adcb627efea9853c7edde5b6462efed642e09c98f4332f73e646484a5425e57",
+      "window": [
+        {
+          "minute": "2026-11-12T13:30:00+00:00",
+          "observation_sha256": "ed55864387e1dcf35b58cb8b8d1c0d8677960cda21b2b3f368975683d1171c3c"
+        },
+        {
+          "minute": "2026-11-12T13:31:00+00:00",
+          "observation_sha256": "9c80a6de493a30988bc6070dd8f96b5d86f81dc4a7a8cc572ad13de43f6980a8"
+        },
+        {
+          "minute": "2026-11-12T13:32:00+00:00",
+          "observation_sha256": "4cdaf9b32a5e0c5bf3f98230eed8bd2dc4dc40a36f8a43ddd4422a2839a97138"
+        },
+        {
+          "minute": "2026-11-12T13:33:00+00:00",
+          "observation_sha256": "06a80880b32579f272e3a24245e67819eb23dfbf71a149bb5a268d5a59d76965"
+        },
+        {
+          "minute": "2026-11-12T13:34:00+00:00",
+          "observation_sha256": "653e693bb6d47ef445efd69526e5e95bee0fb1672b0ed1ef26a4c439327f2288"
+        }
+      ],
+      "assessment": {
+        "version": "arch008-strategy-data/1",
+        "binding": {
+          "horizon": "intraday",
+          "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+          "scope": {
+            "decision_scope": "main-lh-i-simulation",
+            "instrument": "DCE.I2701"
+          },
+          "strategy_ref": "grok-bot-discretionary-v1",
+          "strategy_version": "intraday-quote-discretionary-v1"
+        },
+        "status": "DATA_SUFFICIENT",
+        "gaps": [],
+        "required_roles": [
+          "strategy",
+          "pre_trade_critic",
+          "portfolio",
+          "risk_analyst"
+        ],
+        "contract_sha256": "097287840f22311bcb0ab722409c30a122c4def0adeabcdf6ee0bb9289df5da6",
+        "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+        "source": "qualified_ram_q4_bid_ask_quotes",
+        "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY"
+      },
+      "chain": [
+        {
+          "role": "main_select",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "Defer pending the four contract-required specialist assessments and a falsifiable protected proposal. The three prior DCE.I2701 simulation trades from maint003-live-pilot recorded losses of CNY 350, 100 and 100 before fees; one stop filled below its recorded level. These account-specific facts warrant caution about costs and protection, but do not establish strategy performance. Complete opportunity/exit replay and untouched post-freeze research remain needed for the separate persistence experiment; its gaps do not block this current-quote contract."
+        },
+        {
+          "role": "strategy",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "NO_ELIGIBLE_CANDIDATE: current quote data passes its exact contract, but a complete protected intent and required independent reviews are unavailable."
+        },
+        {
+          "role": "main_synthesize",
+          "status": "COMPLETED",
+          "input_matches": true,
+          "decision": "DEFER",
+          "summary": "NO_ELIGIBLE_CANDIDATE: preserve Strategy's deferral; required independent reviews and a complete protected intent are absent. The three supplied DCE.I2701 pilot reviews and owner fills/ledgers show realized losses of CNY350, CNY100 and CNY100 plus respective fees of CNY13.605, CNY13.660 and CNY13.640. These prior simulation trades reinforce caution about costs and executable protection, especially the 681.0 stop filled at 678.5, but do not establish performance for this hypothesis. Their source scope remains maint003-live-pilot, limited to the supplied account and instrument. Edge, loss protection and exit outcomes still require research."
+        }
+      ],
+      "retained_old_research": [
+        {
+          "path": "SNAPSHOT.trade_review_inputs[0].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        },
+        {
+          "path": "SNAPSHOT.trade_review_inputs[1].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        },
+        {
+          "path": "SNAPSHOT.trade_review_inputs[2].facts.later_research",
+          "review_ref": "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274",
+          "freeze_event_ref": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "result_event_ref": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+          "freeze_contract": "lh-i-persistence-followup/v1",
+          "freeze_sha256": "5c30c1f46039e8855cb4bba5c1de9abbc314fa1d6dd6c5d8e3b4e8b93f333fdd",
+          "result_sha256": "5b0c35c2ca0f870758f76f6a36c56baaa3100360e226d9bdf31bc84d94d934e3",
+          "verdict": "NEED_MORE_DATA",
+          "data_gaps": [
+            "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+            "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+            "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+            "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+          ]
+        }
+      ],
+      "fan_in": [
+        {
+          "role": "strategy",
+          "status": "DEFERRED",
+          "reason": null
+        },
+        {
+          "role": "pre_trade_critic",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        },
+        {
+          "role": "portfolio",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        },
+        {
+          "role": "risk_analyst",
+          "status": "SKIPPED",
+          "reason": "dependency did not produce a usable artifact"
+        }
+      ],
+      "owner": {
+        "outcome": "DEFER",
+        "reason": "FULL_PLAN_PHASE_REQUIRED"
+      }
+    }
+  ],
+  "independent_distinct_snapshots": true,
+  "source_minute_advance": true,
+  "scope": "Both legitimately dispatched by installed scheduler, no forced model calls. ACCOUNT is canonical resume control event; SYSTEM is restart-gap recovery. Same maintenance intervention must be disclosed.",
+  "assessment": "Actual old frozen NEED_MORE_DATA+gaps retained in all three model inputs while exact current quote contract assesses DATA_SUFFICIENT; downstream reviews correctly skip without KeyError and no candidate/owner execution permission is invented.",
+  "not_passed_yet": [
+    "At least two ordinary SCHEDULE/MARKET mature postresume chains for strongest next-natural-session claim",
+    "LH next day >=2 mature natural chains",
+    "Full-day/trade/learning/profitability overall Acceptance"
+  ],
+  "overall_ARCH008": "IN_PROGRESS/PENDING"
+}

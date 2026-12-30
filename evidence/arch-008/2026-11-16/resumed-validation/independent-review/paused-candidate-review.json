@@ -1,0 +1,28 @@
+{
+  "status": "HISTORICAL_CANDIDATE_REVIEW_ONLY_PENDING_NEW_FREEZE",
+  "recorded_at": "2026-11-16T03:22:46.477021+00:00",
+  "configured_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "source": "evidence/arch-008/2026-11-12/natural-decoupling-verification/provider-deadline-diagnosis/paused-candidate",
+  "findings": [
+    {
+      "id": "REVIEW-RACE-001",
+      "state": "NEEDS_NEW_CANDIDATE_PROBE",
+      "detail": "Original callback sets timed_out unconditionally; timer.cancel does not join running callback. Callback can fire after receipt is assembled or while provider exception/cleanup unwinds. New candidate must freeze outcome atomically and avoid a late timer relabeling a completed receipt or earlier provider failure."
+    },
+    {
+      "id": "REVIEW-CLEANUP-002",
+      "state": "NEEDS_NEW_CANDIDATE_PROBE",
+      "detail": "Original finally rethrows cleanup errors when timed_out false; this may overwrite a successful receipt or original independent transport error. Preserve primary outcome and bounded diagnostics."
+    }
+  ],
+  "positive_static_observations": [
+    "Explicit local marker retains original exception type and wait stage; no backend permanence inferred",
+    "Required-role skip is restricted to LOCAL_TRANSPORT_TIMER and absence of artifact; optional roles excluded via trusted required_roles",
+    "Normal Strategy NO_TRADE/DEFER has no local timer marker, retaining ordinary Main synthesis",
+    "Exception without receipt leaves usage absent and unknown_usage_receipts includes role"
+  ],
+  "historical_test_result": "1753 passed / 2 skipped is preserved historical worker evidence, not new independent run",
+  "authority": "NO_INSTALL_APPROVAL_YET; NO_NATURAL_FIELD_PASS"
+}

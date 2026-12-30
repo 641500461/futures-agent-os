@@ -398,25 +398,30 @@ class StructuredParallelOrchestrator:
             if rounds >= plan.budget.max_rounds:
                 raise BudgetExceeded("collaboration loop hard limit exceeded")
             rounds += 1
-            blocked = [
-                task
-                for task in pending.values()
-                if task.dependencies
-                and all(dependency in executions for dependency in task.dependencies)
-                and any(
-                    executions[dependency].status not in {ParallelTaskStatus.COMPLETED, ParallelTaskStatus.PARTIAL}
-                    for dependency in task.dependencies
-                )
-            ]
-            for task in blocked:
-                executions[task.task_key] = TaskExecution(
-                    task,
-                    ParallelTaskStatus.SKIPPED,
-                    None,
-                    TaskUsage(0, 0, 0, 0),
-                    "dependency did not produce a usable artifact",
-                )
-                pending.pop(task.task_key)
+            # Propagate unusable dependencies to a fixed point before dispatch.
+            # A newly SKIPPED child is an execution record, not a usable artifact.
+            while True:
+                blocked = [
+                    task
+                    for task in pending.values()
+                    if task.dependencies
+                    and all(dependency in executions for dependency in task.dependencies)
+                    and any(
+                        executions[dependency].status not in {ParallelTaskStatus.COMPLETED, ParallelTaskStatus.PARTIAL}
+                        for dependency in task.dependencies
+                    )
+                ]
+                if not blocked:
+                    break
+                for task in blocked:
+                    executions[task.task_key] = TaskExecution(
+                        task,
+                        ParallelTaskStatus.SKIPPED,
+                        None,
+                        TaskUsage(0, 0, 0, 0),
+                        "dependency did not produce a usable artifact",
+                    )
+                    pending.pop(task.task_key)
             ready = [task for task in pending.values() if all(dep in executions for dep in task.dependencies)]
             if not ready:
                 if pending:

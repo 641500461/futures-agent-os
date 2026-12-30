@@ -1,0 +1,81 @@
+{
+  "status": "TECHNICAL_SOURCE_ONLY_INSTALL_PAUSED_NOT_READY_OR_RESUMED",
+  "observed_at": "2026-11-06 12:20:06.214997+08:00",
+  "schema": "0036_arch_008_research_refresh",
+  "generation": 14,
+  "producer_state": "PAUSED_NEW_OPEN",
+  "config_prefix7": "0e78c53",
+  "14_role_bundle_prefix7": "658a2ac",
+  "research_profile_prefix7": "7a56f87",
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "source_publications": 1,
+  "proposal_publications": 0,
+  "research_experiment_publications": 0,
+  "refresh_window": "UNKNOWN_TERMINAL_TWO_FAILED_ATTEMPTS_NO_THIRD",
+  "worker_last_observation": "NO_NEW_WORK",
+  "four_pids_parent_observed": [
+    68775,
+    69013,
+    69016,
+    69019
+  ],
+  "files_installed": {
+    "/Users/qiu/work/futures-agent-os/.runtime/arch007-installed-runtime.json": "60fdc6e",
+    "/Users/qiu/Library/LaunchAgents/sg.fao.arch007.delivery.plist": "2fbf55a",
+    "/Users/qiu/Library/LaunchAgents/sg.fao.arch008.research-refresh.plist": "9f96f7b",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/refresh-activation-ACTIVE-20261106-v1.json": "7b6c081"
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "daily_trading_date": "2026-11-06"
+  },
+  "counts": {
+    "grok_simulation_account": 1,
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_lot": 0,
+    "grok_simulation_ledger": 3,
+    "grok_operator_daily_report": 21,
+    "grok_operator_weekly_report": 6,
+    "grok_operator_work": 2234,
+    "grok_channel_receipt": 134,
+    "arch_legacy_work_transfer": 1505,
+    "arch_learning_episode": 0,
+    "arch_learning_freeze": 0,
+    "arch_learning_result": 0
+  },
+  "private_evidence_refs": [
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/four-paused-running-20261106-readback.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/research-installed-20261106-installed.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/source-published-20261106-source-published.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/manual-window-sealed-20261106-manual-import.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-service-stop-20261106-private.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-service-stop-after-ack-20261106-private.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-service-start-paused-20261106-private.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-service-start-verified-20261106-private.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-g14-transition-20261106-private.json",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/root-g14-transition-venv-20261106-private.json"
+  ],
+  "anomalies_preserved": [
+    "Initial SERVICE_STOP_UNACKNOWLEDGED; actual delayedack and noPID proof retained; subsequent SERVICE_STOP_UNVERIFIED is not rewritten as successful stop response.",
+    "Initial SERVICE_START_UNVERIFIED retained; second canonicalverifiedstart actualOK and newPID proves running.",
+    "First producertransition entrypoint import failure happened beforeDB mutation; subsequent canonicalCAS succeededg14."
+  ],
+  "readiness_pending": [
+    "13:30 actualfreshconsumedAGQ4",
+    "naturalpausedMain fullsource/compactinput traces and budgets",
+    "independentpausedready",
+    "canonicalg15ACTIVE then guardedresume"
+  ],
+  "field_A04_A08": "PENDING; no new nativehypothesis/currenttools/trades/learning proof",
+  "planner_production_actions": false,
+  "actual_root_production_actions": true,
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED"
+}

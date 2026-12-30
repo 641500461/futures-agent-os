@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-11-02T14:35:11.975761+00:00",
+  "first_delivery_bootstrap": {
+    "exit_code": 5,
+    "reason": "asynchronous unload; confirmed absent then retry exit0"
+  },
+  "current": {
+    "sg.fao.arch007.learning": {
+      "exit_code": 0,
+      "state": [
+        "state = running",
+        "pid = 67283",
+        "last exit code = (never exited)",
+        "state = active",
+        "state = active"
+      ]
+    },
+    "sg.fao.arch007.delivery": {
+      "exit_code": 0,
+      "state": [
+        "state = running",
+        "pid = 69165",
+        "last exit code = (never exited)",
+        "state = active",
+        "state = active"
+      ]
+    },
+    "com.qiu.futures-agent-os.simulation": {
+      "exit_code": 0,
+      "state": [
+        "state = running",
+        "pid = 66125",
+        "last exit code = (never exited)",
+        "state = active",
+        "state = active"
+      ]
+    }
+  },
+  "learning_last_stdout": [
+    "{\"step\": 38, \"work\": null, \"boundary\": \"LEARNING_ONLY_NO_TRADING_AUTHORITY\"}",
+    "{\"step\": 39, \"work\": null, \"boundary\": \"LEARNING_ONLY_NO_TRADING_AUTHORITY\"}"
+  ],
+  "learning_stderr_empty": true,
+  "delivery_last_stdout": [
+    "{\"schema\": \"arch006.channel-worker.v1\", \"step\": 27, \"result\": {\"recorded\": 0, \"processed\": 0, \"escalations\": 0, \"delivery_level\": \"RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK\"}}",
+    "{\"schema\": \"arch006.channel-worker.v1\", \"step\": 28, \"result\": {\"recorded\": 0, \"processed\": 0, \"escalations\": 0, \"delivery_level\": \"RECORDED_ONLY_UNTIL_BOT_PULL_AND_EXACT_ACK\"}}"
+  ],
+  "delivery_stderr_empty": true
+}

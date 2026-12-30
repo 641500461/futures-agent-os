@@ -1,0 +1,21 @@
+{
+  "purpose": "Explanatory stress test on the six secondary portfolios surviving the originally defined economic and tail gates, after seeing the results. Entry times known to matter. No new rule, tier, ranking or promotion. No probability or independent out-of-sample claim.",
+  "starts": [
+    2021,
+    2023
+  ],
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "windows": [
+    "plus5",
+    "plus10",
+    "delay"
+  ],
+  "method": "Keep the original signal, ranking, budget, meeting order and stressed fee assumptions. For each window run all 32 subsets of markets trading at that later open, all others retain original entry times. For every subset recalculate the portfolio calendar, admissions, occupancy, gaps, fees, slippage and net P&L. Verify none and all against the prior scenario ledgers. Charge every entry through the scenario's own fill and exit. Late attempts preserve same-day reservation. The third window means next exchange quarter with a recess if necessary.",
+  "effects": "Measure both a one-product delay and the effect averaged over all 120 permutations of the five products. Compute these exact marginal contributions on net, worst calendar segment, drawdown, trade count and after removing best year then three largest remaining gains. The sum of the five contributions must reproduce the all-delayed difference in integer fen before rounding. These describe mechanism sensitivity and do not select a preferred latency."
+}

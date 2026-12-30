@@ -1,0 +1,45 @@
+{
+  "schema_version": "arch008-independent-current-native-observation/1",
+  "reviewed_at": "2026-11-04T16:31:13.919890+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_ACTUAL_CURRENT_NATIVE_RESEARCH_DECLINE_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "actual_result_ref": ".runtime/arch008-research-inputs/root-current-native-result.json",
+  "actual_catalog_ref": ".runtime/arch008-research-inputs/current-native-v1/catalog.json",
+  "actual_run_ref": ".runtime/arch008-research-inputs/current-native-v1/catalog.run.json",
+  "actual_provider_response_observed": true,
+  "provider_status": "completed",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "latency_ms": 10463,
+  "input_tokens": 15074,
+  "output_tokens": 110,
+  "total_tokens": 15184,
+  "generation_status": "DECLINE_NO_SUPPORTED_HYPOTHESIS",
+  "generated_hypotheses": 0,
+  "eligible_proposals": 0,
+  "validation_failures": 0,
+  "actual_response_reason_summary": "The episode supplies no historical observations/supporting evidence for daily-close momentum continuation in NOISE; supported parameters and evaluation criteria do not themselves motivate a defensible hypothesis.",
+  "checks": {
+    "actual_request_hash_recomputed_matches_receipt": true,
+    "request_same_as_gated_preflight": true,
+    "passive_no_server_requests_dynamic_tools_or_reroutes": true,
+    "all21_source_freeze_hashes_still_match": true,
+    "within_timeout_and_locally_observed_token_limits": true,
+    "no_current_tools_or_publication_or_activation": true
+  },
+  "consequences": [
+    "No actual supported current hypothesis exists and no current five-tool execution gate is applicable.",
+    "Do not synthesize an idea or retry simply to obtain ACCEPT/PASS.",
+    "Current domain episode exposes references/regime but no numerical historical observation summary; a separately reviewed deterministic evidence projection could address this input limitation without manufacturing an edge.",
+    "Current data access and typed authorization remain valid; neither a research decline nor the data alone qualifies a strategy."
+  ],
+  "historical_limited_raw_REJECT_preserved": true,
+  "production_mutations": false,
+  "reviewer_new_provider_calls": 0
+}

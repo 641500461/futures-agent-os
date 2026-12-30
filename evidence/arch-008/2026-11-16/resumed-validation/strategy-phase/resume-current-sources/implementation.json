@@ -1,0 +1,41 @@
+{
+  "task": "ARCH-008 g7 current-source control recovery",
+  "implementation_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "routing": "Policy rule 7 escalation after repeated controlled-deployment acceptance failure; current-source freshness and canonical control recovery span runtime, SQL and source calendar.",
+  "scope": "main-lh-i-simulation, LH2701 and I2701, g7 Mode4",
+  "candidate": ".runtime/arch008-ram-pair-candidate",
+  "evidence_sha256": {
+    "controller.py": "314bfaae9c4474f8456d1c0811c8b04ea09e5b54cc7ec8d4cb76b5471c27743c",
+    "manifest.json": "8ff45782933e078834d8e19ff9ba8cd837fc9f7d25611a3607a3254c62b1c3d2",
+    "PROTOCOL.md": "8f8d11a29a53b3d02445a12e9dac2cdc848b34f3a5cec7b5eabc6be42cd01c05",
+    "candidate.patch": "5c19353e28faf1aa7d7151209df51980e8976792f233727156af723a542296a2",
+    "review-inputs.sha256": "c8cc47097915d7725898d2359d3393cfdbdbe3f23b3b37bfce89060621dbf515",
+    "final-sql-tests.xml": "8c82e07247d46e42367601dd62d45eb4c73d16672c256f1682dc103482513ab8",
+    "full-tests.xml": "1cee8cdfb7874fa597c72fb0ce6ab787dbf72bb313709adddbbde344e6589c11",
+    "rehearsal-installed-tests.log": "52109eedd2039c1604aa804259748acdf7465ede10412a364b9084fa293edef8",
+    "mypy-targeted.log": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+    "dated-days.json": "8bacdcb936f0f7f6f49f2b75a96e601493485010053eae4d0d6b9789cdad6f39",
+    "dated-session-match.json": "01cb2a89b560cbe51d9da09d8a9776eb22d8f6211ef80185be2d41910f952179"
+  },
+  "verification": {
+    "complete_candidate_regression": "1776 passed, 2 skipped",
+    "isolated_migrated_sql_final": "22 passed in 203.25s",
+    "installed_rehearsal": "72 passed",
+    "mypy_changed_adapters": "2 source files passed"
+  },
+  "boundaries": {
+    "active_phase": "current applicable certificates from same-PID ingress and current real scheduler health; existing 30s cutoff",
+    "closed_session": "November 16 calendar and retained source commitments only, within the frozen protocol window; no instrument or execution readiness certified",
+    "natural_field_acceptance": "postresume g7 2+2 requires separate actual ordinary runs",
+    "implementation_actions": "isolated tests and read-only diagnosis, no production control, writes or model calls"
+  },
+  "retained_earlier_attempts": [
+    "full-before-fixture-path-repair.log",
+    "sql-tests.log",
+    "health-sql-tests.log",
+    "closed-sql-tests.log"
+  ],
+  "final_review": "Independent reviewer reports 22 SQL + 7 edge cases passed. Formal verdict tracked separately in independent-review."
+}

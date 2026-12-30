@@ -1,0 +1,83 @@
+{
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "created_at": "2026-11-12T09:55:48.140534+00:00",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider": "NOT_EXPOSED",
+  "files": [
+    {
+      "path": "config/execution-policy.json",
+      "source_before_sha256": "14bf4df20857298b658e6f6b52a802c30f21c67543bb5a70f510958a5b235ab4",
+      "candidate_sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+    },
+    {
+      "path": "src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "source_before_sha256": "c89c51dca9504d074bd1b8799c9a5f1e22bb4756c2395053277d049f0cc352f9",
+      "candidate_sha256": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce"
+    },
+    {
+      "path": "src/futures_agent_os/agent_orchestration/arch_full_phase.py",
+      "source_before_sha256": "988caa8933c610df5366e6a93cbc69a798f78478660ceffac09308365f2fb0e5",
+      "candidate_sha256": "0e54642a32725e83d112d065c3bc270610a9d7f114c2866a922f32a7f9728f99"
+    },
+    {
+      "path": "src/futures_agent_os/agent_orchestration/internal_runtime.py",
+      "source_before_sha256": "a18ce90e2992744ee5f56ba5ac6eb449f06ce3e3527d5aef327eb2f81fecd3aa",
+      "candidate_sha256": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5"
+    },
+    {
+      "path": "src/futures_agent_os/agent_orchestration/research_proposals.py",
+      "source_before_sha256": "1329c00251775fc2b9f09d859ce578c18a131f45edbdb0cec7a9fe6db2b16a44",
+      "candidate_sha256": "d1419c76b45270e9d331c5488d66e02aaaf768fba0691e205dc5b704de7da8af"
+    },
+    {
+      "path": "src/futures_agent_os/agent_orchestration/strategy_data_requirements.py",
+      "source_before_sha256": null,
+      "candidate_sha256": "70a53ca4ad37f1029441eb63e7a475993c3fb3216742ec2c17e807957e65c8fa"
+    },
+    {
+      "path": "tests/contract/test_arch_008_strategy_data_graph.py",
+      "source_before_sha256": null,
+      "candidate_sha256": "d19eadaea7ef613a2ba200cf78952dac97ffb32c573fed46dea7ee39320779df"
+    },
+    {
+      "path": "tests/contract/test_arch_008_strategy_data_requirements.py",
+      "source_before_sha256": null,
+      "candidate_sha256": "05ca4dbd40fa454631cefa32affb879dd3e6424d6348e3d51b6bca16fb8b0766"
+    },
+    {
+      "path": "tests/fixtures/arch008-legacy-expert-contracts.json",
+      "source_before_sha256": null,
+      "candidate_sha256": "595ad1003ed5c9c7ef0fbf9a3684aef41dca82993b1392c8e8bc783b428fa865"
+    },
+    {
+      "path": "tests/fixtures/arch008-strategy-data-policy.json",
+      "source_before_sha256": null,
+      "candidate_sha256": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+    },
+    {
+      "path": "tests/integration/test_arch_008_strategy_data_owner_postgresql.py",
+      "source_before_sha256": null,
+      "candidate_sha256": "dc58824cadacd1445b285fd7e01fd93b190432fc0bf06573566393e1f0870f02"
+    }
+  ],
+  "new_prompt_roles": [
+    "main_select",
+    "main_synthesize",
+    "market_regime",
+    "research",
+    "strategy"
+  ],
+  "legacy_profiles_unchanged": 45,
+  "schema_changes": false,
+  "production_changed": false,
+  "scope": "ARCH-008 research/simulation LH2701 I2701 only",
+  "test_commands": {
+    "targeted": "PYTHONPATH=.runtime/arch008-strategy-data-candidate/src:tests/contract:.runtime/arch008-strategy-data-candidate/tests/contract .venv/bin/python -m pytest .runtime/arch008-strategy-data-candidate/tests/contract -q",
+    "full": "PYTHONPATH=.runtime/arch008-strategy-data-candidate/src:tests/contract:.runtime/arch008-strategy-data-candidate/tests/contract .venv/bin/python -m pytest tests/contract tests/property tests/unit .runtime/arch008-strategy-data-candidate/tests/contract -q"
+  },
+  "post_review_format_only": {
+    "file": "tests/integration/test_arch_008_strategy_data_owner_postgresql.py",
+    "ast_unchanged": true
+  }
+}

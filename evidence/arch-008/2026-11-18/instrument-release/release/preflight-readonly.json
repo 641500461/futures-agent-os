@@ -1,0 +1,78 @@
+{
+  "fao_maint003_pilot": {
+    "database": "fao_maint003_pilot",
+    "observed_at": "2026-11-18T19:58:08.905889+08:00",
+    "schema": [
+      {
+        "version_num": "0037_arch_008_contract_reference"
+      }
+    ],
+    "control": [
+      {
+        "paused": false,
+        "fenced": false,
+        "request_id": "arch008-synth50-20261118-resume"
+      }
+    ],
+    "producer": [
+      {
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "decision_scope": "main-lh-i-simulation",
+        "producer_id": "internal-main",
+        "generation": 9,
+        "state": "ACTIVE",
+        "config_version": "2fda451dc8df7ce909ef2f1c59991ef044d621b1a62f248669e05a1c402ee0b9"
+      }
+    ],
+    "exposure": [
+      {
+        "lots": 0,
+        "working": 0
+      }
+    ],
+    "service": [
+      {
+        "status": "RUNNING",
+        "heartbeat_at": "2026-11-18 14:59:58.802636+08:00"
+      }
+    ]
+  },
+  "fao_grok_simulation": {
+    "database": "fao_grok_simulation",
+    "observed_at": "2026-11-18T19:58:08.951353+08:00",
+    "schema": [
+      {
+        "version_num": "0036_arch_008_research_refresh"
+      }
+    ],
+    "control": [
+      {
+        "paused": false,
+        "fenced": false,
+        "request_id": "maint002-resume-20261110"
+      }
+    ],
+    "producer": [
+      {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "decision_scope": "prod-ag2612-simulation",
+        "producer_id": "internal-main",
+        "generation": 20,
+        "state": "ACTIVE",
+        "config_version": "cabb18f5b164e828ebb92ee945d0516cd98cb589d887723561916b618305a8bc"
+      }
+    ],
+    "exposure": [
+      {
+        "lots": 0,
+        "working": 0
+      }
+    ],
+    "service": [
+      {
+        "status": "RECOVERING",
+        "heartbeat_at": "2026-11-18 19:57:54.663772+08:00"
+      }
+    ]
+  }
+}

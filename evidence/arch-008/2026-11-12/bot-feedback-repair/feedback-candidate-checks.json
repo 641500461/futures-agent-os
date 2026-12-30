@@ -1,0 +1,55 @@
+{
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "deployed": false,
+  "files": {
+    "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py": "b662ce55824f1ecf229a1703613edcf6119d38d5bc04233ee74d9420de68ead5",
+    "tests/unit/test_lh_i_operator_overview.py": "7a6189c72d7bf73869dac5eddf1360db97a4ba181ad5e456b47d1282d24f3abe",
+    "tests/unit/test_lh_i_installed_channel.py": "b5a80d053970c2006d8b032bb07966dc9ce2b69f834dc848928cb6f0b62a35bf",
+    "tests/integration/test_lh_i_overview_postgresql.py": "cf4976d7f60dbcbb9eb7cca479df0f394a12a950445c1851b9804c0ccb948a49",
+    ".runtime/arch008-bot-feedback-candidate/arch007_installed_channel.py": "8dd6c332453e76b888f96d795bbaeaf28d39111345ec8bb96d98e033bdd7e71b",
+    ".runtime/arch008-bot-feedback-candidate/skills/futures-agent-os-installed-channel/SKILL.md": "1f5eac9b3f55c7717d742d7674e9e09ec6af10cdb11f58453f5ff237b56298b5"
+  },
+  "checks": {
+    "new_unit_and_wrapper": "14 passed",
+    "old_overview": "10 passed prior to wrapper installation",
+    "sql_projection": "1 passed against new dedicated arch008_bot_overview_test_reviewfinal_20261112",
+    "ruff": "passed",
+    "mypy": "1 source passed"
+  },
+  "readonly_field_output": ".runtime/arch008-bot-feedback-candidate/overview.json",
+  "output_bytes": 34283,
+  "disposable_database_cleanup": [
+    {
+      "database": "arch008_bot_overview_test_20261112",
+      "command": "dropdb -h /tmp arch008_bot_overview_test_20261112",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "database": "arch008_bot_overview_test_final_20261112",
+      "command": "dropdb -h /tmp arch008_bot_overview_test_final_20261112",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "database": "arch008_bot_overview_test_frozen_20261112",
+      "command": "dropdb -h /tmp arch008_bot_overview_test_frozen_20261112",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "database": "arch008_bot_overview_test_reviewfinal_20261112",
+      "command": "dropdb -h /tmp arch008_bot_overview_test_reviewfinal_20261112",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "sql_reproduction": {
+    "requires": "fresh empty dedicated database; fixture refuses preexisting projection tables",
+    "create_command": "createdb -h /tmp arch008_bot_overview_test_reviewfinal_20261112",
+    "test_command": "FAO_LH_I_OVERVIEW_TEST_URL='postgresql+psycopg://qiu@/arch008_bot_overview_test_reviewfinal_20261112?host=/tmp' uv run pytest tests/integration/test_lh_i_overview_postgresql.py -q",
+    "cleanup_command": "dropdb -h /tmp arch008_bot_overview_test_reviewfinal_20261112"
+  }
+}

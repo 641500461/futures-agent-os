@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>@@TITLE@@ · 期货研究</title>
+<style>
+:root{--paper:#f3f5f5;--ink:#152e37;--teal:#096c66;--hair:#dfE6e6;--muted:#536b74;--amber:#ad5c13;--red:#af3f29;--fog:#edf6f3}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body,header{min-width:1030px}main,header>div,.controls>div{width:calc(100% - 76px);max-width:1470px;margin:auto}
+header{background:#11333e;color:#f4fffc}header>div,.flex,.controls>div{display:flex;align-items:center;gap:12px}
+header>div{height:58px}header b{letter-spacing:2px;font-size:14px}header small{color:#b6cfce}
+header a{color:#e4f3f0;padding:6px 9px;border-radius:6px}header a:hover,header a.here{background:#31515a;text-decoration:none}
+header a.here{box-shadow:inset 0 -2px #81e6cb}.push{margin-left:auto}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.controls{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--hair);box-shadow:0 4px 18px #102b3505}
+.controls>div{padding:12px 0;gap:14px}
+label,small,.muted,p,footer{color:var(--muted)}small{font-size:12px}
+button,select,input{font:inherit;background:white;border:1px solid #c5d2d3;color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#178577}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e5aa61}
+select{margin-left:7px;height:33px;font-size:13px}
+#policy{max-width:332px;font-weight:600}#jump{font-weight:600;background:var(--teal);border-radius:6px;color:white;padding:6px 13px;white-space:nowrap}
+input{width:156px;cursor:text}.subtitle{margin:4px 0 13px}.hero{padding:23px 0 4px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.2px}h2{font-size:17px;line-height:1.45}h3{font-size:15px}p{line-height:1.76}
+h2+p,.intro{margin:6px 0 10px;font-size:13px}
+.pill{font-size:12px;font-weight:550;color:var(--teal);background:#ddf1ea;border-radius:4px;padding:4px 8px;white-space:nowrap}
+.pill.warn{color:#864913;background:#fcf0d9}.num{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);background:white;border-radius:12px;border:1px solid var(--hair);padding:17px 0}
+.cards>div{padding:2px 18px;border-left:1px solid var(--hair)}.cards>div:first-child{border:0}
+.cards strong{font-size:clamp(20px,1.75vw,29px);letter-spacing:-.5px;line-height:1.48;display:block}.cards small{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(362px,1fr);gap:15px}.grid.equal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+section,details.box{margin-top:15px;border:1px solid var(--hair);border-radius:11px;padding:18px 20px;background:#fff;min-width:0}
+section>p:last-child{margin-top:9px;font-size:13px}
+.grid section{height:calc(100% - 15px)}
+.table{max-width:100%;overflow:auto;margin-top:10px;border-radius:5px;scrollbar-width:thin}
+table{font-size:13px;border-collapse:separate;border-spacing:0;text-align:right;width:100%;white-space:nowrap}
+th{position:sticky;top:0;background:#edf2f2;color:#486169;z-index:1;font-weight:500}
+th,td{padding:8px 10px;border-bottom:1px solid #e8eeee}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:none}tbody tr:hover,tbody tr.selected{background:#eaf6f2}tr[data-act]{cursor:pointer}
+td button{padding:0;border:none;background:none;color:var(--teal);font-weight:550}
+td button:hover{text-decoration:underline}.tall{max-height:446px}.short{max-height:335px}
+.pos{color:var(--teal)}.neg{color:var(--red)}.alert{color:var(--amber)}
+.plot{padding:4px 0 0}.plot svg{display:block;width:100%;height:auto;overflow:visible}.plot text{font-size:12px;fill:#526d75}
+.legend{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}.legend span:before{content:"";display:inline-block;width:13px;height:4px;background:var(--key);vertical-align:middle;border-radius:2px;margin-right:6px}
+.notice{padding:12px 16px;background:#e6efed;border-radius:8px;margin-top:14px;font-size:13px;line-height:1.76}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin:15px 0}
+.kv div{display:flex;gap:7px;justify-content:space-between;align-items:baseline;border-bottom:1px solid #edf1f1;padding-bottom:6px}
+.kv b{font-size:14px;font-weight:600}.kv span{font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:12px}.rule{margin:6px 0}
+.bar{display:inline-block;width:87px;text-align:left;margin-right:8px;height:7px;vertical-align:2px;background:#eef2f2;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#70ad9e}
+code{font-size:12px;color:#576e79}footer{padding:20px 0 38px;font-size:13px;line-height:1.9}
+#inspect{border-top:3px solid #227f73}
+#inspect p{font-size:13px}.tools{flex-wrap:wrap;margin:12px 0 4px}.tools label{font-size:13px}
+details p{font-size:13px}.disclose{padding-top:10px;border-top:1px solid var(--hair);margin-top:12px}
+@media(max-width:1190px){main,header>div,.controls>div{width:calc(100% - 40px)}.controls>div{gap:8px}#policy{max-width:282px}section{padding:15px}th,td{padding:7px 8px}header small{display:none}.cards>div{padding:0 12px}.flex{gap:8px}}
+</style></head>
+<body data-mode="@@TAB@@">
+<header><div id="nav"></div></header>
+<div class="controls"><div><label>研究账户<select id="policy"></select></label><label>空仓起点<select id="year"><option>2021</option><option>2023</option></select></label><label>成本<select id="fee"><option value="stress">加压 · 每边两跳</option><option value="base">基础 · 每边一跳</option></select></label><a class="push" href="#allocation">手数与保证金</a><a id="jump"></a></div></div>
+<main><div id="summary"></div><div id="focus"></div><div id="allocation"></div><div id="detail"></div><div id="safety"></div>
+<footer id="foot"></footer></main>
+<script type="application/json" id="raw">@@DATA@@</script><script>@@SCRIPT@@</script>
+</body></html>

@@ -1,0 +1,78 @@
+{
+  "schema_version": "arch008-independent-interim-installed-research-review/1",
+  "reviewed_at": "2026-11-06T04:22:37.503264+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_TECHNICAL_SOURCE_ONLY_INSTALLATION_WHILE_PAUSED_NOT_RESUME_READINESS",
+  "task_status": "IN_PROGRESS_PENDING",
+  "root_four_service_snapshot_ref": ".runtime/arch008-research-inputs/four-paused-running-20261106-readback.json",
+  "independent_private_projection_ref": ".runtime/arch008-research-inputs/independent-installed-projection-20261106.json",
+  "independent_probe": {
+    "at": "2026-11-06 12:22:15.308541+08:00",
+    "mvcc_snapshot": "3137436:3137436:",
+    "isolation": "READ ONLY REPEATABLE READ",
+    "server_default_transaction_read_only": "on",
+    "statement_timeout_ms": 10000,
+    "writes": 0
+  },
+  "installed_facts": {
+    "schema": "0036_arch_008_research_refresh",
+    "sole_producer": "internal-main",
+    "generation": 14,
+    "state": "PAUSED_NEW_OPEN",
+    "config_prefix7": "0e78c53",
+    "account_paused": true,
+    "stop_fence_present": false,
+    "four_actual_pids_from_root_snapshot": [
+      68775,
+      69013,
+      69016,
+      69019
+    ],
+    "research_profile_prefix7": "7a56f87",
+    "trading_bundle_prefix7": "658a2ac"
+  },
+  "same_snapshot_research_projection": {
+    "status": "READY",
+    "instrument": "SHFE.AG2612",
+    "native_duration_seconds": 86400,
+    "count": 40,
+    "first_closed_day": "2026-09-03",
+    "last_closed_day": "2026-11-05",
+    "permitted_uses": [
+      "BACKTEST",
+      "LOCAL_RAW_RETENTION",
+      "RESEARCH",
+      "SIMULATION_DECISION"
+    ],
+    "decision_use_eligible": true,
+    "execution_authority": false,
+    "production_published_at": "2026-11-06T12:17:01.965207+08:00",
+    "source_verified_manifest_prefix7": "0c8b0e8",
+    "proposal_entries": 0,
+    "experiment_results": 0
+  },
+  "budget_seal": {
+    "jobs": 1,
+    "current_window_state": "UNKNOWN",
+    "model_reserved_at_present": true,
+    "input_sha256_matches_full_checkpoint": true,
+    "preserved_failed_attempts": 2,
+    "source_attempts_by_worker": 0,
+    "worker_native_outcome_receipts": 0,
+    "third_current_call": false
+  },
+  "limitations": [
+    "Research Q2 READY/use permission is not qualified strategy, current edge or fresh Q4 execution readiness.",
+    "Lunch RECOVERING/morning quote remains expected; fresh13:30 ownerQ4 and natural new-process Main/request/fullsnapshot/budget proof pending.",
+    "g15 ACTIVE and canonical resume require separate independent readiness gate.",
+    "No actual current hypothesis/experiment, autonomous new-window origination or natural field trade/review/learning proof yet.",
+    "Overall ARCH008 remains IN_PROGRESS/PENDING."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

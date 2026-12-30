@@ -1,0 +1,107 @@
+{
+  "task": "ARCH-008",
+  "status": "ACCEPT_BOUNDED_READ_ONLY_OBSERVER_ONLY",
+  "reviewer": {
+    "role": "independent reviewer",
+    "delegation_identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "runtime_exact_model_metadata": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "checked_at": "2026-11-12T10:26:58.427002+00:00",
+  "reviewed_documents": [
+    "AGENTS.md",
+    "docs/DEVELOPMENT-MODEL-POLICY.md",
+    "docs/HANDOFF.md",
+    "docs/ROADMAP.md",
+    "docs/SYSTEM-ARCHITECTURE-RESTORATION-PLAN.md sections 3-5",
+    "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md",
+    "docs/ARCH-003-EXPERT-SHADOW.md strategy-specific data applicability",
+    "docs/ARCH-004-OWNER-RUNBOOK.md",
+    "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json"
+  ],
+  "acceptance_plan": "acceptance-plan.json",
+  "no_production_actions": true,
+  "observer_code_review": "PENDING_IMPLEMENTER_FILES",
+  "field_evidence_review": "PENDING_NEXT_NATURAL_SESSION",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "source_review": {
+    "reviewed_at": "2026-11-12T10:30:55.288147+00:00",
+    "offline_pytest": "25 passed; independent execution exit 0",
+    "sql_schema": "Verified 0012/0027/0029/0033 declarations for selected columns; correct expert_trace producer_claim JSON and OPPORTUNITY_SCAN kind",
+    "runtime_shape": "Verified arch_experts.invoke task_key role + content LLM_PROVIDER/status/input/output and InternalOwner top-level candidate projection",
+    "read_only": "RR READ ONLY transaction + driver default_transaction_read_only + SELECT-only helper; explicit pilot DB/account/scope/config/gen; no model/owner/service/notification APIs",
+    "required_fixes": [
+      "Separate DATA_SUFFICIENT real Main/Strategy/Synthesis analysis maturity from mandatory candidate trade-review readiness; legitimate Strategy NO_TRADE must remain observable",
+      "Surface latest real LLM including new failure/immaturity separately from historical successful mature run",
+      "Latest scope diagnostics must account for no-producer-claim pre-pin short circuits, or explicitly name latest exact-claimed and retain separate scope latest diagnostics"
+    ],
+    "scope": "Source/fixture acceptance only; no production query or watch executed by reviewer",
+    "overall": "IN_PROGRESS/PENDING",
+    "required_fixes_status": "ALL_THREE_RESOLVED"
+  },
+  "reviewed_at": "2026-11-12T10:32:02.803958+00:00",
+  "independent_offline_tests": {
+    "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-12/natural-decoupling-verification/test_observer.py",
+    "passed": 26,
+    "exit_code": 0,
+    "ruff": "PASS"
+  },
+  "independent_production_one_shot": {
+    "output": "independent-preflight/",
+    "exit_code": 0,
+    "read_only": "on",
+    "isolation": "repeatable read",
+    "exact_database": "fao_maint003_pilot",
+    "producer": [
+      {
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+        "generation": 5,
+        "producer_id": "internal-main",
+        "state": "ACTIVE"
+      }
+    ],
+    "mode": [
+      {
+        "expires_at": "2026-12-11 00:00:00+08:00",
+        "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+        "version": 3
+      }
+    ],
+    "control": [
+      {
+        "fenced": false,
+        "paused": false
+      }
+    ],
+    "service": [
+      {
+        "heartbeat_at": "2026-11-12 18:04:26.018245+08:00",
+        "last_quote_at": "2026-11-12 14:59:59.555482+08:00",
+        "started_at": "2026-11-12 18:04:26.018245+08:00",
+        "status": "RECOVERING"
+      }
+    ],
+    "economic_findings": [],
+    "natural_runs": 0,
+    "interpretation": "Closed-session query execution proves SQL column/type/transaction compatibility, not future open, mature model graph or execution readiness"
+  },
+  "resolved_findings": [
+    "Analysis maturity separate from candidate review readiness, missing mandatory trade reviews retained; execution readiness NOT_CERTIFIED",
+    "latest_actual_llm, latest_exact_claimed_workflow and latest_mature_llm_analysis separate",
+    "latest_scope_workflows_diagnostic_only includes missing or different claims and never counts for maturity"
+  ],
+  "source_sha256": {
+    "observer.py": "ef1b94990adc54ba451838e161208a161accc0d99be5357b7345b4d839749eee",
+    "test_observer.py": "1c9ddd2f61e6f4aca8db1300325e3ba264b8bea2e41d9bd0be0e26b698158b96",
+    "plan.json": "8131a276f96fb4a934636e66570703a8d3fc03caf3ac28dcf6ad889ef00fec75"
+  },
+  "limits": [
+    "Only read-only bounded collector source/SQL preflight accepted; ROOT may run reviewed watch with explicit unchanged baseline/session/hard stop",
+    "All real invocation inputs/outputs/fan-in/summary require independent review before natural subtask verdict; maturity_candidate is triage",
+    "No model triggers, controls, owner writes or notification calls by reviewer",
+    "ARCH-008 overall IN_PROGRESS/PENDING; next natural sessions PENDING"
+  ]
+}

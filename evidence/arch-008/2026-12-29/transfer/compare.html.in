@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{color-scheme:light;--ink:#142d36;--muted:#506872;--sub:#e0e7e6;--t:#087062;--rust:#ac452e;--faint:#edf6f3;--paper:#f2f4f3;--dark:#122f38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px;font-variant-numeric:tabular-nums}
+.wrap{width:min(1216px,94%);margin:auto}
+header{background:var(--dark);color:#fff;padding:27px 0 29px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.1vw,39px);line-height:1.38;font-weight:620;letter-spacing:.01em;margin:12px 0 8px}
+h2{font-size:clamp(19px,2vw,23px);font-weight:620;line-height:1.42;letter-spacing:.01em}
+h3{font-size:16px;line-height:1.5;margin:18px 0 7px}
+header p{color:#d3e2e4;max-width:1090px;font-size:15px}
+.row,.rowleft,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row{justify-content:space-between}
+.tag{font-size:12px;letter-spacing:.13em;color:#a5dfcd;font-weight:600}
+.flag{font-size:13px;color:#ffdda4;letter-spacing:.04em}
+a{color:var(--t);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--rust)}
+header a{color:#e7f9f2;text-decoration-color:#6f9e99}header a:hover{color:#ffdda4}
+.tools{padding:14px 0;background:var(--paper);z-index:4}
+label{display:inline-flex;align-items:center;gap:8px;font-weight:520;font-size:13px}
+select,button{font-family:inherit;font-size:14px;color:var(--ink);border:1px solid #afbfbd;background:white;padding:8px 11px;border-radius:6px;cursor:pointer}
+button.active,button:hover{background:#e1f1ec;border-color:#5e948b;color:#074d45}
+select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #cc7e39;outline-offset:3px}
+select{max-width:100%}
+.statgrid,.facts,.twocol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.statgrid{margin-top:0}
+.stat{background:white;border:1px solid var(--sub);border-radius:11px;padding:16px 19px}
+.stat div,.muted,small,footer{color:var(--muted)}
+.stat strong{display:block;font-size:clamp(20px,2.15vw,29px);font-weight:610;line-height:1.48;white-space:nowrap;letter-spacing:-.03em}
+.stat small,small{display:block;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+main{padding-bottom:18px}
+section{background:white;border:1px solid var(--sub);border-radius:12px;padding:22px 23px;margin:14px auto;scroll-margin-top:12px}
+.lead{margin:7px 0 12px;color:var(--muted);font-size:14px}
+.flagline{display:flex;gap:12px;align-items:baseline} .num{font-weight:640;color:var(--t);font-size:13px;letter-spacing:.04em}
+.memo{border-left:3px solid var(--t);padding:10px 15px;background:var(--faint);margin:12px 0 4px;font-size:14px}
+.warn{border-left-color:#ca7646;background:#fdf5ed}
+.chart{min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:20px;justify-content:center;color:var(--muted);margin:5px auto 2px;flex-wrap:wrap}
+.dot{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--sub);border-radius:8px;margin:10px 0 8px;overscroll-behavior-inline:contain}
+table{border-collapse:separate;border-spacing:0;white-space:nowrap;width:100%;line-height:1.6;font-size:13px}
+td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e6eceb;background:white}
+th{font-weight:580;font-size:12px;color:#3a565e;background:#f1f5f4}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;z-index:1;border-right:1px solid #e0e5e5}
+tbody tr.selected td{background:#e9f6f1}
+tbody tr:hover td{background:#f5f9f7}
+.pos{color:#046c5a}.neg{color:var(--rust)}
+.facts{background:#f5f8f7;border:1px solid #e3eae8;border-radius:8px;gap:0}
+.facts .stat{background:none;border:0;padding:12px 16px}
+.facts .stat strong{font-size:clamp(18px,1.85vw,23px)}
+summary{cursor:pointer;color:var(--t);font-weight:550;padding:7px 0}
+details{margin-top:12px}details[open]{min-width:0}
+.twocol{grid-template-columns:1fr 1fr;gap:15px 25px}
+.twocol>div{min-width:0}
+.bar{display:grid;grid-template-columns:47px 1fr 100px;align-items:center;gap:11px;margin:6px 0;font-size:13px}
+.rail{height:17px;background:linear-gradient(to right,#f2f5f4 49.8%,#a8b8b7 49.8%,#a8b8b7 50.2%,#f2f5f4 50.2%);position:relative}
+.rail i{display:block;position:absolute;height:100%}
+.bar span:last-child{text-align:right}
+footer{padding:5px 0 30px;font-size:13px}footer a{display:inline-block;margin:4px 12px 4px 0}
+@media(max-width:980px){.statgrid,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{gap:8px 14px}.tools>.rowleft{flex:1 1 100%}.twocol{grid-template-columns:1fr}}
+@media(max-width:620px){header{padding:18px 0 20px}.wrap{width:94%}.tools{padding:12px 0}nav{gap:7px 11px}.statgrid{gap:7px}.stat,.facts .stat{padding:10px 9px}.stat div,.muted,.lead,.memo,label{font-size:13px}.stat strong,.facts .stat strong{font-size:clamp(16px,4.5vw,22px)}section{padding:15px 12px;margin:10px auto}.tools label{gap:6px}.tools select{font-size:13px}h3{font-size:15px}.rowleft,label{flex-wrap:wrap}.memo{padding:9px 11px}th,td{padding:8px}.scroll table{font-size:12px}.scroll td:first-child,.scroll th:first-child{position:static}.legend{font-size:12px}.bar{gap:6px;grid-template-columns:42px 1fr 81px}.rowleft{gap:7px 10px}select,button{font-size:13px;padding:7px}h1{font-size:24px}.flagline{gap:7px}.chart{margin:5px -7px}.stat small{font-size:11px}}
+@media screen and (min-width:1010px){.tools{position:sticky;top:0;border-bottom:1px solid var(--sub);margin-bottom:10px}section{scroll-margin-top:86px}}
+#inspect{margin:10px 0 0;padding:7px 10px;background:var(--paper);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px;border-radius:6px;justify-content:space-between}#inspect .now{font-weight:650}#chart{cursor:crosshair}
+@media print{section{break-inside:avoid}.scroll{overflow:visible}table{white-space:normal;font-size:10px}td,th{padding:4px}.statgrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="row"><span class="tag">期货历史研究　/　单仓组合</span><span class="flag">只读回测　·　未通过完整验证</span></div>
+<h1>豆油止盈、生猪与沪铜，谁改变了组合收益？</h1>
+<p id="headline"></p>
+<div class="row" style="margin-top:16px"><nav><a href="#oil">豆油 2R</a><a href="#hog">生猪依赖</a><a href="#cu">沪铜条件</a><a href="#risk">执行压力</a><a href="#next">逐年检验</a><a href="#verify">统计复核</a></nav><a href="report.html">全部账户与逐笔复核 ↗</a></div>
+</div></header>
+<main class="wrap">
+<div class="tools row">
+<div class="rowleft"><label>空仓起点<select id="year"><option value="2021">2021 年</option><option value="2023">2023 年</option></select></label>
+<label>成本<select id="cost"><option value="stress">加压</option><option value="base">基础</option></select></label>
+<label>主账户<select id="focus"></select></label></div>
+<a id="detail" href="report.html">查看当前账户成交 ↗</a>
+</div>
+<div id="cards" class="statgrid" aria-live="polite"></div>
+<section>
+<div class="row"><h2>同一笔资金，四种品种搭配</h2><span class="muted" id="range"></span></div>
+<p class="lead">每个账户从 100 万元开始，一次只持一手，退出当天不再开仓。均包含聚丙烯、棉花和豆油，豆油均用 2R 止盈。实线为累计净盈亏，单位为元。</p>
+<div id="chart" tabindex="0" aria-label="移动鼠标或按左右方向键查看逐日净额" class="chart"></div><div class="legend" id="legend"></div><div id="inspect"></div><small>在图上移动鼠标，或点选图表后用左右方向键逐日查看累计净额。</small>
+<div id="core"></div><p id="coreNote" class="memo"></p>
+<details><summary>展开五个品种各自单跑的结果</summary><div id="singles"></div></details>
+</section>
+<section id="oil"><div class="flagline"><span class="num">01</span><h2>豆油改为 2R 止盈，改善来自哪里？</h2></div>
+<p class="lead" id="oilLead"></p><div class="facts" id="oilFacts"></div>
+<div class="twocol"><div><h3>逐年净变化（元）</h3><div id="bars"></div></div>
+<div><h3>同一入场时点下的原方案与 2R</h3><div id="oilTimes"></div><small>上表固定用加压成本。每行分别在同一时点重算两个账户。</small></div></div>
+<p class="memo" id="oilNote"></p>
+<details><summary>核对原来每一笔豆油交易的退出与盈亏</summary><p class="lead">逐笔替换退出只用于归因。释放、占用仓位和其他资金变动会影响后面的成交，实际组合需从头重算。</p><div id="oilRows"></div></details>
+</section>
+<section id="hog"><div class="flagline"><span class="num">02</span><h2>少做或不做生猪，能否降低回撤？</h2></div>
+<p class="lead">固定聚丙烯、棉花、豆油 2R，比较生猪的四种处理。生猪直接贡献来自分到仓位的交易，实际增益还计入放弃其他交易的影响。</p>
+<div id="hogLevels"></div><p class="memo" id="hogNote"></p>
+<small>“扣除正收益月贡献”将生猪所有盈利月份的当月贡献归零，保留亏损和原有仓位占用。完全移除生猪一行允许其他品种重新竞争。</small>
+</section>
+<section id="cu"><div class="row"><div class="flagline"><span class="num">03</span><h2>哪些行情下加入沪铜有帮助？</h2></div>
+<label>无铜参照<select id="parent"></select></label></div>
+<p class="lead">沪铜用相对结构止损。跳空估计仅用于筛选，不另占风险额度。14:30 浮盈不足 1R 时，14:45 起离场。各行先用入场前事实筛选，再重算账户。最后一行用固定结构止损作对照。点击条件可查看对应账户的逐笔明细。</p>
+<div id="copper"></div><p id="cuNote" class="memo warn"></p>
+<small>增量为加入沪铜后减去同配置无铜账户。回撤变化为正表示回撤变大。剔除增量先去掉增量最佳年份，再从其余年份减去三个最大正增量开仓日。“禁用两日”单独重算，事后选取 2024-07-17 与 2026-03-18，禁用当日全部沪铜提议，其他品种照常竞争。</small>
+<details><summary>展开四档延迟、逐笔漏单和统计下界</summary><div id="cuDetail"></div></details>
+</section>
+
+<section id="risk"><div class="flagline"><span class="num">04</span><h2>换一个起点或漏掉一笔，结果怎样？</h2></div>
+<p class="lead">滚动窗口固定覆盖 2021 年以来全部 1,195 个起点，逐日平移 252 个交易日，采用上方所选成本。逐笔漏单采用所选空仓起点和加压成本，重分配后续所有仓位。</p>
+<div id="windows"></div><p class="memo" id="windowNote"></p>
+<small>未平仓时额外预留加压往返成本。窗口存在大量重叠，亏损窗口占比不能用作未来亏损概率。剔除后净额先减去最好年份，再减去其他年份中三笔最大盈利。</small>
+<div class="row" style="margin-top:18px"><h3 style="margin:0">1,024 组共享入场日历</h3>
+<label>执行情景<select id="mode"><option value="never">只改变入场时间</option><option value="one_in_ten">变动入场并模拟 10% 漏单</option></select></label></div>
+<p class="lead">共同随机选取原时点、晚 5 分钟、晚 10 分钟或下一个可交易的 15 分钟开盘。加压成本固定。漏单情景按交易日抽取，所有品种共同受影响。比例来自研究假设。</p>
+<div id="mixed"></div><p id="mixedNote" class="memo"></p>
+<details><summary>各组合在同一日历下的配对差额</summary><div id="mixedPairs"></div></details>
+</section>
+<section id="next"><div class="row"><div class="flagline"><span class="num">05</span><h2>只看上一年末之前的数据，会选择什么？</h2></div><label>次年情景<select id="nextcase"></select></label></div>
+<p class="lead">每年用 2021 年至上年末的加压结果挑选，次年重新从空仓开始。豆油按主账户对照，沪铜按上方无铜参照。每行独立计算，历史回放中没有新的留出样本。</p>
+<div id="future"></div>
+<p class="memo" id="nextNote"></p>
+<small>严格规则要求资金合规、目标品种至少成交 10 笔、各年增量均正、去掉最大增量开仓日仍为正，且总增量高于增量曲线最大回撤。宽松规则只要求合规和成交至少 10 笔，按总增量减增量曲线回撤排序。没有候选时沿用原案。</small>
+</section>
+<section id="verify"><div class="flagline"><span class="num">06</span><h2>临界结果对随机抽样有多敏感？</h2></div>
+<p class="lead" id="statTitle"></p>
+<div id="verifyTable"></div>
+<p class="memo warn">原方案的通过标准保持不变。新增复核针对同一历史序列上的区块分布，仍依赖历史样本。各方案、时点和时间窗口互相重叠，不能当作独立证据。</p>
+<details><summary>口径、风险与原始文件</summary>
+<p class="lead">模型不参与历史选单。以主力实际合约、后月与同组行情形成信号，包含 5 分钟、15 分钟、首小时、日线和周线。聚丙烯风险上限 0.15%，其他品种及组合默认 0.50%，单独列出生猪 0.30% 对照。R 表示开仓到初始止损的距离。基础为项目费用及每边一跳，另重算加压费用和每边两跳。日末权益回撤按逐日盯市计算。实际费率、跳空、流动性和成交顺序存在不确定性。</p>
+<nav><a href="README.md">研究记录</a><a href="METHOD.md">方法及限制</a><a href="strategy.json">原定计划</a><a href="screen.csv">全部账户</a><a href="segments.csv">分段差额</a><a href="exclusions.csv">关键日期</a><a href="calendar-panel.csv">历年选择依据</a><a href="precision.csv">精度复核</a><a href="compare-result.json">页面数据</a></nav>
+</details>
+</section>
+<footer><div id="paths"></div>历史研究与模拟专用。所有报告均可离线打开。每周验证仍按既有规则运行，本次没有启用任何新交易策略。</footer>
+</main>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>
+'use strict'
+const d=JSON.parse(document.getElementById('data').textContent), el=id=>document.getElementById(id)
+const put=(id,s)=>{el(id).innerHTML=s}, say=(id,s)=>{el(id).textContent=s}
+const yuan=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const fmt=x=>x==null?'—':yuan.format(x/100), pct=x=>x==null?'—':Number(x).toFixed(2)+'%'
+const signed=x=>x==null?'—':(x>0?'+':'')+fmt(x)
+const cash=x=>'<span class="'+(x>0?'pos':x<0?'neg':'')+'">'+fmt(x)+'</span>'
+const diff=x=>'<span class="'+(x>0?'pos':x<0?'neg':'')+'">'+signed(x)+'</span>'
+const opt=(k,s)=>'<option value="'+k+'">'+s+'</option>'
+const cli=k=>el(k).value, yr=()=>cli('year'), cost=()=>cli('cost'), focus=()=>cli('focus'), par=()=>cli('parent')
+const ids=d.oil, dates=d.dates, basic=()=>d.epoch[yr()][cost()], book=n=>basic().books[n]
+const profile=['四品种 · 保留生猪','三品种 · 不含生猪和铜','五品种 · 生猪和铜','四品种 · 铜替生猪']
+const tag=n=>profile[ids.indexOf(n.replace('YC','YT'))]+' / '+(n.includes('YC')?'跟踪':'2R')
+const cu=(p,k)=>p.replace('AV.','AV.'+k+'.')
+const addr=(n,c=cost(),y=yr())=>'report.html#group='+encodeURIComponent(d.groups[n])+'&rule='+encodeURIComponent(n)+'&year='+y+'&cost='+c
+const anchor=(n,label,c,y)=>'<a href="'+addr(n,c,y)+'">'+label+'</a>'
+const card=(title,main,sub)=>'<div class="stat"><div>'+title+'</div><strong>'+main+'</strong><small>'+sub+'</small></div>'
+const times=['原时点','晚 5 分钟','晚 10 分钟','晚一档']
+const table=(cols,rows,idx=-1)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+cols.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===idx?' class="selected"':'')+'>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const light=['#0a7366','#a16a2e','#31579c','#a85561']
+const hogLabel=['移除生猪','原规则 0.50%','风险降至 0.30%','改为 2R 止盈','增加效率过滤']
+function curve(){
+ const days=dates.slice(-book(ids[0]).daily.length)
+ const w=el('chart').clientWidth||1000,h=w<560?214:242,x0=w<560?52:71,x1=w-18,y0=14,y1=h-28
+ const series=ids.map(n=>{let s=0;return book(n).daily.map(x=>s+=x)})
+ const hi=Math.ceil(Math.max(...series.flat())/2500000)*2500000||2500000
+ const lo=Math.min(-1000000,Math.floor(Math.min(...series.flat())/1000000)*1000000)
+ const X=i=>x0+(x1-x0)*i/(days.length-1),Y=v=>y1-(y1-y0)*(v-lo)/(hi-lo)
+ let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="四种组合的逐日累计净盈亏对照">'
+ const label=(x,y,t,a)=>'<text x="'+x+'" y="'+y+'" fill="#536971" font-size="11" text-anchor="'+a+'">'+t+'</text>'
+ for(let v=0;v<=hi;v+=5000000){
+  svg+='<path stroke="'+(v?'#dee6e5':'#8ca49f')+'" d="M'+x0+' '+Y(v)+'H'+x1+'"/>'+label(x0-7,Y(v)+4,v?v/1000000+' 万':'0','end')
+ }
+ days.forEach((d,i)=>{if(!i||d.slice(0,4)!==days[i-1].slice(0,4))svg+=label(X(i),h-6,d.slice(0,4),i?'middle':'start')})
+ const order=ids.map((n,i)=>i).sort((a,b)=>Number(ids[a]===focus())-Number(ids[b]===focus()))
+ for(const k of order){
+  const path=series[k].map((v,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+Y(v).toFixed(2)).join(' ')
+  svg+='<path fill="none" stroke-linejoin="round" stroke="'+light[k]+'" opacity="'+(ids[k]===focus()?1:.77)+'" stroke-width="'+(ids[k]===focus()?2.5:1.3)+'" d="'+path+'"/><circle cx="'+x1+'" cy="'+Y(series[k].at(-1))+'" r="3.4" fill="'+light[k]+'"/>'
+ }
+ put('chart',svg+'<path id="guide" stroke="#486769" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/></svg>')
+ put('legend',profile.map((s,i)=>'<span><i class="dot" style="background:'+light[i]+'"></i>'+s+'</span>').join(''))
+ const track=el('chart')
+ let cursor=days.length-1
+ const inspect=(at)=>{
+  cursor=Math.max(0,Math.min(days.length-1,at))
+  const a=ids.indexOf(focus()), day=days[cursor]
+  const rule=el('guide')
+  if(rule)rule.setAttribute('d','M'+X(cursor)+' '+y0+'V'+y1)
+  put('inspect','<strong>'+day+'</strong>'+series.map((line,i)=>'<span'+(i===a?' class="now"':'')+'><i class="dot" style="background:'+light[i]+'"></i>'+profile[i].split(' · ')[1]+' '+fmt(line[cursor])+'</span>').join(''))
+ }
+ track.onpointermove=e=>{
+  const p=e.clientX-track.getBoundingClientRect().left
+  inspect(Math.round((p-x0)/(x1-x0)*(days.length-1)))
+ }
+ track.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+  e.preventDefault()
+  inspect(e.key==='Home'?0:e.key==='End'?days.length-1:cursor+(e.key==='ArrowLeft'?-1:1))
+ }
+ inspect(cursor)
+}
+function overview(){
+ const state=basic(), n=focus(),m=book(n)
+ el('detail').href=addr(n)
+ say('range',dates.at(-m.daily.length)+' 至 '+d.last+'　·　'+m.daily.length+' 个交易日')
+ put('cards',[
+ card('主账户净收益（元）',fmt(m.net),'累计收益率 '+pct(m.pct)),
+ card('日末最大回撤（元）',fmt(m.dd),'按前高计算 '+pct(m.dd_pct)),
+ card('去最佳年和其余三笔（元）',cash(m.after_both),'最佳年 '+m.best_year+' · 另去三笔最大盈利'),
+ card('成交笔数 / 胜率',m.trades+' / '+pct(m.winrate),'手续费 '+fmt(m.fee)+' · 滑点 '+fmt(m.slip))].join(''))
+ const list=(ns,names,active)=>table(['账户','净额（元）','收益率','最大回撤','成交','胜率','盈利因子','去最佳年和三笔','组内下界','完整通过'],ns.map((b,i)=>{
+  const t=book(b)
+  return [anchor(b,names[i]),cash(t.net),pct(t.pct),fmt(t.dd),t.trades,pct(t.winrate),t.factor==null?'—':Number(t.factor).toFixed(2),cash(t.after_both),cash(t.limit),t.full?'是':'否']
+ }),active)
+ put('core',list(ids,profile,ids.indexOf(n)))
+ put('singles',list(d.products.map(p=>d.singles[p]),d.products.map(p=>d.names[p]+' · '+d.singles[p]),-1))
+ say('coreNote','去掉生猪后，三品种账户净额为 '+fmt(book(ids[1]).net)+' 元。恢复生猪增加 '+fmt(book(ids[0]).net-book(ids[1]).net)+' 元。再加入沪铜，净变化 '+signed(book(ids[2]).net-book(ids[0]).net)+' 元。')
+ curve()
+}
+
+function oil(){
+ const n=focus(), v=basic().oil[n], old=book(v.before),changed=book(n)
+ put('oilLead','以'+anchor(v.before,'原日末跟踪止损')+'为参照，对比'+anchor(n,'触及两倍初始止损距离时止盈')+'。结果均扣除手续费和滑点。')
+ put('oilFacts',card('原账户净额',fmt(old.net),v.baseline+' 笔原豆油入场')+
+  card('只改原入场的退出',diff(v.fixed),v.changed+' 笔盈亏发生变化')+
+  card('仓位重分配影响',diff(v.allocated),'含后续新开与未再获配交易')+
+  card('组合实际净变化',diff(v.total),'新账户 '+fmt(changed.net)+' 元'))
+ const max=Math.max(1,...Object.values(v.annual).map(Math.abs))
+ put('bars',Object.entries(v.annual).map(([y,x])=>{
+  const w=50*Math.abs(x)/max
+  return '<div class="bar"><span>'+y+(y==='2026'?'*':'')+'</span><div class="rail"><i style="width:'+w+'%;left:'+(x<0?50-w:50)+'%;background:'+(x<0?'#b55d42':'#087062')+'"></i></div>'+diff(x)+'</div>'
+ }).join('')+'<small>* 2026 年仅至 12 月 21 日。开仓与结算按交易日归属。</small>')
+ put('oilTimes',table(['入场','原止损','2R 止盈','净变化'],times.map((s,i)=>[s,fmt(old.timing[i]),fmt(changed.timing[i]),diff(v.times[i])])))
+ say('oilNote','按两年分段，净变化依次为 '+Object.entries(v.effect.blocks).map(([a,x])=>a+'–'+(+a+1)+' 年 '+signed(x)+' 元').join('，')+'。先剔除增量最好的一年，再减去其余三个最大正增量开仓日，剩下 '+signed(v.effect.after)+' 元。')
+ put('oilRows',table(['交易日','合约','开仓时间','方向','原净额','只改退出','净变化','仍获仓位'],v.rows.map(r=>[r.day,r.contract,r.at,r.side>0?'多':'空',fmt(r.before),fmt(r.after),diff(r.delta),r.retained?'是':'否'])))
+}
+function hog(){
+ const e=basic().levels,h=e[d.hog[1]]
+ put('hogLevels',table(['生猪规则','生猪成交','组合净额','组合回撤','生猪贡献','实际增益','扣除正收益月贡献','生猪亏损月','棉花填平月'],d.hog.map((n,i)=>{
+  const m=book(n),z=e[n]
+  return [anchor(n,hogLabel[i]),z?.fills||0,cash(m.net),fmt(m.dd),z?cash(z.contribution):'—',z?diff(z.actual):'—',cash(z?z.remaining:m.net),z?.monthly.loss??'—',z?.monthly.fully??'—']
+ }),1))
+ say('hogNote','生猪按原规则参与后，直接贡献占净收益 '+pct(100*h.contribution/book(d.hog[1]).net)+'。在 '+h.monthly.loss+' 个生猪亏损月份，棉花有 '+h.monthly.help+' 个月盈利，全部抵消亏损的有 '+h.monthly.fully+' 个月。')
+}
+function copper(){
+ const p=par(),z=basic().copper,rs=d.allCu.map(k=>z[cu(p,k)]),a=rs[0]
+ const label=r=>anchor(cu(p,r.label),d.filters[r.label])
+ put('copper',table(['入场条件','成交','沪铜直接贡献','比无铜增量','比不筛选增量','回撤变化','剔除后增量','禁用两日后增量'],rs.map(r=>[
+   label(r),r.fills,cash(r.contribution),diff(r.actual),r===a?'—':diff(r.actual-a.actual),signed(r.dd),diff(r.effect.after),diff(r.both)]),0))
+ const count=rs.slice(0,-1).filter(t=>t.effect.after>0).length
+ say('cuNote','相对止损、1R 隔夜、不筛选入场时，加入沪铜的净变化为 '+signed(a.actual)+' 元。14 条相对止损规则中，有 '+count+' 条在剔除增量最好年份和其余三天后保持正增量。剔除增量和禁用两日是分开的压力测试。')
+ put('cuDetail',table(['条件',...times,'每次漏一笔铜后最弱增量','最弱漏单日','所选成本的组内下界'],rs.map(r=>[label(r),...r.times.map(diff),cash(r.miss.low),r.miss.worst||'—',cash(r.bound)]))+
+  '<small>四档入场和漏单均用加压成本。每次漏单仍占用当日尝试机会，后续交易重新分配。差额为相对无铜组合的增量。总增量非正时不计算下界。</small>')
+}
+function stress(){
+ const n=focus(), sel=cli('mode'), choices=d.decks, q=d.mixed[yr()][sel]
+ const named=t=>ids.includes(t.replace('YC','YT'))?tag(t):t
+ put('windows',table(['方案','窗口亏损数','最差净额','最差起点','逐笔漏单次数','漏单最低净额','漏单再剔除最低额'],choices.map(k=>{
+  const w=book(k).window.reserved,h=book(k).miss
+  return [anchor(k,named(k)),w.loss+' / '+w.count,cash(w.low),w.start,h.count,cash(h.low),cash(h.tail)]
+ }),choices.indexOf(n)))
+ const m=book(n).miss
+ say('windowNote','选中的主账户漏掉 '+m.day+' 的交易后，普通净额最低，为 '+fmt(m.low)+' 元。漏掉 '+m.tail_day+' 的交易后，再剔除最好年份和其他三笔，最低为 '+fmt(m.tail)+' 元。')
+ put('mixed',table(['组合','净额第 5 分位','净额中位','净额第 95 分位','回撤第 95 分位','各年均正','剔除后正','无超限'],choices.map(k=>{
+  const v=q.summary[k]
+  return [anchor(k,named(k),'stress'),...v.net.map(cash),fmt(v.dd[2]),v.all_positive,v.positive_tail,v.clean]
+ }),choices.indexOf(n)))
+ const before=basic().oil[n].before, pair=q.changes[before+'>'+n]
+ say('mixedNote','主账户的 1,024 次配对中，豆油 2R 在 '+pair.net.up+' 次优于原规则，'+pair.net.same+' 次持平。净变化中位数 '+signed(pair.net.margins[1])+' 元，5% 到 95% 分位为 '+signed(pair.net.margins[0])+' 至 '+signed(pair.net.margins[2])+' 元。')
+ put('mixedPairs',table(['前者 → 后者','增益','持平','下降','差额第 5 分位','差额中位','差额第 95 分位','回撤变大'],Object.entries(q.changes).map(([k,v])=>[k.replace('>',' → '),v.net.up,v.net.same,1024-v.net.up-v.net.same,...v.net.margins.map(diff),v.dd.up])))
+}
+
+function next(){
+ const c=cli('nextcase'), rows=[]
+ for(const [year,r] of Object.entries(d.calendar)){
+  for(const [type,key] of [['豆油','DCE.y:'+focus().replace('YT','YC')],['沪铜','SHFE.cu:'+par()]]){
+   const v=r.items[key], label=n=>!n?'沿用原案':type==='豆油'?'改 2R':d.filters[n.split('.')[1]]
+   rows.push([year+' · '+type,r.before,v.eligible,v.passed,label(v.strict),diff(v.strict_values[c]),label(v.leader),diff(v.values[c])])
+  }
+ }
+ put('future',table(['检验年','训练截止','至少十笔且合规','严格合格数','严格选择','次年增量','宽松选择','次年增量'],rows))
+ say('nextNote','豆油参照为 '+tag(focus()).split(' / ')[0]+'的跟踪止损，沪铜参照为'+tag(par())+'。表中 2026 年为不完整年度。严格与宽松的次年增量各自相对原配置计算。')
+}
+function verify(){
+ const z=basic()
+ say('statTitle','对所选起点和成本的逐日净额，用 10、20、40 个交易日为区块，每种长度各随机重抽 20 万次。再直接合并区块金额的概率分布，检查是否可能因抽样波动跨过门槛。复核覆盖 '+d.tested+' 个账户，含全部通过前置筛选的账户。')
+ put('verifyTable',table(['口径','账户数','在当前起点和成本下达标'],[
+  ['原抽样 · 800 项门槛',d.count,z.nominal],
+  ['同范围抽样 · 800 项门槛',d.tested,z.sample],
+  ['分布复核 · 800 项门槛',d.tested,z.more],
+  ['分布复核 · 5,000 项门槛',d.tested,z.wide],
+  ['原始全套门槛 · 两个起点与两档成本',d.count,d.passed]
+ ]))
+}
+function render(){overview();oil();hog();copper();stress();next();verify()}
+say('headline',d.first+' 至 '+d.last+'，每个账户按相同的换月和费用口径重算。'+d.count+' 个方案里，'+d.costs+' 个通过成本、执行及收益集中度检查，'+d.passed+' 个通过全部检验。')
+put('focus',ids.map((n,i)=>opt(n,profile[i])).join(''))
+put('parent',d.parents.map(n=>opt(n,tag(n))).join(''))
+put('nextcase',['stress','base',...d.times.slice(1)].map(k=>opt(k,d.labels[k])).join(''))
+put('paths','<a href="report.html">完整明细</a>'+d.products.map(p=>'<a href="products/'+p+'-report.html">'+d.names[p]+'报告</a>').join(''))
+for(const name of ['year','cost','focus','parent','mode','nextcase'])el(name).value=({year:'2021',cost:'stress',focus:ids[0],parent:d.parents[0],mode:'never',nextcase:'stress'})[name]
+for(const name of ['year','cost','focus'])el(name).onchange=()=>{
+ if(name==='focus')el('parent').value=focus().replace('AV.CA.','AV.')
+ render()
+}
+el('parent').onchange=()=>{copper();next()}
+el('mode').onchange=stress
+el('nextcase').onchange=next
+if(typeof window!=='undefined')window.addEventListener('resize',curve)
+render()
+document.documentElement.dataset.loaded='yes'
+</script></body></html>

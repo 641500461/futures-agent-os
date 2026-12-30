@@ -1,0 +1,41 @@
+{
+  "scope": "Root-only execution after independent review; no service/DB mutations performed by this worker",
+  "before_apply": [
+    "Keep control.paused=true and verify zero lots and no active orders, service/quotes current, generation7, no stop fence.",
+    "Freeze current 2 registries/config and business/account/report snapshots; guarded stop and prove unloaded.",
+    "Install reviewed registries by atomic replacement into same .runtime/arch007-{expert,full-phase}-profiles.json paths; same immutable prior originals kept in backup.",
+    "Apply reviewed producer-refresh-candidate.json using canonical manage_arch_producer.py apply; requires paused and expected generation7, transitions generation8 PAUSED_NEW_OPEN.",
+    "Install reviewed installed-runtime-current-candidate.json into .runtime/arch007-installed-runtime.json atomically; manifest file may be installed at .runtime/arch007-qualified-manifest.json as reviewed evidence.",
+    "Guarded start service, prove current PID+fresh heartbeat/Q4 and stop fence cleared; account remains paused.",
+    "Observe natural new Main workflow bound generation8,newconfig/newmanifest,nestedJIT and actual current provider COMPLETED; no fixture or trigger manufacture.",
+    "After independent current-ready verification, transition canonical producer to ACTIVE at expectedgeneration8 (generation9); canonical operator resume only through owner guarded control. Read back economic/authorization/order/traces; do not claim008."
+  ],
+  "canonical_apply_command": [
+    ".venv/bin/python",
+    "scripts/manage_arch_producer.py",
+    "apply",
+    "--database-url",
+    "postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp",
+    "--candidate",
+    "evidence/arch-007/2026-11-02/producer-refresh-candidate.json"
+  ],
+  "canonical_transition_after_ready_command": [
+    ".venv/bin/python",
+    "scripts/manage_arch_producer.py",
+    "transition",
+    "--database-url",
+    "postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp",
+    "--candidate",
+    "evidence/arch-007/2026-11-02/producer-refresh-candidate.json",
+    "--expected-generation",
+    "8",
+    "--state",
+    "ACTIVE"
+  ],
+  "constraints": [
+    "Do not execute apply/transition/start/resume from this worker.",
+    "No schema migration, new role, model/budget/prompt change, economic expansion or live routing.",
+    "If any candidate qualification fails, do not deploy. Preserve failing actual receipt; bounded same-model retry only.",
+    "Candidate activation starts at prepare time and expires 1440minutes later; re-review if deployment delayed beyond validity."
+  ]
+}

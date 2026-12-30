@@ -1,0 +1,219 @@
+{
+  "core_hashes": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": true,
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": true,
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": true,
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": true,
+    "src/futures_agent_os/agent_orchestration/strategy_data_requirements.py": true,
+    "tests/contract/test_arch_008_strategy_data_graph.py": true,
+    "tests/contract/test_arch_008_strategy_data_requirements.py": true,
+    "tests/fixtures/arch008-legacy-expert-contracts.json": true,
+    "tests/fixtures/arch008-strategy-data-policy.json": true,
+    "tests/integration/test_arch_008_strategy_data_owner_postgresql.py": true
+  },
+  "ui_hashes": {
+    "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py": true,
+    "skills/futures-agent-os-installed-channel/SKILL.md": true,
+    "tests/unit/test_strategy_data_overview.py": true,
+    "tests/integration/test_strategy_data_overview_postgresql.py": true
+  },
+  "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+  "config": {
+    "schema_version": "arch007-installed-runtime/2",
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "decision_scope": "main-lh-i-simulation",
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+    "mandate_version": 1,
+    "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+    "binding_version": 3,
+    "qualified_run_versions": [
+      "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22"
+    ],
+    "expert_registry": "/Users/qiu/work/futures-agent-os/.runtime/maint004/experts.json",
+    "full_phase_registry": "/Users/qiu/work/futures-agent-os/.runtime/maint004/full.json",
+    "execution_policy": "/Users/qiu/work/futures-agent-os/.runtime/maint004/execution-policy.json",
+    "calendar_file": "/Users/qiu/work/futures-agent-os/.runtime/arch007-calendar-pinned.json",
+    "calendar_sha256": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf",
+    "instrument": "DCE.LH2701",
+    "real_routing_enabled": false,
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "research_proposals_enabled": false,
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ]
+  },
+  "config_hash_valid": true,
+  "activations": {
+    "expert_registry": {
+      "mode": "SHADOW",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "decision_scope": "main-lh-i-simulation",
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "active_from": "2026-11-12T10:02:34.777517+00:00",
+      "active_until": "2026-12-10T16:00:00+00:00",
+      "profiles_sha256": "01057cc223c53df036a49577b76a9fc2e79a807d43d7e8a1e786a981a48bfae9",
+      "installed_authority": {
+        "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+        "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+        "mandate_version": 1,
+        "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+        "binding_version": 3,
+        "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+        "authority_expires_at": "2026-12-11T00:00:00+08:00",
+        "validated_at": "2026-11-12T18:02:52.342866+08:00"
+      }
+    },
+    "full_phase_registry": {
+      "mode": "SIMULATION_PROPOSAL_ONLY",
+      "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+      "decision_scope": "main-lh-i-simulation",
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "active_from": "2026-11-12T10:02:52.371120+00:00",
+      "active_until": "2026-12-10T16:00:00+00:00",
+      "profiles_sha256": "b58ff5691dd4e314fc1cfb58b7ae4df0c0a6ee4a191754a188612a83b4a2aedc",
+      "installed_authority": {
+        "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+        "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+        "mandate_version": 1,
+        "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+        "binding_version": 3,
+        "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+        "authority_expires_at": "2026-12-11T00:00:00+08:00",
+        "validated_at": "2026-11-12T18:03:10.138106+08:00"
+      }
+    }
+  },
+  "snapshot": {
+    "cutoff": "2026-11-12 18:11:14.817195+08:00",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "producer": [
+    {
+      "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+      "decision_scope": "main-lh-i-simulation",
+      "producer_id": "internal-main",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+      "generation": 5,
+      "state": "ACTIVE",
+      "evidence_ref": "evidence://arch-008/2026-11-12/strategy-data-decoupling",
+      "updated_at": "2026-11-12 18:09:50.693597+08:00"
+    }
+  ],
+  "mode": [
+    {
+      "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+      "version": 3,
+      "state_version": 1,
+      "mode": "AUTONOMOUS_SIMULATION",
+      "binding_status": "ACTIVE",
+      "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+      "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+      "mandate_version": 1,
+      "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+      "binding_sha256": "f77f6164a404f1d5a0c7e98caf7497fb990c6dff690ed5053b351bc193f5c26f",
+      "scope_snapshot": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "qualified_artifact_ref": "qualification://arch008-strategy-data-decoupling-20261112",
+      "previous_mode": null,
+      "transition_reason": "USER_AUTHORIZED_STRATEGY_DATA_APPLICABILITY_REPAIR",
+      "transition_actor": "user:operator",
+      "evidence_ref": "evidence://arch-008/2026-11-12/strategy-data-decoupling",
+      "expires_at": "2026-12-11 00:00:00+08:00",
+      "recorded_at": "2026-11-12 18:02:34.740830+08:00",
+      "scan_policy_ref": "scan://maint004-source-calendar",
+      "universe_policy_ref": "universe://lh2701-i2701"
+    }
+  ],
+  "mandate": [
+    {
+      "scope": {
+        "actions": [
+          "OPEN"
+        ],
+        "sessions": [
+          "provider-day-1",
+          "provider-day-2",
+          "provider-day-3",
+          "provider-observed-night-1"
+        ],
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "strategies": [
+          "grok-bot-discretionary-v1"
+        ],
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "quantity_ceiling": "1"
+      },
+      "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+      "status": "ACTIVE",
+      "expires_at": "2026-12-11 00:00:00+08:00",
+      "authority_sha256": "1beec551f17a9ef596feacfa71ebd58c98dc914b7b52b356b47738123ea4b141"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false
+    }
+  ],
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-12 18:04:26.018245+08:00",
+      "heartbeat_at": "2026-11-12 18:04:26.018245+08:00",
+      "last_quote_at": "2026-11-12 14:59:59.555482+08:00"
+    }
+  ],
+  "economic_fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    }
+  },
+  "economics_unchanged": true,
+  "ag_files_unchanged": true,
+  "new_config_model_calls": 0,
+  "process": "12559 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u /Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py --main-config /Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+}

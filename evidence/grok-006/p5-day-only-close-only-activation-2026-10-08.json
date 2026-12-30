@@ -1,0 +1,60 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OCTOBER_8_DAY_ONLY_CLOSE_ONLY_RULE_ACTIVATION_AND_SERVICE_BOOTSTRAP",
+  "checked_at": "2026-10-08T11:46:47+08:00",
+  "implementation_model": "Codex GPT-6; runtime variant and reasoning effort NOT_EXPOSED",
+  "review": {
+    "model": "GPT-6 Sol/high assigned identity; runtime variant and effort NOT_EXPOSED",
+    "result": "ACCEPT",
+    "scope": "Only October 8 day-session Q4 capture with production account paused, empty and without pending orders; no OPEN, simulated fill, night-session or October 9 approval.",
+    "basis": "Independent SHFE current-day and prior-settlement fetch, prior-day intraday display note, holiday notice, announcement index, exact-contract release/loader/runtime review and 3/3 contract tests."
+  },
+  "separate_future_open_code_review": {
+    "model": "GPT-6 Sol/high assigned identity; runtime variant and effort NOT_EXPOSED",
+    "result": "REQUEST_CHANGES for later OPEN across a daily-limit-policy boundary; does not retract the day-only paused empty capture ACCEPT",
+    "finding": "The current MarketSnapshot context and DynamicRuleRelease cannot carry separate active-day and pre-reviewed next-day policies at the same time. OPEN fails closed on a day-only policy's final day, and switching the release early invalidates current-day Q4. Separately, startup with an empty account can accept a new release missing a persisted earlier daily-limit policy; a later OPEN may succeed, but restart with that lot then rejects the missing historical policy and blocks protection. A policy-window and empty-account durable-fact authority gate are required before claiming rolling OPEN."
+  },
+  "candidate": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-close-only-dynamic-v2.json",
+  "manifest": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-08-close-only-manifest-v2.json",
+  "production_configuration": {
+    "runtime_rule_file": ".runtime/tqsdk-rules-precious-metals.json",
+    "runtime_rule_sha256_prefix_8": "c7520981",
+    "old_v4_backup": ".runtime/tqsdk-rules-precious-metals-v4-backup-20261008.json",
+    "old_v4_sha256_prefix_8": "663c2acc",
+    "release_version": 5,
+    "effective_trading_date": "2026-10-08 only",
+    "both_contracts_open_allowed": false,
+    "both_contracts_close_allowed": true,
+    "source_limit_policy": "First exact-contract qualified same-batch Tq Q4 quote, no invented absolute bounds."
+  },
+  "pre_start_gates": {
+    "schema": "0026_grok_007_stop_fence",
+    "plist_valid": true,
+    "grant_check_ag_au_capture_ready": true,
+    "calendar_roll_includes_october_8_and_9": true,
+    "account_paused": true,
+    "open_lots": 0,
+    "pending_orders": 0,
+    "cash_cny": "1000000"
+  },
+  "start_attempt": {
+    "command": "operator service start",
+    "initial_result": "SERVICE_START_UNVERIFIED because the immediate launchd poll saw loaded PID 78919 but running=false",
+    "read_only_follow_up": "launchd state=running, PID 78919, runs=1, never exited; operator service status has fresh heartbeat at 2026-10-08T03:45:40Z; account remains paused and empty",
+    "last_quote": "2026-09-30; October 8 Q4 consumption not yet proven during lunch break",
+    "service_status": "RECOVERING while awaiting resumed day-session quotes",
+    "execution_authority": false
+  },
+  "verification": [
+    "v2 candidate day-only and October 9 rejection contract tests passed 3/3",
+    "runtime rule bytes match reviewed candidate bytes",
+    "make check passed after activation: mypy 199 files, schema 2, unit 1, property 20, contract 1149, health ok",
+    "git diff --check passed"
+  ],
+  "remaining": [
+    "After October 8 afternoon trading resumes, confirm both actual contracts consume fresh qualified Q4, daily limit anchors are durable, heartbeat advances and service restart gap closes.",
+    "Before October 8 night trading date October 9, obtain a distinct reviewed October 9 economic rule and source policy or let the present rule fail closed.",
+    "OPEN and Bot trade/review/experiment field acceptance remain unavailable until separately approved economics and next-session protection are in place."
+  ]
+}

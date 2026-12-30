@@ -7,9 +7,33 @@ import json
 
 import pytest
 
+from futures_agent_os.adapters.tqsdk_quote_quality import (
+    TqCertifiedQuoteWindow,
+    assemble_tq_market_snapshot,
+)
+from futures_agent_os.adapters.tqsdk_strategy_agent import TqQuoteStrategyAgent, snapshot_artifact_ref
+from futures_agent_os.adapters.tqsdk_owner_gate import (
+    GROK_SIM_STRATEGY_VERSION,
+    OwnerPlanPolicy,
+    owner_materialize_trade_plan,
+)
+from futures_agent_os.agent_orchestration.strategy_agent import (
+    ProtectionIntent as AgentProtectionIntent,
+    StrategyAgentResult,
+    TradePlanDraft,
+)
+from futures_agent_os.adapters.tqsdk_simulation import (
+    review_simulation_episode,
+    run_tq_simulation_cycle,
+    simulate_owner_plan,
+)
+from futures_agent_os.accounting_settlement import SimulationAccount
+from futures_agent_os.execution_simulation import L1Bar
+from futures_agent_os.learning_review import DecisionJournal
 from futures_agent_os.market_intelligence import FeatureObservation
 from futures_agent_os.agent_orchestration import (
     AgentRoleId,
+    CATALOG_VERSION,
     AgentTaskEnvelope,
     ArtifactKind,
     ResultStatus,
@@ -83,6 +107,7 @@ from futures_agent_os.shared_kernel import (
     TradingDate,
     canonical_sha256,
 )
+from futures_agent_os.portfolio_risk import RiskConstitution, RiskDecisionOutcome, RiskEngine
 from futures_agent_os.research_experiment import (
     CritiqueStatus,
     DeterministicResearchTools,
@@ -220,6 +245,9 @@ def snapshot(
     as_of: RecordedAt = at(14),
     calendar: TradingDateResolution | None = None,
     purpose: SnapshotPurpose = SnapshotPurpose.EXECUTION,
+    allowed_use: str = "RESEARCH,BACKTEST,SIMULATION_DECISION,SIMULATION_EXECUTION,DISPLAY",
+    quality_level: DataQualityLevel = DataQualityLevel.Q4_EXECUTION,
+    quality_checked_at: RecordedAt | None = None,
 ) -> MarketSnapshot:
     contract_rule = rule()
     registry = ContractRuleRegistry(
@@ -240,14 +268,27 @@ def snapshot(
         tuple(resolutions or (resolution(observations[0].reference),)),
         registry,
         rule_outcome,
-        manifest(observations, as_of),
+        manifest(
+            observations,
+            as_of,
+            allowed_use=allowed_use,
+            quality_level=quality_level,
+            quality_checked_at=quality_checked_at,
+        ),
         SchemaVersion(1, 0),
         policy(),
         purpose,
     )
 
 
-def manifest(observations: tuple[MarketObservation, ...], as_of: RecordedAt):
+def manifest(
+    observations: tuple[MarketObservation, ...],
+    as_of: RecordedAt,
+    *,
+    allowed_use: str = "RESEARCH,BACKTEST,SIMULATION_DECISION,SIMULATION_EXECUTION,DISPLAY",
+    quality_level: DataQualityLevel = DataQualityLevel.Q4_EXECUTION,
+    quality_checked_at: RecordedAt | None = None,
+):
     event_times = tuple(item.event_time for item in observations)
     return DatasetManifest(
         _MANIFEST_ID,
@@ -259,10 +300,16 @@ def manifest(observations: tuple[MarketObservation, ...], as_of: RecordedAt):
         TimeCoverage(min(event_times, key=lambda item: item.value), max(event_times, key=lambda item: item.value)),
         tuple(sorted({item.reference_id for item in observations})),
         SourceProvenance("synthetic", "memory://v1-004", at(8), at(8), "v1"),
-        LicenseTerms("test", "research", "none", "none", "local"),
+        LicenseTerms(
+            "test",
+            allowed_use,
+            "none",
+            "none",
+            "local",
+        ),
         as_of,
         as_of,
-        QualityReport(DataQualityLevel.Q2_RESEARCH, "test", as_of),
+        QualityReport(quality_level, "test", quality_checked_at or as_of),
         RevisionInfo(1, "initial", as_of),
     )
 
@@ -277,6 +324,338 @@ def test_snapshot_freezes_complete_pit_refs_and_permits_a_primary_two_sided_quot
     assert frozen.quality.issues == ()
     with pytest.raises(FrozenInstanceError):
         frozen.as_of = at(11)  # type: ignore[misc]
+
+
+def test_certified_q4_quote_window_assembles_only_with_aligned_pit_authorities() -> None:
+    frozen = snapshot()
+    certified = TqCertifiedQuoteWindow(
+        frozen.dataset_manifest,
+        frozen.observations[-1],
+        3,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        "tqsdk-local-simulation-q4-v1",
+    )
+
+    rebuilt = assemble_tq_market_snapshot(
+        certified,
+        trading_date_resolution=frozen.trading_date_resolution,
+        trading_calendar=frozen.trading_calendar,
+        reference_resolution=frozen.reference_resolutions[0],
+        contract_rule_registry=frozen.contract_rule_registry,
+        rule_resolution=frozen.rule_resolution,
+        quality_policy=frozen.quality_policy,
+    )
+
+    assert rebuilt.expected_content_sha256 == frozen.expected_content_sha256
+    assert rebuilt.eligible_for(SnapshotPurpose.EXECUTION) is None
+    continuous = ContinuousSeries(instrument().variety, "C8888", ContinuousAdjustment.UNADJUSTED, "roll://v1")
+    with pytest.raises(ValueError, match="do not bind"):
+        assemble_tq_market_snapshot(
+            certified,
+            trading_date_resolution=frozen.trading_date_resolution,
+            trading_calendar=frozen.trading_calendar,
+            reference_resolution=resolution(continuous),
+            contract_rule_registry=frozen.contract_rule_registry,
+            rule_resolution=frozen.rule_resolution,
+            quality_policy=frozen.quality_policy,
+        )
+
+
+def test_q4_snapshot_drives_only_a_bounded_strategy_proposal() -> None:
+    frozen = snapshot()
+    evidence = snapshot_artifact_ref(frozen)
+    correlation = EntityId.new("correlation")
+    task = AgentTaskEnvelope(
+        EntityId.new("agent_task"),
+        EntityId.new("session"),
+        correlation,
+        TraceContext(correlation, EntityId.new("trace")),
+        AgentRoleId.STRATEGY.value,
+        CATALOG_VERSION,
+        "assess certified quote",
+        "produce one bounded strategy candidate",
+        (TriggerSource.MARKET,),
+        (evidence,),
+        (),
+        ("market_snapshot",),
+        definition_for(AgentRoleId.STRATEGY.value).budget,
+        (ArtifactKind.STRATEGY_CANDIDATE,),
+        frozen.as_of,
+        at(15),
+    )
+
+    result = TqQuoteStrategyAgent().propose(task, frozen)
+
+    assert result.candidate is not None
+    assert result.candidate.decision.value == "NO_TRADE"
+    assert result.source_refs == (evidence,)
+    assert not hasattr(result.candidate, "order")
+    no_trade_owner = owner_materialize_trade_plan(
+        result,
+        frozen,
+        account_id=EntityId.new("simulation_account"),
+        now=frozen.as_of,
+    )
+    assert no_trade_owner.plan is None
+    assert no_trade_owner.reason == "PROPOSAL_NO_TRADE"
+
+    stronger = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    stronger_evidence = snapshot_artifact_ref(stronger)
+    stronger_task = replace(task, input_artifacts=(stronger_evidence,), as_of=stronger.as_of)
+    stronger_result = TqQuoteStrategyAgent().propose(stronger_task, stronger)
+    assert stronger_result.candidate is not None
+    assert stronger_result.candidate.decision.value == "TRADE"
+    assert stronger_result.candidate.protection_intent is not None
+    owner = owner_materialize_trade_plan(
+        stronger_result,
+        stronger,
+        account_id=EntityId.new("simulation_account"),
+        now=stronger.as_of,
+    )
+    assert owner.plan is not None
+    assert owner.plan.instrument == instrument().reference_id
+    assert owner.plan.quantity == Decimal("1")
+    risk = RiskEngine(
+        RiskConstitution(
+            "local-simulation",
+            1,
+            "a" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        )
+    ).decide(
+        owner.plan,
+        decision_id=EntityId.new("risk_decision"),
+        now=stronger.as_of,
+        data_quality=Decimal("1"),
+    )
+    assert risk.outcome is RiskDecisionOutcome.APPROVE
+    account = SimulationAccount(
+        Decimal("10000"),
+        contract_multiplier=Decimal("15"),
+        account_id=owner.plan.account_id,
+    )
+    episode = simulate_owner_plan(
+        owner.plan,
+        constitution=RiskConstitution(
+            "local-simulation",
+            1,
+            "a" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        now=stronger.as_of,
+    )
+    assert episode.status == "SIMULATION_COMPLETED"
+    assert episode.report is not None
+    assert episode.report.open_result.fill is not None
+    assert episode.report.exit_fill is not None
+    assert episode.report.settlement is not None
+    assert account.state.lots == ()
+    account.assert_conservation()
+    journal = DecisionJournal(EntityId.new("decision_journal"))
+    review = review_simulation_episode(episode, owner.plan, journal=journal, projected_at=stronger.as_of)
+    assert len(review.episode.source_event_ids) == 3
+    assert {ref.split(":", 1)[0] for ref in review.review.evidence_refs} == {
+        "decision",
+        "execution",
+        "accounting",
+    }
+    assert all(
+        ref.split(":", 1)[1] in {str(item.value) for item in review.episode.source_event_ids}
+        for ref in review.review.evidence_refs
+    )
+    assert review.reflection.episode_id == review.review.episode_id
+    assert len(review.journal_entries) == 3
+    repeated = review_simulation_episode(episode, owner.plan, journal=journal, projected_at=stronger.as_of)
+    assert repeated.journal_entries == review.journal_entries
+    rejected = simulate_owner_plan(
+        owner.plan,
+        constitution=RiskConstitution(
+            "local-simulation-kill-switch",
+            1,
+            "b" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+            kill_switch=True,
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        now=stronger.as_of,
+    )
+    assert rejected.status == "RISK_REJECTED"
+    assert rejected.order is None
+
+
+def test_bot_direction_draft_requires_approved_owner_policy() -> None:
+    market = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    evidence = snapshot_artifact_ref(market)
+    draft = TradePlanDraft(
+        instrument=market.rule_resolution.rule.instrument.reference_id,
+        direction="SHORT",
+        thesis="Bot short thesis",
+        invalidation="Thesis invalidated",
+        evidence=(str(evidence.artifact_id),),
+        target_risk="100",
+        entry_intent="Open at owner-computed side quote",
+        exit_intent="Protected exit",
+        protection_intent=AgentProtectionIntent("Owner stop", "100"),
+        target_exposure=Decimal("1"),
+    )
+    result = StrategyAgentResult(None, draft, (evidence,), market.as_of, at(15))
+    account = EntityId.new("simulation_account")
+    with pytest.raises(ValueError, match="code-approved simulation strategy version"):
+        owner_materialize_trade_plan(result, market, account_id=account, now=market.as_of)
+    with pytest.raises(ValueError, match="code-approved simulation strategy version"):
+        owner_materialize_trade_plan(
+            result,
+            market,
+            account_id=account,
+            now=market.as_of,
+            policy=OwnerPlanPolicy(strategy_ref="unreviewed-v2"),
+        )
+    owner = owner_materialize_trade_plan(
+        result,
+        market,
+        account_id=account,
+        now=market.as_of,
+        policy=OwnerPlanPolicy(strategy_ref=GROK_SIM_STRATEGY_VERSION),
+    )
+    assert owner.plan is not None
+    assert owner.plan.direction.value == "SHORT"
+    assert owner.plan.strategy_ref == GROK_SIM_STRATEGY_VERSION
+
+
+def test_tq_simulation_cycle_wires_agent_owner_simulation_and_review() -> None:
+    stronger = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    cycle = run_tq_simulation_cycle(
+        stronger,
+        account_id=account_id,
+        constitution=RiskConstitution(
+            "local-cycle",
+            1,
+            "c" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        journal=DecisionJournal(EntityId.new("decision_journal")),
+        now=stronger.as_of,
+    )
+    assert cycle.status == "SIMULATION_REVIEWED"
+    assert cycle.proposal.candidate is not None
+    assert cycle.proposal.candidate.decision.value == "TRADE"
+    assert cycle.owner.plan is not None
+    assert cycle.simulation is not None
+    assert cycle.review is not None
+    assert len(cycle.review.journal_entries) == 3
+    assert account.state.lots == ()
+    account.assert_conservation()
+
+
+def test_tq_simulation_cycle_rejects_ineligible_snapshot_before_agent() -> None:
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    with pytest.raises(ValueError, match="not execution eligible"):
+        run_tq_simulation_cycle(
+            snapshot(quality_level=DataQualityLevel.Q2_RESEARCH),
+            account_id=account_id,
+            constitution=RiskConstitution(
+                "local-cycle-q2",
+                1,
+                "d" * 64,
+                Decimal("500"),
+                Decimal("10000"),
+                Decimal("10"),
+                Decimal("0.2"),
+            ),
+            account=account,
+            open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+            exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+            journal=DecisionJournal(EntityId.new("decision_journal")),
+            now=at(14),
+        )
+
+
+def test_tq_simulation_cycle_no_trade_has_no_simulation_or_review_side_effect() -> None:
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    cycle = run_tq_simulation_cycle(
+        snapshot(),
+        account_id=account_id,
+        constitution=RiskConstitution(
+            "local-cycle-no-trade",
+            1,
+            "e" * 64,
+            Decimal("500"),
+            Decimal("10000"),
+            Decimal("10"),
+            Decimal("0.2"),
+        ),
+        account=account,
+        open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+        exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+        journal=DecisionJournal(EntityId.new("decision_journal")),
+        now=at(14),
+    )
+    assert cycle.status == "PROPOSAL_NO_TRADE"
+    assert cycle.proposal.candidate is not None
+    assert cycle.proposal.candidate.decision.value == "NO_TRADE"
+    assert cycle.owner.plan is None
+    assert cycle.simulation is None
+    assert cycle.review is None
+    assert account.state.lots == ()
+    account.assert_conservation()
+
+
+def test_execution_rejects_a_q2_manifest_even_when_the_license_names_execution() -> None:
+    frozen = snapshot(quality_level=DataQualityLevel.Q2_RESEARCH)
+
+    assert frozen.eligible_for(SnapshotPurpose.EXECUTION) == Failure(
+        ReasonCode.DATA_INCOMPLETE, "dataset quality level is below requested purpose"
+    )
+
+
+def test_execution_rejects_unrecognized_license_prose() -> None:
+    frozen = snapshot(allowed_use="research and simulation")
+
+    assert frozen.eligible_for(SnapshotPurpose.EXECUTION) == Failure(
+        ReasonCode.DATA_PURPOSE_DENIED, "dataset license does not permit requested purpose"
+    )
+
+
+def test_historical_internal_research_license_remains_research_only() -> None:
+    frozen = snapshot(
+        purpose=SnapshotPurpose.RESEARCH,
+        allowed_use="personal non-commercial internal research and simulation replay only",
+        quality_level=DataQualityLevel.Q2_RESEARCH,
+    )
+
+    assert frozen.eligible_for(SnapshotPurpose.RESEARCH) is None
+
+
+def test_manifest_quality_check_cannot_be_after_snapshot_as_of() -> None:
+    with pytest.raises(ValueError, match="quality check cannot be later than snapshot as_of"):
+        snapshot(quality_checked_at=at(15))
 
 
 def test_future_availability_never_leaks_into_any_snapshot_purpose() -> None:
@@ -1146,3 +1525,214 @@ def test_v1_010_snapshot_validation_diagnostics_and_critic_are_replayable_and_fa
     serialized["artifact"]["warnings"] = ["tampered"]
     with pytest.raises(ValueError, match="content hash|deterministic replay"):
         V1_010ResearchCriticAgent().recover(serialized, task, sources, producer_run)
+
+
+@pytest.mark.parametrize("variety_code", ("I", "LH"))
+def test_maint003_controlled_owner_simulation_freezes_actual_order_fill_links(
+    tmp_path, monkeypatch, variety_code
+) -> None:
+    """SCENARIO ONLY: synthetic DCE inputs, never current LH/I authority."""
+    import sys
+    from futures_agent_os.reference_market_data.trading_calendar import trading_calendar_content_sha256
+
+    target = Instrument(Variety(Exchange.DCE, variety_code, "controlled synthetic scenario"), "2606")
+    original_calendar = initial_acceptance_trading_calendar()
+    schedules = tuple(
+        replace(item, variety=target.variety)
+        for item in original_calendar.schedules
+        if item.variety.exchange is Exchange.DCE
+    )
+    synthetic_calendar = replace(
+        original_calendar,
+        schedules=schedules,
+        closures=(),
+        reference_events=(),
+        expected_content_sha256=trading_calendar_content_sha256(schedules, (), ()),
+    )
+    monkeypatch.setattr(sys.modules[__name__], "instrument", lambda: target)
+    monkeypatch.setattr(sys.modules[__name__], "initial_acceptance_trading_calendar", lambda: synthetic_calendar)
+    from futures_agent_os.reference_market_data.event_quote_retention import (
+        EventQuoteJournal,
+        QuoteSample,
+        RollingQuoteBuffer,
+    )
+
+    market = snapshot(observations=(replace(quote(), bid_size=Quantity("2", "lot", 0)),))
+    account_id = EntityId.new("simulation_account")
+    account = SimulationAccount(Decimal("10000"), contract_multiplier=Decimal("15"), account_id=account_id)
+    contract = market.rule_resolution.rule.instrument.reference_id
+    buffer = RollingQuoteBuffer(started_at=market.as_of.value - timedelta(minutes=1))
+    buffer.observe(
+        QuoteSample(
+            actual_contract=contract,
+            source_at=market.as_of.value,
+            available_at=market.as_of.value,
+            values={"last_price": "6001", "fixture": "CONTROLLED_SYNTHETIC_DCE_SCENARIO"},
+            source_ref="test-fixture:market_snapshot_contracts",
+        )
+    )
+    from futures_agent_os.adapters.ram_research_pilot import (
+        freeze_owner_simulation_result,
+        SelectedSimulationEvidenceSink,
+    )
+
+    journal = EventQuoteJournal(tmp_path / "scenario.sqlite3")
+    sink = SelectedSimulationEvidenceSink(
+        journal=journal,
+        buffer=buffer,
+        account=account,
+        event_id="maint003-controlled-owner-cycle",
+        event_at=market.as_of.value,
+        actual_contract=contract,
+    )
+    from concurrent.futures import ThreadPoolExecutor
+    from copy import deepcopy
+
+    decision_journal = DecisionJournal(EntityId.new("decision_journal"))
+
+    def invoke(selected_sink):
+        return run_tq_simulation_cycle(
+            market,
+            account_id=account_id,
+            constitution=RiskConstitution(
+                "maint003-scenario", 1, "c" * 64, Decimal("500"), Decimal("10000"), Decimal("10"), Decimal("0.2")
+            ),
+            account=account,
+            open_bar=L1Bar(Decimal("6001"), Decimal("6002"), Decimal("6000"), Decimal("6001"), Decimal("1")),
+            exit_bar=L1Bar(Decimal("6000"), Decimal("6000"), Decimal("5999"), Decimal("5999"), Decimal("1")),
+            journal=decision_journal,
+            now=market.as_of,
+            evidence_sink=selected_sink,
+        )
+
+    initial_account = deepcopy(account.snapshot())
+    initial_journal = decision_journal.entries
+    staged_aliases = []
+
+    class FailingSink:
+        def preflight(self, snapshot, account):
+            sink.preflight(snapshot, account)
+
+        def persist(self, result, staged_account):
+            assert result.simulation.report.open_result.fill is not None
+            staged_account._instrument_multipliers["DCE.I2606"] = Decimal("999")
+            raise OSError("injected durable evidence failure")
+
+    with pytest.raises(OSError, match="injected"):
+        invoke(FailingSink())
+    assert account.snapshot() == initial_account
+    assert decision_journal.entries == initial_journal
+    assert not journal.list_events()
+
+    class CapturingSink:
+        def preflight(self, snapshot, account):
+            sink.preflight(snapshot, account)
+
+        def persist(self, result, staged_account):
+            staged_aliases.append(staged_account)
+            sink.persist(result, staged_account)
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [executor.submit(invoke, CapturingSink()) for _ in range(2)]
+        outcomes = []
+        for future in futures:
+            try:
+                outcomes.append(future.result())
+            except ValueError as error:
+                assert "already exists" in str(error)
+    assert len(outcomes) == 1
+    cycle = outcomes[0]
+    assert len(decision_journal.entries) == 3
+    after_publish = deepcopy(account.snapshot())
+    staged_aliases[0]._instrument_multipliers["DCE.I2606"] = Decimal("999")
+    staged_aliases[0]._applied_fills.clear()
+    assert account.snapshot() == after_publish
+    assert cycle.status == "SIMULATION_REVIEWED"
+    assert cycle.simulation is not None and cycle.simulation.order is not None
+    report = cycle.simulation.report
+    assert report is not None and report.open_result.fill is not None and report.exit_fill is not None
+    assert report.settlement is not None and cycle.review is not None
+    account.assert_conservation()
+    assert not account.state.lots
+    restored = EventQuoteJournal(tmp_path / "scenario.sqlite3").get("maint003-controlled-owner-cycle")
+    assert restored is not None
+    assert str(report.open_result.fill.fill_id) in json.dumps(restored)
+    assert str(report.settlement.settlement_id) in json.dumps(restored)
+    assert "CONTROLLED_SYNTHETIC_SCENARIO_ONLY" in json.dumps(restored)
+    basis = restored["reasoning_basis"]
+    assert "入场" in basis["explanation"] and "风控" in basis["explanation"]
+    assert basis["owner_fact_copies"]["fills"][0]["price"] == str(report.open_result.fill.price)
+    wrong_contract = "DCE.LH2606" if variety_code == "I" else "DCE.I2606"
+    wrong_account = SimulationAccount(
+        Decimal("10000"), contract_multiplier=Decimal("15"), account_id=EntityId.new("simulation_account")
+    )
+    with pytest.raises(ValueError, match="account"):
+        freeze_owner_simulation_result(
+            journal=journal,
+            buffer=buffer,
+            cycle=cycle,
+            account=wrong_account,
+            event_id="wrong-account",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+        )
+    malformed = (
+        replace(cycle, owner=replace(cycle.owner, plan=replace(cycle.owner.plan, instrument=wrong_contract))),
+        replace(
+            cycle,
+            simulation=replace(cycle.simulation, order=replace(cycle.simulation.order, instrument=wrong_contract)),
+        ),
+        replace(
+            cycle,
+            simulation=replace(
+                cycle.simulation,
+                report=replace(
+                    report,
+                    open_result=replace(
+                        report.open_result, fill=replace(report.open_result.fill, instrument=wrong_contract)
+                    ),
+                ),
+            ),
+        ),
+        replace(
+            cycle,
+            simulation=replace(
+                cycle.simulation, report=replace(report, exit_fill=replace(report.exit_fill, instrument=wrong_contract))
+            ),
+        ),
+    )
+    for invalid_cycle in malformed:
+        with pytest.raises(ValueError, match="contract"):
+            freeze_owner_simulation_result(
+                journal=journal,
+                buffer=buffer,
+                cycle=invalid_cycle,
+                account=account,
+                event_id="cross-contract",
+                event_at=market.as_of.value,
+                actual_contract=contract,
+            )
+    assert len(journal.list_events()) == 1
+    before_retry = account.snapshot()
+    with pytest.raises(ValueError, match="already exists"):
+        sink.preflight(market, account)
+    assert account.snapshot() == before_retry
+    with pytest.raises(ValueError, match="account"):
+        SelectedSimulationEvidenceSink(
+            journal=journal,
+            buffer=buffer,
+            account=wrong_account,
+            event_id="preflight-wrong-account",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+        ).preflight(market, account)
+    with pytest.raises(ValueError, match="authority"):
+        SelectedSimulationEvidenceSink(
+            journal=journal,
+            buffer=buffer,
+            account=account,
+            event_id="missing-authority",
+            event_at=market.as_of.value,
+            actual_contract=contract,
+            mode="AUTHORIZED_LOCAL_SIMULATION",
+        )

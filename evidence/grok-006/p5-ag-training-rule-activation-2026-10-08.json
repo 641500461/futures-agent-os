@@ -1,0 +1,42 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "AG_ONE_LOT_SIMULATION_TRAINING_RULE_ACTIVATED_BEFORE_NIGHT_SESSION",
+  "checked_at": "2026-10-08T15:53:14+08:00",
+  "user_authorization": "The user expressly prioritized cultivating the Agent's trading judgment and allowed reuse of older economic parameters as simulation assumptions rather than waiting for exact contemporary terms.",
+  "implementation_model": "GPT-6 Sol/xhigh assigned identity for candidate; actual runtime variant and effort NOT_EXPOSED",
+  "independent_review": {
+    "model": "GPT-6 Sol/high assigned identity; actual runtime variant and effort NOT_EXPOSED",
+    "result": "ACCEPT for the candidate as a local research/simulation training release only",
+    "scope": "AG2612 on the October 9 trading date: at most one lot per proposal and concurrent position, without a cumulative one-lot-per-day claim; AU2612 and October 12 remain close-only. October 8 v5 history immutable; both October 9 and October 12 numeric daily limits require fresh exact-contract Q4. No real order routing.",
+    "verification": "15/15 related contract tests; candidate and manifest SHA256 prefix 9d15fa25 agree; installed v5 contents and durable October 8 AG/AU daily-limit policy/economic hashes match retained v5 objects."
+  },
+  "release": {
+    "candidate": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-dynamic-v6.json",
+    "manifest": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-manifest-v6.json",
+    "installed_runtime_file": ".runtime/tqsdk-rules-precious-metals.json",
+    "installed_sha256_prefix_8": "9d15fa25",
+    "v5_backup": ".runtime/tqsdk-rules-precious-metals-v5-backup-20261008.json",
+    "v5_backup_sha256_prefix_8": "c7520981",
+    "activation_method": "Verified paused, empty account and v5 file hash, then wrote candidate to a temporary runtime file and atomically replaced the installed rule file. Original v5 bytes retained as a mode-0600 local backup."
+  },
+  "runtime": {
+    "schema": "0026_grok_007_stop_fence",
+    "service": "operator service start immediate poll returned SERVICE_START_UNVERIFIED; follow-up showed launchd PID 29195 running and fresh RECOVERING heartbeat. A second start call confirmed running and cleared the persisted stop fence.",
+    "resume": "operator resume request resume-ag-training-20261008-1553 completed as operator_task_00000000-0000-77db-9aa0-af8652719638 at 15:51:46 CST; account paused=false",
+    "account": "Cash CNY 1000000, no positions, no pending orders, realized PnL and fees zero; execution_authority=false",
+    "market": "October 8 last qualified quote at 15:00:00 CST; no fresh post-close Q4, service RECOVERING as expected. No October 9 daily-limit fact, proposal, order, fill or review is claimed.",
+    "bot": "A message in the dedicated futures-agent-os simulation Bot conversation at 15:52 CST requested autonomous LONG/SHORT/NO_TRADE judgment only after fresh October 9 AG2612 Q4 and a claimable research task, with final task-status verification and no forced trade. At 15:53 the Bot replied that it would submit no proposal now and follow those gates after 21:00. This reply is an intent, not execution evidence. Existing routine settings were not changed."
+  },
+  "checks": [
+    "Candidate make check: 1153 contract, 20 property, 2 schema, 1 unit, mypy 199, secret scan and health passed",
+    "Rolling calendar at October 8 20:55 CST has the October 9 session beginning at October 8 21:00 and October 12 next session beginning October 9 21:00 for AG/AU",
+    "Production October 8 durable policy and exact-contract economic hashes match retained v5 authority",
+    "Production service and account read-back after activation: running PID 29195, heartbeat fresh, stop fence clear, paused=false, empty account, no orders"
+  ],
+  "remaining": [
+    "At the October 8 21:00 night open, verify fresh October 9 exact-contract Q4/daily-limit anchors and a claimable AG research context before counting Bot judgment.",
+    "A Bot OPEN and owner acceptance/fill/close/review may or may not occur; do not force a trade or fabricate an exit. Continue the reviewed policy horizon if a position remains open beyond October 12.",
+    "GROK-006 Acceptance and GROK-007 field work remain incomplete until actual production evidence is recorded."
+  ]
+}

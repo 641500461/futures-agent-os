@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only production inventory; no writes or deployment",
+  "migration": "0026_grok_007_stop_fence",
+  "tables": [
+    "grok_operator_review",
+    "grok_learning_trade_review",
+    "grok_operator_daily_report",
+    "grok_operator_weekly_report"
+  ],
+  "columns": {
+    "grok_operator_review": [
+      "review_id",
+      "request_id",
+      "fill_id",
+      "judgment",
+      "submitted_at"
+    ],
+    "grok_learning_trade_review": [
+      "review_id",
+      "request_id",
+      "episode_id",
+      "source_kind",
+      "source_ref",
+      "trade_review",
+      "reflection",
+      "content_sha256",
+      "submitted_at"
+    ],
+    "grok_operator_daily_report": [
+      "trading_date",
+      "window_start",
+      "window_end",
+      "report",
+      "report_sha256",
+      "generated_at"
+    ],
+    "grok_operator_weekly_report": [
+      "week_ending",
+      "window_start",
+      "window_end",
+      "report",
+      "report_sha256",
+      "generated_at"
+    ]
+  },
+  "counts": {
+    "grok_operator_review": 1,
+    "grok_learning_trade_review": 1,
+    "grok_operator_daily_report": 16,
+    "grok_operator_weekly_report": 5
+  },
+  "control": {
+    "singleton": true,
+    "paused": true,
+    "updated_at": "2026-10-12 14:58:36.049338+08:00",
+    "request_id": "pause-20261012-grok007-bot-2",
+    "stop_token": null,
+    "stop_requested_at": null,
+    "stop_ack_token": null,
+    "stop_ack_at": null
+  },
+  "commands": [
+    "('FAILED', 10)",
+    "('COMPLETED', 293)"
+  ],
+  "fills": 2,
+  "ledger": 3
+}

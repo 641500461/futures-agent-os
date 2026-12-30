@@ -1,0 +1,93 @@
+{
+  "status": "DEPLOYED_SELECTOR_LOCAL_TOTAL_CAP_REMOVED",
+  "recorded_at": "2026-11-19T16:38:03.438380+08:00",
+  "role": "main_select",
+  "before_local_max_total_tokens": 32000,
+  "installed_local_max_total_tokens": null,
+  "real_routing_enabled": false,
+  "requested_scope": "only the Main selection step with the reported 32000 local token limit",
+  "production": {
+    "producer_generation": 13,
+    "binding_version": 7,
+    "generation_state": "ACTIVE",
+    "runtime_pid": 34279,
+    "bundle": "5831a9f3b26e8e05f5ba73421cc02354a0ea62e3fff2ef2ad6a7b764d32dc94d",
+    "resume_at": "2026-11-19T08:36:02.470436+00:00",
+    "paused": false,
+    "stop_fence": false,
+    "recorded_service_state": "RECOVERING",
+    "current_market_execution_readiness": "NOT_CERTIFIED_CLOSED_SESSION",
+    "economic_account_invariants": "Old mandate/scope/cutoff and restored control; lifecycle verified no change to positions, orders, fills, ledger or balances. No database schema change.",
+    "feishu_reloaded_for_runtime_bundle_reader": true,
+    "feishu_pid": 67468,
+    "real_important_control_push": {
+      "outbox_id": "d6c51dda-7fdd-4ad6-8b85-ae8da8a3d3ec",
+      "source": "canonical control change on resume",
+      "created_at": "2026-11-19T16:36:03.669906+08:00",
+      "delivered_at": "2026-11-19T16:36:05.664500+08:00",
+      "provider_message_id_sha256": "fc49d884daa8e77be8538241732cc14ede7d39ad1dc42c499e0bbc430b5a8a64",
+      "client_visible_in_verified_private_chat": true
+    }
+  },
+  "diagnosis": {
+    "afternoon_terminal_workflows": 18,
+    "main_select_failures": 17,
+    "over_old_cap": 6,
+    "maximum_total": 32706,
+    "input_tokens_of_maximum": 31730,
+    "output_tokens_of_maximum": 976,
+    "over_cap_receipt_replay": "All six pass usage ceiling removal, and all six still defer on the original trade-review source integrity check. Two below-cap completed provider receipts also hit that check. Nine other failed receipts fail exact-provider reply validation."
+  },
+  "real_new_qualification": {
+    "status": "COMPLETED",
+    "failure_code": null,
+    "product_model": "gpt-6.1-sol",
+    "product_reasoning_effort": "low",
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 25971,
+      "outputTokens": 810,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 26781
+    },
+    "profile_sha256": "7d4d6d73da7848df90d8beb8a625e76f29b9a79672610518ff622e58217f9759",
+    "input_sha256": "ea8d278d1ee44ee6e7430a55aea47849c85713041b57d4494ca4b3a0fa5d7e4a",
+    "receipt_sha256": "18ff8fc84c1e5e480451dccf23384b42f63824ad282555740e598484231f65b2",
+    "decision": "DEFER",
+    "requested_total_token_cap": null,
+    "provider_calls": 1,
+    "candidate_bundle": "5831a9f3b26e8e05f5ba73421cc02354a0ea62e3fff2ef2ad6a7b764d32dc94d",
+    "changed_roles": [
+      "main_select"
+    ]
+  },
+  "validation": {
+    "isolated_regression": "2024 passed, 2 skipped",
+    "independent_candidate_tests": "120 passed",
+    "installed_tests": "152 passed",
+    "isolated_postgresql_lifecycle": "2 passed against isolated PostgreSQL, fake launchd and exact typed mode transition",
+    "source_policy_passive_replay": "14 role qualifications validated with no additional model call; 13 other role profiles/receipts exact",
+    "late_lifecycle": "Two start-readiness probes waited; third found matching Main startup. Exact current closed-session evidence re-read pre/post canonical resume.",
+    "installed_source_sha256": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "799abed04d556e6290f567ee210b80752f76cab97d6046ba0d5052d4c295099d",
+      "src/futures_agent_os/agent_orchestration/arch_model_budget.py": "9b17f2ca182a4fbbb955f48c51e465a5149b5a7dc1bbceb6a101cfdea2db5d41",
+      "tests/contract/test_arch_008_model_budget.py": "5df9ba3fdecf9d3ffa627b4e3c46eba5c44d946b2d7036d7a75d290e5f4f2ba1",
+      "tests/contract/test_arch008_main_select_uncapped.py": "12a5ce1ed5a95d71627f75ec5501c64a5b3ba18a226743411ce5f3c55a1a3a6c"
+    },
+    "source_files_global_cap_behavior": "Null applies only to this profile. Schema/usage count/qualified provider/deadline gates remain active.",
+    "separate_issue": "Production natural over-32000 selection completion not yet observed. This release does not repair trade-review source integrity validation.",
+    "release_rehearsal_bootstrap_failure": "First fixture row literal Mode5 did not match its Mode6 contract; corrected only fixture SQL, then 2 actual disposable SQL checks passed."
+  },
+  "development_models": {
+    "implementation_and_independent_review_requested": "gpt-6.1-sol/medium",
+    "actual_metadata": "NOT_EXPOSED"
+  },
+  "proof_files": {
+    "manifest.ready.json": "d1118f89888e22ad789e99d3eab44d8b97728fc23406709664b254f669ba5f97",
+    "dated-session-match.json": "726241e33c721ce29db7de8f5b3d6ee0780bbfeec30a66eb16db2d2ee05ec602",
+    "isolated-lifecycle-evidence.json": "07b7fff87108bb24bc01ecbb827ddd4625659bb4459cc16833ef1e1967a4a20f",
+    "execution/execution.jsonl": "cf93fa5609c4b2fdd0349d70df07dc6952d4c1dd83b71a16e37974a0d9f6f76a",
+    "execution/installed-tests.log": "66c305d8239a977b031ba590f178254ed066c31e620839293e48cebb30f1913b"
+  }
+}

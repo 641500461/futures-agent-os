@@ -1,0 +1,222 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING",
+    "scope": "Research evidence in this repository only. Desktop reports. Frozen arithmetic, fees, admission, funding, thresholds, bootstrap ranks and ledger tests are the deterministic authority. No model inference in the replay or reviewer approval.",
+    "reason_for_preference": "Actual model selection and reasoning effort are not exposed at finer resolution in this session. No delegated or independent review."
+  },
+  "commits": {
+    "base": "35cb9e1",
+    "frozen": "1283c00",
+    "rules": "d0bb43e",
+    "diagnostic_extension": "8cdeb41",
+    "reserve_followup": "57f2874",
+    "account_data": "ded13d5",
+    "exposure_and_report": "bddcae4",
+    "windows_and_docs": "faeee91",
+    "documentation": "40c6430"
+  },
+  "scope": {
+    "mode": "pure_script",
+    "funding_cny": 1000000,
+    "first": "2021-01-04",
+    "restart": "2023-01-03",
+    "last": "2026-12-21",
+    "days": [
+      1446,
+      961
+    ],
+    "underlying_main_5m": 493845,
+    "actual_rolls": 152,
+    "skipped_due_to_roll": 149,
+    "symbols": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "source": "24 previously recorded TqSdk quarters of derived K-line observations and trade paths. No tick collection or new download. Earlier years and separate weekly observations excluded.",
+    "fresh_holdout": false,
+    "simulation_activation": false,
+    "live_orders": false,
+    "schedule_change": false,
+    "automatic_promotion": false,
+    "goal": "around 50 closed round trips annually, lots reported separately; no quota",
+    "risk_ppm": {
+      "aggregate": 5000,
+      "DCE.pp": 1500,
+      "SHFE.cu": 5000,
+      "DCE.lh": 5000,
+      "CZCE.CF": 5000,
+      "DCE.y": 5000
+    },
+    "unit_of_trade": "One completed round trip regardless of lots. Same-day closures count once. Open positions at each rolling window end do not count.",
+    "primary_assumption": "At most five lots per accepted signal, no shared exposure above the existing 0.5 percent planned cap. Simulated margin, never actual broker tariffs."
+  },
+  "outcomes": {
+    "primary": {
+      "accounts": 154,
+      "pools": 74,
+      "individual": 80,
+      "comparisons": 291,
+      "cases": 20,
+      "account_ledgers": 6160,
+      "fill_references": 945019,
+      "economic_and_tail": 22,
+      "full": 0,
+      "design_ref": "flow.dynamic",
+      "illustrated": "end.dynamic"
+    },
+    "followup": {
+      "accounts": 16,
+      "comparisons": 46,
+      "cases": 20,
+      "account_ledgers": 640,
+      "fill_references": 172087,
+      "economic_and_tail": 13,
+      "full": 0
+    },
+    "diagnostics": {
+      "legacy_control_ledgers": 68,
+      "enumeration_ledgers": 616,
+      "enumeration_dates": 741356,
+      "enumeration_fills": 96846,
+      "omissions": 13868,
+      "without_product": 280,
+      "random_execution_paths": 57344,
+      "random_execution_loss_audits": 20480,
+      "yearly_fresh_starts": 336,
+      "coarse_window_accounts": 28,
+      "coarse_window_ledgers": 6832,
+      "every_date_fresh_252_ledgers": 14340,
+      "rolling_origins": 1195,
+      "walk_forward_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "limitations": [
+      "All historical data have been inspected before. No independent future holdout.",
+      "Simulated charges, fill prices and margin proxies. No queue, auction depth or limit lock execution guarantee.",
+      "Recorded supplement trades have exact timestamps and daily P&L but no intrabar extrema. The core-only availability of +5, +10 and fifteen-minute execution alternatives is explicitly disclosed.",
+      "The 0.50% hard aggregate limit applies to planned commitments. Portfolio losses from gaps can exceed the admission amount.",
+      "end.dynamic chosen after review. Observed one mixed calendar breaching the cohort cap in a 2023 restart. No candidate eligible for promotion."
+    ]
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-29T11:36:43+08:00"
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    }
+  },
+  "commands": {
+    "study": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/sizing/verify_size.py",
+    "stages": [
+      "numeric",
+      "exposure",
+      "reports"
+    ],
+    "integration": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+    "project": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short tests/contract tests/unit tests/property",
+    "fixtures": "All three FAO database URL overrides unset. Two existing opt-in actual model-view test fixtures selected locally, excluded from publication.",
+    "weekly": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "node": "node evidence/arch-008/2026-12-29/sizing/check-size.mjs",
+    "chrome": "PW and CHROME as in METHOD.md, node evidence/arch-008/2026-12-29/sizing/check-browser.cjs",
+    "ruff": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/sizing && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/sizing",
+    "scan": "scripts/verify_secret_scan.py run in a clean archive of bddcae4. Later files checked separately with detect-secrets without baseline changes."
+  },
+  "checks": {
+    "working_tests": 50,
+    "integrated_tests": 798,
+    "contract_unit_property_tests": 3004,
+    "stages": [
+      {
+        "commit": "ded13d5",
+        "phase": "numeric",
+        "detail": "Replayed size_eval, size_challenge, size_reference and size_guard from git archive, --check passed for all four."
+      },
+      {
+        "commit": "bddcae4",
+        "phase": "exposure and reports",
+        "detail": "Replayed size_exposure and size_output on an independent export. 47 passed before exhaustive window extension, Node and desktop checks passed."
+      },
+      {
+        "commit": "faeee91",
+        "phase": "additional diagnostic",
+        "detail": "Regenerated all 14,340 windows with --check. Full 50-test study and 798-test integrated suite passed. No changes to previous numerical engines or reports."
+      }
+    ],
+    "published_pages": 7,
+    "node": {
+      "accounts": 170,
+      "views": 680,
+      "fill_references": 114456,
+      "daily_marks": 322214,
+      "core_intraday_marks": 271732,
+      "rejected": 68772,
+      "pair_views": 1348
+    },
+    "local_chrome": {
+      "pages": 7,
+      "widths": [
+        1280,
+        1440
+      ],
+      "views": 1040,
+      "drill_views": 680,
+      "filters_and_pair_selectors": 1028,
+      "charts": 1040,
+      "offline": true,
+      "network_requests": 0,
+      "script_errors": 0
+    },
+    "ruff": "PASS",
+    "weekly_status": "PASS",
+    "boundary": "No scheduler, candidate service, broker API, simulator, original evidence, CI settings, baseline, fee table or model service changed. This investigation is not project acceptance.",
+    "written_tables": "4 tables on sizing, full runs, yearly results and overlapping windows reconciled to the ledgers (24 data rows).",
+    "scope_note": "The 798 integrated tests include the 50 tests of this study, archives and weekly maintenance tests. Separate project suite count 3004. Review by another person/model and on-site acceptance remain open.",
+    "tracked_project_scan": {
+      "revision": "bddcae4",
+      "result": "PASS",
+      "subsequent_revision": "40c6430",
+      "delta_files": 9,
+      "delta_findings": 0
+    }
+  },
+  "recorded_local": "2026-12-29T11:56:05+08:00"
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS_ISOLATED_CANONICAL_OWNER_ONLY",
+  "database_revision": "0038_arch008_instrument_scope",
+  "modes": [
+    "BOUNDED_170_WITH_SYNTHESIS_RESERVE",
+    "BOUNDED_215_WITH_SYNTHESIS_RESERVE"
+  ],
+  "total": 10,
+  "positive_cases": "One simulated order per positive fixture case following scope-qualified research, three independent plan reviews and canonical owner.",
+  "negative_cases": [
+    "bound_research",
+    "critic_provider",
+    "stale_execution_quote",
+    "expired_research_source"
+  ],
+  "negative_simulated_orders": 0,
+  "real_provider_calls": 0,
+  "production_operations": 0,
+  "schema_matched_by_separate_disposable_database": true,
+  "fixture_sha256": "fe2cb9b6ea6874806cf1aab25bd201f0eb49a0b5e0fbae2c3e524daf57f488cd",
+  "log_sha256": "78034cd17f63c0da262c81b3adbdc451fe3a02051b61c2f4aa8e3541d21199d1",
+  "fixture_path": ".runtime/main-budget-calibration-20261202/full-check/tests/integration/verify_arch008_budget_owner.py",
+  "log_path": ".runtime/main-budget-calibration-20261202/owner-exact0038-roundtrip.log",
+  "migration_log_sha256": "a1738f7fe89071b63e16880857ff1d6bb04b5c071e9e3530522b19458c27d529",
+  "prior_head_schema_crosscheck": "10 passed on isolated 0039 as secondary coverage",
+  "coordinator_model": "NOT_EXPOSED",
+  "coordinator_effort": "NOT_EXPOSED"
+}

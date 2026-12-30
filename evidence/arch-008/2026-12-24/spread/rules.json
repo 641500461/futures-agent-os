@@ -1,0 +1,212 @@
+{
+  "task": "ARCH-008",
+  "scope": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "mode": "pure_script",
+  "prior_exposure": "All 1446 dates used in previous studies. No untouched holdout.",
+  "inputs": "Prior session mapped main. Same physical dated deliveries only; 62 prior market sessions, 61 closes; skip roll and final day. Synchronized local 09:00-10:00. No post 09:59 data used for direction, risk or size. Far is deterministic next research month, not necessarily consecutive. Missing data cannot be a zero return.",
+  "selection": "Inspect the fixed peer for each product. Each entry is one lot per leg without offsetting margin. Reversed peer labels are correlated, never independent evidence. No hedge-neutrality assumption. Month, weekly and micro features use completed bars only.",
+  "families": {
+    "P": "品种间价差",
+    "T": "期限结构",
+    "Q": "波动收缩"
+  },
+  "peers": {
+    "DCE.pp": [
+      "SHFE.fu",
+      "聚丙烯和燃料油",
+      "能源化工相对变化。比较日内方向与夜盘衔接。",
+      "night"
+    ],
+    "CZCE.CF": [
+      "DCE.pp",
+      "棉花和聚丙烯",
+      "比较两种材料的相对强弱，检验秋季新棉和春播窗口。",
+      "crop"
+    ],
+    "DCE.c": [
+      "DCE.m",
+      "玉米和豆粕",
+      "饲料原料比较，确认窄幅后是否放量。",
+      "volume"
+    ],
+    "SHFE.fu": [
+      "DCE.pp",
+      "燃料油和聚丙烯",
+      "从燃料油一侧确认能源化工分化，检查夜盘转日盘延伸。",
+      "late"
+    ],
+    "SHFE.au": [
+      "SHFE.cu",
+      "黄金和沪铜",
+      "贵金属和工业金属对照，检验周线方向是否延续至早盘。",
+      "weekly"
+    ],
+    "SHFE.cu": [
+      "DCE.i",
+      "沪铜和铁矿石",
+      "工业原料对照，观察日内方向能否延续新持仓。",
+      "build"
+    ],
+    "DCE.lh": [
+      "DCE.c",
+      "生猪和玉米",
+      "养殖和饲料对照，生猪只取共同日盘，观察隔日开盘缺口。",
+      "daygap"
+    ],
+    "DCE.i": [
+      "SHFE.cu",
+      "铁矿石和沪铜",
+      "黑色和有色对照，检查放量与近五日持仓增长。",
+      "participation"
+    ],
+    "DCE.m": [
+      "DCE.y",
+      "豆粕和豆油",
+      "大豆压榨联产品分化，要求与上一交易日尾盘方向一致。",
+      "micro"
+    ],
+    "DCE.y": [
+      "DCE.m",
+      "豆油和豆粕",
+      "从油脂一侧观察油粕比，检查上一周方向和增量。",
+      "weekturn"
+    ]
+  },
+  "definitions": {
+    "P1": [
+      "比价偏离回补",
+      "pair",
+      4,
+      "前收对数比价偏离前20日均值至少1.25倍标准差，早盘比价与主腿同向回补，至少收回前偏差的10%。"
+    ],
+    "P2": [
+      "比价区间外扩",
+      "pair",
+      8,
+      "10点对数比价突破前20日边界，主腿相对前收同向，最后15分钟比价继续扩大。"
+    ],
+    "P3": [
+      "领先腿回归",
+      "pair",
+      4,
+      "近20个对数收益正相关至少0.20，以同一时期斜率估计主腿跟随幅度。早盘滞后超过半个残差标准差，末15分钟主腿与残差开始追赶。"
+    ],
+    "P4": [
+      "一手差额趋势",
+      "pair",
+      12,
+      "按各一手金额计算价差。5日与20日趋势一致，主腿已完成周趋势同向，早盘同向移动至少0.1倍日变化均方根。"
+    ],
+    "T1": [
+      "近远月斜率加速",
+      "curve",
+      8,
+      "近远月对数比价近5日变化大于过去20日变化的四分之一（同方向），10点比价延续，近5日变动至少为日变化标准差的一半。"
+    ],
+    "T2": [
+      "期限突破与移仓",
+      "curve",
+      12,
+      "10点近远月比价越过20日前收范围，近月相对后月的持仓增速同向。"
+    ],
+    "T3": [
+      "曲线偏离回收",
+      "curve",
+      4,
+      "前收每手月差偏离20日均值至少1倍标准差，10点回收且末15分钟仍在回收。"
+    ],
+    "T4": [
+      "期限方向与现月趋势",
+      "single_curve",
+      12,
+      "主力相对后月的价差方向与20日趋势和早盘相同，近5日价差未向反侧移动。只交易主力。"
+    ],
+    "Q1": [
+      "七日窄幅后突破",
+      "single",
+      8,
+      "昨日高低幅度为7日最小，10点突破昨日高低，早盘和最后15分钟同向或末段持平。"
+    ],
+    "Q2": [
+      "布林带宽低位释放",
+      "single",
+      12,
+      "前收20日带宽在最近40个已知带宽中排名最低三成，10点越过布林带2倍标准差边界，早盘同向且首小时收位靠外。"
+    ],
+    "Q3": [
+      "盘中压缩后启动",
+      "single",
+      4,
+      "近5日真波幅均值低于20日，首45分钟不超过0.35个日ATR，末15分钟收盘突破首45分钟，成交量高于该段均值，且前日1分钟和5分钟尾盘信号没有一起反向。"
+    ],
+    "Q4": [
+      "分品种收缩确认",
+      "single",
+      8,
+      "近5日真波幅均值至多为20日的85%，早盘幅度至少0.15个ATR，收在小时区间外侧三成且品种条件成立。"
+    ]
+  },
+  "profiles": {
+    "night": "夜盘同向",
+    "crop": "3至5月或9至11月",
+    "volume": "首小时成交量至少为昨日同期的1.2倍",
+    "late": "夜盘末小时同向",
+    "weekly": "4周与8周均线差同向",
+    "build": "开盘至10点相对前收增仓",
+    "daygap": "日盘跳开与首小时同向",
+    "participation": "过去五日增仓且首小时放量",
+    "micro": "前日尾盘1和5分钟方向和同向",
+    "weekturn": "已完成周K同向且首小时放量"
+  },
+  "execution": {
+    "signal": "10:00",
+    "open": "10:30",
+    "delay": "10:45",
+    "bar": "first synchronous populated 5m, exact start only, 15m sensitivity; spread loss test on synchronized 15m closes then first common traded 5m open. Last year session 14:45, roll or age first common open. Keep and report unresolved exposure. One leg uses protective stop from entry; trail from end of day. Apply gaps.",
+    "limit": "per leg max(2 ticks, 0.25 ATR14), rounded up. At least 21 traded prior sessions per signal leg and four traded morning quarters.",
+    "stop": "single max(4 ticks,0.8 ATR14), EOD trail twice distance. Pair/curve stop max(4 summed tick values, RMS of last 20 changes in the one-lot cash difference). Reserve stressed commission (both legs), 2 ticks each way plus loss and separate conservative margins. Test known limits before reading the path.",
+    "horizon": [
+      0.75,
+      1,
+      1.25
+    ],
+    "age_unit": "trading days after entry",
+    "cases": [
+      "base",
+      "double",
+      "stress",
+      "delay",
+      "combined",
+      "shorter",
+      "longer",
+      "reverse",
+      "thin",
+      "quarter",
+      "legging"
+    ],
+    "legging": "Incremental sensitivity only. Reprice the second leg at adverse extremes within each entry and exit 5-minute candle (including fees); no new signals or change in exit times. No thin-bar windfall credit under thin. Cash gates independent across scenarios."
+  },
+  "statistics": {
+    "primary": 720,
+    "per_product": 72,
+    "walks": 10,
+    "family": 730,
+    "wider": 2000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "draws": 200000,
+    "seed": [
+      20261224,
+      312
+    ],
+    "blocks": "Circular, synchronous, all trading days, integer fen, empirical lower tail 5%, 5%/730, 5%/2000. Require strictly positive bounds for all widths. Skip nonpositive series. Old experiments not fully priced into the family. Controls cannot rescue a primary failure.",
+    "screen": "Previous medium gate including stress ex3, quarter, no emergency loss or unresolved hits in non-reverse core cases. Additional two-leg fill sensitivity veto for net<=0 or breach. Report it separately. No promotion.",
+    "walk": "Re-select each January 2023-26 only with closed prior years. Simulate each rule and tier from 2021 with 1m CNY. At least 10 base trades, positive base/stress/delay after removing best trade from each; no budget or margin breach or missing prices in these cases. Maximize minimum of the three ex-best returns divided by max(100000 fen, largest of their drawdowns), then cheaper cap, then lexical rule. Otherwise cash. Carry each walk account forward independently across years, no backfill. Apply diagnostic walk gate >=20 trades, >=3 profitable years, both 2025+ years positive, stronger than reverse, stress ex3, all execution, budget and block checks. No use for promotion."
+  }
+}

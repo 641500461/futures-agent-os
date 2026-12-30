@@ -1,0 +1,346 @@
+{
+  "purpose": "single failed portfolio protocol diagnostic",
+  "events": [
+    {
+      "elapsed_seconds": 0.017095,
+      "probe_started_at": "2026-10-25T14:41:49.482244+00:00",
+      "profile": {
+        "config": {
+          "role": "portfolio",
+          "profile_id": "arch003-portfolio-diagnostic",
+          "revision": 1,
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "timeout_seconds": 60,
+          "max_tokens": 20000
+        },
+        "provider": "codex_app_server",
+        "prompt_binding": "arch-003.expert-shadow.v1.portfolio",
+        "prompt_sha256": "b4bd4475c803323763e12d214dd00eff9b2b89b0954e05d73a6d93ab19dcca56",
+        "schema_binding": "arch-003.expert-shadow.v1",
+        "schema_sha256": "3c9c393b4af73da0313270b38587c5cdf22d0a360b3250989d39ccdf06aa7219",
+        "toolset_binding": "arch-003.expert-shadow.v1.empty",
+        "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "runner_version": "codex-cli 0.163.0-alpha.11.2"
+      },
+      "input_bytes": 2990
+    },
+    {
+      "elapsed_seconds": 0.033043,
+      "operation": "start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.035334,
+      "operation": "start",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 0.035617,
+      "operation": "initialize",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.213856,
+      "notification": "configWarning",
+      "payload_keys": [
+        "details",
+        "path",
+        "range",
+        "summary"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ConfigWarningNotification"
+    },
+    {
+      "elapsed_seconds": 0.213994,
+      "operation": "initialize",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 0.214121,
+      "operation": "thread_start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.214298,
+      "notification": "remoteControl/status/changed",
+      "payload_keys": [
+        "environmentId",
+        "installationId",
+        "serverName",
+        "status"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "RemoteControlStatusChangedNotification"
+    },
+    {
+      "elapsed_seconds": 0.386223,
+      "notification": "thread/started",
+      "payload_keys": [
+        "thread"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ThreadStartedNotification"
+    },
+    {
+      "elapsed_seconds": 0.386532,
+      "operation": "thread_start",
+      "phase": "end",
+      "model": "gpt-6.1-sol",
+      "model_provider": "openai",
+      "reasoning_effort": "low"
+    },
+    {
+      "elapsed_seconds": 0.386873,
+      "operation": "turn_start",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 0.387009,
+      "notification": "warning",
+      "payload_keys": [
+        "message",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "WarningNotification"
+    },
+    {
+      "elapsed_seconds": 0.387445,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.387614,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.387838,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.387999,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.391418,
+      "operation": "turn_start",
+      "phase": "end",
+      "status": "inProgress",
+      "reasoning_effort": null
+    },
+    {
+      "elapsed_seconds": 0.391612,
+      "notification": "thread/status/changed",
+      "payload_keys": [
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "ThreadStatusChangedNotification"
+    },
+    {
+      "elapsed_seconds": 0.391763,
+      "notification": "turn/started",
+      "payload_keys": [
+        "threadId",
+        "turn"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "TurnStartedNotification"
+    },
+    {
+      "elapsed_seconds": 0.524065,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.677765,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 0.875789,
+      "notification": "account/updated",
+      "payload_keys": [
+        "authMode",
+        "planType"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "AccountUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.435512,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 2.768941,
+      "notification": "item/started",
+      "payload_keys": [
+        "item",
+        "startedAtMs",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemStartedNotification"
+    },
+    {
+      "elapsed_seconds": 2.76998,
+      "notification": "item/completed",
+      "payload_keys": [
+        "completedAtMs",
+        "item",
+        "threadId",
+        "turnId"
+      ],
+      "has_turn_id": true,
+      "turn_queue_registered": true,
+      "payload_type": "ItemCompletedNotification",
+      "item_type": "userMessage",
+      "text_length": 0
+    },
+    {
+      "elapsed_seconds": 5.712632,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 5.713124,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 5.713346,
+      "notification": "mcpServer/startupStatus/updated",
+      "payload_keys": [
+        "error",
+        "failureReason",
+        "name",
+        "status",
+        "threadId"
+      ],
+      "has_turn_id": false,
+      "turn_queue_registered": false,
+      "payload_type": "McpServerStatusUpdatedNotification"
+    },
+    {
+      "elapsed_seconds": 60.039013,
+      "operation": "close",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 60.10039,
+      "operation": "close",
+      "phase": "begin"
+    },
+    {
+      "elapsed_seconds": 60.100743,
+      "operation": "close",
+      "phase": "end"
+    },
+    {
+      "elapsed_seconds": 60.101587,
+      "result_status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "deadline_exceeded": true,
+      "provider_receipt": null
+    }
+  ]
+}

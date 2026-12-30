@@ -1,0 +1,13 @@
+usage: postinstall_verify.py [-h] --after AFTER [--pid PID] [--output OUTPUT]
+
+Bounded read-only natural-input verifier. No model, IPC, controls or messages.
+Run only after authorized installation/resume, passing the actual aware resume
+time: PYTHONPATH=src .venv/bin/python .../postinstall_verify.py --after
+<aware-time> [--pid <actual-pid>] All SQL runs in one REPEATABLE READ READ
+ONLY snapshot; only local report is written.
+
+options:
+  -h, --help       show this help message and exit
+  --after AFTER
+  --pid PID
+  --output OUTPUT

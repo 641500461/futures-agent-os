@@ -1,0 +1,51 @@
+{
+  "task": "ARCH-008",
+  "scope": "DCE.LH2701 simulation only",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "routed_implementation": "GPT-6.1 Sol / medium",
+  "routed_independent_review": "GPT-6.1 Sol / medium",
+  "actual_implementation_and_coordinator_metadata": {
+    "model": "NOT_EXPOSED",
+    "effort": "NOT_EXPOSED"
+  },
+  "implementation_roles": {
+    "lh_strategy_impl": "entry strategy / graph",
+    "lh_activation": "deployment / generator",
+    "root": "full-phase binding, compatibility, integration tests, empty current quote handling, release coordination"
+  },
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "035f3abb7fe44cabd5345293a2aea50d9a65ff603c3a7d02f8714125dcd3f489",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1eab533830d944ca754f80b0aac982cf53399da80651b2c2044a68834a2ec172",
+    "src/futures_agent_os/agent_orchestration/lh_deterministic_entry.py": "700aaaacc9be504f86856ef88d184bb3637eae344cdb17e3b80b3c02fb692eb5",
+    "scripts/prepare_lh_structural_entry.py": "1d1bb61863b7e2eab89370ce7587898a2b84c6baea5b47f9d115b82859a614d4",
+    "tests/contract/test_lh_entry_plan.py": "b3e30fa928aefb7993b6f099907f6430d7f9557e1d16b110d79fb93c3663ec26",
+    "tests/contract/test_lh_structural_entry_preparation.py": "910b8f4884bfb3a6ba10dbcd44003f39d18c48a307cb540b171f691537ed7cfd",
+    "tests/contract/test_arch008_lh_deterministic_entry.py": "4507f8c7ba37f003d211c97d5e8b576f373f811733dd69d5ae81663a4efa6b90",
+    "tests/integration/test_lh_trigger_full_plan_postgresql.py": "ecea57847e32423f396578c6040dc95b8ef0e60089c65071af6969fd2fd8ed89"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_lh_deterministic_entry.py",
+      "passed": 29
+    },
+    {
+      "command": "FAO_DATABASE_URL=<dedicated-local-arch007-db> .venv/bin/python -m pytest -o addopts= -q tests/integration/test_lh_trigger_full_plan_postgresql.py tests/integration/test_arch_007_full_phase_postgresql.py",
+      "passed": 14,
+      "provider": "labelled fixture",
+      "scope": "SQL complete-plan review incl long/short and journal recovery"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract tests/unit tests/property -o addopts= --disable-warnings --tb=short",
+      "passed": 2398,
+      "skipped": 2,
+      "seconds": 39.11
+    }
+  ],
+  "historical_strategy_replays": 0,
+  "profitability": "UNVERIFIED",
+  "review": "independent-review.json",
+  "checks": {
+    "mypy_source_files": 3,
+    "ruff": "PASS"
+  }
+}

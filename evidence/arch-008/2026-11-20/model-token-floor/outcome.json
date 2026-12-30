@@ -1,0 +1,357 @@
+{
+  "status": "DEPLOYED_CONTROL_RESTORED",
+  "recorded_at": "2026-11-20T16:05:33.186966+08:00",
+  "roadmap_task": "ARCH-008",
+  "roadmap_status": "IN_PROGRESS",
+  "base_commit": "ed076e5",
+  "worktree_install": true,
+  "development_models": {
+    "implementation_designated": "gpt-6.1-sol/medium",
+    "independent_review_designated": "gpt-6.1-sol/medium",
+    "actual_precise_model_and_effort": "NOT_EXPOSED",
+    "upgrade": false
+  },
+  "inventory": {
+    "initial_installed_32000_caps": {
+      "research": [
+        "execution_advisor",
+        "market_regime",
+        "portfolio",
+        "pre_trade_critic",
+        "research",
+        "risk_analyst"
+      ],
+      "full_plan": [
+        "main_plan",
+        "portfolio",
+        "pre_trade_critic",
+        "risk",
+        "strategy_plan"
+      ]
+    },
+    "unchanged_already_sufficient": [
+      "main_select: no local cap",
+      "main_synthesize: 50000",
+      "strategy: 50000"
+    ],
+    "native_research_before": {
+      "max_total_tokens": 32000,
+      "max_output_tokens": 4000
+    },
+    "restricted_shfe_before": {
+      "max_output_tokens_requested": 4000
+    },
+    "thresholds_without_rejection": {
+      "arch_token_warning": 28000
+    },
+    "historical_only": [
+      "Frozen MVP-R evaluation and qualification contracts",
+      "Historical ARCH-002 shadow profile (inactive, new shadow runs need separate scope qualification)",
+      "Old explicit profile limits and deterministic catalog envelope budgets"
+    ]
+  },
+  "verified_settings": {
+    "installed_role_caps": {
+      "experts:execution_advisor": 50000,
+      "experts:main_select": null,
+      "experts:main_synthesize": 50000,
+      "experts:market_regime": 50000,
+      "experts:portfolio": 50000,
+      "experts:pre_trade_critic": 50000,
+      "experts:research": 50000,
+      "experts:risk_analyst": 50000,
+      "experts:strategy": 50000,
+      "full:main_plan": 50000,
+      "full:portfolio": 50000,
+      "full:pre_trade_critic": 50000,
+      "full:risk": 50000,
+      "full:strategy_plan": 50000
+    },
+    "native_research": {
+      "max_output_tokens": 50000,
+      "max_total_tokens": 50000
+    },
+    "restricted_shfe_requested_output_tokens": 50000,
+    "native_refresh_worker_launched": false,
+    "native_refresh_worker_activation": "NOT_CHANGED; any later launch requires qualification for the new profile",
+    "tested_full_graph_specialist_budget": 350000,
+    "tested_full_graph_bounded_budget_when_selector_is_uncapped": 400000,
+    "tested_full_graph_total_when_selector_is_bounded_at_50000": 450000,
+    "provider_hard_cap": "NOT_EXPOSED"
+  },
+  "real_qualifications": [
+    {
+      "registry": "experts",
+      "role": "execution_advisor",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6558,
+        "outputTokens": 271,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6829
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "experts",
+      "role": "market_regime",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 25159,
+        "outputTokens": 728,
+        "reasoningOutputTokens": 32,
+        "totalTokens": 25887
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "experts",
+      "role": "portfolio",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6578,
+        "outputTokens": 197,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6775
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "experts",
+      "role": "pre_trade_critic",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6594,
+        "outputTokens": 460,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 7054
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "experts",
+      "role": "research",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 25197,
+        "outputTokens": 931,
+        "reasoningOutputTokens": 32,
+        "totalTokens": 26128
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "experts",
+      "role": "risk_analyst",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6588,
+        "outputTokens": 308,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6896
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "full",
+      "role": "main_plan",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6734,
+        "outputTokens": 193,
+        "reasoningOutputTokens": 24,
+        "totalTokens": 6927
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "full",
+      "role": "portfolio",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6696,
+        "outputTokens": 191,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6887
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "full",
+      "role": "pre_trade_critic",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6698,
+        "outputTokens": 254,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6952
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "full",
+      "role": "risk",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6704,
+        "outputTokens": 253,
+        "reasoningOutputTokens": 19,
+        "totalTokens": 6957
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    },
+    {
+      "registry": "full",
+      "role": "strategy_plan",
+      "max_tokens": 50000,
+      "usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 6774,
+        "outputTokens": 148,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6922
+      },
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "result": "COMPLETED"
+    }
+  ],
+  "passive_installed_qualification_count": 14,
+  "carryover_roles": [
+    "main_select",
+    "main_synthesize",
+    "strategy"
+  ],
+  "independent_release_review": "ACCEPT_CANDIDATE_AND_CONTROLLED_RELEASE_ONLY",
+  "tests": {
+    "offline_broad": "2167 passed, 2 skipped in 38.29s",
+    "isolated_postgresql": "2 passed in 56.13s",
+    "installed": "202 passed in 8.72s",
+    "independent_focused": "261 passed",
+    "ruff": "PASS"
+  },
+  "after_close_notification_readback": {
+    "observed_at": "2026-11-20 16:05:22.152064+08:00",
+    "simulated_orders": 0,
+    "simulated_fills": 0,
+    "natural_workflow_runs": 0,
+    "paused": false,
+    "stop_fence_present": false,
+    "screenshot_summary": {
+      "created_at": "2026-11-20 15:48:53.542616+08:00",
+      "delivered_at": "2026-11-20 15:48:55.651570+08:00",
+      "delivery_state": "DELIVERED",
+      "category": "Main 运行简报（仅研究与模拟）",
+      "exact_snapshot_summary": true
+    },
+    "maintenance_and_service_notifications": [
+      {
+        "created_at": "2026-11-20 16:02:15.278871+08:00",
+        "delivered_at": "2026-11-20 16:02:17.510633+08:00",
+        "delivery_state": "DELIVERED",
+        "category": "模拟控制变化",
+        "exact_snapshot_summary": false
+      },
+      {
+        "created_at": "2026-11-20 16:02:45.969424+08:00",
+        "delivered_at": "2026-11-20 16:02:47.418448+08:00",
+        "delivery_state": "DELIVERED",
+        "category": "Main 运行状态变化",
+        "exact_snapshot_summary": false
+      },
+      {
+        "created_at": "2026-11-20 16:03:06.477951+08:00",
+        "delivered_at": "2026-11-20 16:03:07.918689+08:00",
+        "delivery_state": "DELIVERED",
+        "category": "Main 运行状态变化",
+        "exact_snapshot_summary": false
+      },
+      {
+        "created_at": "2026-11-20 16:04:53.971073+08:00",
+        "delivered_at": "2026-11-20 16:04:56.193286+08:00",
+        "delivery_state": "DELIVERED",
+        "category": "模拟控制变化",
+        "exact_snapshot_summary": false
+      }
+    ]
+  },
+  "production": {
+    "resume_at": "2026-11-20T16:04:49.995188+08:00",
+    "binding_version": 10,
+    "generation": 19,
+    "main_pid": 76921,
+    "schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    },
+    "feishu_pid": 10265,
+    "feishu_routing_preserved": true,
+    "scope_and_authority_expiry_preserved": true,
+    "closed_session_execution_readiness": "NOT_CERTIFIED",
+    "paused": false,
+    "stop_fence_present": false,
+    "real_routing_enabled": false,
+    "schema_change": false,
+    "account_fingerprints_preserved_in_release": true,
+    "positions_and_orders": {
+      "open_lots": 0,
+      "working_orders": 0,
+      "orders": 12,
+      "fills": 12,
+      "ledger": 18
+    },
+    "post_install_natural_strategy_traces": []
+  },
+  "reproduction": {
+    "offline": "PYTHONPATH=src .venv/bin/pytest tests/contract/test_arch008_system_token_floor.py tests/contract/test_arch_008_model_budget.py tests/contract/test_arch_008_native_wire_compatibility.py tests/contract/test_arch_008_strategy_data_graph.py",
+    "installed_check": "PYTHONPATH=src .venv/bin/python .runtime/arch008-token-floor/release/readback.py",
+    "qualification_summary": ".runtime/arch008-token-floor/qualification/summary.json"
+  }
+}

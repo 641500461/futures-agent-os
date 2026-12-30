@@ -1,0 +1,66 @@
+{
+  "task": "ARCH-008",
+  "status": "ACCEPT",
+  "verdict_scope": "FROZEN_SOURCE_CANDIDATE_ONLY_NOT_RELEASE_OR_ACTIVATION",
+  "reviewer_identity": "/root/candidate_fix_review",
+  "recorded_at": "2026-12-01T10:21:24.835612+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_host_model": "NOT_EXPOSED",
+  "actual_host_effort": "NOT_EXPOSED",
+  "findings": [],
+  "resolved_review_challenge": {
+    "issue": "Adopted plan initially expired at snapshot+300 only, while execution of full phase already respected phase_end.",
+    "resolution": "Fixed adopted plan expiry=min(model expiry,snapshot+300,phase_end if supplied) before reviewers. source_expires_at remains snapshot+300; separate source_valid_until expresses phase-capped bound.",
+    "proof": "Integration phase-bound case asserts adopted expiry equals phase_end. Canonical capped proposal, subject, plan hash, persisted review expiry and replayed result agree."
+  },
+  "checks": [
+    "Explicit policy opt-in; default LEGACY_120 and historical request shape retained. Invalid graph policy modes fail closed.",
+    "170s graph /165s dispatch /90s max specialist /45s synthesis reserve; selector over30 narrows specialist window. Qualified per-call model timeout and token caps remain authoritative.",
+    "Task/aggregate specialist millis use common narrowed deadline. No new model calls, tools, authority, token or output-schema expansion.",
+    "Research artifact expires at fixed snapshot_at+300, unchanged; opt-in graph also respects phase_end. Archive review-only path retains original behavior.",
+    "Full-phase deadline retains existing150s bound and current workflow lease limit; no lease renewal or ownership/fence relaxation. Final source deadline revalidation refuses late result.",
+    "FullTradeIntent is rebuilt immutably before independent reviewers. Every reviewer and Main receives canonical capped economic_intent plus exact subject/plan hashes; persisted reviews and adopted intent bind same values.",
+    "Recovery cap depends on original snapshot/phase/model expiry, never new wall time or lease. Five model calls reuse exact committed checkpoints; expired source refuses without new provider calls.",
+    "Canonical owner still validates fresh market/account/rules/risk, workflow fence/producer claim, plan expiry and persisted independent review hashes before simulation.",
+    "All72 pre-edit prompt hashes and9 schema hashes matched independently; no qualified profile/schema/prompt or archive rewrite."
+  ],
+  "independent_validation": {
+    "contract_tests_passed": 238,
+    "contract_commands": [
+      "uv run pytest -q tests/contract/test_arch008_review_budget.py tests/contract/test_arch008_local_provider_deadline.py tests/contract/test_arch008_synthesis_budget.py tests/contract/test_arch008_strategy_budget.py tests/contract/test_arch008_candidate_discovery.py tests/contract/test_arch_008_model_budget.py",
+      "uv run pytest -q tests/contract/test_arch_007_full_phase.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py"
+    ],
+    "postgresql_tests_passed": 19,
+    "postgresql_details": [
+      "17 passed (5 new review-budget cases plus12 legacy full-phase cases),2 ARCH003 tests skipped due disposable database naming guard.",
+      "ARCH003 separately rerun against correctly marker-named disposable database:2 passed; no skips remain in aggregate19 coverage."
+    ],
+    "postgresql_database_scope": "Independently created dedicated local disposable databases; no production DB use.",
+    "implementation_clean_postgresql_suite_passed": 46,
+    "implementation_initial_failure_explanation": "Reused disposable DB retained2 owner-fixture orders. Original zero-order assertions retained; clean migrated DB full sequence passed."
+  },
+  "limits": [
+    "No production writes, restarts, activation or provider calls performed for this source review.",
+    "Acceptance proves deterministic boundaries and synthetic transport/isolated database correctness, not candidate efficacy or natural-session success.",
+    "Actual two same-profile provider timer trials are parent evidence only; this review does not infer profitability or orders.",
+    "Release capsule and post-cutover acceptance require their own independent evidence."
+  ],
+  "production_writes": 0,
+  "process_changes": 0,
+  "provider_calls": 0,
+  "files_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "bb63ca6cccebea1bec438537a6a5a10c4517e168fb551d391edc2080596f3147",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "0305e3bc4a9adb1497599310efc875557fd766f0c66962877fc15d020987510d",
+    "tests/contract/test_arch008_review_budget.py": "3ab4370f52f7b180a4ada979e3788a9e86a829c331876d2b11507f68b0142d98",
+    "tests/integration/test_arch008_review_budget_postgresql.py": "cf20706e714e379720ceef97544847c3425a5886d608c0d34cf894cdd17f9413",
+    ".runtime/review-budget-20261201/prompt-baseline.json": "36f205c11d650cc5cda4bfd3fa99c875b9ce271be06b24d376155d87f7313116",
+    ".runtime/review-budget-20261201/source-freeze.json": "0a3af74817a8cd3bdbcce75e8b7c6750da71583f7c6403e048a7d71cf778ca93",
+    ".runtime/review-budget-20261201/independent-contracts.log": "0fad0a991838d695f5b48bbf12bcd6b46118e3a0347be88208246da3c20abc37",
+    ".runtime/review-budget-20261201/independent-postgresql.log": "695df69b6731e45e300a901829915edb677d568a8f36dcf0ab73dda54157eadf",
+    ".runtime/review-budget-20261201/independent-postgresql-full.log": "695df69b6731e45e300a901829915edb677d568a8f36dcf0ab73dda54157eadf",
+    ".runtime/review-budget-20261201/independent-arch003.log": "99db33d5c94c6f7da021687c7391181685cc33299c5435b1c861e2db3be3ec87",
+    ".runtime/review-budget-20261201/postgresql-tests.log": "2fdbfd8ca4b1f03517583a95c9d797258bdf9116d64cf90fbdaa175b61869611",
+    "evidence/arch-008/2026-12-01/candidate-proposal-fix/review-budget-implementation.json": "90543ed464ded44068e97594ea523ecb1cbf78d7e879ab28fa88bda6a1609a63"
+  }
+}

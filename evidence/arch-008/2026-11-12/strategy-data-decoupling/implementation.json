@@ -1,0 +1,162 @@
+{
+  "task": "ARCH-008",
+  "subtask": "Strategy-specific data requirements and non-gating background research",
+  "status": "DEPLOYED_PENDING_NATURAL_SESSION",
+  "overall_task": "IN_PROGRESS/PENDING",
+  "recorded_at": "2026-11-12T10:12:07.297484+00:00",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "workspace": "PREEXISTING_DIRTY_NO_COMMIT_CREATED",
+  "implementation": {
+    "core": {
+      "identity": "/root/strategy_data_decoupling_impl",
+      "model": "GPT-6.1 Sol",
+      "reasoning_effort": "medium"
+    },
+    "release_and_ui": {
+      "identity": "/root/strategy_data_release_prepare",
+      "model": "GPT-6.1 Sol",
+      "reasoning_effort": "medium"
+    },
+    "provider_build": "NOT_EXPOSED",
+    "coordinator_model_and_effort": "NOT_EXPOSED",
+    "escalation": false
+  },
+  "review": {
+    "identity": "/root/strategy_data_decoupling_review",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "independent": true,
+    "evidence": "independent-review.json",
+    "ui_finding": "UI-001 actual artifact kind corrected and tested; history preserved"
+  },
+  "behavior": [
+    "Only operator-installed versioned exact hypothesis/strategy/version/horizon/instrument/scope data contracts define requirements and optional dependencies. Missing or unknown contracts fail closed.",
+    "An unrelated background study may DEFER/fail and remain visible while an independently supported candidate advances; a candidate with a true dependency remains blocked.",
+    "New contiguous eligible suffix recovers from an older gap; observations remain PIT and same actual session/date. Trade-bar/volume/OI facts cannot be synthesized from quotes.",
+    "Mandatory Strategy, independent Critic, Portfolio, Risk, conditional required advisor, complete plan, JIT current Q4 and deterministic owner/producer/risk/protection invariants remain.",
+    "Native quote data eligibility is not strategy activation, return evidence or an execution permit. Original frozen persistence experiment remains incomplete and unactivated.",
+    "Latest real OPPORTUNITY_SCAN contains current assessment and background outcomes; unobserved current workflow never borrows an older result."
+  ],
+  "configuration": {
+    "protocol_strategy_ref": "grok-bot-discretionary-v1",
+    "data_contract": "intraday-quote-discretionary-v1",
+    "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+    "instruments": [
+      "DCE.LH2701",
+      "DCE.I2701"
+    ],
+    "quote_input": "2 consecutive latest-observed UTC minute buckets, latest source<=90sec, current exact trading date/session. This is research input; owner execution gate stays30sec.",
+    "mandatory_roles": [
+      "strategy",
+      "pre_trade_critic",
+      "portfolio",
+      "risk_analyst"
+    ],
+    "regime_and_research_required_for_this_quote_contract": false,
+    "authority_expiry": "2026-12-11T00:00:00+08:00",
+    "limits_changed": false
+  },
+  "qualification": {
+    "new_roles": 5,
+    "preserved_receipts": 9,
+    "all_current_receipts_replayed": 14,
+    "legacy_payloads_compared_before_install": 45,
+    "final_prompts_match_receipts": "release/final-prompt-receipt-comparison.json",
+    "product_model": "gpt-6.1-sol",
+    "product_effort": "low",
+    "new_receipt_observed_tokens": 130887,
+    "evidence": "release/qualification-summary.json"
+  },
+  "real_graph_probe": {
+    "evidence": "real-historical-graph-probe.json",
+    "nature": "HISTORICAL_READ_ONLY_ENGINEERING_GRAPH_NOT_NATURAL_RUN_OR_OWNER",
+    "new_provider_turns": 3,
+    "observed_tokens": 81143,
+    "data_assessment": "DATA_SUFFICIENT",
+    "failure_code": null,
+    "decision": "DEFER",
+    "interpretation": "Actual new Main invoked Strategy and explicitly separated current DATA_SUFFICIENT from unrelated frozen study. Strategy deferred on defensible protected proposal, not a global study-data gate. No owner port or business writes."
+  },
+  "deployment": {
+    "evidence": "deployment.json",
+    "new_pid": 12559,
+    "mode_binding_version": 3,
+    "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+    "producer": {
+      "producer_id": "internal-main",
+      "generation": 5,
+      "state": "ACTIVE",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+    },
+    "canonical_resume": "2026-11-12 18:09:50.705673+08:00",
+    "economic_unchanged": true,
+    "old_ag_files_unchanged": true,
+    "scope_and_mandate_preserved": true,
+    "new_natural_model_calls": 0,
+    "execution_readiness": "PENDING_FRESH_NATURAL_LH_I_SESSION_NO_FRESHNESS_PROMOTION"
+  },
+  "checks": {
+    "installed-tests": {
+      "tests": 1705,
+      "passed": 1703,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "isolated-tests-v2": {
+      "tests": 44,
+      "passed": 33,
+      "skipped": 11,
+      "failures": 0,
+      "errors": 0
+    },
+    "isolated-arch007-tests": {
+      "tests": 11,
+      "passed": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "scoped_type_lint": "6 changed sources mypy --follow-imports=silent PASS; changed files ruff PASS. Full transitive mypy has preexisting tqsdk_quote_capture.py:340 issue, not claimed clean.",
+    "after_ui_kind_correction": "17 installed focused unit/routing tests PASS; release SQL+unit XML4PASS0skip; independent3helper PASS",
+    "independent_probes": "123 scoped source/regression+5 additional reviewer probes; evidence independent-review.json"
+  },
+  "validation_history": [
+    "Candidate whole-tree copy changed __file__.resolve resource roots; unchanged modules converted to symlink overlay; no production change and original resource checks retained.",
+    "First synthetic PG positive test supplied the FullPhase wrapper instead of intent payload. Corrected only test to complete[intent]; owner rejected bad wrapper correctly; original failure log retained.",
+    "11 legacy ARCH007 SQL cases initially skipped due test URL marker; repeated against a separate freshly created DB satisfying both disposable naming guards, all11 passed.",
+    "One integration test long line mechanically formatted after review; AST equality and exact prior SHA reconstruction independently verified.",
+    "UI-001: initial helper tests invented EXPERT_RESULT, actual persisted kind is OPPORTUNITY_SCAN. ROOT found during deploy readback, release corrected real kind and added real SQL/latest-run regression. Review finding history retained; corrected UI independently accepted before final use."
+  ],
+  "remaining": [
+    "Next actual fresh LH/I session natural model selection/strategy/owner behavior remains PENDING; closed-window startup does not prove current execution readiness.",
+    "No economic performance or new field trade claimed; original long-horizon frozen study still NEED_MORE_DATA, not auto-collected or replayed.",
+    "ARCH-008 overall new trade/learning loop/full field-day/recovery acceptance remains incomplete."
+  ],
+  "bot_verification": {
+    "status": "VISIBLE_MANUAL_REPLY_VERIFIED",
+    "evidence": "native-bot-verification.json",
+    "sent_at": "2026-11-12T18:10:51+08:00",
+    "visible_reply_at": "2026-11-12T18:12:18+08:00",
+    "future_scheduling_sla": "NOT_PROVEN",
+    "routines_changed": false,
+    "old_notifications_acked": false
+  },
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "0e54642a32725e83d112d065c3bc270610a9d7f114c2866a922f32a7f9728f99",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "d1419c76b45270e9d331c5488d66e02aaaf768fba0691e205dc5b704de7da8af",
+    "src/futures_agent_os/agent_orchestration/strategy_data_requirements.py": "70a53ca4ad37f1029441eb63e7a475993c3fb3216742ec2c17e807957e65c8fa",
+    "tests/contract/test_arch_008_strategy_data_graph.py": "d19eadaea7ef613a2ba200cf78952dac97ffb32c573fed46dea7ee39320779df",
+    "tests/contract/test_arch_008_strategy_data_requirements.py": "05ca4dbd40fa454631cefa32affb879dd3e6424d6348e3d51b6bca16fb8b0766",
+    "tests/fixtures/arch008-legacy-expert-contracts.json": "595ad1003ed5c9c7ef0fbf9a3684aef41dca82993b1392c8e8bc783b428fa865",
+    "tests/fixtures/arch008-strategy-data-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    "tests/integration/test_arch_008_strategy_data_owner_postgresql.py": "dc58824cadacd1445b285fd7e01fd93b190432fc0bf06573566393e1f0870f02",
+    "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py": "8ff8680ffd77e9894e9c2174db6730eda377a67f944f87b2eed5085e61aafccf",
+    "skills/futures-agent-os-installed-channel/SKILL.md": "d28efa02446a8ce639a08e60e6f2a082f6f6571ab878fd5d693cc3ed11fc1749",
+    "tests/unit/test_strategy_data_overview.py": "9f3b9adfac86f9076e69e97e90c18e668debd1ec4d71c8a082cb1eb0fefa9cf1",
+    "tests/integration/test_strategy_data_overview_postgresql.py": "bb288f5dd8d58fb1b82c5f719700554d95e6b3780db3bf9ff6c61b4edf875162"
+  }
+}

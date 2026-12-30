@@ -1,0 +1,48 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OFFLINE_EQUITY_DRAWDOWN_AND_RUNNING_CAPTURE_GRANT_ISOLATION",
+  "as_of": "2026-10-03 Asia/Shanghai",
+  "working_tree": "Existing GROK implementation was uncommitted before this slice; no commit or production deployment was made.",
+  "implementation": [
+    {
+      "area": "persistent simulation daily loss and risk gate",
+      "model": "GPT-6 Sol",
+      "reasoning_effort": "xhigh",
+      "changes": "0024 stores consumed Q4 market marks and complete account equity marks transactionally. New and pending OPEN risk checks use cash plus unrealized P&L; missing or stale marks fail closed for new risk while existing protection continues. Cross-day start equity comes from the previous proven trading day's final complete mark."
+    },
+    {
+      "area": "running capture grant isolation and documentation",
+      "model": "NOT_EXPOSED",
+      "reasoning_effort": "NOT_EXPOSED",
+      "changes": "Grant validation runs per symbol during capture. An expired grant records that symbol's failure and calls its handler while other authorized symbols continue. The all-failed case propagates the error."
+    }
+  ],
+  "independent_review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "verdict": "ACCEPT_OFFLINE_EQUITY_AND_RUNNING_CAPTURE_SLICES_ONLY",
+    "findings_and_resolution": "Reviewer found an incorrect comparison of quote as_of with equity valued_at; implementation now selects the latest complete mark by monotonic consume_seq and includes same-as_of later-quote regression. At the time of this first review, startup still validated every configured symbol globally; the later startup slice and its independent review are recorded separately below."
+  },
+  "startup_isolation_2026_10_04": {
+    "implementation_model": "GPT-6 Sol",
+    "implementation_reasoning_effort": "xhigh",
+    "coordinator_fixes_model": "NOT_EXPOSED",
+    "coordinator_fixes_reasoning_effort": "NOT_EXPOSED",
+    "scope": "Startup checks grant before network metadata, then rechecks expiry after the probe and validates exact-contract rules and calendar per symbol. Failed symbols keep a visible outage and cannot capture; healthy symbols proceed. Dynamic recovery authority is checked per exposed contract. A failed symbol is re-admitted only after an explicit controlled service restart repeats all checks.",
+    "verification": "On disposable fao_grok006_startup_20261004: GROK-003 runtime integration 7/7 including failure outage retained while another symbol runs, then restarted capture of a fresh Q4 closes the outage. On separate disposable fao_grok006_dynamic_test_startup_20261004: dynamic limit integration 4/4. Startup/capture contract tests 14/14. make check PASS: 1144 contract, 20 property, 2 schema, 1 unit, Ruff, mypy 199, secret scan and health. Both disposable databases dropped.",
+    "independent_review": "GPT-6 Sol/high ACCEPT for offline partial-startup isolation and explicit-restart recovery only; independently ran 15/15 startup/capture contract tests. Selected exact-contract rules still pass strict loaders; dynamic policy hash remains unchanged. Does not claim automatic same-process re-admission or production field acceptance.",
+    "known_limit": "A failed symbol is not hot-rebuilt in the running process when grant, metadata, or rules later recover. Explicit controlled restart is required; market-open fresh Q4 field verification remains outstanding."
+  },
+  "reproducible_validation": {
+    "implementation": "Disposable PostgreSQL: 77/77 related GROK integration tests, 4/4 dynamic-limit integration tests; 0024->0023->0024 Alembic round trip. make check passed: 1137 contract, 20 property, schema/unit checks, Ruff, mypy on 199 sources, secret scan and health. Focused capture contract and static checks passed.",
+    "independent_review": "Independent disposable database fao_grok006_dynamic_test_offline_review_20261003: 33/33 directed P1 and dynamic integration tests, 9/9 capture contract tests, 0024->0023->0024 migration round trip. Disposable database deleted after review.",
+    "regressions": "Floating loss limits new OPEN; stale cross-contract mark refuses OPEN; pending opening order is cancelled; skipped calendar date and later incomplete marks invalidate new-day baseline; later quote with same as_of wins by consume_seq; a second symbol continues after first symbol's grant expires."
+  },
+  "production": "Read-only check on 2026-10-03: Alembic current 0022_grok_006_instrument_context; fixed account cash 1000000, 0 open lots, 0 WORKING/PARTIALLY_FILLED orders, operator paused=true. No migration or restart by this slice. Recheck live facts before deployment. No real Bot OPEN/fill/close/review acceptance claimed.",
+  "remaining": [
+    "Field-verify partial startup, outage visibility, and controlled restart recovery on fresh authorized Q4. Automatic same-process re-admission remains outside this offline slice.",
+    "Deploy 0023 and 0024 only after rechecking pause, flat account, no pending orders, and stopping old owner; review current grant, economic release, dynamic limit policy, and calendar, then start updated owner in a live-quote window.",
+    "Obtain real dedicated Bot OPEN, later real Q4 fill and close, production review, and one hypothesis experiment; GROK-007 routine and service-control field acceptance remains separate."
+  ]
+}

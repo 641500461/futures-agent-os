@@ -1,0 +1,39 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL_PROGRESS",
+  "date": "2026-09-20",
+  "implementation_model": "NOT_EXPOSED",
+  "capability": "offline-tqsdk-source-use-grant-readiness-check",
+  "command": "uv run futures-agent-os market-data grant-check --grant-file <operator-reviewed-grant.json>",
+  "result": {
+    "status": "TQSDK_GRANT_FAIL_CLOSED",
+    "return_code": 1,
+    "reason": "required SHFE.RB grant missing while DCE.I grant is present",
+    "network_access": false,
+    "credentials_read": false,
+    "tqsdk_connected": false,
+    "market_data_written": false,
+    "blockers": [
+      "SHFE.RB:requires_exactly_one_effective_capture_grant"
+    ]
+  },
+  "tests": {
+    "targeted": "uv run pytest -q tests/contract/test_local_008_tqsdk_readiness.py",
+    "targeted_result": "10 passed",
+    "full_check": "make check",
+    "full_check_result": "1081 contract passed; 20 property passed; 2 schema passed; 1 unit passed; ruff, mypy, secret scan, and health passed",
+    "git_diff_check": "passed"
+  },
+  "explicit_non_claims": [
+    "no real source-use grant is present in .runtime",
+    "partial or ambiguous authorization cannot enable any subset of the requested capture scope",
+    "offline readiness does not prove contract rules, trading calendar, Q3/Q4, or three-variety live closure",
+    "no Paper or real order routing is enabled"
+  ],
+  "evidence_files": [
+    "src/futures_agent_os/adapters/tqsdk_readiness.py",
+    "src/futures_agent_os/cli.py",
+    "tests/contract/test_local_008_tqsdk_readiness.py",
+    "docs/LOCAL-008-READINESS.md"
+  ]
+}

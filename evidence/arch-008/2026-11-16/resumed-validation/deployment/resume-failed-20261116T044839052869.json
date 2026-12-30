@@ -1,0 +1,58 @@
+{
+  "mode": "check",
+  "launchd": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": true,
+    "running": true,
+    "pid": 59918
+  },
+  "eligible": false,
+  "sources": [],
+  "settings": {
+    "read_only": "on",
+    "isolation": "repeatable read",
+    "role": "qiu"
+  },
+  "observed_at": "2026-11-16 12:48:38.993879+08:00",
+  "identity": {
+    "producer": [
+      {
+        "producer_id": "internal-main",
+        "generation": 5,
+        "state": "ACTIVE",
+        "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+      }
+    ],
+    "mode": [
+      {
+        "version": 3,
+        "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+        "mode": "AUTONOMOUS_SIMULATION",
+        "binding_status": "ACTIVE",
+        "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+        "expires_at": "2026-12-11 00:00:00+08:00"
+      }
+    ],
+    "control": {
+      "paused": true,
+      "fenced": false,
+      "request_id": "arch008-deadline-20261116-pause"
+    },
+    "flat": {
+      "lots": 0,
+      "working": 0
+    },
+    "authority": {
+      "mode": "EXPLICIT_INSTALLED_AUTHORITY_CUTOFF",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+      "mandate_id": "01a1c973-286c-72f0-ad3c-8f08eb2fd865",
+      "mandate_version": 1,
+      "binding_id": "01a1c973-286c-72f0-ad3c-8f097491de3a",
+      "binding_version": 3,
+      "run_versions_sha256": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+      "authority_expires_at": "2026-12-11T00:00:00+08:00"
+    }
+  },
+  "error_type": "ResumeGuardError",
+  "blocker": "BOTH_EXACT_SOURCES_REQUIRED"
+}

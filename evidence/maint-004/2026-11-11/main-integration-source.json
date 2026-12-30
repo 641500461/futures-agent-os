@@ -1,0 +1,36 @@
+{
+  "task": "MAINT-004",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "normal_path": "existing InternalScheduler/InternalOwner/ExpertShadowCoordinator/FullPhaseCoordinator/CanonicalPlanRuntime",
+  "market": "bounded RAM current execution-qualified snapshots, explicit source calendar occurrences, shared Main scope",
+  "review": "real ACCOUNT POST_TRADE_REVIEW workflow with same qualified Main synthesize profile, normal traces and citations, no market freshness or trading authority",
+  "compatibility": "v1 installed configuration and default owner call signatures retain normal behavior; v2 composes one shared Main scope across exact instruments",
+  "validation": [
+    "82 tests passed in 6.93s (existing experts/canonical fullplan owner, new ingress/review and SQL atomic rollback)",
+    "mypy 6 source modules pass",
+    "ruff 8 changed source/test files pass"
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/adapters/main_market_ingress.py": "3da2415cfe54ace2c8fcddf33eb1bf7e5eb0ee80bb107a44ce261574d51829c7",
+    "src/futures_agent_os/adapters/internal_deployment.py": "8a44df88b9bce92f283221397436e436b958c69b657074ad5d7fc0213dae00f7",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "e3abe6d0b4f60219046ff1d4651e36b4f950525750968c71d59736e32464e95f",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "a18ce90e2992744ee5f56ba5ac6eb449f06ce3e3527d5aef327eb2f81fecd3aa",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "9d2c5e848f72d3e62877c34fdc585fa9815c8e75447b7da6f29489d0fee8a492",
+    "tests/contract/test_maint004_main_ingress.py": "b2e0f428776708a32438797c18b15e237de1126ca34df8ab6078b494b49db2ba",
+    "tests/integration/test_maint004_main_owner_evidence_postgresql.py": "b9d72bdd6c32bedb225c062e9058af25045a9c2bf3034d33826c99db461c7eec",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "3c5413c492941e78c56705db97831a353c425893025b01409cef04aa034f4c06"
+  },
+  "limitations": [
+    "real provider and installed scope activation verified by root deployment",
+    "archived review task cannot become a full plan",
+    "source evidence callbacks must be enabled by installed driver for selected frames"
+  ],
+  "resolved_findings": [
+    "partial evidence failure rolls actual owner fill back",
+    "same-scope sibling scheduler ignores other-instrument recovered workflows",
+    "retrospective review-only workflow uses actual archived sources rather than fakecontinuousphase",
+    "Main readonly review outcome cannot enter fullplan submission",
+    "rawquote RAM event identity stable despite perquote calendar materialization"
+  ]
+}

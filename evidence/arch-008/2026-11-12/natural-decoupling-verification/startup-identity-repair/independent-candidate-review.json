@@ -1,0 +1,86 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_IDENTITY_ONLY_CANDIDATE_FOR_CONTROLLED_INSTALLATION",
+  "reviewed_at": "2026-11-12T13:26:42.951025+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "source_sha256": {
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "5e597a92dfeb05bfa9f99cdf6b2d69f89fec6f470a2d62b9fd3b0e0eb160bf48",
+    "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f",
+    "tests/contract/test_arch008_pilot_startup_registry.py": "b679468eed4460c6cf4f176c93c0108db36f7ea69c79df8665e18aef78de0aef",
+    "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md": "8c814818213d23b8cc54c3a28052ac400ec6bbe506e50365414c44f368569796"
+  },
+  "candidate_review": [
+    "read_pilot_identity queries only two allowlisted exact direct contracts, projects eleven catalog fields and closes API. SDK installed query_symbol_info uses 30-second bounded timeout.",
+    "Static aliases require DCE exact instrument/product/FUTURE/listed, January 2027 delivery, nonexpired numeric finite expiry matching approved last trading date and positive finite tick/multiplier/minimum quantity matching approved rule.",
+    "No quote timestamp, last/bid/ask/size, trading session or price limit is manufactured; observed acquired_at is after source read and unknown publication time stays None.",
+    "Only typed SDK timeout enters retained cache path; schema/mismatch/transport failures do not fall back. Cache <=24h freshness retained and expiry-to-approved-rule strengthened.",
+    "Execution quote normalization, new actual quotes, RAM source, source grant, rules, daily limit facts, guard and canonical owner remain separate; identity success is not execution readiness."
+  ],
+  "independent_tests": {
+    "startup_and_metadata_pytest": {
+      "passed": 59,
+      "exit_code": 0
+    },
+    "ruff": "PASS changed source/script/test",
+    "mypy": "PASS startup registry source",
+    "extra_exception_probes": [
+      "Typed TqTimeoutError -> IdentityQueryTimeout, API closed, original error text suppressed",
+      "Other RuntimeError -> TqQuoteError, not fallback class, API closed, original error text suppressed"
+    ]
+  },
+  "source_probe_review": {
+    "path": "source-probe.json",
+    "scope": "Worker source-only actual catalog -> registry -> existing approved rules; reviewer read report, did not repeat SDK connection",
+    "actual_contracts": [
+      "DCE.lh2701",
+      "DCE.i2701"
+    ],
+    "observed_acquired_at": [
+      "2026-11-12T13:24:41.088877+00:00",
+      "2026-11-12T13:24:55.851192+00:00"
+    ],
+    "execution_proven": false,
+    "raw_catalog_fields": "Probe summary reviewed; raw response not present at review time, no independent claim of source publication/version."
+  },
+  "qualification": {
+    "new_model_qualification_required": false,
+    "new_economic_runtime_bundle_required": false,
+    "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+    "evidence": "expert registry/full-phase registry/execution policy file hashes independently match prior verified dependency-skip-repair/implementation.json; no model/profile/prompt/tool/schema/budget change.",
+    "source_release_hash_required": true
+  },
+  "controlled_installation_conditions": [
+    "ROOT verifies current flat zero working orders and authorized scope; preserve canonical pause and unloaded old instance while installing exact reviewed source.",
+    "Record new PID, source hashes, current config/generation/binding and sole writer; start then independently read actual new quote/source and existing guarded resume. No manual quote refresh, expiry bypass or daily limit manufacture.",
+    "Preserve both old startup failures and first natural portfolio failure. Post-restart natural chains prove installation and deterministic skip behavior separately.",
+    "Before complete repair evidence retain implementation red/green manifest and full-suite actual results when finished; do not claim old make-check evidence formatting failures as all-green."
+  ],
+  "reviewer_production_actions": false,
+  "field_readiness": "PENDING_CONTROLLED_START_FRESH_SOURCE_AND_GUARDED_RESUME",
+  "dependency_fix_field_status": "PENDING_NEW_NATURAL_RUNS",
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "supplemental_implementation_evidence": {
+    "manifest_sha256": "ef3df6f4fccd2b10fc77c2bdffbb27d7aaf7b77e121dabafbfa42354bedf51c4",
+    "all_after_hashes_match_current": true,
+    "red_green": {
+      "observed_pre_fix_service_failure": "failure-and-stop.json",
+      "test_first_collection": "ImportError: cannot import name read_pilot_identity (new test, before implementation)",
+      "pre_fix_offline_behavior_replay": {
+        "frozen_original_module_sha256": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+        "reconstructed_via_verified_reverse_patch": "runtime-source.patch",
+        "input": "maint003 local unchanged cache and rules; simulated reported bounded LH timeout at 2026-11-12T21:16:00+08:00",
+        "result": "pilot cached identity stale, future or expired"
+      },
+      "green_targeted": "93 passed in 3.19s",
+      "green_full": "1731 passed, 2 skipped in 55.92s"
+    },
+    "catalog_raw_evidence": "catalog-diagnostic.json: 11 fields transcribed from worker tool output, original acquisition timestamp not captured; separate from timed candidate source-probe.json",
+    "reviewer_limit": "Full-suite 1731 passed/2 skip is implementation report; independent rerun covers 59 startup+metadata tests."
+  }
+}

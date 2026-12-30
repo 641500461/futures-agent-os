@@ -1,0 +1,63 @@
+{
+  "schema_version": "arch008-independent-five-tool-run-gate/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T15:46:05.517038+00:00",
+  "verdict": "ONE_EXACT_FROZEN_FIVE_TOOL_RESEARCH_RUN_READY",
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "source_script": "scripts/replay_arch008_frozen_proposal.py",
+  "private_command_ref": ".runtime/arch008-research-inputs/frozen-proposal-experiment-command.json",
+  "private_frozen_catalog": ".runtime/arch008-research-inputs/native-proposals-v2/catalog.json",
+  "exact_catalog_bytes_and_hypothesis_identity_independently_verified": true,
+  "actual_original_frozen_backend_prepare_recompilation_equal": true,
+  "native_v2_observation_ref": "evidence/arch-008/2026-11-04/research-inputs/independent-native-v2-observation.json",
+  "independent_contract_checks": {
+    "command": ".venv/bin/python -m pytest -q tests/contract/test_arch_008_research_proposals.py::test_replay_verification_binds_original_bytes_and_design_before_any_tool tests/contract/test_arch_008_research_proposals.py::test_replay_preserves_exact_reject_and_calls_five_tool_backend_once",
+    "passed": 2,
+    "exit_code": 0
+  },
+  "one_run_scope": {
+    "explicit_flag": "--execute-experiment",
+    "maximum_backend_runs": 1,
+    "exact_tool_requests": [
+      "l0_signal_test",
+      "l1_bar_backtest",
+      "walk_forward_test",
+      "cost_slippage_stress",
+      "counterfactual_test"
+    ],
+    "source_record_count": 40,
+    "research_instrument": "SHFE.AG.DOMINANT_OI",
+    "registered_target_instrument": "SHFE.AG2612",
+    "horizon": "daily-close",
+    "market_cutoff": "2026-04-21T07:00:00Z",
+    "criterion_policy": "mvp-r003-relative-comparisons/v1",
+    "verdict_scope": "REGISTERED_RELATIVE_COMPARISONS_NOT_FREE_TEXT_HYPOTHESIS_TRUTH",
+    "tradable": false,
+    "promotion_allowed": false,
+    "LLM_calls": false,
+    "SQL_publication": false,
+    "production_installation": false,
+    "strategy_activation": false
+  },
+  "conditions": [
+    "Useexactalreadyfrozenv2catalogSHA/hypothesisrefandnewprivateexperiment/runrecordpaths;do noteditregistereddesign",
+    "Persistverificationrecordbeforetools, retainactualpacketbeforepostvalidation; incompleteresultsfaileligibility",
+    "Oneactualdeterministicfive-toolrunonly;noretry/resultselectionorPASSrequirement",
+    "PreserveREJECT/PASS/DEFERasactualfixedcomparisonverdict,neverclaimarbitraryprosefalsifiertruth orcurrentAG2612edge",
+    "No minute/dailynewTqobjects substitutedintothishistoricaldataset/plan;existinglocalresearchauthorizationand2027retentiononly",
+    "Pretradehistoricalexperimentisnotnaturaltrade→posttradereview/learningfieldacceptance"
+  ],
+  "reviewer_actions": {
+    "actual_tools_executed": false,
+    "provider_calls": false,
+    "production_mutations": false,
+    "external_messages": false
+  },
+  "exact_private_execution_argv_sha_hypothesis_flag_and_new_private_paths_independently_checked": true
+}

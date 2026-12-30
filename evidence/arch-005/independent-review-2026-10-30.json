@@ -1,0 +1,105 @@
+{
+  "task": "ARCH-005",
+  "recorded_at": "2026-10-30T02:25:09.542144+00:00",
+  "verdict": "ACCEPT_WITH_EXPLICIT_EVIDENCE_SCOPE",
+  "reviewer_identity": "/root/arch005_review",
+  "independent_of_implementation": true,
+  "reviewer_model": {
+    "configured_model": "gpt-6.1-sol",
+    "configured_reasoning_effort": "medium",
+    "basis": "User override and parent delegation; no model switch performed",
+    "provider_reported_model": "NOT_EXPOSED",
+    "provider_reported_reasoning_effort": "NOT_EXPOSED"
+  },
+  "implementation_model": {
+    "assigned_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_reported_identity": "NOT_EXPOSED"
+  },
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "dirty_checkout_preserved": true,
+  "databases": [
+    "fao_arch005_shadow_review_20261030",
+    "fao_arch003_review_arch002_review_arch005_20261030"
+  ],
+  "checks": [
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg:///fao_arch005_shadow_review_20261030' .venv/bin/pytest tests/integration/test_arch_004_plan_owner_postgresql.py tests/integration/test_arch_005_learning_postgresql.py evidence/arch-005/review/test_independent_learning_probes.py tests/contract/test_arch_005_learning_consumer.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_002_shadow.py",
+      "result": "122 passed, 1 explicitly gated governed replay skipped",
+      "log": "review/final-owner-learning-consumer.log"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg:///fao_arch003_review_arch002_review_arch005_20261030' .venv/bin/pytest tests/integration/test_arch_002_shadow_postgresql.py tests/integration/test_arch_003_shadow_postgresql.py",
+      "result": "11 passed",
+      "log": "review/final-legacy-shadow-postgresql.log"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg:///fao_arch005_shadow_review_20261030' FAO_ARCH005_GOVERNED_EVIDENCE_DIR='evidence/arch-005/review/reproduction' .venv/bin/pytest tests/integration/test_arch_005_learning_postgresql.py -k governed",
+      "result": "1 passed, 10 deselected; real deterministic five-tool run and identical rerun after committed freeze",
+      "log": "review/independent-governed-replay.log",
+      "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg:///fao_arch005_shadow_review_20261030' .venv/bin/alembic downgrade 0030_arch_004_plan_owner; same URL alembic upgrade head",
+      "result": "PASS 0031 -> 0030 -> 0031",
+      "log": "review/migration-roundtrip.log"
+    },
+    {
+      "command": ".venv/bin/python evidence/arch-005/review/audit_provider_receipts.py",
+      "result": "PASS frozen source chain digest; eight provider receipts replay identical output with current invoke validator",
+      "artifact": "review/provider-receipt-audit.json"
+    },
+    {
+      "command": ".venv/bin/ruff format --check evidence/arch-005/review/*.py; .venv/bin/ruff check evidence/arch-005/review/*.py",
+      "result": "PASS"
+    }
+  ],
+  "acceptance": {
+    "canonical_provenance_replay": "PASS actual isolated ARCH004 durable owner orders/fills/fees/PnL/market refs -> closed lot projection -> Reviewer/Reflection -> frozen design -> five-tool result -> Memory candidate/validation -> actual GovernanceAgent.inspect proposal -> research input. Independent rerun yields identical experiment digest.",
+    "backlog_retry_fencing": "PASS reviewer/experiment retry, committed freeze retention, duplicate/concurrent work, expired lease fencing and deterministic replay tested. Actual partial exit remains unreviewed until final close and both exits rebuild exactly.",
+    "hard_protection_independence": "PASS independent two-lot canonical probe blocks backend.run while second existing lot hard stop closes and ledger commits. Execution does not wait on experiment SQL locks.",
+    "exact_reject_applicability": "PASS hypothesis identity, strategy identity/version, instrument/decision scope and horizon exact; PIT/account/instrument isolation. Candidate cannot omit target, strategy candidate must match selected target; omitted history blocks candidate readiness.",
+    "actual_main_consumption_sensitivity": "PASS two roles each newly qualified plus three real product-model calls. Both show DEFER without learning -> NO_TRADE with matching REJECT -> DEFER with different strategy version; structured explanations cite result and classify mismatched evidence OUT_OF_SCOPE.",
+    "no_automatic_activation": "PASS no strategy/model/prompt/default-memory activation writer exposed; existing governed validation and proposal-only governance reused."
+  },
+  "resolved_findings": [
+    "Zero gross PnL canonical closes omit REALIZED_PNL rows; original learning requirement would retry forever. Fixed to canonical exact ledger semantics and covered by zero-PnL test.",
+    "Natural Main candidate could omit research binding and classify all results OUT_OF_SCOPE. Independent failing probe reproduced; fixed non-null candidate binding and strategy/Main consistency; final probe PASS.",
+    "Unbounded historical result reader exceeded Main limit at 101. Fixed most recent 100 deterministic window, explicit total/omission metadata and fail-closed candidate gate; research can continue.",
+    "New learning read parsed legacy non-UUID shadow account labels as UUID. Pure isolated old integration test reproduced; SourceQuoteReader now returns empty canonical learning inputs for legacy labels; all 11 old PG tests PASS."
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/learning_review/arch_learning.py": "085715c0130d09aec985c69e9a5a8304fdc1099715d678be2a9e897c3d52d784",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "1d67aaef4465af15fcb4b7a01be96df37fca7b69f0bfd8107c24aac74ced5c04",
+    "migrations/versions/0031_arch_005_learning.py": "fd61b00f50f71193198e07f0af1de4c1be520030a9a71484ea89b7dbe7dced24",
+    "scripts/run_arch_learning_worker.py": "0fa55e084cd878b022828de03309e997aa94c7fa0091f9c43c99274f8c72eac9",
+    "tests/integration/test_arch_005_learning_postgresql.py": "77bccc3cf8a8675128461ead41bbe64d070f2e6cb364cc14e2d7ba51bf542ce0",
+    "docs/ARCH-005-LEARNING-RUNBOOK.md": "ef52d1f959d04cf5d9b881b7675d6681a3c5ebcce98ee6fdc61f0792c0593d30",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "e1a77f03c633c73c39895788bde95a6a1c7ff08e0edf2c1ad586f92add1cca1c",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "9bfd680a58010f2b863b7f1cc332bc1c36bc095ebe14c8665bfa7bfe219988d0",
+    "tests/contract/test_arch_003_experts.py": "b9fd25e52db812221d730b66bf5971f3f84f874c85f28892456b5c536cc7cc47",
+    "tests/contract/test_arch_005_learning_consumer.py": "62c0e1df1dc70789a5aa3fd41cd115558a363cc446d572c85f3f2fcaa5dffd80",
+    "scripts/probe_arch005_learning_consumer.py": "ea8c6b132caea09073c16de610cedcf38a49f0408a14d14ff62ee1926f9f26c2",
+    "evidence/arch-005/review/test_independent_learning_probes.py": "b139800905c93a7f6c61e9d2b2d9b609762e6a09f6ffdecc7245dde52ce30aac",
+    "evidence/arch-005/review/audit_provider_receipts.py": "ee2b470ea594dbe82945d44c7f491f464c82073696c800f72b158049d9d66e32",
+    "evidence/arch-005/2026-10-30/provider-learning-consumption.json": "98bb35b04e817ae06235529bc3dba27c204bb457ef79aae2bf819973aa8ec603",
+    "evidence/arch-005/2026-10-30/provider-learning-consumption.source-chain.json": "f3f300125e5613d87c3e698e4c888431a49fc51e9f1cbdeb42fd796c1018e476",
+    "evidence/arch-005/review/reproduction/canonical-learning-chain.json": "c35978957f6aaf5430f229bbc55045910bbe148811ed30b201c825ac3c0d0eba"
+  },
+  "evidence_limits": [
+    "Canonical trade is explicitly synthetic simulation in disposable PostgreSQL. Historical SHFE daily research is retrospective governed five-tool replay, not a causal or forward claim about that trade.",
+    "Reviewer and Memory/Governance path are explicitly deterministic; eight Main model calls are real exact-role invokes over frozen historical isolated inputs. This is not an autonomous full graph live trading episode.",
+    "Provider product profile/receipt uses gpt-6.1-sol/low; reviewer and development configured gpt-6.1-sol/medium. Runtime provider-reported developer/reviewer identity is not exposed.",
+    "Superseded provider probe is retained historical only and excluded from final acceptance.",
+    "No production migration, persistent process/Bot switch, account authorization, activation or real order routing performed. ARCH006/007/008 are not accepted by this review.",
+    "Global make check and final Roadmap/Handoff status are coordinator-owned; this review does not modify status docs."
+  ],
+  "coordinator_global_check": {
+    "reported_by": "/root",
+    "command": "make check",
+    "exit_code": 0,
+    "result": "1264 contract + 20 property + 1 unit + 2 schema; format507/mypy209/secret scan/health PASS",
+    "log": "/tmp/fao-arch005-check-20261030.log",
+    "scope": "Coordinator-executed, reported after independent targeted review"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "task": "ARCH-008",
+  "date": "2026-12-28",
+  "status": "Post-hoc conditional diagnostic after seeing the historical results. Not a strategy, holding-period test, fresh holdout, or selection step. Cannot promote or alter any registered grade.",
+  "question": "How much did a dated condition improve on keeping an equally sparse selection from the same executable parent?",
+  "contrasts": [
+    [
+      "SHFE.cu",
+      "C0",
+      "B0"
+    ],
+    [
+      "SHFE.cu",
+      "B2",
+      "B1"
+    ],
+    [
+      "SHFE.cu",
+      "C0",
+      "C1"
+    ],
+    [
+      "SHFE.cu",
+      "C2",
+      "C3"
+    ],
+    [
+      "DCE.lh",
+      "T0",
+      "H0"
+    ],
+    [
+      "DCE.lh",
+      "T0+H1",
+      "T1"
+    ],
+    [
+      "DCE.pp",
+      "P1",
+      "P2"
+    ],
+    [
+      "DCE.pp",
+      "P1",
+      "P3"
+    ],
+    [
+      "DCE.pp",
+      "P1",
+      "P4"
+    ],
+    [
+      "DCE.pp",
+      "P1",
+      "P5"
+    ],
+    [
+      "CZCE.CF",
+      "T1",
+      "X"
+    ],
+    [
+      "DCE.c",
+      "B2",
+      "X"
+    ],
+    [
+      "SHFE.fu",
+      "T1",
+      "X"
+    ],
+    [
+      "SHFE.au",
+      "B2",
+      "X"
+    ],
+    [
+      "DCE.i",
+      "B2",
+      "X"
+    ],
+    [
+      "DCE.m",
+      "T1",
+      "X"
+    ],
+    [
+      "DCE.y",
+      "T1",
+      "X"
+    ]
+  ],
+  "base": "Same direction, horizon, decision time, reservation and execution path required wherever a child signal is present. Never use a later confirmation to trade earlier. For the LH switch keep H1 (weak reversal) dates fixed, permit T0 on the other dates, compare actual strong selection to equally many T0 dates drawn in each bin. Test H0 vs T0 separately. Other seven controls retain their original parent. The alternative schedules use retrospective labels only for the conditional diagnostic.",
+  "test": "Permute retain/drop among eligible parent signals, before risk, occupancy and prices. Preserve counts by side and year, repeat with side and half-year. Fixed seeds, 4999 random schedules each. Keep the exact sequence for the observed case. Reprice and recompute cash, one position, occupied exits and the original instrument limit after each fill for base and pressure. Repeat from 2023 flat. Audit selected random schedules against the ordinary chronological engine. Equal signal counts do not imply equal trade counts.",
+  "draws": 4999,
+  "seed": 20261228,
+  "groupings": [
+    "year",
+    "half"
+  ],
+  "first": [
+    2021,
+    2023
+  ],
+  "costs": [
+    "base",
+    "stress"
+  ],
+  "family": 136,
+  "report": "Show observed, parent, median randomized net and median trades, and fraction >= observed including observed in the denominator. Include ties and the full 136-row family. Not a causal test or an assumption of exchangeable trading days. Retain failed results."
+}

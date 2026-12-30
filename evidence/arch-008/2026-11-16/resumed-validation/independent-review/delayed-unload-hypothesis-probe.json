@@ -1,0 +1,48 @@
+{
+  "classification": "ISOLATED_FAKE_LAUNCHD_HYPOTHESIS_ONLY_NOT_ACTUAL_ROOT_CAUSE",
+  "proof": "Existing LaunchdServiceControl.stop may return after.loaded true while later status unloaded; old helper immediately raises SERVICE_NOT_UNLOADED in that case.",
+  "stop_result": {
+    "before": {
+      "label": "isolated-fake-pilot",
+      "loaded": true,
+      "running": true,
+      "pid": 10725
+    },
+    "after": {
+      "label": "isolated-fake-pilot",
+      "loaded": true,
+      "running": false,
+      "pid": 10725
+    }
+  },
+  "later_status": {
+    "label": "isolated-fake-pilot",
+    "loaded": false,
+    "running": false,
+    "pid": null
+  },
+  "fake_calls": [
+    [
+      "launchctl",
+      "print",
+      "gui/501/isolated-fake-pilot"
+    ],
+    [
+      "launchctl",
+      "bootout",
+      "gui/501/isolated-fake-pilot"
+    ],
+    [
+      "launchctl",
+      "print",
+      "gui/501/isolated-fake-pilot"
+    ],
+    [
+      "launchctl",
+      "print",
+      "gui/501/isolated-fake-pilot"
+    ]
+  ],
+  "real_service_calls": 0,
+  "production_actions": false
+}

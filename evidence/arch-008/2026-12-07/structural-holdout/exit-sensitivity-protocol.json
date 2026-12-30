@@ -1,0 +1,7 @@
+{
+  "method": "LH_FIXED_EXIT_GAP_SENSITIVITY_V1",
+  "status": "SEPARATE_REQUESTED_ROBUSTNESS_DIAGNOSTIC_NOT_PRIMARY",
+  "primary_protocol_sha256": "522b77e8773fbdf676ae3a9b0f90ea1b5bb6b4d4d7f968bdab951200b3cd4b68",
+  "difference": "Permit source-event gaps >5s only when provider IDs remain contiguous and all quotes valid/tick-aligned; require three consecutive valid same-phase quotes ending at actual trigger, with strictly increasing source times and adjacent gaps <=5s. Not Q4; original local ingestion unknown.",
+  "unchanged": "Same original setup/invalidations/latency/expiry, actual bid/ask, one adverse tick per leg, original fees/risk/stop/target and fixed exits. No tuning."
+}

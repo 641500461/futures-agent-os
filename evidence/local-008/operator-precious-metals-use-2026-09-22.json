@@ -1,0 +1,23 @@
+{
+  "task": "LOCAL-008",
+  "status": "OPERATOR_LOCAL_USE_AUTHORIZATION",
+  "recorded_at": "2026-09-21T16:39:00Z",
+  "scope": {
+    "source_ref": "tqsdk:quote:v1",
+    "varieties": [
+      "SHFE.AG",
+      "SHFE.AU"
+    ],
+    "allowed_uses": [
+      "SIMULATION_DECISION",
+      "SIMULATION_EXECUTION",
+      "LOCAL_RAW_RETENTION"
+    ],
+    "environment": "LOCAL_ONLY",
+    "redistribution_allowed": false
+  },
+  "operator_instruction": "The operator authorizes local-only TqSdk quote retrieval, raw retention, simulation decision, simulation execution, and post-trade review for SHFE.AG and SHFE.AU; no redistribution.",
+  "operator_instruction_sha256": "60cd9b4f78acf7b16f3904c63205219df1a774518b8774d8c53aedeeee0edf71",
+  "credentials_included": false,
+  "execution_authority": false
+}

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,7 +32,32 @@ EXCLUDED_PATHS = (
 )
 
 
+def _excluded_subtree(relative_directory: str) -> bool:
+    """Prune only when the existing file filter covers every descendant."""
+    match = re.search(EXCLUDED_PATHS, f"{relative_directory}/__scan_descendant__")
+    return match is not None and match.end() <= len(relative_directory) + 1
+
+
+def _raise_walk_error(error: OSError) -> None:
+    raise error
+
+
+def _included_files(root: Path) -> tuple[str, ...]:
+    """Enumerate all files, including untracked ones, without excluded walks."""
+    files: list[str] = []
+    for directory, subdirectories, filenames in os.walk(root, topdown=True, onerror=_raise_walk_error):
+        current = Path(directory)
+        subdirectories[:] = [
+            name for name in subdirectories if not _excluded_subtree((current / name).relative_to(root).as_posix())
+        ]
+        files.extend((current / name).relative_to(root).as_posix() for name in filenames)
+    return tuple(sorted(files))
+
+
 def main() -> int:
+    files = _included_files(PROJECT_ROOT)
+    if not files:
+        raise RuntimeError("secret scan found no files to inspect")
     with tempfile.TemporaryDirectory(prefix="fao-secret-scan-") as temporary_directory:
         scan_baseline = Path(temporary_directory) / "baseline.json"
         shutil.copyfile(SECRET_BASELINE, scan_baseline)
@@ -46,6 +73,8 @@ def main() -> int:
                 "--force-use-all-plugins",
                 "--exclude-files",
                 EXCLUDED_PATHS,
+                "--",
+                *files,
             ],
             check=True,
             cwd=PROJECT_ROOT,

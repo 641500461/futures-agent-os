@@ -1,0 +1,154 @@
+{
+  "task": "ARCH-008",
+  "status": "G19_PAUSED_INSTALLED_CURRENT_PROCESS_DATA_AND_CONTEXT_PROVEN_RESOLUTION_PENDING",
+  "observed_at": "2026-11-07 00:14:20.651539+08:00",
+  "generation": 19,
+  "producer_state": "PAUSED_NEW_OPEN",
+  "config_prefix": "cabb18f",
+  "bundle_prefix": "1a5f4ef",
+  "actual_pids": [
+    39531,
+    43720,
+    43723,
+    43726
+  ],
+  "all_four_jobs_present": true,
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-07 00:11:12.593252+08:00",
+      "heartbeat_at": "2026-11-07 00:14:19.203865+08:00",
+      "last_quote_at": "2026-11-07 00:14:19.117496+08:00"
+    }
+  ],
+  "AGQ4": [
+    {
+      "snapshot_id": "00000000-0000-7dc4-98a7-3c0994296d3d",
+      "as_of": "2026-11-07 00:14:18.157548+08:00",
+      "status": "CONSUMED",
+      "event_time": "2026-11-07 00:14:18+08:00",
+      "available_time": "2026-11-07 00:14:18.157548+08:00",
+      "processed_at": "2026-11-07 00:14:19.146222+08:00"
+    }
+  ],
+  "current_process_callback_scope": "FreshCONSUMEDdirectAGispoststarted_at andloadedsource/configqualified; actualtrustedcallbackisnotexternallyinvokedbythisreadonlyexecutor. Exactruntimeepoch/alias/hash/grant/authoritycallbackproofmustcomefromlatercanonicalSOURCE_REPLACEMENTreceipt.",
+  "natural_completed_calls": [
+    {
+      "run_prefix": "22cb9b7",
+      "task": "main_select",
+      "profile_prefix": "6644e1d",
+      "tokens": 21392,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_prefix": "22cb9b7",
+      "task": "market_regime",
+      "profile_prefix": "2a030a0",
+      "tokens": 20759,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "DEFER"
+    },
+    {
+      "run_prefix": "22cb9b7",
+      "task": "main_synthesize",
+      "profile_prefix": "b1e729c",
+      "tokens": 22788,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "DEFER"
+    },
+    {
+      "run_prefix": "a3e07ba",
+      "task": "main_select",
+      "profile_prefix": "6644e1d",
+      "tokens": 21607,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "NO_TRADE"
+    },
+    {
+      "run_prefix": "a3e07ba",
+      "task": "market_regime",
+      "profile_prefix": "2a030a0",
+      "tokens": 20888,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "DEFER"
+    },
+    {
+      "run_prefix": "a3e07ba",
+      "task": "main_synthesize",
+      "profile_prefix": "b1e729c",
+      "tokens": 22830,
+      "evidence_bytes": 19742,
+      "exact_metrics": true,
+      "decision": "DEFER"
+    }
+  ],
+  "all_actual_input_measurements_exact": true,
+  "scientific_deferral_scope": "MainNO_TRADE/RegimeDEFER/SynthDEFER; no missingalreadyprovidedfold/control/stressmeasurementclaim observed. Currentedge/futureholdout/frozendailyhorizonfreshness/protectedcandidate remainunknown, noforcedtrade/qualificationclaim.",
+  "initial_pre_provider_deferrals": [
+    "SCHEDULE9133b064",
+    "SCHEDULE03acf81c"
+  ],
+  "historical_provider_failures": "Earlier60sTransportClosed/DEFER remainhistorical; these6newg19callsallCOMPLETED, notglobalzerofailureclaim.",
+  "old_outage666": [
+    {
+      "outage_id": 666,
+      "started_at": "2026-11-06 22:27:50.678197+08:00",
+      "ended_at": null,
+      "symbol": "KQ.m@SHFE.ag",
+      "reason": "CAPTURE_UNAVAILABLE",
+      "recovered_snapshot_id": null
+    }
+  ],
+  "canonical_resolution_commands_at_observation": [],
+  "global_readiness": "PENDING_666_STILL_OPEN_SERVICE_RECOVERING_NO_ACTIVE20_OR_RESUME",
+  "economic_rows_exact_unchanged_since_night_baseline": true,
+  "counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0,
+    "arch_learning_result": 0
+  },
+  "original_unknown_exact_unchanged": true,
+  "jobs": [
+    {
+      "job_prefix": "b7bedeb",
+      "state": "PUBLISHED",
+      "source_attempts": 1
+    },
+    {
+      "job_prefix": "a5ed309",
+      "state": "UNKNOWN",
+      "source_attempts": 0
+    }
+  ],
+  "catalog": {
+    "source": 2,
+    "proposal": 1,
+    "result": 1
+  },
+  "observer_v5": "Staged only at this checkpoint; code6632f14, expected future g20/configcabb18f; use actual dynamic arguments after readiness and resume.",
+  "private_refs": [
+    ".runtime/arch008-research-inputs/night-20261106/g19-paused-second-readback.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-paused-second-natural.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-resolution-second.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-complete-metrics-proof.json"
+  ],
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "executor_provider_or_feed_calls": 0,
+  "executor_business_operations": 0,
+  "overall": "ARCH008_IN_PROGRESS_PENDING"
+}

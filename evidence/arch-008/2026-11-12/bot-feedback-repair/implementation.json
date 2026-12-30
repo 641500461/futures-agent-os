@@ -1,0 +1,147 @@
+{
+  "task": "ARCH-008",
+  "subtask": "LH/I Bot feedback scope and live research input repair",
+  "status": "COMPLETE_THIS_REPAIR_ONLY",
+  "overall_task_status": "IN_PROGRESS/PENDING",
+  "recorded_at": "2026-11-12T06:56:31.773676+00:00",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "workspace": "PREEXISTING_DIRTY_NO_COMMIT_CREATED",
+  "implementation": {
+    "feedback": {
+      "model": "GPT-6.1 Sol",
+      "reasoning_effort": "medium",
+      "identity": "/root/lh_i_bot_feedback_fix",
+      "provider_build": "NOT_EXPOSED"
+    },
+    "research_window": {
+      "model": "GPT-6.1 Sol",
+      "reasoning_effort": "medium",
+      "identity": "/root/research_gap_diagnosis",
+      "provider_build": "NOT_EXPOSED"
+    },
+    "coordinator_model_and_effort": "NOT_EXPOSED",
+    "model_escalation": false
+  },
+  "reviewer": {
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/bot_research_independent_review",
+    "independent": true,
+    "evidence": "independent-review.json",
+    "verdict": "ACCEPT_THIS_REPAIR_ONLY"
+  },
+  "acceptance": {
+    "feedback": "Default overview independent from silver DB; exact LH/I binding; actual per-role failure/recovery and successful research summaries separate; latest workflow shortcut never provider failure; signed ledger totals exact instrument; unknown does not become zero. Tested and independently reviewed before installed.",
+    "research": "Current quotes remain original 30-second execution facts. Additional same-phase16-minute/16-record RAM sampled window reaches all three actual research roles; missing gaps/restart/partial sampling explicit. No full stream retention or frozen experiment claim.",
+    "frozen_hypothesis": "Two consecutive same-direction60-second observations with absolute bid/ask size imbalance>=0.20 vs original one-observation rule. Research-only;20complete trading dates, extend if insufficient opportunities to at most60; full source/rule/calendar and replay requirements remain unchanged.",
+    "amount_attribution": "Original Main outputs scope correctly: old LH net -745.008 CNY, I -590.905 CNY. Bot prior concern is corrected by deterministic instrument ledger, not historical trace rewrite."
+  },
+  "tests": {
+    "command": ".venv/bin/pytest tests/contract tests/property tests/unit --junitxml=evidence/arch-008/2026-11-12/bot-feedback-repair/test-results.xml",
+    "passed": 1665,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "isolated_postgresql": "One projection regression independently passed in fresh disposable databases; cross account/scope/instrument/config/generation, live failure plus successful judgment, scoped research events. Exact commands in independent-review.json.",
+    "focused_installed": "29 passed",
+    "format_lint": "8 changed implementation/test files PASS",
+    "mypy": "2 changed source modules PASS"
+  },
+  "product_compatibility_probe": {
+    "evidence": "provider-compatibility.json",
+    "status": "COMPLETED",
+    "sample_count": 4,
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 3712,
+      "inputTokens": 23183,
+      "outputTokens": 492,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 23675
+    },
+    "profile": "UNCHANGED_GPT_6_1_SOL_LOW_MARKET_REGIME",
+    "scope": "Historical selected checkpoint compatibility only; not natural run, new qualification, full experiment or execution permission"
+  },
+  "deployment": {
+    "evidence": "research-deployment.json",
+    "old_pid": 57086,
+    "new_pid": 64927,
+    "canonical_pause_resume": "COMPLETED",
+    "restored_original_unpaused": true,
+    "protected_table_fingerprints_unchanged": true,
+    "config_registries_producer_risk_authority_unchanged": true,
+    "new_natural_model_inputs_observed": true,
+    "source_readback": "new-process-observation.json",
+    "installed_feedback_readback": "installed-overview.json"
+  },
+  "bot_verification": {
+    "state": "VISIBLE_MANUAL_REPLY_VERIFIED",
+    "evidence": "native-bot-verification.json",
+    "request_sent_at": "2026-11-12T14:53:56+08:00",
+    "visible_final_reply_at": "2026-11-12T14:56:27+08:00",
+    "subsequent_message_at": "2026-11-12T14:57:04+08:00",
+    "future_scheduled_delivery": "NOT_PROVEN_BY_THIS_TEST",
+    "routine_changes": false,
+    "old_notifications_acked": false
+  },
+  "validation_history": [
+    {
+      "event": "Read-only observation SQL used reserved alias window and rolled back. Corrected to research_window in reproducible observe_deployment.py.",
+      "business_mutation": false
+    },
+    {
+      "event": "First resume preflight rejected retained LH quote older than30seconds. No command submitted. Canonical pause retained until naturally refreshed both contracts; later resume completed.",
+      "evidence": "resume-preflight-history.json"
+    }
+  ],
+  "remaining": [
+    "Frozen study has no complete post-freeze sample, full decision/eligible exit paths, or registered intraday counterfactual replayer; no strategy return test or activation.",
+    "RAM samples are partial per-minute observations, not frozen minute-boundary observations, complete ticks, OHLCV, volume or open interest.",
+    "A one-off manual Bot reply cannot prove future scheduling/delivery reliability.",
+    "ARCH-008 new Main trade/learning cycle and full field acceptance remain pending."
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/channel_gateway/lh_i_operator_overview.py": "b662ce55824f1ecf229a1703613edcf6119d38d5bc04233ee74d9420de68ead5",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "2b42183ed57a7de416ff3736d67de73d4e665649f01733846541f53461817baa",
+    "scripts/arch007_installed_channel.py": "c0edc4697599735c7216a0c8b78a2eefb8b7f2dda49fd9078e1e556476e745e0",
+    "skills/futures-agent-os-installed-channel/SKILL.md": "1f5eac9b3f55c7717d742d7674e9e09ec6af10cdb11f58453f5ff237b56298b5",
+    "tests/unit/test_lh_i_operator_overview.py": "7a6189c72d7bf73869dac5eddf1360db97a4ba181ad5e456b47d1282d24f3abe",
+    "tests/unit/test_lh_i_installed_channel.py": "b5a80d053970c2006d8b032bb07966dc9ce2b69f834dc848928cb6f0b62a35bf",
+    "tests/unit/test_arch008_operator_overview.py": "e99860d4ea807be0439a50228d078f09eaf00050a6a399064c5afd18fcaa5c40",
+    "tests/contract/test_main_research_window.py": "1f1e5937d536ee7f56681d2479044975f68b69bc8ff4cbfc1db74c1de5134753",
+    "tests/integration/test_lh_i_overview_postgresql.py": "cf4976d7f60dbcbb9eb7cca479df0f394a12a950445c1851b9804c0ccb948a49"
+  },
+  "finalized_at": "2026-11-12T07:00:46.826083+00:00",
+  "reproducibility": {
+    "feedback_candidate_checks": "feedback-candidate-checks.json",
+    "diagnostic": ".venv/bin/python evidence/arch-008/2026-11-12/bot-feedback-repair/inspect_research.py",
+    "new_process_observation": ".venv/bin/python evidence/arch-008/2026-11-12/bot-feedback-repair/observe_deployment.py",
+    "installed_overview": ".venv/bin/python scripts/arch007_installed_channel.py overview",
+    "isolated_sql": "Create a new disposable arch008_bot_overview_test* database, set FAO_LH_I_OVERVIEW_TEST_URL, run tests/integration/test_lh_i_overview_postgresql.py. Tests refuse preexisting tables; remove only the test database created for that run.",
+    "disposable_database_cleanup": "Worker four/reviewer two freshly created test DBs removed; exact commands/results in candidate checks and independent review."
+  },
+  "evidence_sha256": {
+    "new-process-observation.json": "b92330e799c5098f03c31bcd05da18e95918469309a340d18ce1cb1e32a64503",
+    "inspect_research.py": "d8f02eacc511206a68a6d68921b7709608b0482ef5049d3b21b9ec3b7194ec77",
+    "independent-review.json": "ac3ff8433da93a562d272659f1ded67285e24aae3eca30dcebb82180f1c198bc",
+    "provider-compatibility.json": "ff70230329ba75a6fcbc6b306818fe3b2659e27faca7370264cd3fbaeeb6ba8b",
+    "native-bot-verification.json": "8cad269d99efbc61481eeb72699a05bbebcf52e870ee3d68faddaaa53cd4168d",
+    "resume-preflight-history.json": "3111e3638cb8b4fb88d60d7161d26a2e2065d3c703e4c807cf1b446102f13296",
+    "probe_research_window.py": "962e963b7b135ec38b9cb2fb3272e69b1151d1f14d0f764675a52ce60fc40c55",
+    "baseline.json": "6b77c43fa85d172a02de58931053180249cd3df49544631bad791650328d03b4",
+    "feedback-candidate-checks.json": "91a520c347f6df27ef4700eaa3306f36ee00e617d503855ea919cd885da38e79",
+    "test-results.xml": "281e21634df271b7b60a492245db406e9883514daa45e937c4764f16cb1ff6ca",
+    "test-suite.log": "ab169afd4f46752ee0a84dbd12810128c5f36204560bd3729f2a826167e651f5",
+    "feedback-installation.json": "80ec5746d488f68c1348ff5c50f06a8ac2ddf4da511a9549a656424523cd6203",
+    "research-deployment.json": "f3d921a23776ece3a1e73a6ffbf4a91868ac66589183ebfbdd75a84ddbeeddeb",
+    "installed-overview.json": "37b7bd59471fb1c2355b8314cc14dbfede9ee80bc7371dcc47dab24d2c081e44",
+    "observe_deployment.py": "cb651856f41e9f8349c06e774391f7c2f4a67b765a85860cd903a90fcd1afffa",
+    "reviewer-new-process-observation.json": "9f7233eb9aae0e48efcfd2736792679e4eb12d0578341990dc97196b9f8d0cdc",
+    "research-diagnosis.json": "6183e10b0783bcb70e96dd218503c63b30067b6a619d55c23a166315ca1ad262"
+  },
+  "document_sha256": {
+    "docs/ROADMAP.md": "037653188835133c2f134619fdbe256f6c41fd9781b886214641621f01c3fe1f",
+    "docs/HANDOFF.md": "5d8c188d94031bbadb9070a08e2ced6ad74760f553ab54874f166780eb434817",
+    "docs/ARCH-006-GROK-CHANNEL-RUNBOOK.md": "9ea0a882542dd340d740e04214515c2de438a191bb9c6180a1daeb2555ee7231"
+  }
+}

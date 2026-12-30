@@ -1,0 +1,156 @@
+{
+  "task": "GROK-006",
+  "status": "IN_PROGRESS",
+  "scope": "Repair existing dedicated Grok Bot automatic routine; no real trading or new scheduler",
+  "executor": {
+    "model": "NOT_EXPOSED",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "diagnosis": {
+    "bot_read_only_probe_cst": "2026-10-09 00:20:16",
+    "local_device_connected": true,
+    "routine_next": "OK",
+    "last_platform_run_reported": "2026-10-08 23:45:22 FAILED",
+    "platform_raw_error": "NOT_EXPOSED",
+    "last_manual_checkin_cst": "2026-10-08 23:53:48"
+  },
+  "minimal_diagnostic": {
+    "requested_cst": "2026-10-09 00:21:11",
+    "saved_receipt_cst": "2026-10-09 00:23:40",
+    "existing_routine": "futures-agent-os 模拟例行",
+    "frequency": "Every 5 minutes",
+    "operations": [
+      "routine next",
+      "routine checkin",
+      "tasks status"
+    ],
+    "request_id_prefix": "auto-diag-",
+    "no_claims_or_proposals": true,
+    "expires_cst": "2026-10-09 02:35",
+    "manual_execution": false,
+    "original_backup_reported_by_bot": "/workspace/routine-backups/futures-agent-os-prompt-backup-20261009.txt",
+    "backup_hash_prefix": "519b3203",
+    "backup_limit": "Recovered from prior conversation; current UI edits could differ. Full functional recovery also documented in docs/GROK-BOT-SETUP.md and simulation Skill.",
+    "ui_verified": true,
+    "ui_verified_enabled": true,
+    "result": "No business commands through 00:28:39, more than five minutes after save when old routine was paused at about 00:28:55"
+  },
+  "verification": "AUTONOMOUS_RESEARCH_AND_CHECKINS_RECOVERED; EXACT_STABLE_FIVE_MINUTE_CADENCE_NOT_PROVEN",
+  "remaining": "Verify afternoon fresh quotes and autonomous research; exact stable cadence and GROK-006 real simulated trade/review/experiment acceptance remain unproven.",
+  "cloud_computer_view": "Native UI remote desktop loaded; no recovery/reset performed",
+  "replacement": {
+    "requested_cst": "2026-10-09 00:29:09",
+    "old_routine_paused_ui": true,
+    "new_name": "futures-agent-os 模拟例行 修复版",
+    "new_request_id_prefix": "auto-repair-",
+    "scope": "Replace failed routine; retain old paused record, at most one enabled",
+    "status": "SAVED_PENDING_AUTOMATIC_EXECUTION",
+    "created_receipt_cst": "2026-10-09 00:29:26",
+    "folder": "futures-agent-os-2",
+    "schedule_reported": "@every 5m",
+    "ui_verified_enabled": true,
+    "ui_verified_diagnostic_content": true,
+    "business_commands_through_cst": "2026-10-09 00:35:13",
+    "new_business_command_count": 0,
+    "platform_snapshot_reported_cst": "2026-10-09 00:35:40",
+    "platform_snapshot_status": "never run"
+  },
+  "notification_only_diagnostic": {
+    "saved_cst": "2026-10-09 00:35:40",
+    "same_replacement_routine": true,
+    "schedule_unchanged": "@every 5m",
+    "marker": "AUTO_TIMER_ONLY_OK",
+    "no_tools_or_computers_or_checkin": true,
+    "manual_test_message": false,
+    "expires_cst": "2026-10-09 02:35",
+    "result": "No automatic marker message visible through 2026-10-09 04:11 CST; diagnostic window expired 02:35. No execution success proven.",
+    "standard_cron_update": {
+      "saved_cst": "2026-10-09 00:37:14",
+      "submitted_schedule": "*/5 * * * *",
+      "timezone": "Asia/Shanghai account setting",
+      "no_cron_tz_prefix": true,
+      "receipt": "Every 5 minutes",
+      "raw_saved_schedule": "NOT_EXPOSED"
+    }
+  },
+  "usage_ui": {
+    "weekly_used_percent": 40,
+    "exhaustion_warning": false,
+    "settings_changed": false
+  },
+  "final_read_only_verification": {
+    "cst": "2026-10-09 04:11",
+    "new_operator_commands_since_001959": 0,
+    "owner_pid": 29195,
+    "owner_running": true,
+    "service_status": "RECOVERING",
+    "account_open_lots": 0,
+    "working_orders": 0,
+    "last_quote_utc": "2026-10-08T18:18:42.056356Z"
+  },
+  "recovery_to_normal_instructions": {
+    "status": "RESTORED_090237",
+    "old_routine": "paused, original prompt restored",
+    "replacement": "enabled, full normal simulation routine restored",
+    "next_required_action": "Read mobile Run History failure reason; desktop and Bot snapshot do not expose it.",
+    "prior_blocker": "At 04:11 CUA reported locked Mac; resolved before morning recovery."
+  },
+  "recorded_at_cst": "2026-10-09 12:47:41",
+  "morning_recovery": {
+    "requested_cst": "2026-10-09 09:02:10",
+    "restored_receipt_cst": "2026-10-09 09:02:37",
+    "old_prompt_restored": true,
+    "old_paused": true,
+    "replacement_full_prompt_restored": true,
+    "replacement_enabled": true,
+    "ui_verified_full_content": true,
+    "manual_work_or_checkin": false,
+    "platform_snapshot_latest_run_cst": "2026-10-09 08:27:46",
+    "platform_snapshot_status": "FAILED",
+    "raw_error": "NOT_EXPOSED",
+    "bot_reported_0341_trigger": "Bot reported an automatic 03:41 invocation, after diagnostic cutoff; no operator work. This report does not prove five-minute cadence or successful research."
+  },
+  "official_diagnostics": {
+    "routine_docs": "https://prod.cursor.com/help/grok-bot/routines",
+    "run_history_failure_reason": "Official docs place detailed run history/failure reason in mobile UI; desktop routine inspected has no Test or Run History control. Requested screenshot asynchronously.",
+    "status_page": "https://status.cursor.com/",
+    "status_observed": "Operational for Grok Bot; this does not identify account-specific failure.",
+    "root_cause": "UNDETERMINED"
+  },
+  "morning_verification": {
+    "cst": "2026-10-09 09:09:30",
+    "query": "SELECT count(*) FROM fao.grok_operator_command WHERE submitted_at > '2026-10-09T01:02:10Z'",
+    "new_operator_commands": 0,
+    "full_five_minute_cycle_after_restore_elapsed": true,
+    "client_version": "0.68.1 stable",
+    "update_available": false,
+    "result": "NOT_RECOVERED",
+    "failure_screenshot_requested": true
+  },
+  "recovered_observation": {
+    "cst": "2026-10-09 12:47:41",
+    "bot_ui_report": "10:53 platform automatic run succeeded, no manual prompt visible between restore and automatic research reports",
+    "production_completed_research_proposals": [
+      "prop-ag2612-20261009-1055",
+      "prop-ag2612-20261009-1119"
+    ],
+    "decisions": "NO_TRADE",
+    "latest_completed_checkin": "routine-20261009-1247-auto",
+    "latest_checkin_cst": "2026-10-09 12:47:08",
+    "recent_checkin_cst": [
+      "12:27:04",
+      "12:32:52",
+      "12:37:27",
+      "12:42:04",
+      "12:47:08"
+    ],
+    "owner_running": true,
+    "owner_pid": 29195,
+    "heartbeat_stale": false,
+    "open_lots": 0,
+    "working_orders": 0,
+    "last_quote_cst": "2026-10-09 11:29:59",
+    "service_status": "RECOVERING",
+    "limitation": "Lunch break; no new live snapshot at inspection. AU proposal attempts failed around lunch start; Bot reported completing research without accepted decision. Root cause of prior scheduler failures remains undetermined."
+  }
+}

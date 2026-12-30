@@ -1,0 +1,99 @@
+{
+  "task": "ARCH-008",
+  "release_status": "DEPLOYED_PENDING_NATURAL_VALIDATION",
+  "overall_status": "IN_PROGRESS",
+  "scope": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "model_profiles": {
+    "model": "GPT-6.2 Sol",
+    "effort": "low",
+    "count": 14
+  },
+  "assigned_implementation_and_independent_review": {
+    "model": "GPT-6.1 Sol",
+    "effort": "medium"
+  },
+  "actual_implementation_review_and_coordinator": {
+    "model": "NOT_EXPOSED",
+    "effort": "NOT_EXPOSED"
+  },
+  "installed_sources": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "58f3a54b614ef889ba23fb359f68e2403bca3107ab47158231dde07de40a703f",
+    "src/futures_agent_os/agent_orchestration/stage_timing.py": "6850634ea85c03c2fc9be66f519b5aba2dc5bc97a8099e4b7726e68ba4871266"
+  },
+  "installed_contract_tests": {
+    "tests/contract/test_arch008_stage_timing.py": "b93cfc0fd1aa163fc0ffd6d963113572a620a5918780bd8245e81b3d8ec96757",
+    "tests/contract/test_arch008_cap_discovery.py": "4e57921c035882fe629843aa15df73bbf29e82437b1b9bdc7513ca3752efdb1e",
+    "tests/contract/test_arch008_strategy_budget.py": "a6b6b592f0c63283a1e6df070fc34e8cc12bd15292db525507601fc0459d9d54"
+  },
+  "combined_regression_initial_fixture_failure": {
+    "failed": 4,
+    "cause": "Planning fault injected through actual dispatch resolver after redundant planning resolve was removed. Fixture corrected to target declared cap and separately verify actual dispatch refuses before provider invocation."
+  },
+  "tests": {
+    "combined_unit_property_contract": {
+      "summary": "2341 passed, 2 skipped in 50.62s",
+      "passed": 2341,
+      "skipped": 2,
+      "sha256": "1244370cb6de35a4c9492a6e65e6fc7b884ae25492768bffb0c5f26d587a0152"
+    },
+    "durable_scheduler_postgresql": {
+      "summary": "19 passed in 15.51s",
+      "passed": 19,
+      "skipped": 0,
+      "sha256": "459da74face7bf2075ad12fed894cefbc604bce59a3db000fceb938f74f64848"
+    },
+    "installed_capsule": {
+      "summary": "85 passed in 11.68s",
+      "passed": 85,
+      "skipped": 0,
+      "sha256": "6f09db1d0e1a9a5799dd34b8ecff04ee6195bac983dc5c5c3b35efa6d18cf53a"
+    },
+    "installed_worktree": {
+      "summary": "85 passed in 14.68s",
+      "passed": 85,
+      "skipped": 0,
+      "sha256": "3f13c81041cc4db7ec938a666ac9432ae7f78d9fdc00bb8c078d0df20e55aedd"
+    }
+  },
+  "historical_passive_qualifications": {
+    "bundle": "c467f7f0ab3c144a39e0ded8e4811f7d045c8f0b011eae9a70c174795065cac1",
+    "roles": 14,
+    "historical_replays": 14,
+    "profiles_identical": true,
+    "provider_calls": 0
+  },
+  "startup_refusal": {
+    "path": "startup-refusal.json",
+    "sha256": "90296fd27ed17f90d90534a11352f25a788a966b494d0523f73925dc7faa4a1c"
+  },
+  "release_review": {
+    "path": "release-review.json",
+    "sha256": "d3d1683def6c62186ec2f4911aae1bbe59a9c048bcbe4b9b4a1f6a2c8914c995"
+  },
+  "recovery_review": {
+    "path": "recovery-review.json",
+    "sha256": "2a58b0b034da0c9bae57c42667ce3c5502a29baaab077054985cf0dd2b62144b"
+  },
+  "observed_state": {
+    "path": "released-state.json",
+    "sha256": "313e1b4a790f80514d5f1b24bc6b3f0081260411a88560ad19c200c9a953ba62"
+  },
+  "initial_postresume_natural_readback": {
+    "path": "initial-postresume-readback.json",
+    "sha256": "39b0eff02893f636e3ed7ead0fe0dd4f744b2bb2c16229db59a28587484ae9f8"
+  },
+  "source_timing_changes": [
+    "Read declared role caps from local configuration during scheduling.",
+    "Record elapsed time for preparation, dispatch, provider, journal and final verification."
+  ],
+  "known_unresolved": [
+    "The earlier 46–47 second gap had no stage instrumentation.",
+    "The next natural workflow graph and any eligible owner intent/order remain unobserved.",
+    "Host sleep caused the prior LH first-slot absence."
+  ],
+  "next_earliest_iron_schedule_local": "2026-12-02T21:01:30+08:00",
+  "next_earliest_pork_schedule_local": "2026-12-03T09:01:30+08:00"
+}

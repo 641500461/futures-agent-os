@@ -1,0 +1,91 @@
+{
+  "status": "ACCEPT_SOURCE_AND_SYNTHETIC_CONTRACTS_ONLY",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "recorded_at": "2026-12-08T03:51:55.721099+00:00",
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/lh_deterministic_entry.py": "700aaaacc9be504f86856ef88d184bb3637eae344cdb17e3b80b3c02fb692eb5",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1eab533830d944ca754f80b0aac982cf53399da80651b2c2044a68834a2ec172",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "035f3abb7fe44cabd5345293a2aea50d9a65ff603c3a7d02f8714125dcd3f489",
+    "tests/contract/test_arch008_lh_deterministic_entry.py": "4507f8c7ba37f003d211c97d5e8b576f373f811733dd69d5ae81663a4efa6b90",
+    "tests/contract/test_lh_entry_plan.py": "b3e30fa928aefb7993b6f099907f6430d7f9557e1d16b110d79fb93c3663ec26"
+  },
+  "validation": {
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_lh_deterministic_entry.py tests/contract/test_lh_entry_plan.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_arch008_review_budget.py tests/contract/test_arch008_strategy_phase_semantics.py tests/contract/test_arch_007_full_phase.py",
+    "passed": 156,
+    "seconds": 17.58,
+    "historical_strategy_replays": 0,
+    "provider_calls": 0,
+    "production_writes": 0
+  },
+  "findings_resolved": [
+    {
+      "finding": "Triggered deterministic branch with closed-trade inputs omitted trade_review_consumption map and failed at Main synthesis with KeyError",
+      "resolution": "Synthesis uses setdefault; new positive regression asserts candidate readiness and only actual Main synthesis consumption"
+    }
+  ],
+  "confirmed": [
+    "Each configured LH round produces both direction evaluations, including missing-data and recovery-gate paths.",
+    "Trigger produces a non-executable deterministic strategy artifact and dispatches model Critic/Portfolio/Risk plus Main synthesis; no trigger avoids proposal model calls.",
+    "Mandatory reviewer veto, owner facts and data assessment gates remain.",
+    "New exact strategy_version/hypothesis binding separates previous discretionary research verdict applicability.",
+    "Full-plan stage recomputes signal and requires exact candidate signal; constrains direction, quantity, entry band, absolute stop/target, risk and time exit.",
+    "Current bars require licensed SIMULATION_DECISION, matching instrument/duration and PIT source timestamps; latest contiguous suffix prevents stale historical gaps from blocking current eligible windows."
+  ],
+  "remaining_limits": [
+    "This review does not approve production installation or confirm the candidate deployment lifecycle.",
+    "Policy change requires runtime bundle/config identity, mode/producer fencing transition, exact runtime activations and canonical resume.",
+    "Natural post-install signal, model review, owner/order/fill/ledger/learning evidence remains pending.",
+    "ARCH-008 overall remains IN_PROGRESS; no strategy profitability or promotion claim."
+  ],
+  "model_upgrade": false,
+  "qualification_scope": "CURRENT_SIMULATION_PROPOSAL_DATA_AND_RULE_IMPLEMENTATION_ONLY_NOT_PROFITABILITY_OR_STRATEGY_PROMOTION",
+  "deployment_review_status": "PENDING_CONTROLLER_FREEZE",
+  "postgresql_full_plan_review": {
+    "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch007_shadow_budget_activation_20261202?host=/tmp' .venv/bin/python -m pytest -o addopts= -q tests/integration/test_lh_trigger_full_plan_postgresql.py",
+    "passed": 2,
+    "seconds": 3.01,
+    "scope": "DISPOSABLE_SYNTHETIC_LONG_SHORT_FULL_PLAN_CHECKPOINT_ONLY",
+    "sha256": "ecea57847e32423f396578c6040dc95b8ef0e60089c65071af6969fd2fd8ed89"
+  },
+  "lunch_guard_review": {
+    "status": "ACCEPT_CONTROL_RESUME_METADATA_ONLY",
+    "source": ".runtime/lh-dual-entry-release-20261208/lunch_guard.py",
+    "sha256": "a930fb7d3fd1bf15778b5ab2ac9fa8c3d0f60720799fc9efff0bce2039f434a6",
+    "independent_probes_passed": 10,
+    "positive_times": [
+      "2026-12-08T12:00:00+08:00",
+      "2026-12-08T13:29:59+08:00"
+    ],
+    "negative_cases": [
+      "before lunch",
+      "13:30 session reopening",
+      "next civil date",
+      "wrong config",
+      "wrong generation",
+      "missing instrument",
+      "future calendar metadata",
+      "prior night source"
+    ],
+    "execution_readiness": "NOT_CERTIFIED",
+    "production_writes": 0
+  },
+  "followup_summary_review": {
+    "status": "ACCEPT",
+    "scope": "Chinese projection of actual trigger, missing-input and preliminary review outcomes only; no rule changes",
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_lh_deterministic_entry.py tests/contract/test_lh_entry_plan.py",
+    "passed": 54,
+    "seconds": 2.95
+  },
+  "followup_empty_quote_review": {
+    "status": "ACCEPT",
+    "scope": "Empty or absent current quote_records produces explicit two-side missing-input block, avoiding uncaught IndexError",
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_arch008_lh_deterministic_entry.py",
+    "passed": 29
+  }
+}

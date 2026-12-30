@@ -1,0 +1,63 @@
+{
+  "schema_version": "arch008-independent-model-view-budget-repair-gate/1",
+  "reviewed_at": "2026-11-06T05:52:13.234948+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_FORMATTER_REPAIR_READY_FOR_CONDITIONAL_SAME_G14_PAUSED_MAIN_RESTART_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "freeze_ref": ".runtime/arch008-research-inputs/model-view-budget-repair-freeze-20261106-v1.json",
+  "authorized_delta_exactly": [
+    "research_model_view.py research provenance/reference formatting",
+    "arch_experts.py import and one synthesis input fan-in callsite",
+    "test_arch_008_research_model_view.py"
+  ],
+  "source_review": [
+    "All40 eight-column values preserved exactly once, original full snapshot unchanged and source hash/reference bound",
+    "Actual varying availability/publication/source/permissions/quality stay visible; per-row provider/calendar/physical-time identifiers reference original full source",
+    "Repeated field metadata common values factored with exact reconstruction; owner/risk/quotes/learning/selection/all scoped negatives unchanged",
+    "Synthesis interning deduplicates complete equal ArtifactRef payloads, not just IDs; exact original model fan-in roundtrip, all claims/conflicts/counterrefs/status/scope/usage/reasons retained",
+    "Existing timing normalization unchanged; domain/journal fan-in remains original and allowed_refs unchanged"
+  ],
+  "independent_validation": {
+    "command": "FAO_ARCH008_MODEL_VIEW_CAPTURE=<actual3 failed inputs> FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=<actual prior successful contexts> .venv/bin/pytest -q tests/contract/test_arch_008_research_model_view.py tests/contract/test_arch_008_model_view_callsites.py",
+    "result": "21 PASS_WITH_ACTUAL_PRIVATE_FIXTURES_NO_SKIPS",
+    "all3_patch_hashes_match": true,
+    "only3_of26_old_critical_paths_changed": true,
+    "all15_worker_refs_unchanged": true,
+    "14_role_bundle_recomputed_prefix7": "658a2ac",
+    "worker_profile_recomputed_and_exact_receipt_replayed_prefix7": "7a56f87",
+    "delta_archive_prefix7": "d2a57c6",
+    "all3_archived_delta_members_match": true
+  },
+  "byte_evidence": {
+    "actual_failed_Main_inputs_new_bytes": [
+      15090,
+      14942,
+      14294
+    ],
+    "prior_real_synthesis_fan_in_bytes": 5092,
+    "factored_synthesis_fan_in_bytes": 3393,
+    "roundtrip_exact": true,
+    "combined_passive_synthesis_context_bytes": "18.1\u201318.9k",
+    "token_fit": "NOT_PROVEN_BY_BYTES"
+  },
+  "conditional_restart_scope": [
+    "Keep same g14 PAUSED_NEW_OPEN/config0e78c53, existing authority/role bundle, account paused and no exposure/working orders. No producer transition required for formatter-only same-writer reload.",
+    "Root must prove canonical Main stop acknowledged, old Main job/process absent and stop fence preserved; other3 services may continue with current native window UNKNOWN sealed.",
+    "Required checks and frozen patch hashes must pass; use canonical guarded Main start only, preserving controlled quote gap and failed receipts.",
+    "Read back new actual service.started_at/PID, current freshQ4/RUNNING and stop-fence state. New readiness workflow must be created after that start and use new compact request hashes.",
+    "Do not reuse old g14 completed or budget-rejected traces under new serialization; old request-hash checkpoint mismatch remains fail closed."
+  ],
+  "hold": [
+    "No g15 ACTIVE or canonical resume authorized here.",
+    "Actual naturally selected Main/expert/synthesis roles must complete locally within unchanged20k budgets before final readiness; byte reduction and prior provider-completed oversize turns are insufficient.",
+    "No extra current native research attempt, synthetic hypothesis, forced trigger/trade, prompt/schema/budget/authority change.",
+    "If producer/config/bundle drift or overlapping old writer is discovered, stop and review an explicit monotonic transition instead."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

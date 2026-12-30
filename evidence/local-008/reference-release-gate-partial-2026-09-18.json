@@ -1,0 +1,36 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T22:00:00+00:00",
+  "scope": "synthetic reference-authority binding",
+  "actual_contract": "DCE.i2701",
+  "authorities": [
+    "InstrumentRegistry",
+    "ContractRuleRegistry",
+    "TradingCalendar"
+  ],
+  "success_path": {
+    "instrument_ready": true,
+    "rule_ready": true,
+    "calendar_ready": true,
+    "trading_date": "2026-08-25",
+    "decision_eligible_after_source_grant": true
+  },
+  "failure_paths": [
+    "missing exact contract rule returns rule:RULE_MISSING",
+    "market time outside explicit session returns calendar:CALENDAR_CLOSED",
+    "continuous or mismatched identity cannot be substituted"
+  ],
+  "boundary": "Synthetic authorities only; no vendor rule/calendar facts were fabricated and no real quote or order was written.",
+  "verification": {
+    "targeted_contract": "8 passed",
+    "full_make_check": "1061 contract, 20 property, 2 schema, 1 unit passed",
+    "mypy": "186 source files passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}

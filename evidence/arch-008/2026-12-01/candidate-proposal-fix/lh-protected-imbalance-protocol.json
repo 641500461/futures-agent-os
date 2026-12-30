@@ -1,0 +1,12 @@
+{
+  "status": "RESEARCH_ONLY",
+  "contract": "DCE.LH2701",
+  "input": "One frozen 60-second 20% imbalance observation rule with two same-side minutes; use the second minute only",
+  "arms": ["follow", "fade"],
+  "scope": "2026-11-12 through 2026-12-01, earlier and later seven observed trading days separately",
+  "entry": "One lot at the first executable same-phase book after decision plus one second, within 30 seconds, max one-tick observed spread. Never before the boundary; do not open within the final eleven minutes of a phase.",
+  "exit": "Stop four ticks against filled entry, take profit eight ticks with filled entry, time exit first executable quote at or after ten minutes. Evaluate stops and profits on bid for longs and ask for shorts; never fill at an unobserved stop or target price. Closed phase with an unresolved position remains unresolved.",
+  "position": "One independent position per arm, no reentry from a decision made before prior exit",
+  "cost": "Apply current governed LH2701 0.00020 open and close-today notional rates to actual assumed fill prices and compare zero/one extra adverse tick per leg. The displayed bid-ask spread is already reflected. Planned worst initial cost-adjusted loss at one extra tick per leg must fit 1000 CNY; actual gaps may exceed assumptions.",
+  "decision": "Proceed to a separate validation set only if both halves of one arm yield a positive net at one extra adverse tick per leg and at least ten closed positions in each half. No lookup or parameter changes after results. This is a new exploratory rule using known time range, not a continuation of the archived protocol. No qualification or activation on the current sample."
+}

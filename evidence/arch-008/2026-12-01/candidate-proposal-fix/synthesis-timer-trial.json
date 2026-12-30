@@ -1,0 +1,37 @@
+{
+  "trial": "same frozen input and same profile, 45 second offline budget",
+  "production_writes": 0,
+  "agent_tools": 0,
+  "orders": 0,
+  "provider_calls": 2,
+  "results": [
+    {
+      "id": "10eda645-622d-54aa-85d2-7d3dbcfc5667",
+      "instrument": "DCE.I2701",
+      "original_wall_seconds": 27,
+      "trial_wall_seconds": 45,
+      "elapsed_seconds": 29.099,
+      "status": "COMPLETED",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "decision": "NO_TRADE",
+      "failure_code": null,
+      "tokens": 32076,
+      "input_sha256": "7c1a0e3ba60b3546c906c5f0810bb5377b7b32223d3bc4685a9aeb8a37fa6ec6"
+    },
+    {
+      "id": "bcf19928-0275-51d9-955f-17b0709d2f5e",
+      "instrument": "DCE.LH2701",
+      "original_wall_seconds": 31,
+      "trial_wall_seconds": 45,
+      "elapsed_seconds": 29.572,
+      "status": "COMPLETED",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "decision": "DEFER",
+      "failure_code": null,
+      "tokens": 32806,
+      "input_sha256": "8e2c32541661db916bf93bfdffc00ddd69ec120821808cae0eecce69a59d503d"
+    }
+  ]
+}

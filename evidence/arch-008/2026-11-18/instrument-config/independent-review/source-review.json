@@ -1,0 +1,113 @@
+{
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/review",
+  "reviewer_configured_model": "gpt-6.1-sol",
+  "reviewer_configured_reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "reviewed_at": "2026-11-18T07:15:22.802132+00:00",
+  "decision": "ACCEPT_GENERIC_INSTRUMENT_SOURCE_PATCH_ONLY_NOT_RUNTIME_CUTOVER",
+  "findings": [],
+  "scope": "Remove implicit AG/LH/I choices from shared capabilities; use explicit identity/config/grants. Preserve current pilot and all deterministic authority; no production deployment.",
+  "artifacts": {
+    "patch_sha256": "a6524fc778525dfb28c772a9053770cf411c3e943643d88ce91ddec6f6ba3dbf",
+    "source_manifest_sha256": "dd2eeeae551984b62a984eb0be797ee38aa592b3c7c61074c2e4bdd274e641c2",
+    "independent_code_freeze_sha256": "d31def5656a89fbedb953064b4b6ff16e8e4fa4238f51e1b35c306518073806b",
+    "changed_files": 59,
+    "independent_changed_code_files": 58,
+    "qualification_probes_sha256": "576819a08d9ed936681a219f824f4e375d4dcb0008433253bb12e13b6f280d17",
+    "candidate_research_qualification_sha256": "68fb1300a93cc12da636eb796a2e438ab03ab8e52045bf02eeb03f5ab448fe6b",
+    "candidate_research_config_sha256": "4a58f54efedc0a143a2ce56080e9c13b01918ae6c382183168e0ee4033293428",
+    "candidate_research_activation_sha256": "ba323bd4007abfac69b634067c428c863ab69e95339da664a0edaf65836f8a8d"
+  },
+  "checks": [
+    "Independently compared all59 current preimages and candidate postimages,58 code files match own frozen hashes; one runbook explicitly supplies instrument to historical comparison probe. Non-mutating git apply --check passed. Root source/deployed files still old preimages.",
+    "Canonical contract parser moved into deterministic Instrument domain class with existing exchange delivery-length rules. SDK casing conversion is source-adapter only; parsed identity conveys no listing/rule/rights or execution registration.",
+    "Startup derives direct symbols from explicit Main config/rule release. Fresh catalog checks exact exchange/product/delivery/expiry/tick/multiplier/minimum volumes; timeout-only <=24h cache fallback bound to configured exact symbols; mismatches never use cache. No synthetic execution quote/limits created.",
+    "Shared RAM/grant/event-journal/legacy-review/owner paths accept configured exact contracts, including nonpilot tests; grants remain per exchange+variety. Live simulation rejects outside configured exact membership before SQL. RAM capacity follows explicit symbol count in common CLI. Simulation owner/Risk/order/fill/ledger invariants unchanged.",
+    "Atomic current Q4 fixed: all optional snapshots read under one ingress RLock at common cutoff, including missing/excluded slots; concurrency test forbids a publisher entering between slots. Included rows require execution-qualified dated calendar phase; exclusion requires exact visible PIT rule with no currently active explicit session period, handling overnight intervals.",
+    "Proposal reference read/write scoped to canonical exact contract + explicit scope. Simulation inputs derive the actual configured snapshot. Optional reference table is discovered via to_regclass at startup, preserving old0036 AG database composition without forcing0037 table/feature; current0037 pilot retains reference projection.",
+    "Research bar grant validates before credentials/network; exact instrument binds grant→raw/payload→manifest→publication→read and source URI. Legacy payload schema1 and new2 supported; provider bar finality, daily dated-session semantics, rights, acquisition/publication/cutoff lineage and Q2/no execution authority preserved.",
+    "Forty-bar research dataset/episode/artifact/ref/learning mappings derive exact manifest/episode instrument. Old AG-named normalizer/backend/episode namespaces retained solely as versioned replay labels; instrument membership comes from typed data, not labels. Persisted research window-key fields unchanged.",
+    "Generic CLI readiness and raw research runner require explicit symbols; archived comparison probe requires explicit contract. Existing three-variety acceptance wrapper remains an explicit historical test entry point, not an implicit shared CLI universe.",
+    "0038 changes only two tables identifier/scope CHECK constraints with existing business-owner role; no GRANT or business truth write. Generic M records accepted in disposable SQL while existing pilot data remain; rollback refuses newly supported rows instead of deleting them, and legacy downgrade→upgrade preserves exact rows.",
+    "Independent final formatted227 targeted tests passed5.07s. Root full1877 passed/2 existing skips after optional-table fix;10 nonqualified files received formatting around run, so full suite not falsely described as every exact formatted byte executed. Exact formatted227 and final hashes verified separately.",
+    "Root disposable realSQL18 passed; reproducer script reviewed for dedicated DB guard, savepoint refusal, explicit rollback/no retained changes, legacy row equality. Root separately reran reproducer on fresh disposable DB and reported success. Reviewer did not mutate DB or independently run integration writes.",
+    "Old installed research config lacks3 scope fields. Candidate explicitly copies account/instrument/strategy/decision_scope from separately approved original activation, retains exact original end cutoff/scope and policy, uses later candidate active_from and new qualification refs/digest. No original config/activation mutation; no automatic retarget or renewed authority.",
+    "Independently replayed actual new8138-token gpt-6.1-sol/low research qualification through InstalledRefreshPorts.qualification; current profile a989f3bd7dac6f428dfed366952e8017314ae3db1b359b6de868a9e93e5330df matches stored receipt/activation. Exact default CLI CONFIG_PROFILE_CALENDAR_VERIFIED_NO_CALLS_NO_SQL reproduced. Synthetic qualification remains publication_allowed=false/no runtime activation."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Initial generic paired_read replaced atomic batch with per-instrument locks.",
+      "resolution": "maybe_current_snapshots now reads optional slots under one lock; final concurrency contract passed."
+    },
+    {
+      "finding": "Legacy live research config missing new explicit scope fields; old source qualification could not silently continue.",
+      "resolution": "Prepared separate candidate config from original activation, exact original scope/end cutoff and fresh exact source qualification; active configuration untouched. Shared-tree cutover remains separate."
+    },
+    {
+      "finding": "Initial candidate activation still linked old qualification artifact.",
+      "resolution": "Candidate activation now links exact new qualification path/hash and later active_from; old record remains immutable lineage."
+    }
+  ],
+  "retained_literals": [
+    {
+      "paths": [
+        "scripts/manage_arch_producer.py"
+      ],
+      "classification": "Historical ARCH007 first-cutover AG-only authority migration preserves its original one-lot policy. Not imported or selected by new common runtime. Generalizing this grant creator would broaden an old policy rather than remove a shared implicit choice."
+    },
+    {
+      "paths": [
+        "research_experiment/lh_i_followup.py",
+        "scripts/publish_lh_i_followup.py",
+        "scripts/recover_legacy_pilot_reviews.py",
+        "scripts/export_lh_i_trade_report.py"
+      ],
+      "classification": "Explicit frozen LH/I experiment/recovery/report applicability; facts and old scope must not be relabeled as generic research."
+    },
+    {
+      "paths": [
+        "scripts/prepare_arch008_research_calendar.py"
+      ],
+      "classification": "Explicit dated historical AG calendar compiler, documented frozen; generic loading uses caller-provided exact calendar and never reuses AG session policy for another product."
+    },
+    {
+      "paths": [
+        "reference_market_data/instrument_registry.py initial_acceptance_registry",
+        "adapters/tqsdk_readiness.py build_tq_three_variety_readiness",
+        "tests/fixtures",
+        "historical evidence",
+        "old SQL downgrades"
+      ],
+      "classification": "Named historical acceptance/replay/policy inputs, not current common CLI/runtime contract selection."
+    }
+  ],
+  "commands": [
+    "PYTHONPATH=src /Users/qiu/work/futures-agent-os/.venv/bin/python -m pytest tests/contract/test_arch_008_research_bars.py tests/contract/test_pilot_current_q4.py tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_maint003_ram_stream.py tests/contract/test_arch_008_current_daily.py tests/contract/test_arch_008_proposal_reference.py tests/contract/test_arch_008_research_refresh.py tests/contract/test_event_quote_retention.py tests/contract/test_legacy_pilot_configured_scope.py tests/contract/test_local_008_tqsdk_readiness.py tests/contract/test_arch_008_daily_raw_inspection.py tests/contract/test_arch_008_research_calendar.py tests/contract/test_arch_007_operational_wrappers.py tests/unit/test_lh_i_operator_overview.py tests/unit/test_arch008_operator_overview.py tests/unit/test_lh_i_installed_channel.py -o addopts='' -q",
+    "PYTHONPATH=.runtime/arch008-instrument-config-candidate/src .venv/bin/python evidence/arch-008/2026-11-18/instrument-config/independent-review/qualification-probes.py",
+    "From candidate cwd: PYTHONPATH=src ../../.venv/bin/python scripts/run_arch008_research_refresh.py --config .runtime/refresh-qualification/candidate-config.json",
+    "git apply --check evidence/arch-008/2026-11-18/instrument-config/source.patch",
+    "Root SQL reproduction: fresh disposable fao_arch008_instrument_test_<suffix>, set FAO_DATABASE_URL and FAO_GENERIC_INSTRUMENT_TEST_URL to it; candidate cwd PYTHONPATH=src alembic upgrade head; PYTHONPATH=src:tests/contract pytest -o addopts='' -q tests/integration/test_arch_008_generic_instrument_postgresql.py tests/integration/test_maint003_live_bridge_postgresql.py tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py; PYTHONPATH=src python /Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-18/instrument-config/reproduce_migration.py"
+  ],
+  "verification_logs": {
+    "independent_formatted_tests": "faccde6cb815df5e53d2459db5bef18afd76c441ef4aaf54b1c792264b2f9983",
+    "root_regression": "2b8507e5fd19b9104deb42acf295eab8131d6c3f020bb933edf0b0a663f2100b",
+    "root_postgres18": "648b1beaa7c1e41bbf9071f927bb63dd55b44571865f437972be5ca4e5b0e12b",
+    "root_migration_roundtrip": "be786d536694b0c70f25b99422dc60438b0139fda32e1a9baf64e012f0952213",
+    "migration_reproducer": "0edf147c96e7e1f6a6a542bb304c9150271603b6ec5a1f9d4b68db0569e8f3a4"
+  },
+  "review_attempts": [
+    "Initial test run from original cwd loaded original CLI script; rerun in candidate cwd fixed reviewer environment.",
+    "Second test run hit maximum_contracts keyword during active candidate editing; final max_contracts correction passed frozen tests.",
+    "Initial passive qualification gate refused while candidate activation metadata was changing; after metadata freeze exact profile/source hashes matched and both full passive gate and exact CLI passed. No persistent source-drift diagnosis."
+  ],
+  "limits": [
+    "Source patch acceptance only. Root active shared tree still hosts original qualified service/research job code; applying files would change source-bound worker qualification. Coordinated source/config/qualification/schema/process cutover across two databases/jobs needs separate operational review. Do not claim installed/deployed, runtime ready or current jobs upgraded.",
+    "Candidate new activation is staging evidence only. Existing research calendar still ends2026-11-13 as recorded; qualification/calendar parse does not prove an applicable future research target or source readiness.",
+    "Current actual pilot remains original LH/I main-lh-i-simulation under existing Mandate/limits/cutoff; no new contract activated, no product model call forced by reviewer, no live order routing.",
+    "Overall ARCH008 remains IN_PROGRESS/PENDING; no natural generic-contract data/trade/learning acceptance."
+  ],
+  "production_writes": 0,
+  "new_provider_calls": 0,
+  "independent_test_cwd": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate"
+}

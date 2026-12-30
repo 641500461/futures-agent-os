@@ -1,0 +1,27 @@
+{
+  "schema_version": "arch008-independent-refresh-design-review/1",
+  "reviewed_at": "2026-11-06T03:30:29.597909+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "design_ref": ".runtime/arch008-research-inputs/research-refresh-design.json",
+  "design_sha_prefix7": "5e31134",
+  "verdict": "ACCEPT_DESIGN_WITH_CLARIFICATIONS_NOT_IMPLEMENTATION_OR_OPERATION_GATE",
+  "accepted": [
+    "Research-only isolated checkpoint with atomic model reservation, unknown-outcome no retry and separate exact qualification",
+    "Window/policy call budget independent of refreshed artifacts",
+    "Canonical source/proposal/result publication with no activation, source only on DECLINE",
+    "No modification of trading bundle/authority/execution calendar; minimal0036 separates model state from business facts"
+  ],
+  "implementation_requirements": [
+    "Code/profile/source changes never reset same window/policy native call budget; new policy requires explicit reviewed activation. Manual import conflicts fail closed.",
+    "Load all applicable scoped semantic negative evidence beyond recent100 before candidate generation; fail safely if full meaningful compact evidence cannot fit bounds.",
+    "Publish transaction locks/checks live lease+fence/window expiry and current rights/qualification at commit.",
+    "Validate each frozen distinct semantic proposal once; no outcome-driven alternate selection or rerun."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

@@ -83,6 +83,15 @@ uv run python scripts/run_v5_010_pitr_drill.py \
 
 脚本只创建临时 PostgreSQL 集群，开启真实 WAL archive，执行全量 migration、base backup、目标事务前后写入、PITR 与边界核对；不读取或修改现有数据库。该脚本的交易对账范围明确为 `EMPTY_TRADING_STATE`，会查询并证明无 ledger/order/position/connector 事实或活动 Receipt/Reservation；非空订单、账本和保护状态的崩溃恢复另由 V2 fault/replay 契约测试证明，不能把空状态 PITR 单独外推为非空业务恢复。
 
+LOCAL-004 的补充演练使用同样隔离的 PostgreSQL，把一组合成模拟 Order/Fill/Position/Protection/Ledger/connector snapshot 作为非空的 `domain_event` 与 `audit_event` 事实写入目标事务，然后验证部分成交数量、仓位保护、账本守恒、connector 对账、审计链和目标后事实排除：
+
+```sh
+uv run python scripts/run_local_004_nonempty_pitr_drill.py \
+  --output evidence/local-004/nonempty-pitr-YYYY-MM-DD.json
+```
+
+这是“合成非空事实的真实 PostgreSQL PITR”，并非线上业务快照或外部 Paper 连接器恢复。LOCAL-004 后续同一脚本的联合演练使用真实 V2 文件型订单/审计 owner，在目标事务内记录文件 hash manifest，并在隔离恢复时同时恢复目标时点文件快照；文件 hash、订单幂等、审计链、账本回放及数据库事实必须全部对账。目标后的文件变更也必须排除。联合 Evidence：`evidence/local-004/joint-pitr-2026-09-18.json`。最终演练还在目标事务前通过数据库 owner 函数创建活动 Basis/Reservation/Receipt；恢复时必须先证明原状态为 `ACTIVE/HELD/ISSUED`，随后由 owner 暂停至 `STALE/RELEASED/STALE`，旧 nonce 重复消费必须拒绝，Evidence：`evidence/local-004/authority-pitr-2026-09-18.json`。这证明了隔离演练中受控文件快照与数据库目标事务的绑定，不声称生产环境具备自动原子性跨存储备份；本演练不解锁更广 sim-prod 或 Paper。
+
 ### 3.2 Queue/worker 过载
 
 影响：扫描/研究延迟；若关键保留也耗尽则影响保护、结算或通知。  

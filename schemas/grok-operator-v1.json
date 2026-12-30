@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://futures-agent-os.local/schemas/grok-operator-v1.json",
+  "title": "Grok operator protocol v1",
+  "$ref": "#/$defs/response",
+  "$defs": {
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_version", "request_id", "status", "result", "error_code"],
+      "properties": {
+        "protocol_version": {"const": "grok-operator-v1"},
+        "request_id": {"type": ["string", "null"]},
+        "status": {"enum": ["OK", "PENDING", "COMPLETED", "FAILED"]},
+        "result": {"type": "object"},
+        "error_code": {"type": ["string", "null"]}
+      }
+    },
+    "emptyMutation": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "marketHistoryResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instrument", "trading_date", "window", "source", "aggregation", "is_trade_bar", "has_volume_or_open_interest", "sample_count", "first_as_of", "last_as_of", "coverage", "five_minute_midpoint_proxy", "records", "records_truncated", "execution_authority"],
+      "properties": {
+        "instrument": {"type": "string", "pattern": "^[A-Z]+\\.[A-Z]{1,3}[0-9]{3,4}$"},
+        "trading_date": {"type": ["string", "null"], "format": "date"},
+        "window": {
+          "type": "object", "additionalProperties": false,
+          "required": ["start_exclusive", "as_of_inclusive"],
+          "properties": {"start_exclusive": {"type": "string", "format": "date-time"}, "as_of_inclusive": {"type": "string", "format": "date-time"}}
+        },
+        "source": {"const": "consumed_q4_bid_ask_marks"},
+        "aggregation": {"const": "sampled_quote_midpoint_ohlc_proxy"},
+        "is_trade_bar": {"const": false},
+        "has_volume_or_open_interest": {"const": false},
+        "sample_count": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "first_as_of": {"type": ["string", "null"], "format": "date-time"},
+        "last_as_of": {"type": ["string", "null"], "format": "date-time"},
+        "coverage": {
+          "type": "object", "additionalProperties": false,
+          "required": ["five_minute_buckets", "observed_buckets", "empty_buckets", "empty_bucket_starts", "max_sample_gap_seconds", "last_sample_age_seconds_at_cutoff", "last_sample_over_30_seconds_old"],
+          "properties": {
+            "five_minute_buckets": {"type": "integer", "minimum": 1, "maximum": 73},
+            "observed_buckets": {"type": "integer", "minimum": 0, "maximum": 73},
+            "empty_buckets": {"type": "integer", "minimum": 0, "maximum": 73},
+            "empty_bucket_starts": {"type": "array", "maxItems": 73, "items": {"type": "string", "format": "date-time"}},
+            "max_sample_gap_seconds": {"type": ["integer", "null"], "minimum": 0},
+            "last_sample_age_seconds_at_cutoff": {"type": ["number", "null"], "minimum": 0},
+            "last_sample_over_30_seconds_old": {"type": ["boolean", "null"]}
+          }
+        },
+        "five_minute_midpoint_proxy": {"type": "array", "maxItems": 73, "items": {"$ref": "#/$defs/midpointProxyBucket"}},
+        "records": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/quoteHistoryRecord"}},
+        "records_truncated": {"type": "boolean"},
+        "execution_authority": {"const": false}
+      }
+    },
+    "midpointProxyBucket": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_at", "sample_count", "partial_window", "first_as_of", "last_as_of", "midpoint_open", "midpoint_high", "midpoint_low", "midpoint_close"],
+      "properties": {
+        "start_at": {"type": "string", "format": "date-time"},
+        "sample_count": {"type": "integer", "minimum": 1},
+        "partial_window": {"type": "boolean"},
+        "first_as_of": {"type": "string", "format": "date-time"},
+        "last_as_of": {"type": "string", "format": "date-time"},
+        "midpoint_open": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_high": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_low": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint_close": {"$ref": "#/$defs/positiveDecimal"}
+      }
+    },
+    "quoteHistoryRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["snapshot_id", "as_of", "bid_price", "ask_price", "midpoint"],
+      "properties": {
+        "snapshot_id": {"type": "string", "pattern": "^market_snapshot_[0-9a-f-]+$"},
+        "as_of": {"type": "string", "format": "date-time"},
+        "bid_price": {"$ref": "#/$defs/positiveDecimal"},
+        "ask_price": {"$ref": "#/$defs/positiveDecimal"},
+        "midpoint": {"$ref": "#/$defs/positiveDecimal"}
+      }
+    },
+    "proposalSubmit": {
+      "oneOf": [
+        {"$ref": "#/$defs/proposalOpen"},
+        {"$ref": "#/$defs/proposalNoTrade"}
+      ]
+    },
+    "proposalOpen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "snapshot_sha256", "action", "direction", "strategy_version", "thesis", "invalidation", "target_risk", "exit_intent", "stop_condition", "max_loss", "target_exposure"],
+      "properties": {
+        "snapshot_id": {"type": "string", "pattern": "^market_snapshot_[0-9a-f-]+$"},
+        "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "action": {"const": "OPEN"},
+        "direction": {"enum": ["LONG", "SHORT"]},
+        "strategy_version": {"const": "grok-bot-discretionary-v1"},
+        "research_baseline_ref": {"type": "string", "pattern": "^strategy-version://[0-9a-f]{64}$"},
+        "thesis": {"type": "string", "minLength": 1},
+        "invalidation": {"type": "string", "minLength": 1},
+        "target_risk": {"$ref": "#/$defs/positiveDecimal"},
+        "exit_intent": {"type": "string", "minLength": 1},
+        "stop_condition": {"type": "string", "minLength": 1},
+        "max_loss": {"$ref": "#/$defs/positiveDecimal"},
+        "target_exposure": {"$ref": "#/$defs/positiveDecimal"}
+      }
+    },
+    "proposalNoTrade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "snapshot_sha256", "action", "reason"],
+      "properties": {
+        "snapshot_id": {"type": "string", "pattern": "^market_snapshot_[0-9a-f-]+$"},
+        "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "action": {"const": "NO_TRADE"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "reviewSubmit": {
+      "$ref": "#/$defs/episodeReviewSubmit"
+    },
+    "episodeReviewSubmit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["episode_id", "fill_id", "judgment"],
+      "properties": {
+        "episode_id": {"type": "string", "pattern": "^trade_episode_[0-9a-f-]+$"},
+        "fill_id": {"type": "string", "pattern": "^fill_[0-9a-f-]+$"},
+        "claim_request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+        "judgment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["process_quality", "outcome_quality", "execution_quality", "market_path_quality", "findings", "cause_hypotheses", "observation"],
+          "properties": {
+            "process_quality": {"$ref": "#/$defs/reviewQuality"},
+            "outcome_quality": {"$ref": "#/$defs/reviewQuality"},
+            "execution_quality": {"$ref": "#/$defs/reviewQuality"},
+            "market_path_quality": {"$ref": "#/$defs/reviewQuality"},
+            "findings": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "cause_hypotheses": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "observation": {"type": "string", "minLength": 1},
+            "lesson_candidate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["statement", "evidence_requirements", "scope", "confidence", "expiry_policy", "validation_plan"],
+              "properties": {
+                "statement": {"type": "string", "minLength": 1},
+                "evidence_requirements": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                "scope": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                "confidence": {"type": "string", "pattern": "^(?:0(?:\\.[0-9]+)?|1(?:\\.0+)?)$"},
+                "expiry_policy": {"type": "string", "minLength": 1},
+                "validation_plan": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "reviewQuality": {"enum": ["GOOD", "MIXED", "POOR", "UNKNOWN"]},
+    "lessonValidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "experiment_sha256"],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^lesson_candidate_[0-9a-f-]+$"},
+        "experiment_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "upgradePropose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "validation_id", "recommendation", "baseline_strategy_ref", "config_changes", "rationale"],
+      "allOf": [
+        {
+          "if": {"properties": {"recommendation": {"const": "PROPOSE_VERSION"}}},
+          "then": {"properties": {"config_changes": {"minProperties": 1}}},
+          "else": {"properties": {"config_changes": {"maxProperties": 0}}}
+        }
+      ],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^lesson_candidate_[0-9a-f-]+$"},
+        "validation_id": {"type": "string", "pattern": "^lesson_validation_[0-9a-f-]+$"},
+        "recommendation": {"enum": ["PROPOSE_VERSION", "RESEARCH_MORE"]},
+        "baseline_strategy_ref": {"type": "string", "pattern": "^strategy-version://[0-9a-f]{64}$"},
+        "config_changes": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 3,
+          "properties": {
+            "entry_threshold": {"$ref": "#/$defs/positiveDecimal"},
+            "exit_threshold": {"$ref": "#/$defs/positiveDecimal"},
+            "max_holding_bars": {"$ref": "#/$defs/positiveDecimal"}
+          }
+        },
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "feedbackSubmit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_ref", "feedback"],
+      "properties": {
+        "source_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+        "episode_id": {"type": "string", "pattern": "^trade_episode_[0-9a-f-]+$"},
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {
+            "kind": {"enum": ["CORRECTION", "PREFERENCE"]},
+            "text": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "workClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"kind": {"enum": ["RESEARCH_CONTEXT", "TRADE_REVIEW", "DAILY_REPORT", "STRATEGY_COMPARISON"]}}
+    },
+    "routineCheckin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_digest", "notified"],
+      "properties": {
+        "state_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "notified": {"type": "boolean"}
+      }
+    },
+    "dailyReportOutcome": {
+      "description": "Acknowledgement for DAILY_REPORT and STRATEGY_COMPARISON work; report_sha256 must equal the frozen report.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work_id", "claim_request_id", "outcome"],
+      "properties": {
+        "work_id": {"type": "string", "pattern": "^agent_work_task_[0-9a-f-]+$"},
+        "claim_request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+        "outcome": {
+          "type": "object",
+          "required": ["report_sha256", "summary"],
+          "properties": {
+            "report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "summary": {"type": "string", "minLength": 1, "maxLength": 4000}
+          }
+        }
+      }
+    },
+    "workOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work_id", "claim_request_id", "outcome"],
+      "properties": {
+        "work_id": {"type": "string", "pattern": "^agent_work_task_[0-9a-f-]+$"},
+        "claim_request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+        "outcome": {"type": "object", "minProperties": 1}
+      }
+    },
+    "positiveDecimal": {
+      "type": "string",
+      "pattern": "^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)$"
+    }
+  }
+}

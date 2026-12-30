@@ -1,0 +1,127 @@
+{
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "active_until": "2026-12-10T16:00:00+00:00",
+  "scope": "main-lh-i-simulation",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.event-quote-pilot.plist",
+  "plist_sha256": "6ef074b0324aca4b279a41e3f6af8c65bc2d8841ec180f8511ffc24f32c9eeb8",
+  "program_arguments": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "-u",
+    "/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py",
+    "--main-config",
+    "/Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+  ],
+  "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+  "bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+  "resume_request": "arch008-reference-20261117-resume",
+  "repository": "/Users/qiu/work/futures-agent-os",
+  "candidate": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-17/reference-cost-inputs/release/candidate",
+  "out": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution",
+  "old_pid": 794,
+  "original_pause": "arch008-reference-20261117-pause",
+  "control_request": "arch008-reference-20261117-pause",
+  "database_name": "fao_maint003_pilot",
+  "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+  "lh_rule_sha256": "212a7c46395bd96a695b2b5200c2a097f1c1655f585d75ab5cfe4c19979c2a69",
+  "files": {
+    "src/futures_agent_os/reference_market_data/proposal_reference.py": {
+      "before": null,
+      "after": "01c6e772ece3b00429758a9a468346ec4aafca58d8f2f8142286052c6e21a55b"
+    },
+    "src/futures_agent_os/adapters/internal_deployment.py": {
+      "before": "8a44df88b9bce92f283221397436e436b958c69b657074ad5d7fc0213dae00f7",
+      "after": "b4c376bbe03586cfde45c0906afa24db7d999283cb1662834c5914f1f953b192"
+    },
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": {
+      "before": "9d2c5e848f72d3e62877c34fdc585fa9815c8e75447b7da6f29489d0fee8a492",
+      "after": "4b10dedbcc8f33b8b653834497fea39635e9f94f0c8eb21c24a41033d18c1633"
+    },
+    "src/futures_agent_os/adapters/main_market_ingress.py": {
+      "before": "158d203bd32ab30348a14827be667cc88f5b7677d273678f285fc94778bcefb0",
+      "after": "426d70b5b67105552e1b0b404bddc5eb085c97350d606685a373fe86531f83d6"
+    },
+    "migrations/versions/0037_arch_008_contract_reference.py": {
+      "before": null,
+      "after": "d2446588596a9f87f7aadce09d07797dbbf31bc8a4644195adf421de5572b944"
+    },
+    "tests/contract/test_arch_008_proposal_reference.py": {
+      "before": null,
+      "after": "0599dbf7cf8ca6aefc6d1dfa228d8fb719f909aa5cc4e83dd6971f8779f68080"
+    },
+    "tests/integration/test_arch_008_proposal_reference_postgresql.py": {
+      "before": null,
+      "after": "1ada0a758e1cb89730e22ac515d82de0077edc95461d66e65f30e1dabd06ada2"
+    }
+  },
+  "unchanged": {
+    ".runtime/arch007-calendar-pinned.json": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    ".runtime/maint004/experts.json": "9e092fc5c9c00120c51b5af0c887c790136666d2b296d34191683850531ea58e",
+    ".runtime/maint004/full.json": "0b03fe34c599cf42d06432319686ef1b94e014d08634c6605836b235590e651c",
+    ".runtime/maint004/installed.json": "008a38b061aa94d5077a42a142af0b621180790e1a7732e1f694c662d51d3a47",
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py": "67886d57fddf9381f49c1410871d140939651f7228abce6b0530867d6803babf",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "tests/contract/test_arch008_strategy_phase_semantics.py": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+    "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+    "tests/fixtures/arch008-phase-before-14-profiles.json": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5",
+    "scripts/run_live_event_pilot.py": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2",
+    "src/futures_agent_os/adapters/pilot_current_q4.py": "da83f861966c8078db89bfbccc20d8d9e71b41d7a74920d869773dd9cd0d7dee"
+  },
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "helper_dependencies": {
+    "controller.py": "c91932d0dc72d1a40fefeab7778059c651fe8cd84ad8657cdf5869fdf1fa8f99",
+    "source_guard.py": "2aa6285fa2f150f608795fa7337c4c4bc020b61d022c05c5b388b341052b339a",
+    "../../../2026-11-16/resumed-validation/strategy-phase/release/controller.py": "2ec75d53c64ab673260ace593895105f68eb60cb7eda6b59d87e35a632a13b3e",
+    "../../../2026-11-16/resumed-validation/strategy-phase/release/resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407"
+  },
+  "state": "REVIEWED_READY",
+  "baseline_control_request": "arch008-strategy7-20261116-resume",
+  "reviews": [
+    {
+      "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/source-review.json",
+      "sha256": "2cf73a721439a3dcbb31e5e872a540d7be3731a5495ec873c845968801b231cb"
+    },
+    {
+      "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/release-review.json",
+      "sha256": "9a7c144dc7ec7344be4084f80ae744271d6110b768b57dbd40f9832f628d3396"
+    }
+  ],
+  "references": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-17/reference-cost-inputs/sources/records.json",
+    "sha256": "601351dd4d086156349dbb8c9a5570bb1f344b5bcc622f74fe75835f3e173b4f"
+  },
+  "installed_tests": [
+    "tests/contract/test_arch_008_proposal_reference.py",
+    "tests/contract/test_pilot_current_q4.py",
+    "tests/contract/test_maint004_main_ingress.py",
+    "tests/contract/test_main_research_window.py",
+    "tests/contract/test_arch008_strategy_phase_semantics.py"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "SYNTHETIC_PAIRED_GRAPH_ONLY",
+  "outage_requests": 107,
+  "local_timeouts": 101,
+  "failed_replies": 6,
+  "strategy_local_timeouts": 91,
+  "historical_retries_reopened": 0,
+  "old_journal_unchanged": true,
+  "provider_calls": 0,
+  "orders": 0,
+  "source_graph_sha256": "79732f5ca8ab6c299978009f94eeca4458ac4a6b5537bb9b9107bd37be9a2cdc",
+  "fresh_request_pair_checks": [
+    {
+      "test_reply": "positive",
+      "matching_role_inputs_and_outputs": [
+        "main_select",
+        "main_synthesize",
+        "portfolio",
+        "pre_trade_critic",
+        "risk_analyst",
+        "strategy"
+      ],
+      "both_candidate_ready": true,
+      "both_flow_decision": "DEFER",
+      "owner_calls": 0
+    },
+    {
+      "test_reply": "critic_reject",
+      "matching_role_inputs_and_outputs": [
+        "main_select",
+        "main_synthesize",
+        "pre_trade_critic",
+        "strategy"
+      ],
+      "both_candidate_ready": false,
+      "both_flow_decision": "DEFER",
+      "owner_calls": 0
+    },
+    {
+      "test_reply": "risk_high",
+      "matching_role_inputs_and_outputs": [
+        "main_select",
+        "main_synthesize",
+        "portfolio",
+        "pre_trade_critic",
+        "risk_analyst",
+        "strategy"
+      ],
+      "both_candidate_ready": false,
+      "both_flow_decision": "DEFER",
+      "owner_calls": 0
+    },
+    {
+      "test_reply": "no_trade",
+      "matching_role_inputs_and_outputs": [
+        "main_select"
+      ],
+      "both_candidate_ready": false,
+      "both_flow_decision": "NO_TRADE",
+      "owner_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "overall_acceptance": "PENDING",
+  "observed_at": "2026-11-09 12:08:41.142187+08:00",
+  "baseline_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "workspace": "Existing dirty/untracked ARCH work retained; no commit created",
+  "coordinator": {
+    "model": "NOT_EXPOSED",
+    "effort": "NOT_EXPOSED",
+    "limitation": "Do not infer root identity from requested subagent model"
+  },
+  "implementation_and_independent_review_routing": {
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "identities": [
+      "/root/freshness_gap",
+      "/root/acceptance_audit"
+    ],
+    "provider_build_metadata": "NOT_EXPOSED"
+  },
+  "readback": {
+    "read_only": true,
+    "isolation": "repeatable read",
+    "scope": "g20 exact installed config since actual resume; recent lists truncated; aggregates full scope",
+    "service": [
+      {
+        "status": "RECOVERING",
+        "started_at": "2026-11-07 00:11:12.593252+08:00",
+        "heartbeat_at": "2026-11-09 12:08:40.092548+08:00",
+        "last_quote_at": "2026-11-09 11:30:00.043475+08:00"
+      }
+    ],
+    "producer": [
+      {
+        "producer_id": "internal-main",
+        "generation": 20,
+        "state": "ACTIVE",
+        "config_prefix": "cabb18f5b164",
+        "config_match": true
+      }
+    ],
+    "producer_count": [
+      {
+        "count": 1
+      }
+    ],
+    "control": [
+      {
+        "paused": false,
+        "stop_fence_present": false
+      }
+    ],
+    "economics": [
+      {
+        "cash": "999872.61775",
+        "realized_pnl": "-105",
+        "fees": "22.38225",
+        "daily_trading_date": "2026-11-09"
+      }
+    ],
+    "lots": [
+      {
+        "count": 0
+      }
+    ],
+    "orders": [
+      {
+        "count": 2
+      }
+    ],
+    "open_outages": [
+      {
+        "started_at": "2026-11-09 11:30:31.000143+08:00",
+        "reason": "CAPTURE_UNAVAILABLE"
+      },
+      {
+        "started_at": "2026-11-09 11:30:15.234819+08:00",
+        "reason": "CAPTURE_UNAVAILABLE"
+      }
+    ],
+    "run_totals": [
+      {
+        "run_status": "DEFERRED",
+        "count": 54,
+        "first_at": "2026-11-07 00:21:13.968054+08:00",
+        "last_at": "2026-11-09 11:21:10.867856+08:00"
+      }
+    ],
+    "provider_status_totals": [
+      {
+        "task_key": "main_select",
+        "status": "COMPLETED",
+        "failure_code": null,
+        "count": 51
+      },
+      {
+        "task_key": "main_select",
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "count": 3
+      },
+      {
+        "task_key": "main_synthesize",
+        "status": "COMPLETED",
+        "failure_code": null,
+        "count": 48
+      },
+      {
+        "task_key": "main_synthesize",
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "count": 2
+      },
+      {
+        "task_key": "main_synthesize",
+        "status": "DEFERRED",
+        "failure_code": "ValueError",
+        "count": 1
+      },
+      {
+        "task_key": "market_regime",
+        "status": "COMPLETED",
+        "failure_code": null,
+        "count": 48
+      },
+      {
+        "task_key": "market_regime",
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "count": 1
+      }
+    ],
+    "jobs": {
+      "com.qiu.futures-agent-os.simulation": {
+        "present": true,
+        "returncode": 0,
+        "pid": "39531",
+        "state": "running"
+      },
+      "sg.fao.arch007.learning": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43720",
+        "state": "running"
+      },
+      "sg.fao.arch007.delivery": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43723",
+        "state": "running"
+      },
+      "sg.fao.arch008.research-refresh": {
+        "present": true,
+        "returncode": 0,
+        "pid": "43726",
+        "state": "running"
+      }
+    },
+    "channel_totals": [
+      {
+        "delivery_state": "DELIVERED",
+        "receipt_level": "SENT",
+        "count": 134
+      },
+      {
+        "delivery_state": "IN_FLIGHT",
+        "receipt_level": "NO_RECEIPT",
+        "count": 69
+      },
+      {
+        "delivery_state": "PENDING",
+        "receipt_level": "NO_RECEIPT",
+        "count": 574
+      }
+    ],
+    "order_states": [
+      {
+        "status": "FILLED",
+        "count": 2
+      }
+    ]
+  },
+  "exact_quote": {
+    "snapshot_id": "00000000-0000-7fc8-af88-69577d751b92",
+    "instrument": "SHFE.AG2612",
+    "as_of": "2026-11-09 11:29:59.011003+08:00",
+    "source_ref": "tqsdk:quote:v1",
+    "event_time": "2026-11-09 11:29:59+08:00",
+    "available_time": "2026-11-09 11:29:59.011003+08:00",
+    "processed_at": "2026-11-09 11:30:00.071083+08:00"
+  },
+  "postresume_learning": {
+    "fills": 0,
+    "episodes": 0,
+    "freezes": 0,
+    "results": 0,
+    "limit": "Recent lists bounded24; absence of current scoped rows verified by empty query result; not whole historical-account count"
+  },
+  "refresh_jobs": [
+    {
+      "state": "PUBLISHED",
+      "created_at": "2026-11-06 21:00:51.056092+08:00",
+      "updated_at": "2026-11-06 21:01:23.957835+08:00",
+      "outcome_status": "PROPOSED"
+    },
+    {
+      "state": "UNKNOWN",
+      "created_at": "2026-11-06 12:18:17.523781+08:00",
+      "updated_at": "2026-11-06 12:18:17.536429+08:00",
+      "outcome_status": "UNKNOWN"
+    }
+  ],
+  "provider_assessment": {
+    "completed": 147,
+    "transport_closed": 6,
+    "value_error": 1,
+    "failure_root_cause": "NOT_OBSERVED",
+    "classification": "Completed local traces and local errors, not a proof of provider-wide health. ValueError does not imply transport failure or budget overflow."
+  },
+  "scientific_assessment": {
+    "latest_run_id": "b951f064-e060-56dc-a5ac-c91e476f7646",
+    "latest_run_status": "DEFERRED",
+    "latest_main_summary": "Research-only DEFER. Preserve the market-regime blocker; retrospective ACCEPT does not establish current qualification. No protected StrategyCandidate or executable plan is supported.",
+    "retrospective_accept_does_not_qualify_current_strategy": true,
+    "engineering_candidate": "ISOLATED_CANDIDATE_REVIEWED_NOT_INSTALLED; temporal-coverage-candidate-implementation.json and independent-temporal-candidate-review.json;82PASS/2existing_skips/typefmtlintPASS/patchreplay25PASS"
+  },
+  "observer_closure": "independent-g20-observer-closure.json",
+  "field_drills": {
+    "status": "NOT_EXECUTED_PLAN_REQUIRES_PROCEDURE_REFINEMENT",
+    "plan": "field-drill-plan.md",
+    "requires_explicit_scope": "Bot delivery interruption/reconnection and one canonical flat-account restart/resume plus one Bot status query; no broad network shutdown",
+    "limits": "Delivery-worker outage is not actual Bot-interaction offline proof; safe exact delivery lifecycle and generation/CAS procedure must be resolved before approval."
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python evidence/arch-008/2026-11-09/read_current.py",
+      "result": "PASS; RR READ ONLY; rollback; private output only"
+    },
+    {
+      "command": ".venv/bin/pytest -q evidence/arch-008/2026-11-06/night-observer-v5/test_observer.py",
+      "result": "10 PASS"
+    },
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch_002_shadow.py tests/contract/test_arch_007_operational_wrappers.py tests/contract/test_arch_008_runtime_failures.py",
+      "result": "21 PASS; isolated deterministic mechanisms only, not field drill proof"
+    },
+    {
+      "command": ".venv/bin/ruff format/check evidence/arch-008/2026-11-09/read_current.py",
+      "result": "PASS"
+    }
+  ],
+  "business_mutations": false,
+  "provider_or_market_api_calls": false,
+  "external_messages_sent": false,
+  "new_observer_or_automation_started": false,
+  "limits": [
+    "Lunch observation has stale-for-execution quote and RECOVERING with open CAPTURE_UNAVAILABLE; no READY conclusion or service-health rewrite.",
+    "Observer closure is a partial g20 night segment, not a new full-day acceptance.",
+    "Natural trade/review/experiment/consumption chain and dedicated field drills remain pending.",
+    "No strategy activation, research-window reset, scope expansion, forced trade or production source installation."
+  ],
+  "observation_consistency": "Database facts share one RR read-only transaction; launchd job inventory is sampled after rollback and is not an atomic DB+OS snapshot.",
+  "scoped_artifact_verification": {
+    "candidate_and_patch_hashes": "MATCH",
+    "json_and_Nov9_doc_links": "PASS",
+    "secret_scan": "13 entropy findings manually verified as commit/config/source/patch hashes; no credentials; baseline not changed",
+    "limitations": "Scoped Nov9 evidence only; source packaging interval guard231 files unchanged; initial whole-source baseline not taken"
+  }
+}

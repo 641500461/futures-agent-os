@@ -1,0 +1,22 @@
+{
+  "task": "ARCH-008",
+  "scope": "Original immutable receipt, local output+learning validation only; no model call; not an observed original exception message or provider root cause",
+  "results": [
+    {
+      "run_id": "ece4849b-cfb5-573b-8e4b-2f8ee06a0f49",
+      "receipt_present": true,
+      "usage": {
+        "inputTokens": 22013,
+        "totalTokens": 22615,
+        "outputTokens": 602,
+        "cachedInputTokens": 3840,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "trace_status": "DEFERRED",
+      "failure_code": "ValueError",
+      "validation_replay": "LOCAL_PASSIVE_VALIDATOR_REJECTION",
+      "local_replay_error": "unknown evidence reference"
+    }
+  ]
+}

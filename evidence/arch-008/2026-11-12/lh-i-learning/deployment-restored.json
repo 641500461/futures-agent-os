@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-11-12T01:29:08.406390+08:00",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "before": {
+    "grok_simulation_account": {
+      "rows": 1,
+      "sha256": "c3c5ac96b65c5032d80988bb11737077474a1aec468f7362441b365bfbd0b1b8"
+    },
+    "grok_simulation_order": {
+      "rows": 12,
+      "sha256": "4e22f611c437c11a3b8f53de0a278065fa52b70ae067f28c07ac53ceb45aa2e3"
+    },
+    "grok_simulation_fill": {
+      "rows": 12,
+      "sha256": "6fec2d374142d1e23a0d211f4368c4dd5eaedbb046b2c280bdf133fe305f9511"
+    },
+    "grok_simulation_ledger": {
+      "rows": 18,
+      "sha256": "3e4112ba7945b7d98816d253ac1a974391868f8c62128a4a39abc62bae469adf"
+    },
+    "grok_simulation_lot": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "arch_trade_intent": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "arch_producer_binding": {
+      "rows": 1,
+      "sha256": "460237cdf4c6146123526c303b41ad8310c716a27b1a53d26b904b0cf0c80668"
+    },
+    "working_orders": 0,
+    "control": [
+      {
+        "paused": false,
+        "request_id": "maint004:main-active"
+      }
+    ]
+  },
+  "config_sha256": "7f1f6bd679521c0471bf2e3407701367b86c34c58f62bc22538ba37415016ce6",
+  "stdout_offset": 409676,
+  "stderr_offset": 4899,
+  "new_pid": 57086,
+  "main_started": true,
+  "fresh_execution_readiness": "PENDING_NEXT_FRESH_LH_I_SESSION",
+  "source_sha256": {
+    "scripts/run_live_event_pilot.py": "bba5388ab2872808e9513393a7b601e30e1befd2bd62a36da34d363bec63222d",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+    "src/futures_agent_os/adapters/tqsdk_contract_metadata.py": "94e4c07a9a69d08016aef3213559803c1c1d9dbfabe78d6b5407234c9b05f8c3",
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "9fd69f1d608cb8cb07db82ba70b05c4145d6c61abf54198e9965c108c27e69e0",
+    "src/futures_agent_os/learning_review/legacy_pilot_reviews.py": "2820cad99d79a0ca889f1877e5a7975467753f2fa2d6ca47004e35b98179e597"
+  },
+  "bootstrap_exit_code": 0,
+  "pid_still_running": true,
+  "after": {
+    "grok_simulation_account": {
+      "rows": 1,
+      "sha256": "c3c5ac96b65c5032d80988bb11737077474a1aec468f7362441b365bfbd0b1b8"
+    },
+    "grok_simulation_order": {
+      "rows": 12,
+      "sha256": "4e22f611c437c11a3b8f53de0a278065fa52b70ae067f28c07ac53ceb45aa2e3"
+    },
+    "grok_simulation_fill": {
+      "rows": 12,
+      "sha256": "6fec2d374142d1e23a0d211f4368c4dd5eaedbb046b2c280bdf133fe305f9511"
+    },
+    "grok_simulation_ledger": {
+      "rows": 18,
+      "sha256": "3e4112ba7945b7d98816d253ac1a974391868f8c62128a4a39abc62bae469adf"
+    },
+    "grok_simulation_lot": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "arch_trade_intent": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "arch_producer_binding": {
+      "rows": 1,
+      "sha256": "460237cdf4c6146123526c303b41ad8310c716a27b1a53d26b904b0cf0c80668"
+    },
+    "working_orders": 0,
+    "control": [
+      {
+        "paused": false,
+        "request_id": "maint004:main-active"
+      }
+    ]
+  },
+  "business_and_producer_unchanged": true,
+  "startup_identity_source": "LH vetted identity cache only; I fresh metadata candidate",
+  "startup_log_flags": [
+    "{\"startup_identity_sources\": [{\"symbol\": \"DCE.lh2701\", \"kind\": \"CACHED_IDENTITY_ONLY\", \"cache_path\": \"/Users/qiu/work/futures-agent-os/.runtime/maint003/live-metadata.json\", \"cache_sha256\": \"718c993a8690c227517d5f82a711d144e37bddda8fac5a4d165523af936d0853\", \"cache_read_at\": \"2026-11-11T17:29:12.542503+00:00\", \"original_source_at\": \"2026-11-11T03:13:19.541000+00:00\", \"source_age_seconds\": 51353.001503, \"identity_valid_until\": \"2027-01-26T07:00:00+00:00\", \"execution_quote\": false, \"execution_authority\": false, \"daily_limits_restored\": false, \"fresh_metadata_status\": \"SUBSCRIPTION_TIMED_OUT\"}, {\"symbol\": \"DCE.i2701\", \"kind\": \"FRESH_METADATA_CANDIDATE\", \"execution_authority\": false}]}",
+    "{\"main_runtime\": \"STARTED\", \"scope\": \"main-lh-i-simulation\", \"instruments\": [\"DCE.LH2701\", \"DCE.I2701\"]}",
+    "{\"main_runtime_error\": null}"
+  ],
+  "new_error_log_contains_traceback": false
+}

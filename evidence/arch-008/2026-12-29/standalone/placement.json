@@ -1,0 +1,864 @@
+{
+  "conclusions": {
+    "F09": {
+      "checks": {
+        "added": false,
+        "bounds": false,
+        "direct": false,
+        "funding": true,
+        "hog": true,
+        "shadow": false,
+        "standalone": false
+      },
+      "passes": false
+    }
+  },
+  "details": {
+    "F09": {
+      "2021": {
+        "base": {
+          "availability": {
+            "earlier_or_equal": 5,
+            "free": 22,
+            "held": 12
+          },
+          "delta": {
+            "after_year": -2203280,
+            "annual": {
+              "2021": -1716409,
+              "2022": 136060,
+              "2023": -200851,
+              "2024": -32580,
+              "2025": -97580,
+              "2026": -155860
+            },
+            "costs": 62220,
+            "dd": 36948,
+            "delta": -2067220,
+            "ex3": -2442500,
+            "gross": -2005000,
+            "trades": 14
+          },
+          "delta_bounds": [],
+          "direct": {
+            "lots": 17,
+            "net": -42120,
+            "trades": 17
+          },
+          "hog": {
+            "added": 0,
+            "after": 17,
+            "before": 17,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 17
+          },
+          "overlay_dd": 1673162,
+          "overlay_net": 18537620,
+          "rescheduled": -2025100,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2021": 209920,
+              "2022": -47580,
+              "2023": -170940,
+              "2024": 44920,
+              "2025": -66800,
+              "2026": -20080
+            },
+            "dd": 299190,
+            "ex1": -172200,
+            "net": -50560,
+            "safe": true,
+            "trades": 21
+          },
+          "shadow_bounds": []
+        },
+        "combined": {
+          "availability": {
+            "earlier_or_equal": 5,
+            "free": 24,
+            "held": 10
+          },
+          "delta": {
+            "after_year": -2109764,
+            "annual": {
+              "2021": -1587804,
+              "2022": 181340,
+              "2023": -181700,
+              "2024": -81660,
+              "2025": -94380,
+              "2026": -164220
+            },
+            "costs": 128424,
+            "dd": 38260,
+            "delta": -1928424,
+            "ex3": -2273984,
+            "gross": -1800000,
+            "trades": 14
+          },
+          "direct": {
+            "lots": 18,
+            "net": -15960,
+            "trades": 18
+          },
+          "hog": {
+            "added": 0,
+            "after": 16,
+            "before": 16,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 16
+          },
+          "overlay_dd": 1432792,
+          "overlay_net": 16575330,
+          "rescheduled": -1912464,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2021": 204840,
+              "2022": 105620,
+              "2023": -146880,
+              "2024": 19840,
+              "2025": -94380,
+              "2026": -50160
+            },
+            "dd": 299000,
+            "ex1": -61900,
+            "net": 38880,
+            "safe": true,
+            "trades": 21
+          }
+        },
+        "plus10_stress": {
+          "availability": {
+            "earlier_or_equal": 5,
+            "free": 22,
+            "held": 12
+          },
+          "delta": {
+            "after_year": -2023044,
+            "annual": {
+              "2021": -1592806,
+              "2022": 114620,
+              "2023": -179198,
+              "2024": -74160,
+              "2025": -7660,
+              "2026": -169220
+            },
+            "costs": 128424,
+            "dd": -58692,
+            "delta": -1908424,
+            "ex3": -2253984,
+            "gross": -1780000,
+            "trades": 14
+          },
+          "direct": {
+            "lots": 17,
+            "net": 3260,
+            "trades": 17
+          },
+          "hog": {
+            "added": 0,
+            "after": 15,
+            "before": 15,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 15
+          },
+          "overlay_dd": 1399878,
+          "overlay_net": 15635068,
+          "rescheduled": -1911684,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2021": 209840,
+              "2022": -75160,
+              "2023": -139380,
+              "2024": 19840,
+              "2025": -19380,
+              "2026": -35160
+            },
+            "dd": 284160,
+            "ex1": -140180,
+            "net": -39400,
+            "safe": true,
+            "trades": 20
+          }
+        },
+        "plus5_stress": {
+          "availability": {
+            "earlier_or_equal": 6,
+            "free": 23,
+            "held": 10
+          },
+          "delta": {
+            "after_year": -2244768,
+            "annual": {
+              "2021": -1617808,
+              "2022": 117120,
+              "2023": -288420,
+              "2024": -54160,
+              "2025": -120160,
+              "2026": -164220
+            },
+            "costs": 140148,
+            "dd": -8942,
+            "delta": -2127648,
+            "ex3": -2475708,
+            "gross": -1987500,
+            "trades": 15
+          },
+          "direct": {
+            "lots": 18,
+            "net": -210960,
+            "trades": 18
+          },
+          "hog": {
+            "added": 0,
+            "after": 15,
+            "before": 15,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 15
+          },
+          "overlay_dd": 1469124,
+          "overlay_net": 15517930,
+          "rescheduled": -1916688,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2021": 204840,
+              "2022": -70160,
+              "2023": -253600,
+              "2024": 24840,
+              "2025": -98600,
+              "2026": -35160
+            },
+            "dd": 455100,
+            "ex1": -326120,
+            "net": -227840,
+            "safe": true,
+            "trades": 22
+          }
+        },
+        "stress": {
+          "availability": {
+            "earlier_or_equal": 5,
+            "free": 22,
+            "held": 12
+          },
+          "delta": {
+            "after_year": -2250558,
+            "annual": {
+              "2021": -1720316,
+              "2022": 117120,
+              "2023": -209202,
+              "2024": -44160,
+              "2025": -115160,
+              "2026": -161720
+            },
+            "costs": 128438,
+            "dd": 57236,
+            "delta": -2133438,
+            "ex3": -2501498,
+            "gross": -2005000,
+            "trades": 14
+          },
+          "delta_bounds": [],
+          "direct": {
+            "lots": 17,
+            "net": -141740,
+            "trades": 17
+          },
+          "hog": {
+            "added": 0,
+            "after": 17,
+            "before": 17,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 17
+          },
+          "overlay_dd": 1776664,
+          "overlay_net": 16760250,
+          "rescheduled": -1991698,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2021": 192340,
+              "2022": -65160,
+              "2023": -194380,
+              "2024": 27340,
+              "2025": -96100,
+              "2026": -37660
+            },
+            "dd": 395880,
+            "ex1": -289400,
+            "net": -173620,
+            "safe": true,
+            "trades": 21
+          },
+          "shadow_bounds": []
+        }
+      },
+      "2023": {
+        "base": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 16,
+            "held": 7
+          },
+          "delta": {
+            "after_year": -486871,
+            "annual": {
+              "2023": -200851,
+              "2024": -32580,
+              "2025": -97580,
+              "2026": -155860
+            },
+            "costs": 39371,
+            "dd": 36948,
+            "delta": -486871,
+            "ex3": -624291,
+            "gross": -447500,
+            "trades": 9
+          },
+          "delta_bounds": [],
+          "direct": {
+            "lots": 11,
+            "net": -204460,
+            "trades": 11
+          },
+          "hog": {
+            "added": 0,
+            "after": 12,
+            "before": 12,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 12
+          },
+          "overlay_dd": 1673162,
+          "overlay_net": 14848726,
+          "rescheduled": -282411,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2023": -170940,
+              "2024": 44920,
+              "2025": -66800,
+              "2026": -20080
+            },
+            "dd": 251610,
+            "ex1": -302040,
+            "net": -212900,
+            "safe": true,
+            "trades": 15
+          },
+          "shadow_bounds": []
+        },
+        "combined": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 17,
+            "held": 6
+          },
+          "delta": {
+            "after_year": -521960,
+            "annual": {
+              "2023": -181700,
+              "2024": -81660,
+              "2025": -94380,
+              "2026": -164220
+            },
+            "costs": 94460,
+            "dd": 38260,
+            "delta": -521960,
+            "ex3": -639300,
+            "gross": -427500,
+            "trades": 10
+          },
+          "direct": {
+            "lots": 12,
+            "net": -233140,
+            "trades": 12
+          },
+          "hog": {
+            "added": 0,
+            "after": 11,
+            "before": 11,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 11
+          },
+          "overlay_dd": 1432792,
+          "overlay_net": 12647888,
+          "rescheduled": -288820,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2023": -146880,
+              "2024": 19840,
+              "2025": -94380,
+              "2026": -50160
+            },
+            "dd": 299000,
+            "ex1": -347360,
+            "net": -271580,
+            "safe": true,
+            "trades": 14
+          }
+        },
+        "plus10_stress": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 16,
+            "held": 7
+          },
+          "delta": {
+            "after_year": -430238,
+            "annual": {
+              "2023": -179198,
+              "2024": -74160,
+              "2025": -7660,
+              "2026": -169220
+            },
+            "costs": 82738,
+            "dd": -13280,
+            "delta": -430238,
+            "ex3": -565078,
+            "gross": -347500,
+            "trades": 9
+          },
+          "direct": {
+            "lots": 11,
+            "net": -131420,
+            "trades": 11
+          },
+          "hog": {
+            "added": 0,
+            "after": 10,
+            "before": 10,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 10
+          },
+          "overlay_dd": 1399878,
+          "overlay_net": 12327178,
+          "rescheduled": -298818,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2023": -139380,
+              "2024": 19840,
+              "2025": -19380,
+              "2026": -35160
+            },
+            "dd": 209000,
+            "ex1": -249860,
+            "net": -174080,
+            "safe": true,
+            "trades": 14
+          }
+        },
+        "plus5_stress": {
+          "availability": {
+            "earlier_or_equal": 5,
+            "free": 17,
+            "held": 5
+          },
+          "delta": {
+            "after_year": -626960,
+            "annual": {
+              "2023": -288420,
+              "2024": -54160,
+              "2025": -120160,
+              "2026": -164220
+            },
+            "costs": 94460,
+            "dd": 80760,
+            "delta": -626960,
+            "ex3": -749300,
+            "gross": -532500,
+            "trades": 10
+          },
+          "direct": {
+            "lots": 12,
+            "net": -345640,
+            "trades": 12
+          },
+          "hog": {
+            "added": 0,
+            "after": 10,
+            "before": 10,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 10
+          },
+          "overlay_dd": 1345792,
+          "overlay_net": 11942198,
+          "rescheduled": -281320,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2023": -253600,
+              "2024": 24840,
+              "2025": -98600,
+              "2026": -35160
+            },
+            "dd": 384940,
+            "ex1": -443300,
+            "net": -362520,
+            "safe": true,
+            "trades": 16
+          }
+        },
+        "stress": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 16,
+            "held": 7
+          },
+          "delta": {
+            "after_year": -530242,
+            "annual": {
+              "2023": -209202,
+              "2024": -44160,
+              "2025": -115160,
+              "2026": -161720
+            },
+            "costs": 82742,
+            "dd": 57236,
+            "delta": -530242,
+            "ex3": -650082,
+            "gross": -447500,
+            "trades": 9
+          },
+          "delta_bounds": [],
+          "direct": {
+            "lots": 11,
+            "net": -268920,
+            "trades": 11
+          },
+          "hog": {
+            "added": 0,
+            "after": 12,
+            "before": 12,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 12
+          },
+          "overlay_dd": 1776664,
+          "overlay_net": 13683964,
+          "rescheduled": -261322,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2023": -194380,
+              "2024": 27340,
+              "2025": -96100,
+              "2026": -37660
+            },
+            "dd": 330720,
+            "ex1": -384080,
+            "net": -300800,
+            "safe": true,
+            "trades": 15
+          },
+          "shadow_bounds": []
+        }
+      },
+      "2025": {
+        "base": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 8,
+            "held": 2
+          },
+          "delta": {
+            "after_year": -253440,
+            "annual": {
+              "2025": -97580,
+              "2026": -155860
+            },
+            "costs": 23440,
+            "dd": 155860,
+            "delta": -253440,
+            "ex3": -267580,
+            "gross": -230000,
+            "trades": 4
+          },
+          "direct": {
+            "lots": 4,
+            "net": -135940,
+            "trades": 4
+          },
+          "hog": {
+            "added": 0,
+            "after": 7,
+            "before": 7,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 7
+          },
+          "overlay_dd": 1112040,
+          "overlay_net": 6702930,
+          "rescheduled": -117500,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2025": -66800,
+              "2026": -20080
+            },
+            "dd": 139730,
+            "ex1": -121020,
+            "net": -86880,
+            "safe": true,
+            "trades": 8
+          }
+        },
+        "combined": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 8,
+            "held": 2
+          },
+          "delta": {
+            "after_year": -258600,
+            "annual": {
+              "2025": -94380,
+              "2026": -164220
+            },
+            "costs": 58600,
+            "dd": 164220,
+            "delta": -258600,
+            "ex3": -290160,
+            "gross": -200000,
+            "trades": 5
+          },
+          "direct": {
+            "lots": 5,
+            "net": -153600,
+            "trades": 5
+          },
+          "hog": {
+            "added": 0,
+            "after": 6,
+            "before": 6,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 6
+          },
+          "overlay_dd": 1021858,
+          "overlay_net": 5684908,
+          "rescheduled": -105000,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2025": -94380,
+              "2026": -50160
+            },
+            "dd": 182740,
+            "ex1": -165320,
+            "net": -144540,
+            "safe": true,
+            "trades": 7
+          }
+        },
+        "plus10_stress": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 8,
+            "held": 2
+          },
+          "delta": {
+            "after_year": -176880,
+            "annual": {
+              "2025": -7660,
+              "2026": -169220
+            },
+            "costs": 46880,
+            "dd": 169220,
+            "delta": -176880,
+            "ex3": -220940,
+            "gross": -130000,
+            "trades": 4
+          },
+          "direct": {
+            "lots": 4,
+            "net": -66880,
+            "trades": 4
+          },
+          "hog": {
+            "added": 0,
+            "after": 5,
+            "before": 5,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 5
+          },
+          "overlay_dd": 1118350,
+          "overlay_net": 6580474,
+          "rescheduled": -110000,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2025": -19380,
+              "2026": -35160
+            },
+            "dd": 102740,
+            "ex1": -85320,
+            "net": -54540,
+            "safe": true,
+            "trades": 7
+          }
+        },
+        "plus5_stress": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 8,
+            "held": 2
+          },
+          "delta": {
+            "after_year": -284380,
+            "annual": {
+              "2025": -120160,
+              "2026": -164220
+            },
+            "costs": 46880,
+            "dd": 164220,
+            "delta": -284380,
+            "ex3": -292660,
+            "gross": -237500,
+            "trades": 4
+          },
+          "direct": {
+            "lots": 4,
+            "net": -166880,
+            "trades": 4
+          },
+          "hog": {
+            "added": 0,
+            "after": 5,
+            "before": 5,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 5
+          },
+          "overlay_dd": 1139340,
+          "overlay_net": 6171634,
+          "rescheduled": -117500,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2025": -98600,
+              "2026": -35160
+            },
+            "dd": 164460,
+            "ex1": -167040,
+            "net": -133760,
+            "safe": true,
+            "trades": 8
+          }
+        },
+        "stress": {
+          "availability": {
+            "earlier_or_equal": 4,
+            "free": 8,
+            "held": 2
+          },
+          "delta": {
+            "after_year": -276880,
+            "annual": {
+              "2025": -115160,
+              "2026": -161720
+            },
+            "costs": 46880,
+            "dd": 161720,
+            "delta": -276880,
+            "ex3": -285160,
+            "gross": -230000,
+            "trades": 4
+          },
+          "direct": {
+            "lots": 4,
+            "net": -159380,
+            "trades": 4
+          },
+          "hog": {
+            "added": 0,
+            "after": 7,
+            "before": 7,
+            "changed": 0,
+            "delta": 0,
+            "identical": true,
+            "lost": 0,
+            "retained": true,
+            "same": 7
+          },
+          "overlay_dd": 1301582,
+          "overlay_net": 6108362,
+          "rescheduled": -117500,
+          "safe": true,
+          "shadow": {
+            "annual": {
+              "2025": -96100,
+              "2026": -37660
+            },
+            "dd": 171960,
+            "ex1": -162040,
+            "net": -133760,
+            "safe": true,
+            "trades": 8
+          }
+        }
+      }
+    }
+  },
+  "eligible": [
+    "F09"
+  ],
+  "passed": [],
+  "promotion_eligible": false
+}

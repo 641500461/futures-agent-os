@@ -1,0 +1,41 @@
+{
+  "status": "ACCEPT_TARGETED_FEISHU_CONTROLLED_RESTART",
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T06:27:51.251683+00:00",
+  "source_sha256": {
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "d5b551d2734a365a23c391d6337202024802e1dc0a1128a1f085d4fafe83b55f",
+    "src/futures_agent_os/channel_gateway/feishu_main_push.py": "59542f2039ce3cdeb32cf5dc72ff67c8665587b557d724d831d5524b74523fcd",
+    "scripts/run_feishu_main_channel.py": "9c7344844f1ae99f0f2c133be1b7d016c8a6f220de042a67e0eb190f271522c9",
+    "tests/unit/test_feishu_main_activity.py": "58bbff3b0067772d33de90867502be2c4ec3febe5aa64ea80a8f875671d4e824",
+    "tests/unit/test_feishu_main_push.py": "b48aff69f41b74cb8ad70af9f55b7e4c5c91374248df21f0f5511ef6abc9ada7",
+    "docs/runbooks/ARCH008-FEISHU-PRIVATE.md": "4d58e984131a3c01ceefb0a2009190eff3a51c81809c0818212e9ae9106a6b5c"
+  },
+  "validation": {
+    "command": ".venv/bin/pytest -o addopts='' -q tests/unit/test_feishu_main_activity.py tests/unit/test_feishu_main_push.py tests/unit/test_feishu_main_night.py tests/contract/test_feishu_main_conversation.py",
+    "passed": 115,
+    "seconds": 1.12,
+    "model_calls": 0,
+    "test_messages_sent": 0,
+    "runtime_mutations": 0
+  },
+  "confirmed": [
+    "Service explicitly configures routine_decisions=False and daily recap15:10 Shanghai.",
+    "Suppressed proposal facts retain seen/health/semantic cursor; faults/recovery/actionable owner/order/fill/control events retain existing behavior.",
+    "Daily recap uses same durable binding/cursor with transaction-local advisory lock; notification and checkpoint commit atomically.",
+    "Delayed restart excludes records after frozen daily15:10 cutoff without consuming them; next recap includes unseen records.",
+    "Raw deterministic rule candidates are counted separately from reviewed-ready candidates.",
+    "Existing source provenance/current binding validation, conversation handling, night observer and order/ledger authority remain unchanged."
+  ],
+  "limitations": [
+    "Natural15:10 delivery/receipt is pending after controlled Feishu-only restart.",
+    "No Main/market service, strategy policy, universe, mandate, risk, order or ledger mutation is authorized by this review.",
+    "ARCH-008 overall remains IN_PROGRESS."
+  ],
+  "open_findings": []
+}

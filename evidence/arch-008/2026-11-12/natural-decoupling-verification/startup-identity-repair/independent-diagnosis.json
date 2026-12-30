@@ -1,0 +1,36 @@
+{
+  "task": "ARCH-008",
+  "status": "DIAGNOSIS_CONFIRMED_CANDIDATE_PENDING",
+  "reviewed_at": "2026-11-12T13:19:49.434503+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "source_evidence": "failure-and-stop.json",
+  "observed_error_chain": [
+    "TqSdk main metadata subscription timed out",
+    "pilot cached identity stale, future or expired"
+  ],
+  "source_diagnosis": [
+    "scripts/run_live_event_pilot.py obtains exact LH/I identities by read_tq_contract_metadata before constructing execution capture; LH closed-session quote insufficiency blocks current normalize_tq_quote-based metadata reader",
+    "pilot_startup_registry fallback only accepts bounded exact local cache <=24h; original source time is no longer eligible. Current failure is fail-closed behavior, not justification to relax execution quote freshness.",
+    "Cache requires source<=approved rule acquired_at; silently overwriting old cache with later quote would break historical rule provenance and is not a valid recovery."
+  ],
+  "candidate_review_requirements": [
+    "Fresh static contract identity acquisition may be separated from market quote acquisition, while preserving exact symbol/expiry/delivery/rule consistency",
+    "Do not change historical source timestamps, widen 24h fallback, invent price/size/dynamic limits or declare source RUNNING from identity success",
+    "Offline tests must prove closed-session missing quote can bootstrap identity and invalid/mismatched/expired identity fails closed; execution quote validation unchanged",
+    "Controlled restart and guard readiness require new actual field evidence; dependency-skip fix not field accepted until new natural provider chain"
+  ],
+  "production_actions_by_reviewer": false,
+  "current_control_from_root_evidence": {
+    "paused": true,
+    "fenced": false,
+    "lots": 0,
+    "working": 0,
+    "resume": false
+  },
+  "overall_ARCH008": "IN_PROGRESS/PENDING"
+}

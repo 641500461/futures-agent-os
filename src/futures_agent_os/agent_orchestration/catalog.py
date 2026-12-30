@@ -173,7 +173,12 @@ AGENT_CATALOG: tuple[AgentDefinition, ...] = (
         "V3",
         "turn evidence into a candidate strategy or trade-plan draft",
         "does not set final quantity or modify active protection",
-        (ArtifactKind.HYPOTHESIS, ArtifactKind.MARKET_STATE_ASSESSMENT, ArtifactKind.EVIDENCE_SYNTHESIS),
+        (
+            ArtifactKind.HYPOTHESIS,
+            ArtifactKind.MARKET_SNAPSHOT,
+            ArtifactKind.MARKET_STATE_ASSESSMENT,
+            ArtifactKind.EVIDENCE_SYNTHESIS,
+        ),
         (ArtifactKind.STRATEGY_CANDIDATE, ArtifactKind.TRADE_PLAN_DRAFT),
         ("market_snapshot", "feature_query", "strategy_compare", "cost_analysis"),
         FailureDisposition.DEFER,

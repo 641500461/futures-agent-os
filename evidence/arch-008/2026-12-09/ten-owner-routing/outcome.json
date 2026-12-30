@@ -1,0 +1,35 @@
+{
+  "status": "PASS_SYNTHETIC_ISOLATED_CANONICAL_OWNER_ROUTING",
+  "boundary": "Reviewed economic rules; synthetic Q4 observations, calendars, trade plans and no-model specialist PASS records; disposable PostgreSQL only. Not natural signals, provider executions or production orders.",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "database": "fao_arch004_shadow_ten_owner_runtime_20261209",
+  "migrated_head": "0039_arch008_feishu_private",
+  "cases": {
+    "corrected_actual_reviewed_contracts_passed": 10,
+    "old_pair_delivery_gate_rejections_passed": 2,
+    "existing_arch004_regression_passed": 27,
+    "runtime_and_startup_contracts_passed": 90
+  },
+  "reviewed_rule_file_sha256": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3",
+  "real_order_routing": false,
+  "model_calls": 0,
+  "economic_properties": [
+    "one-lot opening and protective closing exactly per tested instrument",
+    "later-source fill and identical retry idempotency",
+    "actual contract tick/multiplier/per-lot or notional open and close-today fees",
+    "realized PnL equals three adverse ticks times contract multiplier",
+    "flat final exposure, zero working orders, cash conservation residual zero"
+  ],
+  "commands": [
+    "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_ten_owner_runtime_20261209?host=/tmp' TEN_OWNER_RULES='.runtime/ten-simulation-20261209/market-inputs/rules.json' TEN_OWNER_EVIDENCE_DIR='evidence/arch-008/2026-12-09/ten-owner-routing' .venv/bin/python -m pytest tests/integration/test_ten_market_owner_routing_postgresql.py -q",
+    "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_ten_owner_runtime_20261209?host=/tmp' TEN_OWNER_RULES='evidence/arch-008/2026-12-09/ten-owner-routing/initial-reviewed-rules.json' TEN_OWNER_EVIDENCE_DIR='evidence/arch-008/2026-12-09/ten-owner-routing' .venv/bin/python -m pytest tests/integration/test_ten_market_owner_routing_postgresql.py -q -k 'I2701 or LH2701'",
+    "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_ten_owner_runtime_20261209?host=/tmp' .venv/bin/python -m pytest tests/integration/test_arch_004_plan_owner_postgresql.py -q"
+  ],
+  "files": {
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "29425b7b2a4742e0b1e9e7e49a48757f387aaac300f7040df6670ce7a55233c6",
+    "tests/integration/arch004_market_fixture.py": "641e8854adcb1f02a6e99e0628ea44924d1c826096a5816c893a4b8b1bd13b7d",
+    "tests/integration/test_ten_market_owner_routing_postgresql.py": "d113977d871737ff063082977964fcbfa8fc12a032a46c4c17427d07818c92f2",
+    "tests/contract/test_ten_market_runtime.py": "283d0be4dcbd048c0be3b723d5fc77a723ee4ec70b76502586ac6dd42d169868"
+  }
+}

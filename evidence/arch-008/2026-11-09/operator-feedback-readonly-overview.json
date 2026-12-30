@@ -1,0 +1,313 @@
+{
+  "Bot为什么没反馈": {
+    "expired_leases": 69,
+    "in_flight": 69,
+    "latest_pull": "2026-11-02 22:33:45.655287+08:00",
+    "latest_recorded": "2026-11-09 14:22:51.459965+08:00",
+    "latest_sent": "2026-11-02 22:38:31.095704+08:00",
+    "pending": 586,
+    "provider_ack": "UNOBSERVED",
+    "sent": 134,
+    "total": 789,
+    "unsent": 655,
+    "user_read": "UNOBSERVED",
+    "解释": "本机delivery只登记来源；需正确Bot主动pull及精确ACK才算SENT。无新attempt不能归为行情停机。"
+  },
+  "binding": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "instrument": "SHFE.AG2612",
+    "producer": [
+      {
+        "config_version": "cabb18f5b164e828ebb92ee945d0516cd98cb589d887723561916b618305a8bc",
+        "generation": 20,
+        "producer_id": "internal-main",
+        "state": "ACTIVE",
+        "updated_at": "2026-11-07 00:20:18.526575+08:00"
+      }
+    ]
+  },
+  "boundary": "本机研究和模拟；只读摘要，不授予交易权限",
+  "list_limits": {
+    "all_totals": "全量SQL聚合，无列表截断计数",
+    "new_counts_baseline": "仅当前控制记录指向且producer claim精确匹配的COMPLETED resume；缺少claim时为null。另列当前generation激活时间及成交计数",
+    "recent_lists_limit": 5
+  },
+  "schema": "arch008.operator-overview/1",
+  "snapshot": {
+    "cutoff": "2026-11-09 14:24:17.531377+08:00",
+    "isolation": "repeatable read",
+    "read_only": "on"
+  },
+  "复盘与学习": {
+    "canonical_learning_stage_totals": {
+      "frozen_total": 0,
+      "result_total": 0,
+      "reviewed_total": 0
+    },
+    "canonical_reviews": {
+      "reviewed_total": 0,
+      "since_resume": null
+    },
+    "fact_scope": "canonical账户；研究job另按精确scope/strategy/instrument",
+    "learning_work_phase_totals": [],
+    "legacy_operator_reviews": {
+      "reviewed_total": 1
+    },
+    "recent_research_jobs": [
+      {
+        "created_at": "2026-11-06 21:00:51.056092+08:00",
+        "job_key": "b7bedebba1bf10691922a44da03309def66bbb7df089426f7e0f2a569fa50f1c",
+        "last_completed_close": "2026-11-06T15:00:00+08:00",
+        "reason": "Consecutive daily declines motivate one falsifiable continuation comparison, while reversals and the NOISE classification provide material counter-evidence. No evaluation outcome is asserted.",
+        "source_attempts": 1,
+        "state": "PUBLISHED",
+        "target_close": "2026-11-09T15:00:00+08:00",
+        "updated_at": "2026-11-06 21:01:23.957835+08:00"
+      },
+      {
+        "created_at": "2026-11-06 12:18:17.523781+08:00",
+        "job_key": "a5ed309de524df18fa4338734896c721be4fd31ede9471123ed2be88ecdade46",
+        "last_completed_close": "2026-11-05T15:00:00+08:00",
+        "reason": "Two explicitly reviewed native attempts failed without a usable hypothesis outcome; no DECLINE or scientific verdict",
+        "source_attempts": 0,
+        "state": "UNKNOWN",
+        "target_close": "2026-11-06T15:00:00+08:00",
+        "updated_at": "2026-11-06 12:18:17.536429+08:00"
+      }
+    ],
+    "research_job_state_totals": [
+      {
+        "count": 1,
+        "state": "PUBLISHED"
+      },
+      {
+        "count": 1,
+        "state": "UNKNOWN"
+      }
+    ],
+    "限制": "零新增成交不等于已有新复盘；回溯实验结论不等于可交易策略资格"
+  },
+  "当前行情和门禁": {
+    "control": [
+      {
+        "paused": false,
+        "request_id": "arch008-source-replacement-v6-resume-20261107",
+        "stop_fence_present": false,
+        "updated_at": "2026-11-07 00:20:19.652575+08:00"
+      }
+    ],
+    "exact_consumed_quote": [
+      {
+        "available_time": "2026-11-09 14:24:15.571701+08:00",
+        "consumed_age_seconds": "0.919795",
+        "event_age_seconds": "2.031377",
+        "event_time": "2026-11-09 14:24:15.500000+08:00",
+        "instrument": "SHFE.AG2612",
+        "processed_at": "2026-11-09 14:24:16.611582+08:00",
+        "snapshot_id": "00000000-0000-72e8-9d55-545c971defbb",
+        "snapshot_sha256": "9509f64c2ee1cf0ff13096bb4fd4554ef58e1ee5c72553e4191c2c4d2a33093e",
+        "source_ref": "tqsdk:quote:v1",
+        "status": "CONSUMED"
+      }
+    ],
+    "execution_finalgate": "NOT_EVALUATED；真实提交时由owner重取事实及既有门禁",
+    "open_outages_recent": [],
+    "service": [
+      {
+        "heartbeat_at": "2026-11-09 14:24:16.717562+08:00",
+        "last_quote_at": "2026-11-09 14:24:16.583776+08:00",
+        "started_at": "2026-11-07 00:11:12.593252+08:00",
+        "status": "RUNNING"
+      }
+    ],
+    "解释": "已列出确约已消费行情年龄；不据全局心跳或此摘要宣称通过执行新鲜度及最终门禁。"
+  },
+  "最近在想什么": {
+    "analysis_basis": "最近已终态流程；没有终态时才显示当前流程，不能冒称运行中模型已完成",
+    "analysis_run_id": "ed5f5041-bb4e-5c8e-89db-10df6d72a0d3",
+    "artifacts": [
+      {
+        "candidate_ready": "false",
+        "content_sha256": "adbea95ef12f8483854f10d8aa16802deaddbbaf7fff4866bce934a55da4df6d",
+        "decision": "DEFER",
+        "failure_code": null,
+        "kind": "OPPORTUNITY_SCAN",
+        "owner_outcome": "DEFER",
+        "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+        "recorded_at": "2026-11-09 14:22:48.313948+08:00",
+        "research_blockers": true,
+        "research_decision": "DEFER",
+        "research_proposal_gaps": [],
+        "research_summary": "Research-only: defer candidate qualification. The upstream market-regime blocker remains binding despite favorable retrospective stopped comparisons; current daily-close qualification and a protected StrategyCandidate are absent.",
+        "summary": "Internal simulation owner DEFER: FULL_PLAN_PHASE_REQUIRED; intent=arch-intent:arch007:ed5f5041-bb4e-5c8e-89db-10df6d72a0d3; order=None"
+      }
+    ],
+    "current_generation_workflow_totals": [
+      {
+        "count": 66,
+        "run_status": "DEFERRED"
+      }
+    ],
+    "latest_finished_workflow": [
+      {
+        "created_at": "2026-11-09 14:21:36.683637+08:00",
+        "run_id": "ed5f5041-bb4e-5c8e-89db-10df6d72a0d3",
+        "run_status": "DEFERRED",
+        "updated_at": "2026-11-09 14:22:49.815190+08:00"
+      }
+    ],
+    "latest_workflow": [
+      {
+        "created_at": "2026-11-09 14:21:36.683637+08:00",
+        "current_stage": "OPPORTUNITY_SCAN",
+        "run_id": "ed5f5041-bb4e-5c8e-89db-10df6d72a0d3",
+        "run_status": "DEFERRED",
+        "session": "DAY",
+        "trading_date": "2026-11-09",
+        "updated_at": "2026-11-09 14:22:49.815190+08:00"
+      }
+    ],
+    "model_records": [
+      {
+        "content_sha256": "c83b77321c9ebc85ca757ddd971ae02cad0ecf20ab30333623e6d7aa3ce39e40",
+        "decision": "DEFER",
+        "evidence_refs": [
+          "artifact_00000000-0000-7199-a196-ffd06075f367"
+        ],
+        "failure_code": null,
+        "implementation_kind": "LLM_PROVIDER",
+        "recorded_at": "2026-11-09 14:21:58.776158+08:00",
+        "status": "COMPLETED",
+        "summary": "Retain the favorable retrospective comparison, but defer any trading candidate: current edge and a complete protected strategy are not established.",
+        "task_key": "main_select",
+        "timeout_classification": null,
+        "unknowns": [
+          "Current daily-close opportunity and applicability of a frozen freshness policy.",
+          "Forward performance and execution-realistic fills, costs, and slippage.",
+          "Complete falsifiable strategy with protected loss limits and independent specialist reviews."
+        ]
+      },
+      {
+        "content_sha256": "28ad6fa23a485f1738a835c1a22948ec2d4249ac8e7c763d2368adf6ff815aa8",
+        "decision": "DEFER",
+        "evidence_refs": [
+          "artifact_00000000-0000-7199-a196-ffd06075f367"
+        ],
+        "failure_code": null,
+        "implementation_kind": "LLM_PROVIDER",
+        "recorded_at": "2026-11-09 14:22:21.145881+08:00",
+        "status": "COMPLETED",
+        "summary": "Historical downtrend with reversal-prone transition risk; current daily-close regime is not confirmed. Defer candidate qualification.",
+        "task_key": "market_regime",
+        "timeout_classification": null,
+        "unknowns": [
+          "November 9 completed daily OHLCV and close open interest are unavailable.",
+          "The frozen horizon-specific freshness policy and its current qualification result are not supplied.",
+          "Open-interest changes do not identify participant motives or establish short covering."
+        ]
+      },
+      {
+        "content_sha256": "cc721095f234e981a57172bc56f8debaedf5062ed0266e38e778ee0eb627b133",
+        "decision": "DEFER",
+        "evidence_refs": [
+          "artifact_00000000-0000-7199-a196-ffd06075f367"
+        ],
+        "failure_code": null,
+        "implementation_kind": "LLM_PROVIDER",
+        "recorded_at": "2026-11-09 14:22:46.096443+08:00",
+        "status": "COMPLETED",
+        "summary": "Research-only: defer candidate qualification. The upstream market-regime blocker remains binding despite favorable retrospective stopped comparisons; current daily-close qualification and a protected StrategyCandidate are absent.",
+        "task_key": "main_synthesize",
+        "timeout_classification": null,
+        "unknowns": [
+          "Frozen daily-close freshness policy and current qualification result.",
+          "November 9 completed daily OHLCV and close open interest.",
+          "Complete protected StrategyCandidate and specialist reviews, including Critic PASS."
+        ]
+      }
+    ],
+    "recent_technical_failures": [
+      {
+        "content_sha256": "b1766952458cdd1455c782784615c1d52cb1266a06f01e22d3c3291e72028489",
+        "failure_code": "TransportClosedError",
+        "recorded_at": "2026-11-09 14:12:18.701600+08:00",
+        "run_id": "0cc48541-e989-5fe5-aab1-1f8e5d096d09",
+        "task_key": "main_select",
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "content_sha256": "dc9e3ff1a5d17bfce5659206ca8b4da7a8b1b9af2a7c17cbde670ee791f2af1c",
+        "failure_code": "TransportClosedError",
+        "recorded_at": "2026-11-09 10:02:31.351737+08:00",
+        "run_id": "9fe155cc-c6bd-5a4b-b3df-4a2ef91eb753",
+        "task_key": "main_synthesize",
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "content_sha256": "532b0a5c6a25c76b2f266ce6cae74c3c2cfdeb0e4b62af20ce9d2d7a08fa77b3",
+        "failure_code": "TransportClosedError",
+        "recorded_at": "2026-11-09 09:42:31.437028+08:00",
+        "run_id": "4b622ba5-a609-5010-b939-2fc85d1d6253",
+        "task_key": "market_regime",
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "content_sha256": "fae7c6990b5c06cce6eaf7e6feb98f2201e9336c6487934e11b225c748ca21d4",
+        "failure_code": "ValueError",
+        "recorded_at": "2026-11-07 02:00:50.780085+08:00",
+        "run_id": "ece4849b-cfb5-573b-8e4b-2f8ee06a0f49",
+        "task_key": "main_synthesize",
+        "timeout_classification": "PROVIDER_ERROR"
+      },
+      {
+        "content_sha256": "aacf7d3258fe66ecdf7ab003bffe1f7016daf34eaf431e3f6e91d7b3eaa72a1f",
+        "failure_code": "TransportClosedError",
+        "recorded_at": "2026-11-07 00:32:13.581040+08:00",
+        "run_id": "5348608d-2213-5c87-ae03-f50e6c7f2783",
+        "task_key": "main_select",
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE"
+      }
+    ],
+    "workflow_table_ref": "agent_checkpoint.v3_autonomy_workflow_run:ed5f5041-bb4e-5c8e-89db-10df6d72a0d3",
+    "解释": "流程暂缓；科学判断与资料缺口见最近产物，不能据此宣称系统故障或没有机会。"
+  },
+  "有没有交易": {
+    "current_generation_cutoff": "2026-11-07 00:20:18.526575+08:00",
+    "fact_scope": "该canonical账户全量；历史订单无scope字段，不冒称新代策略业绩",
+    "historical_and_new_fills": {
+      "historical_total": 2,
+      "since_current_generation": 0,
+      "since_resume": null
+    },
+    "lots_total": 0,
+    "order_status_totals": [
+      {
+        "count": 2,
+        "status": "FILLED"
+      }
+    ],
+    "recent_fills": [
+      {
+        "direction": "LONG",
+        "fill_id": "00000000-0000-7276-b5f5-6363c5876b1a",
+        "filled_at": "2026-10-12 10:00:17.669231+08:00",
+        "instrument": "SHFE.AG2612",
+        "order_id": "00000000-0000-7660-ac71-1fad5ddbf6cc",
+        "quantity": "1"
+      },
+      {
+        "direction": "SHORT",
+        "fill_id": "00000000-0000-779f-a932-e3d11ec80b5b",
+        "filled_at": "2026-10-12 09:43:18.615177+08:00",
+        "instrument": "SHFE.AG2612",
+        "order_id": "00000000-0000-72b4-bf0b-b09c908a35a8",
+        "quantity": "1"
+      }
+    ],
+    "recent_lots": [],
+    "recent_working_orders": [],
+    "since_resume": [],
+    "working_order_total": 0
+  }
+}

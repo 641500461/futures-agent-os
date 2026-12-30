@@ -1,0 +1,110 @@
+{
+  "task": "ARCH-004",
+  "status": "IMPLEMENTED_PENDING_COORDINATOR_CLOSURE",
+  "recorded_at": "2026-10-28T11:38:06.530979+00:00",
+  "implementation": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/arch004_impl",
+    "source": "explicit parent worker configuration",
+    "upgraded": false
+  },
+  "independent_review": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/arch004_review",
+    "status": "reviewer reported ACCEPT scoped to isolated evidence; see review directory final record"
+  },
+  "product_main": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "configuration_changed": false
+  },
+  "git": {
+    "head": "ed076e553f12febe7282eab392603b14da5c8e86",
+    "branch": "codex/grok-offline-closure",
+    "preexisting_dirty_checkout_retained": true,
+    "commit_created": false
+  },
+  "scope": {
+    "database": "fao_arch004_shadow_20261028_impl",
+    "schema_revision": "0030_arch_004_plan_owner",
+    "current_clock_synthetic_market_calendar_rules": true,
+    "expert_artifacts": "SYNTHETIC_NO_MODEL_CALL/NONE",
+    "model_calls": 0,
+    "actual_canonical_owner": true,
+    "real_order_routing": false,
+    "production_migrated": false,
+    "production_restarted": false,
+    "bot_changed": false,
+    "authorization_scope_expanded": false
+  },
+  "entrypoints": [
+    "FullTradeIntent.hydrate/payload arch-full-trade-intent/1",
+    "record_full_plan_review arch-full-plan-review/1",
+    "CanonicalExecutionFactsReader SQL authority/risk/health + existing owner Q4 port",
+    "IsolatedPlanRuntime.submit_payload -> SubmitTradePlanService._submit_durable(PostgresAutonomyRepository) -> PersistentSimulation",
+    "IsolatedPlanRuntime.market_event/clock_event -> canonical RiskReductionRequest -> ProtectionValidator -> PersistentSimulation future quote"
+  ],
+  "deterministic_judgments": [
+    "Missing full plan phase and any missing/expired/blocking/full-subject-mismatched specialist review DEFER",
+    "Absolute structural stop preserved; unsupported predicate/entry/stop semantics explicitly DEFER; tick/limits/reversed stop reject",
+    "Preflight precedes sizing, changed resolved plan reauthorizes; actual multiplier/rule margin ratio used in canonical risk reservation",
+    "Current SQL authority/risk/health read under account lock; 30-second market freshness unchanged",
+    "Original requested prices/evidence separately persisted from resolved execution snapshot and canonical submission facts",
+    "Exact duplicate and same-plan aliases return one canonical Order/ExecutionPlan; failure/crash atomically rolls back owner effects",
+    "Hard protection executes before independent P2 watch without LLM/Bot dependency; expected-version and risk monotonicity enforced",
+    "Partial OPEN residual is atomically canceled on validated reduction or hard stop/TP/time exit; cancellation reason/reference durable",
+    "Consumed canonical reservation leaves no held lease; canceled unfilled simulation order releases pending margin without releasing filled position margin"
+  ],
+  "tests": [
+    {
+      "command": "FAO_ARCH004_EVIDENCE_DIR=evidence/arch-004/2026-10-28 FAO_DATABASE_URL=<disposable impl URL> .venv/bin/pytest tests/integration/test_arch_004_plan_owner_postgresql.py",
+      "result": "27 passed",
+      "log": "implementation-tests.log"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<disposable impl URL> .venv/bin/pytest tests/integration/test_grok_002_simulation_postgresql.py tests/integration/test_v0_014_autonomy_postgresql.py",
+      "result": "61 passed",
+      "log": "canonical-regression.log"
+    },
+    {
+      "command": ".venv/bin/pytest tests/contract/test_v2_002_risk_engine.py tests/contract/test_v2_003_risk_constitution.py tests/contract/test_v2_007_protection.py tests/contract/test_v2_008_submit_trade_plan.py",
+      "result": "36 passed",
+      "log": "contract-regression.log"
+    },
+    {
+      "command": ".venv/bin/mypy",
+      "result": "Success: no issues found in 208 source files",
+      "log": "mypy.log"
+    },
+    {
+      "command": ".venv/bin/ruff check src tests/integration/test_arch_004_plan_owner_postgresql.py tests/integration/arch004_market_fixture.py",
+      "result": "All checks passed",
+      "log": "ruff.log"
+    }
+  ],
+  "evidence_samples": [
+    "canonical-owner-chain.json",
+    "../review/final-owner-and-regression.log",
+    "../review/test_independent_owner_probes.py"
+  ],
+  "limits": [
+    "Synthetic isolated mechanism evidence is not a natural real-model trade candidate, production activation, live-market trading day, or economic performance evidence",
+    "ARCH003 candidate remains research-only; absent registered complete arch-full-trade-intent/1 stage and exact complete-plan specialist reviews returns DEFER",
+    "Production owner Q4 reader and governed objects must be wired through documented bounded ports at separately authorized production cutover ARCH007; this task exposes executable isolated composition only"
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "470b0d1ac05515fc004f9fee7e9849a468502bad545ddc36da79eb860ec9ccad",
+    "src/futures_agent_os/decision/full_trade_intent.py": "6d1ad4d1bd7a5a1e98e206c2b44837e502a1d7b3a2e1db95fe53eb1b5449fc99",
+    "src/futures_agent_os/agent_orchestration/full_plan_reviews.py": "c434005129dc2ffba72ad0db24aa55ffb534b397f143841542b7c97a224bc276",
+    "src/futures_agent_os/accounting_settlement/persistent_reduction.py": "1b14e01d2c7b6a20b45ba01ef653c2068fe183c73d3f7da698d66aaa597de2d6",
+    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "515f6f19c9d5be61ae2747beb0b1e426d29385cf22cc655ee52c3f35bf120b59",
+    "src/futures_agent_os/decision/submit_trade_plan.py": "4f02a488bc1d8addf1c7722a17ac22504ae7c76cd221c25efe572b97a6c0a986",
+    "src/futures_agent_os/portfolio_risk/risk_constitution.py": "92da621b2e552d4d44c5a08e98698892998a28275fc3de650e1abcc5c9ca277d",
+    "migrations/versions/0030_arch_004_plan_owner.py": "44e002841c862a40441a9356841cc9a339d3c27a8648b65d6c64e7626c7ded81",
+    "tests/integration/test_arch_004_plan_owner_postgresql.py": "8939adbbb025b80e06b649186e8a5440c35a5d7663bd4a6d17f3e92bd7391812",
+    "tests/integration/arch004_market_fixture.py": "a1ce31e1bcd4eb928503d2a5ed96f36abbaea211ce043392ae978fd4f1265c85",
+    "docs/ARCH-004-OWNER-RUNBOOK.md": "fcc5c4290c00d68da90dc5a2b8176119b4d0d3d29f2bf6f636bf0f9e06e108da"
+  }
+}

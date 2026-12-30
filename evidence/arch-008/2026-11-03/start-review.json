@@ -1,0 +1,194 @@
+{
+  "schema_version": "arch008-independent-start-review/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-03T03:48:32.505216+00:00",
+  "verdict": "ACCEPT_PARTIAL_COLLECTION_ONLY",
+  "task_complete": false,
+  "formal_observation_admitted": false,
+  "overall_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "baseline_commit": "ed076e5",
+  "review_scope": [
+    "collector.py",
+    "test_collector.py",
+    "preflight.py/json",
+    "preserve.py/preservation.json and local private manifest/object copies",
+    "session.json",
+    "collector-pid/status/samples",
+    "current leading ROADMAP/HANDOFF start status"
+  ],
+  "validation": {
+    "command": ".venv/bin/python -m pytest -q evidence/arch-008/2026-11-03/test_collector.py",
+    "exit_code": 0,
+    "passed": 5,
+    "includes": "actual server-enforced readonly RR snapshot; scoped producer/quote readback; no business mutations",
+    "reviewer_production_writes": false,
+    "reviewer_external_messages": false,
+    "reviewer_started_or_changed_collector": false
+  },
+  "checks": [
+    {
+      "check": "Formal admission withheld, no missed phases retrospectively counted",
+      "result": "PASS"
+    },
+    {
+      "check": "All12 acceptance rows remain pending and drills unexecuted",
+      "result": "PASS"
+    },
+    {
+      "check": "Current g11 scope/authority/role checks explicitly point-in-time; expired lunch Q4 not current execution evidence",
+      "result": "PASS"
+    },
+    {
+      "check": "Candidate Nov4 exact pin provenance separate from current official corroboration and external auction envelope",
+      "result": "PASS"
+    },
+    {
+      "check": "Collector SELECT-only scoped queries, server readonly+RR, bounded row/time/disk/error outputs",
+      "result": "PASS"
+    },
+    {
+      "check": "Collector single-instance lock and1800 total file lines including earlier attempts",
+      "result": "PASS"
+    },
+    {
+      "check": "Actual PID84279 correct command, detached PPID1 and durable files advancing",
+      "result": "PASS",
+      "evidence": {
+        "first_count": 3,
+        "current_count": 4,
+        "file_advancing": true,
+        "current_bytes": 85210,
+        "status": {
+          "pid": 84279,
+          "sample_count_total_file": 4,
+          "last_sample_at": "2026-11-03 11:47:33.010403+08:00",
+          "state": "RUNNING",
+          "stop_at": "2026-11-04 15:10:00+08:00",
+          "max_samples": 1800,
+          "max_bytes": 67108864,
+          "consecutive_errors": 0,
+          "last_classification": "PARTIAL_BEFORE_CANDIDATE",
+          "no_sleep_prevention": true,
+          "no_auto_restart": true,
+          "task_acceptance": "PENDING"
+        },
+        "latest_observed_at": "2026-11-03 11:47:33.010403+08:00",
+        "gap_seconds": 60.060459,
+        "pid_readback": "84279     1 01:21 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python evidence/arch-008/2026-11-03/collector.py\n"
+      }
+    },
+    {
+      "check": "Preserved7 manifest/object reference closure independently verified",
+      "result": "PASS",
+      "evidence": {
+        "scope": "BOUNDED_PARTIAL_SAMPLE_NOT_FULL_DAY",
+        "full_window_preservation": "PENDING",
+        "closure_count": 7,
+        "checks": [
+          {
+            "dataset_id": "dataset_00000000-0000-7b22-83c2-2d6a5c5987e7",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 2261
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-76ea-9808-ea880e486209",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 659
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-7e9a-a6b5-1c5ea1fc9467",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 364
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-74fb-991d-84e51e892d4f",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 651
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-7b44-b4b2-ed3d49d15251",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 356
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-7c2f-add5-158f6ba4101e",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 658
+          },
+          {
+            "dataset_id": "dataset_00000000-0000-795f-825a-0997ea115191",
+            "manifest_exists": true,
+            "object_exists": true,
+            "object_digest_matches": true,
+            "upstream_preserved": true,
+            "bytes": 363
+          }
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "source_corroboration": [
+    {
+      "url": "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/",
+      "reviewer_independently_opened": true,
+      "finding": "Current primary SHFE page lists AG night auction20:55–21:00, continuous21:00–02:30; day auction08:55–09:00 and continuous09:00–10:15/10:30–11:30/13:30–15:00. Night belongs to following exchange trading date."
+    },
+    {
+      "url": "https://www.shfe.com.cn/services/calenderandholidays/holiday/",
+      "reviewer_independently_opened": true,
+      "finding": "Current2026 listed holiday closures contain no Nov3/4 closure. Ordinary day is an inference, not evidence that no ad-hoc notice exists. Exact date final qualification remains pending pre-envelope."
+    }
+  ],
+  "resolved_issues": [
+    {
+      "finding": "runs/traces missing decision_scope predicate",
+      "resolution": "Added scope predicate and test; five independent tests pass"
+    },
+    {
+      "finding": "Concurrent collectors/count reset could exceed claimed file cap",
+      "resolution": "Added nonblocking flock and prior line count against1800 cap before launch"
+    },
+    {
+      "finding": "Partial start timestamp preceded retained successful baseline",
+      "resolution": "Rebased to first durable successful sample11:45:30; daemon start11:46:32 recorded separately"
+    }
+  ],
+  "open_actionable_issues": [],
+  "limitations": [
+    "This verdict accepts actual partial read-only collection only; all ARCH008 task/full-day acceptance remains pending",
+    "Collector does not certify formal start when envelope arrives; pre-envelope live Q4/service/authority/pin and ad-hoc closures still required",
+    "Sampling has no sleep prevention or auto-restart; actual gaps must be reported, never reconstructed as continuous observation",
+    "Bounded12 runs/48 trace summaries are not exhaustive full model/owner/learning evidence; final acceptance needs exact artifacts and scope counts",
+    "One initial sampling error and one-shot success precede detached process; they are retained and do not imply uninterrupted earlier collection",
+    "Preserved5312 object bytes across7 manifest/object pairs cover one recent Q4 closure only; full-window preservation remains pending before168h TTL",
+    "No natural trade/review/experiment/scoped consumption or fault drills proven; registry/data limitations persist",
+    "Public preservation object paths are abbreviated; successful independent digest/reachability verification used private preservation-raw.json and private local copies",
+    "No repeated global scan/help suite; metadata-only verdict wiring may be added without changing scope or acceptance"
+  ]
+}

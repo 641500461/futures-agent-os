@@ -1,0 +1,203 @@
+{
+  "status": "DEPLOYED",
+  "implementation": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_effort": "NOT_EXPOSED"
+  },
+  "independent_review": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_effort": "NOT_EXPOSED",
+    "status": "ACCEPT",
+    "tests_passed": 85
+  },
+  "source_sha256": "6ea3ec6c487389394682f3ccdaacec5f4c9061f3ebf784c5cc01e28515cbba1e",
+  "diagnosis_read_only": {
+    "grouped_since_resume": [
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_blocked",
+        "count": 6
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_sufficient_defer",
+        "count": 5
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_sufficient_no_trade",
+        "count": 15
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "model_fault",
+        "count": 8
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "other",
+        "count": 1
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_blocked",
+        "count": 3
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_sufficient_defer",
+        "count": 11
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_sufficient_no_trade",
+        "count": 6
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "model_fault",
+        "count": 2
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "other",
+        "count": 1
+      }
+    ],
+    "grouped_today": [
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_blocked",
+        "count": 2
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_sufficient_defer",
+        "count": 3
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "data_sufficient_no_trade",
+        "count": 6
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "model_fault",
+        "count": 2
+      },
+      {
+        "instrument": "DCE.I2701",
+        "cause": "other",
+        "count": 1
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_blocked",
+        "count": 2
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_sufficient_defer",
+        "count": 5
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "data_sufficient_no_trade",
+        "count": 4
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "model_fault",
+        "count": 2
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "cause": "other",
+        "count": 1
+      }
+    ],
+    "errors": [
+      {
+        "task_key": "main_select",
+        "cause": "LocalProviderDeadlineExceeded",
+        "count": 5
+      },
+      {
+        "task_key": "main_select",
+        "cause": "ValueError",
+        "count": 3
+      },
+      {
+        "task_key": "main_synthesize",
+        "cause": "LocalProviderDeadlineExceeded",
+        "count": 2
+      }
+    ],
+    "exit_stage": [
+      {
+        "ready": 0,
+        "owner_submissions": 0,
+        "owner_orders": 0,
+        "total": 58
+      }
+    ],
+    "orders": [
+      {
+        "new_orders": 0,
+        "working_orders": 0,
+        "last_order": "2026-11-11 13:37:04.668051+08:00"
+      }
+    ],
+    "observed_at": "2026-12-01 11:39:27.534824+08:00"
+  },
+  "replay_read_only": {
+    "observed_source_read_seconds": 0.5757632079767063,
+    "previews": {
+      "quote_gap_warmup": {
+        "run_count": 1,
+        "orders": 0,
+        "fills": 0,
+        "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n这批1轮中，0轮形成可推进的候选。\n分析结束时间：11月30日 13:30（北京时间）\n\n生猪：新增1轮分析。\n• 暂缓1轮；最近13:30。\n  看了什么：盘口采样1次；买一10035（5手）／卖一10040（45手）；1分钟K线0根；5分钟K线0根。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；只有1次盘口快照，样本不足，无法判断挂单差异能否持续或在扣除成本后形成交易机会。"
+      },
+      "morning_failures": {
+        "run_count": 14,
+        "orders": 0,
+        "fills": 0,
+        "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n这批14轮中，0轮形成可推进的候选。\n分析结束时间：12月01日 09:09—10:00（北京时间）\n\n生猪：新增7轮分析。\n• 主动不交易2轮；最近10:00。\n  看了什么：盘口采样16次；买一9920（15手）／卖一9925（23手）；1分钟K线24根；5分钟K线11根；采样买一/卖一首→末：9910/9915→9920/9925（报价，非成交）；1分钟K线窗口首根开盘9915→末根收盘9930。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；尚未证明扣除手续费和滑点后仍有足够优势。\n• 暂缓2轮；最近09:40。\n  看了什么：盘口采样16次；买一9900（52手）／卖一9905（2手）；1分钟K线24根；5分钟K线7根；采样买一/卖一首→末：9945/9950→9900/9905（报价，非成交）；1分钟K线窗口首根开盘9950→末根收盘9890。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；原判断摘录（未自动翻译）：“The registered current-quote contract is data-sufficient for analysis only.”。\n• 模型异常2轮；最近09:22。\n  看了什么：当时冻结资料：盘口采样15次；买一9970（36手）／卖一9975（1手）；1分钟K线19根；5分钟K线3根；采样买一/卖一首→末：9990/9995→9970/9975（报价，非成交）；1分钟K线窗口首根开盘9975→末根收盘9965。\n  停在哪：分析未完成，未记录关联模拟订单。\n  为什么：模型调用或结果校验未通过，分析未完成。\n• 分析未完成或结论待核实1轮；最近09:09。\n  看了什么：当时冻结资料：盘口采样1次；买一9990（16手）／卖一9995（16手）；1分钟K线4根；5分钟K线0根；1分钟K线窗口首根开盘9975→末根收盘9975。\n  停在哪：分析未完成，未记录关联模拟订单。\n  为什么：本轮未形成可确认的分析结论，具体原因需查看运行记录。\n\n铁矿石：新增7轮分析。\n• 主动不交易2轮；最近10:00。\n  看了什么：盘口采样16次；买一663.5（69手）／卖一664（520手）；1分钟K线24根；5分钟K线11根；采样买一/卖一首→末：663/663.5→663.5/664（报价，非成交）；1分钟K线窗口首根开盘665.5→末根收盘663.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；现有研究尚未支持有目标、退出和止损依据且可覆盖成本的方向判断。\n• 暂缓2轮；最近09:40。\n  看了什么：盘口采样16次；买一664.5（558手）／卖一665（384手）；1分钟K线24根；5分钟K线7根；采样买一/卖一首→末：663.5/664→664.5/665（报价，非成交）；1分钟K线窗口首根开盘663.5→末根收盘664.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；报价窗口未达到本轮策略所需的数据条件。\n• 模型异常2轮；最近09:22。\n  看了什么：当时冻结资料：盘口采样13次；买一664.5（737手）／卖一665（397手）；1分钟K线19根；5分钟K线3根；采样买一/卖一首→末：663.5/664→664.5/665（报价，非成交）；1分钟K线窗口首根开盘663→末根收盘664.5。\n  停在哪：分析未完成，未记录关联模拟订单。\n  为什么：模型调用或结果校验未通过，分析未完成。\n• 分析未完成或结论待核实1轮；最近09:09。\n  看了什么：当时冻结资料：盘口采样1次；买一664（287手）／卖一664.5（371手）；1分钟K线0根；5分钟K线0根。\n  停在哪：分析未完成，未记录关联模拟订单。\n  为什么：本轮未形成可确认的分析结论，具体原因需查看运行记录。"
+      },
+      "reported_generic_digest": {
+        "run_count": 10,
+        "orders": 0,
+        "fills": 0,
+        "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n这批10轮中，0轮形成可推进的候选。\n分析结束时间：12月01日 10:10—11:00（北京时间）\n\n生猪：新增5轮分析。\n• 主动不交易2轮；最近11:00。\n  看了什么：盘口采样16次；买一9930（25手）／卖一9935（31手）；1分钟K线24根；5分钟K线5根；采样买一/卖一首→末：9955/9960→9930/9935（报价，非成交）；1分钟K线窗口首根开盘9915→末根收盘9930。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；原判断未确认扣除成本后仍有空间的延续或反转机会。\n• 暂缓3轮；最近10:51。\n  看了什么：盘口采样15次；买一9950（99手）／卖一9955（50手）；1分钟K线19根；5分钟K线3根；采样买一/卖一首→末：9915/9920→9950/9955（报价，非成交）；1分钟K线窗口首根开盘9915→末根收盘9955。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；历史买价不能作为已验证的退出位置；原判断假设从卖一9955做多、按历史买一9965退出，扣手续费后约96元/手，尚未计滑点；原判断指出入场和退出各多承受1跳不利滑点即转为负值。\n\n铁矿石：新增5轮分析。\n• 主动不交易3轮；最近11:00。\n  看了什么：盘口采样16次；买一663.5（162手）／卖一664（847手）；1分钟K线24根；5分钟K线5根；采样买一/卖一首→末：663.5/664→663.5/664（报价，非成交）；1分钟K线窗口首根开盘665→末根收盘664.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；盘口差异未能确认持续做空信号。\n• 暂缓2轮；最近10:51。\n  看了什么：盘口采样16次；买一663.5（404手）／卖一664（347手）；1分钟K线19根；5分钟K线3根；采样买一/卖一首→末：665/665.5→663.5/664（报价，非成交）；1分钟K线窗口首根开盘664→末根收盘663.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；原判断对照观察过的价位，假设多空退出在扣费前均无价差收益。"
+      },
+      "market_latest": {
+        "run_count": 4,
+        "orders": 0,
+        "fills": 0,
+        "preview": "Main 运行简报（仅研究与模拟）\n这批分析没有触发模拟下单或成交。\n这批4轮中，0轮形成可推进的候选。\n分析结束时间：12月01日 11:10—11:22（北京时间）\n\n生猪：新增2轮分析。\n• 暂缓2轮；最近11:21。\n  看了什么：盘口采样14次；买一9865（43手）／卖一9870（42手）；1分钟K线24根；5分钟K线9根；采样买一/卖一首→末：9890/9895→9865/9870（报价，非成交）；1分钟K线窗口首根开盘9950→末根收盘9870。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；原判断摘录（未自动翻译）：“Strategy deferred without producing a candidate: the earlier selloff is countered by the latest rebound, and the unchanged, nearly balanced 9865/9870 sampled quote confirms neither renewed downside nor a long breakout.”。\n\n铁矿石：新增2轮分析。\n• 主动不交易1轮；最近11:10。\n  看了什么：盘口采样16次；买一664.5（164手）／卖一665（636手）；1分钟K线24根；5分钟K线7根；采样买一/卖一首→末：664/664.5→664.5/665（报价，非成交）；1分钟K线窗口首根开盘664→末根收盘664.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；现有研究尚未支持有目标、退出和止损依据且可覆盖成本的方向判断。\n• 暂缓1轮；最近11:22。\n  看了什么：盘口采样16次；买一661.5（1194手）／卖一662（156手）；1分钟K线24根；5分钟K线10根；采样买一/卖一首→末：664.5/665→661.5/662（报价，非成交）；1分钟K线窗口首根开盘663.5→末根收盘662.5。\n  停在哪：研究尚未形成可推进的交易候选，未进入完整交易计划阶段。\n  为什么：未找到符合条件的交易机会；原判断摘录（未自动翻译）：“The exact DCE.I2701 quote contract is data-sufficient, but Strategy deferred: neither direction has a supported entry, exit and stop.”。"
+      }
+    }
+  },
+  "channel_reload": {
+    "status": "FEISHU_RELOADED",
+    "observed_at": "2026-12-01T03:44:13.983738+00:00",
+    "old_pid": 9031,
+    "new_pid": 18091,
+    "source_projection_startup": "NO_DEGRADATION_OBSERVED",
+    "durable_projection_bindings": 3,
+    "routing_file_preserved": true,
+    "direct_messages_sent_by_repair": 0
+  },
+  "main_pid": 33719,
+  "regression": {
+    "passed": 2223,
+    "skipped": 2,
+    "isolated_postgresql_passed": 1
+  },
+  "natural_delivery": "PENDING_NEXT_SCHEDULED_DIGEST"
+}

@@ -1,0 +1,1026 @@
+{
+  "claimed_manifests": [
+    {
+      "attempt_number": 1,
+      "confirmation_scope": "COMPACT_NOTIFICATION_MANIFEST_AND_LINKED_SOURCE_HASH",
+      "content_sha256": "c4d390f418f430f501dd61ee4467dedba0f7bb4ecb25399ee113bda072b62156",
+      "created_at": "2026-10-30T11:09:37.719885+08:00",
+      "delivery_level": "ATTEMPTED",
+      "lease_expires_at": "2026-10-30T11:10:37.757472+08:00",
+      "notification": {
+        "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+        "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+        "decision_scope": "channel-research",
+        "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+        "source": {
+          "direction": "SHORT",
+          "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+          "fee": "1.00",
+          "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+          "fill_model": "L1_QUOTE_STOP_V1",
+          "instrument": "SHFE.AG2606",
+          "kind": "EXIT_FILL",
+          "ledger_refs": [
+            "00000000-0000-7b84-802f-c256dd0c800b",
+            "00000000-0000-7ec8-8690-b63b788641ca"
+          ],
+          "order_id": "00000000-0000-7c8a-ba47-d0d81e2fe077",
+          "price": "5988.0",
+          "quantity": "1",
+          "source_ref": "execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096",
+          "source_sha256": "06f11e6df6fd45cdad572e34df7987f1f8d4a145807ad9f3140158009436af8c",
+          "trading_date": "2026-10-30",
+          "trading_date_status": "OWNER_RECORDED"
+        },
+        "text": "futures-agent-os 模拟 | EXIT_FILL | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096 | trading_date=2026-10-30"
+      },
+      "outbox_id": "121579c9-b218-43db-8412-3be26f54d80e",
+      "severity": "TRADE",
+      "worker_id": "bot-session-1"
+    },
+    {
+      "attempt_number": 1,
+      "confirmation_scope": "COMPACT_NOTIFICATION_MANIFEST_AND_LINKED_SOURCE_HASH",
+      "content_sha256": "5cde674c248b914187981ca2a6a3166c1f241f06f3085d177ee0fa69cda78c16",
+      "created_at": "2026-10-30T11:09:37.719885+08:00",
+      "delivery_level": "ATTEMPTED",
+      "lease_expires_at": "2026-10-30T11:10:37.757472+08:00",
+      "notification": {
+        "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+        "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+        "decision_scope": "channel-research",
+        "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+        "source": {
+          "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+          "kind": "PLAN_RESOLUTION",
+          "outcome": "RESOLVED",
+          "reason": "CURRENT_PRICE_INTEGER_LOTS_STRUCTURE_STOP_PRESERVED",
+          "requested": {
+            "direction": "LONG",
+            "entry_price": "6001",
+            "max_loss": "1000",
+            "quantity": "4",
+            "stop_price": "5990"
+          },
+          "resolved": {
+            "direction": "LONG",
+            "entry_price": "6001.0",
+            "max_loss": "165.0",
+            "quantity": "1",
+            "stop_price": "5990"
+          },
+          "source_ref": "arch-intent:arch006-plan",
+          "source_sha256": "881c2ed2b8a5dd924810e1150b46fe92fcfd2e77fbc695bedab2c890c21ffa83",
+          "trading_date": "2026-10-30",
+          "trading_date_status": "OWNER_RECORDED"
+        },
+        "text": "futures-agent-os 模拟 | PLAN_RESOLUTION | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=arch-intent:arch006-plan | trading_date=2026-10-30"
+      },
+      "outbox_id": "72eebbc4-e634-4a72-9295-a741d06c3fe6",
+      "severity": "TRADE",
+      "worker_id": "bot-session-1"
+    },
+    {
+      "attempt_number": 1,
+      "confirmation_scope": "COMPACT_NOTIFICATION_MANIFEST_AND_LINKED_SOURCE_HASH",
+      "content_sha256": "136dabd0ef8fe829f315c0ba35e68f0c732979bfc8ce1d52c059a562ee27b96a",
+      "created_at": "2026-10-30T11:09:37.719885+08:00",
+      "delivery_level": "ATTEMPTED",
+      "lease_expires_at": "2026-10-30T11:10:37.757472+08:00",
+      "notification": {
+        "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+        "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+        "decision_scope": "channel-research",
+        "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+        "source": {
+          "direction": "LONG",
+          "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+          "fee": "1.00",
+          "fill_id": "00000000-0000-7621-a663-c66c690528a7",
+          "fill_model": "L1_QUOTE_MARKET_V1",
+          "instrument": "SHFE.AG2606",
+          "kind": "ENTRY_FILL",
+          "ledger_refs": [
+            "00000000-0000-7af7-a34c-e764aa3a24c1"
+          ],
+          "order_id": "00000000-0000-7097-84fd-dd1dcec41d35",
+          "price": "6001.0",
+          "quantity": "1",
+          "source_ref": "execution-fill:00000000-0000-7621-a663-c66c690528a7",
+          "source_sha256": "aa0c4a47597477c9c6eb98da17e5a00870ba2ad0887a0f5ee669276592fef47d",
+          "trading_date": "2026-10-30",
+          "trading_date_status": "OWNER_RECORDED"
+        },
+        "text": "futures-agent-os 模拟 | ENTRY_FILL | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=execution-fill:00000000-0000-7621-a663-c66c690528a7 | trading_date=2026-10-30"
+      },
+      "outbox_id": "afdf061d-cba0-4817-8cc0-eed9a8962712",
+      "severity": "TRADE",
+      "worker_id": "bot-session-1"
+    }
+  ],
+  "delivery_records": [
+    {
+      "delivery_attempts": 1,
+      "delivery_level": "SENT",
+      "delivery_state": "DELIVERED",
+      "outbox_id": "121579c9-b218-43db-8412-3be26f54d80e",
+      "payload": {
+        "channel": "grok",
+        "conversation_id": "futures-agent-os",
+        "idempotency_key": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096",
+        "payload": {
+          "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+          "binding_key": "ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651",
+          "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+          "decision_scope": "channel-research",
+          "delivery_boundary": "PULL_ONLY_BOT_CONFIRMATION_MAX_SENT",
+          "provider_ack_supported": false,
+          "schema": "arch006.grok-source.v1",
+          "source": {
+            "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+            "facts": {
+              "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+              "direction": "SHORT",
+              "fee": "1.00",
+              "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+              "fill_model": "L1_QUOTE_STOP_V1",
+              "filled_at": "2026-10-30 11:09:41.545081+08:00",
+              "instrument": "SHFE.AG2606",
+              "ledger": [
+                {
+                  "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                  "amount": -1.0,
+                  "currency": "CNY",
+                  "entry_id": "00000000-0000-7b84-802f-c256dd0c800b",
+                  "entry_type": "FEE",
+                  "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+                  "recorded_at": "2026-10-30T11:09:41.545081+08:00"
+                },
+                {
+                  "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                  "amount": -195.0,
+                  "currency": "CNY",
+                  "entry_id": "00000000-0000-7ec8-8690-b63b788641ca",
+                  "entry_type": "REALIZED_PNL",
+                  "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+                  "recorded_at": "2026-10-30T11:09:41.545081+08:00"
+                }
+              ],
+              "order_id": "00000000-0000-7c8a-ba47-d0d81e2fe077",
+              "order_source": "local-simulation:protection",
+              "plan_id": "01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "price": "5988.0",
+              "quantity": "1",
+              "request_key": "protection:00000000-0000-732f-bd1e-9ed16222c72e:market_snapshot_01a18ac8-cc2c-74c8-9692-ed760b47fe56",
+              "rule_id": "01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+              "rule_version": 1,
+              "snapshot_id": "01a18ac8-cc2c-74c8-9692-ed760b47fe56",
+              "source_ref": "local-simulation:protection",
+              "trading_date": "2026-10-30"
+            },
+            "kind": "EXIT_FILL",
+            "severity": "TRADE",
+            "source_ref": "execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096",
+            "source_sha256": "06f11e6df6fd45cdad572e34df7987f1f8d4a145807ad9f3140158009436af8c",
+            "trading_date": "2026-10-30",
+            "trading_date_status": "OWNER_RECORDED"
+          },
+          "supervision_card": {
+            "card_id": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096",
+            "config": {
+              "wide_screen_mode": true
+            },
+            "content_digest": "818c390e923a92f843b85d332d0e1edcb290a7ea3c119f97b7596985c4c46785",
+            "elements": [
+              {
+                "content": "Facts: execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096, sha256:06f11e6df6fd45cdad572e34df7987f1f8d4a145807ad9f3140158009436af8c",
+                "tag": "markdown"
+              }
+            ],
+            "header": {
+              "template": "trade",
+              "title": {
+                "content": "futures-agent-os 模拟 | EXIT_FILL",
+                "tag": "plain_text"
+              }
+            }
+          },
+          "user_read_supported": false
+        },
+        "severity": "TRADE",
+        "text": "futures-agent-os 模拟 | EXIT_FILL | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096 | trading_date=2026-10-30"
+      },
+      "payload_sha256": "c4d390f418f430f501dd61ee4467dedba0f7bb4ecb25399ee113bda072b62156",
+      "provider_ack": false,
+      "receipt_ref": "grok-bot-read:121579c9-b218-43db-8412-3be26f54d80e",
+      "severity": "TRADE",
+      "user_read": false
+    },
+    {
+      "delivery_attempts": 1,
+      "delivery_level": "SENT",
+      "delivery_state": "DELIVERED",
+      "outbox_id": "72eebbc4-e634-4a72-9295-a741d06c3fe6",
+      "payload": {
+        "channel": "grok",
+        "conversation_id": "futures-agent-os",
+        "idempotency_key": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:arch-intent:arch006-plan",
+        "payload": {
+          "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+          "binding_key": "ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651",
+          "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+          "decision_scope": "channel-research",
+          "delivery_boundary": "PULL_ONLY_BOT_CONFIRMATION_MAX_SENT",
+          "provider_ack_supported": false,
+          "schema": "arch006.grok-source.v1",
+          "source": {
+            "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+            "facts": {
+              "execution_facts": {
+                "account_cash": "1000000",
+                "account_config": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+                "account_updated_at": "2026-10-30 11:09:37.545081+08:00",
+                "binding": "3cfdaf585908e50b70d08f4c244747a390455323de70ca071557b903061f83ce",
+                "canonical_submission": {
+                  "basis": {
+                    "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                    "actor_audit_ref": "audit://mandate-preflight",
+                    "approval_token": null,
+                    "approval_valid_from_at": null,
+                    "approval_valid_until_at": null,
+                    "authorized_action": "OPEN",
+                    "authorized_quantity": "1",
+                    "basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+                    "created_at": "2026-10-30T03:09:37.545081Z",
+                    "expires_at": "2026-10-30T03:29:37.545081Z",
+                    "instrument": "SHFE.AG2606",
+                    "issued_by": "system:autonomy-gate",
+                    "kind": "MANDATE",
+                    "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "plan_version": 1,
+                    "schema_version": "1.0",
+                    "scope_snapshot_hash": "9018144bb2155f36db607c14552a967b86312a31b5cb0cc7ac0c994451a714d2",
+                    "session": "DAY",
+                    "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+                    "source_id": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+                    "source_ref": "source:v2",
+                    "source_version": 1,
+                    "status": "ACTIVE",
+                    "strategy": "strategy:test"
+                  },
+                  "execution_plan": {
+                    "authorization_receipt_id": "autonomy_gate_receipt_00000000-0000-7713-9d90-12778c817363",
+                    "created_at": "2026-10-30T03:09:37.545081Z",
+                    "execution_plan_id": "execution_plan_00000000-0000-799d-96e5-6aecd1e37b88",
+                    "limit_price": "6001.0",
+                    "order_type": "MARKET",
+                    "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "protection_mandate_id": "protection_mandate_00000000-0000-7691-89e9-8b45d1c38ef8",
+                    "quantity": "1",
+                    "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+                    "risk_decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+                    "risk_decision_plan_version": 1,
+                    "schema_version": "1.0",
+                    "source_ref": "source:v2",
+                    "stop_price": null,
+                    "version": 1
+                  },
+                  "protection": {
+                    "issued_at": "2026-10-30T03:09:37.545081Z",
+                    "mandate_id": "protection_mandate_00000000-0000-7691-89e9-8b45d1c38ef8",
+                    "max_loss": "165.0",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "risk_decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+                    "risk_decision_plan_version": 1,
+                    "schema_version": "1.0",
+                    "source_ref": "source:v2",
+                    "stop_price": "5990",
+                    "version": 1
+                  },
+                  "receipt": {
+                    "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                    "action": "OPEN",
+                    "basis_hash": "23a819e583bc2795c5d96a2d09fc0b69be9567653bf88067e4993bc65580e20f",
+                    "basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+                    "environment_policy_ref": "environment://simulation-only",
+                    "execution_origin": "AUTONOMOUS_AGENT",
+                    "expires_at": "2026-10-30T03:10:07.545081Z",
+                    "instrument": "SHFE.AG2606",
+                    "issuance_registry_id": "receipt_issuance_registry_01a18ac8-cbf2-7089-aece-a6b6e72bd0c1",
+                    "issued_at": "2026-10-30T03:09:37.545081Z",
+                    "manual_actor_ref": null,
+                    "mode_binding_hash": "3cfdaf585908e50b70d08f4c244747a390455323de70ca071557b903061f83ce",
+                    "mode_binding_id": "mode_binding_01a18ac8-cb9b-7094-9e9a-87bde7505447",
+                    "mode_binding_version": 1,
+                    "nonce": "receipt_nonce_00000000-0000-7ee0-9c16-58405b860b9b",
+                    "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "plan_version": 1,
+                    "quantity": "1",
+                    "receipt_id": "autonomy_gate_receipt_00000000-0000-7713-9d90-12778c817363",
+                    "reservation_hash": "6af6ab96606b68e6936998bafbd67cc8c04031007f96ef49f22f68ec80ea762e",
+                    "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+                    "run_versions_hash": "a0294446e7a7b0549f11876e175f50977f3eff79228089082c3b98853c4957ab",
+                    "schema_version": "1.0",
+                    "session": "DAY",
+                    "snapshot_hash": "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+                    "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+                    "source_id": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+                    "source_ref": "source:v2",
+                    "source_version": 1,
+                    "strategy": "strategy:test"
+                  },
+                  "reservation": {
+                    "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                    "action": "OPEN",
+                    "authorization_basis_hash": "23a819e583bc2795c5d96a2d09fc0b69be9567653bf88067e4993bc65580e20f",
+                    "authorization_basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+                    "expires_at": "2026-10-30T03:10:07.545081Z",
+                    "instrument": "SHFE.AG2606",
+                    "margin": "10801.800",
+                    "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "plan_version": 1,
+                    "quantity": "1",
+                    "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+                    "risk_constitution_ceiling": "1000",
+                    "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+                    "risk_constitution_ref": "risk://v2",
+                    "risk_constitution_version": 1,
+                    "risk_dimensions": [
+                      [
+                        "action",
+                        "OPEN"
+                      ],
+                      [
+                        "direction",
+                        "LONG"
+                      ],
+                      [
+                        "instrument",
+                        "SHFE.AG2606"
+                      ],
+                      [
+                        "strategy",
+                        "strategy:test"
+                      ]
+                    ],
+                    "session": "DAY",
+                    "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+                    "source_kind": "MANDATE",
+                    "source_ref": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+                    "state_version": 2,
+                    "status": "CONSUMED",
+                    "strategy": "strategy:test",
+                    "version": 2,
+                    "worst_case_loss": "165.0"
+                  },
+                  "risk": {
+                    "approved_quantity": "1",
+                    "decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+                    "issued_at": "2026-10-30T03:09:37.545081Z",
+                    "margin": "10801.800",
+                    "max_loss": "165.0",
+                    "outcome": "APPROVE",
+                    "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+                    "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                    "plan_version": 1,
+                    "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+                    "risk_constitution_ref": "risk://v2",
+                    "risk_constitution_version": 1,
+                    "rule_refs": [
+                      "RISK_WITHIN_LIMITS"
+                    ],
+                    "schema_version": "1.0",
+                    "source_ref": "source:v2",
+                    "version": 1
+                  }
+                },
+                "mandate": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+                "observed_at": "2026-10-30T03:09:37.545081Z",
+                "requested_preflight": "MANDATE_AUTHORIZED",
+                "risk": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+                "rule_id": "contract_rule_01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+                "rule_version": 1,
+                "snapshot": "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+              },
+              "order_id": "00000000-0000-7097-84fd-dd1dcec41d35",
+              "outcome": "RESOLVED",
+              "reason": "CURRENT_PRICE_INTEGER_LOTS_STRUCTURE_STOP_PRESERVED",
+              "recorded_at": "2026-10-30 11:09:37.545081+08:00",
+              "request_key": "arch006-plan",
+              "requested": {
+                "critic_plan_hash": "6a854cde6230cabf95606908c3a360fa7d69748616e352bf2146d94376a17f57",
+                "critic_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe69d694dcc8",
+                "entry_kind": "MARKET_WITHIN_BAND",
+                "entry_lower": "5990",
+                "entry_upper": "6010",
+                "plan": {
+                  "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                  "action": "OPEN",
+                  "created_at": "2026-10-30T03:09:37.545081Z",
+                  "direction": "LONG",
+                  "entry_price": "6001",
+                  "evidence_refs": [
+                    "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+                  ],
+                  "expires_at": "2026-10-30T03:29:37.545081Z",
+                  "instrument": "SHFE.AG2606",
+                  "invalidation": "support breaks",
+                  "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                  "protection": {
+                    "created_at": "2026-10-30T03:09:37.545081Z",
+                    "intent_id": "protection_intent_01a18ac8-cbd1-7246-9620-7a25b97e2d60",
+                    "max_loss": "1000",
+                    "schema_version": "1.0",
+                    "source_ref": "source:v2",
+                    "stop_price": "5990",
+                    "take_profit_price": null,
+                    "time_limit_at": null,
+                    "version": 1
+                  },
+                  "quantity": "4",
+                  "schema_version": "1.0",
+                  "snapshot_ref": "sha256:0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+                  "source_ref": "source:v2",
+                  "status": "DRAFT",
+                  "strategy_ref": "strategy:test",
+                  "thesis": "support holds",
+                  "version": 1
+                },
+                "portfolio_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe6aeb6c892d",
+                "protection_kind": "ABSOLUTE_PRICE",
+                "risk_analysis_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe6b2ad662f5",
+                "schema_version": "arch-full-trade-intent/1",
+                "target_risk": "1000",
+                "thesis_predicate": {
+                  "metric": "bid",
+                  "operator": "LT",
+                  "threshold": "5995",
+                  "version": 1
+                }
+              },
+              "requested_sha256": "8051c2036aa283bcb1ae3bd25a6c494e39318c05c19d19e4d91320ae76912ee5",
+              "resolved": {
+                "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                "action": "OPEN",
+                "created_at": "2026-10-30T03:09:37.545081Z",
+                "direction": "LONG",
+                "entry_price": "6001.0",
+                "evidence_refs": [
+                  "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+                ],
+                "expires_at": "2026-10-30T03:10:07.545081Z",
+                "instrument": "SHFE.AG2606",
+                "invalidation": "support breaks",
+                "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+                "protection": {
+                  "created_at": "2026-10-30T03:09:37.545081Z",
+                  "intent_id": "protection_intent_01a18ac8-cbd1-7246-9620-7a25b97e2d60",
+                  "max_loss": "165.0",
+                  "schema_version": "1.0",
+                  "source_ref": "source:v2",
+                  "stop_price": "5990",
+                  "take_profit_price": null,
+                  "time_limit_at": null,
+                  "version": 1
+                },
+                "quantity": "1",
+                "schema_version": "1.0",
+                "snapshot_ref": "sha256:0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+                "source_ref": "source:v2",
+                "status": "DRAFT",
+                "strategy_ref": "strategy:test",
+                "thesis": "support holds",
+                "version": 1
+              },
+              "trading_date": "2026-10-30"
+            },
+            "kind": "PLAN_RESOLUTION",
+            "severity": "TRADE",
+            "source_ref": "arch-intent:arch006-plan",
+            "source_sha256": "881c2ed2b8a5dd924810e1150b46fe92fcfd2e77fbc695bedab2c890c21ffa83",
+            "trading_date": "2026-10-30",
+            "trading_date_status": "OWNER_RECORDED"
+          },
+          "supervision_card": {
+            "card_id": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:arch-intent:arch006-plan",
+            "config": {
+              "wide_screen_mode": true
+            },
+            "content_digest": "c72ecf95ba3cfca97a9a86e5790ae690b553e7141bbcdd374c60876bb969a0e6",
+            "elements": [
+              {
+                "content": "Facts: arch-intent:arch006-plan, sha256:881c2ed2b8a5dd924810e1150b46fe92fcfd2e77fbc695bedab2c890c21ffa83",
+                "tag": "markdown"
+              }
+            ],
+            "header": {
+              "template": "trade",
+              "title": {
+                "content": "futures-agent-os 模拟 | PLAN_RESOLUTION",
+                "tag": "plain_text"
+              }
+            }
+          },
+          "user_read_supported": false
+        },
+        "severity": "TRADE",
+        "text": "futures-agent-os 模拟 | PLAN_RESOLUTION | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=arch-intent:arch006-plan | trading_date=2026-10-30"
+      },
+      "payload_sha256": "5cde674c248b914187981ca2a6a3166c1f241f06f3085d177ee0fa69cda78c16",
+      "provider_ack": false,
+      "receipt_ref": "grok-bot-read:72eebbc4-e634-4a72-9295-a741d06c3fe6",
+      "severity": "TRADE",
+      "user_read": false
+    },
+    {
+      "delivery_attempts": 1,
+      "delivery_level": "SENT",
+      "delivery_state": "DELIVERED",
+      "outbox_id": "afdf061d-cba0-4817-8cc0-eed9a8962712",
+      "payload": {
+        "channel": "grok",
+        "conversation_id": "futures-agent-os",
+        "idempotency_key": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:execution-fill:00000000-0000-7621-a663-c66c690528a7",
+        "payload": {
+          "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+          "binding_key": "ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651",
+          "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+          "decision_scope": "channel-research",
+          "delivery_boundary": "PULL_ONLY_BOT_CONFIRMATION_MAX_SENT",
+          "provider_ack_supported": false,
+          "schema": "arch006.grok-source.v1",
+          "source": {
+            "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+            "facts": {
+              "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+              "direction": "LONG",
+              "fee": "1.00",
+              "fill_id": "00000000-0000-7621-a663-c66c690528a7",
+              "fill_model": "L1_QUOTE_MARKET_V1",
+              "filled_at": "2026-10-30 11:09:39.545081+08:00",
+              "instrument": "SHFE.AG2606",
+              "ledger": [
+                {
+                  "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+                  "amount": -1.0,
+                  "currency": "CNY",
+                  "entry_id": "00000000-0000-7af7-a34c-e764aa3a24c1",
+                  "entry_type": "FEE",
+                  "fill_id": "00000000-0000-7621-a663-c66c690528a7",
+                  "recorded_at": "2026-10-30T11:09:39.545081+08:00"
+                }
+              ],
+              "order_id": "00000000-0000-7097-84fd-dd1dcec41d35",
+              "order_source": "local-simulation:grok-002",
+              "plan_id": "01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "price": "6001.0",
+              "quantity": "1",
+              "request_key": "arch:arch006-plan",
+              "rule_id": "01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+              "rule_version": 1,
+              "snapshot_id": "01a18ac8-cc1a-7294-9ae4-ec306c22f110",
+              "source_ref": "local-simulation:quote",
+              "trading_date": "2026-10-30"
+            },
+            "kind": "ENTRY_FILL",
+            "severity": "TRADE",
+            "source_ref": "execution-fill:00000000-0000-7621-a663-c66c690528a7",
+            "source_sha256": "aa0c4a47597477c9c6eb98da17e5a00870ba2ad0887a0f5ee669276592fef47d",
+            "trading_date": "2026-10-30",
+            "trading_date_status": "OWNER_RECORDED"
+          },
+          "supervision_card": {
+            "card_id": "arch006:ca157adbef64e75997d536468ec3bfcc18e42457063f1aedb14db0a43a66a651:execution-fill:00000000-0000-7621-a663-c66c690528a7",
+            "config": {
+              "wide_screen_mode": true
+            },
+            "content_digest": "c99d8ea72253030efc990d80ab1eb1413bca656ea1c476a9d525de43848e0e62",
+            "elements": [
+              {
+                "content": "Facts: execution-fill:00000000-0000-7621-a663-c66c690528a7, sha256:aa0c4a47597477c9c6eb98da17e5a00870ba2ad0887a0f5ee669276592fef47d",
+                "tag": "markdown"
+              }
+            ],
+            "header": {
+              "template": "trade",
+              "title": {
+                "content": "futures-agent-os 模拟 | ENTRY_FILL",
+                "tag": "plain_text"
+              }
+            }
+          },
+          "user_read_supported": false
+        },
+        "severity": "TRADE",
+        "text": "futures-agent-os 模拟 | ENTRY_FILL | ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH | source_ref=execution-fill:00000000-0000-7621-a663-c66c690528a7 | trading_date=2026-10-30"
+      },
+      "payload_sha256": "136dabd0ef8fe829f315c0ba35e68f0c732979bfc8ce1d52c059a562ee27b96a",
+      "provider_ack": false,
+      "receipt_ref": "grok-bot-read:afdf061d-cba0-4817-8cc0-eed9a8962712",
+      "severity": "TRADE",
+      "user_read": false
+    }
+  ],
+  "receipts": [
+    {
+      "acknowledged_at": "2026-10-30 11:09:37.763688+08:00",
+      "attempt_number": 1,
+      "content_sha256": "c4d390f418f430f501dd61ee4467dedba0f7bb4ecb25399ee113bda072b62156",
+      "delivery_level": "SENT",
+      "outbox_id": "121579c9-b218-43db-8412-3be26f54d80e",
+      "receipt_ref": "grok-bot-read:121579c9-b218-43db-8412-3be26f54d80e",
+      "worker_id": "bot-session-1"
+    },
+    {
+      "acknowledged_at": "2026-10-30 11:09:37.767555+08:00",
+      "attempt_number": 1,
+      "content_sha256": "5cde674c248b914187981ca2a6a3166c1f241f06f3085d177ee0fa69cda78c16",
+      "delivery_level": "SENT",
+      "outbox_id": "72eebbc4-e634-4a72-9295-a741d06c3fe6",
+      "receipt_ref": "grok-bot-read:72eebbc4-e634-4a72-9295-a741d06c3fe6",
+      "worker_id": "bot-session-1"
+    },
+    {
+      "acknowledged_at": "2026-10-30 11:09:37.770392+08:00",
+      "attempt_number": 1,
+      "content_sha256": "136dabd0ef8fe829f315c0ba35e68f0c732979bfc8ce1d52c059a562ee27b96a",
+      "delivery_level": "SENT",
+      "outbox_id": "afdf061d-cba0-4817-8cc0-eed9a8962712",
+      "receipt_ref": "grok-bot-read:afdf061d-cba0-4817-8cc0-eed9a8962712",
+      "worker_id": "bot-session-1"
+    }
+  ],
+  "scope": "ISOLATED_SYNTHETIC_OWNER_AND_SIMULATED_BOT_ACK_TEST_ONLY_NOT_REAL_CHANNEL_PROOF",
+  "source_refs": [
+    "arch-intent:arch006-plan",
+    "execution-fill:00000000-0000-7621-a663-c66c690528a7",
+    "execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096"
+  ],
+  "sources": [
+    {
+      "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+      "facts": {
+        "execution_facts": {
+          "account_cash": "1000000",
+          "account_config": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+          "account_updated_at": "2026-10-30 11:09:37.545081+08:00",
+          "binding": "3cfdaf585908e50b70d08f4c244747a390455323de70ca071557b903061f83ce",
+          "canonical_submission": {
+            "basis": {
+              "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+              "actor_audit_ref": "audit://mandate-preflight",
+              "approval_token": null,
+              "approval_valid_from_at": null,
+              "approval_valid_until_at": null,
+              "authorized_action": "OPEN",
+              "authorized_quantity": "1",
+              "basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+              "created_at": "2026-10-30T03:09:37.545081Z",
+              "expires_at": "2026-10-30T03:29:37.545081Z",
+              "instrument": "SHFE.AG2606",
+              "issued_by": "system:autonomy-gate",
+              "kind": "MANDATE",
+              "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "plan_version": 1,
+              "schema_version": "1.0",
+              "scope_snapshot_hash": "9018144bb2155f36db607c14552a967b86312a31b5cb0cc7ac0c994451a714d2",
+              "session": "DAY",
+              "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+              "source_id": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+              "source_ref": "source:v2",
+              "source_version": 1,
+              "status": "ACTIVE",
+              "strategy": "strategy:test"
+            },
+            "execution_plan": {
+              "authorization_receipt_id": "autonomy_gate_receipt_00000000-0000-7713-9d90-12778c817363",
+              "created_at": "2026-10-30T03:09:37.545081Z",
+              "execution_plan_id": "execution_plan_00000000-0000-799d-96e5-6aecd1e37b88",
+              "limit_price": "6001.0",
+              "order_type": "MARKET",
+              "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "protection_mandate_id": "protection_mandate_00000000-0000-7691-89e9-8b45d1c38ef8",
+              "quantity": "1",
+              "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+              "risk_decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+              "risk_decision_plan_version": 1,
+              "schema_version": "1.0",
+              "source_ref": "source:v2",
+              "stop_price": null,
+              "version": 1
+            },
+            "protection": {
+              "issued_at": "2026-10-30T03:09:37.545081Z",
+              "mandate_id": "protection_mandate_00000000-0000-7691-89e9-8b45d1c38ef8",
+              "max_loss": "165.0",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "risk_decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+              "risk_decision_plan_version": 1,
+              "schema_version": "1.0",
+              "source_ref": "source:v2",
+              "stop_price": "5990",
+              "version": 1
+            },
+            "receipt": {
+              "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+              "action": "OPEN",
+              "basis_hash": "23a819e583bc2795c5d96a2d09fc0b69be9567653bf88067e4993bc65580e20f",
+              "basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+              "environment_policy_ref": "environment://simulation-only",
+              "execution_origin": "AUTONOMOUS_AGENT",
+              "expires_at": "2026-10-30T03:10:07.545081Z",
+              "instrument": "SHFE.AG2606",
+              "issuance_registry_id": "receipt_issuance_registry_01a18ac8-cbf2-7089-aece-a6b6e72bd0c1",
+              "issued_at": "2026-10-30T03:09:37.545081Z",
+              "manual_actor_ref": null,
+              "mode_binding_hash": "3cfdaf585908e50b70d08f4c244747a390455323de70ca071557b903061f83ce",
+              "mode_binding_id": "mode_binding_01a18ac8-cb9b-7094-9e9a-87bde7505447",
+              "mode_binding_version": 1,
+              "nonce": "receipt_nonce_00000000-0000-7ee0-9c16-58405b860b9b",
+              "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "plan_version": 1,
+              "quantity": "1",
+              "receipt_id": "autonomy_gate_receipt_00000000-0000-7713-9d90-12778c817363",
+              "reservation_hash": "6af6ab96606b68e6936998bafbd67cc8c04031007f96ef49f22f68ec80ea762e",
+              "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+              "run_versions_hash": "a0294446e7a7b0549f11876e175f50977f3eff79228089082c3b98853c4957ab",
+              "schema_version": "1.0",
+              "session": "DAY",
+              "snapshot_hash": "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+              "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+              "source_id": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+              "source_ref": "source:v2",
+              "source_version": 1,
+              "strategy": "strategy:test"
+            },
+            "reservation": {
+              "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+              "action": "OPEN",
+              "authorization_basis_hash": "23a819e583bc2795c5d96a2d09fc0b69be9567653bf88067e4993bc65580e20f",
+              "authorization_basis_id": "authorization_basis_00000000-0000-7966-bc54-b01ab8287bc7",
+              "expires_at": "2026-10-30T03:10:07.545081Z",
+              "instrument": "SHFE.AG2606",
+              "margin": "10801.800",
+              "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "plan_version": 1,
+              "quantity": "1",
+              "reservation_id": "risk_budget_reservation_00000000-0000-7f01-8b83-fc2a1b08f198",
+              "risk_constitution_ceiling": "1000",
+              "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+              "risk_constitution_ref": "risk://v2",
+              "risk_constitution_version": 1,
+              "risk_dimensions": [
+                [
+                  "action",
+                  "OPEN"
+                ],
+                [
+                  "direction",
+                  "LONG"
+                ],
+                [
+                  "instrument",
+                  "SHFE.AG2606"
+                ],
+                [
+                  "strategy",
+                  "strategy:test"
+                ]
+              ],
+              "session": "DAY",
+              "source_hash": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+              "source_kind": "MANDATE",
+              "source_ref": "mandate_01a18ac8-cb9b-7094-9e9a-87bc05dd6048",
+              "state_version": 2,
+              "status": "CONSUMED",
+              "strategy": "strategy:test",
+              "version": 2,
+              "worst_case_loss": "165.0"
+            },
+            "risk": {
+              "approved_quantity": "1",
+              "decision_id": "risk_decision_00000000-0000-7762-8224-21d264a53111",
+              "issued_at": "2026-10-30T03:09:37.545081Z",
+              "margin": "10801.800",
+              "max_loss": "165.0",
+              "outcome": "APPROVE",
+              "plan_hash": "c351d90fc3c58f6f64b170766c1457a87c016ef5ef371e4c2bf3b182ac3d830c",
+              "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+              "plan_version": 1,
+              "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+              "risk_constitution_ref": "risk://v2",
+              "risk_constitution_version": 1,
+              "rule_refs": [
+                "RISK_WITHIN_LIMITS"
+              ],
+              "schema_version": "1.0",
+              "source_ref": "source:v2",
+              "version": 1
+            }
+          },
+          "mandate": "045eedf2e27f3b020c96d08bd97c1ecbfd750c2c8f15fe3ad5e4a62bd1bee3dc",
+          "observed_at": "2026-10-30T03:09:37.545081Z",
+          "requested_preflight": "MANDATE_AUTHORIZED",
+          "risk": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+          "rule_id": "contract_rule_01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+          "rule_version": 1,
+          "snapshot": "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+        },
+        "order_id": "00000000-0000-7097-84fd-dd1dcec41d35",
+        "outcome": "RESOLVED",
+        "reason": "CURRENT_PRICE_INTEGER_LOTS_STRUCTURE_STOP_PRESERVED",
+        "recorded_at": "2026-10-30 11:09:37.545081+08:00",
+        "request_key": "arch006-plan",
+        "requested": {
+          "critic_plan_hash": "6a854cde6230cabf95606908c3a360fa7d69748616e352bf2146d94376a17f57",
+          "critic_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe69d694dcc8",
+          "entry_kind": "MARKET_WITHIN_BAND",
+          "entry_lower": "5990",
+          "entry_upper": "6010",
+          "plan": {
+            "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+            "action": "OPEN",
+            "created_at": "2026-10-30T03:09:37.545081Z",
+            "direction": "LONG",
+            "entry_price": "6001",
+            "evidence_refs": [
+              "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+            ],
+            "expires_at": "2026-10-30T03:29:37.545081Z",
+            "instrument": "SHFE.AG2606",
+            "invalidation": "support breaks",
+            "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+            "protection": {
+              "created_at": "2026-10-30T03:09:37.545081Z",
+              "intent_id": "protection_intent_01a18ac8-cbd1-7246-9620-7a25b97e2d60",
+              "max_loss": "1000",
+              "schema_version": "1.0",
+              "source_ref": "source:v2",
+              "stop_price": "5990",
+              "take_profit_price": null,
+              "time_limit_at": null,
+              "version": 1
+            },
+            "quantity": "4",
+            "schema_version": "1.0",
+            "snapshot_ref": "sha256:0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+            "source_ref": "source:v2",
+            "status": "DRAFT",
+            "strategy_ref": "strategy:test",
+            "thesis": "support holds",
+            "version": 1
+          },
+          "portfolio_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe6aeb6c892d",
+          "protection_kind": "ABSOLUTE_PRICE",
+          "risk_analysis_ref": "review:artifact_01a18ac8-cbd2-756e-88ce-fe6b2ad662f5",
+          "schema_version": "arch-full-trade-intent/1",
+          "target_risk": "1000",
+          "thesis_predicate": {
+            "metric": "bid",
+            "operator": "LT",
+            "threshold": "5995",
+            "version": 1
+          }
+        },
+        "requested_sha256": "8051c2036aa283bcb1ae3bd25a6c494e39318c05c19d19e4d91320ae76912ee5",
+        "resolved": {
+          "account_id": "simulation_account_01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+          "action": "OPEN",
+          "created_at": "2026-10-30T03:09:37.545081Z",
+          "direction": "LONG",
+          "entry_price": "6001.0",
+          "evidence_refs": [
+            "0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d"
+          ],
+          "expires_at": "2026-10-30T03:10:07.545081Z",
+          "instrument": "SHFE.AG2606",
+          "invalidation": "support breaks",
+          "plan_id": "trade_plan_01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+          "protection": {
+            "created_at": "2026-10-30T03:09:37.545081Z",
+            "intent_id": "protection_intent_01a18ac8-cbd1-7246-9620-7a25b97e2d60",
+            "max_loss": "165.0",
+            "schema_version": "1.0",
+            "source_ref": "source:v2",
+            "stop_price": "5990",
+            "take_profit_price": null,
+            "time_limit_at": null,
+            "version": 1
+          },
+          "quantity": "1",
+          "schema_version": "1.0",
+          "snapshot_ref": "sha256:0f1b1dcb875fa65aa240b04efd964d7948f0569d7db43993a457acf02671d19d",
+          "source_ref": "source:v2",
+          "status": "DRAFT",
+          "strategy_ref": "strategy:test",
+          "thesis": "support holds",
+          "version": 1
+        },
+        "trading_date": "2026-10-30"
+      },
+      "kind": "PLAN_RESOLUTION",
+      "severity": "TRADE",
+      "source_ref": "arch-intent:arch006-plan",
+      "source_sha256": "881c2ed2b8a5dd924810e1150b46fe92fcfd2e77fbc695bedab2c890c21ffa83",
+      "trading_date": "2026-10-30",
+      "trading_date_status": "OWNER_RECORDED"
+    },
+    {
+      "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+      "facts": {
+        "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+        "direction": "LONG",
+        "fee": "1.00",
+        "fill_id": "00000000-0000-7621-a663-c66c690528a7",
+        "fill_model": "L1_QUOTE_MARKET_V1",
+        "filled_at": "2026-10-30 11:09:39.545081+08:00",
+        "instrument": "SHFE.AG2606",
+        "ledger": [
+          {
+            "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+            "amount": -1.0,
+            "currency": "CNY",
+            "entry_id": "00000000-0000-7af7-a34c-e764aa3a24c1",
+            "entry_type": "FEE",
+            "fill_id": "00000000-0000-7621-a663-c66c690528a7",
+            "recorded_at": "2026-10-30T11:09:39.545081+08:00"
+          }
+        ],
+        "order_id": "00000000-0000-7097-84fd-dd1dcec41d35",
+        "order_source": "local-simulation:grok-002",
+        "plan_id": "01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+        "price": "6001.0",
+        "quantity": "1",
+        "request_key": "arch:arch006-plan",
+        "rule_id": "01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+        "rule_version": 1,
+        "snapshot_id": "01a18ac8-cc1a-7294-9ae4-ec306c22f110",
+        "source_ref": "local-simulation:quote",
+        "trading_date": "2026-10-30"
+      },
+      "kind": "ENTRY_FILL",
+      "severity": "TRADE",
+      "source_ref": "execution-fill:00000000-0000-7621-a663-c66c690528a7",
+      "source_sha256": "aa0c4a47597477c9c6eb98da17e5a00870ba2ad0887a0f5ee669276592fef47d",
+      "trading_date": "2026-10-30",
+      "trading_date_status": "OWNER_RECORDED"
+    },
+    {
+      "evidence_scope": "ISOLATED_SYNTHETIC_AND_HISTORICAL_RESEARCH",
+      "facts": {
+        "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+        "direction": "SHORT",
+        "fee": "1.00",
+        "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+        "fill_model": "L1_QUOTE_STOP_V1",
+        "filled_at": "2026-10-30 11:09:41.545081+08:00",
+        "instrument": "SHFE.AG2606",
+        "ledger": [
+          {
+            "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+            "amount": -1.0,
+            "currency": "CNY",
+            "entry_id": "00000000-0000-7b84-802f-c256dd0c800b",
+            "entry_type": "FEE",
+            "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+            "recorded_at": "2026-10-30T11:09:41.545081+08:00"
+          },
+          {
+            "account_id": "01a18ac8-cb8c-76f1-b7b4-44f70b14b107",
+            "amount": -195.0,
+            "currency": "CNY",
+            "entry_id": "00000000-0000-7ec8-8690-b63b788641ca",
+            "entry_type": "REALIZED_PNL",
+            "fill_id": "00000000-0000-77dd-9e2b-af4ae9db8096",
+            "recorded_at": "2026-10-30T11:09:41.545081+08:00"
+          }
+        ],
+        "order_id": "00000000-0000-7c8a-ba47-d0d81e2fe077",
+        "order_source": "local-simulation:protection",
+        "plan_id": "01a18ac8-cbd1-7246-9620-7a24f3fcc8c1",
+        "price": "5988.0",
+        "quantity": "1",
+        "request_key": "protection:00000000-0000-732f-bd1e-9ed16222c72e:market_snapshot_01a18ac8-cc2c-74c8-9692-ed760b47fe56",
+        "rule_id": "01a18ac8-cb89-72b6-946b-a5f24f3095dd",
+        "rule_version": 1,
+        "snapshot_id": "01a18ac8-cc2c-74c8-9692-ed760b47fe56",
+        "source_ref": "local-simulation:protection",
+        "trading_date": "2026-10-30"
+      },
+      "kind": "EXIT_FILL",
+      "severity": "TRADE",
+      "source_ref": "execution-fill:00000000-0000-77dd-9e2b-af4ae9db8096",
+      "source_sha256": "06f11e6df6fd45cdad572e34df7987f1f8d4a145807ad9f3140158009436af8c",
+      "trading_date": "2026-10-30",
+      "trading_date_status": "OWNER_RECORDED"
+    }
+  ]
+}

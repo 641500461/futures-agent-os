@@ -1,0 +1,109 @@
+{
+  "purpose": "READ_ONLY_COUPLING_DIAGNOSIS",
+  "model": "NOT_EXPOSED",
+  "effort": "NOT_EXPOSED",
+  "source_before_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "c89c51dca9504d074bd1b8799c9a5f1e22bb4756c2395053277d049f0cc352f9",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "988caa8933c610df5366e6a93cbc69a798f78478660ceffac09308365f2fb0e5",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "a18ce90e2992744ee5f56ba5ac6eb449f06ce3e3527d5aef327eb2f81fecd3aa",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "ac29a1643be10d25f0c487a58721c3a4f146a6648505eebc6ca492e384666c52",
+    "src/futures_agent_os/adapters/internal_deployment.py": "8a44df88b9bce92f283221397436e436b958c69b657074ad5d7fc0213dae00f7",
+    "src/futures_agent_os/agent_orchestration/runtime_versions.py": "bd74c705152e66c646f510916392e2055e706f61e214c73c2d72aa28e07d8117"
+  },
+  "cause": [
+    "Research always depends on Market Regime; Strategy always depends on both.",
+    "Every specialist DEFER/NO_TRADE becomes graph task DEFERRED.",
+    "Strategy defaults all candidates to OHLCV/volume/open_interest requirements.",
+    "Main receives old reviews and frozen follow-up alongside current data without a trusted strategy-specific dependency partition."
+  ],
+  "scope": "main-lh-i-simulation only",
+  "business_mutations": false,
+  "snapshot": {
+    "cutoff": "2026-11-12 17:42:58.303878+08:00",
+    "read_only": "on"
+  },
+  "recent_actual_calls": [
+    {
+      "instrument": "DCE.I2701",
+      "run_id": "5206b35b-0346-5738-a3b6-1cdbf7db5555",
+      "task_key": "main_select",
+      "recorded_at": "2026-11-12 14:57:36.670256+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [
+        "research"
+      ],
+      "summary": "Defer current opportunity selection. All three prior simulation trades lost money after fees; their owner fills reinforce caution about costs and stop-price versus executable-exit risk, but do not prove strategy performance. These maint003-live-pilot reviews apply only to the supplied account and DCE.I2701. The frozen follow-up remains NEED_MORE_DATA: complete observations, executable exit paths, an untouched sample and a qualified replay are still needed.",
+      "samples": 7
+    },
+    {
+      "instrument": "DCE.I2701",
+      "run_id": "5206b35b-0346-5738-a3b6-1cdbf7db5555",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-12 14:58:28.820701+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [],
+      "summary": "Research-only DEFER: market_regime deferred and research was skipped, blocking candidate support. All three prior DCE.I2701 simulation trades lost money after fees; one exit occurred beyond its recorded stop, reinforcing executable-exit uncertainty, not proving strategy failure. These maint003-live-pilot observations remain limited to the supplied account and instrument. The follow-up remains NEED_MORE_DATA: complete observations, exit paths, an untouched frozen sample and a registered counterfactual replayer are still needed.",
+      "samples": 7
+    },
+    {
+      "instrument": "DCE.I2701",
+      "run_id": "5206b35b-0346-5738-a3b6-1cdbf7db5555",
+      "task_key": "market_regime",
+      "recorded_at": "2026-11-12 14:57:57.393417+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [
+        "market_regime"
+      ],
+      "summary": "Local quote recovery is visible, but the partial sampled window cannot establish a durable regime or resolve transition risk. Defer regime-based candidate support.",
+      "samples": 7
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "run_id": "ae18e4d8-c4ce-543a-8a49-37b9904ca51c",
+      "task_key": "main_select",
+      "recorded_at": "2026-11-12 14:57:05.784695+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [
+        "research"
+      ],
+      "summary": "Defer candidate formation. All three prior simulated trades were reviewed with their owner fills and ledgers; their losses reinforce caution but neither prove failure nor validate the proposed persistence improvement. These observations remain limited to this simulation account, DCE.LH2701 and source scope maint003-live-pilot. Research still requires complete decision and executable exit paths, a pinned untouched post-freeze sample and a registered counterfactual replayer. Fresh quotes, a flat portfolio and available research risk capacity do not resolve those gaps.",
+      "samples": 6
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "run_id": "ae18e4d8-c4ce-543a-8a49-37b9904ca51c",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-12 14:57:53.881520+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [
+        "market_regime"
+      ],
+      "summary": "Research-only DEFER: the upstream regime blocker and incomplete evidence prevent candidate support. All three prior simulated trades reinforce caution about costs and stop losses, without proving strategy performance. Their follow-up remains NEED_MORE_DATA; complete opportunities, executable exit paths and frozen out-of-sample replay still require research. No strategy intent or execution authorization is issued.",
+      "samples": 6
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "run_id": "ae18e4d8-c4ce-543a-8a49-37b9904ca51c",
+      "task_key": "market_regime",
+      "recorded_at": "2026-11-12 14:57:26.910523+08:00",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "decision": "DEFER",
+      "roles": [
+        "market_regime"
+      ],
+      "summary": "Local quote stability is visible, but the broader regime and transition direction remain unresolved. Defer candidate support.",
+      "samples": 6
+    }
+  ]
+}

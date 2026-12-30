@@ -1,0 +1,41 @@
+{
+  "task": "ARCH-007",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "actual_runtime_metadata": "NOT_EXPOSED"
+  },
+  "scope": "Independent health publisher increment; disposable PostgreSQL only",
+  "source_hashes": {
+    "src/futures_agent_os/adapters/internal_health.py": "cccfced98953c43421aa56c2e027734f1ce3f9bb19bef85c7ac7f45b9d252033",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "9c0f54dab64c4b8d4467cb88cbd2c0712d2ebbd259b8f1611a1ffd17d50f2b60",
+    "src/futures_agent_os/adapters/internal_deployment.py": "7892967ed66233d4e83a2f43fabc9bb3da3507158648d1aef7337ff1dee5390f",
+    "tests/integration/test_arch_007_health_postgresql.py": "bdebef28553ea70a5fcc3797cae5a523bb196f6d723ce02962c7c6bfbebc11d9",
+    "docs/runbooks/ARCH007-PRODUCER-CUTOVER.md": "5c0a775c6da7975ec966c15c82fac7141ecf9451e4743806ea134e1988837ea1"
+  },
+  "independent_probe_sha256": "04e9c10cd2bffa09f51d9831c8f30369b0f0e15fa5c15aa8392417984cdf059c",
+  "first_result": "17 passed in7.28s; 12 implementation and5 independent probes",
+  "independent_checks": [
+    "Installed BoundPlanRuntime uses DB clock even when caller supplies previous-day timestamp; actual full intent reaches canonical RESOLVED",
+    "Heartbeat9secondsold yields at most1second remaining permit, capped exactly by heartbeat+10s",
+    "Missing canonical permit is not created",
+    "Consumed event hash mismatch fails closed",
+    "Generation PAUSED_NEW_OPEN independently revokes true even if control is unpaused; actual filled lot after restart still hardstops with ledger conserved"
+  ],
+  "source_review": [
+    "Publisher executes after current canonical authority/risk reader under existing control/account locks",
+    "No caller time parameter; independent DBclock verifies no future heartbeat/quote",
+    "Exact typed Q4 hash must match CONSUMED event, purpose/rule eligibility remains enforced",
+    "True TTL min5seconds/quote30seconds/heartbeat10seconds/mandateexpiry/modeexpiry; resolved owner/basis expiry also clamped",
+    "RUNNING service, nooutage, active internal producer, unpaused/no-stop control, qualified/versioned authority required",
+    "Writes only existing health permit; false overrides previous true, no mandate/mode/risk authority extension",
+    "No external IO or service FORUPDATE; capture and hard protection remain independent"
+  ],
+  "unclosed_findings": [],
+  "deployment_limit": "Supports source READY_FOR_PAUSED_DEPLOYMENT only; field Q4/Main/retainedwork/rollback still required, no real routing",
+  "verdict": "ACCEPT_SOURCE_HEALTH_INCREMENT_READY_FOR_PAUSED_DEPLOYMENT",
+  "final_combined_result": "33 passed in9.66s; producer12 + health12 + independent health5 + independent producer4",
+  "final_combined_log": "health-and-producer-frozen-final.log",
+  "all_27_current_hashes_match": true,
+  "harness_correction": "Independent fill/protection quote times now relative to actual owner DB evaluation +100/+200ms; fixed setup base+1s can predate actual order when machine slow. No business change."
+}

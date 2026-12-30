@@ -1,0 +1,23 @@
+{
+  "source": "macOS pmset -g log and local event-quote-pilot service log",
+  "time_zone": "Asia/Shanghai",
+  "first_eligible_schedule_local": "2026-12-02T09:01:30+08:00",
+  "periods": [
+    {"event": "DarkWake", "time": "2026-12-02T08:59:26+08:00"},
+    {"event": "Sleep", "reason": "Maintenance Sleep", "time": "2026-12-02T09:00:12+08:00"},
+    {"event": "DarkWake", "time": "2026-12-02T09:15:39+08:00"},
+    {"event": "SDK reconnect", "time": "2026-12-02T09:16:10+08:00"},
+    {"event": "Sleep", "reason": "Maintenance Sleep", "time": "2026-12-02T09:16:38+08:00"},
+    {"event": "Wake", "reason": "lid / UserActivity Assertion", "time": "2026-12-02T09:23:49+08:00"},
+    {"event": "SDK reconnect", "time": "2026-12-02T09:24:20+08:00"}
+  ],
+  "launchd_pid": 12385,
+  "launchd_runs": 1,
+  "exact_first_schedule_enqueued": false,
+  "host_power_settings_changed": false,
+  "observations": [
+    "The first eligible scheduled analysis time fell within system sleep.",
+    "The two reconnections coincided with temporary and full wake events, without a launchd restart.",
+    "Repeated source status messages are deduplicated; their absence alone cannot locate a processing delay."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "review_status": "INDEPENDENT_REVIEW_PENDING",
+  "time_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "escalation": "NONE",
+    "trigger": null,
+    "subagents": 0,
+    "reviewer": {
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN",
+      "status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "on_site_acceptance": "PENDING",
+    "decisions": "User-directed research using fixed script decisions. Local deterministic code verifies dated eligibility, votes, fee and margin accounting, reservation priority, gaps, roll exits, HS identity and gate results. No model output has trading authority. The second ledger is a cross-check and does not represent independent review."
+  },
+  "commits": {
+    "previous": "dfc3dea",
+    "initial_design": "6f59486",
+    "first_read_code": "d5ad170",
+    "temporary_arrays": "339a7c8",
+    "final_reader": "f02e27a",
+    "account_and_selection": "9c284de",
+    "evaluation_protocol": "9bd1670",
+    "display_plan": "d9c2cff",
+    "output_code": "d370797",
+    "frozen_nomination": "1d52880",
+    "receipt_archive": "e70976c",
+    "evaluation": "5f84a29",
+    "post_hoc_plan": "e428ffa",
+    "sensitivity": "646a7c9",
+    "desktop_reports": "58507aa",
+    "displacement_and_evidence_tests": "e7cd046",
+    "study_record": "4e2aaa0"
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "authority": "RESEARCH_ONLY",
+    "promotion_eligible": false,
+    "order_routing": false,
+    "weekly_change": false,
+    "baseline_change": false,
+    "universe": [
+      "CZCE.CF",
+      "SHFE.cu",
+      "DCE.pp"
+    ],
+    "calendar": [
+      "2021-01-04",
+      "2026-12-21"
+    ],
+    "periods": [
+      2021,
+      2023,
+      2025
+    ],
+    "source": "TqSdk 3.10.2 closed archive, project-authorized 5-minute and daily bars",
+    "derived_periods": [
+      "15m",
+      "opening 60m",
+      "completed ISO week"
+    ],
+    "provider_ticks": false,
+    "raw_artifacts_in_repo": false,
+    "weekly_held_apart": true,
+    "selection_split": "16 closed batches through 2024-12-31. Nomination committed before collecting the remaining 8 standalone batches. Existing archived studies had already covered this history."
+  },
+  "collection": {
+    "trading_dates": 1446,
+    "parts": 24,
+    "main_5m": 330186,
+    "later_pp_5m": 98814,
+    "main_empty_5m": 0,
+    "later_pp_empty_5m": 408,
+    "later_pp_empty_15m": 1,
+    "old_source_signals": 272,
+    "matching_current_signals": 257,
+    "rolls": 106,
+    "peak_worker_mib": 929,
+    "observed_attempts": 2002,
+    "priced_counterfactuals": 15486,
+    "outside_band": 861,
+    "early_repair": "Rejected first trials, removed incomplete intermediate, separated the transient input prefix from output records, normalized bounds, checked before staging and reread from batch 0. Only the successful 24 batches with identical source code are used."
+  },
+  "result": {
+    "fixed": 30,
+    "rotation_controls": 6,
+    "original_singles": 3,
+    "original_pool": 1,
+    "positive_base": 12,
+    "positive_stress": 10,
+    "stress_ex1_positive": 7,
+    "stress_ex3_positive": 2,
+    "screened": [
+      "F09"
+    ],
+    "qualified": [],
+    "complement_qualified": [],
+    "original_stress_fen": 18893688,
+    "original_hog_trades": 17,
+    "original_hog_stress_fen": 12455720,
+    "hog_identical_in_baseline_placement": true,
+    "stress_f09_delta_fen": -2133438
+  },
+  "tests": {
+    "offline": {
+      "cwd": "project root",
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/standalone/verify_standalone.py --stage all",
+      "stages": [
+        "numeric",
+        "windows",
+        "reports"
+      ],
+      "local_tests": 74,
+      "baseline_reconciliation": 240,
+      "restarts_cases": 2400,
+      "replicas": 360,
+      "replica_fills": 12622,
+      "rolling_books": 47800,
+      "independent_omissions": 7911,
+      "original_fill_changes": 26,
+      "draws": 200000,
+      "block_widths": [
+        10,
+        20,
+        40
+      ],
+      "comparison_counts": [
+        2000,
+        3000,
+        5000
+      ],
+      "execution": "Numeric, window and publication stages each passed separately. The displacement calculation is also exercised by solo_overlap.py --verify."
+    },
+    "HTML": {
+      "command": "node evidence/arch-008/2026-12-29/standalone/check-standalone.mjs",
+      "pages": 4,
+      "accounts": 40,
+      "views": 240,
+      "tickets": 3861,
+      "executions": 8601,
+      "marks": 27938,
+      "unfilled": 3457,
+      "scenarios": 2400,
+      "rolls": 106
+    },
+    "browser": {
+      "command": "node evidence/arch-008/2026-12-29/standalone/check-browser.cjs",
+      "environment": "Desktop Chrome offline through Playwright with PW and CHROME environment paths, no external resources.",
+      "pages": 4,
+      "views": 240,
+      "rows": 8601,
+      "drilldowns": 228,
+      "charts": 240,
+      "links": 6,
+      "filters": 45,
+      "empty": 12
+    },
+    "fixtures": "For integration and project commands use unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"./.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"./.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\"",
+    "integration": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider evidence/arch-008/2026-12-29/standalone evidence/arch-008/2026-12-29/complement evidence/arch-008/2026-12-29/quality evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      "passed": 986
+    },
+    "project": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider tests/contract tests/unit tests/property",
+      "passed": 3004
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "through": "2026-12-25",
+      "result": "VERIFIED 2026-12-25 2",
+      "last_exit": 0,
+      "tracked": "PP / corn / fuel oil plus the original PP 0.15% comparison, unchanged."
+    },
+    "lint": {
+      "command": ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-29/standalone && .venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-29/standalone",
+      "python_files": 16
+    },
+    "credential_hygiene": {
+      "snapshot": "e70976c",
+      "command": "python -B scripts/verify_secret_scan.py in an isolated git archive of the snapshot plus installed detect-secrets with all plugins on subsequent paths",
+      "reviewed_sha256_digests": 34,
+      "exclusions_added": 0
+    }
+  },
+  "recorded_local": "2026-12-29T19:42:40+08:00"
+}

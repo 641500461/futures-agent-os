@@ -1,0 +1,99 @@
+{
+  "status": "MEASURED_TIMER_FAILURES_AND_COUNTERFACTUAL_PATH_ONLY",
+  "source_sha256": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+  "qualification_registry_sha256": "2fb50a022fe52f2cf8e7b285b47e785076bf46abc558ac128d27ed6482746c77",
+  "actual_local_timer_failures": [
+    {
+      "run_id": "c515666f-9996-57b4-936e-6af4431e920f",
+      "instrument": "DCE.I2701",
+      "role": "main_select",
+      "budget": 113,
+      "elapsed_s": 113.183
+    },
+    {
+      "run_id": "6c1daba2-afe8-58fb-b1e3-507c564ffc9c",
+      "instrument": "DCE.I2701",
+      "role": "main_select",
+      "budget": 114,
+      "elapsed_s": 114.152
+    },
+    {
+      "run_id": "7dbc09de-6387-5987-856e-7d3cb40c37eb",
+      "instrument": "DCE.I2701",
+      "role": "main_select",
+      "budget": 112,
+      "elapsed_s": 112.133
+    },
+    {
+      "run_id": "deee9bc6-86c8-5846-8505-8439a9124005",
+      "instrument": "DCE.I2701",
+      "role": "main_select",
+      "budget": 112,
+      "elapsed_s": 112.302
+    },
+    {
+      "run_id": "32408da3-62a1-5137-8066-07fe3dd27195",
+      "instrument": "DCE.LH2701",
+      "role": "main_select",
+      "budget": 112,
+      "elapsed_s": 112.287
+    },
+    {
+      "run_id": "10eda645-622d-54aa-85d2-7d3dbcfc5667",
+      "instrument": "DCE.I2701",
+      "role": "main_synthesize",
+      "budget": 27,
+      "elapsed_s": 27.275
+    },
+    {
+      "run_id": "bcf19928-0275-51d9-955f-17b0709d2f5e",
+      "instrument": "DCE.LH2701",
+      "role": "main_synthesize",
+      "budget": 31,
+      "elapsed_s": 31.751
+    }
+  ],
+  "completed_archived_durations_seconds": {
+    "main_select": {
+      "count": 48,
+      "minimum": 23.493,
+      "median": 27.496,
+      "maximum": 35.297
+    },
+    "strategy": {
+      "count": 16,
+      "minimum": 23.131,
+      "median": 25.236,
+      "maximum": 28.219
+    },
+    "main_synthesize": {
+      "count": 15,
+      "minimum": 29.017,
+      "median": 30.513,
+      "maximum": 40.459
+    },
+    "research": {
+      "count": 1,
+      "minimum": 20.372,
+      "median": 20.372,
+      "maximum": 20.372
+    }
+  },
+  "completed_synthetic_qualification_seconds": {
+    "pre_trade_critic": 14.457602,
+    "portfolio": 9.809555,
+    "risk_analyst": 12.356887
+  },
+  "median_chain_seconds_excluding_overhead": 119.869,
+  "combinations_of_available_durations": 11520,
+  "combinations_fit": {
+    "old_115_graph_65_specialists": 180,
+    "opt_in_165_graph_90_specialists_45_synthesis_reserve": 11520
+  },
+  "limits": [
+    "The archive has no natural CANDIDATE to assert an observed full-chain timeout.",
+    "The one qualification duration for each downstream specialist is synthetic and could understate live time.",
+    "Combinations mix archived runs and omit overhead. They are a resource comparison, not a probability of success.",
+    "No lease, freshness, artifact expiry, full-plan or authority facts are assumed extended."
+  ]
+}

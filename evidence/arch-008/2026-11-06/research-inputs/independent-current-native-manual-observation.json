@@ -1,0 +1,55 @@
+{
+  "schema_version": "arch008-independent-current-native-nov6-observation/1",
+  "reviewed_at": "2026-11-06T03:40:47.076352+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_ACTUAL_FAILED_ATTEMPT_ONLY_NO_CURRENT_HYPOTHESIS",
+  "task_status": "IN_PROGRESS_PENDING",
+  "scope": "ONE_OFF_RESEARCH_NOT_QUALIFICATION",
+  "run_ref": ".runtime/arch008-research-inputs/current-native-20261106-v1/catalog.run.json",
+  "root_result_ref": ".runtime/arch008-research-inputs/root-current-native-20261106-result.json",
+  "request_matches_gated_preflight": true,
+  "request_sha_prefix7": "e9c5922",
+  "all23_original_freeze_hashes_match_at_review": false,
+  "actual_provider_observation": {
+    "status": "failed",
+    "provider_turn_started": true,
+    "provider_response_observed": true,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "latency_ms": 5248,
+    "timed_out": false,
+    "item_types": [
+      "userMessage"
+    ],
+    "final_texts_count": 0,
+    "usage": "NOT_OBSERVED_NULL",
+    "dynamic_calls": [],
+    "reroutes": [],
+    "server_requests": []
+  },
+  "local_failure": {
+    "status": "FAILED",
+    "failure_kind": "AttributeError",
+    "diagnosis": "RecordingBoundedTransport calls usage.get when provider failed turn supplied usage=null; this masks underlying provider failure.",
+    "underlying_provider_root_cause": "NOT_OBSERVED: transport dropped completed turn error field; retained receipt has status only.",
+    "schema_compatibility_suspicion": "INFERENCE_ONLY: new allOf/if/then/else in v2 schema may be relevant; not proved by retained error."
+  },
+  "consequences": [
+    "No native hypotheses or eligible proposals obtained, no genuine DECLINE outcome, no experiment gate applicable.",
+    "Same-window attempt budget consumed; preserve FAILED/UNKNOWN, no automatic retry/source-code-reset/manual relabeling.",
+    "Typed provider-failure/nullusage regression fix and separate research-worker qualification remain pending.",
+    "Historical limited-raw REJECT and old genuine DECLINE preserved.",
+    "No current strategy qualification, SQL publication, activation, production deployment or ARCH008 completion."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0,
+  "source_freeze_note": "Root recorded all23 unchanged immediately after actual call; independent failure observation later occurred during authorized repair source edits, so current worktree no longer equals prior freeze.",
+  "changed_after_call_repair_paths": [
+    "src/futures_agent_os/adapters/arch008_native_research.py"
+  ]
+}

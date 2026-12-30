@@ -338,7 +338,7 @@ class SimulationAutonomyMandate:
     version: int
     status: MandateStatus
     scope: MandateScope
-    expires_at: RecordedAt
+    expires_at: RecordedAt | None
     recorded_at: RecordedAt
     recorded_by: str
     revocation_reason: str | None = None
@@ -359,14 +359,20 @@ class SimulationAutonomyMandate:
             raise TypeError("mandates require ids and a mandate scope")
         if (
             not isinstance(self.status, MandateStatus)
-            or not isinstance(self.expires_at, RecordedAt)
+            or (self.expires_at is not None and not isinstance(self.expires_at, RecordedAt))
             or not isinstance(self.recorded_at, RecordedAt)
         ):
             raise TypeError("mandates require status and timestamps")
         if self.status is MandateStatus.EXPIRED:
+            if self.expires_at is None:
+                raise ValueError("standing mandates cannot expire")
             if self.recorded_at.value < self.expires_at.value:
                 raise ValueError("expired mandates may only be recorded at or after expiry")
-        elif self.status is not MandateStatus.REVOKED and self.expires_at.value <= self.recorded_at.value:
+        elif (
+            self.expires_at is not None
+            and self.status is not MandateStatus.REVOKED
+            and self.expires_at.value <= self.recorded_at.value
+        ):
             raise ValueError("nonterminal mandates require a future expiry")
         _actor(self.recorded_by)
         if self.status is MandateStatus.REVOKED and not self.revocation_reason:
@@ -379,7 +385,7 @@ class SimulationAutonomyMandate:
                 "id": str(self.mandate_id),
                 "version": self.version,
                 "scope": self.scope.sha256,
-                "expiry": self.expires_at.to_dict()["recorded_at"],
+                "expiry": self.expires_at.to_dict()["recorded_at"] if self.expires_at else None,
                 "status": self.status.value,
                 "schema_version": str(self.schema_version),
                 "source_ref": self.source_ref,
@@ -394,6 +400,7 @@ class SimulationAutonomyMandate:
     def status_at(self, now: RecordedAt) -> MandateStatus:
         if (
             self.status not in {MandateStatus.DRAFT, MandateStatus.EXPIRED, MandateStatus.REVOKED}
+            and self.expires_at is not None
             and now.value >= self.expires_at.value
         ):
             return MandateStatus.EXPIRED
@@ -421,7 +428,7 @@ class SimulationAutonomyMandate:
             raise PermissionError("agents cannot activate, recover, or revoke mandates")
         if target is MandateStatus.REVOKED and not reason:
             raise ValueError("revocation requires a reason")
-        if now.value >= self.expires_at.value:
+        if self.expires_at is not None and now.value >= self.expires_at.value:
             raise ValueError("expired mandates cannot transition")
         return replace(
             self,
@@ -503,7 +510,7 @@ class AutonomyModeBinding:
     mandate_id: EntityId | None
     mandate_version: int | None
     run_versions_hash: str
-    expires_at: RecordedAt
+    expires_at: RecordedAt | None
     recorded_at: RecordedAt
     scope_snapshot_hash: str
     scan_policy_ref: str
@@ -526,6 +533,15 @@ class AutonomyModeBinding:
             or any(c.isspace() for c in self.source_ref)
         ):
             raise ValueError("mode binding source_ref must be canonical")
+        if self.expires_at is None and (
+            self.simulation_account_id is None
+            or self.mandate_id is None
+            or not (
+                self.mode is AutonomyMode.AUTONOMOUS_SIMULATION
+                or (self.mode is AutonomyMode.PAUSED and self.previous_mode is AutonomyMode.AUTONOMOUS_SIMULATION)
+            )
+        ):
+            raise ValueError("standing bindings require a scoped simulation mandate")
         _sha(self.run_versions_hash)
         _sha(self.scope_snapshot_hash)
         if (
@@ -540,12 +556,20 @@ class AutonomyModeBinding:
             raise TypeError("mode binding mandate must be a typed id when present")
         if self.previous_mode is not None and not isinstance(self.previous_mode, AutonomyMode):
             raise TypeError("mode binding previous mode must be typed")
-        if not isinstance(self.expires_at, RecordedAt) or not isinstance(self.recorded_at, RecordedAt):
+        if (self.expires_at is not None and not isinstance(self.expires_at, RecordedAt)) or not isinstance(
+            self.recorded_at, RecordedAt
+        ):
             raise ValueError("mode bindings require typed timestamps")
         if self.status is BindingStatus.EXPIRED:
+            if self.expires_at is None:
+                raise ValueError("standing bindings cannot expire")
             if self.recorded_at.value < self.expires_at.value:
                 raise ValueError("expired bindings may only be recorded at or after expiry")
-        elif self.status is BindingStatus.ACTIVE and self.expires_at.value <= self.recorded_at.value:
+        elif (
+            self.expires_at is not None
+            and self.status is BindingStatus.ACTIVE
+            and self.expires_at.value <= self.recorded_at.value
+        ):
             raise ValueError("active bindings require a future expiry")
         if not all(
             isinstance(value, str) and value
@@ -620,14 +644,18 @@ class AutonomyModeBinding:
                 "transition_actor": self.transition_actor,
                 "evidence": self.evidence_ref,
                 "previous_mode": self.previous_mode.value if self.previous_mode else None,
-                "expiry": self.expires_at.to_dict()["recorded_at"],
+                "expiry": self.expires_at.to_dict()["recorded_at"] if self.expires_at else None,
                 "schema_version": str(self.schema_version),
                 "source_ref": self.source_ref,
             }
         )
 
     def is_active_at(self, now: RecordedAt) -> bool:
-        return self.status is BindingStatus.ACTIVE and now.value < self.expires_at.value
+        return (
+            self.status is BindingStatus.ACTIVE
+            and now.value >= self.recorded_at.value
+            and (self.expires_at is None or now.value < self.expires_at.value)
+        )
 
     def pause(
         self, now: RecordedAt, *, reason: str, actor: str, evidence_ref: str, mandate_version: int | None = None
@@ -702,7 +730,7 @@ class AutonomyModeBinding:
         )
 
     def expire(self, now: RecordedAt) -> AutonomyModeBinding:
-        if self.status is not BindingStatus.ACTIVE or now.value < self.expires_at.value:
+        if self.expires_at is None or self.status is not BindingStatus.ACTIVE or now.value < self.expires_at.value:
             raise ValueError("bindings only expire at their expiry boundary")
         return replace(self, status=BindingStatus.EXPIRED, version=self.version + 1, recorded_at=now)
 
@@ -1020,7 +1048,9 @@ class PlanApproval:
             request.quantity,
         ):
             raise ValueError("in-scope autonomous plans do not require an exception")
-        if expires_at.value > min(mandate.expires_at.value, binding.expires_at.value):
+        if any(
+            expires_at.value > bound.value for bound in (mandate.expires_at, binding.expires_at) if bound is not None
+        ):
             raise ValueError("agent exception cannot outlive its mandate or mode binding")
         _actor(requested_by)
         if not requested_by.startswith("service:"):
@@ -1209,7 +1239,9 @@ class BasisIssuanceRegistry:
                 "session": request.session,
                 "action": request.action.value,
                 "quantity": str(request.quantity),
-                "expiry": mandate.expires_at.to_dict()["recorded_at"],
+                "expiry": mandate.expires_at.to_dict()["recorded_at"]
+                if mandate.expires_at
+                else request.snapshot_expires_at.to_dict()["recorded_at"],
                 "scope": mandate.scope.sha256,
             }
         )
@@ -1234,7 +1266,7 @@ class BasisIssuanceRegistry:
                 mandate.version,
                 mandate.authorization_hash,
                 now,
-                mandate.expires_at,
+                mandate.expires_at or request.snapshot_expires_at,
                 mandate.scope.sha256,
                 request.action,
                 request.quantity,
@@ -1645,7 +1677,7 @@ class AutonomyGate:
                 basis.expires_at,
                 reservation.expires_at,
                 request.snapshot_expires_at,
-                binding.expires_at if binding else basis.expires_at,
+                binding.expires_at if binding and binding.expires_at else basis.expires_at,
             ),
             key=lambda at: at.value,
         )

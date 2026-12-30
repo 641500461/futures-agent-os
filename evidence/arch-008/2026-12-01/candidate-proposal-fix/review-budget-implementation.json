@@ -1,0 +1,100 @@
+{
+  "task": "ARCH-008 opt-in bounded Main review budget experiment",
+  "status": "SOURCE_CANDIDATE_TESTED_NOT_ACTIVATED",
+  "observed_at": "2026-12-01T10:20:44.428119+00:00",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "host_provider_metadata": "NOT_EXPOSED",
+  "mode": {
+    "key": "review_budget_mode",
+    "default": "LEGACY_120",
+    "opt_in": "BOUNDED_170_WITH_SYNTHESIS_RESERVE",
+    "graph_wall_seconds": 170,
+    "provider_dispatch_seconds": 165,
+    "specialist_max_seconds": 90,
+    "synthesis_reserved_seconds": 45,
+    "presynthesis_deadline_seconds": 120
+  },
+  "allocation_limits": [
+    "Selector above30s narrows specialist window; no forced selector30s cap",
+    "Each provider call remains capped by qualified profile timeout",
+    "5s graph/journal headroom retained",
+    "Task/aggregate specialist millis use same narrowed scope window"
+  ],
+  "temporal_bounds": {
+    "research_artifact_expiry": "snapshot_at+300s (unchanged)",
+    "opted_review_deadline": "min(start+170s, snapshot_at+300s, phase_end if supplied)",
+    "full_phase_deadline": "min(existing start+150s, workflow lease expiry, snapshot_at+300s, phase_end if supplied)",
+    "canonical_plan_expiry": "min(model plan expiry, snapshot_at+300s, phase_end if supplied)",
+    "recovery": "No lease/start-time dependency in canonical plan expiry; same proposal/source yields identical capped plan, review subject/hash and replay result"
+  },
+  "scheduling_feasibility": {
+    "internal_existing_workflow_lease_seconds": 600,
+    "internal_existing_journal_seconds": 590,
+    "standalone_existing_lease_seconds": 180,
+    "standalone_journal_seconds": 170,
+    "full_phase_existing_max_seconds": 150,
+    "ordinary_120s_research_remaining_source_seconds": 180,
+    "worst_case_170s_research_remaining_source_seconds": 130,
+    "limitation": "A slow research chain cannot demand150 additional seconds; downstream deadlines narrow and source/phase expiry defers. No expiry or lease extension."
+  },
+  "default_compatibility": [
+    "Legacy120/115/65 timing remains default",
+    "Legacy graph output omits new mode metadata",
+    "Default full plan context and model expiry remain unchanged",
+    "Frozen role prompts revisions1..8 and schemas unchanged"
+  ],
+  "tests": {
+    "contracts": {
+      "passed": 111,
+      "command": ".venv/bin/pytest -q tests/contract/test_arch008_review_budget.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_arch008_local_provider_deadline.py tests/contract/test_arch_007_full_phase.py"
+    },
+    "postgresql": {
+      "passed": 46,
+      "database": "fao_arch004_shadow_arch003_shadow_arch007_budget_20261201",
+      "migration": "0038_arch008_instrument_scope",
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_arch003_shadow_arch007_budget_20261201?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_review_budget_postgresql.py tests/integration/test_arch_007_full_phase_postgresql.py tests/integration/test_arch_003_shadow_postgresql.py tests/integration/test_arch_004_plan_owner_postgresql.py",
+      "fresh_database_required": true,
+      "iteration_note": "Two initial tests compared equivalent ISO Z/+00:00 strings; corrected to compare instants. A reused disposable DB later retained2 owner-test orders, causing3 unchanged zero-order assertions to fail; preserved database-reuse-failure.log, recreated own disposable DB, all46 pass. No zero-order assertion weakened."
+    },
+    "mypy": "Success: no issues found in 2 source files",
+    "ruff": "All checks passed;4 files formatted"
+  },
+  "proven_by_tests": [
+    "27/31s legacy synthesis timers reproduced with injected clock; opt-in completes40.459s synthesis",
+    "120s pre-synthesis finish retains45s final provider allocation, total160.459s",
+    "Artifact expiry/phase end reject dispatch and bound journal",
+    "Independent review uses canonical capped plan/economic intent/hash; archived proposal unmutated",
+    "Same source/proposal retry gives identical FullTradeIntent and5 provider calls total",
+    "No new full intent returned after final revalidation reaches source deadline",
+    "Existing PG fenced journal recovery/stale-writer rejection, full-plan review provenance and owner JIT/idempotency tests pass"
+  ],
+  "side_effects": {
+    "production_writes": 0,
+    "production_restarts": 0,
+    "provider_calls": 0,
+    "profiles_changed": false,
+    "tracked_docs_changed": false
+  },
+  "source_freeze": {
+    "prompts_1_to_8_identical": true,
+    "schemas_identical": true,
+    "profiles_changed": false,
+    "source_sha256": {
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "bb63ca6cccebea1bec438537a6a5a10c4517e168fb551d391edc2080596f3147",
+      "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "0305e3bc4a9adb1497599310efc875557fd766f0c66962877fc15d020987510d"
+    }
+  },
+  "evidence_sha256": {
+    "contract-tests.log": "e9e93bf6ce99e361311c2f70ba62d9ecf3e7ce0c72664f23da96aebf4f90392e",
+    "postgresql-tests.log": "2fdbfd8ca4b1f03517583a95c9d797258bdf9116d64cf90fbdaa175b61869611",
+    "migration.log": "a1738f7fe89071b63e16880857ff1d6bb04b5c071e9e3530522b19458c27d529",
+    "database-reuse-failure.log": "9519d32943cf6338c590291cb228f0021f640b9ecbc2ffb9fd3c846fddbca676",
+    "prompt-baseline.json": "36f205c11d650cc5cda4bfd3fa99c875b9ce271be06b24d376155d87f7313116"
+  },
+  "remaining": [
+    "Independent source/release review",
+    "Offline capsule integration and bounded provider qualification if authorized",
+    "No runtime policy flag enabled by this work"
+  ]
+}

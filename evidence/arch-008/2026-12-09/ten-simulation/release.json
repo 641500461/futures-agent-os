@@ -1,0 +1,131 @@
+{
+  "status": "TEN_CONTRACTS_CANONICALLY_ACTIVE_AWAITING_NATURAL_VERIFICATION",
+  "canonical_resume_at": "2026-12-09T07:20:57.871263+00:00",
+  "verified_at": "2026-12-09 07:21:18.357927+00:00",
+  "old_pid": 99689,
+  "new_pid": 9419,
+  "producer_generation": 29,
+  "mandate_version": 2,
+  "mode_version": 15,
+  "instruments": [
+    "DCE.LH2701",
+    "DCE.I2701",
+    "CZCE.CF701",
+    "DCE.C2701",
+    "DCE.M2701",
+    "DCE.PP2701",
+    "DCE.Y2705",
+    "SHFE.AU2702",
+    "SHFE.CU2701",
+    "SHFE.FU2701"
+  ],
+  "decision_scope": "main-lh-i-simulation",
+  "same_simulation_account": true,
+  "config_version": "3ef8756486656c355ad5a427c56eb58ba9a18a8a6a056f09dac06c0e1a671661",
+  "runtime_bundle": "d387066093d085b36a41836abb413cb268f404e4743a0e2b1e7bd62b9ab2556e",
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-ten-simulation-20261209-resume"
+  },
+  "scheduler_health": {
+    "DCE.LH2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.I2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "CZCE.CF701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.C2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.M2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.PP2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "DCE.Y2705": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "SHFE.AU2702": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "SHFE.CU2701": {
+      "thread_alive": true,
+      "error_present": false
+    },
+    "SHFE.FU2701": {
+      "thread_alive": true,
+      "error_present": false
+    }
+  },
+  "economic_fingerprints_identical": true,
+  "original_expiry": "2026-12-11 00:00:00+08:00",
+  "opening_hours": "BEIJING_0900_2300; actual per-contract session/calendar and final Q4 owner gates remain required",
+  "source_file_count": 12,
+  "market_input_file_count": 3,
+  "installed_targeted_tests_passed": 158,
+  "passive_model_qualification_compatibility_profiles": 14,
+  "independent_release_checks": 11,
+  "separate_authority_sql_checks": 5,
+  "actual_isolated_ten_owner_routing": "evidence/arch-008/2026-12-09/ten-owner-routing/",
+  "migration_performed": false,
+  "real_routing_enabled": false,
+  "historical_strategy_replays": 0,
+  "execution_readiness": "NOT_CERTIFIED_DURING_CLOSED_SESSION",
+  "natural_new_market_proposal_review_order_fill": "PENDING",
+  "feishu_service_restarted": false,
+  "source_and_market_sha256": {
+    "scripts/run_live_event_pilot.py": "8e8fa3ec2c34f91d79a5713af1b37ebdb869f3a66b4a1993aa456ba89ded6a88",
+    "src/futures_agent_os/adapters/main_market_evidence.py": "7c2b5d01cdfdfa8b4082ca642f7adf9eee35e46744dec776fbf4f4fe134945cf",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1a322e0109d4e0a73e1dca0d0f63c4f3cf5d596c291e80e25676750949cf1ea7",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "4e6ee3fc61109d18e3285fc91e1a3d387edbec1e10a473c43080fb2f49142276",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "29425b7b2a4742e0b1e9e7e49a48757f387aaac300f7040df6670ce7a55233c6",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "ce6468216ef601c158065b42d3c936295900cc87e0c3d4188b066b5ff342fd39",
+    "src/futures_agent_os/agent_orchestration/simulation_watch_window.py": "9675f09527043e0d69db485a35a7a3df958e8b1c9ac33caf6cede58838ae6c6b",
+    "src/futures_agent_os/agent_orchestration/universe_authority.py": "84f3e1c81bd04eaf6128b5a228d5f10cd60d3bf89a0bee8780efdfecc7de5ab7",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "0c328b0df563231e5f1e6db5e5af500bb0df05b88ef787a397740584467742ef",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "bd776b26b31011a4986e559059d0be5d1f28a990ff4e4fdb940ac78bc456bae4",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "c62c9f9146a369b27fb3892eb7867ccfd6d06a106b1b8af60f9b3da7999e1b16",
+    "src/futures_agent_os/channel_gateway/main_on_demand.py": "26a550e94016f5f8e7f8dc98040651af7d5bd397157cb32c245141cc6df3de2c",
+    ".runtime/maint004/experts.json": "33e42dbfafa52d66c39d6b39bb25f4e0f8ecbeed428791775235ff2e0deab234",
+    ".runtime/maint004/full.json": "17da6c8193088c6b23ef316d4af5e50b1dbc80d14aaa345da73441042a837b53",
+    ".runtime/maint004/execution-policy.json": "4eea6bcb673c37777dc4ac95c82ba7b82af06a7022f5a825795c1cae70935c41",
+    ".runtime/maint003/rules.json": "fff9e911341018ef26f260dc6e9493380029c743d584387164692c2168b246e3",
+    ".runtime/maint003/grant.json": "bf7a339353fe228d70cbc619ac321e614c46f73d93c3e8140524484b854f11ca",
+    ".runtime/maint003/identity-date-relations.json": "5beaff9594af16f0b782dc51f59e8877497e16c228135a08cfbb1af3ae7198aa"
+  },
+  "independent_source_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-09/ten-simulation/independent-review.json",
+    "sha256": "14f787ff66a27feba8ec545c417cfdce93f0662e35049b2b9e2384745688c2b5"
+  },
+  "independent_release_review": {
+    "path": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-09/ten-simulation/independent-release-review.json",
+    "sha256": "4c5dc60b3c81f6738e7ee6e6e57600ff738c7d85a410aa403a09780a93e7568e"
+  },
+  "source_preimage_note": "Actual shared-workspace source preimages already contain candidates; restoration does not claim prior in-memory process bytes. Market inputs and policy preimages are captured exactly. Feishu source file is installed without restarting existing reduced-notification service.",
+  "startup": {
+    "pid_started_at": "2026-12-09T07:15:43.913883+00:00",
+    "resumed_before_reviewed_360_second_startup_timeout": true,
+    "reset_or_recovery_required": false,
+    "note": "Ten-market cold bootstrap spent time reading/hashing existing frozen model runner. Bulk catalog query was qualified and all10 schedulers became healthy."
+  },
+  "protection_limit": "Do not claim protection after source/rule eligibility ends. Existing per-plan optional time exits require later eligible Q4; no unconditional phase-end flatten is asserted. Existing authorization expiry is unchanged.",
+  "assigned_implementation_model": "GPT-6.1 Sol",
+  "assigned_implementation_effort": "medium",
+  "actual_implementation_model": "NOT_EXPOSED",
+  "actual_implementation_effort": "NOT_EXPOSED",
+  "raw_manifest": "/Users/qiu/work/futures-agent-os/.runtime/ten-simulation-20261209/release/manifest.ready.json",
+  "raw_post_readback": "/Users/qiu/work/futures-agent-os/.runtime/ten-simulation-20261209/release/post-release.json"
+}

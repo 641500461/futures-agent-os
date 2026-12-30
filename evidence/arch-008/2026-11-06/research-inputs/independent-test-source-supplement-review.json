@@ -1,0 +1,28 @@
+{
+  "schema_version": "arch008-independent-test-source-supplement-review/1",
+  "reviewed_at": "2026-11-06T04:31:07.067929+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_SOURCE_HELPER_SUPPLEMENT_AND_EXPLICIT_REPLAY_INPUT_LINKS",
+  "runtime_archive_sha_prefix7": "03e314e",
+  "test_archive_sha_prefix7": "b9dcbfe",
+  "test_members": 198,
+  "test_archive_bytes": 446715,
+  "all_member_digests_verified": true,
+  "regular_safe_test_python_paths_only": true,
+  "four_reported_missing_helpers_present": true,
+  "conftest_files_in_current_tree": 0,
+  "all41_frozen_references_match": true,
+  "combined_input_manifest_ref": ".runtime/arch008-research-inputs/combined-replay-source-inputs-20261106-v1.json",
+  "limitations": [
+    "Source archives plus separate typed private data/grant/calendar/stage/config/qualification references are linked; credentials and raw market data are excluded from public/source archives.",
+    "Not a self-contained full test environment/replay claim; locked dependencies, disposable PG, separately retained permitted datasets/private inputs remain necessary.",
+    "Original source archive and frozen project/private-input bytes were not changed by supplement."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

@@ -1,0 +1,27 @@
+{
+  "status": "CANDIDATE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_ROOT_GUARDED_APPLY",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "checks": {
+    "expert:execution_advisor": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:main_select": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:main_synthesize": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:market_regime": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:portfolio": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:pre_trade_critic": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:research": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:risk_analyst": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "expert:strategy": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "full_phase:main_plan": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "full_phase:portfolio": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "full_phase:pre_trade_critic": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "full_phase:risk": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID",
+    "full_phase:strategy_plan": "EXACT_IDENTITY_AND_PROVIDER_RECEIPT_VALID"
+  },
+  "run_versions_sha256": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+  "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+  "old_economic_scope_preserved": true,
+  "expected_generation": 7,
+  "apply_initial_state": "PAUSED_NEW_OPEN",
+  "production_mutations": false
+}

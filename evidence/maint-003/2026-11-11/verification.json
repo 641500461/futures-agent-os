@@ -1,0 +1,49 @@
+{
+  "task": "MAINT-003",
+  "date": "2026-11-11",
+  "base": "ed076e5 (uncommitted shared worktree)",
+  "coordinator": "GPT-6 Astra / effort NOT_EXPOSED",
+  "implementation": "GPT-6.1 Sol / medium",
+  "independent_review": "GPT-6.1 Sol / medium",
+  "model_escalation": false,
+  "scope_status": "live two-contract event retention and isolated owner simulation verified; live order path not enabled",
+  "checks": [
+    {
+      "command": ".venv/bin/pytest -o addopts=\"\" -q tests/contract tests/property tests/unit",
+      "result": "1568 passed, 2 skipped in 27.16s"
+    },
+    {
+      "command": ".venv/bin/pytest -o addopts=\"\" -q tests/contract/test_event_quote_retention.py tests/contract/test_maint003_ram_stream.py tests/contract/test_market_snapshot_contracts.py",
+      "result": "43 passed including both DCE controlled scenarios, fault injection, same-id concurrency and durable fresh-process read"
+    },
+    {
+      "command": "ruff check changed modules/scripts and mypy four modules",
+      "result": "pass"
+    }
+  ],
+  "review_probes": [
+    "70 targeted tests passed in independent final staged review",
+    "killed hot-journal recovery, read-only copy, buffer count/bytes and missing history",
+    "found and fixed account mutation after failed evidence write and duplicate execution in isolated owner path",
+    "same event rejected before second execution, staged mutable aliases detached",
+    "alternate authorized simulation labels require supplied authority references; no actual new live owner qualification"
+  ],
+  "scope_limits": [
+    "three seconds chosen for single-quote pilot baseline; fifteen minute RAM horizon",
+    "pre-event observed quotes only; post-entry and exit facts captured in isolated simulation result",
+    "event journal is not durable account recovery or a cross-store production commit",
+    "no live LH/I orders; real once-per-minute observations and synthetic positive trade results separated",
+    "operator local-use expiry 2026-12-11; no supplier terms claim"
+  ],
+  "sha256": {
+    "src/futures_agent_os/adapters/tqsdk_simulation.py": "17aaf34f5093edae3721603075bb2a860b1aaeb17fa53dda67dfccf170ae4ad1",
+    "src/futures_agent_os/adapters/ram_research_pilot.py": "580078caa2c78ac7ad68c4708ac4520e74b9462c968388036808bb2a10c7c53f",
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": "1f74186e156c3412ede097471913dfed17da6d1b6b285d69d1b74f85d83f1bc4",
+    "src/futures_agent_os/reference_market_data/event_quote_retention.py": "4493703c5daea2bab16e3e9134ecea88ef98e4b4dbf3a663cfd9f51f9658d6d7",
+    "tests/contract/test_event_quote_retention.py": "19be2831aa15e3ed3bfa768065468eb8bece3a37fef95c139b9bac696c125ef0",
+    "tests/contract/test_maint003_ram_stream.py": "af04cc675f3b6a0e327d0eaea695e26d2a586f9b28c2cfa1be5d3b8da6bcda53",
+    "tests/contract/test_market_snapshot_contracts.py": "26ccea2a2c0f7dfedb67f565a24a2585b51ae4f6b1a6a5560f7bfd3edba91e00",
+    "scripts/run_ram_research_pilot.py": "0690e44384d361d5c53923e57acd2dd888216e1461df88e9ebdd41cc9e0ddb5c",
+    "scripts/review_ram_pilot.py": "fa628bb974dfc8b2f7eeb5df6ac98e4576ca69c886aecff2a0cb1ffb5c05cce8"
+  }
+}

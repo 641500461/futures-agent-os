@@ -1,0 +1,927 @@
+{
+  "task": "ARCH-008",
+  "title": "生猪贡献、沪铜留仓与棉花豆油补充",
+  "parent": "b3f5bd1",
+  "recorded": "2026-12-29T09:52:20+00:00",
+  "mode": "pure_script",
+  "promotion_eligible": false,
+  "order_authority": false,
+  "weekly_change": false,
+  "dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "start": [
+    2021,
+    2023
+  ],
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "seed_equity_cny": 1000000,
+  "budget_ppm": {
+    "DCE.pp": 1500,
+    "SHFE.cu": 5000,
+    "DCE.lh": 5000,
+    "CZCE.CF": 5000,
+    "DCE.y": 5000,
+    "joint": 5000
+  },
+  "inputs": {
+    "kind": "CLOSED_ARCHIVE",
+    "scope": "../../2026-12-23/specialized/use.json",
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "derive": [
+      900,
+      3600,
+      "closed_week"
+    ],
+    "replay": [
+      "SHFE.cu",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "control": "../../2026-12-28/overnight/collection.json",
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "quality": "No collection after denial or quota. Require exact core availability, pre-entry facts, previous intent and all control paths. Cross-check before evaluating. Stop on unresolved exit. If archived-only study necessary, register separately."
+  },
+  "primary": "pp.normal",
+  "anchor": "pp.local",
+  "exits": {
+    "CA": "原有 14:30 实际毛浮盈 ≥ 1R",
+    "CS": "以当日原定 10:30 开盘作为全程参照，14:30 对参照浮盈 ≥ 1R 且对实际成交浮盈 ≥ 预估往返摩擦。参照缺失时用真实入场",
+    "CM": "截至 14:30 的最后完整连续三根 5 分钟收盘浮盈均值 ≥ 1R 且最新实际浮盈 ≥ 预估摩擦。15 分钟执行场景仅用最后一根 15 分钟收盘。缺失则不留仓",
+    "CH": "14:30 实际浮盈 ≥ 半个 R 且覆盖预估往返摩擦"
+  },
+  "late": {
+    "FR": [
+      "CZCE.CF",
+      "failed",
+      0,
+      "上午单侧越过昨日极值后收回，末 15 分钟同向反转，收在上午区间反转侧一半"
+    ],
+    "FB": [
+      "CZCE.CF",
+      "break",
+      0,
+      "前一日 7 日窄幅或布林带收缩，上午收出前一日区间，日周同向"
+    ],
+    "FT": [
+      "CZCE.CF",
+      "pull",
+      0,
+      "20 日及周趋势同向，首小时逆向，收午时重越首小时极值"
+    ],
+    "FN": [
+      "CZCE.CF",
+      "break",
+      4,
+      "与 FB 同方向，改持 4 天"
+    ],
+    "FP": [
+      "CZCE.CF",
+      "pull",
+      4,
+      "与 FT 同方向，改持 4 天"
+    ],
+    "YR": [
+      "DCE.y",
+      "revert",
+      0,
+      "首小时相对前收跳升或下挫达到 1/4 ATR，11:30 回到前收另一侧，末 15 分钟确认"
+    ],
+    "YB": [
+      "DCE.y",
+      "relative",
+      0,
+      "相对动量同周趋势，午前突破首小时区间且收盘与趋势同向越过前收"
+    ],
+    "YT2": [
+      "DCE.y",
+      "flush",
+      0,
+      "上午假突破昨高低反转，反转同周趋势或相对动量"
+    ],
+    "YN": [
+      "DCE.y",
+      "relative",
+      4,
+      "与 YB 同方向，改持 4 天"
+    ],
+    "YP": [
+      "DCE.y",
+      "flush",
+      4,
+      "与 YT2 同方向，改持 4 天"
+    ]
+  },
+  "rules": {
+    "universe": "Reuse 5 native signals AV CA HS FL YT. Original single seat, cost and risk including extra PP impact. Keep all HS terms, schedule and quantity. No suppression or hindsight priority. No trading-count hurdle. No selection using profit shares.",
+    "cu": "CA entry, actual fill relative distance, ages, stop and trail unchanged. CS, CM, CH apply on every eligible day. R = opening stop distance in cash. First open at or after 14:45 for failed shield. Stop and roll override.",
+    "afternoon": "After completed 11:30 morning. Decide at 13:30. Earliest 13:45 entry, 13:50/55 and 14:00 delayed. Original signals first, then lower risk. No recycling reserved or closed slot within day. One lot only, extra plan risk ≤ CNY 1500 intraday or 2500 swing plus original caps. Same band as before. Stops 1/4 or 2/5 of prior daily ATR14 rounded upward to grid min 4 ticks. Day exit 14:45 (14:30 / 14:50 for length). Swing lock at 1R EOD, 2R trail after EOD, age 4 (3/5), earlier roll/year exit. No target. One lot, fresh prev-day 61 sessions. Upper-price fee and reserve as prior terms. Direction placebo retains terms. All directional inequalities strict except “达到” and coverage of friction. FT comparators are close vs opening at 09:00 and high/low through 10:00. FR, YT2 use side of last 15m candle and close beyond morning midpoint. YR first-hour close vs previous settlement proxy (close), last 15m candle confirms direction. FB uses prior nr or narrow. All CF/Y standalone controls retain core unless explicitly disabled.",
+    "tests": "Original 20 cases; supp_delay delays late signals only at stress. All positions have 5m traces. Check counts, both starts and base/stress. Measure an unchanged-hog baseline, net, daily DD amount & rate, PF, then full prior multi-test gate. Require no worse DD or PF and strictly better net vs pp.local AND pp.normal, no lost or changed LH trades, both starts and costs. No promotion even on pass. Gross profit share has no threshold.",
+    "hog": "Exact frozen P&L and daily mark decomposition, losses and risk, occupancy, risk-days, worst drawdown, tail days, weak months and years, omit best 1/3 winners, 50%/0% of winning LH net with losing trades intact, reschedule exclusions. Reconstruct every 252-session restart from flat. Look at 5/10/15-minute delays, one more tick on both sides and no LH. Compare observed and rebooked windows. Windows overlap. No predictive independence."
+  },
+  "plans": [
+    {
+      "id": "pp.normal",
+      "mode": "pp.normal",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "pp.local",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "old5.one",
+      "mode": "old5.one",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "pp.trend",
+      "mode": "pp.trend",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "DCE.pp",
+      "mode": "DCE.pp.normal",
+      "scope": "DCE.pp",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "SHFE.cu",
+      "mode": "SHFE.cu.normal",
+      "scope": "SHFE.cu",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "DCE.lh",
+      "mode": "DCE.lh.normal",
+      "scope": "DCE.lh",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "CZCE.CF",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "DCE.y",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "local.PP",
+      "mode": "DCE.pp.local",
+      "scope": "DCE.pp",
+      "exit": "CA",
+      "extra": []
+    },
+    {
+      "id": "CS",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": []
+    },
+    {
+      "id": "cu.CS",
+      "mode": "SHFE.cu.normal",
+      "scope": "SHFE.cu",
+      "exit": "CS",
+      "extra": []
+    },
+    {
+      "id": "CM",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CM",
+      "extra": []
+    },
+    {
+      "id": "cu.CM",
+      "mode": "SHFE.cu.normal",
+      "scope": "SHFE.cu",
+      "exit": "CM",
+      "extra": []
+    },
+    {
+      "id": "CH",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CH",
+      "extra": []
+    },
+    {
+      "id": "cu.CH",
+      "mode": "SHFE.cu.normal",
+      "scope": "SHFE.cu",
+      "exit": "CH",
+      "extra": []
+    },
+    {
+      "id": "FR",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FR"
+      ]
+    },
+    {
+      "id": "only.FR",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": [
+        "FR"
+      ]
+    },
+    {
+      "id": "FB",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FB"
+      ]
+    },
+    {
+      "id": "only.FB",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": [
+        "FB"
+      ]
+    },
+    {
+      "id": "FT",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FT"
+      ]
+    },
+    {
+      "id": "only.FT",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": [
+        "FT"
+      ]
+    },
+    {
+      "id": "FN",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FN"
+      ]
+    },
+    {
+      "id": "only.FN",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": [
+        "FN"
+      ]
+    },
+    {
+      "id": "FP",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FP"
+      ]
+    },
+    {
+      "id": "only.FP",
+      "mode": "CZCE.CF.normal",
+      "scope": "CZCE.CF",
+      "exit": "CA",
+      "extra": [
+        "FP"
+      ]
+    },
+    {
+      "id": "YR",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "YR"
+      ]
+    },
+    {
+      "id": "only.YR",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": [
+        "YR"
+      ]
+    },
+    {
+      "id": "YB",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "YB"
+      ]
+    },
+    {
+      "id": "only.YB",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": [
+        "YB"
+      ]
+    },
+    {
+      "id": "YT2",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "YT2"
+      ]
+    },
+    {
+      "id": "only.YT2",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": [
+        "YT2"
+      ]
+    },
+    {
+      "id": "YN",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "YN"
+      ]
+    },
+    {
+      "id": "only.YN",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": [
+        "YN"
+      ]
+    },
+    {
+      "id": "YP",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "YP"
+      ]
+    },
+    {
+      "id": "only.YP",
+      "mode": "DCE.y.normal",
+      "scope": "DCE.y",
+      "exit": "CA",
+      "extra": [
+        "YP"
+      ]
+    },
+    {
+      "id": "fade",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FR",
+        "YR"
+      ]
+    },
+    {
+      "id": "clock.fade",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": [
+        "FR",
+        "YR"
+      ]
+    },
+    {
+      "id": "follow",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FB",
+        "YB"
+      ]
+    },
+    {
+      "id": "clock.follow",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": [
+        "FB",
+        "YB"
+      ]
+    },
+    {
+      "id": "pullback",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FT",
+        "YT2"
+      ]
+    },
+    {
+      "id": "clock.pullback",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": [
+        "FT",
+        "YT2"
+      ]
+    },
+    {
+      "id": "swing",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FN",
+        "YN"
+      ]
+    },
+    {
+      "id": "clock.swing",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": [
+        "FN",
+        "YN"
+      ]
+    },
+    {
+      "id": "swing2",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CA",
+      "extra": [
+        "FP",
+        "YP"
+      ]
+    },
+    {
+      "id": "clock.swing2",
+      "mode": "pp.local",
+      "scope": "pool",
+      "exit": "CS",
+      "extra": [
+        "FP",
+        "YP"
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "组合",
+      "pp.normal",
+      "pp.local"
+    ],
+    [
+      "组合",
+      "pp.normal",
+      "old5.one"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "pp.trend"
+    ],
+    [
+      "单品种",
+      "DCE.pp",
+      "local.PP"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "CS"
+    ],
+    [
+      "单品种",
+      "SHFE.cu",
+      "cu.CS"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "CM"
+    ],
+    [
+      "单品种",
+      "SHFE.cu",
+      "cu.CM"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "CH"
+    ],
+    [
+      "单品种",
+      "SHFE.cu",
+      "cu.CH"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "FR"
+    ],
+    [
+      "单品种",
+      "CZCE.CF",
+      "only.FR"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "FB"
+    ],
+    [
+      "单品种",
+      "CZCE.CF",
+      "only.FB"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "FT"
+    ],
+    [
+      "单品种",
+      "CZCE.CF",
+      "only.FT"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "FN"
+    ],
+    [
+      "单品种",
+      "CZCE.CF",
+      "only.FN"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "FP"
+    ],
+    [
+      "单品种",
+      "CZCE.CF",
+      "only.FP"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "YR"
+    ],
+    [
+      "单品种",
+      "DCE.y",
+      "only.YR"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "YB"
+    ],
+    [
+      "单品种",
+      "DCE.y",
+      "only.YB"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "YT2"
+    ],
+    [
+      "单品种",
+      "DCE.y",
+      "only.YT2"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "YN"
+    ],
+    [
+      "单品种",
+      "DCE.y",
+      "only.YN"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "YP"
+    ],
+    [
+      "单品种",
+      "DCE.y",
+      "only.YP"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "fade"
+    ],
+    [
+      "组合",
+      "CS",
+      "clock.fade"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "clock.fade"
+    ],
+    [
+      "组合",
+      "fade",
+      "clock.fade"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "follow"
+    ],
+    [
+      "组合",
+      "CS",
+      "clock.follow"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "clock.follow"
+    ],
+    [
+      "组合",
+      "follow",
+      "clock.follow"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "pullback"
+    ],
+    [
+      "组合",
+      "CS",
+      "clock.pullback"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "clock.pullback"
+    ],
+    [
+      "组合",
+      "pullback",
+      "clock.pullback"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "swing"
+    ],
+    [
+      "组合",
+      "CS",
+      "clock.swing"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "clock.swing"
+    ],
+    [
+      "组合",
+      "swing",
+      "clock.swing"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "swing2"
+    ],
+    [
+      "组合",
+      "CS",
+      "clock.swing2"
+    ],
+    [
+      "组合",
+      "pp.local",
+      "clock.swing2"
+    ],
+    [
+      "组合",
+      "swing2",
+      "clock.swing2"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "pp.trend"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "CS"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "CM"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "CH"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "FR"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "FB"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "FT"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "FN"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "FP"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "YR"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "YB"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "YT2"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "YN"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "YP"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "fade"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "clock.fade"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "follow"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "clock.follow"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "pullback"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "clock.pullback"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "swing"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "clock.swing"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "swing2"
+    ],
+    [
+      "原有组合",
+      "pp.normal",
+      "clock.swing2"
+    ]
+  ],
+  "statistics": {
+    "account_family": 1508,
+    "difference_family": 2474,
+    "wide": 5000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "draws": 200000
+  },
+  "focus": [
+    "pp.normal",
+    "pp.local",
+    "pp.trend",
+    "CS",
+    "CH",
+    "CM",
+    "fade",
+    "follow",
+    "pullback",
+    "swing",
+    "swing2",
+    "clock.follow",
+    "clock.fade"
+  ]
+}

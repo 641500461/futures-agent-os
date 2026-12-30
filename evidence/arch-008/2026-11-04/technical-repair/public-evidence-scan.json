@@ -1,0 +1,19 @@
+{
+  "task": "ARCH-008",
+  "record_type": "TECHNICAL_REPAIR_PUBLIC_EVIDENCE_SCAN",
+  "settings": "detect_secrets.settings.default_settings; detect_secrets.core.scan.scan_file",
+  "files_scanned": 14,
+  "findings": [],
+  "frozen_economic_source_unchanged": true,
+  "private_candidate_basis_unchanged_by_cleanup": true,
+  "generator_syntax_checks": 3,
+  "generator_ruff": "PASS",
+  "prepare_rerun": false,
+  "full_values_preserved_private": [
+    ".runtime/arch008-repair/diagnosis-raw.json",
+    ".runtime/arch008-repair/qualifications-raw.json",
+    ".runtime/arch008-repair/candidate-preparation-raw.json"
+  ],
+  "public_hash_format": "seven character hexadecimal prefix plus ellipsis",
+  "production_actions": false
+}

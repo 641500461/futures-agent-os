@@ -1,0 +1,345 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "recorded_local": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING"
+  },
+  "commits": {
+    "base": "14e09e4",
+    "design": "5e0fa03",
+    "paths": "2d97fc9",
+    "shared_capital": "de43259",
+    "tests_and_contrasts": "2ee265a",
+    "attribution": "9d6d123",
+    "reports": "9e7cd09",
+    "miss_design": "6f6cffe",
+    "inputs": "600d25a",
+    "cross_plan": "ed77e84",
+    "primary_artifacts": "7ff0ba6",
+    "cross_and_dependence_plan": "896a88d",
+    "single_fill_dependency": "57fba17",
+    "lag_plan": "268ca00",
+    "lag_results": "ad7f20b",
+    "checks": "b87d8a5",
+    "contribution_plan": "66b1324",
+    "contributions": "a0c1715",
+    "explainer": "cdb1e47",
+    "duration": "f73f02a"
+  },
+  "scope": {
+    "request": "strategy.txt",
+    "plan": "strategy.json",
+    "mode": "pure_script",
+    "markets": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "priority": [
+      "DCE.pp",
+      "SHFE.cu"
+    ],
+    "capital_yuan": 1000000,
+    "first": "2021-01-04",
+    "first_hog": "2021-01-11",
+    "last": "2026-12-21",
+    "exchange_sessions": 1446,
+    "dates_previously_studied": true,
+    "genuinely_untouched_holdout": false,
+    "decision_owner": "Local deterministic scripts only. No model trading decision, promotion, real orders or order routing.",
+    "runtime_changes": false,
+    "weekly_changes": false,
+    "new_schedulers": false,
+    "one_lot_per_product": true,
+    "shared_seats": [
+      1,
+      2,
+      5
+    ],
+    "primary_shared_capacity": 2,
+    "primary_shared_risk_pct": 0.5,
+    "product_risk_pct": {
+      "DCE.pp": 0.15,
+      "SHFE.cu": 0.5,
+      "DCE.lh": 0.5,
+      "CZCE.CF": 0.5,
+      "DCE.y": 0.5
+    },
+    "supplementary_pp_pct": 0.5,
+    "restart": "2023-01-03",
+    "restart_sessions": 961,
+    "prior_indicators_at_restart": true,
+    "costs": "Project futures cost snapshot, one adverse tick per side. Stress doubles fee schedule and uses two ticks on each side. Supplementary segmented fee and adverse execution comparisons in METHOD.md."
+  },
+  "source": {
+    "reader": "TqSdk 3.10.2 authorized local closed-history replay",
+    "contract_series": "Actual delivery contracts on the existing main-month calendar plus PP later month for signal only",
+    "download_seconds": [
+      300,
+      86400
+    ],
+    "features": "5m execution, completed 15m and first session hour, prior daily and completed weekly features. Reused existing readiness checks.",
+    "no_tick_data": true,
+    "local_derived_records_only": true,
+    "raw_market_files_archived": false,
+    "main_five_minute_bars": 493845,
+    "pp_later_five_minute_bars": 98814,
+    "rolls_by_market": {
+      "DCE.pp": 17,
+      "SHFE.cu": 71,
+      "DCE.lh": 28,
+      "CZCE.CF": 18,
+      "DCE.y": 18
+    },
+    "warmup": 62,
+    "peer_return_history": 125,
+    "serial_quarters": {
+      "start": "2026-12-28T10:30:51.731352+00:00",
+      "end": "2026-12-28T10:49:56.531362+00:00",
+      "peak_mib": 1206,
+      "attempts": 24,
+      "controls": 1225,
+      "inputs": 14,
+      "receipts": 24
+    },
+    "coverage": "coverage.csv",
+    "rolls": "rolls.csv",
+    "derived_receipts": "collection.json",
+    "distinct_derived_intents": 2523
+  },
+  "design": {
+    "individual_rules": 41,
+    "pp_extra_tier_accounts": 12,
+    "paired_accounts": 6,
+    "shared_five_accounts": 30,
+    "primary_accounts": 89,
+    "primary_scenarios_per_account_and_start": 17,
+    "primary_per_start_books": 1513,
+    "primary_cumulative_trade_appearances": {
+      "2021": 182873,
+      "2023": 131160
+    },
+    "primary_single_engine_crosschecks_per_start": 682,
+    "previous_study_matched_books": {
+      "2021": 187,
+      "2023": 34
+    },
+    "product_contrasts": 38,
+    "portfolio_contrasts": 64,
+    "primary_block_comparisons_per_start": 178,
+    "secondary": "Exploratory after inspecting primary results, 4 PP x 3 CU x 2 LH x 3 funding rules. CF and Y held fixed. Three controls repeat. No holdout claim.",
+    "secondary_cells": 72,
+    "repeated_controls": 3,
+    "distinct_designs": 158,
+    "block_lengths": [
+      10,
+      20,
+      40
+    ],
+    "draws_per_block_length": 200000,
+    "expanded_comparisons_per_start": 316,
+    "larger_family": 5000,
+    "additional_probes": "Leave out one product or one fill, apply three execution delays to market subsets and attribute five-market contributions. Descriptive only, no eligibility upgrades."
+  },
+  "outcome": {
+    "primary_both_costs_positive": 78,
+    "primary_without_top_three_positive": 60,
+    "primary_without_best_year_then_next_three_positive": 42,
+    "primary_positive_after_same_removal_at_both_starts_and_costs": 0,
+    "primary_full_pass": 0,
+    "secondary_economics_and_concentration_pass": [
+      "SA-CA-HS-one",
+      "SA-CA-HS-two",
+      "SA-CA-HS-opposite",
+      "SA-CFS-HS-one",
+      "SA-CFS-HS-two",
+      "SA-CFS-HS-opposite"
+    ],
+    "secondary_full_pass": 0,
+    "stable_profit_established": false,
+    "automatic_promotion": false,
+    "weekly_list_changed": false,
+    "reason": "None survives corrected block bounds at stressed costs. The six exploratory cells share 99 identical recent stressed fills. Missing a single July CU opportunity or entering all signals 10 minutes later makes their recent trimmed result negative while total net remains positive."
+  },
+  "diagnostic_checks": {
+    "separate_missed_fill_runs": 4062,
+    "delays_all_subsets": 1152,
+    "account_subset_replays": 1024,
+    "orders_per_case": 120,
+    "primary_rejections": {
+      "signals": 392,
+      "fills": 222,
+      "held": 102,
+      "single_budget": 26,
+      "combined_budget": 26,
+      "same_day_competition": 8,
+      "outside_band": 8
+    },
+    "full_stress_rolling_windows": 1195,
+    "candidate_loss_window_range": [
+      39,
+      51
+    ],
+    "candidate_longest_underwater_sessions": [
+      177,
+      223
+    ],
+    "post_hoc": true
+  },
+  "artifacts": {
+    "csv_rows": {
+      "annual.csv": 1780,
+      "attribution.csv": 356,
+      "blocks.csv": 936,
+      "common-risk.csv": 24,
+      "components.csv": 648,
+      "contributions.csv": 160,
+      "coverage.csv": 5,
+      "cross-effects.csv": 160,
+      "cross-pairs.csv": 744,
+      "cross-removal.csv": 1440,
+      "cross.csv": 288,
+      "cu-absence.csv": 72,
+      "cu-decisions.csv": 628,
+      "cu-gaps.csv": 670,
+      "cu-reallocation.csv": 1202,
+      "entry-checks.csv": 1068,
+      "fees.csv": 356,
+      "fixed-entry.csv": 168,
+      "interactions.csv": 320,
+      "july.csv": 192,
+      "lag-effects.csv": 180,
+      "lag-summary.csv": 36,
+      "paired.csv": 408,
+      "pp-budget.csv": 48,
+      "pp-seat-effects.csv": 120,
+      "rolls.csv": 152,
+      "scenarios.csv": 3026,
+      "screen.csv": 89,
+      "signals.csv": 19188,
+      "single-miss.csv": 4062,
+      "skipped.csv": 356,
+      "summary.csv": 356,
+      "trades.csv": 10947,
+      "without.csv": 200
+    },
+    "html": [
+      "cross.html",
+      "explain.html",
+      "products/CZCE.CF-report.html",
+      "products/DCE.lh-report.html",
+      "products/DCE.pp-report.html",
+      "products/DCE.y-report.html",
+      "products/SHFE.cu-report.html",
+      "report.html"
+    ],
+    "trade_inspectors": {
+      "pages": 7,
+      "accounts": 161,
+      "views": 644,
+      "fills": 87464,
+      "marks": 380286,
+      "drill": 3261,
+      "paths": 3261
+    },
+    "meaning": "Seven ledger pages with 161 entries including three repeated control accounts, and a separate attribution explainer. Counts of trades and marks include duplicate appearances and cost views. Distinct paths are counted per group.",
+    "explanation_cases": 32,
+    "interactive_measures": 4
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-28T19:29:06+08:00"
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    }
+  },
+  "validation": {
+    "isolated_reproduction": "PASS",
+    "source_reproduction": "Recalculation starts from the derived daily observations and event paths only. Raw data was never archived. No further provider call, simulated or live order, or weekly state change.",
+    "study_tests": 82,
+    "combined_specialist_tests_including_study": 561,
+    "main_contract_unit_property": 3004,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "weekly_verify": "PASS",
+    "offline_node_cash_and_ui": "PASS",
+    "chrome_local_smoke": "Checked all seven trade pages including controls and intraday traces. Also checked all 32 cases by four contribution modes, all displayed totals and dropouts, plus widths 320, 375, 392, 605, 621, 850, 951, 1024 and 1360 for the attribution page. No external page requests.",
+    "written_results": "Reconciled the five numeric result tables in README.md (30 rows) against stored account, attribution and removal figures. Recomputed the separate eight-row time-under-water table including rolling net results and recoveries from daily cash. Checked two-product accounts and several five-product funding limits against the original stressed ledgers.",
+    "regression_fixtures": "Unset FAO_DATABASE_URL, FAO_TEST_DATABASE_URL, FAO_BAR_TEST_DATABASE_URL. Configure existing local FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS under .runtime/arch008-research-inputs.",
+    "clean_git_archive_scan": {
+      "tree": "cdb1e47",
+      "result": "PASS",
+      "scope": "Full scanner in the tracked archive, supplemented with an all-plugin scan of the final documentation and drawdown test. Local ignored inputs are outside the committed archive.",
+      "additional_files": [
+        "README.md",
+        "test_protect_drawdown.py",
+        "verification.json",
+        "docs/HANDOFF.md",
+        "docs/ROADMAP.md"
+      ]
+    },
+    "baseline_update": "Only the 14 input digests and 24 compressed receipt digests in collection.json. Recomputed each digest and checked its scanner fingerprint. No excluded paths or filter changes.",
+    "commands": [
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-28/overnight/verify_protect_books.py",
+      "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+      ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      ".venv/bin/ruff check --no-cache evidence/arch-008/2026-12-28/overnight",
+      ".venv/bin/ruff format --check --no-cache evidence/arch-008/2026-12-28/overnight",
+      ".venv/bin/python -B scripts/verify_secret_scan.py",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-28/overnight/protect_explain.py --check",
+      ".venv/bin/python -B -m detect_secrets scan --all-files --force-use-all-plugins -- evidence/arch-008/2026-12-28/overnight/README.md evidence/arch-008/2026-12-28/overnight/test_protect_drawdown.py evidence/arch-008/2026-12-28/overnight/verification.json docs/HANDOFF.md docs/ROADMAP.md"
+    ],
+    "archive_checks": [
+      {
+        "commit": "57fba17",
+        "checks": "Primary and secondary cash, block inference, missed entries, seven drilldown pages, 64 study and 543 integrated tests.",
+        "result": "PASS"
+      },
+      {
+        "commit": "a0c1715",
+        "checks": "Repeat all historical account replays, plus 1,152 latency and 1,024 market subset paths. Includes seven drilldown pages, 80 study tests and 559 integrated tests.",
+        "result": "PASS"
+      },
+      {
+        "commit": "f73f02a",
+        "checks": "Attribution explainer regenerated and compared in memory, 82 study tests including drawdown and page reconciliation, 561 integrated tests including weekly contract, Ruff checks and formatting.",
+        "result": "PASS"
+      }
+    ],
+    "regression_note": "Regression suite run on the working tree. Engine changes for this study are isolated under evidence. No product code, market callbacks, orchestration or execution services were changed."
+  }
+}

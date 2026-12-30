@@ -1,0 +1,186 @@
+{
+  "task": "GROK-006",
+  "slice": "Remove artificial per-trading-day AG2612 simulation OPEN restriction",
+  "status": "DEPLOYED_AND_READ_BACK",
+  "date_cst": "2026-10-12",
+  "user_authorization": "User explicitly requested removing the artificial day restriction; continued the authorized work on October 12.",
+  "candidate": "evidence/grok-006/candidates/shfe-ag-au-2612-continuous-training-v7.json",
+  "candidate_hash_prefix": "94401cfc",
+  "backup": ".runtime/tqsdk-rules-precious-metals-v6-backup-20261012.json",
+  "backup_hash_prefix": "9d15fa25",
+  "independent_review": "gpt-6-sol/high /root/oct12_review ACCEPT; isolated 29/29 plus 2/2 replay regression; implementation make check 1160 PASS",
+  "pause": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": "pause-continuous-ag-training-20261012",
+    "result": {
+      "command": "pause",
+      "created_at": "2026-10-12T01:25:08.321925+00:00",
+      "effective_at": "2026-10-12T01:25:08.571418+00:00",
+      "paused": true,
+      "task_id": "operator_task_00000000-0000-7c3f-aa78-728f0e376f36",
+      "updated_at": "2026-10-12T01:25:08.571418+00:00"
+    },
+    "status": "COMPLETED"
+  },
+  "initial_stop": {
+    "error_code": "SERVICE_STOP_UNVERIFIED",
+    "protocol_version": "grok-operator-v1",
+    "request_id": null,
+    "result": {
+      "execution_authority": false,
+      "guard": {
+        "action": "stop",
+        "allowed": true,
+        "blocking": [],
+        "facts": {
+          "heartbeat_at": "2026-10-12T01:25:23.655176Z",
+          "last_quote_at": "2026-10-12T01:25:23.583906Z",
+          "open_lots": 0,
+          "paused": true,
+          "service_status": "RUNNING",
+          "stop_acknowledged": true,
+          "stop_requested": true,
+          "working_orders": 0
+        }
+      },
+      "launchd": {
+        "after": {
+          "label": "com.qiu.futures-agent-os.simulation",
+          "loaded": true,
+          "pid": 74193,
+          "running": false
+        },
+        "before": {
+          "label": "com.qiu.futures-agent-os.simulation",
+          "loaded": true,
+          "pid": 74193,
+          "running": true
+        }
+      }
+    },
+    "status": "FAILED"
+  },
+  "confirmed_stop": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": null,
+    "result": {
+      "bound_to_this_database": true,
+      "database_service": {
+        "heartbeat_at": "2026-10-12T01:25:25.542923+00:00",
+        "heartbeat_stale": false,
+        "last_quote_at": "2026-10-12T01:25:23.583906+00:00",
+        "last_snapshot_id": "00000000-0000-7397-be12-e4f63a533582",
+        "status": "STOPPED"
+      },
+      "execution_authority": false,
+      "facts": {
+        "heartbeat_at": "2026-10-12T01:25:25.542923Z",
+        "last_quote_at": "2026-10-12T01:25:23.583906Z",
+        "open_lots": 0,
+        "paused": true,
+        "service_status": "STOPPED",
+        "stop_acknowledged": true,
+        "stop_requested": true,
+        "working_orders": 0
+      },
+      "launchd": {
+        "label": "com.qiu.futures-agent-os.simulation",
+        "loaded": false,
+        "pid": null,
+        "running": false
+      }
+    },
+    "status": "OK"
+  },
+  "fresh_after_start": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": null,
+    "result": {
+      "bound_to_this_database": true,
+      "database_service": {
+        "heartbeat_at": "2026-10-12T01:26:33.715531+00:00",
+        "heartbeat_stale": false,
+        "last_quote_at": "2026-10-12T01:26:33.656467+00:00",
+        "last_snapshot_id": "00000000-0000-703f-8a0f-5826c1ab61d3",
+        "status": "RUNNING"
+      },
+      "execution_authority": false,
+      "facts": {
+        "heartbeat_at": "2026-10-12T01:26:33.715531Z",
+        "last_quote_at": "2026-10-12T01:26:33.656467Z",
+        "open_lots": 0,
+        "paused": true,
+        "service_status": "RUNNING",
+        "stop_acknowledged": false,
+        "stop_requested": false,
+        "working_orders": 0
+      },
+      "launchd": {
+        "label": "com.qiu.futures-agent-os.simulation",
+        "loaded": true,
+        "pid": 27551,
+        "running": true
+      }
+    },
+    "status": "OK"
+  },
+  "resume": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": "resume-continuous-ag-training-20261012",
+    "result": {
+      "command": "resume",
+      "created_at": "2026-10-12T01:27:01.068916+00:00",
+      "effective_at": "2026-10-12T01:27:01.145161+00:00",
+      "paused": false,
+      "task_id": "operator_task_00000000-0000-7ba8-ad60-b098de2d9407",
+      "updated_at": "2026-10-12T01:27:01.145161+00:00"
+    },
+    "status": "COMPLETED"
+  },
+  "final": {
+    "error_code": null,
+    "protocol_version": "grok-operator-v1",
+    "request_id": null,
+    "result": {
+      "bound_to_this_database": true,
+      "database_service": {
+        "heartbeat_at": "2026-10-12T01:27:08.711057+00:00",
+        "heartbeat_stale": false,
+        "last_quote_at": "2026-10-12T01:27:08.658454+00:00",
+        "last_snapshot_id": "00000000-0000-7f7f-9a9c-f8a7f50b5bc1",
+        "status": "RUNNING"
+      },
+      "execution_authority": false,
+      "facts": {
+        "heartbeat_at": "2026-10-12T01:27:08.711057Z",
+        "last_quote_at": "2026-10-12T01:27:08.658454Z",
+        "open_lots": 0,
+        "paused": false,
+        "service_status": "RUNNING",
+        "stop_acknowledged": false,
+        "stop_requested": false,
+        "working_orders": 0
+      },
+      "launchd": {
+        "label": "com.qiu.futures-agent-os.simulation",
+        "loaded": true,
+        "pid": 27551,
+        "running": true
+      }
+    },
+    "status": "OK"
+  },
+  "verification": {
+    "reviewed_candidate_installed_byte_for_byte": true,
+    "all_six_historical_daily_limit_records_unchanged": true,
+    "account_unchanged_before_resume": true,
+    "ag_and_au_fresh_q4_after_restart": true,
+    "real_order_routing": false
+  },
+  "boundary": "AG2612 continuous local simulation only, one lot per proposal and concurrently; AU remains close-only; daily real Q4 limits, risk/account/next-session protection and delivery gates remain.",
+  "limitations": "No new Bot flow-test proposal or fabricated trade was submitted. GROK-006 overall Acceptance remains IN_PROGRESS."
+}

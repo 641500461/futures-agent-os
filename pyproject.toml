@@ -21,6 +21,12 @@ dependencies = [
   "lark-oapi>=1.7,<2",
 ]
 
+[project.optional-dependencies]
+market-data = [
+    "python-socks>=2,<3",
+    "tqsdk>=3.10.2,<4",
+]
+
 [project.scripts]
 futures-agent-os = "futures_agent_os.cli:main"
 
@@ -31,6 +37,7 @@ dev = [
   "pytest>=8.4,<9",
   "ruff>=0.15,<1",
   "detect-secrets>=1.5,<2",
+  "jsonschema>=4,<5",
 ]
 
 [tool.hatch.build.targets.wheel]

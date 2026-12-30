@@ -1,0 +1,23 @@
+{
+  "schema_version": "arch-002-autonomous-calendar-field-v1",
+  "started_at_utc": "2026-10-12T18:14:05.506409+00:00",
+  "duration_seconds": 660,
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "trigger_source": "published calendar due times; no Bot input",
+  "mode": "SHADOW",
+  "database": "fao_arch002_shadow_field_20261013_0210",
+  "calendar_sha256": "58dc698d128b67d44a6e5af53b428283c460e7b8db08a915071b7f52812c82a3",
+  "code_sha256_at_launch": {
+    "scripts/run_arch_shadow_service.py": "d5c83c0dc24a1f6b006a7f3f09d870499515175894649b84f685f9db140c452f",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0f2e4082b419bd99b547e6e9f9536afca132c0237bd7daec4b0a4f2d7bea4fa6",
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": "7e4b2ab1e6a3e1680b2fd23bbeda201259247fe6f9ffc0d523506b5a650b4cb2",
+    "src/futures_agent_os/adapters/codex_app_server.py": "7ee50c16fd4e694fd799fdd533d2bc7273674d3bd2017d086759ebb338c87a70"
+  },
+  "source_archive": ".runtime/arch002-field-source",
+  "status": "PROCESS_COMPLETED",
+  "finished_at_utc": "2026-10-12T18:25:06.624120+00:00",
+  "exit_code": 0,
+  "stdout": "{\"run_id\": \"f54a9622-41bd-5f05-b482-ebb2d367ee15\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"e273e961-297d-5592-ace8-ccc0b99a0e6f\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"39f858ee-eabc-5ea5-8466-5d797df1f9fd\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"36451d1f-fa2b-5402-b056-e80b5ac2bc12\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"8b113b7d-fa44-574a-84e0-1e176cbd576a\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"f4016360-859b-5792-8560-e16768f32527\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"e2db9678-36eb-5249-84d4-c0286ec255e8\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"f61caf5b-016e-5b4b-83fc-61506146853f\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"41136ad8-3569-5c8d-8fe5-fae7f749914f\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"401800e3-2973-5bf9-8817-85b3ab4723fd\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"98f65b0b-b467-5971-9e0e-5acb25d934bb\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"06a1b04e-abc4-5c67-9198-bd75258e6306\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"ec2d9136-980e-591d-a520-7f75a262e6d6\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"7b61972d-a3dd-5b0e-be58-675cac59effb\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"0f74d269-e526-5148-8b85-da9a8314e789\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"294d7873-810a-5da1-adcf-66c56d228d05\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"a66e237e-0ac2-520f-94af-ae53b83e405b\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"DEFERRED\"}\n{\"run_id\": \"ad29ef81-cb1a-5507-b109-d890c8edea74\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"COMPLETED\"}\n{\"run_id\": \"e9077fef-838d-501f-a992-bf490729a51a\", \"stage\": \"OPPORTUNITY_SCAN\", \"status\": \"COMPLETED\"}",
+  "stderr": ""
+}

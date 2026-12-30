@@ -1,0 +1,145 @@
+{
+  "schema_version": "arch008-independent-2208-progress-review/1",
+  "verdict": "ACCEPT_TIME_SCOPED_PROGRESS_EVIDENCE_ONLY_OVERALL_PENDING",
+  "observed_at": "2026-11-06 22:09:16.196611+08:00",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "production_actions": false,
+  "provider_calls": 0,
+  "forced_triggers": 0,
+  "scope": "Independent read-only RR review of actualg16 outcomes since canonicalresume21:14:52, existingobserver only",
+  "state": {
+    "producer": "sole internal-main/g16ACTIVE",
+    "config": "273b20d",
+    "paused": false,
+    "stop_fence": false,
+    "service": "RUNNING",
+    "heartbeat": "2026-11-06 22:09:14.147543+08:00",
+    "last_quote": "2026-11-06 22:09:14.077068+08:00",
+    "jobs": 4,
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "learning_episode_freeze_result": [
+      0,
+      0,
+      0
+    ],
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "normal_trading_date": "2026-11-09",
+    "source_proposal_experiment": [
+      2,
+      1,
+      1
+    ],
+    "old_UNKNOWN": "unchanged originalNov6 window/modelreserved/updated12:18:17.536429; no3rdcall"
+  },
+  "authority_and_sources": "Frozen source/currentprofile/runtimebundle/nativequalification replay and canonicalSQL cutoffDec1 independentlymatched;AG1lot/risk1000/realroutingfalseunchanged",
+  "natural_g16": {
+    "runs": 11,
+    "origins": {
+      "ACCOUNT": 1,
+      "MARKET": 5,
+      "SCHEDULE": 5
+    },
+    "terminal": "all11DEFERRED",
+    "completed_model_turns": 21,
+    "complete_selected_three_turn_chains": 7,
+    "tokens_range": [
+      13542,
+      15798
+    ],
+    "warnings": [],
+    "empty_environment": "allcompletedMATCHED_BEFORE_THREAD_START",
+    "failures": [
+      {
+        "run": "f0b3622",
+        "role": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T13:30:05.828800+00:00",
+        "finished_at": "2026-11-06T13:31:06.004597+00:00",
+        "usage": "UNKNOWN",
+        "root_cause": "NOT_OBSERVED",
+        "deadline_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "run": "afa4d09",
+        "role": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T13:31:12.626192+00:00",
+        "finished_at": "2026-11-06T13:32:12.795813+00:00",
+        "usage": "UNKNOWN",
+        "root_cause": "NOT_OBSERVED",
+        "deadline_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "run": "3b54225",
+        "role": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T14:00:04.134292+00:00",
+        "finished_at": "2026-11-06T14:01:04.221675+00:00",
+        "usage": "UNKNOWN",
+        "root_cause": "NOT_OBSERVED",
+        "deadline_classification": "ELAPSED_DEADLINE_INFERENCE"
+      },
+      {
+        "run": "619b6e9",
+        "role": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T14:01:10.966674+00:00",
+        "finished_at": "2026-11-06T14:02:11.136676+00:00",
+        "usage": "UNKNOWN",
+        "root_cause": "NOT_OBSERVED",
+        "deadline_classification": "ELAPSED_DEADLINE_INFERENCE"
+      }
+    ],
+    "current_limitation": "Latest2naturalruns MainSelect TransportClosedError; errorfree or stableavailability claim unsupported. No provider/schema/profile/budget rootcause inferred."
+  },
+  "A02": "Progress proven:11 newg16 actualACCOUNT/MARKET/SCHEDULE events with frozenproducer claim, naturalprovider turns, no userforcedtrigger. Whole-day coverage notclaimed.",
+  "A03": "Progress proven:7 complete selectedMain/Regime/Synth chains with providerreceipts; Regime scientificDEFER gives downstreamresearch legalSKIP, no impersonation;4 technicalMainSelectfailures must remain separate. Allroles/perfectavailability notclaimed.",
+  "A07": "Standalone natural research successorNov9 generated nativeproposal10047tokens/output749;5actual deterministictoolsSUCCESS,retrospectiveACCEPT. This advances research-input pipeline only: not closedtrade-derivedFREEZE/experiment, no strategyqualification/currentedge.",
+  "A08": "All11 newg16fullsnapshots contain exactnewproposal/result+binding;7completedMain chains explicitlyinterpretlimitedACCEPT withoutactivation. Subsequentstandalone-resultconsumption proven; closedtradelearningresultconsumption remainsPENDING.",
+  "positive_path_classification": {
+    "data_catalog_wiring": "No current deterministic missingcatalog/bar/proposal blocker: candidate_research_gaps exactbinding=[] onall11snapshots; real40D1/OHLCV/volume/OI,ownerportfolio/riskpresent.",
+    "scientific_blockers": "ActualRegime repeatedlyDEFER on recentreversal/noise; no qualifiedcurrentopportunity/freshnesspolicy/completeprotectedcandidate. RetrospectiveACCEPT doesnotremove these constraints.",
+    "observed_context_gap": "Fullpersistedtoolresultmetrics notprojected to research_experiment_results: snapshot containsbinding/verdict/scope/ref only. Mainunknown retainedfold/OOS/treatment-controlstats are truly absentfromitsinput, not absenceofpersistedexperiment. No evidencethataddingmetrics alonecreatesvalidcurrentedge.",
+    "prompt_ambiguity": "arch_experts.MISSIONS main_select still No candidate may reach an owner in this release; synth research-only. Code nevertheless supportsCANDIDATE→FullPhaseCoordinator→canonicalowner. Potentialambiguousguidance forinstalledMain requiresseparatereview, notprovenhardpositivepathdisable.",
+    "owner_reason": "FULL_PLAN_PHASE_REQUIRED isfinaldefaultbecausecandidate_readyfalse; notindependentlyprovenownerwiringfailure."
+  },
+  "observer": {
+    "status": {
+      "state": "RUNNING",
+      "count": 55,
+      "errors": 0,
+      "at": "2026-11-06 14:10:41.724135+00:00",
+      "stop_at": "2026-11-07 02:40:00+08:00",
+      "full_day_claim": false,
+      "task_acceptance": "PENDING"
+    },
+    "observed_sample_count": 55,
+    "sample_error_records": 0,
+    "max_gap_seconds": 60.916775,
+    "full_day_claim": false,
+    "duplicate_observer_started": false
+  },
+  "remaining": "ARCH008IN_PROGRESS/PENDING: no neworder/fill/close/review/freeze/learningresult; no fulltradingday or Bot/faultdrill acceptance. Intermittentprovider failures requireboundeddiagnosis; no automaticretry/modelchange/forcedplan/trade recommended by this review.",
+  "private_evidence": [
+    {
+      "path": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-2208-progress-20261106-readback.json",
+      "sha256_prefix": "1568a0d",
+      "mode": "0o600"
+    },
+    {
+      "path": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-2208-natural.json",
+      "sha256_prefix": "a3f92a6",
+      "mode": "0o600"
+    }
+  ]
+}

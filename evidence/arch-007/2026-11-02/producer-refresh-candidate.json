@@ -1,0 +1,41 @@
+{
+  "schema_version": "arch007-producer-candidate/1",
+  "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+  "account_config_sha256": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+  "decision_scope": "prod-ag2612-simulation",
+  "strategy_ref": "grok-bot-discretionary-v1",
+  "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+  "expected_generation": 7,
+  "expires_at": "2026-11-30 16:00:00+00:00",
+  "created_at": "2026-11-02 14:04:25.768748+00:00",
+  "mandate_id": "01a19c93-66a7-7764-b5ab-dda870b0c350",
+  "binding_id": "01a19c93-66a7-7764-b5ab-dda9a40b3eb3",
+  "scope": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "instruments": [
+      "SHFE.AG2612"
+    ],
+    "strategies": [
+      "grok-bot-discretionary-v1"
+    ],
+    "sessions": [
+      "DAY",
+      "NIGHT"
+    ],
+    "actions": [
+      "OPEN"
+    ],
+    "quantity_ceiling": "1"
+  },
+  "scope_sha256": "e19169a5bc9ca9d82b53514c9694e6ab47469f0f10a7fe4907eaaaf0394a834d",
+  "authority_sha256": "afb56f35899cfd08472540df0575795d27eb942822f7186efcb3fa95637128c7",
+  "binding_sha256": "c740d0382ac91e7a635df6dd368588489d10b4a039ab0347de5a92ecb0660b58",
+  "run_versions_sha256": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+  "qualified_artifact_ref": "qualified:arch007-current-runner-20261102-14-role-manifest",
+  "evidence_ref": "evidence:arch007-20261102-role-refresh",
+  "risk_ref": "grok-persistent-simulation-v1",
+  "risk_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+  "risk_ceiling": "1000",
+  "health_permits": false,
+  "real_routing_enabled": false
+}

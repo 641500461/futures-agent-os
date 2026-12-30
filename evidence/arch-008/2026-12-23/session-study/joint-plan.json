@@ -1,0 +1,16 @@
+{
+  "kind": "ARCH-008 simultaneous diagnostic, frozen after 2026 training choices and before full-sample evaluation",
+  "scope": "Realized daily base ledger minus constant cash. Two groups, 100 fixed (2021-2026), 50 annual models (2023-2026). No retrospective selection, no change to the performance screen or weekly scope. Earlier years and other study choices already seen.",
+  "alignment": "Use an identical exchange calendar within each group and one row per trading day, including cash. In the fixed group, give pre-launch LH days zero net for this statistic only. No data or trading before the stated sample.",
+  "method": "One-step simultaneous max statistic, not stepwise. For each width 10 and 20, draw 20000 circular blocks samples of the original series length, all columns share the same random dates. Center each bootstrap total at that column's original total and divide by its dispersion under independent circular block draws (sum of variances of block totals plus the truncated tail). Use the same fixed standardizer for the observed total. A zero-dispersion account has no evidence. Compare each observed score to the maximum standardized centered total in every sample. One-sided plus-one empirical tail probability. Require both widths and apply a factor of two for the two calendar groups, using p <= 0.05 as a descriptive benchmark. Not a confidence guarantee, not a repeat of model selection or estimation within draws. Does not adjust earlier research or authorize a new strategy.",
+  "cashflows": "No annual diagnostic or post-hoc portfolio in the primary 150. One lot per study, net of adverse fills and paid commissions. Use the previously published, dated integer daily movements.",
+  "seeds": [
+    20261223,
+    1539
+  ],
+  "draws": 20000,
+  "widths": [
+    10,
+    20
+  ]
+}

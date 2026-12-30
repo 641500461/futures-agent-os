@@ -1,0 +1,284 @@
+{
+  "read_only": true,
+  "cycle": {
+    "run_id": "2d7fb34b-a3ca-587b-9eef-0351de147fc6",
+    "trigger_origin": "SCHEDULE",
+    "created_at": "2026-12-02T22:00:00.921309+08:00",
+    "updated_at": "2026-12-02T22:02:18.896938+08:00",
+    "run_status": "DEFERRED",
+    "current_stage": "OPPORTUNITY_SCAN",
+    "scheduled_for": "2026-12-02T22:00:00+08:00",
+    "source_event": null,
+    "source_event_reason": null,
+    "snapshot_at": "2026-12-02T22:00:00.964117+08:00",
+    "snapshot_expired": "false",
+    "primary_quote_count": 1,
+    "research_window": "PARTIAL_SAMPLED_WINDOW",
+    "research_samples": 16,
+    "latest_research_quote_as_of": "2026-12-02T21:59:58.606126+08:00",
+    "decision": "DEFER",
+    "graph_failure": null,
+    "strategy_data": "DATA_SUFFICIENT",
+    "graph_timing": {
+      "clock": "MONOTONIC",
+      "spans": [
+        {
+          "role": "graph",
+          "stage": "compaction",
+          "status": "RETURNED",
+          "end_millis": 12,
+          "start_millis": 2,
+          "duration_millis": 10
+        },
+        {
+          "role": "main_select",
+          "stage": "role_resolve",
+          "status": "RETURNED",
+          "end_millis": 2433,
+          "start_millis": 16,
+          "duration_millis": 2417
+        },
+        {
+          "role": "main_select",
+          "stage": "request_prepare",
+          "status": "RETURNED",
+          "end_millis": 2434,
+          "start_millis": 2433,
+          "duration_millis": 1
+        },
+        {
+          "role": "main_select",
+          "stage": "journal_get",
+          "status": "RETURNED",
+          "end_millis": 2435,
+          "start_millis": 2434,
+          "duration_millis": 1
+        },
+        {
+          "role": "main_select",
+          "stage": "invoke",
+          "status": "RETURNED",
+          "end_millis": 45715,
+          "start_millis": 2435,
+          "duration_millis": 43280
+        },
+        {
+          "role": "main_select",
+          "stage": "provider_transport",
+          "status": "RETURNED",
+          "end_millis": 45710,
+          "start_millis": 2436,
+          "duration_millis": 43274
+        },
+        {
+          "role": "main_select",
+          "stage": "journal_put",
+          "status": "RETURNED",
+          "end_millis": 45731,
+          "start_millis": 45715,
+          "duration_millis": 16
+        },
+        {
+          "role": "strategy",
+          "stage": "cap_discovery",
+          "status": "RETURNED",
+          "end_millis": 45748,
+          "start_millis": 45731,
+          "duration_millis": 17
+        },
+        {
+          "role": "pre_trade_critic",
+          "stage": "cap_discovery",
+          "status": "RETURNED",
+          "end_millis": 45751,
+          "start_millis": 45748,
+          "duration_millis": 3
+        },
+        {
+          "role": "portfolio",
+          "stage": "cap_discovery",
+          "status": "RETURNED",
+          "end_millis": 45754,
+          "start_millis": 45751,
+          "duration_millis": 3
+        },
+        {
+          "role": "risk_analyst",
+          "stage": "cap_discovery",
+          "status": "RETURNED",
+          "end_millis": 45759,
+          "start_millis": 45754,
+          "duration_millis": 5
+        },
+        {
+          "role": "graph",
+          "stage": "fanin_prepare",
+          "status": "RETURNED",
+          "end_millis": 45759,
+          "start_millis": 45759,
+          "duration_millis": 0
+        },
+        {
+          "role": "graph",
+          "stage": "fanin_wait",
+          "status": "RETURNED",
+          "end_millis": 80452,
+          "start_millis": 45759,
+          "duration_millis": 34693
+        },
+        {
+          "role": "strategy",
+          "stage": "worker_prepare",
+          "status": "RETURNED",
+          "end_millis": 45760,
+          "start_millis": 45760,
+          "duration_millis": 0
+        },
+        {
+          "role": "strategy",
+          "stage": "role_resolve",
+          "status": "RETURNED",
+          "end_millis": 49439,
+          "start_millis": 45760,
+          "duration_millis": 3679
+        },
+        {
+          "role": "strategy",
+          "stage": "request_prepare",
+          "status": "RETURNED",
+          "end_millis": 49440,
+          "start_millis": 49439,
+          "duration_millis": 1
+        },
+        {
+          "role": "strategy",
+          "stage": "journal_get",
+          "status": "RETURNED",
+          "end_millis": 49445,
+          "start_millis": 49440,
+          "duration_millis": 5
+        },
+        {
+          "role": "strategy",
+          "stage": "invoke",
+          "status": "RETURNED",
+          "end_millis": 80421,
+          "start_millis": 49445,
+          "duration_millis": 30976
+        },
+        {
+          "role": "strategy",
+          "stage": "provider_transport",
+          "status": "RETURNED",
+          "end_millis": 80416,
+          "start_millis": 49446,
+          "duration_millis": 30970
+        },
+        {
+          "role": "strategy",
+          "stage": "journal_put",
+          "status": "RETURNED",
+          "end_millis": 80451,
+          "start_millis": 80421,
+          "duration_millis": 30
+        },
+        {
+          "role": "graph",
+          "stage": "synthesis_prepare",
+          "status": "RETURNED",
+          "end_millis": 80456,
+          "start_millis": 80452,
+          "duration_millis": 4
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "role_resolve",
+          "status": "RETURNED",
+          "end_millis": 83334,
+          "start_millis": 80456,
+          "duration_millis": 2878
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "request_prepare",
+          "status": "RETURNED",
+          "end_millis": 83336,
+          "start_millis": 83335,
+          "duration_millis": 1
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "journal_get",
+          "status": "RETURNED",
+          "end_millis": 83338,
+          "start_millis": 83336,
+          "duration_millis": 2
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "invoke",
+          "status": "RETURNED",
+          "end_millis": 124349,
+          "start_millis": 83338,
+          "duration_millis": 41011
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "provider_transport",
+          "status": "RETURNED",
+          "end_millis": 124344,
+          "start_millis": 83343,
+          "duration_millis": 41001
+        },
+        {
+          "role": "main_synthesize",
+          "stage": "journal_put",
+          "status": "RETURNED",
+          "end_millis": 124373,
+          "start_millis": 124349,
+          "duration_millis": 24
+        },
+        {
+          "role": "graph",
+          "stage": "final_validation",
+          "status": "RETURNED",
+          "end_millis": 129643,
+          "start_millis": 124373,
+          "duration_millis": 5270
+        }
+      ],
+      "version": "arch008.monotonic-stages/1",
+      "dropped_spans": 0,
+      "elapsed_millis": 129643
+    },
+    "candidate_ready": false,
+    "owner_outcome": null,
+    "order_id": null
+  },
+  "roles": [
+    {
+      "task_key": "main_select",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE. The exact current-quote contract permits analysis, not strategy activation. The fresh 676.0/676.5 quote showed more displayed bid than ask size, but the last six minute samples had unchanged bid/ask prices. That does not establish a directional move large enough to cover costs or justify a structural stop, loss budget, and exit. No required specialist endorsements were supplied. The three closed one-lot owner-simulated trades came from maint003-live-pilot for DCE.I2701 in the same simulation account, not from Main. The long from 682.0 exited at 678.5 against a 681.0 stop (CNY −350 realized, 13.605 fees); the short from 682.5 exited at its 683.5 stop (−100, 13.660 fees); the long from 682.5 exited at its 681.5 stop (−100, 13.640 fees). These fills reinforce caution about costs and stop-fill risk, but do not establish strategy performance or replace current risk checks. The separate frozen persistence follow-up remains NEED_MORE_DATA: it needs untouched post-freeze data, boundary-clock observations, complete executable opportunity and exit paths, and a registered replayer to compare against the control under stressed fees. That background gap does not block current-quote analysis.",
+      "allotted_wall_seconds": 117
+    },
+    {
+      "task_key": "strategy",
+      "status": "COMPLETED",
+      "decision": "NO_TRADE",
+      "summary": "NO_ELIGIBLE_CANDIDATE at this snapshot. The exact selected contract is data-sufficient, but the quote evidence does not support a protected long or short. Larger displayed bid size did not translate into rising prices over the last six samples. The entire sampled midpoint range was one tick, less than the 0.63525 CNY/tonne flat-price crossing hurdle before additional slippage. That range is descriptive, not a forecast or an estimate of realizable returns. There is no supported entry band, cost-clearing exit, or structural stop. The separate frozen persistence experiment remains NEED_MORE_DATA; it does not gate this binding.",
+      "allotted_wall_seconds": 60
+    },
+    {
+      "task_key": "main_synthesize",
+      "status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "NO_ELIGIBLE_CANDIDATE. The exact DCE.I2701 quote contract is data-sufficient, but Strategy deferred without a usable artifact. Independent Pre-trade Critic, Portfolio and Risk were skipped because their dependencies were unmet; no conflicts were reported. The sampled midpoint range was one tick (0.5 CNY/tonne), narrower than the 0.63525 CNY/tonne governed flat-price crossing hurdle before additional slippage. That comparison is descriptive, not a bound on future moves. Larger displayed bids did not move the last six sampled quotes higher, and neither direction has a supported thesis, invalidation, entry band, cost-clearing exit intent, structural stop condition, target risk or max loss. The three closed maint003-live-pilot trades are historical owner-recorded simulations for DCE.I2701 in account simulation_account_00000000-0000-7636-a58b-971d39e5c4f2, not Main trades. The long from 682.0 exited at 678.5 against a 681.0 stop (CNY −350 realized P&L, 13.605 fees); the short from 682.5 and the other long from 682.5 exited at their stops at 683.5 and 681.5, respectively (each CNY −100 realized P&L; fees 13.660 and 13.640). These outcomes reinforce caution about fees and stop-fill risk, not a performance or causal conclusion. The separate frozen persistence experiment remains NEED_MORE_DATA and does not gate this binding. It still needs complete selected and unselected observations on its frozen clock, an untouched post-freeze sample, and a qualified intraday replayer with continuous executable exit quotes. For the current binding, research whether either direction offers a repeatable move that covers costs, with a falsifiable stop and executable exit evidence.",
+      "allotted_wall_seconds": 81
+    }
+  ],
+  "selector_checkpoint_to_strategy_dispatch_ms": 29,
+  "selector_checkpoint_to_strategy_provider_ms": 3715,
+  "actual_strategy_provider_ms": 30970
+}

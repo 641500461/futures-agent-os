@@ -1,0 +1,66 @@
+{
+  "task": "ARCH-008",
+  "as_of": "2026-12-28",
+  "origin": "ccbb5c9",
+  "request": "我们可以从这么多品种中，先做个大概的筛选，筛选出5个品种，然后我们重点研究这5个？",
+  "purpose": "Order the research queue within the existing ten-product archive. No portfolio optimization, weekly changes, trade admission or routing.",
+  "context": "Previously examined data. Defined after earlier studies, before computing this ranking. No untouched holdout.",
+  "source": "../rotation",
+  "from": "2021-01-04",
+  "through": "2026-12-21",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "take": 5,
+  "capital_cny": 1000000,
+  "limit_cny": 5000,
+  "families": {
+    "breakout": [
+      "B0",
+      "B1",
+      "B2"
+    ],
+    "trend_and_switch": [
+      "T0",
+      "T1"
+    ],
+    "weekly": [
+      "L0"
+    ]
+  },
+  "score": {
+    "gate": "Base and stress net both strictly positive over included years or score zero.",
+    "points": [
+      "passed gate",
+      "last two included years combined net positive at both costs",
+      "at least two thirds of years net positive at both costs in the same years",
+      "net positive at both costs after removing each account's three largest winning trades",
+      "net exceeds maximum end-of-day drawdown at each cost",
+      "net positive after delaying one tradable 15-minute open with stress costs",
+      "no realized losses above limit under base or stress"
+    ],
+    "coverage": "Minimum of one, trades / (5 * number of years), last two years trades / 10, and sum of min(2, annual trades) / (2 * number of years). Take lower of base and stress.",
+    "aggregation": "100 * equal-family mean of within-family means of (coverage * points / 7). Full precision, code ascending breaks ties. Top five research only, others controls.",
+    "minimum_years": 2
+  },
+  "diagnostics": [
+    "Drop each year in turn, rebuild accounts for the remaining whole years without adjusting signal history.",
+    "Omit each family in turn. Equal rule weights. No sample weights. Base cost alone. Require full sample weights. Require zero overrun. Exclude latest partial year.",
+    "Review original 0.5% results from 2026-12-24/spread, 20 medium, 4 term and 4 compression rules per product. No cross-product spread attribution or reranking.",
+    "For 2023 through 2026 choose five using only prior-year partitions. Evaluate each next year starting flat at the same capital among these five vs prior focus three, remaining five and all ten with one concurrent lot, small planned risk wins timing ties, then code. No rule picking across the six.",
+    "Contrast fixed five vs prior three and ten using all six pre-existing single-slot subset results. Not a selection criterion.",
+    "Analyze each selected market's strongest scoring shared rule (then code) and previously defined specialist controls at their original limits. Attribute costs, years, concentration, timing sensitivity, rejected entries and stability failures. No change to weights or research list based on secondary results."
+  ],
+  "simulation_only": true,
+  "weekly_change": false,
+  "raw_ticks": false
+}

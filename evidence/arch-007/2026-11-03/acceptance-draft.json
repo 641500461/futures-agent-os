@@ -1,0 +1,389 @@
+{
+  "task": "ARCH-007",
+  "scope": "Controlled internal autonomous simulation cutover only; ARCH008 remains PLANNED",
+  "implementation_model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/arch007_finish",
+    "provider_runtime_metadata": "NOT_EXPOSED"
+  },
+  "independent_review_model": {
+    "configured_model": "gpt-6.1-sol",
+    "configured_reasoning_effort": "medium",
+    "identity": "/root/arch007_final_review",
+    "actual_provider_model": "NOT_EXPOSED",
+    "actual_provider_effort": "NOT_EXPOSED"
+  },
+  "product_main": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low"
+  },
+  "boundary": {
+    "research_and_simulation_only": true,
+    "real_order_routing": false,
+    "instrument": "SHFE.AG2612",
+    "maximum_lots": 1,
+    "risk_budget": "1000",
+    "delivery_cutoff": "2026-11-30T16:00:00+00:00",
+    "bot_name": "futures-agent-os",
+    "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f"
+  },
+  "acceptance_mapping": [
+    {
+      "criterion": "Stable account + decision scope has one cross-version producer; stale leases and queued proposals fenced",
+      "mechanism_status": "PROVEN_SOURCE_TESTS_AND_PREVIOUS_FIELD",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/implementation.json",
+        "evidence/arch-007/review/source-review.json",
+        "evidence/arch-007/2026-10-30/production-readonly-fence-probe.json",
+        "evidence/arch-007/review/paused-deployed-stage-verdict.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ]
+    },
+    {
+      "criterion": "No duplicate opening; shared owner risk/account/order/fill/ledger invariants preserved",
+      "mechanism_status": "PROVEN_ISOLATED_AND_PRIOR_PAUSED_FIELD",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/producer-tests-final.log",
+        "evidence/arch-007/review/final-producer-fullphase-independent.log",
+        "evidence/arch-007/2026-10-30/existing-account-economic-scope.json",
+        "evidence/arch-007/review/active-rollback-paused-production-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ]
+    },
+    {
+      "criterion": "Historical same-source shadow comparison and zero shadow orders",
+      "mechanism_status": "PROVEN_WITH_EXPLICIT_HISTORICAL_SCOPE",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/historical-shadow-comparison.json",
+        "evidence/arch-007/review/packaging-comparison-review.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "limitation": "Historical old Bot TRADE versus real new Main DEFER, not current opportunity or simultaneous second writer."
+    },
+    {
+      "criterion": "Old work drained/revoked/classified; no lost review/report or business/checkpoint conflation",
+      "mechanism_status": "PROVEN_PRIOR_FIELD",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/legacy-work-and-outage-inventory.json",
+        "evidence/arch-007/review/paused-deployed-stage-verdict.json",
+        "evidence/arch-007/review/2026-11-02-refresh-independent-baseline.json",
+        "evidence/arch-007/review/2026-11-02-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/review/2026-11-02-account-original-column-delta.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "facts": "All original1499 transfer rows and10 legacy work rows retained. Exact original16 daily/5weekly/1review COPY rows retained; current18daily/6weekly/1review. Original order2/fill2/ledger3 COPY rows identical. Account economic fields unchanged; daily_trading_date alone canonically rolled2026-10-22→2026-11-03; account whole-row byte equality is explicitly not claimed."
+    },
+    {
+      "criterion": "Protection independent of model/Bot, recovery/event assembly durable and no blind old-version fallback",
+      "mechanism_status": "PROVEN_SOURCE_AND_ISOLATED_RECOVERY_TESTS",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/scheduler-events-implementation.json",
+        "evidence/arch-007/review/scheduler-event-increment-review.json",
+        "evidence/arch-007/review/health-increment-review.json",
+        "evidence/arch-007/2026-10-30/installed-background-workers.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "limitation": "Current cutover is flat; no claim of a live-position restart or ARCH008 full trading day."
+    },
+    {
+      "criterion": "Rollback defaults pause new OPEN and preserves protection/manual control",
+      "mechanism_status": "PROVEN_PRIOR_FIELD_ALL_TRANSITIONS_CONTROL_PAUSED",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/review/shadow-rollback-production-readonly.json",
+        "evidence/arch-007/review/active-rollback-paused-production-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "facts": "g2SHADOW→g3PAUSED_NEW_OPEN→g4SHADOW; g5ACTIVE→g6PAUSED_NEW_OPEN→g7ACTIVE all with account paused, zero exposure and same economics. New apply defaults g8PAUSED_NEW_OPEN; no old trader restoration."
+    },
+    {
+      "criterion": "Correct Bot delivery and old routines paused; offline work continues",
+      "mechanism_status": "PROVEN_CHANNEL_FIELD_WITH_DELIVERY_LIMITS",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/bot-old-routines-inventory-ax.txt",
+        "evidence/arch-007/2026-10-30/installed-bot-corrected-26-receipts.json",
+        "evidence/arch-007/review/installed-bot26-correction-review.json",
+        "evidence/arch-007/review/2026-11-02-refresh-independent-baseline.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "facts": "Correct dedicated Bot Oct30 actual26SENT+label correction+WHY established. Nov2 root reports real100-item pull and second77-item partial ACK with failures/expired lease; independent field current134SENT preserves all original99 receipt rows. Other notifications remain durable pending; full-drain/all-pending-SENT not claimed. Pull-only, providerACK/USERREAD unobserved."
+    },
+    {
+      "criterion": "Final installed natural Main and canonical owner readiness/resume",
+      "mechanism_status": "PROVEN_SOURCE_ISOLATED_PRIOR_FIELD_FINAL_PROCESS_PENDING",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-10-30/owner-research-implementation.json",
+        "evidence/arch-007/review/owner-research-increment-review.json",
+        "evidence/arch-007/2026-10-30/jit-research-semantics-implementation.json",
+        "evidence/arch-007/review/jit-research-semantics-review.json",
+        "evidence/arch-007/review/2026-11-02-jit-current-production-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ]
+    },
+    {
+      "criterion": "Continuous role activation within existing Mandate/Mode scope without daily human renewal",
+      "mechanism_status": "PROVEN_17_TARGETED_10_INDEPENDENT_PROBES_AND_REVIEWED_CANDIDATE",
+      "current_final_field_status": "ACCEPTED_IN_FINAL_CONTINUOUS_ACTIVATION_DEPLOYMENT_READONLY_REVIEW",
+      "evidence": [
+        "evidence/arch-007/2026-11-02/continuous-activation-implementation.json",
+        "evidence/arch-007/2026-11-02/continuous-activation-targeted-final17.log",
+        "evidence/arch-007/review/2026-11-02-independent-continuity-probes.log",
+        "evidence/arch-007/review/2026-11-02-continuous-activation-source-candidate-independent-review.json",
+        "evidence/arch-007/2026-11-02/continuous-activation-candidate-verification.json",
+        "evidence/arch-007/2026-11-03/independent-current-11.json",
+        "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+        "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+        "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+        "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      ],
+      "facts": "Explicit --active-until bounded by existing SQL Mandate/Mode expiry2026-11-30T16:00:00Z (Dec1CST); same14 qualifications/profile payloads, fdf bundle and authority IDs. No automatic renewal or scope expansion."
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "task_complete": false,
+  "updated_at": "2026-11-02T16:19:53.955447+00:00",
+  "field_status": "ACCEPTED_G11_RESUMED_SIMULATION_FINAL_SCAN_PENDING",
+  "documentation_model": {
+    "requested": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/arch007_final_docs",
+    "provider_runtime_metadata": "NOT_EXPOSED"
+  },
+  "continuous_activation": {
+    "operation": "TRANSITION_ONLY_REUSE_EXISTING_AUTHORITY",
+    "config_version_sha256": "4323e4ea271527da789e106a0986067e5176eb3beb31a4ae61c963d552e77a15",
+    "run_versions_sha256": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+    "mandate_id": "01a19c93-66a7-7764-b5ab-dda870b0c350",
+    "binding_id": "01a19c93-66a7-7764-b5ab-dda9a40b3eb3",
+    "activation_until": "2026-11-30T16:00:00+00:00",
+    "source_review": "33checks/49frozen files/5candidate checks; see independent review exactchecks",
+    "root_reported_stage": {
+      "generation": 11,
+      "producer": "internal-main",
+      "state": "ACTIVE",
+      "account_paused": false,
+      "stop_token": null,
+      "main_pid": 20335,
+      "learning_pid": 29233,
+      "delivery_pid": 29647
+    },
+    "deployment_evidence": [
+      "evidence/arch-007/2026-11-02/transition-g10-paused-continuous.json",
+      "evidence/arch-007/2026-11-03/continuous-guarded-start.json",
+      "evidence/arch-007/2026-11-03/continuous-workers-reloaded.json"
+    ],
+    "independent_final_field": "ACCEPTED"
+  },
+  "qualification_refresh": {
+    "reason": "Official runner changed from 0.165.0-alpha.1.2 to 0.166.0-alpha.5.1; all 14 roles genuinely requalified for current identity.",
+    "same_model_retry": {
+      "role": "execution_advisor",
+      "first": "provider failed, usage None, no final text, not timed out; exact underlying cause NOT_EXPOSED",
+      "bounded_same_model_retry_count": 1,
+      "retry_result": "COMPLETED",
+      "original_receipt": "evidence/arch-007/2026-11-02/execution-advisor-first-failure.json",
+      "model_switched": false
+    },
+    "scope": "Frozen historical research context; not natural trade or current opportunity."
+  },
+  "validation": {
+    "command": "make check",
+    "status": "PASS",
+    "results": {
+      "format_files": 575,
+      "lint": "PASS",
+      "mypy_source_files": 221,
+      "schema_checks": 2,
+      "unit": 1,
+      "property": 20,
+      "contract": 1280,
+      "credential_scan": "PASS",
+      "health": "PASS"
+    },
+    "evidence": [
+      "evidence/arch-007/2026-11-02/continuous-activation-make-check-complete.log",
+      "evidence/arch-007/2026-11-02/continuous-activation-source-hashes.json"
+    ],
+    "note": "Old implementation.json pending-check text is historical; final durable log supersedes that check status only."
+  },
+  "preserved_facts": {
+    "economics": {
+      "cash": "999872.61775",
+      "realized_pnl": "-105",
+      "fees": "22.38225",
+      "orders": 2,
+      "fills": 2,
+      "ledger": 3
+    },
+    "account": "Economic fields retained; daily_trading_date canonically rolled to 2026-11-03. No whole-row byte equality claimed.",
+    "legacy": "All 1499 original transfer rows retained, including 1489 historical research tasks classified as expired; 10 original outstanding report/comparison work rows retained. Old proposal/lease authority fenced.",
+    "reports": "Original 16 daily, 5 weekly and 1 review rows retained exactly; current 18 daily, 6 weekly and 1 review. Original 10 pending work rows unchanged; current 13 includes 3 new reports.",
+    "rollback": "g5 ACTIVE → g6 PAUSED_NEW_OPEN → g7 ACTIVE exercised with account control paused, flat exposure and zero pending orders. New g10 defaults PAUSED_NEW_OPEN."
+  },
+  "channel": {
+    "bot_name": "futures-agent-os",
+    "bot_id": "8315d4a6-5a65-4035-9b0b-80bde801988f",
+    "role": "Interaction and notification only",
+    "prior_confirmed_sent": 134,
+    "pending": "Remaining durable pending notifications are not claimed SENT. The status limit of 200 is pagination, not evidence of 3 lost messages.",
+    "why9": "WHY9 FOUND and displayed with correction supported by AX/screenshot; final root Bot interaction pending.",
+    "delivery_semantics": "Pull-only; provider ACK and USER_READ unobserved; old two routines remain paused.",
+    "evidence": [
+      "evidence/arch-007/2026-11-02/g9-bot-delivery-correction-ax.txt",
+      "evidence/arch-007/2026-11-02/g9-bot-delivery-correction.png",
+      "evidence/arch-007/2026-11-02/bot-partial-delivery-readonly.json",
+      "evidence/arch-007/2026-11-03/bot-current-page-unavailable-ax.txt",
+      "evidence/arch-007/2026-11-03/bot-current-page-unavailable.png",
+      "evidence/arch-007/2026-11-03/bot-page-recovered-after-reload-ax.txt",
+      "evidence/arch-007/2026-11-03/bot-page-recovered-after-reload.png",
+      "evidence/arch-007/2026-11-03/installed-bot-final-g11-ax.txt",
+      "evidence/arch-007/2026-11-03/installed-bot-final-g11.png"
+    ],
+    "current_confirmed_sent": 134,
+    "final_bot_interaction": "Correct dedicated Bot WHY11 returned FOUND and displayed the exact scope/source reference. It identifies root independently verified generation 11 resume at00:20:52 CST, existing Dec1 cutoff without daily renewal, and separate Main/owner/Bot responsibilities. No pull/ACK was issued; 134 SENT receipts remain unchanged.",
+    "temporary_page_error": "Earlier stale 404 observation retained as history; same page/conversation recovered after one reload and final WHY11 reply verified."
+  },
+  "limitations": [
+    "ARCH-008 remains PLANNED; no full qualified trading day or natural positive trade-to-review closure claimed.",
+    "Positive owner tests use labelled isolated synthetic research OHLCV, not a natural production fill.",
+    "The empty installed hypothesis registry remains NEED_MORE_DATA; no fully automatic backtest claimed.",
+    "Canonical owner Portfolio/Risk facts use the same real cutoff. Historical health=false remains under LAST_ADMISSION_EVALUATION; current intent health is NOT_EVALUATED/JIT_ON_COMPLETE_INTENT. Admission is evaluated only for a final complete intent.",
+    "Existing AG2612, one lot, risk 1000, Dec1 CST research-and-simulation scope retained; real routing disabled.",
+    "No source, production, service, authority or Bot writes by the documentation worker.",
+    "New generation 10 traces prove the deployed process only; their old pin cannot execute at generation 11. Separate post-resume generation 11 ACCOUNT trace is retained."
+  ],
+  "closure_gates": {
+    "new_process_natural_main": "PASS",
+    "independent_resume_ready": "PASS",
+    "generation11_active_canonical_resume": "PASS",
+    "independent_final_field": "PASS",
+    "independent_task_verdict": "PASS",
+    "final_scan_status": "PENDING"
+  },
+  "supersedes": "11/02 acceptance-final-candidate.json is historicalg9/24hourdraft, not finalacceptance;10/30acceptance remains historicalIN_PROGRESS.",
+  "final_field": {
+    "observed_at": "2026-11-03 00:22:07.393554+08:00",
+    "producer": {
+      "state": "ACTIVE",
+      "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+      "generation": 11,
+      "updated_at": "2026-11-03T00:20:12.550519+08:00",
+      "producer_id": "internal-main",
+      "evidence_ref": "evidence:arch007-20261102-continuous-activation",
+      "config_version": "4323e4ea271527da789e106a0986067e5176eb3beb31a4ae61c963d552e77a15",
+      "decision_scope": "prod-ag2612-simulation"
+    },
+    "control": {
+      "paused": false,
+      "singleton": true,
+      "request_id": "arch007-continuous-resume-20261103-v2",
+      "stop_token": null,
+      "updated_at": "2026-11-03T00:20:52.436741+08:00",
+      "stop_ack_at": null,
+      "stop_ack_token": null,
+      "stop_requested_at": null
+    },
+    "service": {
+      "status": "RUNNING",
+      "singleton": true,
+      "started_at": "2026-11-03T00:17:25.034091+08:00",
+      "updated_at": "2026-11-03T00:22:05.746439+08:00",
+      "heartbeat_at": "2026-11-03T00:22:05.746439+08:00",
+      "last_quote_at": "2026-11-03T00:22:05.652717+08:00",
+      "last_snapshot_id": "00000000-0000-7f55-a949-4a44b4b1d886"
+    },
+    "freshness_checks": {
+      "static_new_deployment_ready": true,
+      "current_service_RUNNING_fresh": true,
+      "exact_current_Q4": true,
+      "no_open_outage": true,
+      "exact_producer_generation_state": true,
+      "current_stopclear_and_control": true
+    },
+    "heartbeat_age_seconds": "1.647115",
+    "quote_age_seconds": "2.603245",
+    "open_outages": 0,
+    "canonical_resume": {
+      "command": {
+        "request_id": "arch007-continuous-resume-20261103-v2",
+        "command": "resume",
+        "payload": {},
+        "content_sha256": "d7515f27986cc3b2ed8089b60187b7f91986a1885029d0c86c38046436ab15fb",
+        "status": "COMPLETED",
+        "submitted_at": "2026-11-03 00:20:52.116723+08:00",
+        "processed_at": "2026-11-03 00:20:52.436741+08:00",
+        "error_code": null,
+        "result": {
+          "paused": false,
+          "effective_at": "2026-11-02T16:20:52.436741+00:00"
+        },
+        "producer_claim": null
+      },
+      "task": {
+        "task_id": "00000000-0000-7f57-a2d5-a428b30814d1",
+        "request_id": "arch007-continuous-resume-20261103-v2",
+        "status": "COMPLETED",
+        "created_at": "2026-11-03 00:20:52.116723+08:00",
+        "updated_at": "2026-11-03 00:20:52.436741+08:00"
+      }
+    },
+    "natural_chains": [
+      {
+        "run_id": "e146f9b3-0339-5cee-82f2-e5776d89cb05",
+        "origin": "ACCOUNT",
+        "generation": 11,
+        "workflow_outcome": "DEFERRED",
+        "summary": "Natural ACCOUNT event from canonical resume; real MainSelect, MarketRegime and MainSynthesize provider COMPLETED. DEFERRED; no positive trade or permit fabricated.",
+        "details_evidence": "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+      }
+    ],
+    "evidence": [
+      "evidence/arch-007/2026-11-03/independent-current-11.json",
+      "evidence/arch-007/2026-11-03/independent-immediate-11-resumed.json",
+      "evidence/arch-007/2026-11-03/independent-original-reports-economics-copy-readonly.json",
+      "evidence/arch-007/2026-11-03/independent-original-work-receipts.json",
+      "evidence/arch-007/2026-11-03/independent-final-task-review.json"
+    ]
+  },
+  "independent_task_verdict": "ACCEPT_ARCH007_TASK_ACCEPTANCE"
+}

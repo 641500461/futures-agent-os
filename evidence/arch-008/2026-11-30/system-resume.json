@@ -1,0 +1,114 @@
+{
+  "observed_at": "2026-11-30T03:29:23.412237+00:00",
+  "paused_since": "2026-11-24T14:34:28+08:00",
+  "restored_launch_agents": [
+    {
+      "label": "com.qiu.futures-agent-os.event-quote-pilot",
+      "loaded": true,
+      "running": true,
+      "pid": 33719
+    },
+    {
+      "label": "com.qiu.futures-agent-os.simulation",
+      "loaded": true,
+      "running": true,
+      "pid": 33724
+    },
+    {
+      "label": "sg.fao.arch008.research-refresh",
+      "loaded": true,
+      "running": true,
+      "pid": 33729
+    },
+    {
+      "label": "com.futures-agent-os.feishu-main",
+      "loaded": true,
+      "running": true,
+      "pid": 33738
+    },
+    {
+      "label": "sg.fao.arch007.delivery",
+      "loaded": true,
+      "running": true,
+      "pid": 33749
+    },
+    {
+      "label": "sg.fao.arch007.learning",
+      "loaded": true,
+      "running": true,
+      "pid": 33756
+    },
+    {
+      "label": "com.qiu.futures-agent-os.research-minute-bars",
+      "loaded": true,
+      "running": true,
+      "pid": 33761
+    },
+    {
+      "label": "com.qiu.futures-agent-os.quote-retention",
+      "loaded": true,
+      "running": false,
+      "pid": null
+    }
+  ],
+  "simulations": {
+    "fao_maint003_pilot": {
+      "status": "RESUMED",
+      "pid": 33719,
+      "generation": 21,
+      "scope": "main-lh-i-simulation",
+      "version": 11,
+      "expiry": "2026-12-11T00:00:00+08:00",
+      "market": {
+        "quality": "Q4_EXECUTION",
+        "instruments": [
+          "DCE.I2701",
+          "DCE.LH2701"
+        ],
+        "trading_date": "2026-11-30"
+      },
+      "control": {
+        "paused": false,
+        "fenced": false,
+        "status": "COMPLETED",
+        "processed_at": "2026-11-30 11:27:56.299143+08:00"
+      }
+    },
+    "fao_grok_simulation": {
+      "status": "RESUMED",
+      "pid": 33724,
+      "generation": 20,
+      "scope": "prod-ag2612-simulation",
+      "version": 1,
+      "expiry": "2026-12-01T00:00:00+08:00",
+      "market": {
+        "instrument": "SHFE.AG2612",
+        "event_time": "2026-11-30 11:27:55.500000+08:00",
+        "status": "CONSUMED",
+        "other_capture_outages": [
+          {
+            "symbol": "KQ.m@SHFE.au",
+            "reason": "CAPTURE_UNAVAILABLE"
+          }
+        ]
+      },
+      "control": {
+        "paused": false,
+        "fenced": false,
+        "status": "COMPLETED",
+        "processed_at": "2026-11-30 11:27:56.249525+08:00"
+      }
+    }
+  },
+  "account_readback": {
+    "each_open_lots": 0,
+    "each_working_orders": 0
+  },
+  "background_limits": {
+    "native_research_refresh": "EXACT_SEPARATE_RESEARCH_QUALIFICATION_REQUIRED",
+    "gold_reference_capture": "CAPTURE_UNAVAILABLE_OUTSIDE_ACTIVE_AG_SCOPE"
+  },
+  "authority_extended": false,
+  "coordinator_host_model": "NOT_EXPOSED",
+  "coordinator_host_effort": "NOT_EXPOSED"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "arch008-independent-source-snapshot-review/1",
+  "reviewed_at": "2026-11-06T04:30:08.618852+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_SOURCE_BYTES_ARCHIVE_WITH_TEST_DEPENDENCY_LIMITATION",
+  "source_record": "evidence/arch-008/2026-11-06/research-inputs/source-snapshot.json",
+  "archive_sha_prefix7": "03e314e",
+  "archive_bytes": 1123419,
+  "members": 348,
+  "all_member_digests_verified": true,
+  "regular_relative_members_only": true,
+  "runtime_credentials_donor_paths_present": false,
+  "limitations": [
+    "Archive is runtime source/test references snapshot, not self-contained test replay: imported helper modules not all included.",
+    "Known missing helpers: tests/integration/arch004_market_fixture.py, tests/contract/test_arch_003_experts.py, tests/contract/test_mvp_r_003_contracts.py, tests/contract/test_mvp_r_005_correction_v3_contracts.py.",
+    "Private runtime data/configs/receipts remain separately retained with their frozen references; archive does not license redistribution or replace actual PIT records."
+  ],
+  "recommended_followup": "Small source-only test helper supplement or exact baseline/dependency references; no product/profile edits required.",
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

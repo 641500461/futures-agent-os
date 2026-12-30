@@ -1,0 +1,99 @@
+{
+  "overview_cutoff": "2026-11-10 13:32:28.000522+08:00",
+  "read_only_overview": {
+    "cutoff": "2026-11-10 13:32:28.000522+08:00",
+    "isolation": "repeatable read",
+    "read_only": "on"
+  },
+  "producer": [
+    {
+      "config_version": "cabb18f5b164e828ebb92ee945d0516cd98cb589d887723561916b618305a8bc",
+      "generation": 20,
+      "producer_id": "internal-main",
+      "state": "ACTIVE",
+      "updated_at": "2026-11-07 00:20:18.526575+08:00"
+    }
+  ],
+  "market": {
+    "control": [
+      {
+        "paused": false,
+        "request_id": "maint002-resume-20261110",
+        "stop_fence_present": false,
+        "updated_at": "2026-11-10 13:30:51.911151+08:00"
+      }
+    ],
+    "exact_consumed_quote": [
+      {
+        "available_time": "2026-11-10 13:32:25.040595+08:00",
+        "consumed_age_seconds": "0.704011",
+        "event_age_seconds": "3.500522",
+        "event_time": "2026-11-10 13:32:24.500000+08:00",
+        "instrument": "SHFE.AG2612",
+        "processed_at": "2026-11-10 13:32:27.296511+08:00",
+        "snapshot_id": "00000000-0000-7f77-b61a-23671969ec47",
+        "snapshot_sha256": "7dbb2e404e226b4efd16149429e0e0775093137bdf10254772a6f9a250586428",
+        "source_ref": "tqsdk:quote:v1",
+        "status": "CONSUMED"
+      }
+    ],
+    "execution_finalgate": "NOT_EVALUATED；真实提交时由owner重取事实及既有门禁",
+    "open_outages_recent": [],
+    "service": [
+      {
+        "heartbeat_at": "2026-11-10 13:32:27.342745+08:00",
+        "last_quote_at": "2026-11-10 13:32:27.253525+08:00",
+        "started_at": "2026-11-10 13:21:20.198650+08:00",
+        "status": "RUNNING"
+      }
+    ],
+    "解释": "已列出确约已消费行情年龄；不据全局心跳或此摘要宣称通过执行新鲜度及最终门禁。"
+  },
+  "business_counts": {
+    "historical_and_new_fills": {
+      "historical_total": 2,
+      "since_current_generation": 0,
+      "since_resume": null
+    },
+    "lots_total": 0,
+    "working_order_total": 0
+  },
+  "matched_current_live_gold_silver": {
+    "SHFE.AG2612": {
+      "event": {
+        "snapshot_id": "00000000-0000-7f77-b61a-23671969ec47",
+        "instrument": "SHFE.AG2612",
+        "event_time": "2026-11-10 13:32:24.500000+08:00",
+        "processed_at": "2026-11-10 13:32:27.296511+08:00"
+      },
+      "manifest_id": "dataset_00000000-0000-72d2-8e10-81e99a23d265",
+      "as_of": "2026-11-10 05:32:25.040595+00:00",
+      "normal_get_full_ancestry_count": 6
+    },
+    "SHFE.AU2612": {
+      "event": {
+        "snapshot_id": "00000000-0000-7899-a371-b20ab158a9d2",
+        "instrument": "SHFE.AU2612",
+        "event_time": "2026-11-10 13:32:27+08:00",
+        "processed_at": "2026-11-10 13:32:27.342745+08:00"
+      },
+      "manifest_id": "dataset_00000000-0000-75fe-886f-87dd18d51298",
+      "as_of": "2026-11-10 05:32:27.253525+00:00",
+      "normal_get_full_ancestry_count": 6
+    }
+  },
+  "normal_get_records_checked": 1233,
+  "source_hash_matches_final_review": true,
+  "legacy_manifests_now": 0,
+  "legacy_objects_now": 0,
+  "recent_provider_failure_preserved": [
+    {
+      "content_sha256": "070e6e44c79ff11a35b34f9b4f6334c71fce3ac9b6c57b071ac7994e94b8baec",
+      "failure_code": "ValueError",
+      "recorded_at": "2026-11-10 13:31:45.434629+08:00",
+      "run_id": "3a32459c-d61a-5e09-b644-e948fe0393d6",
+      "task_key": "main_synthesize",
+      "timeout_classification": "PROVIDER_ERROR"
+    }
+  ]
+}

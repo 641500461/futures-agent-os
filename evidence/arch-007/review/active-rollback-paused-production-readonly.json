@@ -1,0 +1,141 @@
+{
+  "read_only": "on",
+  "now": "2026-10-30 13:38:56.043326+08:00",
+  "history": [
+    {
+      "generation": 1,
+      "content": {
+        "state": "PAUSED_NEW_OPEN",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 1,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 1499,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:28:40.972981+08:00"
+    },
+    {
+      "generation": 2,
+      "content": {
+        "state": "SHADOW",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 2,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:40.834873+08:00"
+    },
+    {
+      "generation": 3,
+      "content": {
+        "state": "PAUSED_NEW_OPEN",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 3,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:48.030908+08:00"
+    },
+    {
+      "generation": 4,
+      "content": {
+        "state": "SHADOW",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 4,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 12:39:54.307018+08:00"
+    },
+    {
+      "generation": 5,
+      "content": {
+        "state": "ACTIVE",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 5,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 13:38:18.263976+08:00"
+    },
+    {
+      "generation": 6,
+      "content": {
+        "state": "PAUSED_NEW_OPEN",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 6,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 13:38:18.548080+08:00"
+    },
+    {
+      "generation": 7,
+      "content": {
+        "state": "ACTIVE",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 7,
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261030",
+        "config_version": "f7f80d09848f576c6aa692f2de598afe8dbaf6ca5f6fb48a74f37cdb5659db28",
+        "decision_scope": "prod-ag2612-simulation",
+        "legacy_work_indexed": 10,
+        "cancelled_open_orders": 0
+      },
+      "recorded_at": "2026-10-30 13:38:18.796905+08:00"
+    }
+  ],
+  "producer": {
+    "generation": 7,
+    "state": "ACTIVE",
+    "producer_id": "internal-main"
+  },
+  "control": {
+    "paused": true,
+    "stop_token": null
+  },
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225"
+  },
+  "working": 0,
+  "counts": {
+    "lot": 0,
+    "order": 2,
+    "fill": 2,
+    "ledger": 3
+  },
+  "per_step_account_paused": true,
+  "per_step_economics_same": true,
+  "current_economics_same": true,
+  "exact_history_states": true,
+  "per_step_zero_cancellations": true,
+  "stage": "G7_ACTIVE_PRODUCER_ACCOUNT_STILL_PAUSED",
+  "verdict": "ACCEPT_CONTROL_PAUSED_ACTIVE_ROLLBACK_EXERCISE_ONLY",
+  "resume_permission": false,
+  "task_complete": false
+}

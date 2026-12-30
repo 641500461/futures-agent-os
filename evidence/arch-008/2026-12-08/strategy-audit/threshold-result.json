@@ -1,0 +1,3714 @@
+{
+  "method": "LH_TARGET_COST_GATE_SINGLE_FACTOR_V1",
+  "baseline_generation": {
+    "runs": 73,
+    "branches": 68,
+    "statuses": {
+      "CONDITIONAL_WATCH": 39,
+      "REJECTED": 29
+    },
+    "watch_directions": {
+      "LONG": 18,
+      "SHORT": 21
+    },
+    "blocker_counts": {
+      "NO_OBSERVED_TARGET_BEYOND_ENTRY": 16,
+      "TARGET_DOES_NOT_COVER_STRESSED_COSTS": 24,
+      "TRIGGER_ALREADY_PASSED_AT_DECISION_NO_CHASING": 7
+    }
+  },
+  "variant_generation": {
+    "runs": 73,
+    "branches": 68,
+    "statuses": {
+      "CONDITIONAL_WATCH": 47,
+      "REJECTED": 21
+    },
+    "watch_directions": {
+      "LONG": 23,
+      "SHORT": 24
+    },
+    "blocker_counts": {
+      "NO_OBSERVED_TARGET_BEYOND_ENTRY": 16,
+      "TARGET_DOES_NOT_COVER_STRESSED_COSTS": 16,
+      "TRIGGER_ALREADY_PASSED_AT_DECISION_NO_CHASING": 7
+    }
+  },
+  "changed_cost_gate_branches": 8,
+  "added_watches": 8,
+  "changes": [
+    {
+      "run_id": "d433b04b-58a6-5e6e-90d4-52f75bc41ce0",
+      "direction": "LONG",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.616000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.384000"
+    },
+    {
+      "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+      "direction": "LONG",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.616000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.384000"
+    },
+    {
+      "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+      "direction": "SHORT",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.808000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.192000"
+    },
+    {
+      "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+      "direction": "LONG",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "97.344000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-62.656000"
+    },
+    {
+      "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+      "direction": "LONG",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.424000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.576000"
+    },
+    {
+      "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+      "direction": "SHORT",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.680000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.320000"
+    },
+    {
+      "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+      "direction": "SHORT",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "17.680000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-142.320000"
+    },
+    {
+      "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+      "direction": "LONG",
+      "original_blockers": [
+        "TARGET_DOES_NOT_COVER_STRESSED_COSTS"
+      ],
+      "variant_blockers": [],
+      "added_watch": true,
+      "target_net_actual_spread_and_fees_cny": "100.640000",
+      "original_target_net_plus_one_tick_each_leg_cny": "-59.360000"
+    }
+  ],
+  "paired_diagnostics": {
+    "strict": {
+      "baseline": {
+        "schema": "arch008.fixed-exit-diagnostic/1",
+        "path_coverage_assumption": "STRICT_FULL_PATH_MAX_5_SECONDS",
+        "summary": {
+          "workflow_finished": {
+            "NO_ENTRY": 28,
+            "UNRESOLVED": 11
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 31,
+            "UNRESOLVED": 8
+          }
+        },
+        "rows": [
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:32:54.631977+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:33:01.991853+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:03:50.892872+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:03:01.819262+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:13:15.518387+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:13:05.680376+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:23:25.644142+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:23:00.323313+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:32:19.488958+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:33:01.784223+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:31:22.136002+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:33:01.058843+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "entry_at": "2026-12-03T02:11:01.464999+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "782.736000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:20:30.714006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:23:04.403995+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:01:38.617945+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:03:00.389510+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:10:37.801778+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:13:04.156502+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:30:37.781654+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:33:03.564348+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "entry_at": "2026-12-03T06:41:10.620000+00:00",
+            "displayed_entry": "9765.0",
+            "stressed_initial_loss_cny": "542.432000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:51:38.278610+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:53:03.425923+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:20:55.152656+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:23:04.275227+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:41:33.551890+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:43:02.732216+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:30:29.502862+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:33:00.628490+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "entry_at": "2026-12-07T01:50:38.816999+00:00",
+            "displayed_entry": "9245.0",
+            "stressed_initial_loss_cny": "539.232000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          }
+        ],
+        "source_metadata": [
+          {
+            "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+            "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+            "rows": 50599,
+            "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+            "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+            "invalid_rows": 3,
+            "id_discontinuities": 0
+          },
+          {
+            "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+            "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+            "rows": 5231,
+            "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+            "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+            "invalid_rows": 0,
+            "id_discontinuities": 0
+          }
+        ],
+        "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+        "provider_calls": 0,
+        "model_calls": 0,
+        "production_writes": 0,
+        "execution_authority": false,
+        "candidate_ready": false,
+        "added_branch_statuses": {
+          "workflow_finished": {},
+          "snapshot_plus_180_seconds": {}
+        }
+      },
+      "variant": {
+        "schema": "arch008.fixed-exit-diagnostic/1",
+        "path_coverage_assumption": "STRICT_FULL_PATH_MAX_5_SECONDS",
+        "summary": {
+          "workflow_finished": {
+            "NO_ENTRY": 35,
+            "UNRESOLVED": 12
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 38,
+            "UNRESOLVED": 9
+          }
+        },
+        "rows": [
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:32:54.631977+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:33:01.991853+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d433b04b-58a6-5e6e-90d4-52f75bc41ce0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:13:02.544176+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "d433b04b-58a6-5e6e-90d4-52f75bc41ce0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:13:03.404093+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:22:59.496314+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:23:05.659431+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:22:59.496314+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:23:05.659431+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:03:50.892872+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:03:01.819262+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:13:15.518387+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:13:05.680376+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:23:25.644142+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:23:00.323313+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:32:19.488958+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:33:01.784223+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:31:22.136002+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:33:01.058843+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "entry_at": "2026-12-03T02:11:01.464999+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "782.736000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:20:30.714006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:23:04.403995+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:01:38.617945+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:03:00.389510+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:10:37.801778+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:13:04.156502+00:00",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:20:30.259543+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:23:02.247744+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:20:30.259543+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:23:02.247744+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:30:37.781654+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:33:03.564348+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "entry_at": "2026-12-03T06:41:10.620000+00:00",
+            "displayed_entry": "9765.0",
+            "stressed_initial_loss_cny": "542.432000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:51:38.278610+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:53:03.425923+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:20:55.152656+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:23:04.275227+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:41:33.551890+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:43:02.732216+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:30:29.502862+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:33:00.628490+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "entry_at": "2026-12-07T01:50:38.816999+00:00",
+            "displayed_entry": "9245.0",
+            "stressed_initial_loss_cny": "539.232000",
+            "status": "UNRESOLVED",
+            "reasons": [
+              "QUOTE_GAP_OVER_FIVE_SECONDS"
+            ],
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          }
+        ],
+        "source_metadata": [
+          {
+            "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+            "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+            "rows": 50599,
+            "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+            "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+            "invalid_rows": 3,
+            "id_discontinuities": 0
+          },
+          {
+            "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+            "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+            "rows": 5231,
+            "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+            "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+            "invalid_rows": 0,
+            "id_discontinuities": 0
+          }
+        ],
+        "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+        "provider_calls": 0,
+        "model_calls": 0,
+        "production_writes": 0,
+        "execution_authority": false,
+        "candidate_ready": false,
+        "added_branch_statuses": {
+          "workflow_finished": {
+            "NO_ENTRY": 7,
+            "UNRESOLVED": 1
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 7,
+            "UNRESOLVED": 1
+          }
+        }
+      }
+    },
+    "sparse_sensitivity": {
+      "baseline": {
+        "schema": "arch008.fixed-exit-diagnostic/1",
+        "path_coverage_assumption": "SPARSE_CONTIGUOUS_ID_SENSITIVITY_WITH_LOCAL_TRIGGER_TRIPLE_NOT_Q4",
+        "summary": {
+          "workflow_finished": {
+            "NO_ENTRY": 35,
+            "RESOLVED_HISTORICAL_PATH": 3,
+            "RESOLVED_RETROSPECTIVE_CLOSE_MARK": 1
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 38,
+            "RESOLVED_HISTORICAL_PATH": 1
+          }
+        },
+        "rows": [
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:32:54.631977+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:33:01.991853+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:03:50.892872+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:03:01.819262+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:13:15.518387+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:13:05.680376+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:23:25.644142+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:23:00.323313+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:32:19.488958+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:33:01.784223+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:31:22.136002+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:33:01.058843+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "entry_at": "2026-12-03T01:44:05.942000+00:00",
+            "displayed_entry": "9850.0",
+            "stressed_initial_loss_cny": "702.944000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T01:45:43.441999+00:00",
+            "displayed_exit": "9820.0",
+            "stressed_net_cny": "-702.944000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-542.944000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-702.944000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "entry_at": "2026-12-03T01:44:05.942000+00:00",
+            "displayed_entry": "9850.0",
+            "stressed_initial_loss_cny": "702.944000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T01:45:43.441999+00:00",
+            "displayed_exit": "9820.0",
+            "stressed_net_cny": "-702.944000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-542.944000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-702.944000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "entry_at": "2026-12-03T02:11:01.464999+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "782.736000",
+            "status": "RESOLVED_RETROSPECTIVE_CLOSE_MARK",
+            "exit_kind": "SESSION_CLOSE_RETROSPECTIVE_MARK",
+            "exit_at": "2026-12-03T02:14:59.974000+00:00",
+            "displayed_exit": "9775.0",
+            "stressed_net_cny": "-62.592000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "97.408000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-62.592000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": true
+            }
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:20:30.714006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:23:04.403995+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:01:38.617945+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:03:00.389510+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:10:37.801778+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:13:04.156502+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:30:37.781654+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:33:03.564348+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "entry_at": "2026-12-03T06:41:10.620000+00:00",
+            "displayed_entry": "9765.0",
+            "stressed_initial_loss_cny": "542.432000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T06:44:53.620000+00:00",
+            "displayed_exit": "9745.0",
+            "stressed_net_cny": "-542.432000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-382.432000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-542.432000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:51:38.278610+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:53:03.425923+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:20:55.152656+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:23:04.275227+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:41:33.551890+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:43:02.732216+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:30:29.502862+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:33:00.628490+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "entry_at": "2026-12-07T01:50:38.816999+00:00",
+            "displayed_entry": "9245.0",
+            "stressed_initial_loss_cny": "539.232000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "TEN_MINUTE_TIME_EXIT",
+            "exit_at": "2026-12-07T02:00:38.828999+00:00",
+            "displayed_exit": "9260.0",
+            "stressed_net_cny": "-459.216000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-299.216000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-459.216000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          }
+        ],
+        "source_metadata": [
+          {
+            "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+            "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+            "rows": 50599,
+            "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+            "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+            "invalid_rows": 3,
+            "id_discontinuities": 0
+          },
+          {
+            "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+            "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+            "rows": 5231,
+            "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+            "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+            "invalid_rows": 0,
+            "id_discontinuities": 0
+          }
+        ],
+        "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+        "provider_calls": 0,
+        "model_calls": 0,
+        "production_writes": 0,
+        "execution_authority": false,
+        "candidate_ready": false,
+        "added_branch_statuses": {
+          "workflow_finished": {},
+          "snapshot_plus_180_seconds": {}
+        }
+      },
+      "variant": {
+        "schema": "arch008.fixed-exit-diagnostic/1",
+        "path_coverage_assumption": "SPARSE_CONTIGUOUS_ID_SENSITIVITY_WITH_LOCAL_TRIGGER_TRIPLE_NOT_Q4",
+        "summary": {
+          "workflow_finished": {
+            "NO_ENTRY": 42,
+            "RESOLVED_HISTORICAL_PATH": 4,
+            "RESOLVED_RETROSPECTIVE_CLOSE_MARK": 1
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 45,
+            "RESOLVED_HISTORICAL_PATH": 2
+          }
+        },
+        "rows": [
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:32:54.631977+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "59526dee-5a04-551c-8c1e-22c0e4aa60e0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:33:01.991853+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:42:14.579614+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4b02cd9d-2346-5b79-95e7-40a70b720d76",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:43:03.415359+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T01:52:11.593306+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "26dd68c8-2e2b-541d-baac-59dc174ccd4d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T01:53:00.783811+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:02:51.316953+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d0fad5c4-50d2-5cd5-9fa7-071d4234db08",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:03:04.727648+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T02:12:45.181159+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "4213ab78-6722-56e3-902d-51f872369c20",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T02:13:04.566423+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "d433b04b-58a6-5e6e-90d4-52f75bc41ce0",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:13:02.544176+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "d433b04b-58a6-5e6e-90d4-52f75bc41ce0",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:13:03.404093+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:22:59.496314+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:23:05.659431+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T03:22:59.496314+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "e744a968-59b7-57dd-8a3b-2a6cad2f337b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T03:23:05.659431+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:03:50.892872+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38c1f15f-ae05-5c43-8488-9bd4a5922f3c",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:03:01.819262+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:13:15.518387+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a4362d18-bcd5-56da-bece-71beb39ce48b",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:13:05.680376+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:23:25.644142+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "9c241470-2f23-5d5c-9372-a5d711903d3e",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:23:00.323313+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:32:19.488958+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3fe1ab47-5013-59f8-b000-892ce0c76de2",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:33:01.784223+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:41:15.057818+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "72a72785-594b-5869-964d-66b66a6ab970",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:43:01.467064+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-02T06:53:10.440683+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dac57159-57fe-53e6-bef5-16c99a53d9fe",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-02T06:53:01.079560+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:31:22.136002+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "38d4dcd8-955f-5ffc-b718-fc281d528b89",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:33:01.058843+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "entry_at": "2026-12-03T01:44:05.942000+00:00",
+            "displayed_entry": "9850.0",
+            "stressed_initial_loss_cny": "702.944000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T01:45:43.441999+00:00",
+            "displayed_exit": "9820.0",
+            "stressed_net_cny": "-702.944000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-542.944000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-702.944000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "entry_at": "2026-12-03T01:44:05.942000+00:00",
+            "displayed_entry": "9850.0",
+            "stressed_initial_loss_cny": "702.944000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T01:45:43.441999+00:00",
+            "displayed_exit": "9820.0",
+            "stressed_net_cny": "-702.944000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-542.944000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-702.944000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:40:35.146282+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "5aba84b3-ed3c-5538-8368-1c17f2fcf380",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:43:04.818922+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T01:50:33.688536+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "307cc049-6f03-529a-988d-1829388b95c3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T01:53:03.066554+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T02:10:27.511321+00:00",
+            "entry_at": "2026-12-03T02:11:01.464999+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "782.736000",
+            "status": "RESOLVED_RETROSPECTIVE_CLOSE_MARK",
+            "exit_kind": "SESSION_CLOSE_RETROSPECTIVE_MARK",
+            "exit_at": "2026-12-03T02:14:59.974000+00:00",
+            "displayed_exit": "9775.0",
+            "stressed_net_cny": "-62.592000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "97.408000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-62.592000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": true
+            }
+          },
+          {
+            "run_id": "e87394db-b99b-52e9-81f2-bdf98552ca7d",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T02:13:01.504006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "entry_at": "2026-12-03T03:13:13.012000+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "622.544000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T03:17:01.513999+00:00",
+            "displayed_exit": "9760.0",
+            "stressed_net_cny": "-622.544000",
+            "added_by_gate_variant": true,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-462.544000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-622.544000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "entry_at": "2026-12-03T03:13:13.012000+00:00",
+            "displayed_entry": "9785.0",
+            "stressed_initial_loss_cny": "622.544000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T03:17:01.513999+00:00",
+            "displayed_exit": "9760.0",
+            "stressed_net_cny": "-622.544000",
+            "added_by_gate_variant": true,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-462.544000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-622.544000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:10:31.714751+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "94fcf0a3-d161-5580-8ccf-b2570d8ef246",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:13:04.346632+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T03:20:30.714006+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "90ec9615-71a7-53c0-a107-db6b24ce5827",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T03:23:04.403995+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:01:38.617945+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "23766b68-a0af-5461-a266-6558998d04b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:03:00.389510+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:10:37.801778+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "2d3b99d2-ec8a-51ab-8d8f-167d470d2b0f",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:13:04.156502+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:20:30.259543+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:23:02.247744+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:20:30.259543+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "c7a36bf6-4b08-5cdb-a2ed-bc8b50e6a6b7",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:23:02.247744+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:30:37.781654+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "661dddbf-4814-5fbf-acd4-47c13c55b12b",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:33:03.564348+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "entry_at": "2026-12-03T06:41:10.620000+00:00",
+            "displayed_entry": "9765.0",
+            "stressed_initial_loss_cny": "542.432000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "STOP",
+            "exit_at": "2026-12-03T06:44:53.620000+00:00",
+            "displayed_exit": "9745.0",
+            "stressed_net_cny": "-542.432000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-382.432000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-542.432000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:40:38.378366+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "00c720bd-dbe1-59fc-a034-8d3b42cfa438",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:43:03.554170+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-03T06:51:38.278610+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "dcc8278d-6361-50ba-afac-477a79839379",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-03T06:53:03.425923+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:20:55.152656+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "da6802af-7ace-5df2-a8f5-69ac867f083c",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:23:04.275227+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:41:33.551890+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a5fda03e-f463-5c66-b051-31b7d405c020",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:43:02.732216+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-04T06:51:39.638509+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "a7f25de6-17f4-59e5-9810-4a41996fd5b1",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-04T06:53:01.757895+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:30:29.502862+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "fc98670c-0575-5ef0-91ed-152babf113b3",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:33:00.628490+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_SPREAD_WIDENING_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:40:32.238729+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "ad55914e-13dd-50e6-81d9-52c654f71695",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:43:02.132594+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "LONG",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "LONG",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_STOP_BEFORE_TRIGGER_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": true
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "workflow_finished",
+            "latency_at": "2026-12-07T01:50:38.014425+00:00",
+            "entry_at": "2026-12-07T01:50:38.816999+00:00",
+            "displayed_entry": "9245.0",
+            "stressed_initial_loss_cny": "539.232000",
+            "status": "RESOLVED_HISTORICAL_PATH",
+            "exit_kind": "TEN_MINUTE_TIME_EXIT",
+            "exit_at": "2026-12-07T02:00:38.828999+00:00",
+            "displayed_exit": "9260.0",
+            "stressed_net_cny": "-459.216000",
+            "added_by_gate_variant": false,
+            "same_path_cost_pair": {
+              "actual_spread_and_fees_net_cny": "-299.216000",
+              "plus_one_adverse_tick_each_leg_net_cny": "-459.216000",
+              "extra_tick_effect_cny": "-160.000000",
+              "retrospective_mark": false
+            }
+          },
+          {
+            "run_id": "3c47dc9f-98ff-5914-934f-be4277f56fa5",
+            "direction": "SHORT",
+            "arm": "snapshot_plus_180_seconds",
+            "latency_at": "2026-12-07T01:53:03.196416+00:00",
+            "status": "NO_ENTRY",
+            "reason": "OBSERVED_TRIGGER_WITHIN_ENTRY_LIMIT_AT_OR_BEFORE_LATENCY",
+            "added_by_gate_variant": false
+          }
+        ],
+        "source_metadata": [
+          {
+            "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+            "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+            "rows": 50599,
+            "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+            "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+            "invalid_rows": 3,
+            "id_discontinuities": 0
+          },
+          {
+            "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+            "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+            "rows": 5231,
+            "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+            "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+            "invalid_rows": 0,
+            "id_discontinuities": 0
+          }
+        ],
+        "semantics": "Separate overlapping historical paths, never portfolio or actual fills. One adverse tick per leg and original bound fees. Session-close exit is retrospective mark, not executable future order. Zero entries is no payoff evidence. No tuning, win-rate, expected profitability or strategy activation.",
+        "provider_calls": 0,
+        "model_calls": 0,
+        "production_writes": 0,
+        "execution_authority": false,
+        "candidate_ready": false,
+        "added_branch_statuses": {
+          "workflow_finished": {
+            "NO_ENTRY": 7,
+            "RESOLVED_HISTORICAL_PATH": 1
+          },
+          "snapshot_plus_180_seconds": {
+            "NO_ENTRY": 7,
+            "RESOLVED_HISTORICAL_PATH": 1
+          }
+        }
+      }
+    }
+  },
+  "source_metadata": [
+    {
+      "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+      "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+      "rows": 50599,
+      "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+      "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+      "invalid_rows": 3,
+      "id_discontinuities": 0
+    },
+    {
+      "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+      "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+      "rows": 5231,
+      "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+      "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+      "invalid_rows": 0,
+      "id_discontinuities": 0
+    }
+  ],
+  "input_sha256": "9ea0ddc61c288be3d0b3f2368ec17e933550d30545224d76d08c86f4703d0685",
+  "protocol_sha256": "7ada5ff04bfbeede81d6e54e0fd2689aa733fae0451ce5382fd6bf4d9190e1bd",
+  "original_source_sha256": {
+    "evidence/arch-008/2026-12-07/structural-holdout/audit.py": "bf68f2def41285ad220d64fac877b1d49b4d8249b332389ecc1814c21d10ce80",
+    "evidence/arch-008/2026-12-07/structural-holdout/path_audit.py": "ad4d8fe3ab397abb5fe558b7de6464dd30c83887f273cddb386baccb8fcba5df",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit_audit.py": "8d4471bcd6ade4cf8f152318eed02c73f1993294de59226f2a542ec596fcb7b9",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-protocol.json": "522b77e8773fbdf676ae3a9b0f90ea1b5bb6b4d4d7f968bdab951200b3cd4b68",
+    "evidence/arch-008/2026-12-07/structural-holdout/exit-sensitivity-protocol.json": "a34adbc0330dd1433b14d9ab486b3b9d991386a6634dbbdddccadc389c89f8c1",
+    "evidence/arch-008/2026-12-01/candidate-proposal-fix/shortlist.py": "a87201715364810d97a4e6e8ae7bb918fcb2b798e5822dfa82cbf3f3e3f29052",
+    "evidence/arch-008/2026-12-01/candidate-replay/economics.py": "d93815d89e49cf4332a20984a01fba11786a83602d0833efce4791d97b4cee0e"
+  },
+  "semantics": "One-factor retrospective paired diagnostic only. Every row is an overlapping independent branch/latency arm, not portfolio or actual fill. Same source-event paths, original one-tick risk, triggers and fixed exits; only target-cost eligibility changes. Unresolved stays unknown. Retrospective close marks remain separate. No expected-return, strategy qualification or routing authority.",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "provider_calls": 0,
+  "model_calls": 0,
+  "database_calls": 0,
+  "production_writes": 0,
+  "candidate_ready": false,
+  "execution_authority": false,
+  "audit_script_sha256": "7a5137b7f1559da713c0a67952dc1db3a06c4c6ab172d13b460baf6b5a682aed"
+}

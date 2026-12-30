@@ -1,0 +1,21 @@
+{
+  "method": "LH_TARGET_COST_GATE_SINGLE_FACTOR_V1",
+  "status": "RETROSPECTIVE_PAIRED_STRATEGY_DIAGNOSTIC_NOT_PROMOTION",
+  "registered_local_date": "2026-12-08",
+  "input": "Original frozen Dec7 73-run LH structural holdout, no additional cases",
+  "baseline": "Original structural-range-reversal/1 recorded branch statuses and 39 conditional watches",
+  "single_variant": "For only TARGET_DOES_NOT_COVER_STRESSED_COSTS, test original net(params, maximum_entry_price, original target, direction, stress=0)>0, instead of stress=1. Original maximum_entry_price conservatively embeds the frozen snapshot L1 spread; it is an entry bound, not a guaranteed fill spread. Original governed open and close-today fees remain. No other blocker may be removed or added.",
+  "unchanged": [
+    "Original one-adverse-tick-per-leg stop-risk estimate and risk gate",
+    "All prices, target, structural stop, trigger, spread and entry bounds",
+    "Original five-minute expiry and full original invalidation prefix",
+    "Actual workflow terminal updated_at and snapshot-plus-180-second latency arms",
+    "Predeclared ten-minute/session-close exit protocol",
+    "Strict five-second full-path and separate sparse contiguous-ID/local-trigger-triple coverage policies",
+    "Original proposal and deterministic owner boundaries"
+  ],
+  "payoff_pair": "Only after a fixed path resolves under original one-tick risk, compute original net at stress=0 and stress=1 on identical displayed entry/exit prices and times. Never rerun entry, risk or exit with stress=0. Unresolved paths remain unknown; session-close retrospective marks stay separate.",
+  "source_handles": "Exactly exit-full-result.json source_metadata, verify hashes before reading",
+  "overlap": "Every branch/arm is an independent overlapping historical path, never a portfolio or additional independent trade",
+  "boundary": "No models, API, DB, production writes, live routing, threshold search or parameter retuning. No fills or expected-return claim; source event time is not original local ingestion or independent approval time."
+}

@@ -1,0 +1,86 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-14T07:55:24.001599+00:00",
+  "decision": "ACCEPT_CONTROLLED_STANDING_SIMULATION_RELEASE",
+  "review_scope": "Independent source, migration, isolated-owner, actual-history clone and guarded-release-tool review. Production activation remains the coordinator responsibility.",
+  "reviewer": {
+    "identity": "/root/independent_review",
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_model": "NOT_EXPOSED",
+    "actual_provider_reasoning_effort": "NOT_EXPOSED",
+    "assignment_source": "Parent reports host-spawn assignment; reviewer runtime exposes no exact provider model/version or effort metadata.",
+    "independence": "Did not implement product code or operate production DB/launchctl."
+  },
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree": "Pre-existing broad dirty working tree; review bound to candidate hashes below.",
+  "reviewed_sha256": {
+    "src/futures_agent_os/decision/autonomy_contracts.py": "c5a0e9b350283b7f7715f1195f68f7570fb5c0bc48d93d03355707902a92c9bc",
+    "src/futures_agent_os/agent_orchestration/universe_authority.py": "29683b90b9b77a71c3761df495dde9c3fa526e5197a6044e56d2073a8e5246df",
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py": "c381511ad17aa3d14a772de26abb2d3039d4149faa455551cbe8221c40fd933f",
+    "src/futures_agent_os/agent_orchestration/registry_activation.py": "11e5190016ab5df813968d542866fed975d5294c82258a9865563dfabc4fe3e2",
+    "migrations/versions/0040_arch_008_standing_authority.py": "b88a876a608e78a1eefcfba3f98eb871d3e8c25b59f38fa84250d9936e5328a8",
+    ".runtime/arch008-standing-simulation-20261214/release/cutover_control.py": "58d090dd3103a568b6b0b30f470066b903980e4805ffb43114a5dff172285746",
+    ".runtime/arch008-standing-simulation-20261214/market-inputs/grant.json": "c73a0055f5aad344f774a295d45b93981da454d2d8c1a4a4b576902307a4ac37",
+    ".runtime/arch008-standing-simulation-20261214/market-inputs/rules.json": "a728bbfa4f5dbfa6ef69ff91eb8c649a5a5db1fd6a4f9456fd13d926099ba98a"
+  },
+  "verification": [
+    {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch008_standing_authority.py tests/contract/test_v0_014_autonomy_contracts.py tests/contract/test_arch_007_scoped_activation.py tests/contract/test_arch008_pilot_startup_registry.py",
+      "result": "111 passed"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_standing_20261214_review?host=/tmp' .venv/bin/alembic upgrade head",
+      "result": "Fresh isolated database upgraded 0001 through 0040"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_standing_20261214_review?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_standing_authority_postgresql.py tests/integration/test_arch_004_plan_owner_postgresql.py tests/integration/test_v0_014_autonomy_postgresql.py",
+      "result": "63 passed before sixth standing test added"
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_arch004_shadow_standing_20261214_review?host=/tmp' .venv/bin/pytest -q tests/integration/test_arch008_standing_authority_postgresql.py",
+      "result": "6 passed including SQL expiry rejection and explicit SQL revocation"
+    },
+    {
+      "command": ".venv/bin/python .runtime/arch008-standing-simulation-20261214/independent-review-probes.py",
+      "database": "fao_arch008_review_standing_20261214, restored from local before.dump then migrated 0038 to 0040",
+      "result": "Exact actual v2/15 historical rows preserved, appended v3/16 with SQL NULL expiry; generation30 PAUSED_NEW_OPEN; standing typed authority admits +1000 days; only runtime versions/config hash differ; only two legacy pair rule versions/effective/provenance differ; identity-date relation bytes unchanged; closed-window positive and pre-close/exact20:55/stale-date negatives passed.",
+      "reproduction_note": "Use a fresh disposable clone because append is intentionally not repeatable on an already appended generation."
+    }
+  ],
+  "findings": [],
+  "confirmed_invariants": [
+    "Ten actual contracts, single original local simulation account, strategy, sessions, quantity, risk, notification/escalation refs and real_routing_enabled=false remain scoped.",
+    "Historical finite authority rows remain finite and unchanged; new explicit instruction alone appends standing successors.",
+    "Basis/reservation/receipt/snapshot/health remain finite; full owner chain consumes once; pause/revoke/health/expired intent gates reject with no order.",
+    "Standing bindings require simulation mandate scope; SQL refuses clock-expiry and operator revocation remains effective.",
+    "Release helper requires canonical own pause/stop fence and quiescence, flat account/no working orders/pending commands/nonterminal workflows, same-day closed provider window, current producer/config/typed authority/registry bundle, ten healthy schedulers and economic fingerprints before canonical resume.",
+    "Failure before resume leaves pause/stop fencing. No authority for real order routing or contract rollover."
+  ],
+  "limitations": [
+    "Actual market metadata reviewed is static identity/calendar data; no fresh quote, dynamic price-limit or execution-readiness certification.",
+    "Source-use review and contract rule/delivery boundaries remain independently finite; standing mandate cannot bypass them.",
+    "Review accepts controlled release mechanism; actual post-release readback, open-market natural candidate/order/fill/review evidence remain pending with ARCH-008 IN_PROGRESS.",
+    "No model upgrade occurred in this reviewer task; exact provider metadata unavailable."
+  ],
+  "late_readiness_continuation_review": {
+    "recorded_at": "2026-12-14T07:58:40.219515+00:00",
+    "decision": "ACCEPT_SAME_PID_FENCED_CONTINUATION",
+    "path": ".runtime/arch008-standing-simulation-20261214/release/finish_started.py",
+    "sha256": "5120c1e7899acea17711e7cb73fb9f4019ef4c8665373acb75b34fcf9fff52b4",
+    "validation": "Static source and AST syntax review only; not executed against production.",
+    "checks": [
+      "Requires immediately preceding exact scheduler readiness timeout and g31 activation event.",
+      "Requires launchd first run and exact same live PID health for all ten schedulers.",
+      "Locks operator control and account; retains own exact pause/stop token, g31/config identity and same-day closed window.",
+      "Current service must start after fenced activation; flat/no pending work and unchanged economic fingerprints required.",
+      "Typed standing SQL authority and exact registries checked before atomic clear-stop and canonical resume.",
+      "No second producer transition, migration, launch, or automatic authority renewal is performed."
+    ],
+    "limitations": [
+      "A fresh scheduler health snapshot is sampled immediately before transaction; PID checked again under lock.",
+      "This is continuation of the same fenced first launch, not generic retry after arbitrary failure."
+    ],
+    "findings": []
+  }
+}

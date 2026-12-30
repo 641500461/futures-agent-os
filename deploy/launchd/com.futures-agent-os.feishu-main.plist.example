@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.futures-agent-os.feishu-main</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/qiu/work/futures-agent-os/.venv/bin/python</string>
+    <string>/Users/qiu/work/futures-agent-os/scripts/run_feishu_main_channel.py</string>
+    <string>--credentials</string>
+    <string>/Users/qiu/work/futures-agent-os/.runtime/feishu.toml</string>
+    <string>--routing</string>
+    <string>/Users/qiu/work/futures-agent-os/.runtime/feishu-main/routing.json</string>
+    <string>--state-dir</string>
+    <string>/Users/qiu/work/futures-agent-os/.runtime/feishu-main</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/qiu/work/futures-agent-os</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardErrorPath</key>
+  <string>/Users/qiu/work/futures-agent-os/.runtime/feishu-main/service.log</string>
+</dict>
+</plist>

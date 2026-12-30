@@ -1,0 +1,336 @@
+{
+  "task": "ARCH-008",
+  "status": "Active20 resumed; source and context repairs verified; recurring provider availability and overall field acceptance remain pending",
+  "observed_at": "2026-11-07 00:21:29.657533+08:00",
+  "schema": "0036_arch_008_research_refresh",
+  "generation": 20,
+  "producer_state": "ACTIVE",
+  "config_prefix": "cabb18f",
+  "bundle_prefix": "1a5f4ef",
+  "control": {
+    "paused": false,
+    "stop_fence_present": false
+  },
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-07 00:11:12.593252+08:00",
+      "heartbeat_at": "2026-11-07 00:44:49.749266+08:00",
+      "last_quote_at": "2026-11-07 00:44:49.659427+08:00"
+    }
+  ],
+  "all_four_jobs_present": true,
+  "actual_pids": [
+    39531,
+    43720,
+    43723,
+    43726
+  ],
+  "root_guarded_resume": {
+    "status": "COMPLETED",
+    "effective_at": "2026-11-07T00:20:19.652575+08:00",
+    "initial_submit_status": "PENDING_PRESERVED",
+    "receipt_request_id": "arch008-source-replacement-v6-resume-20261107"
+  },
+  "independent_fresh_readiness": {
+    "verdict": "ACCEPT_FRESH_PAUSED_READINESS",
+    "ref": "evidence/arch-008/2026-11-06/research-inputs/independent-v6-g19-fresh-readiness.json"
+  },
+  "fixes": [
+    "SameoriginalauthorizedAG2612explicitdirectsubscriptionreplacesrolledmainalias; AUunchanged/noAG2702fallback.",
+    "MainSelectobsoleteblanketownerbanremoved; proposal-only/fullphase/mandatoryreviews/canonicalowner/currentauthorityboundarypreserved.",
+    "Fullactual19742Bexperimentmeasurements/91pairs/3fold15signals/rawnegativeandstoppedcomparisons/units/cost/limits projectedwithimmutablepayloadbinding and32KiBserializationguard, notnewLLMbudget.",
+    "CanonicaldurableoperatorSOURCE_REPLACEMENTclosedonly666withnewdirectsnapshot/audit;oldsourcehistorypreserved andnotclaimedvendorrecovered. Nohealthsetter/resume incommand; ordinarylaterquotes madeRUNNING."
+  ],
+  "validation": {
+    "root_contract_passed": 1506,
+    "existing_private_fixture_skips": 2,
+    "property_passed": 20,
+    "schema_passed": 2,
+    "unit_passed": 1,
+    "format": "646filesPASS",
+    "mypy": "231sourcesPASS",
+    "lint_lock_health": "PASS",
+    "canonical_port_targeted": 40,
+    "fourteen_profile_and_actual_receipt_passive_replay": "EXACT_PASS_NO_NEW_QUALIFICATION_CALLS",
+    "native": "d6725fb_EXACT_ORIGINAL_RECEIPT_RETAINED",
+    "root_scoped_installed_file_scan": "11filesNO_FINDINGS"
+  },
+  "natural_generation_timing": {
+    "first_currentPID_g19": "Two00:11g19MARKET/SYSTEMchains sixcallsCOMPLETED20759\u201322830tokens/[]warnings/envmatched/all19742Binputsexact;before00:15canonicalresolution.",
+    "postresolution_g19_market": {
+      "run_id": "4310ce83-179a-524c-bffe-2ad3865d7b33",
+      "created_at": "2026-11-07 00:20:03.634669+08:00",
+      "producer_generation": 19,
+      "status": "DEFERRED",
+      "calls": [
+        {
+          "task": "main_select",
+          "status": "COMPLETED",
+          "profile_prefix": "6644e1d",
+          "usage": {
+            "inputTokens": 20985,
+            "totalTokens": 21593,
+            "outputTokens": 608,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "warnings": [],
+          "environment": "MATCHED_BEFORE_THREAD_START",
+          "evidence_exact": true,
+          "evidence_bytes": 19742,
+          "folds": 3,
+          "oos_signals": 15,
+          "metric_pairs": 91,
+          "tradable": false,
+          "promotion_allowed": false,
+          "decision": "DEFER"
+        },
+        {
+          "task": "market_regime",
+          "status": "COMPLETED",
+          "profile_prefix": "2a030a0",
+          "usage": {
+            "inputTokens": 20458,
+            "totalTokens": 20989,
+            "outputTokens": 531,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 36
+          },
+          "warnings": [],
+          "environment": "MATCHED_BEFORE_THREAD_START",
+          "evidence_exact": true,
+          "evidence_bytes": 19742,
+          "folds": 3,
+          "oos_signals": 15,
+          "metric_pairs": 91,
+          "tradable": false,
+          "promotion_allowed": false,
+          "decision": "DEFER"
+        },
+        {
+          "task": "main_synthesize",
+          "status": "COMPLETED",
+          "profile_prefix": "b1e729c",
+          "usage": {
+            "inputTokens": 22061,
+            "totalTokens": 22813,
+            "outputTokens": 752,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "warnings": [],
+          "environment": "MATCHED_BEFORE_THREAD_START",
+          "evidence_exact": true,
+          "evidence_bytes": 19742,
+          "folds": 3,
+          "oos_signals": 15,
+          "metric_pairs": 91,
+          "tradable": false,
+          "promotion_allowed": false,
+          "decision": "DEFER"
+        }
+      ],
+      "generation_disclosure": "Createdbeforeg20transition;threecallscompletedasDEFER/noordersduringboundary. Do notlabelasnewg20workflow orrefreshg19proposalauthority."
+    },
+    "new_g20_natural_outcomes": "Actual6g20runsallDEFERRED:4technicalfailureflows,2laterfullproviderchains scientificDEFER; see current_postresume_provider_observation. g19 4310 boundary run remains separately labeled generation19."
+  },
+  "economic_rows_exact_unchanged_since_night_baseline": true,
+  "economics": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "daily_trading_date": "2026-11-09"
+  },
+  "counts": {
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_ledger": 3,
+    "grok_simulation_lot": 0,
+    "arch_learning_episode": 0,
+    "arch_learning_freeze": 0,
+    "arch_learning_result": 0
+  },
+  "old_UNKNOWN_exact_unchanged": true,
+  "source_research": {
+    "jobs": [
+      {
+        "prefix": "b7bedeb",
+        "state": "PUBLISHED",
+        "source_attempts": 1
+      },
+      {
+        "prefix": "a5ed309",
+        "state": "UNKNOWN",
+        "source_attempts": 0
+      }
+    ],
+    "catalog_sources": 2,
+    "proposals": 1,
+    "results": 1,
+    "scientific_scope": "ExistingACCEPTonlyretrospectivestopped-treatmentcomparison/nontradable/nopromotion/nocurrentedgeorstrategyqualification."
+  },
+  "scope": "OriginalAG2612oneLot/risk1000/DAY_NIGHT/Dec1/simulationonly unchanged; no daily/pertradeapproval added.",
+  "provider_history": "Original4g16MainSelect60sTransportClosedandolderfailuresretained; no observedunderlyingrootcausefixclaimed. Lateractualhealthyproviderusageprovenonlytime-scoped.",
+  "observer_v5": {
+    "actual_wrapper_pid": 56731,
+    "actual_observer_child_pid": 56732,
+    "state": "RUNNING",
+    "first_actual_sample_at": "2026-11-07T00:36:01.896679+08:00",
+    "latest_status_at": "2026-11-06 16:46:03.932031+00:00",
+    "samples": 11,
+    "errors": 0,
+    "actual_generation": 20,
+    "actual_config_prefix": "cabb18f",
+    "source_prefix": "6632f14",
+    "SQL": "repeatable read/transaction_read_only on",
+    "private_output": ".runtime/arch008-private/2026-11-06/night-observer-v5",
+    "stop_at": "2026-11-07T02:40:00+08:00",
+    "cadence_seconds": 60,
+    "max_samples": 400,
+    "max_sample_bytes": 67108864,
+    "max_preserved_bytes": 134217728,
+    "max_consecutive_errors": 5,
+    "post_exit_archive": "Reviewedsequentialarchiveplanned; finalexit/preservationnotyetobserved",
+    "partial_night_only": true,
+    "new_periodic_automation": false
+  },
+  "historical_observation": "g16closed76samples/73uniqueclosuresretained; g18recorded7targets7closuresretained; nofullnight/fulltradingdaystitchingclaim.",
+  "private_root_refs": [
+    ".runtime/arch008-research-inputs/provider-environment-v6/root-v6-active-g20-operation.json",
+    ".runtime/arch008-research-inputs/provider-environment-v6/root-v6-resume-completed-receipt.json",
+    ".runtime/arch008-research-inputs/provider-environment-v6/root-v6-resumed-g20-readback.json"
+  ],
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "provider_or_feed_calls_by_evidence_executor": 0,
+  "business_operations_by_evidence_executor": 0,
+  "overall_acceptance": "ARCH008 IN_PROGRESS/PENDING: provider availability, natural trade-review-experiment-laterapplicableconsumption and separately authorized fault/Bot drills",
+  "final_observed_at": "2026-11-07 00:44:51.437507+08:00",
+  "current_postresume_provider_observation": {
+    "observed_at": "2026-11-07 00:44:51.437507+08:00",
+    "runs": 6,
+    "terminal_deferred": 6,
+    "completed_calls": 8,
+    "failed_calls": 4,
+    "failures": [
+      {
+        "run_id": "5348608d-2213-5c87-ae03-f50e6c7f2783",
+        "origin": "SCHEDULE",
+        "task": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T16:31:13.403113+00:00",
+        "finished_at": "2026-11-06T16:32:13.574370+00:00",
+        "deadline_exceeded": true,
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+        "provider_receipt_present": false,
+        "usage": "UNKNOWN_NO_PROVIDER_RECEIPT"
+      },
+      {
+        "run_id": "1079041d-9c03-556d-9081-27557012e68d",
+        "origin": "MARKET",
+        "task": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T16:30:06.179896+00:00",
+        "finished_at": "2026-11-06T16:31:06.242193+00:00",
+        "deadline_exceeded": true,
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+        "provider_receipt_present": false,
+        "usage": "UNKNOWN_NO_PROVIDER_RECEIPT"
+      },
+      {
+        "run_id": "76892fd3-55a3-54b9-b1cd-cc14e5e96d55",
+        "origin": "SCHEDULE",
+        "task": "main_select",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T16:23:01.707129+00:00",
+        "finished_at": "2026-11-06T16:24:01.877520+00:00",
+        "deadline_exceeded": true,
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+        "provider_receipt_present": false,
+        "usage": "UNKNOWN_NO_PROVIDER_RECEIPT"
+      },
+      {
+        "run_id": "c4c2491e-7bcb-56c2-91ad-3ef13ded29be",
+        "origin": "ACCOUNT",
+        "task": "main_synthesize",
+        "failure_code": "TransportClosedError",
+        "started_at": "2026-11-06T16:21:58.833729+00:00",
+        "finished_at": "2026-11-06T16:22:59.004799+00:00",
+        "deadline_exceeded": true,
+        "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+        "provider_receipt_present": false,
+        "usage": "UNKNOWN_NO_PROVIDER_RECEIPT"
+      }
+    ],
+    "failed_usage": "UNKNOWN; no receipt, not a demonstrated 32k overflow",
+    "later_actual_recovery": [
+      {
+        "run_id": "0a1e5475-f3b7-590b-b9d3-d6a5a310aabe",
+        "origin": "SCHEDULE",
+        "created_at": "2026-11-07 00:41:04.301768+08:00",
+        "status": "DEFERRED",
+        "calls": [
+          {
+            "task": "main_select",
+            "tokens": 21127,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          },
+          {
+            "task": "market_regime",
+            "tokens": 20518,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          },
+          {
+            "task": "main_synthesize",
+            "tokens": 22410,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          }
+        ]
+      },
+      {
+        "run_id": "e2c83f4e-2cfd-5501-b0ff-d6f698f91ee7",
+        "origin": "MARKET",
+        "created_at": "2026-11-07 00:40:01.714175+08:00",
+        "status": "DEFERRED",
+        "calls": [
+          {
+            "task": "main_select",
+            "tokens": 21629,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          },
+          {
+            "task": "market_regime",
+            "tokens": 20961,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          },
+          {
+            "task": "main_synthesize",
+            "tokens": 22852,
+            "warnings": [],
+            "environment": "MATCHED_BEFORE_THREAD_START"
+          }
+        ]
+      }
+    ],
+    "scope": "Four postresume TransportClosed failures remain material; later00:40MARKET and00:41SCHEDULE recovered all3calls each. No stable/errorfree/underlyingprovider-root-cause-fix claim. Earlier4g16Mainfailures andolderfailures also retained.",
+    "source_and_owner_health": "RUNNING/freshdirectAGCONSUMED/unpausednofence/no neworders; existingper-workflowDEFERprotectsowner, no new automaticglobalpausepolicy added.",
+    "private_inputs_receipts": ".runtime/arch008-research-inputs/night-20261106/g20-final-after-archive-natural.json"
+  },
+  "exact_audit_and_first_observer_target_preservation": {
+    "public_ref": "evidence/arch-008/2026-11-06/research-inputs/v6-resolution-first-observer-preservation.json",
+    "targets": 2,
+    "preserved": 2,
+    "unmatched": 0,
+    "full_stream_claim": false
+  }
+}

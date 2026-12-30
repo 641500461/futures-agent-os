@@ -1,0 +1,257 @@
+{
+  "schema_version": "arch-003-independent-review-v1",
+  "task": "ARCH-003",
+  "reviewed_at_utc": "2026-10-25T14:53:42.494089+00:00",
+  "reviewer": {
+    "identity": "/root/arch003_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "configuration_source": "explicit parent delegation under user override",
+    "provider_observed_model": "NOT_EXPOSED",
+    "not_implementation_lead": true
+  },
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree_uncommitted": true,
+  "verdict": "SOURCE_ACCEPT_TASK_ACCEPTANCE_PENDING",
+  "scope": "Necessary experts, Main selection/synthesis, bounded trace and isolated ARCH-002 runtime wiring. No production, Bot or business database changes.",
+  "checks": [
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch003_review_arch002_review_20261025 uv run alembic upgrade head",
+      "result": "PASS",
+      "migration_head": "0029_arch_003_expert_trace",
+      "new_disposable_database": true
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch003_review_arch002_review_20261025 uv run pytest -o addopts= -q tests/contract/test_arch_003_experts.py tests/contract/test_arch_002_shadow.py tests/contract/test_v3_008_structured_parallel.py tests/contract/test_v3_007_pre_trade_critic.py tests/contract/test_pre_trade_critic_contracts.py tests/integration/test_arch_003_shadow_postgresql.py tests/integration/test_arch_002_shadow_postgresql.py",
+      "result": "PASS",
+      "passed": 102,
+      "skipped": 0,
+      "elapsed_seconds": 6.25,
+      "log": "evidence/arch-003/independent-review-tests.log"
+    },
+    {
+      "command": "uv run python evidence/arch-003/independent-boundary-probe.py",
+      "result": "PASS",
+      "independent_probes": 6,
+      "actual_provider_calls": false,
+      "result_artifact": "evidence/arch-003/independent-boundary-probe-results.json"
+    },
+    {
+      "command": "uv run ruff check src/futures_agent_os/agent_orchestration/arch_experts.py src/futures_agent_os/agent_orchestration/arch_shadow.py scripts/manage_arch_experts.py scripts/run_arch_shadow_service.py tests/contract/test_arch_003_experts.py tests/integration/test_arch_003_shadow_postgresql.py evidence/arch-003/independent-boundary-probe.py",
+      "result": "PASS"
+    },
+    {
+      "command": "Independent fixture reconstruction with qualified timeout_seconds=60 profiles; run graph and inspect every transport request and trace budget",
+      "result": "HISTORICAL_PRE_FIX_SUPERSEDED",
+      "profile_timeout_seconds": 60,
+      "effective_request_timeouts_seconds": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "actual_provider_calls": false,
+      "result_artifact": "evidence/arch-003/independent-timeout-semantics-results.json",
+      "superseded_by": "evidence/arch-003/independent-profile-deadline-results.json"
+    },
+    {
+      "command": "uv run python evidence/arch-003/independent-profile-deadline-probe.py",
+      "result": "PASS",
+      "actual_provider_calls": false,
+      "profile_seconds": 60,
+      "actual_transport_request_seconds": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "specialist_task_max_wall_millis": 65000,
+      "graph_max_wall_seconds": 120,
+      "workflow_lease_seconds": 180,
+      "replay_new_turns": 0,
+      "replay_reused_turns": 8,
+      "artifact": "evidence/arch-003/independent-profile-deadline-results.json"
+    }
+  ],
+  "independently_reproduced_and_fixed_findings": [
+    {
+      "finding": "Malformed totalTokens triggered TypeError during aggregate usage after invoke correctly rejected it; repeated saved receipt remained stuck.",
+      "resolution": "Safe _observed_tokens and unknown_usage_receipts retain raw receipt, DEFER and zero extra calls on replay. Independently rerun invalid string, null and negative totalTokens plus worker regression tests."
+    },
+    {
+      "finding": "Completion profile revalidation did not catch subprocess.TimeoutExpired/CalledProcessError.",
+      "resolution": "SubprocessError caught, completion returns PROFILE_CHANGED/DEFER; regression test included in 97 passes."
+    },
+    {
+      "finding": "Artificial 20-second transport cap and 20000ms specialist task timer were below already observed successful Research (~21s) and Main synthesis (~27s) qualification durations. This was an implementation budget restriction, not solely provider availability.",
+      "resolution": "Runtime now takes min(qualified profile timeout, remaining whole-graph deadline, remaining specialist fan-in deadline). Task timer is 65000ms consistent with fan-in. Graph120s and original workflow lease180s retained. Long-profile independent probe observed60s reaching all eight transport turns; remaining1s still narrowed to1; checkpoint replay used zero new calls."
+    }
+  ],
+  "review_conclusions": {
+    "roles": "Separate Main select and Main synthesize plus six core experts have exact role/profile/prompt/schema/tool bindings; required NO_TRADE/DEFER/HIGH or Critic REVISE/REJECT deterministically blocks candidate readiness.",
+    "lineage": "Research consumes Regime; Strategy both; Critic Strategy; Portfolio Strategy/Critic; Risk Regime/Strategy/Portfolio. Main consumes structured fan-in/artifacts/conflicts and must cite an expert artifact.",
+    "budgets": "At most 9 model calls/180000 reserved tokens/zero tools; specialist fan-in 65 seconds within 120-second graph and 180-second workflow lease. Independent shrinking-deadline probe observed timeout_seconds=1 reaching transport. Official transport closes process on whole invocation deadline. Invalid observed token receipts are explicit unknown, not zero-cost success.",
+    "recovery": "Isolated PostgreSQL tests demonstrate eight committed role calls reused after synthesis checkpoint crash and new fencing token, stale writer rejected, single outbox record and zero orders/fills. Read-only provider call interrupted before commit may repeat; documented.",
+    "data": "Missing OHLCV/volume/OI or usable scoped owner facts prevents readiness; sampled quotes not treated as trade data. Real source currently lacks these fields, so DEFER is expected.",
+    "research_critic": "No changes to independent MVP-R-005 research/optional nonblocking Critic path; plan-facing Critic has own mandatory verdict schema.",
+    "execution_policy": "Supplied policy explicitly labelled RESEARCH_SHADOW_ONLY_NO_EXECUTION_AUTHORITY. No claim of executable governance activation; ARCH-004 retains owner execution responsibility.",
+    "shadow_boundary": "Only NO_TRADE/DEFER final output, no trading owner port. Source and business facts remain separate from expert checkpoint table."
+  },
+  "actual_provider_evidence": {
+    "artifact": "evidence/arch-003/provider-qualification-2026-10-25.json",
+    "roles": {
+      "execution_advisor": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "profile_sha256": "1013fc9126636a6a6a25f173460f0eebd1530dee78cf190b9b6ee62083ed1c0b",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 60.076042
+      },
+      "main_select": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "d9803e2c6f6d61d0382d311062a83c3dc3c72c892ce3066775c7a3f6b37124a2",
+        "qualification_timeout_seconds": 15,
+        "observed_elapsed_seconds": 13.95858
+      },
+      "main_synthesize": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "1658070602c6f89e5b66df029aba55e7b61b0c1901d8ca32ece908d873b99d33",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 27.413473
+      },
+      "market_regime": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "9ebb3156355687b146acb1f7c77e8de7f904ea05a66b4287ca7918daab2a2cb1",
+        "qualification_timeout_seconds": 15,
+        "observed_elapsed_seconds": 12.778845
+      },
+      "portfolio": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "profile_sha256": "b412b248249205d47f2fc12f408521baf4cba662e07434ec69be83983d0a7bfb",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 60.079331
+      },
+      "pre_trade_critic": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "3de283151974ccec402439680ef6bd51b36ab36fea6dbc2cf24447bb4e6284de",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 17.288844
+      },
+      "research": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "95f147b3e438127765f18e8c3638ac568b01ea678a10b3bd4d30aa08cd0c594d",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 20.963091
+      },
+      "risk_analyst": {
+        "status": "DEFERRED",
+        "failure_code": "TransportClosedError",
+        "profile_sha256": "38ea2cea3a6db0c6b4c6e00b5c35501d77650e33bda488505ec3978b25a82f67",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 59.953055
+      },
+      "strategy": {
+        "status": "COMPLETED",
+        "failure_code": null,
+        "profile_sha256": "79e3e6f7d9d639f9ccc48d59e398cff9b2faa4017d1c4bc47981f3c2b86b7141",
+        "qualification_timeout_seconds": 60,
+        "observed_elapsed_seconds": 19.191572
+      }
+    },
+    "successful_calls_are_real_provider_receipts": true,
+    "all_profiles_match_current_source_bindings_as_independently_checked": true,
+    "fixture_calls_are_not_live_evidence": true,
+    "historical_pit_is_not_current_opportunity": true,
+    "successful_roles": 6,
+    "failed_roles": 3,
+    "six_success_receipts_independently_revalidated_against_current_exact_profile_output_refs_usage": true,
+    "activation_subset": {
+      "artifact": "evidence/arch-003/provider-research-active-2026-10-25.json",
+      "roles": [
+        "main_select",
+        "main_synthesize",
+        "market_regime",
+        "research",
+        "strategy",
+        "pre_trade_critic"
+      ],
+      "mode": "SHADOW",
+      "full_required_expert_activation": false
+    },
+    "real_graph_probe": {
+      "artifact": "evidence/arch-003/provider-graph-probe-2026-10-25.json",
+      "historical_research_only": true,
+      "trace_roles": [
+        "main_select"
+      ],
+      "main_select_effective_timeout_seconds": 15,
+      "main_select_status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "result": "DEFER",
+      "one_failed_trace_durably_committed": true,
+      "successful_subgraph_or_autonomous_service_cycle": false,
+      "probe_started_at_utc": "2026-10-25T14:51:12.491104+00:00",
+      "budget_fix_applied": true,
+      "previous_pre_fix_probe": "evidence/arch-003/provider-graph-probe-first-pass-2026-10-25.json"
+    }
+  },
+  "task_acceptance_remaining": [
+    "Portfolio, Risk Analyst and Execution Advisor lack successful current-version qualification receipts (final independent qualification probes failed around60s).",
+    "No complete real-provider Main/necessary-expert/synthesis graph is proven under the corrected runtime budgets. Latest historical subset probe failed MainSelect at its unchanged15s profile and correctlyDEFERRED; this is not a successful specialist graph or autonomous service cycle.",
+    "Final full make check for post-budget-fix source remains pending. Latest log stopped at public-hash Evidence secret-scan findings; coordinator owns explicit audit and rerun without changing exclusions."
+  ],
+  "source_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "13cc73df280b0ce1626cda3db7793a8a451dc63fbc6c86495e34c5a25fd02a66",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c65b8e377f7b148106b2080efc95a763f76a0f1001f273cccd2143d49dd10e8",
+    "scripts/manage_arch_experts.py": "aea6017ca685595ddb0368774546c12f5d2cf7d832509fa2a00b82643c1038a7",
+    "scripts/run_arch_shadow_service.py": "e8a27d49e0940bb4df376350fd3d88c4e3c66a6a4211298a89838176329c06e7",
+    "migrations/versions/0029_arch_003_expert_trace.py": "e7b52c334395d32d41aa1668023a1f890a83cb5742ccf794f55c0307b8b7c576",
+    "docs/ARCH-003-EXPERT-SHADOW.md": "42a57b58982093b713c066cb30d23c3a6a5be66c31ba1f1df18828a7ac923f59",
+    "tests/contract/test_arch_003_experts.py": "e7b1db1f62650cb83e24908888bbec1a28c4b3395c9578122be0c01312f1ca53",
+    "tests/integration/test_arch_003_shadow_postgresql.py": "4aaf0ef601ca288ace4b70da1cd3acfd1bceb7b12cc45b7364b9f3ed24588729"
+  },
+  "qualification_runtime_timeout_semantics": {
+    "qualification": "Successful per-role receipt pins configured profile timeout (15s existing MainSelect/Regime;60s other successful final profiles).",
+    "runtime": "No fixed20s cap remains. Each request uses min(profile timeout, remaining115-second model-work window with finalization reserve, and remaining65-second specialist fan-in window when applicable). Specialist task max65s; graph final120s remains below original180s workflow lease.",
+    "original_profile_preserved": "The existing MainSelect15s profile was not silently enlarged or requalified. A retry failing its15s budget is recorded as that actual budget failure.",
+    "pre_fix_root_cause": "The old20s transport/task caps were a local implementation limitation; qualifications exceeding20s were real successful calls. Their existence did not prove old graph viability.",
+    "post_fix_evidence": "Independent fixture verifies profile60s requests now reach transport as60s and eight committed turns are reused; this is mechanism evidence, not real-provider success.",
+    "real_subset_probe_after_fix": "14:51:12Z historical probe again failed MainSelect at its unchanged15s profile, persisted one failed trace, returnedDEFER. Full necessary-role graph remains unproven."
+  },
+  "final_addendum": {
+    "at_utc": "2026-10-25T14:53:42.494199+00:00",
+    "all_eight_source_hashes_still_match_previous_independent_review": false,
+    "manage_arch_experts_cli_stop_on_failure_reviewed": true,
+    "reported_worker_targeted_regression_log": "evidence/arch-003/targeted-regression-2026-10-25.log",
+    "reported_worker_targeted_tests": 69,
+    "independent_tests_remain_97_pass_zero_skip_on_identical_source": false,
+    "roadmap_status_required": "IN_PROGRESS",
+    "task_acceptance": "PENDING",
+    "next_arch_task_authorized_by_this_review": false,
+    "baseline_audit_owner": "coordinator; reviewer did not modify baseline or scanner exclusions",
+    "post_budget_fix_source_hashes_refreshed": true,
+    "changed_files": [
+      "src/futures_agent_os/agent_orchestration/arch_experts.py",
+      "scripts/manage_arch_experts.py",
+      "docs/ARCH-003-EXPERT-SHADOW.md",
+      "tests/contract/test_arch_003_experts.py"
+    ],
+    "post_fix_independent_tests": 102,
+    "post_fix_independent_skipped": 0,
+    "previous_full_check_1234_is_historical_not_post_fix_acceptance": true
+  }
+}

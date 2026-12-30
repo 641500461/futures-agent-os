@@ -1,0 +1,30 @@
+{
+  "purpose": "After the 16-hypothesis evaluation only. Quantify repeated exposure to one market move and why a count of independent accounts is not a feasible fill count.",
+  "parent": "d6c9121",
+  "status": "POST_HOC_DIAGNOSTIC",
+  "original_seal": "bc12b65",
+  "scope": "Only the eight frozen CF rules and the eight frozen long PP rules, separately. Do not change nomination, costs, selection, funding, incumbent or weekly scope.",
+  "episodes": {
+    "reference": "Actual independent fills by product, delivery and direction. Form connected components of intersecting time intervals from entry through actual exit including touches. This uses realized timing for attribution only. Count each account once per component when describing overlap. Do not sum independent cash as a portfolio.",
+    "remove": "For each component, remove all scheduled new entries from the first entry trading date through the last exit exchange date inclusive, across all eight independent books in that product. Keep every earlier decision and the original per-rule cooldown clock. Rebook the remaining dates at the same capital and costs. Report both the affected members and the resulting net changes. Do not change or remove any bars.",
+    "costs": [
+      "base",
+      "stress"
+    ],
+    "start": 2021
+  },
+  "shared": {
+    "purpose": "Property of the signal pool using one seat per product at the original risk cap. No comparison-driven parameter selection or qualification.",
+    "input": "Start from all eight unscheduled closed-bar votes of one product. If both directions occur at the same 10:00 decision, abstain. If votes agree, require identical pricing and risk, and collapse them to a single proposal. The lexicographic label is only an accounting alias. Use the original minimum ten-exchange-day interval for CF and first ISO-week opportunity for PP, now shared across the eight rules before checking capital or fills. Keep the clock running over any restart.",
+    "lots": 1,
+    "years": [
+      2021,
+      2023,
+      2025
+    ],
+    "scenarios": "All 20 existing scenarios per product and start. Export base and stress trade ledgers for the separate explanatory trial, plus summary and stage balances. Use each original exit path (20 or 40), no new signal, price transformation or stop rule."
+  },
+  "change_strategy": false,
+  "change_weekly": false,
+  "promotion_eligible": false
+}

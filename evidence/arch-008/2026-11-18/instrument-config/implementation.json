@@ -1,0 +1,105 @@
+{
+  "task": "ARCH-008",
+  "status": "SOURCE_CANDIDATE_VERIFIED_PRODUCTION_CUTOVER_PENDING",
+  "recorded_at": "2026-11-18T15:13:24.815730+08:00",
+  "baseline_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "manifest": "source-manifest.json",
+  "patch": {
+    "path": "source.patch",
+    "sha256": "a6524fc778525dfb28c772a9053770cf411c3e943643d88ce91ddec6f6ba3dbf",
+    "files": 59,
+    "proof": "Applied in temporary tree containing exact before-images, verified 59 after-image SHA-256s. Main checkout git apply --check passed."
+  },
+  "routing": {
+    "coordinator": {
+      "model": "gpt-6.2-sol",
+      "effort": "NOT_EXPOSED"
+    },
+    "implementation_and_release_preparation": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "basis": "configured subagent dispatch, provider build NOT_EXPOSED"
+    },
+    "independent_reviewer": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "basis": "configured subagent dispatch, provider build NOT_EXPOSED"
+    }
+  },
+  "capabilities": [
+    "Exact listed contract and period supplied to K-line acquisition/validation/publication/projection; fixed same-contract source-use/calendar checks.",
+    "Separate bar projection from native hypothesis generation; newly configured cadence is scoped to the requested contract.",
+    "Grant/config-driven RAM stream, startup subscriptions, event retention, atomic multi-contract readiness, and legacy owner review.",
+    "Exact configured reference costs, read-only diagnostics and operator status; migration 0038 generalizes identity checks without authority grants."
+  ],
+  "historical_fixtures": [
+    "Old migration revisions and historical AG migration retain original purchase/authority assumptions; 0038 replaces pilot CHECK constraints forward.",
+    "Frozen AG daily calendar compiler, LH/I six-round report and frozen persistence study, initial acceptance fixtures and MVP governance universes remain historical."
+  ],
+  "tests": [
+    {
+      "command": "FAO_INSTALLED_CHANNEL_TEST_PATH=$PWD/scripts/arch007_installed_channel.py PYTHONPATH=src python -m pytest -o addopts='' -q tests/unit tests/property tests/contract",
+      "passed": 1877,
+      "skipped": 2,
+      "log": "regression.log"
+    },
+    {
+      "command": "On own disposable fao_arch008_instrument_test_<suffix> only: set FAO_DATABASE_URL and FAO_GENERIC_INSTRUMENT_TEST_URL to its local DSN; PYTHONPATH=src alembic upgrade head; PYTHONPATH=src:tests/contract python -m pytest -o addopts='' -q tests/integration/test_arch_008_generic_instrument_postgresql.py tests/integration/test_maint003_live_bridge_postgresql.py tests/integration/test_arch008_legacy_pilot_reviews_postgresql.py",
+      "passed": 18,
+      "log": "postgres.log"
+    },
+    {
+      "command": "In candidate cwd after generic instrument SQL test: PYTHONPATH=src python ../../evidence/arch-008/2026-11-18/instrument-config/reproduce_migration.py",
+      "status": "PASS",
+      "log": "migration-roundtrip.log"
+    },
+    {
+      "command": "ruff check and ruff format --check across exact changed Python files",
+      "status": "PASS"
+    },
+    {
+      "command": "git apply --check evidence/arch-008/2026-11-18/instrument-config/source.patch",
+      "status": "PASS"
+    }
+  ],
+  "prior_failed_attempts": [
+    "Cached wrapper test originally expected a fixed scope at parser level; updated to exercise explicit config transport while canonical DB binding remains enforced.",
+    "Initial DCE.M SQL bridge rejected by old event journal literal; generalized exact Instrument validation, reran SQL with third symbol.",
+    "Independent review identified risk of interleaved reads in initial generalized Q4 preview; fixed with atomic batch and regression."
+  ],
+  "research_qualification": {
+    "type": "actual provider on synthetic qualification fixture, development only",
+    "status": "COMPLETED",
+    "profile_sha256": "a989f3bd7dac6f428dfed366952e8017314ae3db1b359b6de868a9e93e5330df",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "total_tokens": 8138,
+    "candidate_artifact": "/Users/qiu/work/futures-agent-os/.runtime/arch008-instrument-config-candidate/.runtime/refresh-qualification/qualification.json",
+    "candidate_artifact_sha256": "68fb1300a93cc12da636eb796a2e438ab03ab8e52045bf02eeb03f5ab448fe6b",
+    "original_scope_cutoff": "2026-12-01T00:00:00+08:00",
+    "explicit_scope_source": "existing already approved activation identity",
+    "passive_validation": "CONFIG_PROFILE_CALENDAR_VERIFIED_NO_CALLS_NO_SQL",
+    "production_activation": false
+  },
+  "deployment": {
+    "production_source_installed": false,
+    "production_migrations": false,
+    "production_restarted": false,
+    "new_market_data_subscription": false,
+    "production_gates": [
+      "Two active DB schemas 0036/0037 need coordinated migration to 0038.",
+      "Existing research activation/worker config must switch to the new exact qualification in the same release.",
+      "Active sim jobs must switch in controlled maintenance with protection/owner, current data and post-restart checks."
+    ]
+  },
+  "limits": [
+    "No real quote/API calls for LH/I 1m or 5m in this candidate; local catalog needs exact signed up-to-date grants/reference/calendar at future deployment.",
+    "Synthetic nonpilot tests do not grant authority or list contracts.",
+    "Whole ARCH-008 still IN_PROGRESS/PENDING."
+  ],
+  "independent_source_review": {
+    "path": "independent-review/source-review.json",
+    "sha256": "5caceed16da1acd7bb44919774744a374b7543988abe0045ff1f108478380acb",
+    "confirmed_postformat_tests": 227
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "status": "ACCEPT",
+  "verdict_scope": "FROZEN_V4_DETERMINISTIC_FEISHU_REASON_RENDER_SOURCE_ONLY_NOT_DEPLOYED",
+  "task": "ARCH-008",
+  "recorded_at": "2026-12-01T13:37:20.390885+00:00",
+  "reviewer_identity": "/root/candidate_fix_review",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_host_model": "NOT_EXPOSED",
+  "actual_host_effort": "NOT_EXPOSED",
+  "findings": [],
+  "source_files": {
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": {
+      "before_sha256": "6ea3ec6c487389394682f3ccdaacec5f4c9061f3ebf784c5cc01e28515cbba1e",
+      "v1_sha256": "2525d2e61f37d8a9a951aacd4186087e89b418816decbd1fe35b4a7bab76bc76",
+      "v2_sha256": "5dd8aacd1cf4e4bb1358292a201ce141dd4bb01a88d0b654966eabb029187f66",
+      "staged_sha256": "02c244212ef41cb47deb9ee0810cb4f65f016c7f7a50692b1215fbd6c548cfa4",
+      "v3_sha256": "69021a7ab47daf2ed9a68f77e5fb99aef7d1798cd424623a7510e2dbb156f641"
+    },
+    "tests/unit/test_feishu_main_activity.py": {
+      "before_sha256": "de65926db612352ed15509f2109bf50e2651d477d80e8c8ff51784c01bd73c1f",
+      "v1_sha256": "23af64114251fd842537502506dd8bedf0aff37f94340aa387b3e2928ac712a7",
+      "v2_sha256": "b80c1ac0d6b3632bbcfdcad81cc616af5f0b10ccb37d45903c4d1cbb677bf34a",
+      "staged_sha256": "7f79e585b0b326926a4d7644fe90fa5ff504b8213911f7a77d804ec953da777c",
+      "v3_sha256": "b72986394db3d3a2700c8b6c1636ca5c9f2487f3c16612a0feb10d0cce5ae09f"
+    }
+  },
+  "patch_sha256": "3d7a1ef648147ef5653e1f9cb2d883ef68756a5325b5deec53caa4c9d0a2e5bc",
+  "semantic_checks": [
+    "Two exact root-provided complete current research summaries render faithful Chinese reasons attributed to 原判断认为. First: unchanged prices/narrowing displayed bid advantage do not establish cost-clearing direction. Second: stalled sampled retracement lacks defensible entry, post-cost exit and structural stop for either direction.",
+    "Post-cost remains all costs, not merely fees. No new directional, profitability, exit, stop or observed market fact is invented. No hypothetical historical price is presented as a current executable target.",
+    "Short controlled strings require complete equality. Expanded real observations require candidate_ready false and SHA256 of entire normalized current content; every unknown extra proposition changes the fingerprint and follows existing fallback.",
+    "Unknown/historical/unrelated/resolved text retains original behavior except the explicitly narrow known-intro excerpt rule: one complete sanitized current detail of at most240 characters may replace the redundant intro verbatim, never paraphrased. Longer, multi-sentence, historical or incomplete text keeps old path.",
+    "Data-gap/model/incomplete/execution precedence and candidate/owner/order stages are unchanged. Both actual-input render calls preserve input objects and disclose no account reference."
+  ],
+  "code_scope": [
+    "Only _analysis_excerpt and _localized_research_reason bodies plus the stdlib hashlib import differ in the source AST.",
+    "All source SQL, scoped projection, classification, source identities, order/fill attribution, deduplication, cadence/rate limit, persistence, outbox and dispatch logic remain AST-identical.",
+    "No model/provider/database call, service control or send added. Public tests have no dependency on private .runtime observation files."
+  ],
+  "independent_tests": {
+    "passed": 125,
+    "exit_code": 0,
+    "public_related_suites": 103,
+    "additional_independent_cases": 22,
+    "actual_full_private_inputs_verified": 2,
+    "source_import_path_asserted": "isolated staged/src/futures_agent_os/channel_gateway/feishu_main_activity.py",
+    "suites": [
+      "staged/tests/unit/test_feishu_main_activity.py",
+      "staged/tests/unit/test_feishu_main_push.py",
+      "staged/tests/unit/test_feishu_main_night.py",
+      "staged/tests/contract/test_feishu_main_conversation.py",
+      "independent-tests/test_reason_review.py"
+    ],
+    "additional_risks": [
+      "Bare/changed-contract/changed-direction/affirmative/historical/resolved summaries preserve baseline handling.",
+      "Model/data/incomplete/execution stop reasons stay unchanged.",
+      "Unknown affirmative or contrary sentence appended to either real full summary cannot be swallowed as a known negative reason.",
+      "Long unknown single-sentence detail keeps original excerpt; short complete unknown detail remains verbatim.",
+      "Input workflow/decision is not mutated; module pipeline AST outside approved display functions remains unchanged."
+    ],
+    "installed_layout_validation": {
+      "passed": 63,
+      "description": "Copied public activity test to fresh external temporary repo/tests/unit with no private fixture at former relative path; ordinary pytest passed. This repeats the activity subset to verify portability, not63 additional distinct behavior cases."
+    },
+    "warning": "One pytest assert-rewrite warning for preimported anyio; no test failure."
+  },
+  "resolved_review_points": [
+    {
+      "issue": "Earlier exact short-only equality missed actual complete current sections with observed follow-up context.",
+      "resolution": "Final tests use both root-provided complete private inputs through _recorded_reason; exact full normalized fingerprints preserve privacy and reject unknown appended text."
+    },
+    {
+      "issue": "v3 prefix follow-up check accepted arbitrary unknown tails, including contradictory current-positive claims.",
+      "resolution": "Final expanded matches require whole-current-content fingerprint, not startswith or a finite contradiction-keyword heuristic."
+    },
+    {
+      "issue": "Skipping boilerplate could truncate a long detail before its final negative qualification.",
+      "resolution": "Only full sanitized detail<=240 is selected; long unknown detail stays on original path."
+    },
+    {
+      "issue": "Public unit test private-file path worked only under staged layout and would break installed repo/CI.",
+      "resolution": "Real-input oracle remains private; public unit suites use self-contained data. Independent standard installed-layout test passed without private files."
+    }
+  ],
+  "private_fixture": {
+    "sha256": "1f28eeab94fd009d274c57213eb525f3bbe1d045561fc39c573450bddd65d3a3",
+    "records": 2,
+    "access": "Existing root-supplied local data only, no production query. Full summaries/account references are intentionally omitted from this public review; source/test/preview do not gain private full transcripts."
+  },
+  "limits": [
+    "Source-only ACCEPT; reviewer did not install/reload, query production, call providers or send messages.",
+    "This is a conservative recognized-reason renderer, not general translation of every future Main summary; unmatched text intentionally remains a bounded original excerpt.",
+    "Root owns any separate Feishu-only release and live readback. Main scheduling/model/profile/order/candidate behavior is outside this patch and unchanged.",
+    "No trade, Q4, profitability or overall ARCH-008 completion claim."
+  ],
+  "db_connections": 0,
+  "provider_calls": 0,
+  "service_operations": 0,
+  "messages_sent": 0,
+  "live_source_writes": 0,
+  "files_sha256": {
+    ".runtime/feishu-cost-reason-20261201/freeze.json": "323c3c6a1dafe0cdc758885326edf132bb344b9b810ce9d30fb9305fc3d52cbc",
+    ".runtime/feishu-cost-reason-20261201/candidate.patch": "3d7a1ef648147ef5653e1f9cb2d883ef68756a5325b5deec53caa4c9d0a2e5bc",
+    ".runtime/feishu-cost-reason-20261201/preview.json": "a497fcdfbee7c6eda9750e6a090f7a7f5ae9efce74606b855e1a21002b7fe001",
+    ".runtime/feishu-cost-reason-20261201/independent-tests.log": "78eb15196b3c103f6d04e5c8c7e0223fd78d322070d3f3782370d1ea58253c39",
+    ".runtime/feishu-cost-reason-20261201/independent-v1-tests.log": "2b8381f2b5b09633214e7b832aaa8429bd3a79f374d94a6d0aab485400a6c479",
+    ".runtime/feishu-cost-reason-20261201/independent-installed-layout.log": "cd6a992997f8e6d330878f1cc1a946813ac629a9da6e0efb9970082c7a2732cf",
+    ".runtime/feishu-cost-reason-20261201/independent-tests/test_reason_review.py": "75d8f626c8a5f01c099c037d6f3afc54c17342cf0c6fc6ebdb96a371a5636d88",
+    ".runtime/feishu-cost-reason-20261201/observed-current-summaries.json": "1f28eeab94fd009d274c57213eb525f3bbe1d045561fc39c573450bddd65d3a3",
+    ".runtime/feishu-cost-reason-20261201/staged/src/futures_agent_os/channel_gateway/feishu_main_activity.py": "02c244212ef41cb47deb9ee0810cb4f65f016c7f7a50692b1215fbd6c548cfa4",
+    ".runtime/feishu-cost-reason-20261201/staged/tests/unit/test_feishu_main_activity.py": "7f79e585b0b326926a4d7644fe90fa5ff504b8213911f7a77d804ec953da777c",
+    ".runtime/feishu-cost-reason-20261201/baseline/src/futures_agent_os/channel_gateway/feishu_main_activity.py": "6ea3ec6c487389394682f3ccdaacec5f4c9061f3ebf784c5cc01e28515cbba1e",
+    ".runtime/feishu-cost-reason-20261201/baseline/tests/unit/test_feishu_main_activity.py": "de65926db612352ed15509f2109bf50e2651d477d80e8c8ff51784c01bd73c1f"
+  }
+}

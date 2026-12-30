@@ -1,0 +1,114 @@
+{
+  "started_at": "2026-11-12T13:28:19.508017+00:00",
+  "source_hashes": {
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "5e597a92dfeb05bfa9f99cdf6b2d69f89fec6f470a2d62b9fd3b0e0eb160bf48",
+    "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f",
+    "tests/contract/test_arch008_pilot_startup_registry.py": "b679468eed4460c6cf4f176c93c0108db36f7ea69c79df8665e18aef78de0aef",
+    "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md": "8c814818213d23b8cc54c3a28052ac400ec6bbe506e50365414c44f368569796"
+  },
+  "source_v3_parallel": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+  "control": [
+    {
+      "paused": false,
+      "fenced": false,
+      "updated_at": "2026-11-12 21:31:41.448574+08:00",
+      "request_id": "arch008-dependency-skip-resume-20261112"
+    }
+  ],
+  "counts": {
+    "lots": 0,
+    "working": 0
+  },
+  "producer": {
+    "producer_id": "internal-main",
+    "generation": 5,
+    "state": "ACTIVE",
+    "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+  },
+  "economic_unchanged": true,
+  "log_offset": 1969799,
+  "stderr_offset": 11664,
+  "status": "STARTED_RESUMED_PENDING_NATURAL_FIELD_REVIEW",
+  "bootstrap_exit": 0,
+  "new_pid": 31506,
+  "pid_observed_at": "2026-11-12T13:28:19.532330+00:00",
+  "observed_at": "2026-11-12T13:32:25.715621+00:00",
+  "startup_markers": [
+    {
+      "startup_identity_sources": [
+        {
+          "symbol": "DCE.lh2701",
+          "source_ref": "tqsdk:query_symbol_info",
+          "kind": "SOURCE_STATIC_IDENTITY_ONLY",
+          "acquired_at": "2026-11-12T13:28:43.699355+00:00",
+          "source_published_at": null,
+          "identity_valid_until": "2027-01-26T07:00:00+00:00",
+          "price_tick": "5.0",
+          "volume_multiple": "16.0",
+          "min_limit_order_volume": "1.0",
+          "execution_quote": false,
+          "execution_authority": false,
+          "daily_limits_restored": false
+        },
+        {
+          "symbol": "DCE.i2701",
+          "source_ref": "tqsdk:query_symbol_info",
+          "kind": "SOURCE_STATIC_IDENTITY_ONLY",
+          "acquired_at": "2026-11-12T13:28:53.895223+00:00",
+          "source_published_at": null,
+          "identity_valid_until": "2027-01-14T07:00:00+00:00",
+          "price_tick": "0.5",
+          "volume_multiple": "100.0",
+          "min_limit_order_volume": "1.0",
+          "execution_quote": false,
+          "execution_authority": false,
+          "daily_limits_restored": false
+        }
+      ]
+    },
+    {
+      "main_runtime": "STARTED",
+      "scope": "main-lh-i-simulation",
+      "instruments": [
+        "DCE.LH2701",
+        "DCE.I2701"
+      ]
+    },
+    {
+      "main_runtime_error": null
+    },
+    {
+      "symbol": "DCE.lh2701",
+      "status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "at": "2026-11-12T13:30:34.348948+00:00"
+    },
+    {
+      "symbol": "DCE.i2701",
+      "status": "SOURCE_CURRENT",
+      "at": "2026-11-12T13:30:34.349514+00:00"
+    }
+  ],
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-12 21:29:11.727323+08:00",
+      "heartbeat_at": "2026-11-12 21:31:45.833661+08:00",
+      "last_quote_at": "2026-11-12 21:31:45.833661+08:00"
+    }
+  ],
+  "resume": {
+    "request_id": "arch008-dependency-skip-resume-20261112",
+    "status": "COMPLETED",
+    "processed_at": "2026-11-12 21:31:41.448574+08:00",
+    "result": {
+      "paused": false,
+      "effective_at": "2026-11-12T13:31:41.448574+00:00"
+    }
+  },
+  "actual_pid": 31506,
+  "source_release_boundary": "watch-g5-identity-fixed/session.json",
+  "same_config": true,
+  "same_bundle": true,
+  "same_producer": true,
+  "fresh_quote_scope": "I night only; LH closed stale preserved, not promoted to fresh"
+}

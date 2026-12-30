@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "snapshot_id": "00000000-0000-7f29-8c9d-7845343acb94",
+      "instrument": "SHFE.AG2612",
+      "event_time": "2026-11-10 13:30:35.500000+08:00",
+      "processed_at": "2026-11-10 13:30:36.775210+08:00"
+    },
+    {
+      "snapshot_id": "00000000-0000-7295-9fb4-0eb804444eff",
+      "instrument": "SHFE.AU2612",
+      "event_time": "2026-11-10 13:30:36.500000+08:00",
+      "processed_at": "2026-11-10 13:30:36.837099+08:00"
+    }
+  ],
+  "records_by_layer": {
+    "normalized_pit": 667243,
+    "raw": 500508
+  },
+  "normal_get_records_checked": 1671,
+  "matched_live_consumed_q4": {
+    "SHFE.AG2612": {
+      "snapshot_id": "00000000-0000-7f29-8c9d-7845343acb94",
+      "manifest_id": "dataset_00000000-0000-7452-8439-00a697fcd22c",
+      "as_of": "2026-11-10 05:30:35.783087+00:00",
+      "ancestors_read": 6
+    },
+    "SHFE.AU2612": {
+      "snapshot_id": "00000000-0000-7295-9fb4-0eb804444eff",
+      "manifest_id": "dataset_00000000-0000-7ac1-8803-6aa33bac3714",
+      "as_of": "2026-11-10 05:30:36.719154+00:00",
+      "ancestors_read": 6
+    }
+  },
+  "both_instruments_verified": true,
+  "packed_bytes": 532598784
+}

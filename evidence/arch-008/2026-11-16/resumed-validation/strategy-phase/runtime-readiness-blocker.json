@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-16T07:01:57.281261+00:00",
+  "status": "STRATEGY7_INSTALLED_STARTED_G7_PAUSED_NO_FENCE_READINESS_SURFACE_COUPLING_REPAIR",
+  "pid": 61463,
+  "generation": 7,
+  "binding_version": 4,
+  "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+  "bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+  "canonical_pause_at": "2026-11-16T06:45:16.440481+00:00",
+  "clear_own_fence_at": "2026-11-16T06:50:01.794763+00:00",
+  "canonical_resume_completed": false,
+  "active_controller_session": 43066,
+  "controller_stage": "cleared; no own stop token remains; advisory session lock held",
+  "source_problem": "Ordinary LH snapshot14:50:03.478/quote03.281 and I snapshot14:50:32.522/quote32.281 leave <1second paired<=30 overlap because per-instrument analysis queues serialize materialization. Guard correctly refuses stale data; current RAM feed is separate.",
+  "escalation": {
+    "identity": "/root/resume_deploy_escalation",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "reason": "Repeated critical restore readiness acceptance blocked after complete reviewed controller/same-session waiting rework; now need same-process product RAM read-only readiness independent of analysis cadence."
+  },
+  "candidate_scope": "On-demand same-PID qualified ingress.current read-only IPC; no external quote substitution/LLM/order/stream persistence or max-age expansion. Not installed until tests and independent review.",
+  "overall_ARCH008": "IN_PROGRESS/PENDING"
+}

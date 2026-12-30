@@ -1,0 +1,73 @@
+{
+  "task": "ARCH-008",
+  "status": "ACTUAL_G19_CANONICAL_SOURCE_REPLACEMENT_COMPLETED_SERVICE_RUNNING_ACCOUNT_STILL_PAUSED",
+  "observed_at": "2026-11-07 00:18:02.358837+08:00",
+  "request_id": "arch008-source-replacement-666-v6-20261107",
+  "canonical_command_status": "COMPLETED",
+  "error_code": null,
+  "resolved_at": "2026-11-07T00:15:09.308463+08:00",
+  "outage_id": 666,
+  "resolution_kind": "SOURCE_REPLACEMENT",
+  "vendor_old_source_recovered": false,
+  "old_symbol_reason_started_at_exact_unchanged": true,
+  "old_symbol": "KQ.m@SHFE.ag",
+  "old_reason": "CAPTURE_UNAVAILABLE",
+  "old_started_at": "2026-11-06 22:27:50.678197+08:00",
+  "old_outage_ended_at": "2026-11-07 00:15:09.308463+08:00",
+  "new_symbol": "SHFE.ag2612",
+  "replacement_snapshot_id": "market_snapshot_00000000-0000-729a-b34e-7dfaf64f1ad1",
+  "recovered_snapshot_id_exact_matches_actual_command": true,
+  "runtime_callback_current_instance_epoch_exact": true,
+  "service_started_at": "2026-11-07T00:11:12.593252+08:00",
+  "command_producer_generation": 19,
+  "config_prefix": "cabb18f",
+  "bundle_prefix": "1a5f4ef",
+  "command_service_health_write": false,
+  "command_resume_performed": false,
+  "later_normal_service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-07 00:11:12.593252+08:00",
+      "heartbeat_at": "2026-11-07 00:18:00.724471+08:00",
+      "last_quote_at": "2026-11-07 00:18:00.639678+08:00"
+    }
+  ],
+  "no_open_outages": true,
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "all_four_jobs_present": true,
+  "actual_pids": [
+    39531,
+    43720,
+    43723,
+    43726
+  ],
+  "latest_actual_AG_CONSUMED": [
+    {
+      "snapshot_id": "00000000-0000-72d2-9bce-cfae7b90ac3b",
+      "as_of": "2026-11-07 00:18:01.627617+08:00",
+      "status": "CONSUMED",
+      "available_time": "2026-11-07 00:18:01.627617+08:00",
+      "processed_at": "2026-11-07 00:18:02.541378+08:00"
+    }
+  ],
+  "natural_temporal_scope": "SixCOMPLETEDcurrentPIDMainSelect/Regime/Synth callsprovedcomplete19742B3fold15signals91pairs/env32k/warnings[]butcreated00:11before00:15resolution. CurrentRUNNING/quote/auditafterresolution. Postresolutionnaturalworkflowatthis00:18readbacknotyetobserved; noforcedtrigger.",
+  "next_legitimate_natural_window": "00:20 sourcebucket/00:21 SCHEDULE; notforced/notguaranteedexpertselection",
+  "readiness_status": "AWAIT_INDEPENDENT_FRESH_READINESS_NO_ACTIVE20_OR_RESUME_YET",
+  "observer": "Staged only at this checkpoint; code6632f14, expected future g20/configcabb18f; use actual dynamic arguments after readiness and resume.",
+  "private_refs": [
+    ".runtime/arch008-research-inputs/night-20261106/g19-resolution-before.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-resolution-third.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-paused-third-readback.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-paused-third-natural.json",
+    ".runtime/arch008-research-inputs/night-20261106/g19-complete-metrics-proof.json"
+  ],
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "executor_business_operations": 0,
+  "executor_feed_or_model_calls": 0,
+  "overall": "ARCH008_IN_PROGRESS_PENDING"
+}

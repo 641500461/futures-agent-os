@@ -1,0 +1,32 @@
+{
+  "task": "ARCH-008 bounded proposal reference repair; November 17 control restoration",
+  "implementation_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "implementation_identity": "/root/reference_release_recovery",
+  "review": "separate independent release-closed approval",
+  "production_mutations_by_implementation": 0,
+  "production_reads": [
+    "read_commitments.py repeatable-read read-only SELECT of two publicly identified scoped ordinary g7 period commitments, acquired 14:59:36 CST",
+    "15:02 read-only status RUNNING, existing old service last_quote_at 14:59:59.923782+08 and no open outages"
+  ],
+  "services_started_by_implementation": 0,
+  "source_generation": "attest_session.py; metadata/rule templates and original dated provider calendar rows, verified against 14:50 SQL +14:53 actual PID794 S response",
+  "accepted_interval": "2026-11-17 [15:00,20:55) Asia/Shanghai",
+  "execution_readiness": "NOT_CERTIFIED",
+  "certified_instruments": [],
+  "test_command": "sh evidence/arch-008/2026-11-17/reference-cost-inputs/release-closed/check.sh -s -v -x",
+  "result": "6 passed in 48.98s; isolated PostgreSQL, fake launchd, actual AF_UNIX H, closed check never reads S",
+  "files_sha256": {
+    "controller.py": "2d5c8aed9a3f76fc4e0a54a2672f8dcbdb4949c3359a55162544ec33b4e9b4f5",
+    "session.py": "deddc6809fd46e5161b6767a40a895191f0b46826f6c0289758dbfba4ffd77e0",
+    "attest_session.py": "d6250ff80c211d321e6c66dc7139973f8f0b8a8b3a7ff2526a25105d764d1745",
+    "read_commitments.py": "4812c6d01522436afe10c678a37ced72d6239f851b0998747d840a08d00a1e2d",
+    "dated-session-match.json": "1d17d97f3b96e990b6f48d5bee6ae4fb74ec8a9c73713ccbe142cd099f9ced94",
+    "commitments.json": "dfe1694c39e05e19569695f14562c90d7d37bdf89a20526a0a9c8a69731116b0",
+    "check.sh": "a0be3037b20f9033f4423e804ce903625522fa5e67572d8244f64009908bb854",
+    "test_closed.py": "358fc8b1c02c4a4fc3d36fe09c729a344a9fe8fc06c75bbd1cd658715188d75c",
+    "rehearsal.log": "50dda80256ac368b915b12e8b79959e76cb4e60ab3560401c5ac33258362302d",
+    "../release/plan.json": "27439b828905c8ad1031956365dff95258d9b6efc3bf1473322776e5f87436c4",
+    "../baseline/predeploy-current-source.json": "b8b4bcb4b9fcd54fae22137102e282f9d1aad3621728dd9f3b3e45fdd1cc400c"
+  }
+}

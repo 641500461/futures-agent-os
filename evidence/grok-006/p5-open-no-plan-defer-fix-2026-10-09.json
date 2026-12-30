@@ -1,0 +1,58 @@
+{
+  "task": "GROK-006",
+  "slice": "Keep a no-TradePlan DEFER decision within migration 0025 strategy lineage constraints",
+  "status": "SCOPED_OFFLINE_FIX_REVIEWED_AND_TESTED_NOT_DEPLOYED",
+  "executor": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "xhigh",
+    "identity": "/root/defer_fix",
+    "model_self_report": "NOT_EXPOSED",
+    "reasoning_effort_self_report": "NOT_EXPOSED"
+  },
+  "reviewer": {
+    "assigned_model": "gpt-6-sol",
+    "assigned_reasoning_effort": "high",
+    "identity": "/root/defer_review",
+    "model_self_report": "NOT_EXPOSED",
+    "reasoning_effort_self_report": "NOT_EXPOSED",
+    "verdict": "ACCEPT scoped fix; 4/4 review regressions on a separately migrated 0026 database, including both no-plan variants, natural TRADE lineage and NO_TRADE; review database dropped; git diff --check passed."
+  },
+  "base_commit_prefix": "ed076e55",
+  "worktree": "Existing uncommitted edits preserved; this slice was not committed.",
+  "finding": {
+    "constraint": "0025_grok_006_strategy_lineage requires strategy_version, proposal_direction and research_baseline_ref all NULL on non-TRADE decisions.",
+    "pre_fix_failure": "A versioned OPEN draft with owner.plan=None reached the DEFER insert with strategy_version populated and raised grok_decision_strategy_lineage_complete CheckViolation.",
+    "reachability_boundary": "The current natural OPEN owner path returns a TradePlan or raises; it does not naturally return owner.plan=None. The regression uses a controlled owner stub to cover the existing DEFER branch. Previous descriptions of an active OPEN/no-plan production fault were broader than the demonstrated path."
+  },
+  "change": "The owner.plan=None branch leaves trade-only lineage columns NULL. The original proposal, strategy version and optional baseline reference remain part of request_sha256, retaining exact-request replay and conflict detection. Normal TRADE lineage is unchanged. No migration or owner plan-generation rule changed.",
+  "verification": [
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_defer_lineage_20261009?host=/tmp' uv run alembic upgrade head",
+      "result": "Fresh isolated PostgreSQL database migrated to 0026."
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_defer_lineage_20261009?host=/tmp' uv run pytest tests/integration/test_grok_004_operator_postgresql.py::test_versioned_open_without_owner_plan_persists_defer_without_trade_lineage -q",
+      "result": "RED before code fix: PostgreSQL CheckViolation on grok_decision_strategy_lineage_complete; GREEN after fix. The regression is parameterized with and without an eligible registered research baseline."
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_defer_lineage_20261009?host=/tmp' uv run pytest tests/integration/test_grok_004_operator_postgresql.py tests/integration/test_grok_004_runtime_postgresql.py -q",
+      "result": "28 passed; includes natural NO_TRADE and normal versioned OPEN/TRADE lineage regressions. The baseline variant verifies that all three non-TRADE lineage columns stay NULL while changing the baseline on a replay is rejected."
+    },
+    {
+      "command": "make check",
+      "result": "Final run PASS: lock, format, lint, mypy (200 source files), secret scan, schema (2), unit (1), property (20), contract (1154), health. An intermediate run flagged this Evidence's full base commit SHA as a high-entropy string; replacing it with an 8-character commit prefix resolved the scan."
+    }
+  ],
+  "production_read_only_report_from_coordinator": {
+    "as_of_cst": "2026-10-09 22:32",
+    "service": "RUNNING; PID 74193; fresh quotes; paused=false; no positions or working orders",
+    "post_restart_chain": "claim-research-20261009-1339 at 13:39:41 -> prop-ag2612-20261009-1341 NO_TRADE at 13:40:22 -> complete-research-20261009-1341 with matching proposal_request_id at 13:40:38 -> routine-20261009-1339 at 13:40:47; all COMPLETED",
+    "cadence_limit": "No new operator command from 13:40:47 through 22:32; stable autonomous routine is not established."
+  },
+  "production_change": "None. The running owner has not loaded this disk-only fix. Natural OPEN cannot reach the stubbed no-plan branch, so no production restart was performed solely for this repair.",
+  "migration_required": false,
+  "model_escalation": "None",
+  "deterministic_verdict": "Migration 0025 CHECK constraint and isolated PostgreSQL red/green test establish this scoped result; model output alone does not.",
+  "remaining_acceptance": "GROK-006 remains IN_PROGRESS; live accepted Bot OPEN, later quote-driven fill and protective close, persisted review, experiment validation, and stable autonomous cadence are unproven.",
+  "isolated_database_cleanup": "fao_defer_lineage_20261009 dropped; pg_database absence verified."
+}

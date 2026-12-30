@@ -1,0 +1,52 @@
+{
+  "mode": "DETERMINISTIC",
+  "registered": true,
+  "policy_ref": "maint004:local-owner-market-within-band-v1",
+  "version": 1,
+  "scope": "LH2701_I2701_LOCAL_SIMULATION_ONLY",
+  "execution_authority": false,
+  "strategy_data_contracts": [
+    {
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1",
+      "horizon": "intraday",
+      "instrument": "DCE.LH2701",
+      "decision_scope": "main-lh-i-simulation",
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+      "requires_regime": false,
+      "requires_research": false,
+      "requirements": [
+        {
+          "field": "quotes",
+          "duration_seconds": 60,
+          "min_samples": 2,
+          "max_age_seconds": 90
+        }
+      ]
+    },
+    {
+      "strategy_ref": "grok-bot-discretionary-v1",
+      "strategy_version": "intraday-quote-discretionary-v1",
+      "horizon": "intraday",
+      "instrument": "DCE.I2701",
+      "decision_scope": "main-lh-i-simulation",
+      "hypothesis_ref": "arch008:current-quote-discretionary-v1",
+      "qualification_ref": "evidence/arch-008/2026-11-12/strategy-data-decoupling/independent-review.json#CURRENT_QUOTE_DATA_CONTRACT_ONLY_NOT_STRATEGY_PROMOTION",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "purpose": "CURRENT_SIMULATION_PROPOSAL_ANALYSIS_ONLY",
+      "requires_regime": false,
+      "requires_research": false,
+      "requirements": [
+        {
+          "field": "quotes",
+          "duration_seconds": 60,
+          "min_samples": 2,
+          "max_age_seconds": 90
+        }
+      ]
+    }
+  ]
+}

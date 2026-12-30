@@ -1,0 +1,54 @@
+{
+  "start": "2026-12-08 12:05:00+08:00",
+  "end_exclusive": "2026-12-11 00:00:00+08:00",
+  "source_runs": 55,
+  "deterministic_replays": 55,
+  "replays_without_top_level_assessment": 0,
+  "replays_with_another_primary_binding": 1,
+  "not_evaluated": [],
+  "input_failures": {
+    "STRATEGY_DATA_REQUIREMENTS_UNSATISFIED": 3,
+    "MISSING_COMPLETED_1M_OR_FIVE_5M_BARS": 18,
+    "STALE_COMPLETED_BAR": 3
+  },
+  "evaluated_both_sides": 31,
+  "blocker_counts_by_side": {
+    "LONG": {
+      "TRIGGER_NOT_REACHED": 29,
+      "TARGET_DOES_NOT_COVER_STRESSED_COSTS": 9,
+      "STRUCTURAL_STOP_EXCEEDS_RISK_CAP": 2
+    },
+    "SHORT": {
+      "TRIGGER_NOT_REACHED": 28,
+      "TARGET_DOES_NOT_COVER_STRESSED_COSTS": 15,
+      "STRUCTURAL_STOP_EXCEEDS_RISK_CAP": 2,
+      "GAP_BEYOND_ENTRY_LIMIT": 1
+    }
+  },
+  "proposals": [
+    {
+      "id": "f9e055d0-06e5-52ad-9705-30a56e35b9f2",
+      "as_of": "2026-12-09 09:40:01.567684+08:00",
+      "direction": "SHORT",
+      "verdict": "REJECT",
+      "ready": false
+    },
+    {
+      "id": "2a2fd830-9673-5adb-8bf6-9bb6ca2d06a5",
+      "as_of": "2026-12-10 14:10:01.344588+08:00",
+      "direction": "LONG",
+      "verdict": "DEFER",
+      "ready": false
+    }
+  ],
+  "verdicts": {
+    "REJECT": 1,
+    "DEFER": 1
+  },
+  "ready": [],
+  "limits": [
+    "Every directional evaluation can have several blockers.",
+    "Uses only original snapshots and the registered LH rule. Original model decisions are read, not rerun.",
+    "No post-snapshot market data or simulated owner calls."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "arch008-current-research-candidate/1",
+  "recorded_at": "2026-11-04T16:27:37.044909+00:00",
+  "status": "ISOLATED_CURRENT_STAGE_VERIFIED_AWAITING_ONE_NATIVE_CALL_GATE",
+  "implementation_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_model_metadata": "NOT_EXPOSED",
+  "provider_reasoning_metadata": "NOT_EXPOSED",
+  "current_model_called": false,
+  "current_experiment_executed": false,
+  "production_mutations": false,
+  "isolated_source_publication": true,
+  "isolated_database": "fao_arch008_current_stage_20261105_hypothesis",
+  "actual_current_stage": {
+    "path_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/current-stage-v3/stage.json",
+    "sha_prefix7": "4c88951",
+    "record_count": 40,
+    "snapshot_cutoff": "2026-11-04T16:21:52.251435Z",
+    "derived_manifest_prefix7": "26c9483",
+    "authority_id": "arch008.current-tq-ag-daily",
+    "source_uri": "tqsdk://kline/SHFE.ag2612",
+    "last_completed_daily_close": "2026-11-04T15:00:00+08:00",
+    "advisory_horizon": {
+      "as_of": "2026-11-04T16:21:52.251435Z",
+      "last_completed_close": "2026-11-04T15:00:00+08:00",
+      "target_close": "2026-11-05T15:00:00+08:00",
+      "target_trading_date": "2026-11-05"
+    },
+    "strategy_ref": "grok-bot-discretionary-v1",
+    "strategy_version": "grok-bot-discretionary-v1",
+    "provenance_scope": "NON_EVALUATION_RETROSPECTIVE_RESEARCH_ONLY_NOT_STRATEGY_QUALIFICATION"
+  },
+  "request_preflight": {
+    "record_type": "LOCAL_REQUEST_PREFLIGHT_NO_PROVIDER",
+    "model_called": false,
+    "tools_called": false,
+    "input_utf8_bytes": 3663,
+    "schema_utf8_bytes": 2676,
+    "actual_token_usage": "NOT_OBSERVED_NO_PROVIDER_CALL",
+    "requested_output_tokens": 4000,
+    "observed_total_token_rejection_limit": 20000,
+    "provider_hard_output_cap": "NOT_EXPOSED",
+    "no_raw_bar_array_in_model_input": true
+  },
+  "native_command_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/current-native-command.json",
+  "full_freeze_local_only": "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/hypothesis-source-freeze-current-v1.json",
+  "freeze_display": "SHA256_PREFIX7_FULL_LOCAL_ONLY",
+  "freeze": {
+    "scripts/prepare_arch008_research_proposals.py": "73cc7bd",
+    "scripts/run_arch_learning_worker.py": "e030a39",
+    "scripts/run_arch007_learning_daemon.py": "7cd266c",
+    "src/futures_agent_os/agent_orchestration/research_proposals.py": "bf6e810",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c7b49d",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "7a7ad13",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1e1a53d",
+    "src/futures_agent_os/adapters/internal_deployment.py": "1cdb961",
+    "src/futures_agent_os/learning_review/arch_learning.py": "d0ab29b",
+    "migrations/versions/0035_arch_008_research_proposals.py": "f2461bd",
+    "tests/contract/test_arch_008_research_proposals.py": "17e0473",
+    "tests/integration/test_arch_008_research_proposals_postgresql.py": "4308dee",
+    "docs/runbooks/ARCH008-RESEARCH-INPUTS.md": "33c399e",
+    "scripts/replay_arch008_frozen_proposal.py": "f879474",
+    "src/futures_agent_os/research_experiment/current_ag_daily.py": "b93f86c",
+    "src/futures_agent_os/research_experiment/mvp_validation.py": "2724628",
+    "scripts/stage_arch008_current_research.py": "860ef92",
+    "scripts/prepare_arch008_current_proposal.py": "51a4b6e",
+    "tests/contract/test_arch_008_current_daily.py": "fcfcd05",
+    "tests/integration/test_arch_008_current_daily_replay.py": "95685f9",
+    "docs/contexts/research-experiment/CONTEXT.md": "01bf493"
+  },
+  "verification": [
+    {
+      "command": "FAO_ARCH008_CURRENT_STAGE=<actual retained stage-v3> FAO_DATABASE_URL=<disposable fao_arch008_shadow_current_20261105> .venv/bin/pytest <current14/proposal33/PG7/replay1/legacy30>",
+      "result": "85 PASS",
+      "current_contract_tests": 14,
+      "proposal_contract_tests": 33,
+      "proposal_postgresql_tests": 7,
+      "actual_retained_source_db_unavailable_probe": 1,
+      "legacy_contract_tests": 30
+    },
+    {
+      "command": ".venv/bin/ruff format --check <candidate>; .venv/bin/ruff check <candidate>",
+      "result": "PASS"
+    },
+    {
+      "command": ".venv/bin/mypy src",
+      "result": "PASS_225_SOURCE_FILES"
+    },
+    {
+      "command": "current-native verification-only CLI on exact retained stage-v3",
+      "result": "EXIT_0_NO_MODEL_NO_TOOLS"
+    }
+  ],
+  "negative_lifecycle": [
+    "Append-only standalone experiment checkpoint, no fake closed trade/learning business row.",
+    "Known same-scope semantic REJECT blocks new draft publication.",
+    "Applicable semantic REJECT for preexisting visible proposals is always selected beyond recent-100 summary; regression covers original and wording-alias binding."
+  ],
+  "current_policy": {
+    "id": "arch008-daily-treatment-stopped-comparisons/v1",
+    "criteria": {
+      "minimum_evaluated_folds": 2,
+      "minimum_oos_signals": 5,
+      "positive_fold_ratio_minimum": "0.5",
+      "stress_cost_multiplier": "2"
+    },
+    "scope": "STOPPED_TREATMENT_COMPARISONS_ONLY_NOT_FREE_TEXT_TRUTH_OR_STRATEGY_QUALIFICATION",
+    "comparisons": "All accuracy/stress/positive-fold metrics use the same retained OOS folds/signal counts and controls, never raw full-window substitutions.",
+    "holdout_limitation": "Model sees derived full-window regime; internal OOS folds are retrospective research comparisons, not untouched model holdout or forward proof."
+  },
+  "preparation_iterations": [
+    "Old prototype test DB at an earlier amended0035 lacked new result table; downgrade/test setup failed UndefinedTable. A fresh disposable DB was migrated and all85 tests passed; production was untouched.",
+    "Actual stage-v1 retained source publication/context but used noncanonical config serialization; stage-v2 corrected config, then stage-v3 added calendar-derived advisory horizon. No native/tool call occurred in these preparation iterations."
+  ],
+  "not_proven": [
+    "Actual current native hypothesis generation or current deterministic experiment",
+    "Production source or proposal publication, activation or installation",
+    "Natural field trade, close, review or later applicable learning consumption",
+    "Current strategy edge, profitability or ARCH008 completion"
+  ]
+}

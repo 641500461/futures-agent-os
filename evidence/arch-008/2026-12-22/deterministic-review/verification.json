@@ -1,0 +1,111 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "change": "Deterministic candidate, model review, historical screen across the existing ten exact futures contracts",
+  "branch": "codex/grok-offline-closure",
+  "base_commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "commit": "UNCOMMITTED",
+  "workspace": "Preserved the existing modified and untracked project files. File hashes identify the tested working versions.",
+  "development": {
+    "executor": "Codex, current session only",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "escalated": false,
+    "subagents": 0,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "simulation_only": true,
+    "changed_installed_policy": false,
+    "changed_scheduled_services": false,
+    "actual_model_calls": 0,
+    "real_order_calls": 0,
+    "simulation_orders_in_running_instance": 0,
+    "external_messages": 0,
+    "owner_database_writes": "Disposable PostgreSQL databases only. Existing pilot source selected read-only.",
+    "market_access": "Existing permitted TqBacktest tick stream with TqSim only. Raw historical books never written."
+  },
+  "environment": {
+    "python": "3.14.3",
+    "sdk": "3.10.2",
+    "migration_head": "0040_arch008_standing_authority",
+    "evidence_dir": "evidence/arch-008/2026-12-22/deterministic-review",
+    "postgres": "Two newly created scratch databases from template0, each using FAO_DATABASE_URL and .venv/bin/alembic upgrade head. Use a separate empty database per suite. Test fixtures clear data in the disposable database only.",
+    "cleaned_up": "Both newly created test databases removed after verification. Zero matching databases remained in pg_database.",
+    "phase_db_name": "fao_arch007_* (disposable, no owner or order fixtures)",
+    "owner_db_name": "fao_arch007_shadow_* (separate disposable database for order, fill and ledger tests)"
+  },
+  "reproducers": [
+    "Unaligned snapshot and minute window during same-minute concurrent publication. Capture at the original cutoff. No repair from an observation published later.",
+    "Older observations outside the eleven-point strategy suffix affected reviewer summaries. Check original snapshot immutability, journal retention, same-contract public summary and withheld raw rows.",
+    "Earlier acceptance could submit twice after a closed lot. Guard same-day fills by authoritative trading-date mark plus working orders while holding the account lock.",
+    "Two synthetic long/short post-approval cases filled with the liquidation quote at the stop. Others cancelled without a reason. Check liquidation, spread, both depths, expiry, later return to band, duplicates and restart.",
+    "Changing fees, tick size or multiplier during approval invalidates the original study economics. Verify earlier cuts and later vetoes."
+  ],
+  "judgments": [
+    "The deterministic rule owns direction, entry, quantity, stop, target, risk estimate and expiration. No selector, strategy role or strategy_plan generates those terms.",
+    "Both initial and full-stage vetoes, exact subject, history, independent approval and durable review checks are mandatory. Prior history, a policy flag or an agent output cannot authorize an order.",
+    "Ten complete synthetic chains through the PostgreSQL owner included protected closing and ledger reconciliation. They are functional tests only, not historical trading performance.",
+    "A historical pass is research eligibility only. Source event times, current fee assumptions, one-lot entry approximations and 1/180/240s delays do not reproduce historical owner state or real provider behavior."
+  ],
+  "tests": [
+    {
+      "command": ".venv/bin/ruff check src scripts/run_live_event_pilot.py tests/contract/test_quote*.py tests/integration/test_quote_review*.py tests/contract/test_main_research_window.py tests/unit/test_feishu_main_activity.py \"$E\" --output-format concise",
+      "result": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/mypy src",
+      "result": "Success: no issues found in 272 source files"
+    },
+    {
+      "command": ".venv/bin/python -B -m pytest -o addopts='' -q -x \"$E\"",
+      "result": "38 passed in 1.96s"
+    },
+    {
+      "command": "FAO_DATABASE_URL=\"$FAO_ISOLATED_PHASE_URL\" .venv/bin/python -B -m pytest -o addopts='' -q -x tests/integration/{test_arch_007_full_phase_postgresql,test_lh_trigger_full_plan_postgresql,test_ten_simulation_full_phase_postgresql,test_quote_review_postgresql}.py",
+      "result": "30 passed in 18.17s"
+    },
+    {
+      "command": "FAO_DATABASE_URL=\"$FAO_ISOLATED_OWNER_URL\" .venv/bin/python -B -m pytest -o addopts='' -q -rs -x tests/integration/{test_grok_002_simulation_postgresql,test_arch_004_plan_owner_postgresql,test_quote_review_owner_postgresql,test_quote_review_chain_postgresql,test_arch_007_producer_postgresql,test_arch_007_scheduler_events_postgresql,test_arch_007_owner_research_postgresql}.py",
+      "result": "123 passed in 13.87s"
+    },
+    {
+      "command": "env -u FAO_DATABASE_URL -u FAO_BAR_TEST_DATABASE_URL FAO_ARCH008_MODEL_VIEW_CAPTURE=\".runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\".runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" .venv/bin/python -B -m pytest -o addopts='' -q -rs tests/unit tests/property tests/contract",
+      "result": "2960 passed in 68.84s (0:01:08)"
+    }
+  ],
+  "tested_workspace_sha256": {
+    "scripts/run_live_event_pilot.py": "653454210affff34aa056992c3f89b850b8496f4f4be04a9847daac27af84613",
+    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": "91f71ef88250d360bff9c534b68c20c5a0bb5fa8b911a21f072f84916898e164",
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": "857c53564c674f587549bd8b6b8026656bc24f0a50ece356131eef2fe45d95e2",
+    "src/futures_agent_os/adapters/internal_deployment.py": "3e38991d98bea1e8c9a8edc43076ab5481dee5ed7e6171c89fd26c1843e7c3f9",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "8e0df30df0b485171f164f0525895dd96014a6ed10e78068e2c27fc593fa9a2d",
+    "src/futures_agent_os/adapters/quote_review_path.py": "87e3434635bf1e5d3c6b5c6e5c876bc802ce5c1a9a7dc9aec073fc0a6eddbd40",
+    "src/futures_agent_os/adapters/tqsdk_quotes.py": "8c7c46679a74d99ccd3da7737a72edad96eeb04ab07ea31d0413a4f7bb274f64",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "1351c93071175f67d11223136c92588936d8aedd0b854167f928a4719296ebfa",
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "37f591808c59e72db8af769661f75671efd02561eb6e65a604791dc6a5c6ba09",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "c6b18aa0dbf36a144b2a8695ce8f53628b07cb23200b6f48d91f0bb5cd607a95",
+    "src/futures_agent_os/agent_orchestration/quote_candidate.py": "cac0795c917188d0701ae6d1c23c6b09a3f7e73bce22b65e1c7bddf2f2ef4205",
+    "src/futures_agent_os/agent_orchestration/quote_intent.py": "f1aa13b4fa5fbe4b8925ca96e5c0486a28c821ff9c50c16234749dfb8bac1da6",
+    "src/futures_agent_os/agent_orchestration/quote_review.py": "7cd92cee55d2286ca36f8668d732703ad83ca6aeb92c0078a6cfa70a51a464ca",
+    "src/futures_agent_os/agent_orchestration/quote_screen.py": "a08bc0cde7231b1bddf39018dcbb9920b0e64bdcb6b2755db2b185e039fade70",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "c75a01a54c3df8c0a1d8052228616a2f21cba4107c74712dd8b430338e4beea2",
+    "src/futures_agent_os/agent_orchestration/simulation_review_facts.py": "f0dad3fce9aa7a47841c984b85d497409d150758e841915667dab1eec0d4a711",
+    "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "aa705cd1d9ab508ecfff3aabf3dc9f40fd2d210d6fdefdab119d7d0c6ec39247",
+    "tests/contract/test_main_research_window.py": "72858866aadeab43c97e6674e962f0fb85364919bc2c39f215630ee97ac87b4a",
+    "tests/contract/test_quote_candidate.py": "1570f68f92199a6ab8520b7a82b4c2c7bdeab11cacc17be5afdd665afed3e99b",
+    "tests/contract/test_quote_review.py": "12642894f73f688277c79c51b510ef5891dc1c9a6db1edb7012a121ba326627d",
+    "tests/contract/test_quote_review_path.py": "e3b2da7f6d201365787dcf163f4ec5b4cbbd32dd3e3f08444e28a62cbd70c490",
+    "tests/integration/test_quote_review_chain_postgresql.py": "a20088e5673d5ff79e0b12e1655f66343920772d5db6920aa8f12b2a1bb2f777",
+    "tests/integration/test_quote_review_owner_postgresql.py": "a2d678bc31ebad00a9d19bc886599cebb0395242f3ddf62d0f120ac36619cb2d",
+    "tests/integration/test_quote_review_postgresql.py": "adcca7f01c6a83c38c300a5c7c4f307f54affa514ac83971ebe490b98511f409",
+    "tests/unit/test_feishu_main_activity.py": "2a2c5e544425d2c8bfef87d3c56d8ab15cba6288d059ed557acfedbd03bf578d"
+  }
+}

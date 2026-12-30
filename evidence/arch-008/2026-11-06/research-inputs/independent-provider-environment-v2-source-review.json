@@ -1,0 +1,30 @@
+{
+  "task": "ARCH-008",
+  "reviewer_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "recorded_at": "2026-11-06T06:39:50.040108+00:00",
+  "source_freeze": "provider-environment-source-freeze-20261106-v2.json",
+  "source_files_verified": 11,
+  "source_mismatches": 0,
+  "policy_sha256_prefix": "34c66bb",
+  "effective_fixed_controls": 19,
+  "effective_disabled_mcp_servers": 3,
+  "readback_provider_turn_started": false,
+  "independent_tests": {
+    "command": "uv run pytest -q tests/contract/test_arch_008_provider_environment.py tests/contract/test_arch_008_research_proposals.py tests/contract/test_mvp_r_002_capability_probe_contracts.py tests/contract/test_arch_002_shadow.py",
+    "passed": 76,
+    "exit_code": 0
+  },
+  "findings": [
+    "Explicit request binding alone opts in; absent-binding empty and dynamic legacy requests retain prior transport path.",
+    "Contradictory dynamic tools plus empty environment and stale binding fail before SDK startup.",
+    "All 14 profile-derived requests and native compiled requests bind environment before request hashing; generic workload extensions remain empty.",
+    "Per-invocation overrides/readback precede thread creation; no global configuration writes or provider turns in proof."
+  ],
+  "decision": "SOURCE_POLICY_ACCEPTED_ONLY; old20k v3 call gate superseded by explicit user32k policy; no qualification or production gate",
+  "model_calls_by_reviewer": 0,
+  "production_mutations_by_reviewer": 0,
+  "private_full_original_ref": ".runtime/arch008-research-inputs/independent-review-full-originals-20261106/independent-provider-environment-v2-source-review.json",
+  "public_hash_convention": "7-character metadata hash prefixes only; full original review, exact argv and full hash bindings remain in private_full_original_ref. Decision/outcome unchanged; displayed argv paths are abbreviations."
+}

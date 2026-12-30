@@ -1,0 +1,60 @@
+{
+  "verdict": "ACCEPT_BOUNDED_INSTALLED_REFERENCE_REPAIR_AND_CONTROL_RESTORATION_ONLY",
+  "reviewer_identity": "/root/reference_independent_review",
+  "actual_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "production_sql": "One RR READ ONLY snapshot at 2026-11-17 15:14:13.035437+08:00",
+  "pid": 79824,
+  "canonical_resume": {
+    "request_id": "arch008-reference-20261117-resume",
+    "command": "resume",
+    "status": "COMPLETED",
+    "submitted_at": "2026-11-17 15:13:25.024871+08:00",
+    "processed_at": "2026-11-17 15:13:25.029440+08:00"
+  },
+  "deployed_source_and_test_bytes": "All7exact reviewed hashes match",
+  "reference_database": "0037 actual, exactLH2701/I2701 two persisted rows, actual acquisition and DB recording time retained; publication null and source updated raw text",
+  "original14_and_authority_pins": "All unchanged",
+  "economics": "All original5 fingerprints unchanged;12order/12fill/18ledger/0lot; no new economic event",
+  "independent_current_process_health": "Exactly1 H, both Main scheduler threads alive/noerror;0 S/no quote read",
+  "service": [
+    {
+      "status": "RECOVERING",
+      "started_at": "2026-11-17 15:11:26.571154+08:00",
+      "heartbeat_at": "2026-11-17 15:11:26.571154+08:00",
+      "last_quote_at": "2026-11-17 14:59:59.923782+08:00"
+    }
+  ],
+  "execution_readiness": "NOT_CERTIFIED",
+  "certified_instruments": [],
+  "ordinary_postinstall_runs": 0,
+  "paused_wiring_runs": 0,
+  "new_natural_input_uptake": "PENDING_NEXT_APPLICABLE_ORDINARY_RUN; no actual new provider request yet",
+  "findings": [],
+  "frozen_evidence": {
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/source-review.json": "2cf73a721439a3dcbb31e5e872a540d7be3731a5495ec873c845968801b231cb",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/release-review.json": "9a7c144dc7ec7344be4084f80ae744271d6110b768b57dbd40f9832f628d3396",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/closed-review.json": "4962bdc02a4fa5d964a9e600f74a01b03b4042678fe68925f15742dfa79dde35",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/postinstall-readback.json": "7997ae2db0b5a2681676bb87eb26a0f6bf5aca5668eec9ff2730640292437335",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/independent-review/production-health-H.json": "f2f87039ff9aaf2bde84d4fcd2e3d684cbdb6b1a3646ce116260f84fbe2469d1",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution/canonical-resume-readback.json": "bdbd963dde1f61b22cf843c7422ce32be446db1d42512706ef5ad0e2df65700e",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution/closed-control-20261117T071325057181.json": "9278d702cd3c37a87f646415f3b70cf77901d5a431f2633e6e939f197a05ba27",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution/execution.jsonl": "3295c818fd514249a157efebd2e852a0c44e94b9793278d7e7d36c5420c3fbbe",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution/installed-tests.log": "87fc8a058db40881c3be02750101e498d19dcadbdca87e54a0234d0b8bc58dab",
+    "evidence/arch-008/2026-11-17/reference-cost-inputs/release/execution/migration.log": "d74f064d9db6285634d2fb9501884f591be004f8ad5ca7473a07907a01dbe008"
+  },
+  "limits": [
+    "NewactualMain/Strategy input uptake must be verified on ordinary applicable runs; no model call or order manufactured to prove it",
+    "ClosedRECOVERING/restartgap/14:59 quote and15:11 heartbeat retained; control restoration is not current market readiness",
+    "Direction/structural stop or economic edge still require strategy reasoning; supplied costs do not compel candidate/trade",
+    "No full ARCH008 acceptance, positive trade/learning loop or complete new trading day claimed"
+  ],
+  "reviewer_side_effects": {
+    "business_writes": 0,
+    "provider_calls": 0,
+    "messages": 0,
+    "S_requests": 0,
+    "H_requests": 1,
+    "local_evidence_writes": true
+  }
+}

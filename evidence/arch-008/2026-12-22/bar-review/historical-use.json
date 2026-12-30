@@ -1,0 +1,35 @@
+{
+  "scope": "ARCH-008 historical bar screening before any simulation change",
+  "operator_request": "2026-12-22. Local validation for the ten existing contracts using 1, 5 and 15 minute bars, daily and weekly bars. Stop native tick history.",
+  "record_time": "2026-12-22T06:45:57.643676+00:00",
+  "expires": "2027-01-01T00:00:00+08:00",
+  "provider": "TqSdk TqBacktest plus TqSim, native get_kline_serial(60,86400) only, no quote or tick subscription, no trading",
+  "sdk": "3.10.2",
+  "symbols": [
+    "DCE.lh2701",
+    "DCE.i2701",
+    "CZCE.CF701",
+    "DCE.c2701",
+    "DCE.m2701",
+    "DCE.pp2701",
+    "DCE.y2705",
+    "SHFE.au2702",
+    "SHFE.cu2701",
+    "SHFE.fu2701"
+  ],
+  "allowed_uses": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "environment": "LOCAL_ONLY",
+  "redistribution_allowed": false,
+  "persistence": "In-memory only for source K lines. Local derived diagnostics only, no current simulation publication or trading access.",
+  "derivation": "Closed 1m -> 5m and 15m within phase. Closed native trading days -> last complete exchange week. Use official calendar trading dates.",
+  "scope_basis": "Explicit operator research request using the current project account, within its existing access. Vendor contract and paid tiers not independently verified. Stop on provider denial. No grant changes. Quote and publication licenses are separate from this research use.",
+  "account_reference": "Current private local TqSdk credentials via the existing loader only",
+  "provider_reference": [
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.backtest.html",
+    "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.api.html"
+  ],
+  "execution_authority": false
+}

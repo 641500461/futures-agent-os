@@ -1,0 +1,152 @@
+{
+  "task": "MAINT-004",
+  "status": "MAIN_TAKEOVER_DEPLOYED_NEXT_MARKET_SESSION_PENDING",
+  "as_of": "2026-11-11T07:32:24.562253+00:00",
+  "account_preserved": {
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "initial_cash": "1000000",
+    "cash": "999020.872000",
+    "realized_pnl": "-760.0",
+    "fees": "219.128000",
+    "margin": "10230.000",
+    "positions": [
+      [
+        "DCE.I2701",
+        "1",
+        "682.0",
+        "100"
+      ]
+    ],
+    "pending_orders": 0
+  },
+  "producer": {
+    "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+    "decision_scope": "main-lh-i-simulation",
+    "producer_id": "internal-main",
+    "config_version": "41d9e81469ebf7039a3e89fcde84669ce9d1589568dd41bf1877375119018d30",
+    "generation": 3,
+    "state": "ACTIVE",
+    "evidence_ref": "evidence://maint-004/2026-11-11/actual-main-review",
+    "updated_at": "2026-11-11 15:26:29.792240+08:00"
+  },
+  "control": {
+    "paused": false,
+    "stop_token": null
+  },
+  "daily_limit_conflicts": 0,
+  "existing_fills_preserved": 11,
+  "new_main_trade_intents": 0,
+  "main_reviews": [
+    {
+      "run_id": "4116d9e2-139e-55eb-a974-78a39edf1bdf",
+      "instrument": "DCE.LH2701",
+      "decision": "NO_TRADE",
+      "summary": "Research-only NO_TRADE. All three historical simulated trades lost money after fees, supporting caution but not proving the strategy ineffective. Next research should preregister the signal hypothesis and evaluate a broader, independently held-out sample with complete quote paths, realistic costs and stop-fill sensitivity; no activation is authorized.",
+      "review_only": true,
+      "candidate_ready": false,
+      "review_refs": [
+        "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+        "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+        "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+      ],
+      "consumption": {
+        "main_synthesize": {
+          "review_refs": [
+            "trade-review:maint003:00000000-0000-724f-8484-033c8ff97ca7:3b1c56ded1a96fbc30598e83fa85ed9b39c0381744c8e97dfba1e08244798890",
+            "trade-review:maint003:00000000-0000-71f0-b7e9-9481342e7de0:c983e29df5fea764db9f581e707654fb853fae5d4500679bbe5a015d8e39c53a",
+            "trade-review:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:dc106af0f2ea1be766ca1c0f0759fae6860e3959c76388a6c58725ca0b3515c6"
+          ],
+          "judgment_explanation": "Research-only NO_TRADE. All three historical simulated trades lost money after fees, supporting caution but not proving the strategy ineffective. Next research should preregister the signal hypothesis and evaluate a broader, independently held-out sample with complete quote paths, realistic costs and stop-fill sensitivity; no activation is authorized."
+        }
+      },
+      "recorded_at": "2026-11-11T15:21:32.220241+08:00"
+    },
+    {
+      "run_id": "1f111d5f-3a02-509f-afd4-30e38f449231",
+      "instrument": "DCE.I2701",
+      "decision": "NO_TRADE",
+      "summary": "Research-only review: both historical simulated trades closed at their recorded protective prices and lost money after fees. These outcomes provide no support for activating the experimental order-book imbalance strategy, but two episodes cannot establish its expectancy or failure cause. Next research should specify a falsifiable hypothesis, retain continuous timestamped quote/order events, validate fill and protection assumptions, and evaluate a broader out-of-sample sample after costs. Findings remain limited to the supplied account, DCE.I2701 and source scope maint003-live-pilot; they do not authorize trading in main-lh-i-simulation.",
+      "review_only": true,
+      "candidate_ready": false,
+      "review_refs": [
+        "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49",
+        "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba"
+      ],
+      "consumption": {
+        "main_synthesize": {
+          "review_refs": [
+            "trade-review:maint003:00000000-0000-7cc9-8a5a-c65628464aba:8e08bd06de7bfe83f65338a0dc9a517e466b33fd31df7eec404bb51db51ced49",
+            "trade-review:maint003:00000000-0000-7636-a430-b68d48764d1c:60e33937d330a79d03733d78c57cefb2f154f28acc0f5aaef9f187676fa6f0ba"
+          ],
+          "judgment_explanation": "Research-only review: both historical simulated trades closed at their recorded protective prices and lost money after fees. These outcomes provide no support for activating the experimental order-book imbalance strategy, but two episodes cannot establish its expectancy or failure cause. Next research should specify a falsifiable hypothesis, retain continuous timestamped quote/order events, validate fill and protection assumptions, and evaluate a broader out-of-sample sample after costs. Findings remain limited to the supplied account, DCE.I2701 and source scope maint003-live-pilot; they do not authorize trading in main-lh-i-simulation."
+        }
+      },
+      "recorded_at": "2026-11-11T15:21:36.156241+08:00"
+    }
+  ],
+  "implementation": {
+    "model": "GPT-6.1 Sol",
+    "delegated_effort": "medium",
+    "root_effort": "NOT_EXPOSED"
+  },
+  "independent_review": {
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "outcome": "ACCEPT_SHARED_MAIN_INTEGRATION; next natural phase pending"
+  },
+  "tests": {
+    "contracts_property_unit": "1608 passed,2 skipped",
+    "integration": "82 existing+new runtime tests;3 canonical review SQL;2 actual Main source transaction recorder SQL; source publisher scope negatives tested",
+    "format_lint_type": "new runtime and learning modules pass; final root recorder/script checks pass"
+  },
+  "model_trace_summaries": [
+    {
+      "run_id": "4116d9e2-139e-55eb-a974-78a39edf1bdf",
+      "role": "main_synthesize",
+      "revision": 5,
+      "status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "failure": null,
+      "recorded_at": "2026-11-11T15:21:32.197925+08:00"
+    },
+    {
+      "run_id": "1f111d5f-3a02-509f-afd4-30e38f449231",
+      "role": "main_synthesize",
+      "revision": 5,
+      "status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "failure": null,
+      "recorded_at": "2026-11-11T15:21:36.143697+08:00"
+    }
+  ],
+  "limits": [
+    "next natural current-quote Main decision and Main-origin positive trade not observed after market15:00close",
+    "existing I1lot remains protected, not claimed new Main trade",
+    "same original simulation account/config, prior economics assumptions retained",
+    "no claim strategy profitability or completed ARCH008 marketday acceptance",
+    "archived review-only tasks cannot trade; future complete proposals must pass existing specialists and deterministic owner"
+  ],
+  "source_sha256": {
+    "scripts/run_live_event_pilot.py": "057d5bd1784f9701da2472fca82baa5f7895799d9e24978f54dee95c38001576",
+    "scripts/arch007_installed_channel.py": "b8ba49809835001742bc23fdc9b924877f34077dedc9916409cb12eb277aa2cf",
+    "src/futures_agent_os/adapters/internal_deployment.py": "8a44df88b9bce92f283221397436e436b958c69b657074ad5d7fc0213dae00f7",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "3da2415cfe54ace2c8fcddf33eb1bf7e5eb0ee80bb107a44ce261574d51829c7",
+    "src/futures_agent_os/adapters/main_market_evidence.py": "394f1c515acfdc8d1eda421445eb2f5d2395e71956b24dc1240f3a61f117f05a",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "a18ce90e2992744ee5f56ba5ac6eb449f06ce3e3527d5aef327eb2f81fecd3aa",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "c89c51dca9504d074bd1b8799c9a5f1e22bb4756c2395053277d049f0cc352f9",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "9d2c5e848f72d3e62877c34fdc585fa9815c8e75447b7da6f29489d0fee8a492",
+    "src/futures_agent_os/agent_orchestration/owner_research.py": "65e3a801f5b116184a32f113b43191cc63e29c3d00dd7ed03dd455370a578247",
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py": "67886d57fddf9381f49c1410871d140939651f7228abce6b0530867d6803babf",
+    "src/futures_agent_os/learning_review/live_trade_reviews.py": "707960a85dc71364cc49f734514c56add52a43575b66fbba5255799830bdad7b",
+    "src/futures_agent_os/learning_review/canonical_trade_reviews.py": "9c9382e500e27100ebaa49ff4fc94234c2618834a728ac546678a81094625cb4"
+  },
+  "installed_bundle": "7c61c812d60c3a3871b51bfe7a18c5593308de19688865a497d02e3bec9b9f26",
+  "original_ag_bundle_unchanged": true,
+  "service": {
+    "running": true,
+    "pid": 1579,
+    "command_has_main_config": true
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": "arch-002-field-verification-v1",
+  "recorded_on_client_date": "2026-10-16",
+  "extracted_at_host_utc": "2026-10-16T09:43:41.500000+00:00",
+  "observation_period_cst": "2026-10-13 02:14:05 through 02:25:06",
+  "historical_evidence_not_current_running_state": true,
+  "daemon_record": "evidence/arch-002/autonomous-field-run-2026-10-13.json",
+  "real_main_runs": [
+    {
+      "handoff_record": {
+        "contract_version": "architecture-restoration-v1",
+        "record_type": "SHADOW_DECISION",
+        "trigger": {
+          "origin": "SCHEDULE",
+          "idempotency_key": "arch002:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:58dc698d128b67d44a6e5af53b428283c460e7b8db08a915071b7f52812c82a3:SHFE.AG2612:2026-10-13:NIGHT:2026-10-12T18:11:00+00:00",
+          "occurred_at": "2026-10-12T18:11:00+00:00",
+          "trading_date": "2026-10-13",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "decision_scope": "arch002-ag-research-shadow"
+        },
+        "context_refs": [
+          {
+            "artifact_id": "arch-shadow:ad29ef81-cb1a-5507-b109-d890c8edea74:SNAPSHOT",
+            "content_sha256": "3f7a69a95b9adb2d3200f1df6a20efe5f1f07b687b14cccb7dbee9c88243f649",
+            "as_of": "2026-10-12T18:14:06.412271+00:00",
+            "purpose": "RESEARCH",
+            "quality_level": "Q4_EXECUTION"
+          }
+        ],
+        "run": {
+          "workflow_run_id": "ad29ef81-cb1a-5507-b109-d890c8edea74",
+          "main_trace_ref": "arch-shadow:ad29ef81-cb1a-5507-b109-d890c8edea74:OPPORTUNITY_SCAN",
+          "profile_id": "arch002-main-gpt-6.1-sol-low",
+          "profile_sha256": "d3d3dfd8360d1f3c7de2f284b941b47105cd2ce48f24ecb49e02eaaf9c6423f9",
+          "activation_binding_id": "arch-shadow:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:v1",
+          "prompt_ref": "arch-002.main-shadow.v1",
+          "toolset_ref": "arch-002.empty.v1",
+          "output_schema_ref": "arch-002.no-trade-defer.v1",
+          "started_at": "2026-10-12T18:14:06.473569+00:00",
+          "finished_at": "2026-10-12T18:14:14.697302+00:00"
+        },
+        "decision": {
+          "outcome": "NO_TRADE",
+          "reason": "Sampled bid/ask marks alone do not establish a trading signal; research shadow has no execution authority.",
+          "proposal_ref": null
+        },
+        "side_effects": []
+      },
+      "main_result": {
+        "profile": {
+          "config": {
+            "model": "gpt-6.1-sol",
+            "effort": "low",
+            "provider": "codex_app_server",
+            "revision": 1,
+            "max_tokens": 30000,
+            "profile_id": "arch002-main-gpt-6.1-sol-low",
+            "workload_id": "decision.opportunity_synthesis",
+            "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+            "prompt_binding": "arch-002.main-shadow.v1",
+            "schema_binding": "arch-002.no-trade-defer.v1",
+            "timeout_seconds": 120,
+            "toolset_binding": "arch-002.empty.v1"
+          },
+          "prompt_sha256": "1186c64ad28ef221174e1791e53ed91a2e76dc613b365e09229bd8279e4e7541",
+          "schema_sha256": "0fa8857a2a0bcd8399ebb0b0a79e2d1bc3f23b882926cd3a4f1f6f58b0274108",
+          "runner_version": "codex-cli 0.162.0-alpha.17.2",
+          "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8"
+        },
+        "summary": "Sampled bid/ask marks alone do not establish a trading signal; research shadow has no execution authority.",
+        "decision": "NO_TRADE",
+        "started_at": "2026-10-12T18:14:06.473569+00:00",
+        "finished_at": "2026-10-12T18:14:14.697302+00:00",
+        "evidence_refs": [
+          "market_snapshot_00000000-0000-7cf0-bc8d-8d966d60611d",
+          "market_snapshot_00000000-0000-7f0e-86f8-3f1ee3af527e",
+          "market_snapshot_00000000-0000-765a-afe0-71c22a02eced"
+        ],
+        "profile_sha256": "d3d3dfd8360d1f3c7de2f284b941b47105cd2ce48f24ecb49e02eaaf9c6423f9",
+        "snapshot_sha256": "3f7a69a95b9adb2d3200f1df6a20efe5f1f07b687b14cccb7dbee9c88243f649",
+        "provider_receipt": {
+          "model": "gpt-6.1-sol",
+          "usage": {
+            "inputTokens": 13641,
+            "totalTokens": 13764,
+            "outputTokens": 123,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "status": "completed",
+          "reroutes": [],
+          "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+          "latencyMs": 8170,
+          "timed_out": false,
+          "item_types": [
+            "userMessage",
+            "agentMessage"
+          ],
+          "cost_amount": null,
+          "final_texts": [
+            "{\"decision\":\"NO_TRADE\",\"summary\":\"Sampled bid/ask marks alone do not establish a trading signal; research shadow has no execution authority.\",\"evidence_refs\":[\"market_snapshot_00000000-0000-7cf0-bc8d-8d966d60611d\",\"market_snapshot_00000000-0000-7f0e-86f8-3f1ee3af527e\",\"market_snapshot_00000000-0000-765a-afe0-71c22a02eced\"]}"
+          ],
+          "response_id": "01a13152-68b4-77f3-856c-3d795fbbada7",
+          "dynamic_calls": [],
+          "cost_available": false,
+          "model_provider": "openai",
+          "server_requests": [],
+          "reasoning_effort": "low",
+          "provider_turn_started": true,
+          "provider_response_observed": true
+        },
+        "activation_binding_id": "arch-shadow:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:v1"
+      },
+      "outbox": {
+        "decision": "NO_TRADE",
+        "delivery_state": "RECORDED"
+      }
+    },
+    {
+      "handoff_record": {
+        "contract_version": "architecture-restoration-v1",
+        "record_type": "SHADOW_DECISION",
+        "trigger": {
+          "origin": "SCHEDULE",
+          "idempotency_key": "arch002:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:58dc698d128b67d44a6e5af53b428283c460e7b8db08a915071b7f52812c82a3:SHFE.AG2612:2026-10-13:NIGHT:2026-10-12T18:21:00+00:00",
+          "occurred_at": "2026-10-12T18:21:00+00:00",
+          "trading_date": "2026-10-13",
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "decision_scope": "arch002-ag-research-shadow"
+        },
+        "context_refs": [
+          {
+            "artifact_id": "arch-shadow:e9077fef-838d-501f-a992-bf490729a51a:SNAPSHOT",
+            "content_sha256": "0fea0a392f01aa2b7a71ecbb856a2aa652d3ac3f20671a1379610ae81d2b229f",
+            "as_of": "2026-10-12T18:21:03.694979+00:00",
+            "purpose": "RESEARCH",
+            "quality_level": "Q4_EXECUTION"
+          }
+        ],
+        "run": {
+          "workflow_run_id": "e9077fef-838d-501f-a992-bf490729a51a",
+          "main_trace_ref": "arch-shadow:e9077fef-838d-501f-a992-bf490729a51a:OPPORTUNITY_SCAN",
+          "profile_id": "arch002-main-gpt-6.1-sol-low",
+          "profile_sha256": "d3d3dfd8360d1f3c7de2f284b941b47105cd2ce48f24ecb49e02eaaf9c6423f9",
+          "activation_binding_id": "arch-shadow:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:v1",
+          "prompt_ref": "arch-002.main-shadow.v1",
+          "toolset_ref": "arch-002.empty.v1",
+          "output_schema_ref": "arch-002.no-trade-defer.v1",
+          "started_at": "2026-10-12T18:21:03.749084+00:00",
+          "finished_at": "2026-10-12T18:21:13.574988+00:00"
+        },
+        "decision": {
+          "outcome": "NO_TRADE",
+          "reason": "Sampled bid/ask marks alone do not establish a trading signal; execution is not authorized.",
+          "proposal_ref": null
+        },
+        "side_effects": []
+      },
+      "main_result": {
+        "profile": {
+          "config": {
+            "model": "gpt-6.1-sol",
+            "effort": "low",
+            "provider": "codex_app_server",
+            "revision": 1,
+            "max_tokens": 30000,
+            "profile_id": "arch002-main-gpt-6.1-sol-low",
+            "workload_id": "decision.opportunity_synthesis",
+            "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+            "prompt_binding": "arch-002.main-shadow.v1",
+            "schema_binding": "arch-002.no-trade-defer.v1",
+            "timeout_seconds": 120,
+            "toolset_binding": "arch-002.empty.v1"
+          },
+          "prompt_sha256": "1186c64ad28ef221174e1791e53ed91a2e76dc613b365e09229bd8279e4e7541",
+          "schema_sha256": "0fa8857a2a0bcd8399ebb0b0a79e2d1bc3f23b882926cd3a4f1f6f58b0274108",
+          "runner_version": "codex-cli 0.162.0-alpha.17.2",
+          "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8"
+        },
+        "summary": "Sampled bid/ask marks alone do not establish a trading signal; execution is not authorized.",
+        "decision": "NO_TRADE",
+        "started_at": "2026-10-12T18:21:03.749084+00:00",
+        "finished_at": "2026-10-12T18:21:13.574988+00:00",
+        "evidence_refs": [
+          "market_snapshot_00000000-0000-7686-b9e3-4a24dd0903c8",
+          "market_snapshot_00000000-0000-7a73-bc90-6359f8fd15e0",
+          "market_snapshot_00000000-0000-7899-a41e-3601fac24ea7"
+        ],
+        "profile_sha256": "d3d3dfd8360d1f3c7de2f284b941b47105cd2ce48f24ecb49e02eaaf9c6423f9",
+        "snapshot_sha256": "0fea0a392f01aa2b7a71ecbb856a2aa652d3ac3f20671a1379610ae81d2b229f",
+        "provider_receipt": {
+          "model": "gpt-6.1-sol",
+          "usage": {
+            "inputTokens": 13624,
+            "totalTokens": 13742,
+            "outputTokens": 118,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "reasoningOutputTokens": 0
+          },
+          "status": "completed",
+          "reroutes": [],
+          "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+          "latencyMs": 9770,
+          "timed_out": false,
+          "item_types": [
+            "userMessage",
+            "agentMessage"
+          ],
+          "cost_amount": null,
+          "final_texts": [
+            "{\"decision\":\"NO_TRADE\",\"summary\":\"Sampled bid/ask marks alone do not establish a trading signal; execution is not authorized.\",\"evidence_refs\":[\"market_snapshot_00000000-0000-7686-b9e3-4a24dd0903c8\",\"market_snapshot_00000000-0000-7a73-bc90-6359f8fd15e0\",\"market_snapshot_00000000-0000-7899-a41e-3601fac24ea7\"]}"
+          ],
+          "response_id": "01a13158-c6d1-7641-be42-93d75223afd2",
+          "dynamic_calls": [],
+          "cost_available": false,
+          "model_provider": "openai",
+          "server_requests": [],
+          "reasoning_effort": "low",
+          "provider_turn_started": true,
+          "provider_response_observed": true
+        },
+        "activation_binding_id": "arch-shadow:00000000-0000-7ab7-8a7f-87706400befa:arch002-ag-research-shadow:v1"
+      },
+      "outbox": {
+        "decision": "NO_TRADE",
+        "delivery_state": "RECORDED"
+      }
+    }
+  ],
+  "autonomous_natural_tick_proven": true,
+  "orders_in_isolated_shadow_database": 0,
+  "fills_in_isolated_shadow_database": 0,
+  "shadow_bindings": [
+    {
+      "mode": "SHADOW",
+      "active_from": "2026-10-13 02:14:05.191938+08:00",
+      "active_until": "2026-10-13 04:14:05.191938+08:00"
+    }
+  ],
+  "scope": "Main research-only integration; no experts, trading qualification, Grok message delivery or permanent deployment claimed",
+  "arch002_future_source_edits": "Calendar field process used archived sources recorded at launch; later event adapter and timeout changes require independent regression review."
+}

@@ -1,0 +1,67 @@
+{
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_CANDIDATE_FOR_CONTROLLED_SAME_SCOPE_DEPLOYMENT_ONLY",
+  "reviewed_at": "2026-11-12T13:10:54.889763+00:00",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "implementation_author": false
+  },
+  "finding_resolved_in_candidate": "NATURAL-DEP-001: newly skipped dependencies cannot incorrectly dispatch downstream worker with absent upstream artifacts",
+  "source": {
+    "path": "/Users/qiu/work/futures-agent-os/src/futures_agent_os/agent_orchestration/v3_parallel.py",
+    "before_sha256": "ac29a1643be10d25f0c487a58721c3a4f146a6648505eebc6ca492e384666c52",
+    "after_sha256": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9"
+  },
+  "reasoning": [
+    "Fixed point skips each blocked descendant exactly once and removes pending tasks; termination bounded by already validated finite DAG/task budget.",
+    "After fixed point, existence-based ready list cannot contain an unusable dependency; unusable roots remain original DEFERRED or FAILED.",
+    "Existing completed and partial usable dependencies, outputs and actual artifact references unchanged; no new provider call, authority or review waiver introduced.",
+    "Multi-level diamond/reverse insertion and real graph tests establish NO_TRADE/DEFER skip, root provider failure preservation and successful required artifact path."
+  ],
+  "independent_verification": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/test_v3_008_structured_parallel.py tests/contract/test_arch_008_strategy_data_graph.py tests/contract/test_arch_003_experts.py tests/contract/test_arch_008_strategy_data_requirements.py",
+      "passed": 106,
+      "exit_code": 0
+    },
+    {
+      "command": "ruff check changed source and two test files",
+      "result": "PASS"
+    },
+    {
+      "command": "mypy src/futures_agent_os/agent_orchestration/v3_parallel.py",
+      "result": "PASS one source file"
+    },
+    {
+      "command": "replay_recorded_topology.py",
+      "result": "PASS exit0; source topology/status only; root DEFER, three downstream SKIPPED, only strategy worker, no provider/DB/owner"
+    },
+    {
+      "command": "runtime_versions(installed experts/full/execution-policy)",
+      "result": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22; all three file hashes match implementation evidence; current source hash matches reviewed candidate"
+    }
+  ],
+  "qualification_decision": {
+    "new_model_qualification_required": false,
+    "reason": "Only deterministic dispatch loop changed. Runtime manifest includes exact qualified profile payload hashes and policy; model/prompt/tool/schema/budget/profile payloads unchanged and bundle independently recomputed identical.",
+    "new_economic_runtime_bundle_required": false,
+    "source_release_hash_required": true
+  },
+  "deployment_conditions": [
+    "ROOT canonical control chain only: read current owner/control/producer/economic state; flat zero working orders; pause, verify old unload, new process same config/source hash/sole producer, fresh actual market and normal guarded resume as authorized.",
+    "Do not treat same economic runtime bundle as same executable release: record old/new PID, reviewed source hash and deployment boundary.",
+    "Keep original natural run and KeyError evidence; fresh post-restart mature I runs and next LH day runs must be reviewed separately; do not combine pre/post source revisions into an undeclared success.",
+    "No frozen experiment promotion or rule/data/risk/review relaxation."
+  ],
+  "production_actions_by_reviewer": false,
+  "overall_ARCH008": "IN_PROGRESS/PENDING",
+  "field_fix_status": "PENDING_CONTROLLED_INSTALL_AND_NEW_NATURAL_RUNS",
+  "sha256": {
+    "/Users/qiu/work/futures-agent-os/src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "tests/contract/test_arch_008_strategy_data_graph.py": "fd6842ca9f0a2d1c20c8f3d4da5dabc89c8bd895e40e0b03dd7a9e6582721147",
+    "tests/contract/test_v3_008_structured_parallel.py": "41dce23c2ef06b209291360ad6685bbd9f225e6d5a6e945227c760a5ef7b0830"
+  }
+}

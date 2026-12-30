@@ -1,0 +1,12 @@
+{
+  "observed_pre_fix_service_failure": "failure-and-stop.json",
+  "test_first_collection": "ImportError: cannot import name read_pilot_identity (new test, before implementation)",
+  "pre_fix_offline_behavior_replay": {
+    "frozen_original_module_sha256": "a4549a5a7dc9edd2afb07fd5a3d412fe53675cd64b9f4a9de8f2ce1f613d6789",
+    "reconstructed_via_verified_reverse_patch": "runtime-source.patch",
+    "input": "maint003 local unchanged cache and rules; simulated reported bounded LH timeout at 2026-11-12T21:16:00+08:00",
+    "result": "pilot cached identity stale, future or expired"
+  },
+  "green_targeted": "93 passed in 3.19s",
+  "green_full": "1731 passed, 2 skipped in 55.92s"
+}

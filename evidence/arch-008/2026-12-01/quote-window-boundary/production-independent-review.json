@@ -1,0 +1,266 @@
+{
+  "status": "ACCEPT_POST_CUTOVER_CONTROL_ONLY",
+  "task": "ARCH-008",
+  "observed_at": "2026-12-01T18:09:25.881961+08:00",
+  "reviewer_identity": "/root/candidate_fix_review",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_host_model": "NOT_EXPOSED",
+  "actual_host_effort": "NOT_EXPOSED",
+  "findings": [],
+  "read_transaction": "REPEATABLE READ READ ONLY",
+  "producer": {
+    "generation": 23,
+    "state": "ACTIVE",
+    "producer_id": "internal-main",
+    "config_version": "24664ef16e3f24398fe930fc71084db504c4a08fab6d899fd1f0fa5ad60ed91e"
+  },
+  "binding": {
+    "version": 12,
+    "scope_sha256": "06cdaf8f259ce879e968ade95f7f8289f92ac1684174a09c90b65b093484523d",
+    "original_scope_mandate_and_expiry_preserved": true,
+    "expires_at": "2026-12-10T16:00:00+00:00"
+  },
+  "control": {
+    "paused": false,
+    "fenced": false,
+    "request_id": "arch008-quote-window-boundary-20261201-resume"
+  },
+  "exact_canonical_resume": {
+    "command": "resume",
+    "payload": {},
+    "status": "COMPLETED"
+  },
+  "pid": 81211,
+  "old_pid_absent": true,
+  "launch_runs": 1,
+  "main_health": {
+    "kind": "MAINTENANCE_MAIN_STATUS",
+    "pid": 81211,
+    "account_id": "simulation_account_00000000-0000-7636-a58b-971d39e5c4f2",
+    "scope": "main-lh-i-simulation",
+    "config_version": "24664ef16e3f24398fe930fc71084db504c4a08fab6d899fd1f0fa5ad60ed91e",
+    "schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    }
+  },
+  "service": {
+    "status": "RECOVERING",
+    "started_at": "2026-12-01 18:01:04.039591+08:00",
+    "heartbeat_at": "2026-12-01 18:01:04.039591+08:00"
+  },
+  "service_heartbeat_age_seconds": "501.84237",
+  "typed_rules_observation": {
+    "rule_release_sha256": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    "source_identity": [
+      {
+        "symbol": "DCE.lh2701",
+        "source_ref": "tqsdk:query_symbol_info",
+        "kind": "SOURCE_STATIC_IDENTITY_ONLY",
+        "acquired_at": "2026-12-01T10:00:59.560901+00:00",
+        "source_published_at": null,
+        "identity_valid_until": "2027-01-26T07:00:00+00:00",
+        "price_tick": "5.0",
+        "volume_multiple": "16.0",
+        "min_limit_order_volume": "1.0",
+        "execution_quote": false,
+        "execution_authority": false,
+        "daily_limits_restored": false
+      },
+      {
+        "symbol": "DCE.i2701",
+        "source_ref": "tqsdk:query_symbol_info",
+        "kind": "SOURCE_STATIC_IDENTITY_ONLY",
+        "acquired_at": "2026-12-01T10:01:01.334324+00:00",
+        "source_published_at": null,
+        "identity_valid_until": "2027-01-15T07:00:00+00:00",
+        "price_tick": "0.5",
+        "volume_multiple": "100.0",
+        "min_limit_order_volume": "1.0",
+        "execution_quote": false,
+        "execution_authority": false,
+        "daily_limits_restored": false
+      }
+    ],
+    "economics_match": true,
+    "evidence": "New process emitted STARTED after successful load_tq_contract_rule_registry; this reviewer made no metadata/provider call."
+  },
+  "profiles": [
+    {
+      "group": "experts",
+      "role": "execution_advisor",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "637dafcc86194ab084123184c41690dd7f2528de6b48ee691c0cae15a4063011"
+    },
+    {
+      "group": "experts",
+      "role": "main_select",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 6,
+      "profile_sha256": "1d6fc71758cfe828fe927aec06a4916e487bc7c1b55c3171b1609c3e25dc0da1"
+    },
+    {
+      "group": "experts",
+      "role": "main_synthesize",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 6,
+      "profile_sha256": "e0cffd17bbcf0276efb105404969ca5bd6814ff422762b9230a586ced8753452"
+    },
+    {
+      "group": "experts",
+      "role": "market_regime",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 6,
+      "profile_sha256": "84c750e5de3f4d1e7f90e68ac1d14f2588c9b61f5bd5b7ecc81ac592975279be"
+    },
+    {
+      "group": "experts",
+      "role": "portfolio",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "b0aa17b0884cd8f3f7e76968af252d45b6e211a4df22a394288b8b5aba79bb9b"
+    },
+    {
+      "group": "experts",
+      "role": "pre_trade_critic",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "b1912ae5293d7aed87c04839b20ad7b558ab9de20eb9ad0c1c85204deef257e0"
+    },
+    {
+      "group": "experts",
+      "role": "research",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 6,
+      "profile_sha256": "9478fad2294a8c46b4e676be0e6de70957a9b1feecfffd79299bc47115098ae6"
+    },
+    {
+      "group": "experts",
+      "role": "risk_analyst",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "35c7ac6de681db41bc69430daf62c8c9ae40544f79eb40290bb308fb0f2294be"
+    },
+    {
+      "group": "experts",
+      "role": "strategy",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 7,
+      "profile_sha256": "0e7193ba387a24838bbeab7e2ca56b2f96c8cb0d51cb541968658e4d1ee0a0cb"
+    },
+    {
+      "group": "full",
+      "role": "main_plan",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "86ab71e5332cfcf760f28728e908f94bffa72e30e4132c46efb7fb0e31fd3a7c"
+    },
+    {
+      "group": "full",
+      "role": "portfolio",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "7c29593f25574ff3b3752d79780e37fe46c6b19fdb3f162ee8bf7133806b2a30"
+    },
+    {
+      "group": "full",
+      "role": "pre_trade_critic",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "dbf525abb4150013a9f4cca31ac0bb0d3053f686db52726bbd2b790066d60b02"
+    },
+    {
+      "group": "full",
+      "role": "risk",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "8f82debff732278d6727c368c4a3889626d392f35a111b57916752cee65d303a"
+    },
+    {
+      "group": "full",
+      "role": "strategy_plan",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "revision": 4,
+      "profile_sha256": "ba4d75c6fcd8f7ae98088da9d3d41d43557f27c91953d3805aac5c1a8f72c4b0"
+    }
+  ],
+  "profile_objects_and_qualifications_identical": true,
+  "permitted_installed_diff": [
+    "binding_version",
+    "qualified_run_versions",
+    "config_version"
+  ],
+  "sole_policy_addition": {
+    "quote_window_boundary_mode": "FRESH_PREVIOUS_PAIR_ON_ROLLOVER"
+  },
+  "economics_unchanged": true,
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "flat": true,
+  "working_orders": 0,
+  "market_state": "CLOSED",
+  "execution_readiness": "NOT_CERTIFIED",
+  "certified_instruments": [],
+  "closed_control_deadline": "2026-12-01T20:55:00+08:00",
+  "limits": [
+    "Service RECOVERING and startup heartbeat retained during closure; healthy live scheduler threads verified separately. No fresh execution heartbeat certification.",
+    "No natural-run, new candidate, Q4 execution-readiness, profitability or ARCH-008 completion claim.",
+    "No production writes or process changes by reviewer."
+  ],
+  "production_writes": 0,
+  "process_changes": 0,
+  "provider_calls": 0,
+  "files_sha256": {
+    ".runtime/main-candidate-fix-20261201/release/manifest.ready.json": "03355fbb6406840f5b6b7bf49bd058681a91203b8c238a0732f17c1e0c934b9d",
+    ".runtime/main-candidate-fix-20261201/release/controller.log": "e2662a2a56b9ccea37297fea5b7edbee18b6cf4582eec7aef4c3998e6a86d3bc",
+    ".runtime/main-candidate-fix-20261201/release/execution/execution.jsonl": "e2662a2a56b9ccea37297fea5b7edbee18b6cf4582eec7aef4c3998e6a86d3bc",
+    ".runtime/maint004/installed.json": "fc35821251de9f217a91f22f98642aae4de4fe8ff4982bed54d81bef264ef230",
+    "src/futures_agent_os/agent_orchestration/strategy_data_requirements.py": "c9e3cde0e46b39b0dd6a377052db7292dff8afa930639de89f812295d581fdd7",
+    "scripts/run_live_event_pilot.py": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+    ".runtime/main-candidate-fix-20261201/release/execution/installed-replay.log": "2c95bc3f1faf8b72207da6851184d03e7b35086aa37ca32729a9e15d34844a4f",
+    ".runtime/main-candidate-fix-20261201/release/execution/installed-tests.log": "adef4719884f9df95b9a6ad5b1fd753be3650967fb67a2446b520cb43e9cb75a",
+    ".runtime/main-candidate-fix-20261201/release/independent_postverify.py": "acd0a7dea4e05dbc71d3e295489e77a2625b3d8170f52fd6389d01727f20f58a"
+  }
+}

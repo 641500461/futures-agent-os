@@ -1,0 +1,32 @@
+{
+  "status": "ACCEPT_EXPLORATORY_MINUTE_SCREEN_ONLY",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "requested_route": "GPT-6.1 Sol/medium",
+  "exact_rerun": true,
+  "independently_recomputed_trades": 231,
+  "checks": [
+    "raw CSV entry/structure/target",
+    "one-lot admission costs",
+    "first conservative intrabar barrier",
+    "expiry/session boundary",
+    "directional net and aggregate",
+    "no same-bar position overlap"
+  ],
+  "limitations": [
+    "Historical downloaded finalized bars assume availability at bar end; actual publication timestamps and revisions unavailable.",
+    "44 complete observed days, not independently exchange-calendar certified span; wholly absent dates cannot be detected by minute-grid check.",
+    "Chronological later half is a validation segment, not proven blind held-out or prospective out-of-sample.",
+    "Current governed fee assumed constant historically; 1000 CNY fixed protocol cap is not reconstructed historical available risk.",
+    "One tick per side spread assumption is not observed historical bid/ask.",
+    "Stress arms change admitted trade populations; cannot interpret net difference solely as same-trade cost sensitivity.",
+    "Two extra tick arms admit zero trades, so zero net is inactivity rather than robustness.",
+    "Negative results reject these specific fixed minute-price hypotheses under assumptions; do not prove all LH strategies unprofitable."
+  ],
+  "hashes": {
+    ".runtime/pork-imbalance-20261201/lh2701-serial-1m.csv": "f90daf1eaf6c4c6503680f45fb9a1e3f54de7674bb7bf2f8feee65f9e70bf409",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-01/candidate-proposal-fix/lh-minute-protocol.json": "5487b8f640f771953f6a1867d4c947c8f074eb99c872c1debb5494bb37f10254",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-12-01/candidate-proposal-fix/lh_minute_replay.py": "94995cdd649a58ce2859507398cd00fd8c60e2a1115447790d4a9bf888ba2555",
+    ".runtime/pork-imbalance-20261201/lh-minute-result.json": "8aa125e5a4ca6b8a745e84c2bf15a1f1a4017dce0adc062ac3d78234f49ae6a4"
+  }
+}

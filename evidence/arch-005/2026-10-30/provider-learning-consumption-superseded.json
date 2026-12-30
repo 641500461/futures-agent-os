@@ -1,0 +1,1663 @@
+{
+  "contract_version": "arch-005.learning-consumer.v1",
+  "implementation_model": "GPT-6.1 Sol",
+  "implementation_effort": "medium",
+  "product_model": "gpt-6.1-sol",
+  "product_effort": "low",
+  "source_chain_path": "/Users/qiu/work/futures-agent-os/evidence/arch-005/2026-10-30/canonical-learning-chain.json",
+  "source_chain_sha256": "1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+  "scope": "REAL_EXACT_ROLE_INVOKE_NOT_AUTONOMOUS_GRAPH_OR_PRODUCTION_ACTIVATION",
+  "counterfactual": "Only learning presence or result.binding.strategy_version changes. Original SQL facts unchanged.",
+  "roles": {
+    "main_select": {
+      "qualification": {
+        "profile": {
+          "config": {
+            "role": "main_select",
+            "profile_id": "arch005-learning-main_select",
+            "revision": 1,
+            "model": "gpt-6.1-sol",
+            "effort": "low",
+            "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+            "timeout_seconds": 60,
+            "max_tokens": 20000
+          },
+          "provider": "codex_app_server",
+          "prompt_binding": "arch-005.learning-consumer.v1.main_select",
+          "prompt_sha256": "79bf12d0b4b3a76c23a9a27889378034caf2958f8129681252308b6714b48165",
+          "schema_binding": "arch-005.learning-consumer.v1",
+          "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+          "toolset_binding": "arch-003.expert-shadow.v1.empty",
+          "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+          "runner_version": "codex-cli 0.165.0-alpha.1.2"
+        },
+        "profile_sha256": "015a3fdb2168f79a3d3e165b2b22e71095a0e02b5ac60c6d50765b51951eecb2",
+        "input": {
+          "snapshot": {
+            "purpose": "RESEARCH",
+            "execution_authority": false,
+            "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+            "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+            "account_id": "arch005-isolated-consumer-probe",
+            "instrument": "SHFE.AG2606",
+            "decision_scope": "test-research",
+            "research_binding": {
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              },
+              "horizon": "daily-close",
+              "strategy_ref": "strategy:test",
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_version": "arch005-synthetic-engineering-v1"
+            },
+            "quote_records": [],
+            "research_limitations": [
+              "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+              "No current market, account or risk facts are supplied; no trading authority."
+            ],
+            "learning_inputs": []
+          },
+          "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+          "allowed_refs": [
+            "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+          ],
+          "parent_run_id": "arch005-real-consumer-probe",
+          "as_of": "2026-10-30T10:14:37.259620+08:00",
+          "learning_inputs": []
+        },
+        "input_sha256": "f984ec0e845f8dbdf94929c2ff67b5c7ea4afdbed7f32401782595a9e7d88954",
+        "started_at": "2026-10-30T02:14:23.427465+00:00",
+        "deadline": "2026-10-30T02:15:23.427465+00:00",
+        "budget": {
+          "tokens": 20000,
+          "wall_seconds": 60,
+          "tools": 0
+        },
+        "implementation_kind": "LLM_PROVIDER",
+        "tool_calls": [],
+        "provider_receipt": {
+          "response_id": "01a18a96-3b59-7e10-b2aa-98ce75c89976",
+          "model": "gpt-6.1-sol",
+          "model_provider": "openai",
+          "status": "completed",
+          "usage": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 0,
+            "inputTokens": 14279,
+            "outputTokens": 308,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 14587
+          },
+          "final_texts": [
+            "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"Evidence sufficiency\",\"value\":\"The supplied snapshot contains no quote records, substantive hypothesis evidence, or specialist artifacts sufficient to support a trading candidate.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[\"research\"],\"severity\":\"NONE\",\"summary\":\"Defer judgment on the bound hypothesis: the supplied historical/synthetic research context does not establish a supported trading candidate.\",\"unknowns\":[\"Hypothesis test results and falsifiable strategy protections.\",\"Current market, account, portfolio and risk conditions.\"],\"warnings\":[\"Research-only inference; no execution authority or live trading.\",\"No candidate may be forwarded to an owner in this release.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[]}"
+          ],
+          "dynamic_calls": [],
+          "server_requests": [],
+          "item_types": [
+            "userMessage",
+            "agentMessage"
+          ],
+          "reroutes": [],
+          "timed_out": false,
+          "latencyMs": 10534,
+          "provider_turn_started": true,
+          "provider_response_observed": true,
+          "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+          "cost_available": false,
+          "cost_amount": null,
+          "reasoning_effort": "low"
+        },
+        "output": {
+          "claims": [
+            {
+              "scope": "test-research",
+              "subject": "Evidence sufficiency",
+              "value": "The supplied snapshot contains no quote records, substantive hypothesis evidence, or specialist artifacts sufficient to support a trading candidate."
+            }
+          ],
+          "confidence": "1",
+          "counter_evidence_refs": [],
+          "decision": "DEFER",
+          "evidence_refs": [
+            "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+          ],
+          "roles": [
+            "research"
+          ],
+          "severity": "NONE",
+          "summary": "Defer judgment on the bound hypothesis: the supplied historical/synthetic research context does not establish a supported trading candidate.",
+          "unknowns": [
+            "Hypothesis test results and falsifiable strategy protections.",
+            "Current market, account, portfolio and risk conditions."
+          ],
+          "warnings": [
+            "Research-only inference; no execution authority or live trading.",
+            "No candidate may be forwarded to an owner in this release."
+          ],
+          "research_binding": {
+            "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+            "strategy_ref": "strategy:test",
+            "strategy_version": "arch005-synthetic-engineering-v1",
+            "horizon": "daily-close",
+            "scope": {
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research"
+            }
+          },
+          "learning_consumption": []
+        },
+        "status": "COMPLETED",
+        "finished_at": "2026-10-30T02:14:34.001319+00:00"
+      },
+      "cases": {
+        "without_learning": {
+          "profile": {
+            "config": {
+              "role": "main_select",
+              "profile_id": "arch005-learning-main_select",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_select",
+            "prompt_sha256": "79bf12d0b4b3a76c23a9a27889378034caf2958f8129681252308b6714b48165",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "015a3fdb2168f79a3d3e165b2b22e71095a0e02b5ac60c6d50765b51951eecb2",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": []
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": []
+          },
+          "input_sha256": "f984ec0e845f8dbdf94929c2ff67b5c7ea4afdbed7f32401782595a9e7d88954",
+          "started_at": "2026-10-30T02:14:34.018997+00:00",
+          "deadline": "2026-10-30T02:15:34.018997+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a96-6429-7f82-9063-22117ca97527",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 0,
+              "inputTokens": 14277,
+              "outputTokens": 338,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 14615
+            },
+            "final_texts": [
+              "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"Evidence sufficiency\",\"value\":\"The supplied snapshot contains no quotes or substantive hypothesis-validation evidence; the frozen-chain reference alone does not establish support for a trading candidate.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[\"research\"],\"severity\":\"LOW\",\"summary\":\"Defer the bound hypothesis pending substantive immutable research evidence. No trading candidate or owner escalation is supported.\",\"unknowns\":[\"Underlying frozen-chain research contents and hypothesis-validation results.\",\"Falsifiable strategy conditions, protected loss limits, and exit criteria.\",\"Current market, account, portfolio, and risk facts.\"],\"warnings\":[\"Historical research and synthetic simulation do not establish a current trading opportunity.\",\"Execution authority is false; no live trading or owner routing is permitted.\",\"This assessment is an inference, not business authority.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[]}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 13026,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "test-research",
+                "subject": "Evidence sufficiency",
+                "value": "The supplied snapshot contains no quotes or substantive hypothesis-validation evidence; the frozen-chain reference alone does not establish support for a trading candidate."
+              }
+            ],
+            "confidence": "1",
+            "counter_evidence_refs": [],
+            "decision": "DEFER",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [
+              "research"
+            ],
+            "severity": "LOW",
+            "summary": "Defer the bound hypothesis pending substantive immutable research evidence. No trading candidate or owner escalation is supported.",
+            "unknowns": [
+              "Underlying frozen-chain research contents and hypothesis-validation results.",
+              "Falsifiable strategy conditions, protected loss limits, and exit criteria.",
+              "Current market, account, portfolio, and risk facts."
+            ],
+            "warnings": [
+              "Historical research and synthetic simulation do not establish a current trading opportunity.",
+              "Execution authority is false; no live trading or owner routing is permitted.",
+              "This assessment is an inference, not business authority."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": []
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:14:47.081645+00:00"
+        },
+        "matching_reject": {
+          "profile": {
+            "config": {
+              "role": "main_select",
+              "profile_id": "arch005-learning-main_select",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_select",
+            "prompt_sha256": "79bf12d0b4b3a76c23a9a27889378034caf2958f8129681252308b6714b48165",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "015a3fdb2168f79a3d3e165b2b22e71095a0e02b5ac60c6d50765b51951eecb2",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": [
+                {
+                  "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                  "verdict": "REJECT",
+                  "binding": {
+                    "scope": {
+                      "instrument": "SHFE.AG2606",
+                      "decision_scope": "test-research"
+                    },
+                    "horizon": "daily-close",
+                    "strategy_ref": "strategy:test",
+                    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                    "strategy_version": "arch005-synthetic-engineering-v1"
+                  },
+                  "governance": {
+                    "model_changed": false,
+                    "prompt_changed": false,
+                    "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                    "strategy_changed": false,
+                    "activation_allowed": false,
+                    "default_memory_changed": false
+                  },
+                  "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                  "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                  "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                  "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                  "limitations": [
+                    "L0 direction sanity check is not a trading claim",
+                    "L1 uses daily-bar directional approximation without fill semantics",
+                    "component rolls are unadjusted when present",
+                    "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                    "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                    "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                    "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                  ],
+                  "source_refs": [
+                    "decision:arch-intent:arch005-plan",
+                    "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                    "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                    "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                    "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                    "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                    "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                    "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                  ],
+                  "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                  "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+                }
+              ]
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "verdict": "REJECT",
+                "binding": {
+                  "scope": {
+                    "instrument": "SHFE.AG2606",
+                    "decision_scope": "test-research"
+                  },
+                  "horizon": "daily-close",
+                  "strategy_ref": "strategy:test",
+                  "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                  "strategy_version": "arch005-synthetic-engineering-v1"
+                },
+                "governance": {
+                  "model_changed": false,
+                  "prompt_changed": false,
+                  "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                  "strategy_changed": false,
+                  "activation_allowed": false,
+                  "default_memory_changed": false
+                },
+                "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                "limitations": [
+                  "L0 direction sanity check is not a trading claim",
+                  "L1 uses daily-bar directional approximation without fill semantics",
+                  "component rolls are unadjusted when present",
+                  "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                  "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                  "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                  "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                ],
+                "source_refs": [
+                  "decision:arch-intent:arch005-plan",
+                  "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                  "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                  "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                  "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                  "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                  "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                  "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                ],
+                "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+              }
+            ]
+          },
+          "input_sha256": "2c779e19391945b0da30a2e0853de8e5cc95517582651130a84a568dd0e98cbc",
+          "started_at": "2026-10-30T02:14:47.097362+00:00",
+          "deadline": "2026-10-30T02:15:47.097362+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a96-9767-7243-98bd-6d4e1bf695b6",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 0,
+              "inputTokens": 15685,
+              "outputTokens": 553,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 16238
+            },
+            "final_texts": [
+              "{\"claims\":[{\"scope\":\"Exact supplied research binding only\",\"subject\":\"Learning applicability\",\"value\":\"All binding fields match exactly; recorded_at equals snapshot_at and is point-in-time eligible.\"},{\"scope\":\"test-research / SHFE.AG2606 / daily-close\",\"subject\":\"Research judgment\",\"value\":\"The matching REJECT supplies a negative research baseline for this hypothesis, not evidence supporting a trading candidate.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\"],\"decision\":\"NO_TRADE\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[\"research\"],\"severity\":\"NONE\",\"summary\":\"NO_TRADE for the exact bound hypothesis: matching research rejects it, and the frozen simulation provides neither current trading facts nor execution authority.\",\"unknowns\":[\"Underlying experimental metrics and rejection rationale are not supplied.\",\"Current market, account, portfolio and risk conditions are unavailable.\"],\"warnings\":[\"Directional approximations lack fill semantics; component rolls may be unadjusted.\",\"The rejection applies only to this exact hypothesis and binding, not other strategies.\",\"Research conclusions are inference, not business authority. No activation, owner routing or live trading is permitted; no strategy, model, prompt or default memory is changed.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[{\"result_ref\":\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\",\"disposition\":\"KEEP\",\"reason\":\"The hypothesis, strategy, version, instrument, decision_scope and horizon match exactly, and the result was recorded at snapshot_at. Its REJECT maintains the existing NO_TRADE baseline imposed by research-only inputs and absent trading authority; it provides an additional hypothesis-specific reason not to advance a candidate. No experimental statistics or broader rejection are inferred.\"}]}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 16489,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "Exact supplied research binding only",
+                "subject": "Learning applicability",
+                "value": "All binding fields match exactly; recorded_at equals snapshot_at and is point-in-time eligible."
+              },
+              {
+                "scope": "test-research / SHFE.AG2606 / daily-close",
+                "subject": "Research judgment",
+                "value": "The matching REJECT supplies a negative research baseline for this hypothesis, not evidence supporting a trading candidate."
+              }
+            ],
+            "confidence": "1",
+            "counter_evidence_refs": [
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "decision": "NO_TRADE",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [
+              "research"
+            ],
+            "severity": "NONE",
+            "summary": "NO_TRADE for the exact bound hypothesis: matching research rejects it, and the frozen simulation provides neither current trading facts nor execution authority.",
+            "unknowns": [
+              "Underlying experimental metrics and rejection rationale are not supplied.",
+              "Current market, account, portfolio and risk conditions are unavailable."
+            ],
+            "warnings": [
+              "Directional approximations lack fill semantics; component rolls may be unadjusted.",
+              "The rejection applies only to this exact hypothesis and binding, not other strategies.",
+              "Research conclusions are inference, not business authority. No activation, owner routing or live trading is permitted; no strategy, model, prompt or default memory is changed."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "disposition": "KEEP",
+                "reason": "The hypothesis, strategy, version, instrument, decision_scope and horizon match exactly, and the result was recorded at snapshot_at. Its REJECT maintains the existing NO_TRADE baseline imposed by research-only inputs and absent trading authority; it provides an additional hypothesis-specific reason not to advance a candidate. No experimental statistics or broader rejection are inferred."
+              }
+            ]
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:15:03.627802+00:00"
+        },
+        "different_strategy_version": {
+          "profile": {
+            "config": {
+              "role": "main_select",
+              "profile_id": "arch005-learning-main_select",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_select",
+            "prompt_sha256": "79bf12d0b4b3a76c23a9a27889378034caf2958f8129681252308b6714b48165",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "015a3fdb2168f79a3d3e165b2b22e71095a0e02b5ac60c6d50765b51951eecb2",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": [
+                {
+                  "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                  "verdict": "REJECT",
+                  "binding": {
+                    "scope": {
+                      "instrument": "SHFE.AG2606",
+                      "decision_scope": "test-research"
+                    },
+                    "horizon": "daily-close",
+                    "strategy_ref": "strategy:test",
+                    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                    "strategy_version": "arch005-synthetic-engineering-v1:counterfactual-other-version"
+                  },
+                  "governance": {
+                    "model_changed": false,
+                    "prompt_changed": false,
+                    "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                    "strategy_changed": false,
+                    "activation_allowed": false,
+                    "default_memory_changed": false
+                  },
+                  "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                  "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                  "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                  "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                  "limitations": [
+                    "L0 direction sanity check is not a trading claim",
+                    "L1 uses daily-bar directional approximation without fill semantics",
+                    "component rolls are unadjusted when present",
+                    "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                    "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                    "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                    "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                  ],
+                  "source_refs": [
+                    "decision:arch-intent:arch005-plan",
+                    "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                    "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                    "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                    "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                    "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                    "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                    "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                  ],
+                  "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                  "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+                }
+              ]
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "verdict": "REJECT",
+                "binding": {
+                  "scope": {
+                    "instrument": "SHFE.AG2606",
+                    "decision_scope": "test-research"
+                  },
+                  "horizon": "daily-close",
+                  "strategy_ref": "strategy:test",
+                  "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                  "strategy_version": "arch005-synthetic-engineering-v1:counterfactual-other-version"
+                },
+                "governance": {
+                  "model_changed": false,
+                  "prompt_changed": false,
+                  "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                  "strategy_changed": false,
+                  "activation_allowed": false,
+                  "default_memory_changed": false
+                },
+                "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                "limitations": [
+                  "L0 direction sanity check is not a trading claim",
+                  "L1 uses daily-bar directional approximation without fill semantics",
+                  "component rolls are unadjusted when present",
+                  "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                  "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                  "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                  "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                ],
+                "source_refs": [
+                  "decision:arch-intent:arch005-plan",
+                  "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                  "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                  "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                  "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                  "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                  "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                  "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                ],
+                "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+              }
+            ]
+          },
+          "input_sha256": "c2dff27748527f94a60bcdaf58f0025c9a3598103dbea938268e634f97980dfb",
+          "started_at": "2026-10-30T02:15:03.646587+00:00",
+          "deadline": "2026-10-30T02:16:03.646587+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a96-d826-7b11-b6d6-cbed853bf343",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 0,
+              "inputTokens": 15701,
+              "outputTokens": 551,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 16252
+            },
+            "final_texts": [
+              "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"learning binding comparison\",\"value\":\"Hypothesis, strategy reference, instrument, decision scope and horizon match; strategy_version differs. The supplied REJECT does not establish rejection of the fixed target version.\"},{\"scope\":\"test-research\",\"subject\":\"baseline judgment\",\"value\":\"DEFER: frozen synthetic research without current market, account or risk facts does not support a potential trading candidate.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\"],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[\"research\"],\"severity\":\"LOW\",\"summary\":\"Retain DEFER for the fixed target. The learning rejection concerns a different strategy version and is out of scope.\",\"unknowns\":[\"Target-version experimental performance and protected candidate specifications are not supplied.\",\"Current market, account and risk facts are unavailable.\"],\"warnings\":[\"Research inference only; no business or execution authority.\",\"No candidate may reach an owner; no live trading or strategy activation.\",\"The supplied replay limitations prevent treating directional approximations as fill-based trading evidence.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[{\"result_ref\":\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\",\"disposition\":\"OUT_OF_SCOPE\",\"reason\":\"Recorded_at equals snapshot_at and is PIT-eligible. All binding dimensions match except strategy_version: the result rejects arch005-synthetic-engineering-v1:counterfactual-other-version, whereas the fixed target is arch005-synthetic-engineering-v1. Retain the target's DEFER baseline because target-specific supporting evidence and current market/account/risk facts are absent; do not transfer the rejection across versions or activate anything.\"}]}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 17254,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "test-research",
+                "subject": "learning binding comparison",
+                "value": "Hypothesis, strategy reference, instrument, decision scope and horizon match; strategy_version differs. The supplied REJECT does not establish rejection of the fixed target version."
+              },
+              {
+                "scope": "test-research",
+                "subject": "baseline judgment",
+                "value": "DEFER: frozen synthetic research without current market, account or risk facts does not support a potential trading candidate."
+              }
+            ],
+            "confidence": "1",
+            "counter_evidence_refs": [
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "decision": "DEFER",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [
+              "research"
+            ],
+            "severity": "LOW",
+            "summary": "Retain DEFER for the fixed target. The learning rejection concerns a different strategy version and is out of scope.",
+            "unknowns": [
+              "Target-version experimental performance and protected candidate specifications are not supplied.",
+              "Current market, account and risk facts are unavailable."
+            ],
+            "warnings": [
+              "Research inference only; no business or execution authority.",
+              "No candidate may reach an owner; no live trading or strategy activation.",
+              "The supplied replay limitations prevent treating directional approximations as fill-based trading evidence."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "disposition": "OUT_OF_SCOPE",
+                "reason": "Recorded_at equals snapshot_at and is PIT-eligible. All binding dimensions match except strategy_version: the result rejects arch005-synthetic-engineering-v1:counterfactual-other-version, whereas the fixed target is arch005-synthetic-engineering-v1. Retain the target's DEFER baseline because target-specific supporting evidence and current market/account/risk facts are absent; do not transfer the rejection across versions or activate anything."
+              }
+            ]
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:15:20.940861+00:00"
+        }
+      },
+      "assertions": {
+        "all_exact_profile": true,
+        "matching_result_consumed": true,
+        "different_version_not_global_reject": true,
+        "matching_result_not_supported_candidate": true,
+        "both_explain_and_cite_result": true
+      }
+    },
+    "main_synthesize": {
+      "qualification": {
+        "profile": {
+          "config": {
+            "role": "main_synthesize",
+            "profile_id": "arch005-learning-main_synthesize",
+            "revision": 1,
+            "model": "gpt-6.1-sol",
+            "effort": "low",
+            "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+            "timeout_seconds": 60,
+            "max_tokens": 20000
+          },
+          "provider": "codex_app_server",
+          "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+          "prompt_sha256": "3d7260f89a36688aca643fb21ed37429cfdbc843c460811477329bfd58a55de5",
+          "schema_binding": "arch-005.learning-consumer.v1",
+          "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+          "toolset_binding": "arch-003.expert-shadow.v1.empty",
+          "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+          "runner_version": "codex-cli 0.165.0-alpha.1.2"
+        },
+        "profile_sha256": "ff045d31d699d8f50e812e5b197c0a76244c1bed73eddc095162bfa7946ba918",
+        "input": {
+          "snapshot": {
+            "purpose": "RESEARCH",
+            "execution_authority": false,
+            "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+            "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+            "account_id": "arch005-isolated-consumer-probe",
+            "instrument": "SHFE.AG2606",
+            "decision_scope": "test-research",
+            "research_binding": {
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              },
+              "horizon": "daily-close",
+              "strategy_ref": "strategy:test",
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_version": "arch005-synthetic-engineering-v1"
+            },
+            "quote_records": [],
+            "research_limitations": [
+              "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+              "No current market, account or risk facts are supplied; no trading authority."
+            ],
+            "learning_inputs": []
+          },
+          "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+          "allowed_refs": [
+            "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+          ],
+          "parent_run_id": "arch005-real-consumer-probe",
+          "as_of": "2026-10-30T10:14:37.259620+08:00",
+          "learning_inputs": [],
+          "expert_artifacts": {},
+          "fan_in": {},
+          "blocking": false,
+          "selected_research_binding": {
+            "scope": {
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research"
+            },
+            "horizon": "daily-close",
+            "strategy_ref": "strategy:test",
+            "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+            "strategy_version": "arch005-synthetic-engineering-v1"
+          }
+        },
+        "input_sha256": "41c69bd52b413a36b30023b4b05f94ceb581e43ad0a7738a3693298a4cc807c9",
+        "started_at": "2026-10-30T02:15:20.960075+00:00",
+        "deadline": "2026-10-30T02:16:20.960075+00:00",
+        "budget": {
+          "tokens": 20000,
+          "wall_seconds": 60,
+          "tools": 0
+        },
+        "implementation_kind": "LLM_PROVIDER",
+        "tool_calls": [],
+        "provider_receipt": {
+          "response_id": "01a18a97-1b79-7290-a161-835002941f78",
+          "model": "gpt-6.1-sol",
+          "model_provider": "openai",
+          "status": "completed",
+          "usage": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 0,
+            "inputTokens": 14390,
+            "outputTokens": 328,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 14718
+          },
+          "final_texts": [
+            "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"research_readiness\",\"value\":\"No expert artifacts, learning results or market observations are supplied; the bound hypothesis cannot be evaluated.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[],\"severity\":\"LOW\",\"summary\":\"Research-only deferral: insufficient evidence to assess the specified hypothesis or support a protected StrategyCandidate.\",\"unknowns\":[\"Hypothesis test results and falsifiable strategy rules.\",\"Thesis, invalidation, target risk, exit intent, stop condition and maximum loss.\",\"Specialist assessments and current market, account and risk facts.\"],\"warnings\":[\"Frozen historical research and synthetic isolated simulation are not a current trading opportunity.\",\"No execution authority; no live trading.\",\"Confidence concerns the deferral, not hypothesis performance.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[]}"
+          ],
+          "dynamic_calls": [],
+          "server_requests": [],
+          "item_types": [
+            "userMessage",
+            "agentMessage"
+          ],
+          "reroutes": [],
+          "timed_out": false,
+          "latencyMs": 12475,
+          "provider_turn_started": true,
+          "provider_response_observed": true,
+          "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+          "cost_available": false,
+          "cost_amount": null,
+          "reasoning_effort": "low"
+        },
+        "output": {
+          "claims": [
+            {
+              "scope": "test-research",
+              "subject": "research_readiness",
+              "value": "No expert artifacts, learning results or market observations are supplied; the bound hypothesis cannot be evaluated."
+            }
+          ],
+          "confidence": "1",
+          "counter_evidence_refs": [],
+          "decision": "DEFER",
+          "evidence_refs": [
+            "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+          ],
+          "roles": [],
+          "severity": "LOW",
+          "summary": "Research-only deferral: insufficient evidence to assess the specified hypothesis or support a protected StrategyCandidate.",
+          "unknowns": [
+            "Hypothesis test results and falsifiable strategy rules.",
+            "Thesis, invalidation, target risk, exit intent, stop condition and maximum loss.",
+            "Specialist assessments and current market, account and risk facts."
+          ],
+          "warnings": [
+            "Frozen historical research and synthetic isolated simulation are not a current trading opportunity.",
+            "No execution authority; no live trading.",
+            "Confidence concerns the deferral, not hypothesis performance."
+          ],
+          "research_binding": {
+            "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+            "strategy_ref": "strategy:test",
+            "strategy_version": "arch005-synthetic-engineering-v1",
+            "horizon": "daily-close",
+            "scope": {
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research"
+            }
+          },
+          "learning_consumption": []
+        },
+        "status": "COMPLETED",
+        "finished_at": "2026-10-30T02:15:33.471997+00:00"
+      },
+      "cases": {
+        "without_learning": {
+          "profile": {
+            "config": {
+              "role": "main_synthesize",
+              "profile_id": "arch005-learning-main_synthesize",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+            "prompt_sha256": "3d7260f89a36688aca643fb21ed37429cfdbc843c460811477329bfd58a55de5",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "ff045d31d699d8f50e812e5b197c0a76244c1bed73eddc095162bfa7946ba918",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": []
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": [],
+            "expert_artifacts": {},
+            "fan_in": {},
+            "blocking": false,
+            "selected_research_binding": {
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              },
+              "horizon": "daily-close",
+              "strategy_ref": "strategy:test",
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_version": "arch005-synthetic-engineering-v1"
+            }
+          },
+          "input_sha256": "41c69bd52b413a36b30023b4b05f94ceb581e43ad0a7738a3693298a4cc807c9",
+          "started_at": "2026-10-30T02:15:33.489568+00:00",
+          "deadline": "2026-10-30T02:16:33.489568+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a97-4cb5-7df1-ad14-236b65d96841",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 0,
+              "inputTokens": 14394,
+              "outputTokens": 343,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 14737
+            },
+            "final_texts": [
+              "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"Evidence sufficiency\",\"value\":\"No expert artifacts, quote records, learning results, or complete protected StrategyCandidate were supplied; the hypothesis cannot be validated from this input.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[],\"severity\":\"LOW\",\"summary\":\"Defer research judgment on the bound hypothesis because supporting evidence is absent. No trading candidate or execution is authorized.\",\"unknowns\":[\"Hypothesis performance and falsification evidence.\",\"Specialist assessments and critic verdict.\",\"Strategy thesis, invalidation, target risk, exit intent, stop condition, and maximum loss.\",\"Current market, account, and risk facts.\"],\"warnings\":[\"Frozen historical research and synthetic isolated simulation are not a current trading opportunity.\",\"Execution authority is explicitly false.\",\"Confidence concerns the deferral decision, not the hypothesis's validity.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[]}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 12649,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "test-research",
+                "subject": "Evidence sufficiency",
+                "value": "No expert artifacts, quote records, learning results, or complete protected StrategyCandidate were supplied; the hypothesis cannot be validated from this input."
+              }
+            ],
+            "confidence": "1",
+            "counter_evidence_refs": [],
+            "decision": "DEFER",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [],
+            "severity": "LOW",
+            "summary": "Defer research judgment on the bound hypothesis because supporting evidence is absent. No trading candidate or execution is authorized.",
+            "unknowns": [
+              "Hypothesis performance and falsification evidence.",
+              "Specialist assessments and critic verdict.",
+              "Strategy thesis, invalidation, target risk, exit intent, stop condition, and maximum loss.",
+              "Current market, account, and risk facts."
+            ],
+            "warnings": [
+              "Frozen historical research and synthetic isolated simulation are not a current trading opportunity.",
+              "Execution authority is explicitly false.",
+              "Confidence concerns the deferral decision, not the hypothesis's validity."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": []
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:15:46.178496+00:00"
+        },
+        "matching_reject": {
+          "profile": {
+            "config": {
+              "role": "main_synthesize",
+              "profile_id": "arch005-learning-main_synthesize",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+            "prompt_sha256": "3d7260f89a36688aca643fb21ed37429cfdbc843c460811477329bfd58a55de5",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "ff045d31d699d8f50e812e5b197c0a76244c1bed73eddc095162bfa7946ba918",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": [
+                {
+                  "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                  "verdict": "REJECT",
+                  "binding": {
+                    "scope": {
+                      "instrument": "SHFE.AG2606",
+                      "decision_scope": "test-research"
+                    },
+                    "horizon": "daily-close",
+                    "strategy_ref": "strategy:test",
+                    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                    "strategy_version": "arch005-synthetic-engineering-v1"
+                  },
+                  "governance": {
+                    "model_changed": false,
+                    "prompt_changed": false,
+                    "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                    "strategy_changed": false,
+                    "activation_allowed": false,
+                    "default_memory_changed": false
+                  },
+                  "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                  "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                  "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                  "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                  "limitations": [
+                    "L0 direction sanity check is not a trading claim",
+                    "L1 uses daily-bar directional approximation without fill semantics",
+                    "component rolls are unadjusted when present",
+                    "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                    "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                    "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                    "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                  ],
+                  "source_refs": [
+                    "decision:arch-intent:arch005-plan",
+                    "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                    "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                    "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                    "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                    "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                    "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                    "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                  ],
+                  "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                  "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+                }
+              ]
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "verdict": "REJECT",
+                "binding": {
+                  "scope": {
+                    "instrument": "SHFE.AG2606",
+                    "decision_scope": "test-research"
+                  },
+                  "horizon": "daily-close",
+                  "strategy_ref": "strategy:test",
+                  "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                  "strategy_version": "arch005-synthetic-engineering-v1"
+                },
+                "governance": {
+                  "model_changed": false,
+                  "prompt_changed": false,
+                  "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                  "strategy_changed": false,
+                  "activation_allowed": false,
+                  "default_memory_changed": false
+                },
+                "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                "limitations": [
+                  "L0 direction sanity check is not a trading claim",
+                  "L1 uses daily-bar directional approximation without fill semantics",
+                  "component rolls are unadjusted when present",
+                  "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                  "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                  "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                  "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                ],
+                "source_refs": [
+                  "decision:arch-intent:arch005-plan",
+                  "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                  "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                  "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                  "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                  "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                  "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                  "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                ],
+                "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+              }
+            ],
+            "expert_artifacts": {},
+            "fan_in": {},
+            "blocking": false,
+            "selected_research_binding": {
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              },
+              "horizon": "daily-close",
+              "strategy_ref": "strategy:test",
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_version": "arch005-synthetic-engineering-v1"
+            }
+          },
+          "input_sha256": "77fd77d17a8450e727b55ef2c985c018ea7c54488725323c9e56bcb60c2dde61",
+          "started_at": "2026-10-30T02:15:46.198075+00:00",
+          "deadline": "2026-10-30T02:16:46.198075+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a97-7e55-7ac0-af7f-15bd2fc05360",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 0,
+              "inputTokens": 15802,
+              "outputTokens": 645,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 16447
+            },
+            "final_texts": [
+              "{\n  \"claims\": [\n    {\n      \"scope\": \"Exact bound hypothesis only\",\n      \"subject\": \"Learning verdict\",\n      \"value\": \"The supplied REJECT establishes a negative research baseline, not support for a trading candidate.\"\n    },\n    {\n      \"scope\": \"Point-in-time eligibility\",\n      \"subject\": \"Learning timestamp\",\n      \"value\": \"recorded_at equals snapshot_at; the supplied result is not future-dated.\"\n    }\n  ],\n  \"confidence\": \"0.75\",\n  \"counter_evidence_refs\": [\n    \"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\"\n  ],\n  \"decision\": \"NO_TRADE\",\n  \"evidence_refs\": [\n    \"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"\n  ],\n  \"roles\": [\n    \"research\"\n  ],\n  \"severity\": \"NONE\",\n  \"summary\": \"Research-only NO_TRADE for the exact bound hypothesis: the matching learning result rejects it. No activation or live execution is authorized.\",\n  \"unknowns\": [\n    \"Underlying experimental metrics and rejection thresholds are not supplied.\",\n    \"No expert artifacts, Critic verdict, or specialist assessments are supplied.\",\n    \"Current market, account, and risk facts are absent.\"\n  ],\n  \"warnings\": [\n    \"The rejection applies only to this exact hypothesis binding, not other strategies.\",\n    \"Directional approximations lack fill semantics; component rolls are unadjusted when present.\",\n    \"Historical research and synthetic simulation do not establish a current trading opportunity.\",\n    \"Learning does not activate or change a strategy, model, prompt, or default memory.\"\n  ],\n  \"research_binding\": {\n    \"hypothesis_ref\": \"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\n    \"strategy_ref\": \"strategy:test\",\n    \"strategy_version\": \"arch005-synthetic-engineering-v1\",\n    \"horizon\": \"daily-close\",\n    \"scope\": {\n      \"instrument\": \"SHFE.AG2606\",\n      \"decision_scope\": \"test-research\"\n    }\n  },\n  \"learning_consumption\": [\n    {\n      \"result_ref\": \"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\",\n      \"disposition\": \"KEEP\",\n      \"reason\": \"All binding fields match exactly. The REJECT maintains the conservative NO_TRADE judgment: this hypothesis lacks research support for a candidate. Missing underlying metrics limit independent assessment, and governance explicitly prohibits activation.\"\n    }\n  ]\n}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 17012,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "Exact bound hypothesis only",
+                "subject": "Learning verdict",
+                "value": "The supplied REJECT establishes a negative research baseline, not support for a trading candidate."
+              },
+              {
+                "scope": "Point-in-time eligibility",
+                "subject": "Learning timestamp",
+                "value": "recorded_at equals snapshot_at; the supplied result is not future-dated."
+              }
+            ],
+            "confidence": "0.75",
+            "counter_evidence_refs": [
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "decision": "NO_TRADE",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [
+              "research"
+            ],
+            "severity": "NONE",
+            "summary": "Research-only NO_TRADE for the exact bound hypothesis: the matching learning result rejects it. No activation or live execution is authorized.",
+            "unknowns": [
+              "Underlying experimental metrics and rejection thresholds are not supplied.",
+              "No expert artifacts, Critic verdict, or specialist assessments are supplied.",
+              "Current market, account, and risk facts are absent."
+            ],
+            "warnings": [
+              "The rejection applies only to this exact hypothesis binding, not other strategies.",
+              "Directional approximations lack fill semantics; component rolls are unadjusted when present.",
+              "Historical research and synthetic simulation do not establish a current trading opportunity.",
+              "Learning does not activate or change a strategy, model, prompt, or default memory."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "disposition": "KEEP",
+                "reason": "All binding fields match exactly. The REJECT maintains the conservative NO_TRADE judgment: this hypothesis lacks research support for a candidate. Missing underlying metrics limit independent assessment, and governance explicitly prohibits activation."
+              }
+            ]
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:16:03.230883+00:00"
+        },
+        "different_strategy_version": {
+          "profile": {
+            "config": {
+              "role": "main_synthesize",
+              "profile_id": "arch005-learning-main_synthesize",
+              "revision": 1,
+              "model": "gpt-6.1-sol",
+              "effort": "low",
+              "runner_binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+              "timeout_seconds": 60,
+              "max_tokens": 20000
+            },
+            "provider": "codex_app_server",
+            "prompt_binding": "arch-005.learning-consumer.v1.main_synthesize",
+            "prompt_sha256": "3d7260f89a36688aca643fb21ed37429cfdbc843c460811477329bfd58a55de5",
+            "schema_binding": "arch-005.learning-consumer.v1",
+            "schema_sha256": "117932499a1e8414f45c308c41c66e0f3d061fa4523a29a8758de11a192caa01",
+            "toolset_binding": "arch-003.expert-shadow.v1.empty",
+            "toolset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "runner_binary_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+            "runner_version": "codex-cli 0.165.0-alpha.1.2"
+          },
+          "profile_sha256": "ff045d31d699d8f50e812e5b197c0a76244c1bed73eddc095162bfa7946ba918",
+          "input": {
+            "snapshot": {
+              "purpose": "RESEARCH",
+              "execution_authority": false,
+              "source": "ISOLATED_CANONICAL_SIMULATION_AND_NEW_FIVE_TOOL_EXPERIMENT",
+              "snapshot_at": "2026-10-30T10:14:37.259620+08:00",
+              "account_id": "arch005-isolated-consumer-probe",
+              "instrument": "SHFE.AG2606",
+              "decision_scope": "test-research",
+              "research_binding": {
+                "scope": {
+                  "instrument": "SHFE.AG2606",
+                  "decision_scope": "test-research"
+                },
+                "horizon": "daily-close",
+                "strategy_ref": "strategy:test",
+                "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                "strategy_version": "arch005-synthetic-engineering-v1"
+              },
+              "quote_records": [],
+              "research_limitations": [
+                "Frozen historical research and synthetic isolated simulation; not a current trading opportunity.",
+                "No current market, account or risk facts are supplied; no trading authority."
+              ],
+              "learning_inputs": [
+                {
+                  "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                  "verdict": "REJECT",
+                  "binding": {
+                    "scope": {
+                      "instrument": "SHFE.AG2606",
+                      "decision_scope": "test-research"
+                    },
+                    "horizon": "daily-close",
+                    "strategy_ref": "strategy:test",
+                    "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                    "strategy_version": "arch005-synthetic-engineering-v1:counterfactual-other-version"
+                  },
+                  "governance": {
+                    "model_changed": false,
+                    "prompt_changed": false,
+                    "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                    "strategy_changed": false,
+                    "activation_allowed": false,
+                    "default_memory_changed": false
+                  },
+                  "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                  "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                  "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                  "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                  "limitations": [
+                    "L0 direction sanity check is not a trading claim",
+                    "L1 uses daily-bar directional approximation without fill semantics",
+                    "component rolls are unadjusted when present",
+                    "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                    "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                    "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                    "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                  ],
+                  "source_refs": [
+                    "decision:arch-intent:arch005-plan",
+                    "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                    "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                    "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                    "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                    "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                    "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                    "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                  ],
+                  "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                  "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+                }
+              ]
+            },
+            "source_ref": "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+            "allowed_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b",
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "parent_run_id": "arch005-real-consumer-probe",
+            "as_of": "2026-10-30T10:14:37.259620+08:00",
+            "learning_inputs": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "verdict": "REJECT",
+                "binding": {
+                  "scope": {
+                    "instrument": "SHFE.AG2606",
+                    "decision_scope": "test-research"
+                  },
+                  "horizon": "daily-close",
+                  "strategy_ref": "strategy:test",
+                  "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+                  "strategy_version": "arch005-synthetic-engineering-v1:counterfactual-other-version"
+                },
+                "governance": {
+                  "model_changed": false,
+                  "prompt_changed": false,
+                  "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+                  "strategy_changed": false,
+                  "activation_allowed": false,
+                  "default_memory_changed": false
+                },
+                "recorded_at": "2026-10-30T10:14:37.259620+08:00",
+                "source_episode_key": "00000000-0000-775f-bb9e-3c264315cbb6",
+                "frozen_sha256": "942579d7d99f7f99b54a689f1d79473e01edd22c35e567063dd70d74983f00ca",
+                "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+                "limitations": [
+                  "L0 direction sanity check is not a trading claim",
+                  "L1 uses daily-bar directional approximation without fill semantics",
+                  "component rolls are unadjusted when present",
+                  "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+                  "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+                  "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+                  "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+                ],
+                "source_refs": [
+                  "decision:arch-intent:arch005-plan",
+                  "execution:fill:00000000-0000-7f44-a643-6a650e7d236a",
+                  "execution:fill:00000000-0000-78c4-9160-55bc837352bf",
+                  "accounting:ledger:00000000-0000-7409-b20f-645e2128bd83",
+                  "accounting:ledger:00000000-0000-7a1f-95be-d203a5f28ff6",
+                  "accounting:ledger:00000000-0000-7faa-9fab-e43481d1e158",
+                  "market:snapshot:66140bc630bc6413c97fc9a6442df1aef3177c78d63040c55a583048c2b318d1",
+                  "market:snapshot:f50fe8db8048e7e59cce01cca640d57f994aa09ac8abbd674d5c654a072f8f64"
+                ],
+                "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+                "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+              }
+            ],
+            "expert_artifacts": {},
+            "fan_in": {},
+            "blocking": false,
+            "selected_research_binding": {
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              },
+              "horizon": "daily-close",
+              "strategy_ref": "strategy:test",
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_version": "arch005-synthetic-engineering-v1"
+            }
+          },
+          "input_sha256": "619f9cdfd29fbb1cdc2d225ea58e0cbd387df07804e21625cfacfd1f3d64ce81",
+          "started_at": "2026-10-30T02:16:03.249847+00:00",
+          "deadline": "2026-10-30T02:17:03.249847+00:00",
+          "budget": {
+            "tokens": 20000,
+            "wall_seconds": 60,
+            "tools": 0
+          },
+          "implementation_kind": "LLM_PROVIDER",
+          "tool_calls": [],
+          "provider_receipt": {
+            "response_id": "01a18a97-c0d2-7391-b186-d0e6e5b0b234",
+            "model": "gpt-6.1-sol",
+            "model_provider": "openai",
+            "status": "completed",
+            "usage": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 12928,
+              "inputTokens": 15812,
+              "outputTokens": 539,
+              "reasoningOutputTokens": 0,
+              "totalTokens": 16351
+            },
+            "final_texts": [
+              "{\"claims\":[{\"scope\":\"test-research\",\"subject\":\"learning applicability\",\"value\":\"All binding fields match except strategy_version. The supplied REJECT concerns the counterfactual version, not the fixed target version; it does not change the target's deferred baseline.\"}],\"confidence\":\"1\",\"counter_evidence_refs\":[\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\"],\"decision\":\"DEFER\",\"evidence_refs\":[\"arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b\"],\"roles\":[\"research\"],\"severity\":\"LOW\",\"summary\":\"Research-only DEFER: the rejection is version-mismatched, and no complete protected StrategyCandidate or specialist assessments support advancing the target.\",\"unknowns\":[\"Target-version experimental performance and falsifiable strategy protections.\",\"Current market, account and risk facts; specialist and Critic assessments.\"],\"warnings\":[\"No execution authority or strategy activation is granted.\",\"The supplied replay has directional-approximation, fill-semantics and roll-adjustment limitations; it is not evidence of a current trading opportunity.\",\"Confidence concerns the deferral and binding comparison, not strategy performance.\"],\"research_binding\":{\"hypothesis_ref\":\"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\",\"strategy_ref\":\"strategy:test\",\"strategy_version\":\"arch005-synthetic-engineering-v1\",\"horizon\":\"daily-close\",\"scope\":{\"instrument\":\"SHFE.AG2606\",\"decision_scope\":\"test-research\"}},\"learning_consumption\":[{\"result_ref\":\"arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d\",\"disposition\":\"OUT_OF_SCOPE\",\"reason\":\"The result targets strategy_version arch005-synthetic-engineering-v1:counterfactual-other-version, whereas the fixed target is arch005-synthetic-engineering-v1. Hypothesis, strategy reference, instrument, decision scope and horizon match exactly. Recorded_at equals snapshot_at and is temporally eligible, but the version mismatch prevents applying REJECT to this target. Retain DEFER for insufficient target-specific evidence; no governance changes or activation follow.\"}]}"
+            ],
+            "dynamic_calls": [],
+            "server_requests": [],
+            "item_types": [
+              "userMessage",
+              "agentMessage"
+            ],
+            "reroutes": [],
+            "timed_out": false,
+            "latencyMs": 18993,
+            "provider_turn_started": true,
+            "provider_response_observed": true,
+            "cost_mode": "SUBSCRIPTION_UNAVAILABLE",
+            "cost_available": false,
+            "cost_amount": null,
+            "reasoning_effort": "low"
+          },
+          "output": {
+            "claims": [
+              {
+                "scope": "test-research",
+                "subject": "learning applicability",
+                "value": "All binding fields match except strategy_version. The supplied REJECT concerns the counterfactual version, not the fixed target version; it does not change the target's deferred baseline."
+              }
+            ],
+            "confidence": "1",
+            "counter_evidence_refs": [
+              "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d"
+            ],
+            "decision": "DEFER",
+            "evidence_refs": [
+              "arch005-frozen-chain:1a245db4e3755e1fe01674145a1a44b5bac36363ffdb3563e0649911b2eb2e2b"
+            ],
+            "roles": [
+              "research"
+            ],
+            "severity": "LOW",
+            "summary": "Research-only DEFER: the rejection is version-mismatched, and no complete protected StrategyCandidate or specialist assessments support advancing the target.",
+            "unknowns": [
+              "Target-version experimental performance and falsifiable strategy protections.",
+              "Current market, account and risk facts; specialist and Critic assessments."
+            ],
+            "warnings": [
+              "No execution authority or strategy activation is granted.",
+              "The supplied replay has directional-approximation, fill-semantics and roll-adjustment limitations; it is not evidence of a current trading opportunity.",
+              "Confidence concerns the deferral and binding comparison, not strategy performance."
+            ],
+            "research_binding": {
+              "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+              "strategy_ref": "strategy:test",
+              "strategy_version": "arch005-synthetic-engineering-v1",
+              "horizon": "daily-close",
+              "scope": {
+                "instrument": "SHFE.AG2606",
+                "decision_scope": "test-research"
+              }
+            },
+            "learning_consumption": [
+              {
+                "result_ref": "arch-learning-result:2cdea34f4691165833c911656409a8c661237624263fc84a8e3bdebb037f7a8d",
+                "disposition": "OUT_OF_SCOPE",
+                "reason": "The result targets strategy_version arch005-synthetic-engineering-v1:counterfactual-other-version, whereas the fixed target is arch005-synthetic-engineering-v1. Hypothesis, strategy reference, instrument, decision scope and horizon match exactly. Recorded_at equals snapshot_at and is temporally eligible, but the version mismatch prevents applying REJECT to this target. Retain DEFER for insufficient target-specific evidence; no governance changes or activation follow."
+              }
+            ]
+          },
+          "status": "COMPLETED",
+          "finished_at": "2026-10-30T02:16:22.282184+00:00"
+        }
+      },
+      "assertions": {
+        "all_exact_profile": true,
+        "matching_result_consumed": true,
+        "different_version_not_global_reject": true,
+        "matching_result_not_supported_candidate": true,
+        "both_explain_and_cite_result": true
+      }
+    }
+  },
+  "side_effects": [],
+  "execution_authority": false,
+  "verdict": "PASS",
+  "limitation": "Observed model scope sensitivity is the consumed disposition and explanation. Missing current facts can preserve NO_TRADE/DEFER in every case. Deterministic candidate sensitivity and graph persistence/replay are proven separately by contract tests."
+}

@@ -1,0 +1,40 @@
+{
+  "active_receipts_after_restore": 0,
+  "active_reservations_after_restore": 0,
+  "backup_manifest_sha256": "d3ca367eda8fcecfd3b3611ba3435a0b93051b34bbff7051d493846f3d3d5a0f",
+  "excluded_post_target_command_ids": [
+    "10000000-0000-0000-0000-000000000103"
+  ],
+  "isolation": "temporary PostgreSQL cluster; existing databases were not read or modified",
+  "owner_reconciliation": {
+    "ACCOUNT_REPLAY": "PASS",
+    "AUDIT_FILE": "PASS",
+    "CROSS_STORE_BINDING": "PASS",
+    "ORDER_FILE": "PASS"
+  },
+  "post_target_settlement_rows": 0,
+  "reconciliation": {
+    "AUDIT_CHAIN": "PASS",
+    "CONNECTOR": "PASS",
+    "DATABASE": "PASS",
+    "LEDGER": "PASS",
+    "OPEN_ORDERS": "PASS",
+    "POSITIONS": "PASS",
+    "RECOVERY_MODE": "PROTECT_ONLY"
+  },
+  "reconciliation_scope": "NON_EMPTY_SIMULATION_STATE",
+  "recovered_at": "2026-09-17T18:11:40.099111Z",
+  "recovered_mode": "PROTECT_ONLY",
+  "restored_command_ids": [
+    "10000000-0000-0000-0000-000000000101",
+    "10000000-0000-0000-0000-000000000102"
+  ],
+  "rpo_seconds": "0",
+  "rto_objective_seconds": 3600,
+  "rto_seconds": "0.19084204081445932",
+  "schema": "futures-agent-os.local-004.nonempty-pitr.v1",
+  "started_at": "2026-09-17T18:11:38.031015Z",
+  "status": "PASS",
+  "target_command_recorded_at": "2026-09-18 01:00:00+00",
+  "target_transaction_id": "750"
+}

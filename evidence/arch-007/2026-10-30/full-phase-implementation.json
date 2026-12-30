@@ -1,0 +1,62 @@
+{
+  "schema_version": "arch007-full-phase-implementation/1",
+  "task": "ARCH-007",
+  "implemented_at": "2026-10-30T03:40:28.473437+00:00",
+  "implementation_identity": "/root/arch003_review_1028",
+  "configured_model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_observed_model": "NOT_EXPOSED",
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "uncommitted": true,
+  "scope": "Complete-plan proposal phase only. No producer state, production, Bot, authority expansion, orders, fills or ledger mutations.",
+  "api": {
+    "constructor": "FullPhaseCoordinator(engine,registry_path:Path,transport)",
+    "ready": "ready(*,account_id:str,decision_scope:str,strategy_ref:str,now:datetime)->bool",
+    "run": "run(*,run_id:UUID,snapshot:dict,candidate:dict,account_id:EntityId,strategy_ref:str,decision_scope:str,now:datetime)->dict"
+  },
+  "behavior": [
+    "Five newly qualified roles with independent strategy complete proposal, three parallel whole-subject reviews, Main exact-subject approval. No previous ARCH003/005 qualification reuse.",
+    "Exact scoped proposal-only activation; current prompt/schema/empty-tools/binaryhash/version/model/effort binding revalidated on each turn and all profiles before final return.",
+    "Requires frozen snapshot hash, exact research target, six completed candidate roles and six distinct artifact kinds plus typed scoped PIT portfolio/risk values. Missing inputs DEFER before any model turn.",
+    "No provider call holds a database transaction. Checkpoint commit and full-plan review recording verify original workflow lease/fence; whole phase150s and five calls/100000tokens/zero tools maximum.",
+    "Absolute structure stop, entry band, target risk, exit/time limit and replayable thesis predicate form the complete reviewed economic subject; Main cannot supply or rewrite intent. Review source references cover plan sources, Main cites all review refs.",
+    "Committed per-role receipts replay without new provider turns. Three persisted review producer refs are distinct and accepted by canonical verify_stored_plan_reviews.",
+    "Provider receives a compact economic candidate view (all immutable artifact refs and outputs, exact research binding and conflicts), with candidate_sha256 always bound to the entire original candidate. Upstream recursive provider traces/qualification inputs are retained in the existing journal and not repeatedly inserted into model context; runtime input shape change does not alter the qualified prompt/schema/profile."
+  ],
+  "checks": [
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch007_shadow_fullphase_20261030 uv run alembic upgrade head",
+      "result": "PASS",
+      "migration_head": "0033_arch_007_producer",
+      "new_disposable_database": true
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch007_shadow_fullphase_20261030 uv run pytest -o addopts= -q tests/contract/test_arch_007_full_phase.py tests/integration/test_arch_007_full_phase_postgresql.py",
+      "result": "PASS",
+      "passed": 17,
+      "skipped": 0,
+      "log": "evidence/arch-007/2026-10-30/full-phase-tests.log"
+    },
+    {
+      "command": "uv run mypy src/futures_agent_os/agent_orchestration/arch_full_phase.py",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run ruff check <four listed implementation/test paths>; uv run ruff format --check <same paths>",
+      "result": "PASS"
+    }
+  ],
+  "real_provider_evidence": "evidence/arch-007/2026-10-30/full-phase-qualification-revalidation.json",
+  "real_provider_evidence_scope": "Root performed five real current new-profile qualifications. This worker revalidated stored current profile/receipt/output with zero additional provider calls. Qualification outputs naturally DEFER; positive full-plan runtime is fixture-only and never claimed as live provider proof.",
+  "limitations": [
+    "Canonical owner must re-read current execution facts and apply producer generation/fence atomically after this proposal phase; this module grants no execution permission.",
+    "Interrupted read-only provider call before its checkpoint commits may repeat on recovery.",
+    "This subtask is not ARCH007 production cutover acceptance or ARCH008 full-trading-day evidence."
+  ],
+  "files_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": "90116409990d4f8f1aa29a0137da64548a648aa81bc0934a64f291bdd1f9367d",
+    "scripts/manage_arch_full_phase.py": "8c69688115500e2348ab372af88cd7048cf94c8271b2cb4bfc2f67dc8e676abc",
+    "tests/contract/test_arch_007_full_phase.py": "349e6bb6447d6cb808afe65b1f19f8c00f81f7441af92419099ad776843e335e",
+    "tests/integration/test_arch_007_full_phase_postgresql.py": "a805dfba38aa3a63ea01e89232ed59b36474b764c8d48ba370a5fe2a7fff8156"
+  }
+}

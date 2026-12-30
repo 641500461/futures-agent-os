@@ -1,0 +1,35 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "DISPOSABLE_DATABASE_DYNAMIC_DAILY_LIMIT_IMPLEMENTATION_NOT_LIVE_ACCEPTANCE",
+  "as_of": "2026-09-29 night to 2026-09-30 Asia/Shanghai",
+  "code_version": {
+    "head_short_sha": "51741fc",
+    "working_tree": "dirty, uncommitted; changes were not reset or committed"
+  },
+  "implementation": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "NOT_EXPOSED",
+    "schema": "0023_grok_006_daily_limits",
+    "scope": "Operator-reviewed economic rules and immutable daily-limit source policy; same exact-contract quote batch carries price and bounds; first Q4 daily fact, market event and cursor commit together; derived rule identity reuses first fact across same-day quotes and restart; conflicting bounds isolate symbol and cancel unfinished simulation OPEN orders; v1 static capture remains unchanged by default; restart refuses changed policy or missing future close coverage. No production rollout.",
+    "limit": "Tq quote bounds are observed with the quote, not independently exchange-published effective times. A conflicting later same-day bound stops that contract's Q4, so an open lot cannot receive a new simulated protective fill until a qualified reviewed path is restored. Persistent stop intent does not guarantee a fill during disconnection."
+  },
+  "verification": {
+    "disposable_database": "fao_grok006_dynamic_test_20260929; dropped after testing, pg_database count verified 0",
+    "migration": "Alembic 0022 to 0023 upgrade passed in the disposable database; production remained at 0022 during this implementation.",
+    "grok_integration": "76/76 passed after fixture cleanup fix; focused daily-limit integration expanded to 4/4 after independent review, including rollback and replay before commit.",
+    "contract": "Exact main-to-actual quote fake capture proves direct quote price and bounds; wrong direct identity or missing bounds rejects before Q2 write. Independent reviewer ran 49/49 focused contract tests.",
+    "make_check": "PASS: 1136 contract, 20 property, 2 schema compatibility, 1 unit; ruff format/check, mypy 199 source files, secret scan, health. Coordinator reran after initial secret-scan repair.",
+    "initial_test_failure_and_repair": "After new 0023 first_snapshot_id FK, combined integration run first failed 30 fixture setups because older fixtures deleted market_event before the new daily fact. Existing GROK fixtures now delete daily conflict/fact first when 0023 is present. Combined GROK integration rerun passed 76/76; failure is retained here rather than hidden.",
+    "initial_check_failure_and_repair": "First make check failed because a new fake quote test contained a literal test password detected by secret scan. Test input changed to the repository's nonliteral fixture form; secret scan and complete make check then passed."
+  },
+  "independent_review": {
+    "verdict": "ACCEPT_FOR_GROK_006_OFFLINE_DYNAMIC_DAILY_LIMIT_SLICE_ONLY",
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "NOT_EXPOSED",
+    "verification": "Initial independent disposable PostgreSQL 3/3 focused integration and 49/49 focused contract passed; after one rollback/replay test was added, the same independent reviewer used another disposable database for 4/4 focused integration and git diff --check passed. Both disposable databases were deleted; no production write.",
+    "scope_limit": "Acceptance does not cover production schema/release deployment, a real Bot OPEN, actual later Q4 fill and close, production review, or hypothesis experiment validation."
+  },
+  "deployment_state": "Production database/service/rule file and dedicated Bot were not changed by this offline slice. Keep account paused and current production rules close-only until rollout review and safe live conditions are met.",
+  "remaining_field_acceptance": "Real dedicated Bot OPEN on fresh production Q4, later real quote-driven fill and close, real Bot production review, one supported hypothesis experiment and GROK-007 routine/control field evidence remain outstanding. GROK-006 and GROK-007 stay IN_PROGRESS."
+}

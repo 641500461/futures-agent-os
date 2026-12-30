@@ -1,0 +1,178 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-23",
+  "local_zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "escalated_model": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "operator_boundary": "Current project only, deterministic research. The weekly additions read existing records and publish local views. No order or service changes, no model review call, no operational database writes, no new schedule and no external publication."
+  },
+  "commits": {
+    "base": "02ab0d4",
+    "priority_report": "3516780",
+    "pre_collection_design": "73741d4",
+    "estimators": "3417d0a",
+    "discovery": "a2340f5",
+    "annual_freezes": {
+      "2023": "09a7584",
+      "2024": "c243a23",
+      "2025": "cd83752",
+      "2026": "b73cca1"
+    },
+    "confirmation": "bea44d8",
+    "capacity_plan": "a35ea68",
+    "capacity_view": "e85268a",
+    "joint_plan": "0dd76e1",
+    "results_and_carry_plan": "a2c344f",
+    "numeric_release": "a4d887f",
+    "friday_reconciliation": "d700513"
+  },
+  "scope": {
+    "decision": "pure_script",
+    "mode": "Historical intraday and swing studies, plus new data tracking of three earlier fixed rules. No AI approvals or promotions. Annual ridge uses market features and preceding complete years.",
+    "products": [
+      "DCE.pp",
+      "CZCE.CF",
+      "DCE.c",
+      "SHFE.fu",
+      "SHFE.au",
+      "SHFE.cu",
+      "DCE.lh",
+      "DCE.i",
+      "DCE.m",
+      "DCE.y"
+    ],
+    "first": "2021-01-04",
+    "first_lh": "2021-01-11",
+    "last": "2026-12-21",
+    "warmup_per_product": 62,
+    "source": "TqSdk 3.10.2. Sequential historical main delivery windows with prior-day main mapping. See use.json, collection.json, coverage.csv and rolls.csv. No ticks, no pre-2021 warmup and no raw feed persistence.",
+    "periods": "Prior 14:45 one- and five-minute checkpoints, five-minute executions and aggregated 15 and 60 minute inputs, native daily and completed weekly references as needed.",
+    "cost": "One lot per leg, 1,000,000 CNY starting equity, dated 2026-12-22 fee and margin assumptions, dated soybean oil tick. Base adverse one tick each way. Stress two each way, double fees except quadruple iron ore. Daily close drawdown."
+  },
+  "coverage": {
+    "batches": 24,
+    "attempts": 24,
+    "exchange_days": 1446,
+    "product_days": 14455,
+    "dated_mains": 285,
+    "rolls": 275,
+    "main_5m": 1046967,
+    "zero_volume_5m": 4,
+    "main_15m": 348989,
+    "eligible_clocks": 40518,
+    "derived_path_checks": 540248
+  },
+  "results": {
+    "fixed": 100,
+    "annual_estimators": 50,
+    "annual_scoring_from": 2023,
+    "active_side_fits": 392,
+    "possible_side_fits": 400,
+    "base_trades": 12461,
+    "overnight_trades": 3049,
+    "gross_positive": 73,
+    "after_fee_positive": 58,
+    "net_positive": 29,
+    "stress_positive": 8,
+    "positive_without_best_three": 1,
+    "stress_positive_without_best_three": 0,
+    "base_realized_over_budget": 85,
+    "economic_pass": 0,
+    "full_pass": 0,
+    "account_scenarios_including_10_annual_choices": 1440,
+    "charges_reconciled_in_all_cases": 105937,
+    "base_trades_including_10_annual_choices": 12498,
+    "annual_choices": "One selection in 40 opportunities. DCE.m in 2023, 37 closes net -1771 CNY. All other decisions stayed flat.",
+    "diagnostic_confirmation": {
+      "books": 44,
+      "scenarios": 396,
+      "base_trades": 7283,
+      "economic_pass": 0
+    },
+    "synchronized_diagnostic": "Within each fixed or annual group all policies share the same draws by day for block sizes 10 and 20. 20,000 draws each, separate 100,000-draw marginal diagnostics. No primary candidate passed both lengths. No screen depends on favourable interpretation of inference.",
+    "gap_reserve": "Post-study check, 2023 onward, 60 fixed swing strategies, 720 book scenarios, 8,672 base trades. Losses above plan 30 unadjusted vs 2 when reserved or redirected to an existing intraday path. Neither version retained any positive strategy after dropping the best three wins. No production changes."
+  },
+  "weekly": {
+    "profile": "arch008-specialized-c275905-v1",
+    "first_score": {
+      "DCE.pp/band": "2026-12-24",
+      "DCE.c/retake": "2026-12-24",
+      "SHFE.fu/fu_pp": "2026-12-25",
+      "shared_comparisons": "2026-12-25"
+    },
+    "first_friday": "2026-12-25",
+    "earliest_due": "2026-12-26",
+    "state": "WAITING",
+    "forward_days_scored": 0,
+    "local_check": "Existing 86400-second maintenance entry loaded and enabled. Ran its weekly check separately and verified local state. The entry processes up to four finished weeks oldest-first. No extra history requests for priority views. The existing 72 primary and 70 retry profiles remain.",
+    "paths": [
+      ".runtime/arch008-weekly/weekly.md",
+      ".runtime/arch008-weekly/priority.csv",
+      ".runtime/arch008-weekly/priority-capacity.csv",
+      ".runtime/arch008-weekly/status.json"
+    ],
+    "historical": {
+      "fridays": 311,
+      "through": "2026-12-18",
+      "individual_checks": 1866,
+      "shared_checks": 1866,
+      "shared_open": 676,
+      "diagnostic": "Three independent accounts and separate same-capital alternatives. Never sum individual profits. Shared retry net CNY 18567.55 of which 12514.38 in 2026. Standalone fuel retry under stress in 2021-25 net -1150.32 CNY."
+    },
+    "recovery": "2022-09-23 to 2022-10-14 offline replay. Disrupted the third week, recovered the holiday and final week. Four receipts, Markdown, status and all four CSVs identical to uninterrupted processing. No additional reads on repeat and verification."
+  },
+  "reproduction": {
+    "directory": "Repository root, matching virtual environment and Node.js on PATH. Committed derived receipts suffice for the study. No network or live state needed for either offline verification command.",
+    "versions": {
+      "Python": "3.14.3",
+      "numpy": "2.5.3",
+      "TqSdk": "3.10.2",
+      "pytest": "8.4.2",
+      "Node": "22.22.1",
+      "ruff": "0.16.3",
+      "mypy": "1.20.2"
+    },
+    "offline": [
+      ".venv/bin/python -B evidence/arch-008/2026-12-23/session-study/verify_session.py",
+      ".venv/bin/python -B evidence/arch-008/2026-12-23/specialized/verify_specialized.py"
+    ],
+    "local_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "origin_only": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/session-study/session_collect.py --through 24",
+    "origin_note": "Already completed with local read-only entitlement and earlier project inputs. Do not rerun the online command for an offline review.",
+    "regression_environment": "Clean git archive with its own src first on PYTHONPATH and the project virtual environment. No FAO_DATABASE_URL or FAO_BAR_TEST_DATABASE_URL. Existing project-local captures are listed below relative to the operator's project root. No order permissions or production database required.",
+    "test_inputs": {
+      "FAO_ARCH008_MODEL_VIEW_CAPTURE": ".runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json",
+      "FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS": ".runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json"
+    },
+    "checks": [
+      "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' -q tests/contract tests/unit tests/property",
+      ".venv/bin/ruff check src scripts tests evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+      ".venv/bin/ruff format --check evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py",
+      "MYPYPATH=src .venv/bin/mypy --cache-dir=/dev/null src scripts/prune_grok_quote_data.py tests/contract/test_weekly_maintenance.py",
+      "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py"
+    ],
+    "observed": [
+      "a4d887f clean git archive passed complete offline replay and 143 targeted tests. Full repository scanner exited 0. Clean regression 3,004 passed with local socket fixtures, no production connection.",
+      "Prior specialized study rechecked with 69 tests. d700513 adds Friday cash reconciliation, a test, two more byte comparisons and pre-2026 analysis. 144 targeted tests passed alongside CSV readback, Ruff including formatting of 92 files and mypy on 275 source files.",
+      "Offline Node checks of 11 pages, 320 selections, 960 curves and 12,498 distinct base trade records in overview and product pages. Script and DOM interactions only, no visual browser review."
+    ]
+  },
+  "limitations": [
+    "History was already examined in prior work. Annual timing and resampling do not provide independent market data. 2026 is incomplete. No evidence of stable future profit or promotion eligibility.",
+    "Fees are a snapshot. K-line fills do not model queues. Daily drawdown omits intraday excursions. Gaps may exceed intended losses.",
+    "First live closed week, independent review and natural simulated fills with subsequent review remain pending. No service or gate changes."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "arch008-independent-technical-wire-repair-replay-gate/1",
+  "reviewed_at": "2026-11-06T04:01:41.518600+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "READY_FOR_ONE_EXPLICIT_TECHNICAL_WIRE_REPAIR_REPLAY_ONLY",
+  "scope": "TECHNICAL_WIRE_REPAIR_REPLAY_ONE_OFF_RESEARCH_NOT_RUNTIME_QUALIFICATION",
+  "task_status": "IN_PROGRESS_PENDING",
+  "new_command_ref": ".runtime/arch008-research-inputs/current-native-command-20261106-wire-repair.json",
+  "new_preflight_ref": ".runtime/arch008-research-inputs/current-native-20261106-wire-repair-preflight.json",
+  "new_source_freeze_ref": ".runtime/arch008-research-inputs/current-critical-freeze-20261106-wire-repair.json",
+  "new_request_sha_prefix7": "cd71ebf",
+  "original_failed_attempt_ref": ".runtime/arch008-research-inputs/current-native-20261106-v1/catalog.run.json",
+  "original_request_sha_prefix7": "e9c5922",
+  "repair_source_review_ref": "evidence/arch-008/2026-11-06/research-inputs/independent-native-wire-repair-review.json",
+  "separate_qualification_observation_ref": "evidence/arch-008/2026-11-06/research-inputs/independent-refresh-qualification-observation.json",
+  "policy_scope_review_ref": "evidence/arch-008/2026-11-06/research-inputs/independent-technical-replay-scope-review.json",
+  "reason": "Confirmed unsupported wire-schema construct corrected with equivalent local family/direction enforcement; first attempt yielded provider failed/null usage/no usable output. Exact historical provider error not retained and not claimed recovered.",
+  "same_frozen_research_inputs": {
+    "stage_sha_prefix7": "81f7b4f",
+    "observations": "exact same40 rowsSep3\u2013Nov5",
+    "episode_asof": "2026-11-06T03:25:18.737293Z",
+    "policy_source_sha_prefix7": "649e542",
+    "policy_criteria_threshold_directions_cost_horizon_unchanged": true,
+    "target_close": "2026-11-06T15:00:00+08:00"
+  },
+  "bounds": {
+    "new_attempts": 1,
+    "current_window_total_attempts_including_original_failed": 2,
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "timeout_seconds": 60,
+    "requested_output_tokens": 4000,
+    "observed_total_token_limit": 20000,
+    "provider_hard_cap": "NOT_EXPOSED",
+    "tools": [],
+    "automatic_retry": false,
+    "third_attempt_allowed": false,
+    "DECLINE_accepted": true,
+    "new_output_and_run_paths_absent": true,
+    "immutable_runner_hash_verified": true
+  },
+  "preservation_and_import": [
+    "Original failed attempt remains FAILED/usageUNKNOWN, not DECLINE; second attempt is append-only linked repair provenance.",
+    "Worker must import both attempt facts plus this explicit technical repair authorization and final outcome, consuming same-window budget; never auto-rerun UNKNOWN.",
+    "No parameter/source-window/evidence/outcome search or alternate-hypothesis retries authorized."
+  ],
+  "exclusions": [
+    "No deterministic experiment execution before genuine output freeze and independent review.",
+    "No source fetch, SQL publication, runtime activation, service installation, Mandate/Mode/trading action or ARCH008 completion."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

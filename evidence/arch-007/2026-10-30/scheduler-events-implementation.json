@@ -1,0 +1,28 @@
+{
+  "configured_implementation_model": "GPT-6.1 Sol",
+  "configured_reasoning_effort": "medium",
+  "actual_provider_model": "NOT_EXPOSED_BY_AGENT_RUNTIME",
+  "source_hashes": "scheduler-events-source-hashes.json",
+  "scope": "ARCH007 reconnect existing ARCH002 source ingress/recovery only",
+  "migration_added": false,
+  "capture_or_owner_source_changed": false,
+  "production_changes_by_implementation": false,
+  "tests": {
+    "passed": 7,
+    "failed": 0,
+    "log": "scheduler-events-tests-final.log"
+  },
+  "ruff": "scheduler-events-ruff.log",
+  "mypy": "scheduler-events-mypy.log",
+  "non_llm_trace_key": "arch007:producer-claim",
+  "non_llm_implementation_kind": "DETERMINISTIC_PRODUCER_FENCE",
+  "operational_boundary": "Root controls paused guarded market-service stop/start after independent review and global checks. No new Bot routine or authority.",
+  "phase_recovery_gate": "Actual recovery clock must remain in original pinned continuous phase; no new Main from an already-frozen fresh snapshot after phase end.",
+  "owner_health_scheduler_regression": {
+    "passed": 31,
+    "failed": 0,
+    "log": "scheduler-owner-health-regression.log",
+    "source_revision": "Before single-row producer-pin race fix; independent final review reruns combined regression."
+  },
+  "producer_pin_race_fix": "Claim and generation timestamp are derived from the same binding row. A concurrent transition cannot mix old timestamp with new claim; owner still rejects stale generation."
+}

@@ -1,0 +1,40 @@
+{
+  "task": "ARCH-008",
+  "status": "DAILY_RECAP_ACTIVE",
+  "observed_at": "2026-12-09 14:32:35.492329+08:00",
+  "old_pid": 95927,
+  "pid": 7900,
+  "daily_recap_at": "15:10 Asia/Shanghai",
+  "previous_24h": {
+    "recap": 10,
+    "other": 3,
+    "total": 13
+  },
+  "last_24h_post_reload": [
+    {
+      "kind": "EVENT",
+      "delivery_state": "DELIVERED",
+      "count": 3
+    },
+    {
+      "kind": "RECAP",
+      "delivery_state": "DELIVERED",
+      "count": 9
+    }
+  ],
+  "daily_existing_cursor_retained": true,
+  "main_config_and_process_equal": true,
+  "feishu_route_and_plist_equal": true,
+  "complete_startup_marker": true,
+  "established_https_observed_before_readback": true,
+  "manual_test_messages": 0,
+  "tests": {
+    "targeted": 116,
+    "isolated_postgresql_source_projection": 1,
+    "actual_source_read_only_preview": true
+  },
+  "natural_daily_provider_receipt": "PENDING_15_10",
+  "independent_review_sha256": "960cf290686c2695e72851f7d11fbd306ded62017ed57f4a65d37e1df90c685a",
+  "coordinator_model": "gpt-6.2-sol",
+  "coordinator_effort": "NOT_EXPOSED"
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "GROK-006",
+  "checked_at": "2026-10-08T15:36:00+08:00",
+  "source": "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20261008.dat",
+  "source_sha256_prefix_8": "42cf6b8b",
+  "source_report_date": "20261008",
+  "source_update_date": "20261008 15:35:00",
+  "exact_contract_rows": {
+    "ag2612": {
+      "TRADEFEERATION": "0.00005",
+      "TRADEFEEUNIT": "0",
+      "HTRADEFEERATIO": "0.000025",
+      "HTRADEFEEUNIT": "0",
+      "DISCOUNTRATE": "1",
+      "LONGMARGINRATIO": "0.21",
+      "SHORTMARGINRATIO": "0.21",
+      "SPEC_LONGMARGINRATIO": "0.22",
+      "SPEC_SHORTMARGINRATIO": "0.22"
+    },
+    "au2612": {
+      "TRADEFEERATION": "0",
+      "TRADEFEEUNIT": "20",
+      "HTRADEFEERATIO": "0",
+      "HTRADEFEEUNIT": "10",
+      "DISCOUNTRATE": "0",
+      "LONGMARGINRATIO": "0.15",
+      "SHORTMARGINRATIO": "0.15",
+      "SPEC_LONGMARGINRATIO": "0.16",
+      "SPEC_SHORTMARGINRATIO": "0.16"
+    }
+  },
+  "interpretation_limit": "This is the exchange-published October 8 post-settlement row. A later trading date may differ; a training simulation may use conservative fixed assumptions only when labeled as assumptions, never as a claim about current exchange terms. Daily absolute price bounds still come from the exact-contract live quote."
+}

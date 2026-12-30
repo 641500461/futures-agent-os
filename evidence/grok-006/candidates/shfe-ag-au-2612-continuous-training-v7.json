@@ -1,0 +1,938 @@
+{
+  "schema_version": "tqsdk-economic-daily-limit-release-v1",
+  "release_version": 7,
+  "policy": {
+    "policy_id": "operator-training-tq-quote-source-2026-10-09-v6",
+    "version": 2,
+    "effective": {
+      "from": "2026-10-09",
+      "until": "2026-10-10"
+    },
+    "protection_until": "2026-10-09",
+    "provenance": {
+      "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+      "acquired_at": "2026-10-08T07:37:00Z",
+      "source_published_at": null,
+      "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+    },
+    "source_ref": "tqsdk:quote:v1"
+  },
+  "historical_policies": [
+    {
+      "policy_id": "october-8-day-only-tq-daily-limit-candidate-v2",
+      "version": 1,
+      "effective": {
+        "from": "2026-10-08",
+        "until": "2026-10-09"
+      },
+      "protection_until": "2026-10-08",
+      "provenance": {
+        "source_ref": "operator-simulation:october-8-close-only-candidate-v2",
+        "acquired_at": "2026-10-07T16:00:00Z",
+        "source_published_at": null,
+        "source_revision": "shfe-settlement-20260930-acf863ab;holiday-327;product-rules-20260101;day-only-close-only"
+      },
+      "source_ref": "tqsdk:quote:v1"
+    }
+  ],
+  "future_policies": [
+    {
+      "policy_id": "operator-training-tq-quote-source-2026-10-12-v6",
+      "version": 3,
+      "effective": {
+        "from": "2026-10-12",
+        "until": "2026-10-13"
+      },
+      "protection_until": "2026-10-12",
+      "provenance": {
+        "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+        "acquired_at": "2026-10-08T07:37:00Z",
+        "source_published_at": null,
+        "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+      },
+      "source_ref": "tqsdk:quote:v1"
+    },
+    {
+      "policy_id": "operator-training-tq-quote-source-continuous-v7",
+      "version": 4,
+      "effective": {
+        "from": "2026-10-13",
+        "until": "2026-12-16"
+      },
+      "protection_until": "2026-12-15",
+      "provenance": {
+        "source_ref": "operator-simulation:continuous-ag-training-quote-source-v7",
+        "acquired_at": "2026-10-09T20:30:02Z",
+        "source_published_at": null,
+        "source_revision": "local-training-hypothesis-v7;fresh-q4-numeric-limits-only"
+      },
+      "source_ref": "tqsdk:quote:v1"
+    }
+  ],
+  "economic_rules": [
+    {
+      "actual_contract": "SHFE.ag2612",
+      "version": 5,
+      "effective": {
+        "from": "2026-10-08",
+        "until": "2026-10-09"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:october-8-close-only-candidate-v2",
+        "acquired_at": "2026-10-07T16:00:00Z",
+        "source_published_at": null,
+        "source_revision": "shfe-settlement-20260930-acf863ab;holiday-327;product-rules-20260101;day-only-close-only"
+      },
+      "multiplier": {
+        "amount": "15",
+        "unit": "kg/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1",
+        "currency": "CNY",
+        "unit": "CNY/kg",
+        "scale": 0
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.22",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.22",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-10-08",
+        "close_only_from": "2026-10-08"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "9000",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "500",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "9000",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.au2612",
+      "version": 5,
+      "effective": {
+        "from": "2026-10-08",
+        "until": "2026-10-09"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:october-8-close-only-candidate-v2",
+        "acquired_at": "2026-10-07T16:00:00Z",
+        "source_published_at": null,
+        "source_revision": "shfe-settlement-20260930-acf863ab;holiday-327;product-rules-20260101;day-only-close-only"
+      },
+      "multiplier": {
+        "amount": "1000",
+        "unit": "g/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "0.02",
+        "currency": "CNY",
+        "unit": "CNY/g",
+        "scale": 2
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.18",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.18",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "0.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-10-08",
+        "close_only_from": "2026-10-08"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "9000",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "500",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "9000",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.ag2612",
+      "version": 6,
+      "effective": {
+        "from": "2026-10-09",
+        "until": "2026-10-10"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+        "acquired_at": "2026-10-08T07:37:00Z",
+        "source_published_at": null,
+        "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+      },
+      "multiplier": {
+        "amount": "15",
+        "unit": "kg/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1",
+        "currency": "CNY",
+        "unit": "CNY/kg",
+        "scale": 0
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.22",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.22",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": true,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.ag2612",
+      "version": 7,
+      "effective": {
+        "from": "2026-10-12",
+        "until": "2026-10-13"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+        "acquired_at": "2026-10-08T07:37:00Z",
+        "source_published_at": null,
+        "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+      },
+      "multiplier": {
+        "amount": "15",
+        "unit": "kg/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1",
+        "currency": "CNY",
+        "unit": "CNY/kg",
+        "scale": 0
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.22",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.22",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.au2612",
+      "version": 6,
+      "effective": {
+        "from": "2026-10-09",
+        "until": "2026-10-10"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+        "acquired_at": "2026-10-08T07:37:00Z",
+        "source_published_at": null,
+        "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+      },
+      "multiplier": {
+        "amount": "1000",
+        "unit": "g/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "0.02",
+        "currency": "CNY",
+        "unit": "CNY/g",
+        "scale": 2
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.18",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.18",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.au2612",
+      "version": 7,
+      "effective": {
+        "from": "2026-10-12",
+        "until": "2026-10-13"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:ag2612-one-lot-training-hypothesis-v6",
+        "acquired_at": "2026-10-08T07:37:00Z",
+        "source_published_at": null,
+        "source_revision": "training-hypothesis-v6;shfe-settlement-20261008-42cf6b8b;v5-preserved"
+      },
+      "multiplier": {
+        "amount": "1000",
+        "unit": "g/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "0.02",
+        "currency": "CNY",
+        "unit": "CNY/g",
+        "scale": 2
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.18",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.18",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.ag2612",
+      "version": 8,
+      "effective": {
+        "from": "2026-10-13",
+        "until": "2026-12-16"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:continuous-ag-training-economic-assumptions-v7",
+        "acquired_at": "2026-10-09T20:30:02Z",
+        "source_published_at": null,
+        "source_revision": "old-v6-economic-values-as-local-simulation-training-assumptions;not-current-exchange-facts"
+      },
+      "multiplier": {
+        "amount": "15",
+        "unit": "kg/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "1",
+        "currency": "CNY",
+        "unit": "CNY/kg",
+        "scale": 0
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.22",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.22",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        },
+        "close_today": {
+          "basis": "NOTIONAL_RATE",
+          "per_lot": null,
+          "notional_rate": {
+            "value": "0.00005",
+            "scale": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    },
+    {
+      "actual_contract": "SHFE.au2612",
+      "version": 8,
+      "effective": {
+        "from": "2026-10-13",
+        "until": "2026-12-16"
+      },
+      "provenance": {
+        "source_ref": "operator-simulation:continuous-ag-training-economic-assumptions-v7",
+        "acquired_at": "2026-10-09T20:30:02Z",
+        "source_published_at": null,
+        "source_revision": "old-v6-economic-values-as-local-simulation-training-assumptions;not-current-exchange-facts"
+      },
+      "multiplier": {
+        "amount": "1000",
+        "unit": "g/lot",
+        "scale": 0
+      },
+      "tick_size": {
+        "amount": "0.02",
+        "currency": "CNY",
+        "unit": "CNY/g",
+        "scale": 2
+      },
+      "minimum_order_quantity": {
+        "amount": "1",
+        "unit": "lot",
+        "scale": 0
+      },
+      "margin": {
+        "initial": {
+          "value": "0.18",
+          "scale": 2
+        },
+        "maintenance": {
+          "value": "0.18",
+          "scale": 2
+        }
+      },
+      "fees": {
+        "open": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        },
+        "close_today": {
+          "basis": "PER_LOT",
+          "per_lot": {
+            "amount": "20.00",
+            "currency": "CNY",
+            "scale": 2
+          },
+          "notional_rate": null
+        }
+      },
+      "sessions": [
+        {
+          "name": "DAY",
+          "opens_at": "09:00:00",
+          "closes_at": "15:00:00"
+        },
+        {
+          "name": "NIGHT",
+          "opens_at": "21:00:00",
+          "closes_at": "02:30:00"
+        }
+      ],
+      "last_trading_date": "2026-12-15",
+      "delivery_restrictions": {
+        "new_open_forbidden_from": "2026-12-01",
+        "close_only_from": "2026-12-01"
+      },
+      "limits": {
+        "max_open_position": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_open_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        },
+        "max_daily_close_quantity": {
+          "amount": "1",
+          "unit": "lot",
+          "scale": 0
+        }
+      },
+      "offset_rules": {
+        "open_allowed": false,
+        "close_allowed": true,
+        "close_today_allowed": true
+      }
+    }
+  ],
+  "simulation_open_grants": [
+    {
+      "grant_id": "local-simulation-ag2612-one-lot-continuous-v1",
+      "version": 1,
+      "source_ref": "operator-simulation:user-authorized-continuous-ag-training-2026-10-10",
+      "purpose": "LOCAL_SIMULATION_ONLY",
+      "actual_contract": "SHFE.ag2612",
+      "acquired_at": "2026-10-09T20:30:02Z",
+      "max_per_proposal": "1",
+      "max_concurrent": "1"
+    }
+  ]
+}

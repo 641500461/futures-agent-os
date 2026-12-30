@@ -1,0 +1,213 @@
+{
+  "task": "ARCH-008",
+  "baseline": "2b54648",
+  "mode": "pure_script",
+  "recorded": "2026-12-27T11:12:47+08:00",
+  "goal": "Historical local research. Test directional timing and concentration in hogs, the incremental value of the PP curve conditional on price and completed weeks, and prior compression conditional on copper breakouts. Preserve all rejected trials and untouched weekly controls. Known dates used previously. No promotion, no account, orders or model review.",
+  "first": "2021-01-04",
+  "first_lh": "2021-01-11",
+  "last": "2026-12-21",
+  "capital": 1000000,
+  "tiers": [
+    1000,
+    1500,
+    2000,
+    3000,
+    5000,
+    10000
+  ],
+  "inputs": {
+    "products": [
+      "DCE.lh",
+      "DCE.pp",
+      "SHFE.cu"
+    ],
+    "kind": "CLOSED_ARCHIVE",
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "simulation_promotion": false,
+    "order_authority": false,
+    "source": "Project historical authorization in 2026-12-23/specialized/use.json. Rebuild only these three main contracts and PP later maturity. Reuse frozen prior 1m/5m features, mapping and earlier decisions. No tick or weekly data. Stop on withdrawal, denial or quota."
+  },
+  "shared": "Previous-day delivery, no entry on roll or final session of a year. 62 prior sessions, last 61 daily closes on that delivery, positive activity in matching bars. Trigger at 10:00 local after 4x15m bars. Never enter before 10:30. Only main traded, one lot. Every rule in a market is a subset of that market's broad rule at identical terms. Branch 6 requires at least 3 of 1 to 5. Strict signs unless stated. Predefined anchor budgets reflect prior research only.",
+  "markets": {
+    "DCE.lh": {
+      "prefix": "H",
+      "anchor": "H1",
+      "tier": 10000,
+      "age": 8,
+      "path": "P2",
+      "rules": [
+        [
+          "早盘延续",
+          "At 10:00 change from prior close and final 15m return have the same nonzero sign d."
+        ],
+        [
+          "二十日突破",
+          "H0 and beyond previous 20 closes in d. Repeat prior standalone price test on all hog-ready dates."
+        ],
+        [
+          "日周共振",
+          "H0 and prior 20-day change and completed-week trend in d."
+        ],
+        [
+          "趋势回撤后恢复",
+          "H0, 60-day and 20-day moves in d, 5-day move against d, back beyond mean of 5 closes in d."
+        ],
+        [
+          "周期转向",
+          "H0, 20-day change against d, 5-day change in d and price beyond prior 10 closes in d."
+        ],
+        [
+          "中期加速",
+          "H0 with 20-day move in d, prior five-session move in d accounts for at least half the 20-session move, close beyond previous day range in d."
+        ]
+      ]
+    },
+    "DCE.pp": {
+      "prefix": "F",
+      "anchor": "F3",
+      "tier": 1500,
+      "age": 12,
+      "path": "T4",
+      "rules": [
+        [
+          "价格趋势",
+          "Prior 20-day change and first hour in same nonzero direction d. All arms require a common usable later contract."
+        ],
+        [
+          "价格与周线",
+          "F0 plus completed-week trend in d."
+        ],
+        [
+          "价格与月差",
+          "F0 plus main minus later sign in d at 10:00 and its completed 5-day change not against d. Original T4."
+        ],
+        [
+          "月差与周线",
+          "F2 plus weekly trend in d. Original confirmed T4."
+        ],
+        [
+          "持续升贴水",
+          "F0 plus current curve and at least 4 of 5 prior daily spreads strictly in d."
+        ],
+        [
+          "期限斜率变化",
+          "F0 plus prior 5-day and 20-day changes of same-contract price differences both strictly in d, independent of the level."
+        ]
+      ]
+    },
+    "SHFE.cu": {
+      "prefix": "C",
+      "anchor": "C1",
+      "tier": 5000,
+      "age": 8,
+      "path": "Q1",
+      "rules": [
+        [
+          "普通突破",
+          "First hour change in direction d, close outside yesterday's high-low in d, last 15m not against d."
+        ],
+        [
+          "七日窄幅",
+          "C0 plus previous day range smallest in 7 sessions (ties count). Original Q1."
+        ],
+        [
+          "突破增仓",
+          "C0 plus 10:00 open interest strictly above previous close."
+        ],
+        [
+          "窄幅且增仓",
+          "C1 and C2."
+        ],
+        [
+          "连续收缩",
+          "C0 plus last three completed true ranges average at most 80% of preceding 17 mean."
+        ],
+        [
+          "收盘波动压缩",
+          "C0 plus trailing 20-close coefficient of variation in the bottom 30% of 40 trailing windows, ties count against the signal."
+        ]
+      ]
+    }
+  },
+  "composite": [
+    "多条件一致",
+    "At least 3 of rules 1-5. Overlap is acknowledged, votes are not independent."
+  ],
+  "execution": "Reuse spread_signals.terms, spread_paths.proposal, spread_account.operate. Hold 8/12/8 sessions at most. 0.8 ATR14 (min four ticks) protection with close-based trailing at twice the initial distance. Price band max(2 ticks, 0.25 ATR14 rounded up). Exit in old month on roll, cash at year end, no re-entry that day. One account per variant, same percentage and absolute tiers as prior, current cash basis. Fees at project snapshot, one adverse tick per side, two ticks and twice fees in stress. Reproduce prior stress, delay, combined, double, reverse, thin, shorter, longer, quarter. Legging equals base since single-leg. Daily equity at last traded mark.",
+  "inference": {
+    "fixed": 126,
+    "adaptive": 3,
+    "draws": 200000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "family": 129,
+    "wider": 5000,
+    "exact": "Keep original spread_statistics.grade including its holdout-shaped temporal screen, loss limits and reversal controls. For positive base net test lower circular-block bounds using original synchronous seed across accounts. Retain total family size even if paths coincide. Also require positive base and stress after dropping best year separately, and separately removing largest three winners. Report sensitivity removing best year AND the best three outside that year. Do not count post hoc analysis as independent validation."
+  },
+  "walk": "Each 2023-26, use only prior years, selecting from all 42 per market by unchanged spread_account.selection. Recompute budgets with actual carried capital. Also evaluate all fixed rules from 2023 with fresh cash for comparison, no rescue of a failed full record.",
+  "attribution": {
+    "comparisons": [
+      [
+        "H0",
+        "H1"
+      ],
+      [
+        "H0",
+        "H2"
+      ],
+      [
+        "H1",
+        "H6"
+      ],
+      [
+        "F0",
+        "F2"
+      ],
+      [
+        "F1",
+        "F3"
+      ],
+      [
+        "F0",
+        "F1"
+      ],
+      [
+        "F2",
+        "F3"
+      ],
+      [
+        "C0",
+        "C1"
+      ],
+      [
+        "C2",
+        "C3"
+      ],
+      [
+        "C0",
+        "C4"
+      ],
+      [
+        "C0",
+        "C5"
+      ]
+    ],
+    "paired": "Align daily net with idle dates for every comparison at each tier in base and stress. Separate new, lost and shared fills. 132 paired tests. No early reuse of funds. All results exploratory.",
+    "falsification": "At anchor tier compare H1,F3,C1 with direction forced long/short and sign shuffled within year. Also randomly thin parent H0,F1,C0 within year and direction to the same number of triggers, replay full constraints. 4999 draws each with fixed generator seeds beginning 20261227, add-one tail counts. Diagnostic only. Compare H1 with a prior calendar-month bias computed from strictly earlier years of within-delivery daily log returns using 2+ complete comparable months and at least 2/3 agreeing. Do not promote or fit to seasons."
+  }
+}

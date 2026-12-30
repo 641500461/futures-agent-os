@@ -1,0 +1,45 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL",
+  "recorded_at": "2026-09-18T22:20:00+00:00",
+  "scope": "operator-reviewed complete contract-rule release loader",
+  "schema": "tqsdk-contract-rule-release-v1",
+  "success_path": {
+    "actual_contract": "DCE.i2701",
+    "instrument_binding": "exact InstrumentRegistry resolution",
+    "complete_fields": [
+      "multiplier_and_physical_unit",
+      "tick_size_and_quote_unit",
+      "minimum_order_quantity",
+      "initial_and_maintenance_margin",
+      "open_close_close_today_fees",
+      "price_limits",
+      "trading_sessions",
+      "last_trading_date",
+      "delivery_restrictions",
+      "position_and_daily_open_close_limits",
+      "offset_rules"
+    ]
+  },
+  "failure_paths": [
+    "missing fields",
+    "binary float values",
+    "wrong physical units",
+    "wrong actual contract",
+    "duplicate actual contracts",
+    "future provenance"
+  ],
+  "boundary": "Synthetic operator evidence only; this loader does not assert that TqSdk supplied or licensed any real rule values.",
+  "verification": {
+    "targeted_contract": "6 passed",
+    "full_make_check": "1067 contract, 20 property, 2 schema, 1 unit passed",
+    "mypy": "187 source files passed",
+    "ruff": "passed",
+    "credential_hygiene_check": "passed",
+    "health": "passed"
+  },
+  "implementation_model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "reviewer_model": "NOT_EXPOSED",
+  "reviewer_reasoning_effort": "NOT_EXPOSED"
+}

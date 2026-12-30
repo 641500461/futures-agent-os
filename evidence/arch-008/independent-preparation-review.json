@@ -1,0 +1,65 @@
+{
+  "schema_version": "arch008-independent-preparation-review/1",
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_PREPARATION_ONLY",
+  "reviewed_at": "2026-11-02T18:28:10.470245+00:00",
+  "task_complete": false,
+  "observation_started": false,
+  "overall_task_acceptance": "PENDING",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "baseline_commit": "ed076e5",
+  "working_tree": "PRE_EXISTING_DIRTY_WORK_PRESERVED; review covers current files, not baseline deployed identity",
+  "additional_status_review": "Current leading ARCH-008 ROADMAP/HANDOFF: IN_PROGRESS preparation only; observation NOT_STARTED; overall PENDING; NEEDS_WINDOW_PREFLIGHT. Historical ARCH007 facts explicitly time-scoped.",
+  "reproducible_validation": {
+    "command": ".venv/bin/python evidence/arch-008/independent-preparation-checks.py",
+    "result_ref": "evidence/arch-008/independent-preparation-checks.json",
+    "passed": 20,
+    "failed": 0,
+    "runbook_local_links": 11,
+    "timing": "12 CLI help probes completed successfully on frozen prep interfaces before metadata-only snapshot/verdict wiring; same CLI source unchanged. Final links, snapshot limitations and focused diff rechecked after wiring. Redundant full CLI rerun cancelled under concurrent global scan CPU load; no failure observed."
+  },
+  "source_review": [
+    "CLI build_parser and Grok CLI supported exact commands/options; installed wrapper pins reviewed account/scope/config; why/report/status are read paths",
+    "owner-research probe only previews active pinned phase; no trigger/model/owner submit and not deployment proof",
+    "calendar roll explicitly local weekday simulation assumption; qualified day cannot be inferred from roll",
+    "migrations0027–0033 and source table/key names match proposed scoped source inventory; v3 workflow and canonical order/fill tables preexist earlier migrations"
+  ],
+  "semantic_checks": [
+    "Exact PIT pinned dated schedule provenance, closures and revision coverage required before selection; no guessed dates and no calendar mutation",
+    "Complete night/midnight/day phases, rests, start/middle/end samples; missed earliest phase cannot be retroactively counted",
+    "NO_TRADE only autonomy subitems; natural plan/owner/trade/review/frozen experiment/subsequent scoped consumption remain pending without evidence",
+    "Learning freeze precedes results; result_ref consumed by later applicable run; matching REJECT only and no automatic activation",
+    "Preserve market manifests, objects and recursive references before 168h TTL; independent approved storage; no production retention changes",
+    "Fault drills unexecuted and need later execution scope; canonical safe controls, independent protection, no forced position or auto-resume",
+    "Historical source facts and prepared snapshots do not prove current full readiness; snapshot preserves queries, cutoff, readonly isolation and explicit limitations",
+    "Truncated CLI outputs not full inventory; raw artifacts/scoped counts/time slices required; precise notification level with no unsupported provider ACK/user read",
+    "Agent proposals remain separate from domain authority; sole producer and research/simulation scope retained"
+  ],
+  "issues": [
+    {
+      "id": "R01",
+      "severity": "evidence_reproducibility",
+      "status": "RESOLVED",
+      "finding": "Initial coordinator snapshot had no raw source reference",
+      "resolution": "Replaced by saved preparation-readback.json with explicit SELECTs/readonly snapshot, private config match parameter and final 02:28 cutoff; current readiness still unverified"
+    }
+  ],
+  "open_actionable_issues": [],
+  "limits": [
+    "This is preparation acceptance only, never complete ARCH-008 or permission to execute a production drill",
+    "Reviewer made no production connections/mutations or external messages; coordinator readback independently inspected as saved evidence but not re-run",
+    "No full-day observation, TTL preservation, natural trade/learning chain or drills executed by this review",
+    "Full source suite not rerun for documentation-only preparation; supported-interface/help and targeted offline validation sufficient for this scope",
+    "Global repository secret scan may report pre-existing ARCH007 public-hash findings; no scanner/baseline changes authorized by this review. Coordinator records actual final scan outcome separately."
+  ],
+  "baseline_commit_reproduce": "git rev-parse HEAD",
+  "artifact_identity_reproduce": "shasum -a 256 docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md evidence/arch-008/session-template.json evidence/arch-008/preparation.json evidence/arch-008/preparation-readback.json",
+  "final_snapshot_followup": "Reviewed final 02:28:07 CST saved artifact; public config prefix and private full equality retain exact-match semantics without secret values. No production action was taken by reviewer.",
+  "final_bookkeeping_review": "Coordinator may wire this preparation-only verdict and validation references into ROADMAP/HANDOFF/preparation metadata without implying observation or task acceptance; reviewed latest leading status remains preparation-only."
+}

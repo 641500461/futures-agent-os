@@ -1,0 +1,328 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "study": "protection",
+  "as_of_local": "2026-12-30",
+  "zone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "escalation": "NONE",
+    "trigger": null,
+    "subagents": 0,
+    "reviewer": {
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN",
+      "status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "authority": "Rules, data scope, event time, funding, admissions, integer lots and fill ledgers are deterministic. The model offers interpretation only. No order or admission authority, no execution changes."
+  },
+  "scope": {
+    "request": "strategy.txt",
+    "decision": "pure_script",
+    "research_and_simulation_only": true,
+    "universe": [
+      "SHFE.cu",
+      "CZCE.CF",
+      "DCE.pp"
+    ],
+    "comparison_only": [
+      "DCE.lh",
+      "DCE.y"
+    ],
+    "primary_unchanged": [
+      "original",
+      "FL",
+      "AV",
+      "C05",
+      "audit-F"
+    ],
+    "production_changes": false,
+    "weekly_changes": false,
+    "real_routing": false,
+    "promotion_eligible": false,
+    "model_confirmation": false,
+    "assumptions": "User fixed research questions, controls, history and funding limits. Timing, protection levels, diagnostic grids, entry filters and sampling checks are research assumptions, see strategy.json, diagnostics.json, open-study.json, stability-plan.json and METHOD.md. No time or parameter was promoted on post-selection tests."
+  },
+  "timeline": {
+    "base": "8606f73",
+    "prespecified_definitions": "da37c77",
+    "signal_and_fill_paths": "b83f51d",
+    "account_and_chronology": "f68b78f",
+    "diagnostic_plan": "bde0656",
+    "locked_first_16_only": "f6658ad",
+    "attribution": "8e29155",
+    "closed_receipts": "5b41f49",
+    "primary_ledgers": "4dbd11e",
+    "later_minute_plan": "d4d7979",
+    "minute_reader": "7063c68",
+    "comparison_ledgers": "3ba34d8",
+    "restarts": "9509ff3",
+    "minute_delays": "f2d1808",
+    "later_stress_plan": "6e79845",
+    "execution_sensitivity": "7ef1206",
+    "published_and_replayed": "d947283",
+    "research_notes": "9dcd991"
+  },
+  "inputs": {
+    "selection": "Closed historical archives within local authorization only. Raw quotes and credentials not retained in this evidence. The offline verification starts at derived observations.",
+    "vendor": "TqSdk 3.10.2",
+    "start": "2021-01-04",
+    "warmup_sessions": 62,
+    "warmup_last": "2021-04-07",
+    "first_eligible": "2021-04-08",
+    "end_inclusive": "2026-12-21",
+    "sessions": 1446,
+    "partial_last_year": true,
+    "historical_reuse": true,
+    "base_intervals_seconds": [
+      300,
+      86400
+    ],
+    "derived": [
+      "15m",
+      "first completed daytime hour",
+      "prior completed weeks"
+    ],
+    "ticks": false,
+    "serial_batches": 24,
+    "attempts_per_batch": 1,
+    "peak_batch_mib": 929,
+    "controls": 272,
+    "c05_checks": 55,
+    "rolls": {
+      "SHFE.cu": 71,
+      "CZCE.CF": 18,
+      "DCE.pp": 17
+    },
+    "one_minute_diagnostic": {
+      "only": "Previously specified Friday exits. Same contracts, stop retained. Times in Asia/Shanghai.",
+      "fridays": 28,
+      "planned": {
+        "audit-F": 28,
+        "FN21": 25,
+        "FN22": 24
+      },
+      "batches": 22,
+      "peak_batch_mib": 586,
+      "prices": 434,
+      "uniform_replays": 102,
+      "uniform_years": 408,
+      "posthoc_adverse_replays": 18,
+      "posthoc_adverse_years": 72
+    }
+  },
+  "capital": {
+    "initial_yuan": 1000000,
+    "limits_ppm": {
+      "SHFE.cu": 5000,
+      "CZCE.CF": 5000,
+      "DCE.pp": 1500,
+      "joint": 5000
+    },
+    "one_slot": true,
+    "research_lots": 1,
+    "original_allocation_preserved": true,
+    "reserve_margin_percent": [
+      20,
+      30,
+      40
+    ],
+    "commission_model": "Fixed project assumptions, not broker statements or historical day-specific schedules. See METHOD.md.",
+    "base": {
+      "fees_multiple": 1,
+      "ticks_per_side": 1
+    },
+    "stress": {
+      "fees_multiple": 2,
+      "ticks_per_side": 2
+    },
+    "original_extra_lot_impact_per_side_ticks": 1
+  },
+  "results": {
+    "single_accounts": 51,
+    "by_symbol": {
+      "SHFE.cu": 14,
+      "CZCE.CF": 24,
+      "DCE.pp": 13
+    },
+    "including_prior_signals": [
+      "PL3",
+      "PL5",
+      "CS5",
+      "CS6",
+      "CS5X",
+      "CS6X"
+    ],
+    "stress_positive": 44,
+    "selected_through_2024": [
+      "CW1",
+      "FN21",
+      "FN22"
+    ],
+    "passed_next_two_calendar_year_checks": [
+      "FN21",
+      "FN22"
+    ],
+    "full_pass": [],
+    "supplement_pass": [],
+    "reject": "Both copper timers fail family-wise tests including on restart. Reusing dates and excluding 2026 or sensitive contracts limits inference. Costs are assumptions and K-line execution does not establish queue fills.",
+    "frozen_five_stress": {
+      "trades": 172,
+      "lots": 238,
+      "net_fen": 18893688,
+      "max_daily_drawdown_fen": 1719428,
+      "hog_trades": 17,
+      "hog_net_fen": 12455720,
+      "oil_trades": 24,
+      "oil_net_fen": 695000
+    }
+  },
+  "reconciliations": {
+    "accounts": 93,
+    "anchors": 5,
+    "overlays": 37,
+    "starts": [
+      2021,
+      2023,
+      2025
+    ],
+    "cases": 20,
+    "ledgers": 5580,
+    "control_checks": 660,
+    "independent_account_checks": 837,
+    "scenarios_over_budget_own_direction": 0,
+    "overruns_reverse_placebo_only": 8,
+    "contrasts": 104,
+    "contrast_cases": 1560,
+    "isolated_or_omitted_years": 2392,
+    "isolated_omission_replays": 18816,
+    "cotton_cost_alternates": 294,
+    "delivery_groups": 1182,
+    "delivery_omission_replays": 6106,
+    "rolling_starts_per_account": 1195,
+    "rolling_starts": 111135,
+    "paired_period_checks": 624,
+    "offsets": 128752
+  },
+  "weekly": {
+    "checked_local": "2026-12-30T10:51:51+08:00",
+    "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "last_complete": "2026-12-25",
+    "weeks_verified": 2,
+    "products": 10,
+    "priority": "PP 0.10% and 0.15% range controls, corn, FU relative to PP. Last weekly file reports flat positions and zero priority fills.",
+    "next_week_ending": "2027-01-01",
+    "earliest_local_check": "2027-01-02",
+    "existing_launch_agent": "com.qiu.futures-agent-os.quote-retention",
+    "observed": {
+      "registered": true,
+      "interval_seconds": 86400,
+      "runs": 5,
+      "last_exit_code": 0,
+      "paused": false
+    },
+    "changed": false
+  },
+  "review_status": "INDEPENDENT_REVIEW_PENDING",
+  "tests": {
+    "versions": {
+      "python": "3.14.3",
+      "ruff": "0.16.3",
+      "node": "22.22.1",
+      "playwright_cli": "0.1.27"
+    },
+    "environment": "At repository root, PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1. One worker, native parallelism capped at one. No credentials needed for offline numeric, evidence or report checks. Archived project suites also require the pre-existing local model-view fixtures. Test counts overlap and should not be added.",
+    "project": {
+      "command": "unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$PWD/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$PWD/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" ; nice -n 16 .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider tests/contract tests/unit tests/property",
+      "passed": 3004,
+      "seconds": 62.01
+    },
+    "integration": {
+      "command": "unset FAO_DATABASE_URL FAO_TEST_DATABASE_URL FAO_BAR_TEST_DATABASE_URL; export FAO_ARCH008_MODEL_VIEW_CAPTURE=\"$PWD/.runtime/arch008-research-inputs/actual-main-budget-overflow-source-20261106.json\" FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS=\"$PWD/.runtime/arch008-research-inputs/model-view-budget-repair-existing-role-contexts-20261106.json\" ; nice -n 16 .venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider \"evidence/arch-008/2026-12-30/protection\" \"evidence/arch-008/2026-12-30/regime\" \"evidence/arch-008/2026-12-29/slow\" \"evidence/arch-008/2026-12-29/continuation\" \"evidence/arch-008/2026-12-29/standalone\" \"evidence/arch-008/2026-12-29/complement\" \"evidence/arch-008/2026-12-29/quality\" \"evidence/arch-008/2026-12-29/sizing\" \"evidence/arch-008/2026-12-29/transfer\" \"evidence/arch-008/2026-12-28/balance\" \"evidence/arch-008/2026-12-28/overnight\" \"evidence/arch-008/2026-12-28/five\" \"evidence/arch-008/2026-12-28/shortlist\" \"evidence/arch-008/2026-12-28/rotation\" \"evidence/arch-008/2026-12-27/focus\" \"evidence/arch-008/2026-12-24/spread\" \"evidence/arch-008/2026-12-24/medium\" \"evidence/arch-008/2026-12-23/session-study\" \"evidence/arch-008/2026-12-23/specialized\" tests/contract/test_weekly_maintenance.py",
+      "passed": 1191,
+      "seconds": 27.93
+    },
+    "offline": {
+      "command": "PYTHONPATH=src nice -n 19 .venv/bin/python -B evidence/arch-008/2026-12-30/protection/verify_protection.py --stage all",
+      "snapshot": "d947283",
+      "files_verified_against_git": 3660,
+      "root_set": [
+        "src",
+        "evidence/arch-008",
+        "pyproject.toml",
+        ".secrets.baseline"
+      ],
+      "private_runtime_present": false,
+      "success": [
+        "numeric",
+        "comparisons",
+        "execution",
+        "years",
+        "windows",
+        "reports"
+      ],
+      "focused_pytest_passed": 35,
+      "includes_external_history_download": false,
+      "exit_code": 0
+    },
+    "HTML": {
+      "command": "node evidence/arch-008/2026-12-30/protection/check-protection.mjs",
+      "pages": 4,
+      "accounts": 93,
+      "views": 558,
+      "tickets": 3486,
+      "executions": 19506,
+      "marks": 90162,
+      "unfilled": 8164,
+      "scenarios": 5580,
+      "rolls": 106,
+      "bounds": 558,
+      "deliveries": 1176,
+      "months": 1872,
+      "year_checks": 2392,
+      "pairs": 624,
+      "delay": 102,
+      "delay_years": 408,
+      "intervals": 88
+    },
+    "browser": {
+      "command": "node evidence/arch-008/2026-12-30/protection/check-browser.cjs",
+      "environment": "Playwright from CLI distribution. PW points to playwright/package.json and CHROME to installed Google Chrome. Offline file URLs, desktop 1440 by 920 and 1120 by 800.",
+      "pages": 4,
+      "views": 558,
+      "rows": 19506,
+      "drilldowns": 558,
+      "charts": 558,
+      "links": 6,
+      "filters": 98,
+      "empty": 0,
+      "jumps": 15
+    },
+    "lint": {
+      "commands": [
+        ".venv/bin/ruff check evidence/arch-008/2026-12-30/protection",
+        ".venv/bin/ruff format --check evidence/arch-008/2026-12-30/protection"
+      ]
+    },
+    "credential_hygiene": {
+      "snapshot": "5b41f49",
+      "verified_files": 4699,
+      "command": "python -B scripts/verify_secret_scan.py on committed file snapshot, followed by detect-secrets scan --force-use-all-plugins --all-files on incremental paths.",
+      "verified_checksums": 39,
+      "exclusions_added": 0,
+      "incremental_scans_passed": [
+        "5b41f49..d947283"
+      ]
+    },
+    "note": {
+      "command": ".venv/bin/python -B evidence/arch-008/2026-12-30/protection/check_notes.py",
+      "scope": "Six tables, 42 data rows, shortlist, costs, frozen hog and oil, roll counts, one-minute exit sensitivities, smaller multiple-testing family and local note links."
+    }
+  }
+}

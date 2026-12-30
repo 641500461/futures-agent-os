@@ -1,0 +1,144 @@
+{
+  "task": "ARCH-008",
+  "status": "INDEPENDENT_DIAGNOSIS_ONLY_NO_CODE_CHANGE",
+  "reviewer": {
+    "identity": "/root/lh_i_natural_independent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-12T14:05:29.190353+00:00",
+  "raw_record": "evidence/arch-008/2026-11-12/natural-decoupling-verification/watch-g5-calendar-fixed/runs/596758d8-34c8-5f36-bcaf-f3b18169ad9f/a892d668425a10bcb356ad40e1043a86578e8ceeda5f1af116d78725ab97922c.json",
+  "run_id": "596758d8-34c8-5f36-bcaf-f3b18169ad9f",
+  "roles": [
+    {
+      "status": "COMPLETED",
+      "failure_code": null,
+      "deadline_exceeded": null,
+      "timeout_classification": null,
+      "started_at": "2026-11-12T14:00:04.838346+00:00",
+      "deadline": "2026-11-12T14:01:57.838346+00:00",
+      "finished_at": "2026-11-12T14:00:53.510918+00:00",
+      "budget": {
+        "tokens": 32000,
+        "tools": 0,
+        "wall_seconds": 113
+      },
+      "role": "main_select",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 26303,
+        "outputTokens": 993,
+        "reasoningOutputTokens": 72,
+        "totalTokens": 27296
+      },
+      "input_total_bytes": 53933,
+      "top_level_input_bytes": {
+        "allowed_refs": 454,
+        "as_of": 34,
+        "expires_at": 34,
+        "learning_inputs": 2,
+        "parent_run_id": 38,
+        "snapshot": 52167,
+        "source_ref": 47,
+        "strategy_data_registry": 1029
+      },
+      "snapshot_followup_bytes": 39542,
+      "per_followup_later_research_bytes": [
+        8524,
+        8524,
+        8524
+      ]
+    },
+    {
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "deadline_exceeded": true,
+      "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+      "started_at": "2026-11-12T14:00:54.567781+00:00",
+      "deadline": "2026-11-12T14:01:54.567781+00:00",
+      "finished_at": "2026-11-12T14:01:54.701395+00:00",
+      "budget": {
+        "tokens": 32000,
+        "tools": 0,
+        "wall_seconds": 60
+      },
+      "role": "strategy",
+      "provider_usage": null,
+      "input_total_bytes": 54600,
+      "top_level_input_bytes": {
+        "allowed_refs": 49,
+        "as_of": 34,
+        "expires_at": 34,
+        "learning_inputs": 2,
+        "parent_run_id": 38,
+        "selected_research_binding": 251,
+        "snapshot": 52167,
+        "source_ref": 47,
+        "strategy_data_assessment": 750,
+        "strategy_data_registry": 1029,
+        "upstream": 2
+      },
+      "snapshot_followup_bytes": 39542,
+      "per_followup_later_research_bytes": [
+        8524,
+        8524,
+        8524
+      ]
+    },
+    {
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "deadline_exceeded": true,
+      "timeout_classification": "ELAPSED_DEADLINE_INFERENCE",
+      "started_at": "2026-11-12T14:01:55.657706+00:00",
+      "deadline": "2026-11-12T14:01:57.657706+00:00",
+      "finished_at": "2026-11-12T14:01:59.861460+00:00",
+      "budget": {
+        "tokens": 32000,
+        "tools": 0,
+        "wall_seconds": 2
+      },
+      "role": "main_synthesize",
+      "provider_usage": null,
+      "input_total_bytes": 59234,
+      "top_level_input_bytes": {
+        "allowed_refs": 454,
+        "as_of": 34,
+        "background_research": 2,
+        "blocking": 4,
+        "execution_policy": 1630,
+        "expert_artifacts": 2,
+        "expires_at": 34,
+        "fan_in": 2520,
+        "learning_inputs": 2,
+        "parent_run_id": 38,
+        "selected_research_binding": 251,
+        "snapshot": 52167,
+        "source_ref": 47,
+        "strategy_data_assessment": 750,
+        "strategy_data_registry": 1029
+      },
+      "snapshot_followup_bytes": 39542,
+      "per_followup_later_research_bytes": [
+        8524,
+        8524,
+        8524
+      ]
+    }
+  ],
+  "code_chain": [
+    "OfficialCodexAppServerTransport timeout Timer sets timed_out then closes client",
+    "openai_codex.client.close clears process and terminates; reader/write can raise TransportClosedError",
+    "Transport lacks exception branch preserving timer-caused timeout distinction; invoke records exception type and elapsed deadline inference only",
+    "_turn_timeout=min(qualified profile timeout,int remaining graph/specialist budget), so2s remaining is dispatched as2s; no increased cap"
+  ],
+  "evidence_limits": [
+    "Original raw has no direct timer-fired evidence, so cannot prove local close caused these specific errors merely from elapsed time",
+    "Absent receipt means actual provider usage unknown, not zero; no inferred backend fault",
+    "Byte sizes show input concentration, not causality of timeout; cannot drop critical facts based on size alone",
+    "No source mutation, provider call or production action by reviewer"
+  ],
+  "overall": "IN_PROGRESS/PENDING"
+}

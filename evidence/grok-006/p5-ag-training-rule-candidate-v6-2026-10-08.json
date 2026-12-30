@@ -1,0 +1,26 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "AG_ONE_LOT_SIMULATION_TRAINING_RULE_CANDIDATE_NOT_ACTIVATED",
+  "implementation_model": "GPT-6 Sol/xhigh assigned execution identity; runtime variant and reasoning effort NOT_EXPOSED",
+  "independent_reviewer": "PENDING; requires a separate GPT-6 Sol/high or xhigh execution identity",
+  "candidate": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-dynamic-v6.json",
+  "manifest": "evidence/grok-006/candidates/shfe-ag-au-2612-2026-10-09-ag-training-manifest-v6.json",
+  "decision": "The user authorized reusing older economic values as explicit local simulation training assumptions. AG2612 may OPEN one lot per proposal and hold at most one concurrent lot on October 9; the owner does not enforce a cumulative one-lot-per-day cap, so another one-lot OPEN after a full close is possible under the remaining risk gates. AU2612 and October 12 remain close-only. The October 8 v5 policy and economics remain immutable history. Numeric price bounds are derived only from each date's qualified actual-contract Q4.",
+  "bot_execution_limit": "Current Bot CLI supports OPEN and NO_TRADE proposals. The deterministic owner protects and closes positions on later qualified quotes; the Bot cannot command a guaranteed close. An October 9 OPEN may remain held through the weekend. If later authority is missing, recovery and new risk fail closed while position and stop intent persist. Do not construct an exit price or force a trade to complete field acceptance.",
+  "source_observation": "At 2026-10-08 07:37 UTC, read-only fetch of SHFE Settlement20261008.dat matched SHA256 prefix 42cf6b8b and showed report_date 20261008, update_date 20261008 15:35:00. Candidate margins and fees are conservative training choices, not claims that October 9 or October 12 official values are unchanged.",
+  "verification": {
+    "candidate_contract_test": "uv run pytest -q tests/contract/test_grok_006_october_ag_training_candidate.py: 2 passed",
+    "related_contract": "uv run pytest -q tests/contract/test_grok_006_october_ag_training_candidate.py tests/contract/test_grok_006_october_close_only_candidate.py tests/contract/test_local_008_tqsdk_rule_release.py: 15 passed",
+    "prior_isolated_integration": "The immediately preceding dated-policy code slice passed GROK-002 plus GROK-006 daily-limit integration 39/39 on disposable PostgreSQL; this candidate adds data and contract tests only, and did not create a new database in this slice.",
+    "make_check": "PASS; lock, Ruff format/lint, mypy 199 files, secret scan, schema 2, unit 1, property 20, contract 1153, health ok",
+    "json_and_digest": "Candidate, manifest and Evidence parse as JSON; candidate file SHA256 prefix 9d15fa25 matches the manifest.",
+    "git_diff_check": "PASS"
+  },
+  "production_effect": "NONE; production .runtime, database, launchd service, account state and Grok Bot were not touched",
+  "remaining": [
+    "Independent candidate review and operator decision are still required before any installation or resume.",
+    "The actual October 9 Q4 and Bot proposal/fill/close/review do not yet exist; they cannot be inferred from the candidate.",
+    "Before carrying a position past October 12, publish further dated close and daily-limit source authority and verify recovery."
+  ]
+}

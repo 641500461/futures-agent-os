@@ -1,0 +1,150 @@
+{
+  "status": "PASS_LIMITED_SOURCE_DEPLOYMENT_AND_CLOSED_SESSION_CANONICAL_CONTROL_RESTORATION",
+  "at": "2026-11-16T07:36:15.845189+00:00",
+  "reviewer": {
+    "configured_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "evidence": {
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/production-control-restored-readback.json": "3211cadcf0e9628db3acd76cdb92bbbe5f3bdde73a8da5f907cf0f50a0f7a5b8",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/read_production_control_restored.py": "caa819306cdfccf02c6d5271293edf57bb6dad45d2e92cfdf018b88df6a399b9",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/ram-pair-and-g7-control-recovery-review.json": "773aed369861e7691b8cf4f7ea8ec6b3f0e9f0a4ec997bb5a3d3fe7ff6bcb2e7",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/final-field-review.json": "c757436a79e31bc8877257da8d270306e89ea9164db7c3dc29d985ba7d7ca5b4",
+    "evidence/arch-008/2026-11-16/resumed-validation/independent-review/strategy7-paused-natural-semantic-review.json": "17818f2967588f45b22dcd62056d5b17fa6b1c929e2732d59d13f5c3dd831bbf",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy7-installed-natural/closure.json": "a7297f2544688314182e3acaa24dbe7e5e61c89ac10008fbb6877e11f7fe90e7",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/actual-resumed-readback.json": "0d27544c384d7a9aaca0b65df2466e99f4d2516c981b267b2c49b47a3b944f8a",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/execution.jsonl": "a927907db883e81fc85044f8188e1bd71bb236b1897c008802301ac9bdabdccf",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/installed-tests.log": "0364bf057153b5859297d90d4df6f450d2195142a78ab6b9bcfbe0218bcef3ba",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/cleared.json": "ab4b83846cf35ffad8da5d2681736d21e96ee709ed3f7b4ca1eda3e377ce0b89",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/before-resume-20261116T073108779140.json": "390ae9a3e4cf3482eb4dbf76d8fa7879c7e5d60ded57d71ac30e948a3fcc3800",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution/maintenance-pair-20261116T073108836230.json": "0eb33ea8625cd4e72f03466b684b59e25b96fbd9d4b594ddfbe6eb769cf874cb",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/manifest.json": "8ff45782933e078834d8e19ff9ba8cd837fc9f7d25611a3607a3254c62b1c3d2",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/controller.py": "314bfaae9c4474f8456d1c0811c8b04ea09e5b54cc7ec8d4cb76b5471c27743c",
+    "evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/PROTOCOL.md": "8f8d11a29a53b3d02445a12e9dac2cdc848b34f3a5cec7b5eabc6be42cd01c05"
+  },
+  "actual_production": {
+    "independent_rr_at": "2026-11-16 15:34:51.215672+08:00",
+    "database": "fao_maint003_pilot",
+    "read_only": "on",
+    "isolation": "repeatable read",
+    "exact_pilot_pid": 70912,
+    "launchd_running": true,
+    "all4_product_postimages_match": true,
+    "all_pinned_unchanged_identity_match": true,
+    "profiles": {
+      "total": 14,
+      "other13_exact_original": true,
+      "strategy7_profile": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "actual_qualification_receipt_exact": true,
+      "prompt_schema_tool_model_policy_unchanged_by_source_release": true
+    },
+    "mode_version": 4,
+    "generation": 7,
+    "producer_state": "ACTIVE",
+    "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+    "bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+    "mandate": "Originalversion1 exact scope/riskpolicy/authorityhash/Dec11 cutoff preserved; independently re-read equality and typedauthority_cutoff passed",
+    "control": {
+      "paused": false,
+      "fenced": false,
+      "request_id": "arch008-strategy7-20261116-resume"
+    },
+    "canonical_resume_processed_at": "2026-11-16 15:31:08.787008+08:00",
+    "unique_completed_resume_request": "arch008-strategy7-20261116-resume",
+    "economics": {
+      "account": {
+        "n": 1,
+        "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+      },
+      "order": {
+        "n": 12,
+        "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+      },
+      "fill": {
+        "n": 12,
+        "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+      },
+      "ledger": {
+        "n": 18,
+        "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+      },
+      "lot": {
+        "n": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "working_orders": 0,
+    "installed_tests": "72 passed in5.16s",
+    "H_only_read": {
+      "requests": 1,
+      "pid": 70912,
+      "schedulers": {
+        "DCE.LH2701": {
+          "thread_alive": true,
+          "error_present": false
+        },
+        "DCE.I2701": {
+          "thread_alive": true,
+          "error_present": false
+        }
+      },
+      "S_market_requests": 0
+    }
+  },
+  "closed_state_truth": {
+    "execution_readiness": "NOT_CERTIFIED",
+    "certified_instruments": [],
+    "service": {
+      "status": "RECOVERING",
+      "started_at": "2026-11-16 15:28:27.844000+08:00",
+      "heartbeat_at": "2026-11-16 15:28:27.844000+08:00",
+      "last_quote_at": "2026-11-16 14:59:59.795999+08:00"
+    },
+    "open_outages": [
+      {
+        "started_at": "2026-11-16 14:59:59.795999+08:00",
+        "reason": "SERVICE_RESTART_GAP"
+      }
+    ],
+    "interpretation": "RECOVERING/stale15:28 heartbeat/14:59 quote remain true closed-session facts, not fresh active source certification. H only proves Main scheduler threads alive/noerror. Controlflag restoration is not owner JIT approval or an order.",
+    "proof_commit_boundary": "Separate prewrite NOT_ATTEMPTED + postguard NOT_YET_OBSERVED artifacts reviewed. Actual canonical command processed_at/control row and outer committed journal independently agree."
+  },
+  "separate_evidence_segments": [
+    {
+      "segment": "g5/r6 after13:40:09 resume",
+      "result": "NARROW_PASS data-dependency decoupling and real calls,2 distinct ordinary runs perinstrument13:50/14:00",
+      "limitation": "r6 phase ambiguity found; cannot certify newr7 segment"
+    },
+    {
+      "segment": "g7/r7 paused14:50 ordinary LH/I",
+      "result": "NARROW_PASS data eligibility/retainedoldNEED_MORE_DATA/6realcalls and noncircular DEFER semantics",
+      "limitation": "Created whilepaused; excluded frompostresume count. No positive candidate→review dispatch observed."
+    },
+    {
+      "segment": "source-only newPID70912 andclosedresume15:31:08",
+      "result": "Controlleddeployment/controlrestorePASS only",
+      "limitation": "Postresume ordinary counts LH0/I0; no currentlycertifiedquotes; fieldacceptancepending"
+    }
+  ],
+  "observation_and_automation_boundary": {
+    "new_watch_started_by_reviewer": false,
+    "model_or_source_triggered": false,
+    "external_Bot_or_routine_actions": 0,
+    "existing_observer_closure": "Reviewed originalg7 collector15:10 hardstop closure; no replacement observer created. Source endpoint blocks for fixed requests; no polling/market subscription or automation addition.",
+    "scope_limit": "This review did not reconnect to Bot or change/reinventory external routines."
+  },
+  "remaining_acceptance": {
+    "r7_post_resume_ordinary_counts": {
+      "DCE.LH2701": 0,
+      "DCE.I2701": 0
+    },
+    "required": "At least2 distinct relevant ordinarySCHEDULE/MARKET createdafter r7resume perinstrument with actual inputs/receipts/fan-in; keepfailure/rejections; no mandatory review fabrication or forcedtrade. Positivecandidate path remains separatelyunproven.",
+    "overall_ARCH008": "PENDING_NOT_COMPLETE"
+  },
+  "production_mutations": 0,
+  "real_model_calls": 0,
+  "market_S_requests": 0,
+  "health_H_requests": 1
+}

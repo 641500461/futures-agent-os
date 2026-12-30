@@ -1,0 +1,235 @@
+{
+  "kind": "MAINTENANCE_PREFLIGHT",
+  "ordinary_natural_run": false,
+  "execute": false,
+  "source": {
+    "kind": "CLOSED_SESSION_CONTROL_RESUME",
+    "execution_readiness": "NOT_CERTIFIED",
+    "certified_instruments": [],
+    "last_day_phase_ended": "2026-11-16 07:00:00+00:00",
+    "night_auction_boundary": "2026-11-16 20:55:00+08:00",
+    "source_metadata": [
+      {
+        "instrument": "DCE.I2701",
+        "run_id": "d4db09bf-0945-560a-b5a4-6ca2d54dd985",
+        "artifact_sha256": "8826a036750e7315dc4a1183b375b85e2a5a4ed168e6a6fa34caec36a9300970",
+        "product_source_ref": "tqsdk:quote:observed-source-periods-v2:75886d1aa1ff9fd150bb165fa7d5f7a1c5702ba737f954661e4b1a201b56b2c5:tqsdk:api:get_trading_calendar",
+        "g7_source_recorded_at": "2026-11-16 14:50:32.600728+08:00",
+        "source_periods": {
+          "schema_version": "observed-source-periods-v2",
+          "actual_contract": "DCE.i2701",
+          "quote_source_ref": "tqsdk:quote:v1",
+          "variety": [
+            "DCE",
+            "I"
+          ],
+          "trading_date": "2026-11-16",
+          "source_period_templates": {
+            "day": [
+              [
+                "09:00:00",
+                "10:15:00"
+              ],
+              [
+                "10:30:00",
+                "11:30:00"
+              ],
+              [
+                "13:30:00",
+                "15:00:00"
+              ]
+            ],
+            "night": [
+              [
+                "21:00:00",
+                "23:00:00"
+              ]
+            ]
+          },
+          "day_periods": [
+            [
+              "2026-11-16T09:00:00+08:00",
+              "2026-11-16T10:15:00+08:00"
+            ],
+            [
+              "2026-11-16T10:30:00+08:00",
+              "2026-11-16T11:30:00+08:00"
+            ],
+            [
+              "2026-11-16T13:30:00+08:00",
+              "2026-11-16T15:00:00+08:00"
+            ]
+          ],
+          "observed_night_periods": [],
+          "dated_source": {
+            "source_ref": "tqsdk:api:get_trading_calendar",
+            "rows": [
+              [
+                "2026-11-16",
+                true
+              ],
+              [
+                "2026-11-17",
+                true
+              ],
+              [
+                "2026-11-18",
+                true
+              ],
+              [
+                "2026-11-19",
+                true
+              ],
+              [
+                "2026-11-20",
+                true
+              ],
+              [
+                "2026-11-21",
+                false
+              ],
+              [
+                "2026-11-22",
+                false
+              ],
+              [
+                "2026-11-23",
+                true
+              ],
+              [
+                "2026-11-24",
+                true
+              ],
+              [
+                "2026-11-25",
+                true
+              ],
+              [
+                "2026-11-26",
+                true
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "run_id": "be0d4187-abda-5837-ab08-d7b8ca933add",
+        "artifact_sha256": "8b420007b3c801933f3b24dda8270156142bf60c038bcd59e3c5415b1bc52779",
+        "product_source_ref": "tqsdk:quote:observed-source-periods-v2:02a506088477ece28c366a282519e0d84f97f427d01e9d7b855938a600c67101:tqsdk:api:get_trading_calendar",
+        "g7_source_recorded_at": "2026-11-16 14:50:03.551836+08:00",
+        "source_periods": {
+          "schema_version": "observed-source-periods-v2",
+          "actual_contract": "DCE.lh2701",
+          "quote_source_ref": "tqsdk:quote:v1",
+          "variety": [
+            "DCE",
+            "LH"
+          ],
+          "trading_date": "2026-11-16",
+          "source_period_templates": {
+            "day": [
+              [
+                "09:00:00",
+                "10:15:00"
+              ],
+              [
+                "10:30:00",
+                "11:30:00"
+              ],
+              [
+                "13:30:00",
+                "15:00:00"
+              ]
+            ],
+            "night": []
+          },
+          "day_periods": [
+            [
+              "2026-11-16T09:00:00+08:00",
+              "2026-11-16T10:15:00+08:00"
+            ],
+            [
+              "2026-11-16T10:30:00+08:00",
+              "2026-11-16T11:30:00+08:00"
+            ],
+            [
+              "2026-11-16T13:30:00+08:00",
+              "2026-11-16T15:00:00+08:00"
+            ]
+          ],
+          "observed_night_periods": [],
+          "dated_source": {
+            "source_ref": "tqsdk:api:get_trading_calendar",
+            "rows": [
+              [
+                "2026-11-16",
+                true
+              ],
+              [
+                "2026-11-17",
+                true
+              ],
+              [
+                "2026-11-18",
+                true
+              ],
+              [
+                "2026-11-19",
+                true
+              ],
+              [
+                "2026-11-20",
+                true
+              ],
+              [
+                "2026-11-21",
+                false
+              ],
+              [
+                "2026-11-22",
+                false
+              ],
+              [
+                "2026-11-23",
+                true
+              ],
+              [
+                "2026-11-24",
+                true
+              ],
+              [
+                "2026-11-25",
+                true
+              ],
+              [
+                "2026-11-26",
+                true
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "calendar_acquired_at": "2026-11-16T07:10:53.033745+00:00",
+    "service": {
+      "status": "RECOVERING",
+      "heartbeat_at": "2026-11-16 15:28:27.844000+08:00",
+      "last_quote_at": "2026-11-16 14:59:59.795999+08:00"
+    },
+    "open_outage_reasons": [
+      "SERVICE_RESTART_GAP"
+    ],
+    "main_schedulers": {
+      "DCE.LH2701": {
+        "thread_alive": true,
+        "error_present": false
+      },
+      "DCE.I2701": {
+        "thread_alive": true,
+        "error_present": false
+      }
+    }
+  },
+  "commit": "NOT_YET_OBSERVED"
+}

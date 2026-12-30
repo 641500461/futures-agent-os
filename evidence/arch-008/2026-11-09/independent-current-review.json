@@ -1,0 +1,51 @@
+{
+  "task": "ARCH-008",
+  "reviewer": {
+    "identity": "/root/acceptance_audit",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "reviewed_at": "2026-11-09T04:08:43.142304+00:00",
+  "verdict": "ACCEPT_READBACK_WITH_SCOPE_LIMITS_HOLD_DRILL_EXECUTION_PLAN_PENDING_CORRECTIONS",
+  "reviewed_files": [
+    "evidence/arch-008/2026-11-09/read_current.py",
+    "evidence/arch-008/2026-11-09/field-drill-plan.md",
+    ".runtime/arch008-private/2026-11-09/current-readback-v2.json"
+  ],
+  "verified_readback": {
+    "observed_at": "2026-11-09 12:06:50.100130+08:00",
+    "g20_deferred_runs": 54,
+    "completed_llm_provider_traces": 147,
+    "TransportClosedError_traces": 6,
+    "ValueError_traces": 1,
+    "notification_counts": {
+      "DELIVERED_SENT": 134,
+      "IN_FLIGHT_NO_RECEIPT": 69,
+      "PENDING_NO_RECEIPT": 574
+    }
+  },
+  "readback_assessment": [
+    "All business SQL statements are SELECT; transaction READ ONLY/REPEATABLE READ asserted, rollback explicit; connect startup default READ ONLY and statement/lock timeouts inherited. No provider calls or business writes.",
+    "URL read from private env and not printed; hide_parameters plus exception-type-only reporting avoids credential/value exception output. Private output chmod0600.",
+    "Workflow/trace aggregates exact generation/config/account/scope/instrument/since. Since is resume completion, so preexisting boundary-created g19 flow excluded correctly.",
+    "Service/control/open_outages are service-global singleton/broad projections, not all g20-filtered; fills/learning bounded by account/since, research catalog by scope/instrument, refresh jobs account/scope. Label each scope accordingly.",
+    "Recent lists truncated. run/provider aggregate counts are full selected workflow scope; channel counts are full configured Bot binding history, not g20-only.",
+    "launchctl job inventory executes after DB rollback; cannot claim same-transaction consistency for jobs.",
+    "Six TransportClosedError plus one ValueError are technical failures in LLM_PROVIDER traces; do not infer provider root cause, cap overrun or token/cost values. COMPLETED counts alone do not prove independent receipt/usage completeness for all147.",
+    "134 SENT is exact local receipt level; no provider ACK or user-read proof."
+  ],
+  "plan_corrections_before_execution": [
+    "Delivery-worker interruption is not proof actual Bot interaction/connection offline. Identify actual supported controlled interruption or label narrowly as delivery-worker outage and keep A09 remaining coverage pending.",
+    "Resolve exact verified delivery lifecycle interface/commands and readbacks before approval; current plan leaves an unspecified existing lifecycle operation. Do not use Main service stop or broad network shutdown to simulate channel loss.",
+    "Preflight needs real unfinished-order count/status and pending/inflight work counts. Current orders query is historical total2 and cannot prove zero open orders; learning query is completed episodes, not full pending work inventory.",
+    "Resolve exact canonical pause/producer state/generation fence and stop/start/resume protocol, including callback availability and final readbacks, before execution. Do not assume generic CLI stop/start has every required installed-worker/callback behavior. Preserve protection while paused; full service shutdown only after guarded flat/no-open-order checks and treat flat recovery only.",
+    "Separate DB transaction baseline from posttransaction job readbacks. Use execution-time fresh gate including exact Q4, heartbeat, no open outage, original authority/config/qualifications.",
+    "Outbound Bot query requires explicit message authorization; use only verified available message path. If unavailable retain PENDING instead of asserting direct Bot access."
+  ],
+  "limits": [
+    "Review only; no rerun of database collector, provider, external message or business operation.",
+    "No final ARCH-008 acceptance; existing lunch RECOVERING/capture outage neither READY nor proven persistent fault."
+  ],
+  "changes": "Only this independent review evidence file written."
+}

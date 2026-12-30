@@ -1,0 +1,55 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "LIVE_NEXT_TRADING_DATE_CAPTURE_RECOVERY_NOT_TRADE_ACCEPTANCE",
+  "as_of": "2026-09-29 21:09 Asia/Shanghai",
+  "code_version": {
+    "head_short_sha": "51741fc",
+    "working_tree": "dirty, uncommitted; no reset or commit"
+  },
+  "source_observation": {
+    "source": "TqSdk direct exact-contract metadata candidate captured during live night session; operator reviewed bounds and kept prior close-only economics",
+    "trading_date": "2026-09-30",
+    "SHFE.AG2612": {
+      "lower": "11924",
+      "upper": "17887",
+      "price_tick": "1",
+      "source_time": "2026-09-29T13:07:13Z",
+      "candidate_sha256_prefix": "97dff4d6"
+    },
+    "SHFE.AU2612": {
+      "lower": "754.2",
+      "upper": "1041.5",
+      "price_tick": "0.02",
+      "source_time": "2026-09-29T13:07:13.500000Z",
+      "candidate_sha256_prefix": "1929160b"
+    }
+  },
+  "local_rule_release": {
+    "version": 4,
+    "file_sha256_prefix": "663c2acc",
+    "change": "Appended 2026-09-30 exact-contract, close-only rules for AG2612 and AU2612, right-open until 2026-10-01; prior v3 rule objects retained unchanged. No OPEN permission added.",
+    "validation": "load_tq_contract_rule_registry accepted release 4 with four rules bound to fresh exact-contract metadata"
+  },
+  "service_recovery": {
+    "old_pid": 51138,
+    "new_pid": 62704,
+    "method": "operator service stop and start after guard verified paused=true, open_lots=0, working_orders=0; ordinary restart was not used because old v3 service had no fresh qualified quote",
+    "status_after": "RUNNING with fresh 2026-09-30 night-session Q4",
+    "consumed_after_21_cst": {
+      "SHFE.AG2612": 17,
+      "SHFE.AU2612": 17
+    },
+    "outages": "SERVICE_RESTART_GAP and both 15:08 capture/qualification outages closed at 21:09 CST",
+    "account": "paused=true; cash=1000000; open lots=0; orders=0; fills=0; ledger=0"
+  },
+  "verification": {
+    "offline_repair": "Independent GPT-6 Sol ACCEPT for strict dated-rule repair; make check 1129 contract; disposable PostgreSQL GROK-002/003 integration 30/30 and independent focused 5 cases passed",
+    "production": "Read-only service status and SQL confirmed fresh consumed real market events, closed outages and fixed account invariants. This does not prove Bot OPEN, fill, close, production review or hypothesis validation.",
+    "implementation_model": "GPT-6 Sol",
+    "implementation_reasoning_effort": "NOT_EXPOSED",
+    "reviewer_model": "GPT-6 Sol",
+    "reviewer_reasoning_effort": "NOT_EXPOSED"
+  },
+  "remaining_risk": "Release 4 covers only 2026-09-30; dynamic daily-limit governance and future-session protection remain unfinished. Keep account paused and all current rules close-only; no fabricated production order or exit."
+}

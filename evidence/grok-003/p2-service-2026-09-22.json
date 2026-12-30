@@ -1,0 +1,42 @@
+{
+  "task_id": "GROK-003",
+  "date": "2026-09-22",
+  "status": "COMPLETE",
+  "code_version": "base 51741fc with uncommitted P0-P2 working tree",
+  "implementation_model": "gpt-5.6-sol",
+  "implementation_reasoning_effort": "xhigh (delegation metadata); coordinator fixes NOT_EXPOSED",
+  "independent_reviewer": "gpt-5.6-sol/high (delegation metadata), distinct implementation identity",
+  "model_upgrade": false,
+  "scope": [
+    "0013 migration: singleton service heartbeat and per-symbol outage intervals",
+    "PostgreSQL advisory lock, startup fixed-account reconciliation, retained TqSdk read-only session",
+    "bounded reconnection, per-symbol isolation, actual-contract protection after main roll",
+    "Q4/source/rule/calendar qualification, skip stale snapshots without fills",
+    "rolling weekday simulation calendar with explicit closures and cross-midnight night sessions",
+    "launchd template, foreground entry and graceful signal handling"
+  ],
+  "verification": {
+    "fresh_alembic_upgrade": "PASS on isolated fao_grok003_verify_20260922",
+    "combined_p1_p2_targeted": "23 passed before reviewer findings",
+    "independent_reviewer_targeted": "12 passed: GROK-003 PostgreSQL integration and calendar/source/subscription contracts",
+    "coordinator_targeted_after_fixes": "12 passed",
+    "make_check": "PASS: mypy 192 sources, secret scan, 2 schema, 1 unit, 20 property, 1091 contract, health",
+    "git_diff_check": "PASS",
+    "launchd_plutil": "PASS",
+    "full_single_process_integration": "not used due documented local PostgreSQL 100 connection limit; fresh P2 suite and P1 suite run separately"
+  },
+  "review": {
+    "decision": "ACCEPT_GROK_003_P2",
+    "resolved_findings": [
+      "valid KQ.m@ main symbols",
+      "durable old-contract subscription and stop after main rollover",
+      "grant expiry before each capture and reconnect"
+    ]
+  },
+  "live_evidence": {
+    "real_capture_service_started": false,
+    "subsequent_quote_fill": false,
+    "new_bot_interaction": false,
+    "note": "P2 acceptance covers a restartable service and reproducible PostgreSQL recovery; live persistent simulation and Bot evidence are final P6 gates."
+  }
+}

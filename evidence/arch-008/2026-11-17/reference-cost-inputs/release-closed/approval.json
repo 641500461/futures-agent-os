@@ -1,0 +1,52 @@
+{
+  "verdict": "ACCEPT_BOUNDED_CLOSED_CONTROL",
+  "reviewer_identity": "/root/reference_independent_review",
+  "actual_model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "files": {
+    "controller.py": "2d5c8aed9a3f76fc4e0a54a2672f8dcbdb4949c3359a55162544ec33b4e9b4f5",
+    "session.py": "deddc6809fd46e5161b6767a40a895191f0b46826f6c0289758dbfba4ffd77e0",
+    "dated-session-match.json": "1d17d97f3b96e990b6f48d5bee6ae4fb74ec8a9c73713ccbe142cd099f9ced94",
+    "../release/plan.json": "27439b828905c8ad1031956365dff95258d9b6efc3bf1473322776e5f87436c4",
+    "commitments.json": "dfe1694c39e05e19569695f14562c90d7d37bdf89a20526a0a9c8a69731116b0",
+    "attest_session.py": "d6250ff80c211d321e6c66dc7139973f8f0b8a8b3a7ff2526a25105d764d1745",
+    "read_commitments.py": "4812c6d01522436afe10c678a37ced72d6239f851b0998747d840a08d00a1e2d",
+    "test_closed.py": "358fc8b1c02c4a4fc3d36fe09c729a344a9fe8fc06c75bbd1cd658715188d75c",
+    "test_cli_dispatch.py": "bf7947736caec50ccfd56bfd2fa67d6d00ed447d2af9f3116977b1a50847c860",
+    "rehearsal.log": "50dda80256ac368b915b12e8b79959e76cb4e60ab3560401c5ac33258362302d",
+    "cli-dispatch.log": "cf426ab35f3b06fccef8290fde5325d90af130a79da1d1752031518df77c4236"
+  },
+  "findings": [],
+  "tests": {
+    "own_independent_closed_metadata_guards": 15,
+    "own_attestation_reconstruction": "Exact reconstruction matches actual Nov17 g7 ordinary SQL source hashes + actual14:53 PID794 RAM pair + provider calendar acquired Nov16 for dates includingNov17 + governed sessions",
+    "isolated_sql_full_lifecycle": "6PASS; canonical source deployment/import/start, real two scheduler H, no quote requests in closed branch, unhealthy H rejection, postwrite closed-proof failure rollback, one canonical resume+replay; economic fingerprints unchanged",
+    "actual_cli_dispatch": "3PASS; frozen active installer --deploy works closed, active --check/--resume reject closed"
+  },
+  "accepted_boundary": {
+    "date": "2026-11-17",
+    "interval_Asia_Shanghai": "[15:00,20:55)",
+    "purpose": "Restore existing continuous control after same bounded reference-input source installation",
+    "execution_readiness": "NOT_CERTIFIED",
+    "certified_instruments": [],
+    "provider_publication_time": null,
+    "new_session_certificate": "Actual Nov17 SQL sourceperiod commitments and predeploy RAM; not reuse of Nov16 control certificate"
+  },
+  "checks": [
+    "Original active helper and source7file approval remain pinned unchanged",
+    "Exact producer/account/scope/config/g7/Mode/bundle/cutoff, flat account, original14profiles and5economic fingerprints remain enforced",
+    "New launch identity, actual service_started_at and both current Main scheduler H statuses required; only owned fence is cleared",
+    "Current dated metadata is bound to each actual g7 ordinary artifact and exact source hash in SQL inside transaction",
+    "Service RECOVERING/restart outage and absent or closed-session quote remain explicit; no service readiness/health repair or fakefreshquotes",
+    "Closed proof is rechecked after canonical write before commit; rejected postwrite proof rolls back",
+    "Execution owner JIT current quotes/calendar/rules/account/risk/authority remains unchanged"
+  ],
+  "limits": [
+    "This approval restores control only; not market freshness or new order permission",
+    "No postinstall production facts or actual provider uptake proven yet",
+    "New ordinary paused wiring inputs and strictpostresume natural inputs must be separately labeled; no forced model runs/trades",
+    "Original ARCH008 full day/positive trade-and-learning acceptance remains IN_PROGRESS/PENDING"
+  ],
+  "reviewer_production_mutations": 0,
+  "reviewer_provider_calls": 0
+}

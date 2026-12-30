@@ -1,0 +1,37 @@
+{
+  "schema_version": "arch008-independent-native-call-observation/1",
+  "task": "ARCH-008",
+  "verdict": "ACCEPT_REAL_CALL_EVIDENCE_ONLY_NO_ELIGIBLE_PROPOSALS",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "private_source_ref": ".runtime/arch008-research-inputs/native-proposals/catalog.run.json",
+  "actual_receipt_id": "01a1a726-dbcb-79c2-8cc2-e3ed4224c955",
+  "provider_status": "completed",
+  "provider_turn_started": true,
+  "provider_response_observed": true,
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "input_tokens": 14585,
+  "output_tokens": 747,
+  "total_tokens": 15332,
+  "latency_ms": 22105,
+  "passive_item_types_only": true,
+  "dynamic_server_reroutes_none": true,
+  "observed_budget_pass": true,
+  "provider_hard_output_cap": "NOT_EXPOSED",
+  "generated_native_hypotheses": 2,
+  "eligible_catalog_entries": 0,
+  "catalog_status": "NEED_MORE_DATA",
+  "validation_reasons": [
+    "NEED_MORE_DATA:CRITERION_POLICY_MARKET_OR_METRIC_MISMATCH",
+    "NEED_MORE_DATA:CRITERION_POLICY_SUPPORTS_FOLLOW_ONLY"
+  ],
+  "interpretation": "FirstFOLLOWrawnativeproposal has free-textmarketcondition/net_directional_mean whilepolicyrequirescanonicalregime/signal_accuracy; secondINVERTunsupported. These are interface/languageeligibility failures, notscientific falsification orproofnoedge. Originalnativeoutputs were notrewritten; supportedlanguage mustbeexplicitbefore any futurecall.",
+  "experiment_or_publication_or_activation_performed": false,
+  "overall_arch008_acceptance": "PENDING",
+  "reviewer_provider_calls": false
+}

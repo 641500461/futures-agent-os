@@ -1,0 +1,62 @@
+{
+  "task": "ARCH-008",
+  "recorded_at": "2026-11-18T12:20:24.256082+00:00",
+  "status": "LIFECYCLE_AND_MIGRATION_PASS_BOUNDARY_SUITE_RUNNING",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "medium",
+  "delegation": "/root/runtime",
+  "production_writes": 0,
+  "production_launchd_actions": 0,
+  "new_provider_calls": 0,
+  "helper_hashes": {
+    "source_guard.py": "97c92352a02865d424e7c3dd42f4bffdd97b03fdaaf6a770b2070acc15bf6db4",
+    "controller.py": "b147012774774b68246be2180bd0bd1782b7ae26076ef62a40ea75ddc9d4c411",
+    "test_closed_control.py": "d9397a6ed9588b8ea72c62d889f375fdf1bc5795d97a50ef353ee9e04c9b159b",
+    "test_release_sql.py": "55cdab7346b6b8a67c058e0f48fd466dad9c60631508a2fcc1fa209032414b54",
+    "prepare_manifest.py": "98e1982cf07f1fdd7f7deb249f8b5e8c1276a0eaadf8f360c63fb9bde7db6b93",
+    "resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d",
+    "test_migration.py": "7d1aa4e1cb0077b341c426150d7b7c6ee5dc98ccd524f671f3641e38a3b919d0",
+    "closed_session.py": "d333bd4c98289583dad074171109a976df8750bdc9e28d3acd7e7064129a7581",
+    "test_source_guard.py": "c597039387e061f2193864d8275d4032c79a926a5d595d27c9197255eda61e9f",
+    "check_candidate.py": "a8ce344f9fa7ea3b408d6f25e2ba268ec8e34d452db5562e8f99801aa4eb1fe9",
+    "sql_fixture.py": "9ca7a68e18eaa1220812365063dce733ceff2e2fe18cefd9b823dccfc3790c96",
+    "build_closed_attestation.py": "f8322b8b7a6e467b27791d68c97eb1d44863866f8b8394e66f89e081e8ee3121",
+    "check_installed_scope.py": "2f8fb1db78b7c63f30d4dc37236b4341321e4e588a577df9f2cef7e6b6b8921c"
+  },
+  "checks": [
+    {
+      "name": "paired_current_source_and_frozen_window_plus_closed_boundaries",
+      "passed": 25,
+      "log": "evidence/arch-008/2026-11-18/instrument-release/release/source-closed-boundaries.log"
+    },
+    {
+      "name": "real_SQL_closed_full_lifecycle_and_postwrite_rollback",
+      "passed": 1,
+      "log": "evidence/arch-008/2026-11-18/instrument-release/release/closed-sql-lifecycle-final.log",
+      "artifacts": "evidence/arch-008/2026-11-18/instrument-release/release/closed-sql-lifecycle"
+    },
+    {
+      "name": "actual_isolated_0036_to_0038_business_control_invariant",
+      "passed": 1,
+      "log": "evidence/arch-008/2026-11-18/instrument-release/release/migration-rehearsal-final.log"
+    },
+    {
+      "name": "AG_original_fourteen_receipt_compatibility",
+      "passed": 14,
+      "artifact": "evidence/arch-008/2026-11-18/instrument-release/release/ag-passive-compatibility.json"
+    }
+  ],
+  "failures_retained": [
+    "sql-rehearsal-before-phase-index-fix.log",
+    "closed-sql-lifecycle.log",
+    "migration-rehearsal.log"
+  ],
+  "limitations": [
+    "Synthetic SQL and mock launch/H transport; no production activation or market-readiness claim",
+    "Source metadata actual acquired20:02 CST matches exact g9 Nov18 ordinary SQL period hashes",
+    "Closed control bounded to Nov18 before20:55; no certified execution instruments",
+    "AG main process/config/g20 remains unchanged; refresh worker lifecycle separately root-owned"
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "timezone": "Asia/Shanghai",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "model_changed": false,
+    "subagents": 0,
+    "escalation": "NONE",
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    },
+    "on_site_acceptance": "PENDING",
+    "scope": "Implemented directly in this session. Pure-script observation, execution and bookkeeping only. The second ledger is a code check, with no independent reviewer or sign-off.",
+    "reason_for_preference": "Actual model selection and reasoning effort are not exposed at finer resolution in this session. No delegated or independent review."
+  },
+  "commits": {
+    "previous": "b3f5bd1",
+    "first_design": "be74724",
+    "observation_code": "0fc7b00",
+    "marginal_design": "e8a22b2",
+    "allocation_mapping": "20b9728",
+    "prefix_design": "48ae191",
+    "archive": "82d057a",
+    "first_results_and_diagnostics_plan": "9b5966c",
+    "window_effects": "32b141a",
+    "reports": "5a78c6c",
+    "checksum_review": "99ade2c",
+    "study_record": "2a10ad0"
+  },
+  "scope": {
+    "decision_mode": "pure_script",
+    "authority": "RESEARCH_ONLY",
+    "promotion_eligible": false,
+    "weekly_change": false,
+    "live_access": false,
+    "order_routing": false,
+    "data_source": "TqSdk 3.10.2 closed-market archive + local derived observations",
+    "products": [
+      "DCE.pp",
+      "SHFE.cu",
+      "DCE.lh",
+      "CZCE.CF",
+      "DCE.y"
+    ],
+    "calendars": [
+      [
+        2021,
+        1446
+      ],
+      [
+        2023,
+        961
+      ]
+    ],
+    "last": "2026-12-21",
+    "new_read_seconds": [
+      300,
+      86400
+    ],
+    "new_main_5m": 330186,
+    "total_main_5m": 493845,
+    "pp_later_5m": 98814,
+    "quarter_segments": 24,
+    "reference_signals": 267,
+    "successful_segments": 24,
+    "archive_peak_mib": 876,
+    "availability_precheck": "One additional segment check of 183 market days, excluded from observations",
+    "raw_data_saved": false,
+    "rolls": 152,
+    "coverage_status": "WARNING_RESEARCH_ONLY",
+    "funds_cny": 1000000,
+    "risk_limit_ppm": {
+      "DCE.pp": 1500,
+      "SHFE.cu": 5000,
+      "DCE.lh": 5000,
+      "CZCE.CF": 5000,
+      "DCE.y": 5000,
+      "joint": 5000
+    },
+    "slots": 1,
+    "assumption": "Single seat, one lot except PP. No admission changes in response to share of profits. 2026 ends on December 21."
+  },
+  "outcomes": {
+    "primary": "pp.normal",
+    "anchor": "pp.local",
+    "cases": 20,
+    "account_designs": 46,
+    "portfolio_designs": 27,
+    "standalone_designs": 19,
+    "unique_path_sets": 38,
+    "paired_analyses": 74,
+    "retained_lh": 20,
+    "identical_lh": 19,
+    "quality_both_references": 0,
+    "non_statistical": 28,
+    "passed": 0,
+    "post_hoc_accounts": 1,
+    "post_hoc_passed": 0,
+    "stress_fen": {
+      "net": 18893688,
+      "dd": 1719428,
+      "fee": 958312,
+      "slip": 2530000,
+      "gross": 22382000,
+      "trades": 172,
+      "lots": 238,
+      "hog": 12455720,
+      "hog_trades": 17,
+      "no_hog_fixed": 6437968,
+      "no_hog_rebook": 9186628,
+      "increment": 9707060,
+      "no_hog_dd": 1992610,
+      "omit_three_worst_rebook": 11681944,
+      "worst_window": 13528
+    },
+    "window_offsets": {
+      "all": 1195,
+      "losses_without_best_hog": 96,
+      "attributed": {
+        "2023-04-24": 93,
+        "2022-03-07": 3
+      },
+      "disjoint_losses": 1,
+      "without_any_hog_in_baseline": 190
+    },
+    "source_review": "Independent source legs matched for all 90 copper, 121 cotton and 56 soybean oil control paths. Archived main data have one zero-volume five-minute hog bar. PP later delivery has 408. No zero-volume bar is assumed executable.",
+    "scope_note": "Four time/cost paths per account overlap prior studies. No claim of independent future validation or stable gains."
+  },
+  "weekly": {
+    "entry": "evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "through": "2026-12-25",
+    "days": 2,
+    "status": "VERIFIED",
+    "existing_maintenance_service_loaded": true,
+    "last_exit": 0,
+    "on_hold": false,
+    "unchanged": "Original range-recovery PP 0.10 and 0.15 percent, corn and fuel oil. None of this study's new candidates activated.",
+    "verified_local": "2026-12-29T18:30:15+08:00",
+    "existing_maintenance_service_runs": 5
+  },
+  "software": {
+    "python": "3.14.3",
+    "node": "v22.22.1",
+    "dependencies": {
+      "tqsdk": "3.10.2",
+      "numpy": "2.5.3",
+      "pytest": "8.4.2",
+      "ruff": "0.16.3",
+      "detect-secrets": "1.5.0"
+    },
+    "playwright": "1.67.0-alpha-2026-12-17"
+  },
+  "commands": {
+    "numeric": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/complement/verify_complement.py --stage numeric",
+    "windows": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/complement/verify_complement.py --stage windows",
+    "reports": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-29/complement/verify_complement.py --stage reports",
+    "desktop": "node evidence/arch-008/2026-12-29/complement/check-browser.cjs",
+    "integration": ".venv/bin/python -B -m pytest -q -x --tb=short -o addopts= -p no:cacheprovider evidence/arch-008/2026-12-29/complement evidence/arch-008/2026-12-29/quality evidence/arch-008/2026-12-29/sizing evidence/arch-008/2026-12-29/transfer evidence/arch-008/2026-12-28/balance evidence/arch-008/2026-12-28/overnight evidence/arch-008/2026-12-28/five evidence/arch-008/2026-12-28/shortlist evidence/arch-008/2026-12-28/rotation evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized tests/contract/test_weekly_maintenance.py",
+    "project": ".venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q -x --tb=short tests/contract tests/unit tests/property",
+    "fixtures": "All three FAO database URL overrides unset. Two existing opt-in actual model-view test fixtures selected locally, excluded from publication.",
+    "weekly": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+    "scanner": ".venv/bin/python -B scripts/verify_secret_scan.py"
+  },
+  "checks": {
+    "numeric": "PASS",
+    "windows": "PASS",
+    "primary_ledgers": 1840,
+    "primary_executions": 253006,
+    "previous_full_ledger_checks": 400,
+    "independent_ledger": {
+      "ledgers": 276,
+      "dates": 332166,
+      "trades": 37575,
+      "funding_and_fee_variants": 552
+    },
+    "marginals": {
+      "books": 640,
+      "edges": 1600,
+      "misses": 2262
+    },
+    "node": {
+      "accounts": 46,
+      "views": 184,
+      "tickets": 4070,
+      "executions": 25710,
+      "marks": 89612,
+      "rejected": 27506,
+      "signalDays": 221444,
+      "rolls": 152,
+      "pairs": 296
+    },
+    "local_chrome": {
+      "pages": 7,
+      "views": 292,
+      "rows": 45266,
+      "drilldowns": 184,
+      "charts": 292,
+      "links": 3
+    },
+    "recovery": "Restricted file URL in CLI. Used the same installed Playwright Chromium library offline with local Chrome for the HTML files. Scoped first heading locator and reran the full suite. Corrected the agenda lookup, CSV adapter and price-cache view before publication.",
+    "project_tests": 3004,
+    "checksum_findings": "Reviewed 34 exact Hex High Entropy String matches in collection.json. Recomputed 10 input and 24 archived receipt file digests and verified the baseline line and fingerprint for each. No file exclusions or plugin changes.",
+    "publication": {
+      "status": "PASS",
+      "tests": 63,
+      "includes_link_and_number_assertions": 8
+    },
+    "integration": {
+      "status": "PASS",
+      "tests": 912,
+      "includes_publication": true
+    },
+    "secret_scan": {
+      "snapshot": "99ade2c",
+      "status": "PASS",
+      "scope": "The complete tracked snapshot, including all numeric code and HTML, passed scripts/verify_secret_scan.py. Rechecked later documentation and publication checks with the installed detector, no findings. No added exclusions.",
+      "delta_files": 6
+    },
+    "ruff": {
+      "formatted": 18,
+      "lint": "PASS"
+    },
+    "git_diff_check": "PASS",
+    "numeric_details": "All three offline reproduction stages passed. The original daily ledger, alternative scenarios, margins, selection, window endpoints, CSV, JSON and rendered HTML matched on replay.",
+    "weekly_verified": "No change to schedules, risk, runtime, or any original decision tape.",
+    "derived_paths": {
+      "priced": 9471,
+      "opening_band_skip": 657,
+      "cached_parts_match": 24
+    }
+  },
+  "recorded_local": "2026-12-29T18:32:02+08:00"
+}

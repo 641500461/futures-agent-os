@@ -1,0 +1,101 @@
+{
+  "schema_version": "arch008-independent-final-technical-repair-review/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T14:46:12.770593+00:00",
+  "verdict": "ACCEPT_TECHNICAL_REPAIR_ONLY",
+  "technical_repair_status": "COMPLETE",
+  "arch008_task_complete": false,
+  "overall_arch008_acceptance": "PENDING",
+  "acceptance_collector_restarted": false,
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "gate_evidence": [
+    "evidence/arch-008/2026-11-04/repair-independent-diagnosis.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-source-gate.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-pg-regression.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-candidate-gate.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-operation-review.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-activation-delta.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-paused-runtime.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-postresume-runtime.json"
+  ],
+  "implementation_refs": [
+    "evidence/arch-008/2026-11-04/technical-repair/diagnosis.json",
+    "evidence/arch-008/2026-11-04/technical-repair/source-tests.json",
+    "evidence/arch-008/2026-11-04/technical-repair/qualifications.json",
+    "evidence/arch-008/2026-11-04/technical-repair/candidate-preparation.json",
+    "evidence/arch-008/2026-11-04/technical-repair/report.md",
+    "evidence/arch-008/2026-11-04/technical-repair/implementation.json",
+    "evidence/arch-008/2026-11-04/technical-repair/public-final-scan.json"
+  ],
+  "independent_validation": {
+    "new_failure_regression_tests": 9,
+    "unique_source_contract_regressions_passed": 89,
+    "dedicated_disposable_postgresql_recovery_idempotency_tests_passed": 2,
+    "dedicated_test_database_created_migrated_and_dropped": true,
+    "real_candidate_qualification_receipts_independently_replayed": 14,
+    "activation_delta_only_and_current_role_resolves": 14,
+    "root_full_suite_reported_and_recorded": {
+      "contract": 1289,
+      "property": 20,
+      "unit": 1,
+      "schema": 2,
+      "format_lint_type": "PASS",
+      "health": "PASS_WITH_ORIGINAL_LEGACY_DEPENDENCY_FALSE_RETAINED"
+    },
+    "scanning": "Targeted changedsource/newpublicevidence scansPASS; globalpreexistingARCH007publicJSONfindingremains, notglobalPASS"
+  },
+  "findings": [
+    "Pinned completeofficialappcopy/directexecutable and effectiveidentity binding fix mutablelauncher delegation drift without accepting stalequalification or rewriting oldreceipts",
+    "Versionprobe transienttimeout retries once atsame2secondbound; persistentfailure sanitized code/role/stage and no fakeproviderreceipt; historical09:01specificstage remains supportedinference not recreatedoriginalstack",
+    "Qualificationbeforeturn andmidgraph refusals preserve meaningful primarycause instead of genericValueError/overwritingPROFILE_CHANGED; existing exactscope/prompt/schema/tool/model/budget checksremain",
+    "Fresh14realqualifications sameproductGPT6.1Sol/low and original60s/20k budgets/historycontexts; initial2newcandidateproviderfailures preserved with explicit bounded samemodelretries",
+    "Official pausedg11→g12 installation with newbundle/config/sameeconomicSQLauthority, activationonlymetadata delta and g13ACTIVE/canonicalresume, originalAG2612/onelot/risk1000/Dec1cutoff unchanged",
+    "Newpausedprocess naturalSYSTEM3ae4d412 chain produced3realCOMPLETED providerreceipts with no technicalfailure; rootreadiness didnot confuse deterministicproducerfence with actualmodelturn",
+    "Restoredg13 naturalACCOUNT123e88c3 chain created22:42:40 produced3newunique actualCOMPLETED providerreceipts afterresume; terminalDEFERRED atfollowup22:44:37, artifactfailure_code/researchfailure_code bothNone",
+    "Terminalexpecteddata-gapDEFER/FULL_PLAN_PHASE_REQUIRED is preserved; this repair doesnot supply hypothesistradebars/OHLCV/volume/OI or prove naturalpositive trading/learning",
+    "Originalaccount/order/fill/lot/ledger/review/daily/weekly/work/134receiptrows bytevalue-retained in independentROcomparison; old1502legacyrowsretained and exactly2newrowsto1504, not15newrows",
+    "FreshpostresumeRO22:42:43 proved soleg13ACTIVE/currentconfig/controlunpaused/stopclear/RUNNING/freshAGQ4/noopenoutages/currentcanonicalscopebundlecutoff; laterfollowup provesnewg13providercompletion, timescopesremainexplicit"
+  ],
+  "postresume_proof": {
+    "initial_runtime_snapshot_at": "2026-11-04 22:42:43.731788+08:00",
+    "provider_completion_followup_at": "2026-11-04 22:44:37.405365+08:00",
+    "canonical_resume_completed_at": "2026-11-04 22:41:35.151159+08:00",
+    "natural_run_id": "123e88c3-5f58-58ce-bba0-03e91a2391b8",
+    "origin": "ACCOUNT",
+    "provider_roles": [
+      "main_select",
+      "market_regime",
+      "main_synthesize"
+    ],
+    "provider_trace_count": 3,
+    "terminal_workflow_status": "DEFERRED",
+    "technical_failure_codes_absent": true,
+    "main_learning_delivery_pids_at_paused_runtime": [
+      81554,
+      89700,
+      89702
+    ]
+  },
+  "open_technical_repair_blockers": [],
+  "remaining_arch008_acceptance": [
+    "Natural completeplan/owner/open-fill-protect-close/review/frozenexperiment/laterapplicableconsumption remainunproven",
+    "MissingrealtradeOHLCV/volume/OI and emptyhypothesis/learningregistry are distinctresearchinputgaps",
+    "Botdisconnect/reconnect/notificationreportfullacceptance and safeauthorizedfaultdrills remainpending",
+    "Originalcompleteobservedenvelope retained; no automaticfullwindowredo or newcollector authorizedbythisreview"
+  ],
+  "reviewer_actions": {
+    "production_db_reads": "forcedREADONLYREPEATABLEREAD evidencequeriesonly",
+    "production_mutations": false,
+    "activations_or_service_controls": false,
+    "provider_calls": false,
+    "external_messages": false,
+    "implementation_edits": false
+  },
+  "metadata_bookkeeping_permission": "Implementation/report/ROADMAP/HANDOFF may linkthisverdict and mark technicalrepair milestoneCOMPLETE only; ARCH008 must remainIN_PROGRESS/PENDING and completedhistoricalwindow/failurespreserved."
+}

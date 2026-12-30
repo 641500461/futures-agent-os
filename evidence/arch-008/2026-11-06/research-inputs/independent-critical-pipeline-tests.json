@@ -1,0 +1,50 @@
+{
+  "schema_version": "arch008-independent-critical-pipeline-tests/1",
+  "reviewed_at": "2026-11-06T03:36:32.725168+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "ACCEPT_ISOLATED_CRITICAL_PIPELINE_ONLY_AWAIT_FINAL_FREEZE",
+  "disposable_database": "fao_arch005_shadow_review_current_20261106",
+  "migrated_to": "0035_arch_008_research_proposals",
+  "tests": [
+    {
+      "command": "FAO_DATABASE_URL=<explicit disposable review database> .venv/bin/pytest -q tests/integration/test_arch_008_current_learning_postgresql.py tests/contract/test_arch_008_model_view_callsites.py",
+      "result": "4 PASS"
+    },
+    {
+      "command": "FAO_DATABASE_URL=<same disposable review database> .venv/bin/pytest -q evidence/arch-008/2026-11-06/research-inputs/independent_full_snapshot_probe.py",
+      "result": "1 PASS"
+    }
+  ],
+  "checks": [
+    "Real canonical synthetic AG2612 owner fill/close and real PG worker REVIEW/FREEZE equals exact native original pretrade prepared bytes under EMPTY legacy registry",
+    "Prepared<=persisted snapshot<=intent<=entry fill; original advisory expires before later worker clock yet original frozen replay succeeds",
+    "Synthetic original native EXPERIMENT commits and no lesson activation; not actual data/field experiment",
+    "Late postdecision SQL proposal cannot replace missing original snapshot proposal; FREEZE RETRY/no frozen row",
+    "Full actual workflow SNAPSHOT persists all40 bars/repeated source fields/121 negative entries and original digest",
+    "Actual MainSelect/Synthesize/specialist transport requests receive compact40 table/all121 scoped negatives and unchanged portfolio/risk",
+    "Real PG expert journal input_sha256 equals actual compact provider inputs; request_sha256 equals compact inputs+profile binding; full snapshot digest is separately bound"
+  ],
+  "freeze_display": "PREFIX7_ONLY_FULL_REVIEW_FREEZE_LOCAL",
+  "source_prefixes": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "b09781d",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c7b49d",
+    "src/futures_agent_os/agent_orchestration/research_model_view.py": "1be30e7",
+    "scripts/run_arch007_learning_daemon.py": "3dbc4b3",
+    "scripts/current_arch008_backend.py": "6263ae3",
+    "src/futures_agent_os/research_experiment/current_ag_daily.py": "88af1af",
+    "tests/integration/test_arch_008_current_learning_postgresql.py": "7a0cfe2",
+    "tests/contract/test_arch_008_model_view_callsites.py": "e79b2f6"
+  },
+  "not_proven": [
+    "Actual provider/current hypothesis outcome",
+    "Ongoing origination lane",
+    "Production deployment or natural trade/learning field proof"
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

@@ -1,0 +1,404 @@
+{
+  "controls": {
+    "CZCE.CF": 121,
+    "DCE.pp": 61,
+    "SHFE.cu": 90
+  },
+  "coverage": {
+    "CZCE.CF": {
+      "F01": 75,
+      "F02": 81,
+      "F03": 25,
+      "F04": 48,
+      "F05": 23,
+      "F06": 95,
+      "F07": 85,
+      "F08": 147,
+      "F09": 39,
+      "F10": 80,
+      "contracts": 42,
+      "control": 121,
+      "exit_check": 335,
+      "main_5m": 98814,
+      "main_bars": 32938,
+      "main_days": 1446,
+      "main_empty": 0,
+      "main_empty_5m": 0,
+      "ready": 1360,
+      "skip_end": 6,
+      "skip_roll": 18,
+      "skip_warm": 62
+    },
+    "DCE.pp": {
+      "P01": 8,
+      "P02": 9,
+      "P03": 22,
+      "P04": 150,
+      "P05": 28,
+      "P06": 80,
+      "P07": 24,
+      "P08": 166,
+      "P09": 109,
+      "P10": 33,
+      "contracts": 65,
+      "control": 61,
+      "exit_check": 375,
+      "later_5m": 98814,
+      "later_bars": 32938,
+      "later_days": 1446,
+      "later_empty": 1,
+      "later_empty_5m": 408,
+      "main_5m": 98814,
+      "main_bars": 32938,
+      "main_days": 1446,
+      "main_empty": 0,
+      "main_empty_5m": 0,
+      "ready": 1361,
+      "skip_end": 6,
+      "skip_roll": 17,
+      "skip_warm": 62
+    },
+    "SHFE.cu": {
+      "C01": 78,
+      "C02": 45,
+      "C03": 22,
+      "C04": 25,
+      "C05": 55,
+      "C06": 213,
+      "C07": 56,
+      "C08": 25,
+      "C09": 37,
+      "C10": 119,
+      "contracts": 95,
+      "control": 90,
+      "exit_check": 284,
+      "main_5m": 132558,
+      "main_bars": 44186,
+      "main_days": 1446,
+      "main_empty": 0,
+      "main_empty_5m": 0,
+      "ready": 1310,
+      "skip_end": 6,
+      "skip_roll": 68,
+      "skip_warm": 62
+    }
+  },
+  "inputs": {
+    "evidence/arch-008/2026-12-22/bar-review/costs.json": "5fd792aa16176f0e289c5082d0d465aebb3a4fb78b3fd459cde4651a2abe04d9",
+    "evidence/arch-008/2026-12-23/specialized/use.json": "6f687ef8c8f5b48d9f2bbdd6ac8c2f399c825b13c2c215fd42a361c38f784fe3",
+    "evidence/arch-008/2026-12-28/overnight/collection.json": "cbe618880fd6f6824ad1c4ac1694bb37191fe5bd6888fe168a64a139569fdf7b",
+    "evidence/arch-008/2026-12-28/overnight/protect_paths.py": "dec2b58a5a234c427d67df85052b875fee037b50496490c75c3968792f8f3c47",
+    "evidence/arch-008/2026-12-28/overnight/protect_source.py": "8bf8d906859ce42d58e1eb550980a0025c2689a61db92af43042ec3da849d120",
+    "evidence/arch-008/2026-12-29/standalone/solo_collect.py": "845eb601bc7143c0454cbb83d326d9df5f1ba2550e7acd6d23d0640775bee52f",
+    "evidence/arch-008/2026-12-29/standalone/solo_paths.py": "48e9d88e1343c8c4446badea7e7af90c270d8bcf0b1992c615a37ad6bd0b6a5c",
+    "evidence/arch-008/2026-12-29/standalone/solo_rules.py": "a61fef3d3a0bbbe31c6d547bdb8de85d06509a35aea46c7c2067c0f2693785c9",
+    "evidence/arch-008/2026-12-29/standalone/strategy.json": "36b1f0443f81d837d91bed628184d6df1f8ab254ef3c045e58cd2c80f3df093a",
+    "evidence/arch-008/2026-12-29/standalone/strategy.txt": "0529018ea32cf14fcc5c304abe1a9cdce50772c68b061f2b4dede54ad2ae6a38"
+  },
+  "parts": [
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:11:37.853273+00:00",
+      "digest": "81e3dfb87f8c76ee5bec0eb1c84056e0fc172133e6a8797a10236c7d2f132bd1",
+      "index": 0,
+      "matched": {},
+      "peak_mib": 771,
+      "started": "2026-12-29T11:11:08.141790+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:12:15.005879+00:00",
+      "digest": "a4417144148f2c3a903933c9fe6dd899027874b69a3dcf8c59d7927336707e7f",
+      "index": 1,
+      "matched": {
+        "CZCE.CF": 4,
+        "DCE.pp": 1,
+        "SHFE.cu": 4
+      },
+      "peak_mib": 843,
+      "started": "2026-12-29T11:11:37.855853+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:12:51.427835+00:00",
+      "digest": "136d2c9f1fe9fafaa517bf21331ee1333b1220f8c80c40881dc4251b70b19313",
+      "index": 2,
+      "matched": {
+        "CZCE.CF": 1,
+        "DCE.pp": 1,
+        "SHFE.cu": 4
+      },
+      "peak_mib": 843,
+      "started": "2026-12-29T11:12:15.017919+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:13:27.330890+00:00",
+      "digest": "a3217b02006bf8d42173ffd3c54424b5d7b3173d0bd7f5bd195fba1c337fac34",
+      "index": 3,
+      "matched": {
+        "CZCE.CF": 5,
+        "DCE.pp": 1,
+        "SHFE.cu": 1
+      },
+      "peak_mib": 843,
+      "started": "2026-12-29T11:12:51.440373+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:13:58.834509+00:00",
+      "digest": "6fe7457341626245c4e0d78540bf55be7e702c1bfc2d38d11372b5b59e7a87ea",
+      "index": 4,
+      "matched": {
+        "CZCE.CF": 3,
+        "DCE.pp": 2,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 843,
+      "started": "2026-12-29T11:13:27.340542+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:14:35.760658+00:00",
+      "digest": "20b7ee6241254790b7140363bf3c6eeca55a06352f21b0760ffa45976c76c954",
+      "index": 5,
+      "matched": {
+        "CZCE.CF": 7,
+        "DCE.pp": 2,
+        "SHFE.cu": 3
+      },
+      "peak_mib": 853,
+      "started": "2026-12-29T11:13:58.843986+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:15:10.845150+00:00",
+      "digest": "bed610b76207f28838db40d6a8a0671935a5c973cc62b32ad1c14c173dbd428f",
+      "index": 6,
+      "matched": {
+        "CZCE.CF": 10,
+        "SHFE.cu": 7
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:14:35.771346+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:15:47.295671+00:00",
+      "digest": "6a0595d0007c4ca3b436529e06d34eef77c8c79bf111ac1d177e5a760ebcef66",
+      "index": 7,
+      "matched": {
+        "CZCE.CF": 6,
+        "DCE.pp": 5,
+        "SHFE.cu": 9
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:15:10.856148+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:16:19.016966+00:00",
+      "digest": "636016bd7cb8d22bead81567a1563c07088cd7da3bcba9bffddd979eb734498d",
+      "index": 8,
+      "matched": {
+        "CZCE.CF": 6,
+        "DCE.pp": 2,
+        "SHFE.cu": 7
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:15:47.310235+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:16:56.740035+00:00",
+      "digest": "b94daa6499da949d3df41b5d2ea8775624e0ed1f53bd207c025710b6ac234484",
+      "index": 9,
+      "matched": {
+        "CZCE.CF": 5,
+        "DCE.pp": 4,
+        "SHFE.cu": 3
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:16:19.026699+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:17:33.189946+00:00",
+      "digest": "3340a0508e950e0a7d0dbca29af6705e2085d7d6b9749219062cc289252895cc",
+      "index": 10,
+      "matched": {
+        "CZCE.CF": 5,
+        "SHFE.cu": 6
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:16:56.750484+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:18:09.460024+00:00",
+      "digest": "11c162aba1974666f0a7139dbf6b3249c165a2698e5dfe3e8f72c6c0d4690d1b",
+      "index": 11,
+      "matched": {
+        "CZCE.CF": 7,
+        "DCE.pp": 8,
+        "SHFE.cu": 5
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:17:33.202376+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:18:41.774020+00:00",
+      "digest": "6dcc24b041e16b12220662389b80c0a7a36e2d15985b86fc506f114649afb425",
+      "index": 12,
+      "matched": {
+        "CZCE.CF": 8,
+        "DCE.pp": 2,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:18:09.471939+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:19:19.711759+00:00",
+      "digest": "c3ad3ceb4fc28bad6dfad12224f4dd6cc48c6f41d67a20752a336614ca0d8484",
+      "index": 13,
+      "matched": {
+        "CZCE.CF": 2,
+        "DCE.pp": 1,
+        "SHFE.cu": 3
+      },
+      "peak_mib": 864,
+      "started": "2026-12-29T11:18:41.783981+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:19:55.114398+00:00",
+      "digest": "02a272b1dfcf6bca3bd5c6481b8db334fed44e742ccc22432554b528b9d38c3c",
+      "index": 14,
+      "matched": {
+        "CZCE.CF": 7,
+        "DCE.pp": 5,
+        "SHFE.cu": 5
+      },
+      "peak_mib": 871,
+      "started": "2026-12-29T11:19:19.722392+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:20:33.037626+00:00",
+      "digest": "456e9685a696e3750ea218ee6e2b0783f4caadde8d7c727c61f074fdc89b17fb",
+      "index": 15,
+      "matched": {
+        "CZCE.CF": 3,
+        "DCE.pp": 3,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 916,
+      "started": "2026-12-29T11:19:55.125523+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:21:17.288066+00:00",
+      "digest": "39d479cd422182b2cc140c2c4577baa789a53b885220636d6578604b40e0cb12",
+      "index": 16,
+      "matched": {
+        "CZCE.CF": 5,
+        "DCE.pp": 4,
+        "SHFE.cu": 4
+      },
+      "peak_mib": 811,
+      "started": "2026-12-29T11:20:44.799343+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:21:54.759901+00:00",
+      "digest": "e1876711e51a0d77ddc3090e728b0d0c220bd4d77d9728c6201e852f853854d7",
+      "index": 17,
+      "matched": {
+        "CZCE.CF": 3,
+        "DCE.pp": 5,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 923,
+      "started": "2026-12-29T11:21:17.299622+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:22:32.718862+00:00",
+      "digest": "12da1fa50d60a9a111e6b5388df03dcba48c72ef5c295e6edb50a9a5fbf3a3f1",
+      "index": 18,
+      "matched": {
+        "CZCE.CF": 3,
+        "DCE.pp": 6,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 923,
+      "started": "2026-12-29T11:21:54.769698+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:23:09.725723+00:00",
+      "digest": "05ccb49b16d961d49bf8f79c0c1b485c4c51efd77648591b6d20674af418d61c",
+      "index": 19,
+      "matched": {
+        "CZCE.CF": 5,
+        "DCE.pp": 5,
+        "SHFE.cu": 3
+      },
+      "peak_mib": 923,
+      "started": "2026-12-29T11:22:32.727885+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:23:41.817300+00:00",
+      "digest": "37b72a03ed1be397c817fae69b75dfedcc1494eafdabbc727eb2b06f59b8f114",
+      "index": 20,
+      "matched": {
+        "CZCE.CF": 5,
+        "DCE.pp": 2,
+        "SHFE.cu": 5
+      },
+      "peak_mib": 923,
+      "started": "2026-12-29T11:23:09.735148+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:24:21.440589+00:00",
+      "digest": "5a3eceeeeee89ed53923057a8b88ef794a7a2760ee7e80e7695a1eafe989b320",
+      "index": 21,
+      "matched": {
+        "CZCE.CF": 6,
+        "DCE.pp": 2,
+        "SHFE.cu": 5
+      },
+      "peak_mib": 929,
+      "started": "2026-12-29T11:23:41.826264+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:24:56.487634+00:00",
+      "digest": "3cc5a551404de270886f886cf0e7c77c2f7640d94a5f98e4503aa2fb379f3f7f",
+      "index": 22,
+      "matched": {
+        "CZCE.CF": 10,
+        "SHFE.cu": 4
+      },
+      "peak_mib": 929,
+      "started": "2026-12-29T11:24:21.450205+00:00"
+    },
+    {
+      "attempts": 1,
+      "closed": "2026-12-29T11:25:31.489024+00:00",
+      "digest": "93fa9d4b94a6d6f0840d81273171816e4f05c6928ce451f9487b2bc71dbc714f",
+      "index": 23,
+      "matched": {
+        "CZCE.CF": 5,
+        "SHFE.cu": 2
+      },
+      "peak_mib": 929,
+      "started": "2026-12-29T11:24:56.496365+00:00"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "arch008-preparation/1",
+  "task": "ARCH-008",
+  "prepared_on": "2026-11-03",
+  "task_status": "IN_PROGRESS",
+  "preparation_status": "ACCEPTED_PREPARATION_ONLY",
+  "readiness": "NEEDS_WINDOW_PREFLIGHT",
+  "observation_status": "NOT_STARTED",
+  "overall_acceptance": "PENDING",
+  "implementation": {
+    "instructed_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "identity": "arch008_prepare"
+  },
+  "git_commit_baseline": "ed076e5",
+  "working_tree": "PRE_EXISTING_DIRTY_WORK_PRESERVED; baseline commit is not current deployed source identity",
+  "historical_reference": "evidence/arch-007/2026-11-03/acceptance.json",
+  "current_runtime_readback_performed": true,
+  "runtime_writes": false,
+  "external_messages_sent": false,
+  "formal_observation_started": false,
+  "drills_executed": false,
+  "market_preservation_executed": false,
+  "runtime_behavior_changed": false,
+  "artifacts": [
+    "docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md",
+    "evidence/arch-008/session-template.json"
+  ],
+  "validation": [
+    {
+      "check": "runbook local links",
+      "count": 11,
+      "result": "PASS",
+      "command": ".venv/bin/python - <<'PYLINK'\nfrom pathlib import Path\nimport re\np=Path('docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md')\nlinks=re.findall(r'\\]\\(([^)]+)\\)',p.read_text())\nassert all((p.parent / x.split('#')[0]).exists() for x in links)\nprint(len(links), 'local targets exist')\nPYLINK",
+      "exit_code": 0
+    },
+    {
+      "check": "template null dates, 12 pending acceptance rows and unexecuted drills",
+      "result": "PASS",
+      "command": ".venv/bin/python - <<'PYTEMPLATE'\nimport json\nfrom pathlib import Path\nv=json.loads(Path('evidence/arch-008/session-template.json').read_text())\nassert v['observation_status']=='NOT_STARTED' and v['overall_acceptance']=='PENDING'\nassert v['started_at'] is None and v['window']['trading_date'] is None\nassert len(v['acceptance'])==12 and all(x['status']=='PENDING' for x in v['acceptance'].values())\nassert all(x['status']=='NOT_STARTED' for x in v['drills'].values())\nassert v['retention']['preservation_status']=='PENDING'\nprint('unexecuted template gates verified')\nPYTEMPLATE",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/futures-agent-os operator --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/futures-agent-os operator market history --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/futures-agent-os operator service status --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/futures-agent-os operator review context --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/futures-agent-os operator report daily --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/python scripts/arch007_installed_channel.py --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/python scripts/probe_arch007_owner_research.py --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": ".venv/bin/python -m futures_agent_os.channel_gateway.grok_cli --help",
+      "exit_code": 0,
+      "result": "PASS",
+      "runtime_connected": false
+    },
+    {
+      "command": "git diff --check -- docs/ROADMAP.md docs/HANDOFF.md docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md evidence/arch-008",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "result": "FAIL_PRE_EXISTING",
+      "reason": "docs/DEVELOPMENT-MODEL-POLICY.md:5 existing Markdown trailing whitespace; left unchanged"
+    },
+    {
+      "check": "all 18 runbook source table names exist in migration CREATE TABLE declarations",
+      "tables": [
+        "agent_checkpoint.v3_autonomy_workflow_run",
+        "agent_shadow.artifact",
+        "agent_shadow.expert_trace",
+        "agent_shadow.full_plan_review",
+        "agent_shadow.learning_work",
+        "fao.arch_learning_episode",
+        "fao.arch_learning_freeze",
+        "fao.arch_learning_result",
+        "fao.arch_producer_binding",
+        "fao.arch_producer_history",
+        "fao.arch_risk_reduction",
+        "fao.arch_trade_intent",
+        "fao.grok_channel_receipt",
+        "fao.grok_simulation_fill",
+        "fao.grok_simulation_lot",
+        "fao.grok_simulation_order",
+        "fao.outbox",
+        "fao.outbox_delivery_attempt"
+      ],
+      "result": "PASS",
+      "reproduction": "Read docs/runbooks/ARCH008-FIELD-ACCEPTANCE.md backtick-qualified table names; compare CREATE TABLE in migrations/versions/*.py; Python re search, no DB connection."
+    },
+    {
+      "command": "git rev-parse --verify ed076e5",
+      "exit_code": 0,
+      "result": "PASS",
+      "purpose": "unambiguous baseline prefix; full output omitted"
+    },
+    {
+      "check": "focused default detect_secrets scan of seven new artifacts/runbook",
+      "execution_identity": "coordinator",
+      "method": "detect_secrets.settings.default_settings + detect_secrets.core.scan.scan_file; no exclusions or baseline",
+      "result": "PASS",
+      "findings": []
+    },
+    {
+      "command": ".venv/bin/python scripts/verify_secret_scan.py",
+      "execution_identity": "coordinator",
+      "exit_code": 1,
+      "result": "FAIL_PRE_EXISTING_ONLY",
+      "sole_finding_path": "evidence/arch-007/2026-11-03/final-operational-readback.json",
+      "scanner_changed": false,
+      "baseline_changed": false,
+      "global_clean_claimed": false
+    }
+  ],
+  "review": {
+    "status": "ACCEPT_PREPARATION_ONLY",
+    "evidence_ref": "evidence/arch-008/independent-preparation-review.json",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_checks_passed": 20,
+    "task_complete": false
+  },
+  "remaining": [
+    "Open-time read-only preflight and calendar qualification",
+    "TTL evidence preservation",
+    "Formally freeze and start complete qualified window",
+    "Actual field acceptance and safe authorized drills",
+    "Independent review and final report"
+  ],
+  "coordinator_preparation_snapshot": {
+    "raw_snapshot_ref": "evidence/arch-008/preparation-readback.json",
+    "purpose": "PREPARATION_ONLY",
+    "formal_observation_evidence": false,
+    "complete_readiness_verified": false,
+    "limitation": "Night already underway; no retroactive complete-day observation."
+  },
+  "readback_execution_identity": "coordinator; implementation identity did not connect production",
+  "git_commit_reproduction_command": "git rev-parse HEAD"
+}

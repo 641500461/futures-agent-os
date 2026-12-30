@@ -166,6 +166,15 @@ class Instrument:
         if not _DELIVERY.fullmatch(self.delivery_code) or len(self.delivery_code) != _DELIVERY_LENGTH[self.exchange]:
             raise ValueError("delivery_code length must match the V1 exchange-specific contract convention")
 
+    @classmethod
+    def from_reference_id(cls, value: str) -> Instrument:
+        """Parse a canonical listed contract ID without registering it."""
+        match = re.fullmatch(r"([A-Z]+)[.]([A-Z]+)([0-9]+)", value) if isinstance(value, str) else None
+        if match is None:
+            raise ValueError("CANONICAL_EXACT_INSTRUMENT_REQUIRED")
+        exchange, product, delivery = match.groups()
+        return cls(Variety(Exchange(exchange), product, f"{exchange}.{product}"), delivery)
+
     @property
     def exchange(self) -> Exchange:
         return self.variety.exchange

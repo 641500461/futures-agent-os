@@ -1,0 +1,391 @@
+{
+  "task": "ARCH-008",
+  "parent": "8ab9b14",
+  "mode": "pure_script",
+  "promotion_eligible": false,
+  "order_authority": false,
+  "change_weekly": false,
+  "dates": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "products": [
+    "CZCE.CF",
+    "SHFE.cu",
+    "DCE.pp"
+  ],
+  "funds": 1000000,
+  "budget_ppm": {
+    "CZCE.CF": 5000,
+    "SHFE.cu": 5000,
+    "DCE.pp": 1500,
+    "joint": 5000
+  },
+  "inputs": {
+    "sdk": "3.10.2",
+    "kind": "CLOSED_ARCHIVE",
+    "seconds": [
+      300,
+      86400
+    ],
+    "derive": [
+      900,
+      3600,
+      "prior complete week"
+    ],
+    "scope": "../../2026-12-23/specialized/use.json",
+    "control": "../../2026-12-28/overnight/collection.json",
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "processes": 1,
+    "stop": "On pause, quota, denial, roll mismatch, incomplete main session or unresolved exit. PP deferred only. Reconcile prior derived state and all three original controls before any claim. No new weekly data.",
+    "reference": "../standalone/collection.json"
+  },
+  "anchors": {
+    "SHFE.cu": "C05",
+    "CZCE.CF": "FL",
+    "DCE.pp": "AV"
+  },
+  "slots": {
+    "A": [
+      600,
+      630
+    ],
+    "B": [
+      645,
+      660
+    ],
+    "D": [
+      690,
+      825
+    ]
+  },
+  "rules": {
+    "CU1": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "trend",
+      "tag": "eff",
+      "title": "方向效率",
+      "desc": "原 C05 加上前 20 日方向效率至少 1/4。"
+    },
+    "CU2": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "trend",
+      "tag": "confirm",
+      "title": "周线确认",
+      "desc": "原 C05 加上已完成周线趋势同向，且前收在 20 日均价的趋势一侧。"
+    },
+    "CU3": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "trend",
+      "tag": "quiet",
+      "title": "震荡后突破",
+      "desc": "仅在方向效率低于 1/4 时要求首小时收盘突破夜盘区间，其余原 C05 不变。"
+    },
+    "CU4": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "shield",
+      "tag": "all",
+      "title": "弱势不过夜",
+      "desc": "原 C05 每日 14:30 浮盈未能覆盖加压费用和滑点，14:45 退出。"
+    },
+    "CU5": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "guard",
+      "tag": "all",
+      "title": "跨日跳空保护",
+      "desc": "原 C05 每日 14:30 比较至有效止损的空间与过去 20 个同合约交易日的最大不利开盘跳空。空间不足则 14:45 退出。"
+    },
+    "CU6": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "wide",
+      "tag": "all",
+      "title": "放宽盈利跟踪",
+      "desc": "原 C05 初始风险不变，日末盈利达到 1R 后保本，高水位回撤距离由 2R 改成 3R。"
+    },
+    "CU7": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "stall",
+      "tag": "all",
+      "title": "停滞退出",
+      "desc": "原 C05 持仓至第二个交易日及以后，14:30 浮盈不足 0.5R 则 14:45 退出。"
+    },
+    "CU8": {
+      "p": "SHFE.cu",
+      "slot": "A",
+      "style": "daycu",
+      "tag": "all",
+      "title": "不隔夜对照",
+      "desc": "原 C05 保留半个日波幅的初始止损，入场当日 14:45 退出。"
+    },
+    "CF1": {
+      "p": "CZCE.CF",
+      "slot": "B",
+      "style": "day",
+      "tag": "impulse",
+      "title": "开盘区间延续",
+      "desc": "10:30 后第一根收出首小时区间，方向与首小时一致，持仓量高于昨收，日盘至此成交量高于昨同期。"
+    },
+    "CF2": {
+      "p": "CZCE.CF",
+      "slot": "B",
+      "style": "day",
+      "tag": "spring",
+      "title": "区间假突破",
+      "desc": "首小时只越过昨日一侧极值后回到昨日区间，10:30 后第一根沿反转方向收出首小时中点，持仓量未增加。"
+    },
+    "CF3": {
+      "p": "CZCE.CF",
+      "slot": "B",
+      "style": "day",
+      "tag": "retest",
+      "title": "突破回试",
+      "desc": "首小时收出昨日区间，之后回试相应边界且所有收盘守住，10:30 后第一根顺势，完整周线同向。"
+    },
+    "CF4": {
+      "p": "CZCE.CF",
+      "slot": "B",
+      "style": "day",
+      "tag": "mean",
+      "title": "日内均价回摆",
+      "desc": "前 20 日方向效率低于 1/4，首小时偏离昨收至少半个 ATR，10:30 后第一根反向穿过当时的成交量加权收盘均价。"
+    },
+    "CF5": {
+      "p": "CZCE.CF",
+      "slot": "D",
+      "style": "day",
+      "tag": "press",
+      "title": "午前量价扩张",
+      "desc": "上午收盘突破首小时区间，第二段成交量相对昨同期上升，持仓量高于首小时末，末根同向。"
+    },
+    "CF6": {
+      "p": "CZCE.CF",
+      "slot": "D",
+      "style": "day",
+      "tag": "snap",
+      "title": "减仓回归",
+      "desc": "上午单侧越过前五日极值又收回，末根沿回归方向收在上午区间相应外四分位，持仓量下降。"
+    },
+    "CF7": {
+      "p": "CZCE.CF",
+      "slot": "D",
+      "style": "day",
+      "tag": "coil",
+      "title": "低波动午后延续",
+      "desc": "前五日波幅收缩，上午收出昨日区间，上午末根与 20 日方向同向。"
+    },
+    "CF8": {
+      "p": "CZCE.CF",
+      "slot": "D",
+      "style": "day",
+      "tag": "reclaim",
+      "title": "逆势回撤收复",
+      "desc": "完整周线与 20 日同向，首小时逆向，午前收盘沿趋势穿回昨收并站在上午量价均值的趋势一侧。"
+    },
+    "PP1": {
+      "p": "DCE.pp",
+      "slot": "A",
+      "style": "trend",
+      "tag": "pull",
+      "title": "近月强势回踩",
+      "desc": "主力升水且 5 日月差不弱，完整周线向上。首小时低点触及 10 日均价并收回上方，早盘收阳。"
+    },
+    "PP2": {
+      "p": "DCE.pp",
+      "slot": "A",
+      "style": "trend",
+      "tag": "cross",
+      "title": "贴水转升水",
+      "desc": "昨收月差不大于零，首小时转为正值，主力上涨并收在五日均价上方。"
+    },
+    "PP3": {
+      "p": "DCE.pp",
+      "slot": "A",
+      "style": "run",
+      "tag": "cover",
+      "title": "深贴水修复",
+      "desc": "昨收月差为负且 5 日回升，20 日价格向下，首小时收复昨收和首小时中点，持仓量下降。"
+    },
+    "PP4": {
+      "p": "DCE.pp",
+      "slot": "A",
+      "style": "trend",
+      "tag": "lead",
+      "title": "近强远弱",
+      "desc": "与各自前收相比，主力上涨且涨幅高于后月，首小时突破昨高，持仓量高于昨收。"
+    },
+    "PP5": {
+      "p": "DCE.pp",
+      "slot": "D",
+      "style": "trend",
+      "tag": "range",
+      "title": "窄幅区间上破",
+      "desc": "前五日波幅收缩，上午收盘突破前十日最高价，主力月差较昨收未减且上午增仓。"
+    },
+    "PP6": {
+      "p": "DCE.pp",
+      "slot": "D",
+      "style": "trend",
+      "tag": "trend",
+      "title": "多周期共振",
+      "desc": "完整周线与 20 日向上，主力月差 5 日回升，上午收盘高于首小时最高价与昨日收盘。"
+    },
+    "PP7": {
+      "p": "DCE.pp",
+      "slot": "D",
+      "style": "run",
+      "tag": "recover",
+      "title": "双月转强",
+      "desc": "近远两月相对昨收均上涨，主力收盘从首小时负收益转正，5 日月差未弱且午前末根上涨。"
+    },
+    "PP8": {
+      "p": "DCE.pp",
+      "slot": "D",
+      "style": "trend",
+      "tag": "launch",
+      "title": "增仓低位启动",
+      "desc": "前 20 日方向效率低于 1/4，上午收出前五日收盘上沿，成交量比昨同期高，增仓且月差 5 日向上。"
+    }
+  },
+  "exits": {
+    "trend": {
+      "label": "中期跟踪",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "lock"
+    },
+    "run": {
+      "label": "短波段跟踪",
+      "age": 5,
+      "dist_pct": [
+        60,
+        40,
+        60
+      ],
+      "kind": "lock"
+    },
+    "day": {
+      "label": "日内",
+      "age": 0,
+      "dist_pct": [
+        30,
+        30,
+        30
+      ],
+      "kind": "day"
+    },
+    "shield": {
+      "label": "弱势退出",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "shield"
+    },
+    "guard": {
+      "label": "空间保护",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "guard"
+    },
+    "wide": {
+      "label": "宽幅跟踪",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "wide"
+    },
+    "stall": {
+      "label": "停滞退出",
+      "age": 12,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "stall"
+    },
+    "daycu": {
+      "label": "不隔夜",
+      "age": 0,
+      "dist_pct": [
+        80,
+        50,
+        80
+      ],
+      "kind": "day"
+    }
+  },
+  "recorded": "2026-12-29T14:31:33Z",
+  "execution": [
+    "All earlier 2021–26 studies have been seen. Freeze hypotheses and the protocol before new outcomes. No reassignment of original signals. Match CA, FL, SA including AV, and C05 before using the new data.",
+    "At 10:00, 10:45 and 11:30 use completed bars only. First tradable attempts fixed to 10:30, 11:00, 13:45 respectively. Day bars use Shanghai exchange time. Second morning segment starts at 10:30. Sum quarter close times volume for the session average, including the completed decision candle. Do not use old facts using post-cutoff candles. PP deferred maturity is diagnostic only, each live spread requires a valid matched prefix with positive volume in both legs. PP6,8 use previous daily slope only.",
+    "ER20 is abs of close change over 20 sessions divided by sum of absolute daily close changes; classify zero travel as range, 1/4 inclusive directional. Weekly = prior completed 4 vs 8 full ISO weeks. Five-day low volatility = average true range over 5 days at most 0.8 of 20. Momentum signs exclude zero. 20-session adverse gap = maximum of zero and direction-adjusted adverse moves prior close to open, from 20 prior same-contract days, rounded up to a tick.",
+    "Single new-product rule one lot. Keep control risk band, ATR14 distances, slippage, reserve and fees. No same-day seat reuse. 12-session trend and 5-session run: carry with end-of-day two-risk trailing lock at +1R; wide variant only widens subsequent trailing distance; initial stop unchanged. Day close at 14:45. 14:30 checks use closed bars only, submit for 14:45. Stops remain active until actual exit; roll, year-end and adverse jump take priority. Base, additional 5/10/15 minutes, reverse, 15-minute matching, age 3/4 and 5/4, day and protection exits 14:30/14:50 variants.",
+    "Risk is prior equity capped at seed time set fraction, same joint and symbol limits as parent. Independent capital per comparison. Original one-seat pool unchanged including dynamic PP budget sizing and one-lot HS. Shadow and same-product controls one lot. Pool what-if uses the existing PP allocation rule with up to five lots; additional fixed-size direct attribution separates effects of other orders.",
+    "Fixed-cost and stress schedules inherited without changes. Stress = 2x charges and 2 ticks each way. Admission ceiling is not a guarantee about realized gap loss. Reconcile previous 20 cases."
+  ],
+  "design": {
+    "discovery": [
+      2021,
+      2022,
+      2023
+    ],
+    "check": [
+      2024
+    ],
+    "locked": [
+      2025,
+      2026
+    ],
+    "starts": [
+      2021,
+      2023,
+      2025
+    ],
+    "window": 252,
+    "initial": "Before viewing 2025 onward results, select using flat 2021–23 then separately reset 2024. Use stressed costs, ≥12 closed trades total in discovery, at least 2 winning discovery years, positive without best trade, positive in 2024 with at least two fills, and positive combined net at each of +5/+10/+15 under stress. No risk or funding breach in either baseline. Don’t relax failing rules.",
+    "validation": "Replicate inherited 2021/2023 absolute screens plus membership on the sealed list, independent 2025 restart, both years positive in stress with >=2 fills per year and stress ex1 >0, no baseline funding or risk failure. No target trading frequency. Show 2025-26 for all as diagnostic only. Maintain unchanged preselection even if empty.",
+    "comparison": "Compare all 8 CU variants to C05 on identical calendars as standalone alternatives, also show CA. Compare every CF and PP rule unconditionally on a one-lot standalone book, shadow when free as of the decision time, and a same-instrument one-seat account alongside FL or AV respectively. Prefer earlier cuts; give original priority on ties. Do not reserve a later signal early. Show the cash attributable to each new trade vs old order displacement. No CU replacement or admission without strict independent pass and positive incremental effect after synchronous multiplicity correction.",
+    "placement": "Only 2021–24 pre-screened strategies get the additional five-product placement test. Require unchanged hog trades including quantity, timing and realized P&L. Report direct fills, displaced incumbents and total benefit separately. No modification or extra reservation in the actual baseline. No new schedule or watchlist.",
+    "extra": "Decompose C05 by directional versus low efficiency signal regime, 14:30 decision and same-contract gaps. Count distinct nights, realized drawdown and adverse gap losses. Fixed diagnostic: charge one more tick on both sides, gap shocks doubling all adverse close-to-open changes and removing all favorable ones (separate estimates, no replay). Reprice all attempts with 30/40% margins. Retain base and stress ledgers including roll exits and delays. Re-run 252-session restarts with liquidation reserve and best-ticket omission. Compare neighboring timing and held-risk changes; no optimization or promotion.",
+    "order": "In each product report display pre-selected names before all others, then descending full-period standalone stress net. Label the latter retrospective. Also report all negatives and zero counts."
+  },
+  "statistics": {
+    "draws": 200000,
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "account_family": 3000,
+    "difference_family": 4000,
+    "wide": 5000,
+    "reason": "Add headroom to the existing 2000 + 3000 counts for all standalone, selected and paired accounts. Non-positive mean not resampled. Previously seen data cannot establish new validation."
+  }
+}

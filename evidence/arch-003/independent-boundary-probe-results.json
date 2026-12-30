@@ -1,0 +1,47 @@
+{
+  "actual_provider_calls": false,
+  "results": [
+    {
+      "probe": "token_over_budget",
+      "verdict": "PASS",
+      "calls": [
+        "main_select"
+      ]
+    },
+    {
+      "probe": "optional_token_overflow",
+      "verdict": "PASS",
+      "calls": [
+        "main_select"
+      ]
+    },
+    {
+      "probe": "unknown_input_reference",
+      "verdict": "PASS",
+      "calls": [
+        "main_select"
+      ]
+    },
+    {
+      "probe": "provider_model_mismatch",
+      "verdict": "PASS",
+      "calls": [
+        "main_select"
+      ]
+    },
+    {
+      "probe": "provider_tool_call",
+      "verdict": "PASS",
+      "calls": [
+        "main_select"
+      ]
+    },
+    {
+      "probe": "remaining_graph_deadline_passed_to_transport",
+      "verdict": "PASS",
+      "request_timeout_seconds": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "task": "ARCH-008",
+  "record_type": "TECHNICAL_REPAIR_IMPLEMENTATION",
+  "technical_repair_status": "COMPLETE",
+  "overall_acceptance": "PENDING",
+  "draft": false,
+  "final_independent_verdict": "ACCEPT_TECHNICAL_REPAIR_ONLY",
+  "live_complete": true,
+  "acceptance_collector_started": false,
+  "implementation": {
+    "assigned_model": "GPT-6.1 Sol",
+    "assigned_reasoning_effort": "medium",
+    "actual_provider_metadata": "NOT_EXPOSED",
+    "identity": "/root/arch008_repair"
+  },
+  "coordinator_identity": "/root",
+  "as_of": "2026-11-04 22:44:37.405365+08:00",
+  "installed_stage": {
+    "generation": 13,
+    "producer_state": "ACTIVE",
+    "account_paused": false,
+    "stop_fence_present": false,
+    "service_status": "RUNNING",
+    "main_pid": 81554,
+    "natural_provider_proof": "PASS_THREE_REAL_COMPLETED",
+    "active_transition": "COMPLETED",
+    "canonical_resume": "COMPLETED_2026-11-04_22:41:35.151159_CST",
+    "paused_readiness_verdict": "READY_FOR_ACTIVE_TRANSITION_AND_CANONICAL_RESUME",
+    "learning_pid": 89700,
+    "delivery_pid": 89702
+  },
+  "snapshots": {
+    "before": ".runtime/arch008-repair/before-repair-readback.json",
+    "after_paused_start": ".runtime/arch008-repair/after-paused-start-readback.json",
+    "isolation": "REPEATABLE READ READ ONLY",
+    "after_resume": ".runtime/arch008-repair/after-resume-readback.json"
+  },
+  "table_preservation": {
+    "grok_simulation_account": {
+      "before": 1,
+      "after_paused_start": 1,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_simulation_order": {
+      "before": 2,
+      "after_paused_start": 2,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_simulation_fill": {
+      "before": 2,
+      "after_paused_start": 2,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_simulation_lot": {
+      "before": 0,
+      "after_paused_start": 0,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_simulation_ledger": {
+      "before": 3,
+      "after_paused_start": 3,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_operator_daily_report": {
+      "before": 20,
+      "after_paused_start": 20,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_operator_weekly_report": {
+      "before": 6,
+      "after_paused_start": 6,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_operator_work": {
+      "before": 2233,
+      "after_paused_start": 2233,
+      "prior_rows_preserved_exact": true
+    },
+    "grok_channel_receipt": {
+      "before": 134,
+      "after_paused_start": 134,
+      "prior_rows_preserved_exact": true
+    },
+    "arch_legacy_work_transfer": {
+      "before": 1502,
+      "after_paused_start": 1504,
+      "prior_rows_preserved_exact": true
+    },
+    "arch_learning_episode": {
+      "before": 0,
+      "after_paused_start": 0,
+      "prior_rows_preserved_exact": true
+    },
+    "arch_learning_freeze": {
+      "before": 0,
+      "after_paused_start": 0,
+      "prior_rows_preserved_exact": true
+    },
+    "arch_learning_result": {
+      "before": 0,
+      "after_paused_start": 0,
+      "prior_rows_preserved_exact": true
+    }
+  },
+  "economic_values": {
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "daily_trading_date": "2026-11-05"
+  },
+  "evidence_refs": [
+    "evidence/arch-008/2026-11-04/technical-repair/diagnosis.json",
+    "evidence/arch-008/2026-11-04/technical-repair/source-tests.json",
+    "evidence/arch-008/2026-11-04/technical-repair/qualifications.json",
+    "evidence/arch-008/2026-11-04/technical-repair/candidate-preparation.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-source-gate.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-pg-regression.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-candidate-gate.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-operation-review.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-activation-delta.json",
+    "evidence/arch-008/2026-11-04/technical-repair/public-evidence-scan.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-paused-runtime.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-postresume-runtime.json",
+    "evidence/arch-008/2026-11-04/technical-repair/independent-final-repair-review.json",
+    "evidence/arch-008/2026-11-04/technical-repair/coordinator-checks.json",
+    "evidence/arch-008/2026-11-04/technical-repair/checks-make-initial.log",
+    "evidence/arch-008/2026-11-04/technical-repair/checks-tests.log"
+  ],
+  "historical_exceptions_without_original_text": "Historical09:01 and3genericValueErrors use explicit control-flow inference, not recovered original stack or message.",
+  "historical_faults_erased": false,
+  "qualification_first_attempt_failures_preserved": 2,
+  "qualification_completed_roles": 14,
+  "same_product_model_effort_budgets": true,
+  "original_simulation_scope_and_cutoff_preserved": true,
+  "source_scan_new_findings": 0,
+  "pending": [],
+  "boundary": "Research and simulation only; no new acceptance run/trades/Bot messages/data or strategy expansion.",
+  "natural_provider_proof": {
+    "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+    "trigger_origin": "SYSTEM",
+    "created_at": "2026-11-04 22:38:28.435764+08:00",
+    "completed_roles": [
+      "main_select",
+      "market_regime",
+      "main_synthesize"
+    ],
+    "workflow_outcome": "DEFERRED",
+    "manual_plan": false
+  },
+  "global_scan_status": "EXISTING_ARCH007_JSON_FINDING_REMAINS",
+  "post_resume_counts": {
+    "grok_simulation_account": 1,
+    "grok_simulation_order": 2,
+    "grok_simulation_fill": 2,
+    "grok_simulation_lot": 0,
+    "grok_simulation_ledger": 3,
+    "grok_operator_daily_report": 20,
+    "grok_operator_weekly_report": 6,
+    "grok_operator_work": 2233,
+    "grok_channel_receipt": 134,
+    "arch_legacy_work_transfer": 1504,
+    "arch_learning_episode": 0,
+    "arch_learning_freeze": 0,
+    "arch_learning_result": 0
+  },
+  "live_recovery_performed": true,
+  "final_review_ref": "evidence/arch-008/2026-11-04/technical-repair/independent-final-repair-review.json",
+  "overall_task_status": "IN_PROGRESS",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "remaining_arch008_acceptance": [
+    "Natural completeplan/owner/open-fill-protect-close/review/frozenexperiment/laterapplicableconsumption remainunproven",
+    "MissingrealtradeOHLCV/volume/OI and emptyhypothesis/learningregistry are distinctresearchinputgaps",
+    "Botdisconnect/reconnect/notificationreportfullacceptance and safeauthorizedfaultdrills remainpending",
+    "Originalcompleteobservedenvelope retained; no automaticfullwindowredo or newcollector authorizedbythisreview"
+  ],
+  "postresume_actual_provider_proof": {
+    "run_id": "123e88c3-5f58-58ce-bba0-03e91a2391b8",
+    "trigger_origin": "ACCOUNT",
+    "created_at": "2026-11-04 22:42:40.611588+08:00",
+    "terminal_run_status": "DEFERRED",
+    "fresh_unique_completed_roles": [
+      "main_select",
+      "market_regime",
+      "main_synthesize"
+    ],
+    "technical_failure_code": null,
+    "research_failure_code": null,
+    "paused_receipts_reused": false,
+    "ref": "evidence/arch-008/2026-11-04/technical-repair/independent-postresume-runtime.json"
+  }
+}

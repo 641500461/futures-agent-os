@@ -1,0 +1,77 @@
+{
+  "status": "UNQUALIFIED_NOT_ACTIVATED_NOT_AN_INSTALLABLE_REGISTRY",
+  "profile": {
+    "config": {
+      "role": "strategy",
+      "profile_id": "arch003-strategy",
+      "revision": 7,
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "runner_binary": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+      "timeout_seconds": 60,
+      "max_tokens": 32000
+    },
+    "provider": "codex_app_server",
+    "prompt_binding": "arch-005.learning-consumer.v1.strategy",
+    "prompt_sha256": "24bf516ffffc6681bc021366c414d997cbd80f0610de44ae92e0045eb8ddec35",
+    "schema_binding": "arch-005.learning-consumer.v1",
+    "schema_sha256": "af0bb97fb2b1a2078607432c1eea5c0d6a308c1f7dde47b1fd50bd21ae9a8321",
+    "toolset_binding": "arch-003.expert-shadow.v1.empty.codex-empty-tool-environment/1",
+    "toolset_sha256": "10edb50a4d8949fe8730dca0cb2da73727ca18662e3e186592b2a4960914d0dc",
+    "provider_environment": {
+      "policy": {
+        "version": "codex-empty-tool-environment/1",
+        "config_overrides": {
+          "features.shell_tool": false,
+          "features.apps": false,
+          "features.multi_agent": false,
+          "features.plugins": false,
+          "features.skill_search": false,
+          "features.browser_use": false,
+          "features.in_app_browser": false,
+          "features.computer_use": false,
+          "features.image_generation": false,
+          "features.code_mode_host": false,
+          "features.sleep_tool": false,
+          "features.tool_suggest": false,
+          "features.goals": false,
+          "features.hooks": false,
+          "features.view_image": false,
+          "skills.include_instructions": false,
+          "skills.bundled.enabled": false,
+          "skills.max_context_tokens": 1,
+          "web_search": "disabled",
+          "mcp_servers.computer-use.enabled": false,
+          "mcp_servers.node_repl.enabled": false,
+          "mcp_servers.rea.enabled": false
+        },
+        "mcp_policy": "DISABLE_ALL_CONFIGURED_SERVERS_AND_VERIFY",
+        "effective_config_check": "BEFORE_THREAD_START",
+        "unified_exec": "NOT_DISABLED_BACKEND_ONLY"
+      },
+      "sha256": "34c66bb27396a81f6318bed92b239193fa6acc3cf904e37d245b2ce8036eb72f"
+    },
+    "model_budget_policy": {
+      "version": "arch-single-call-token-budget/2",
+      "max_total_tokens": 32000,
+      "warning_total_tokens": 28000,
+      "warning_effect": "OBSERVABILITY_ONLY_NONBLOCKING",
+      "native_max_output_tokens": 4000,
+      "specialist_calls": 7,
+      "main_calls": 2,
+      "specialist_aggregate_token_cap": 224000,
+      "graph_aggregate_token_cap": 288000,
+      "aggregate_basis": "EXISTING_CALL_COUNTS_TIMES_AUTHORIZED_SINGLE_CALL_CAP"
+    },
+    "runner_binary_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "runner_version": "codex-cli 0.166.0-alpha.6",
+    "runner_executable_path": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44/CodexCLI.app/Contents/MacOS/codex",
+    "runner_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44"
+  },
+  "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+  "new_receipt": null,
+  "old_receipt_input_sha256": "d3e75110758785f733ed1c21821e0c63546cfa72d96fbc31c59252b4268dd18c",
+  "prospective_runtime_bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+  "scope": "EXACT_EXISTING_LH_I_ONLY",
+  "unchanged_other_profiles": 13
+}

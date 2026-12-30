@@ -1,0 +1,23 @@
+{
+  "task": "ARCH-008 Nov 16, controlled local LH2701/I2701 pilot startup identity correction",
+  "head": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "implementation_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "provider_build": "NOT_EXPOSED",
+  "usage_metadata": "NOT_EXPOSED",
+  "escalation": "Deployment acceptance repeated after prior complete repair under rule 7; same escalated implementation identity continues the post-install failure.",
+  "failed_field_observation": "Preceding deadline changes were installed and passing. At 12:00 the new service PID exited before STARTED with a static catalog expiry mismatch. The controller correctly rejected clear-stop. ROOT unloaded the failed KeepAlive job under canonical flat guard. Original pause/stop fence and all five baseline economics remain prerequisites for any continuation.",
+  "source_reads": [
+    "source-current.json",
+    "source-corroboration.json",
+    "sources.json"
+  ],
+  "correction": "Original release retained in before/rules-v1.json. Reviewed outer release 2; I rules v2, LH rules v1. Only iron last trading date, provenance, version and effective start changed. Explicit exclusive end Dec 11, original delivery restrictions and economics retained. Loader admits the new exact bytes alongside the original release. Published source timestamp remains unknown.",
+  "production_boundary": "Implementation read bounded public source fields for the two contracts and the delivery calendar. No production writes, service controls, model calls or authority changes were made by preparer.",
+  "tests": {
+    "full_incident_rehearsal": "1 passed; validation.log/xml. Timed old shutdown, old 4-file install with 120 installed tests, failed first launch, same-fence stop, new 3-file installation, 165 installed tests and valid new STARTED/clear while remaining paused.",
+    "nested": "165 passed, one PytestAssertRewriteWarning for an already-imported anyio plugin. Actual installed src origin, old release replay and current release checks in rehearsal-installed-tests.log.",
+    "independent_reviewer": "/root/resume_independent_review",
+    "contract_unit_property": "1760 passed, 2 skipped in 70.68s (0:01:10)"
+  }
+}

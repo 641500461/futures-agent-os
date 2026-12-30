@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-11-12T01:03:11.413959+08:00",
+  "task": "ARCH-008",
+  "change": "Correct assessment scope to user-authorized LH/I experiment only",
+  "authority": "User explicitly reiterated only live hogs and iron ore are used for the experiment",
+  "active_instruments": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "decision_scope": "main-lh-i-simulation",
+  "status": "IN_PROGRESS/PENDING; unchanged; not final acceptance",
+  "withdrawn_assessment": [
+    "Silver Main failures as a blocker for this experiment",
+    "Silver repair as next priority",
+    "Legacy silver-account notification backlog as evidence of LH/I notification failure"
+  ],
+  "historical_evidence": "Original mixed-scope status-inspection.json and operator-overview.json retained for history, not current LH/I acceptance evidence",
+  "current_evidence": "lh-i-status-inspection.json",
+  "scope_remaining": [
+    "LH/I Main-originated plan and new trade chain",
+    "LH/I automatic review, experiment and actual subsequent consumption",
+    "LH/I scoped notifications and applicable full-day/recovery evidence"
+  ],
+  "runtime_changes": false,
+  "service_stop_claimed": false,
+  "model": "NOT_EXPOSED",
+  "reasoning_effort": "NOT_EXPOSED",
+  "independent_acceptance": "NOT_PERFORMED; documentation/scope correction only",
+  "validation": {
+    "command": ".venv/bin/python evidence/arch-008/2026-11-12/inspect_status.py",
+    "result": "PASS; pilot database only; read-only repeatable-read; 12 LH/I fills; zero current lots; zero cash reconciliation difference; no silver database in script",
+    "documentation": "Current user scope recorded in ROADMAP, HANDOFF and ARCH008 field runbook"
+  }
+}

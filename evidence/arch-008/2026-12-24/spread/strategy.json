@@ -1,0 +1,52 @@
+{
+  "task": "ARCH-008",
+  "mode": "pure_script",
+  "baseline": "c9833c4",
+  "recorded": "2026-12-24T17:58:01+08:00",
+  "forward": {
+    "original": "Unchanged PP band and corn retake from 2026-12-24. Unchanged fuel oil vs PP price-band retry, shared accounts from 2026-12-25.",
+    "new": "2026-12-25 trade date, after this freeze. From zero positions compare PP band at 1000 CNY / 0.10% with the exact same rule at 1500 CNY / 0.15%. Also replay shared PP, corn, fuel-retry with only PP band changed. Fuel spread PP leg retains the fuel rule cap. Each account starts at CNY 1m. Recompute net equity, margin, conflicts and stress independently. The previous standard PP series remains intact. No history before this start in these comparisons. No new scheduler, data subscription, order authority or admission change.",
+    "scope": "Research-only supplementary views over the same weekly receipts."
+  },
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "first": "2021-01-04",
+  "first_lh": "2021-01-11",
+  "last": "2026-12-21",
+  "tiers_cny": [
+    1000,
+    1500,
+    2000,
+    3000,
+    5000,
+    10000
+  ],
+  "basis_points": [
+    10,
+    15,
+    20,
+    30,
+    50,
+    100
+  ],
+  "capital": 1000000,
+  "exposure": "One independent account per product * rule * tier, at most one unit open until the day after exit. One lot per leg with no netting. Never sum overlapping books. Require both the absolute and the relative budget, with daily ceilings 10000 and 1% common to all. All tiers are diagnostic only.",
+  "branches": [
+    "Paired inter-product spreads",
+    "Dated term structure and calendar spreads",
+    "Volatility contraction before a breakout"
+  ],
+  "source": "2021 onward only. Closed local historical labels and multi-frame factors, licensed TqSdk read-only K lines of actual deliveries. Only derived evidence may be kept locally. No ticks. No current-week observations in the research archive.",
+  "controls": "Use only known prior delivery mapping, dated raw prices within the same contracts, first eligible post-signal open and a delay, both legs priced separately. Require positive returns after fees and adverse slippage in base and stress. Carry forward primary economics and concentration screen from medium including zero over-budget orders and realized breaches. Multiple comparison family includes all new primary rules * products * budgets. Report standalone, family and broader sensitivity by synchronous circular blocks. All dates used before, no claim of pristine holdout. Do not add or promote winning historical rules.",
+  "jobs": "One low-thread read-only connection at a time. No cross-project writes. Fully specified thresholds and number of signals locked in rules.json before new cash simulation."
+}

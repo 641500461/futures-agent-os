@@ -1,0 +1,81 @@
+{
+  "stage": "after-start-resume",
+  "at": "2026-11-12T13:31:46.912321+00:00",
+  "transaction": [
+    {
+      "read_only": "on",
+      "isolation": "repeatable read"
+    }
+  ],
+  "service": [
+    {
+      "status": "RUNNING",
+      "started_at": "2026-11-12 21:29:11.727323+08:00",
+      "heartbeat_at": "2026-11-12 21:31:45.833661+08:00",
+      "last_quote_at": "2026-11-12 21:31:45.833661+08:00"
+    }
+  ],
+  "control": [
+    {
+      "paused": false,
+      "fenced": false,
+      "updated_at": "2026-11-12 21:31:41.448574+08:00",
+      "request_id": "arch008-dependency-skip-resume-20261112"
+    }
+  ],
+  "producer": [
+    {
+      "producer_id": "internal-main",
+      "generation": 5,
+      "state": "ACTIVE",
+      "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666"
+    }
+  ],
+  "lots": [],
+  "working": [],
+  "commands": [
+    {
+      "request_id": "arch008-dependency-skip-pause-20261112",
+      "status": "COMPLETED",
+      "processed_at": "2026-11-12 21:15:49.881528+08:00"
+    },
+    {
+      "request_id": "arch008-dependency-skip-resume-20261112",
+      "status": "COMPLETED",
+      "processed_at": "2026-11-12 21:31:41.448574+08:00"
+    }
+  ],
+  "economic_fingerprints": {
+    "fao.grok_simulation_account": {
+      "n": 1,
+      "hash": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "fao.grok_simulation_order": {
+      "n": 12,
+      "hash": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fao.grok_simulation_fill": {
+      "n": 12,
+      "hash": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "fao.grok_simulation_ledger": {
+      "n": 18,
+      "hash": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "fao.grok_simulation_lot": {
+      "n": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "pid": 31506,
+  "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+  "binding_version": 3,
+  "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22",
+  "file_hashes": {
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    ".runtime/maint004/installed.json": "053c0dfce435e2893fbe8cb1b519195011b9868e89c479b0735d1ab1f7f6d8ca",
+    ".runtime/maint004/experts.json": "f48e35cbffe352e36d56e4ba0da8ff3f8644903eef0c800a0115532c6f15da77",
+    ".runtime/maint004/full.json": "6a88d48dfb3888fbf2507dbc53440356369439977a1ed6b4a82fb7c7342b12b6",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86"
+  }
+}

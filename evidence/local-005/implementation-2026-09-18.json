@@ -1,0 +1,34 @@
+{
+  "schema": "futures-agent-os.local-005.partial-evidence.v1",
+  "task": "LOCAL-005",
+  "status": "IN_PROGRESS_NO_LIVE_SOURCE_PROBE",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "planned_route": "state-critical market-data admission; gpt-5.6-sol/xhigh per development policy",
+  "reviewer_model": "NOT_APPLICABLE_IN_PROGRESS",
+  "source_commit_before_work": "2f9cb9d",
+  "partial_implementation_commit": "8d9dddf",
+  "donor_reference": "futures_workflow commit 4fa37ab; read-only design reference, no imports, configuration or data copied",
+  "tests": {
+    "uv run pytest -q tests/contract/test_local_005_tqsdk_quotes.py": "23 passed",
+    "uv pip install --dry-run --python .venv/bin/python tqsdk>=3.10.2,<4": "resolved TqSdk 3.10.2 for Python 3.14",
+    "uv sync --extra market-data --locked": "PASS",
+    "uv run --extra market-data python -c 'import tqsdk'": "PASS",
+    "uv run --extra market-data futures-agent-os market-data probe --symbols KQ.m@DCE.i KQ.m@CZCE.MA": "FAILED_CLOSED without new-project credentials; expected",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 991 contract; format/lint/type/secret scan/health passed"
+  },
+  "proven": [
+    "Independent optional TqSdk dependency resolves and imports on project Python 3.14",
+    "Read-only multi-exchange quote normalization binds main series to a same-variety actual contract",
+    "Future, stale, missing, non-finite, crossed, wrong-contract and timeout inputs fail closed",
+    "No fallback source, donor runtime import, donor configuration or order API is used"
+  ],
+  "not_proven": [
+    "Authenticated live quote connectivity for any non-AG/CU contract",
+    "Current provider data-use rights or execution-quality Q3/Q4 evidence",
+    "Agent-mediated multi-variety simulation and review end-to-end"
+  ],
+  "acceptance_decision": "KEEP_UNCHECKED"
+}

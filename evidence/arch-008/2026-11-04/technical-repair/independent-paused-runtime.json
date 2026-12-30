@@ -1,0 +1,244 @@
+{
+  "observed_at": "2026-11-04 22:39:55.290866+08:00",
+  "server_readonly_repeatable_read": true,
+  "service": {
+    "status": "RUNNING",
+    "started_at": "2026-11-04 22:38:23.267897+08:00",
+    "heartbeat_at": "2026-11-04 22:39:55.111940+08:00",
+    "last_quote_at": "2026-11-04 22:39:55.009150+08:00"
+  },
+  "producer": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "generation": 12,
+    "state": "PAUSED_NEW_OPEN",
+    "producer_id": "internal-main",
+    "installed_config_matches": true
+  },
+  "control": {
+    "paused": true,
+    "stop_fence_present": false
+  },
+  "quote": {
+    "snapshot_id": "00000000-0000-7779-982e-c386a26a4f38",
+    "instrument": "SHFE.AG2612",
+    "trading_date": "2026-11-05",
+    "as_of": "2026-11-04 22:39:54.158136+08:00",
+    "status": "CONSUMED",
+    "available_time": "2026-11-04 22:39:54.158136+08:00",
+    "processed_at": "2026-11-04 22:39:55.036517+08:00"
+  },
+  "heartbeat_age_seconds": 0.178926,
+  "exact_ag_quote_age_seconds": 1.13273,
+  "business_comparisons": {
+    "grok_simulation_account": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_simulation_order": {
+      "before": 2,
+      "after": 2,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_simulation_fill": {
+      "before": 2,
+      "after": 2,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_simulation_lot": {
+      "before": 0,
+      "after": 0,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_simulation_ledger": {
+      "before": 3,
+      "after": 3,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_learning_trade_review": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_operator_review": {
+      "before": 1,
+      "after": 1,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_operator_daily_report": {
+      "before": 20,
+      "after": 20,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_operator_weekly_report": {
+      "before": 6,
+      "after": 6,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_operator_work": {
+      "before": 2233,
+      "after": 2233,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "grok_channel_receipt": {
+      "before": 134,
+      "after": 134,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 0
+    },
+    "arch_legacy_work_transfer": {
+      "before": 1502,
+      "after": 1504,
+      "old_rows_exactly_retained": true,
+      "removed_or_changed_old_row_count": 0,
+      "new_or_changed_rows_count": 2
+    }
+  },
+  "runs": [
+    {
+      "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+      "trigger_origin": "SYSTEM",
+      "created_at": "2026-11-04 22:38:28.435764+08:00",
+      "run_status": "DEFERRED",
+      "current_stage": "OPPORTUNITY_SCAN"
+    }
+  ],
+  "traces": [
+    {
+      "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+      "task_key": "arch007:producer-claim",
+      "recorded_at": "2026-11-04 22:38:28.654596+08:00",
+      "status": null,
+      "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE",
+      "provider_started_at": null,
+      "provider_status": null,
+      "model": null,
+      "effort": null,
+      "response_id": null,
+      "runner": null,
+      "decision": null
+    },
+    {
+      "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+      "task_key": "main_select",
+      "recorded_at": "2026-11-04 22:38:49.455876+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:38:29.006580+00:00",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "response_id": "01a1a6ff-442a-7eb3-af30-a497bfefb95a",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER"
+    },
+    {
+      "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+      "task_key": "market_regime",
+      "recorded_at": "2026-11-04 22:39:05.676475+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:38:49.818522+00:00",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "response_id": "01a1a6ff-94f6-7390-83cc-1e450fead763",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER"
+    },
+    {
+      "run_id": "3ae4d412-7e3a-5358-8492-566ead590190",
+      "task_key": "main_synthesize",
+      "recorded_at": "2026-11-04 22:39:27.660146+08:00",
+      "status": "COMPLETED",
+      "implementation_kind": "LLM_PROVIDER",
+      "provider_started_at": "2026-11-04T14:39:06.003997+00:00",
+      "provider_status": "completed",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "response_id": "01a1a6ff-d445-7202-96af-58446be186a8",
+      "runner": "/Users/qiu/work/futures-agent-os/.runtime/pinned-runners/508388d…/CodexCLI.app/Contents/MacOS/codex",
+      "decision": "DEFER"
+    }
+  ],
+  "processes": {
+    "com.qiu.futures-agent-os.simulation": {
+      "exit_code": 0,
+      "state_lines": [
+        "state = running",
+        "pid = 81554",
+        "state = active",
+        "state = active"
+      ],
+      "pid_arguments": "81554     1 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/qiu/work/futures-agent-os/scripts/run_grok_simulation_service.py --symbols KQ.m@SHFE.ag KQ.m@SHFE.au --credentials-file /Users/qiu/work/futures-agent-os/.runtime/tqsdk.toml --grant-file /Users/qiu/work/futures-agent-os/.runtime/tqsdk-grant.json --rule-file /Users/qiu/work/futures-agent-os/.runtime/tqsdk-rules-precious-metals.json --calendar-template /Users/qiu/work/futures-agent-os/.runtime/tqsdk-calendar-precious-metals.json --calendar-output /Users/qiu/work/futures-agent-os/.runtime/tqsdk-calendar-rolling.json --root /Users/qiu/work/futures-agent-os/.runtime/grok-tq-data --internal-config /Users/qiu/work/futures-agent-os/.runtime/arch007-installed-runtime.json\n"
+    },
+    "sg.fao.arch007.learning": {
+      "exit_code": 0,
+      "state_lines": [
+        "state = running",
+        "pid = 89700",
+        "state = active",
+        "state = active"
+      ],
+      "pid_arguments": "89700     1 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/qiu/work/futures-agent-os/scripts/run_arch007_learning_daemon.py --database-url postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp --installed-runtime /Users/qiu/work/futures-agent-os/.runtime/arch007-installed-runtime.json --binding-registry /Users/qiu/work/futures-agent-os/.runtime/arch007-learning-bindings.json --poll-seconds 5\n"
+    },
+    "sg.fao.arch007.delivery": {
+      "exit_code": 0,
+      "state_lines": [
+        "state = running",
+        "pid = 89702",
+        "state = active",
+        "state = active"
+      ],
+      "pid_arguments": "89702     1 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/qiu/work/futures-agent-os/scripts/run_arch_grok_channel.py --database-url postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp --account 00000000-0000-7ab7-8a7f-87706400befa --scope prod-ag2612-simulation --strategy grok-bot-discretionary-v1 --conversation futures-agent-os --bot-id 8315d4a6-5a65-4035-9b0b-80bde801988f --installed-config-version ba84f0a… --forever --poll-seconds 5\n"
+    }
+  },
+  "production_writes": false,
+  "additional_qualified_context_and_authority_check": {
+    "observed_at": "2026-11-04 22:41:10.404486+08:00",
+    "context_quality": "Q4_EXECUTION",
+    "context_expires_at": "2026-11-04T14:41:38.657669+00:00",
+    "fresh_at_observation": true,
+    "exact_instrument_queried": "SHFE.AG2612",
+    "sql_authority_cutoff_exact_installed_scope_bundle_pass": true,
+    "open_outages": 0,
+    "natural_run_failure_code": null,
+    "natural_research_failure_code": null,
+    "natural_owner_deferral": {
+      "reason": "FULL_PLAN_PHASE_REQUIRED",
+      "outcome": "DEFER"
+    },
+    "actual_all_three_provider_runner_exactly_current_pinned": true
+  },
+  "verdict": "READY_FOR_ACTIVE_TRANSITION_AND_CANONICAL_RESUME",
+  "task_complete": false,
+  "acceptance_collection_restart_approved": false,
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  }
+}

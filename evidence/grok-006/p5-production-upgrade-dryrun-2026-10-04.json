@@ -1,0 +1,34 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "PRODUCTION_SNAPSHOT_UPGRADE_DRY_RUN",
+  "as_of": "2026-10-04 Asia/Shanghai",
+  "executor": {
+    "model": "GPT-6 (Codex; exact variant not exposed)",
+    "reasoning_effort": "NOT_EXPOSED",
+    "role": "coordination and read-only production snapshot verification"
+  },
+  "source": {
+    "database": "fao_grok_simulation",
+    "operation": "consistent pg_dump snapshot only; this dry run made no production database or service writes",
+    "schema_before": "0022_grok_006_instrument_context",
+    "paused": true,
+    "account_cash": "1000000",
+    "account_realized_pnl": "0",
+    "account_fees": "0",
+    "orders": 0,
+    "fills": 0,
+    "open_lots": 0,
+    "ledger_entries": 0,
+    "decisions": 1,
+    "operator_commands": 113
+  },
+  "dry_run": {
+    "target_schema": "0026_grok_007_stop_fence",
+    "result": "PASS",
+    "verification": "A disposable clone restored with original PostgreSQL object ownership migrated through 0023, 0024, 0025 and 0026. After migration, account cash/realized P&L/fees and all listed row counts matched the snapshot. The one historical decision retained NULL proposal_direction, strategy_version and research_baseline_ref. The paused control row retained NULL stop_token, stop_requested_at, stop_ack_token and stop_ack_at. fao_runtime has the intended column UPDATE privilege for owner acknowledgement.",
+    "initial_clone_setup_error": "The first clone restore omitted object ownership. Migration 0023 then failed because fao_business_owner could not create in the clone schema. That clone was discarded; restoring the same dump with original ownership resolved the setup error. Production ownership was not changed.",
+    "cleanup": "The disposable database and local dump were removed after verification."
+  },
+  "limits": "This proves schema upgrade compatibility with a consistent production snapshot, not production rollout, fresh Q4 eligibility, current economic-rule approval, live stop/start, Bot OPEN/fill/close/review or experiment acceptance. Recheck production state immediately before upgrade."
+}

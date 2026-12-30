@@ -1,0 +1,42 @@
+{
+  "schema": "maint002-acceptance/1",
+  "status": "COMPLETE",
+  "accepted_on": "2026-11-10",
+  "implementation_model": "gpt-6.1-sol",
+  "implementation_reasoning_effort": "medium",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_reasoning_effort": "medium",
+  "coordinator_model": "gpt-6.1-sol",
+  "coordinator_reasoning_effort": "NOT_EXPOSED",
+  "model_escalation": false,
+  "source_review": "independent-readonly-compatibility-review.json",
+  "deployment_review": "independent-deployment-review.json",
+  "migration": "migration.json",
+  "integrity": "migration-integrity.json",
+  "actual_live_readback": "live-packed-verification.json",
+  "full_retention_clone": "full-retention-clone.json",
+  "runtime": "final-runtime.json",
+  "tests": {
+    "passed": 1550,
+    "existing_skipped": 2,
+    "log": ".runtime/maint002/final-test-suite.log",
+    "format": "PASS666before final reviewer probe; final check separately",
+    "lint": "PASS",
+    "mypy": "PASS234modules, plus final changed4modules independent",
+    "health": "PASS",
+    "full_make_check": "NOT_ALL_GREEN, generated historical and reviewed hash scanner false positives retained, not claimed PASS",
+    "scoped_secret_audit": "scoped-secret-audit.json"
+  },
+  "actual_migration_datasets": 1167597,
+  "original_file_allocated_bytes": 9564954624,
+  "packed_file_allocated_bytes": 537096192,
+  "net_saved_bytes": 9027858432,
+  "live_resume_at": "2026-11-10T13:30:51.911151+08:00",
+  "daily_retention": "same7elapsed24h policy and installed dailyjob; fullapply on clone passed, next dailyproductionrun not yet observed",
+  "limits": [
+    "allmarket capacity estimate remains conditional on quote rates and contract count",
+    "global maintenance lock temporarily blocks cooperating readers/writers; migration performed over lunch",
+    "ARCH008 complete trading/review/learning acceptance remains PENDING; independent13:32read saw separate SynthValueError at13:31:45 without storage failure attribution",
+    "no original reader-only rollback after source removal unless compatible reader retained or data exported"
+  ]
+}

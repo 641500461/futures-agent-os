@@ -1,0 +1,31 @@
+{
+  "task": "LOCAL-008",
+  "status": "PARTIAL_PROGRESS",
+  "date": "2026-09-19",
+  "implementation_model": "NOT_EXPOSED",
+  "capability": "single-call-tqsdk-snapshot-to-local-simulation-review-cycle",
+  "sequence": [
+    "execution-purpose MarketSnapshot eligibility check",
+    "proposal-only TqQuoteStrategyAgent",
+    "owner-side TradePlan recomputation",
+    "RiskEngine decision",
+    "local SimulationEngine/manual shadow fill, protection, and settlement",
+    "TradeEpisode, TradeReview, Reflection, and idempotent DecisionJournal projection"
+  ],
+  "explicit_non_claims": [
+    "the cycle accepts only an already assembled execution-eligible MarketSnapshot",
+    "calendar, Instrument/Rule resolution, and Q4 assembly remain upstream gates",
+    "no Paper or real order connector is available",
+    "this evidence uses synthetic Q4 snapshot data and is not real three-variety acceptance"
+  ],
+  "tests": {
+    "targeted": "uv run pytest -q tests/contract/test_market_snapshot_contracts.py -k tq_simulation_cycle",
+    "targeted_result": "3 passed",
+    "full_check": "make check",
+    "full_check_result": "1080 contract passed; 20 property passed; 2 schema passed; 1 unit passed; ruff, mypy, secret scan, and health passed"
+  },
+  "evidence_files": [
+    "src/futures_agent_os/adapters/tqsdk_simulation.py",
+    "tests/contract/test_market_snapshot_contracts.py"
+  ]
+}

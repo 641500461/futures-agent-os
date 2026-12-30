@@ -1,0 +1,52 @@
+{
+  "schema_version": "arch008-independent-daily-history-gate/1",
+  "reviewed_at": "2026-11-04T16:04:47.893423+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "READY_FOR_ONE_BOUNDED_DAILY_HISTORY_LOCAL_CAPTURE_ONLY",
+  "task_status": "IN_PROGRESS_PENDING",
+  "exact_plan_ref": ".runtime/arch008-research-bars/daily-history-probe-plan.json",
+  "authorized_attempts": 1,
+  "bounds": {
+    "instrument": "SHFE.AG2612",
+    "native_rows": 61,
+    "duration_seconds": 86400,
+    "outer_timeout_seconds": 30,
+    "no_publish": true,
+    "database_url_present": false,
+    "daily_raw_inspection_flag_present": false,
+    "output_root_absent_at_review": true
+  },
+  "checks": {
+    "exact_calendar_file_hash_matches_plan": true,
+    "grant_appended_BACKTEST_research_local_only_no_SIMULATION_EXECUTION": true,
+    "calendar_source_snapshots_and_compiler_reviewed": true,
+    "research_calendar_retrospective_acquisition_not_historical_availability": true,
+    "execution_pin_untouched": true,
+    "day_labels_map_to_actual_sessions_not_label_plus_86400": true,
+    "newest_row_omitted_successor_session_started_and_day_end_before_acquisition": true,
+    "continuity_checks_canonical_trading_days_and_provider_ids": true,
+    "independent_targeted_tests": {
+      "command": ".venv/bin/pytest -q tests/contract/test_arch_008_daily_bars.py tests/contract/test_arch_008_research_calendar.py",
+      "passed": 14,
+      "exit_code": 0
+    }
+  },
+  "source_urls": [
+    "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/",
+    "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html"
+  ],
+  "source_review": "Live hours confirmed AG21:00-02:30, three day phases and prior-working-day night rule. Preserved official327 notice independently parsed: Sep24/Sep30 no night, Sep25-27/Oct1-7 closed, Oct8 day auction and evening night resumes. Calendar occurrences are operator compilation, not official dated release.",
+  "limitations": [
+    "One source read and private local immutable retention only; not SQL publication, current research validation, strategy qualification or production deployment.",
+    "Vendor contract remains NOT_VERIFIED; grant records user-attested account rights and task-authorized source uses.",
+    "Actual result must be independently checked before claiming forty closed authorized daily rows.",
+    "Plan inherited minute-gap limitations are stale descriptive metadata; exact DAILY argv and new purpose govern this gate."
+  ],
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

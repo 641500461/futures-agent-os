@@ -1,0 +1,130 @@
+{
+  "status": "READ_ONLY_TRIGGER_PROVENANCE",
+  "observed_at": "2026-12-01T11:07:42.316332+00:00",
+  "production_writes": 0,
+  "model_calls": 0,
+  "archive_origin_counts": [
+    {
+      "trigger_origin": "ACCOUNT",
+      "instrument": "DCE.I2701",
+      "run_status": "COMPLETED",
+      "run_rows": 5
+    },
+    {
+      "trigger_origin": "ACCOUNT",
+      "instrument": "DCE.I2701",
+      "run_status": "DEFERRED",
+      "run_rows": 13
+    },
+    {
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.I2701",
+      "run_status": "COMPLETED",
+      "run_rows": 21
+    },
+    {
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.I2701",
+      "run_status": "DEFERRED",
+      "run_rows": 902
+    },
+    {
+      "trigger_origin": "SYSTEM",
+      "instrument": "DCE.I2701",
+      "run_status": "DEFERRED",
+      "run_rows": 20
+    },
+    {
+      "trigger_origin": "ACCOUNT",
+      "instrument": "DCE.LH2701",
+      "run_status": "COMPLETED",
+      "run_rows": 3
+    },
+    {
+      "trigger_origin": "ACCOUNT",
+      "instrument": "DCE.LH2701",
+      "run_status": "DEFERRED",
+      "run_rows": 7
+    },
+    {
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.LH2701",
+      "run_status": "COMPLETED",
+      "run_rows": 12
+    },
+    {
+      "trigger_origin": "SCHEDULE",
+      "instrument": "DCE.LH2701",
+      "run_status": "DEFERRED",
+      "run_rows": 652
+    },
+    {
+      "trigger_origin": "SYSTEM",
+      "instrument": "DCE.LH2701",
+      "run_status": "DEFERRED",
+      "run_rows": 9
+    }
+  ],
+  "archive_consumed_market_events": 0,
+  "current_exposure": {
+    "open_lots": 0,
+    "working_orders": 0
+  },
+  "archived_quote_versus_owner_event": [
+    {
+      "instrument": "DCE.LH2701",
+      "run_id": "fb51cc6a-197c-5310-b178-f1729a1c31cf",
+      "snapshot_at": "2026-12-01T03:20:04.071142+00:00",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "source_event_reader_origins_at_snapshot": []
+    },
+    {
+      "instrument": "DCE.I2701",
+      "run_id": "d6b607ab-a68f-544d-b672-e3cc7b1ccf94",
+      "snapshot_at": "2026-12-01T03:20:42.973327+00:00",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "source_event_reader_origins_at_snapshot": []
+    }
+  ],
+  "archive_completed_select_times": {
+    "ALL": {
+      "completed_main_select_runs": 48,
+      "minimum_terminal_sec": 26.676752,
+      "median_terminal_sec": 33.2628505,
+      "maximum_terminal_sec": 148.486798,
+      "terminal_within_30_secs": 11
+    },
+    "DCE.LH2701": {
+      "completed_main_select_runs": 21,
+      "minimum_terminal_sec": 28.96217,
+      "median_terminal_sec": 89.46213,
+      "maximum_terminal_sec": 146.664525,
+      "terminal_within_30_secs": 2
+    },
+    "DCE.I2701": {
+      "completed_main_select_runs": 27,
+      "minimum_terminal_sec": 26.676752,
+      "median_terminal_sec": 31.406928,
+      "maximum_terminal_sec": 148.486798,
+      "terminal_within_30_secs": 9
+    }
+  },
+  "source_sha256": {
+    "scripts/run_live_event_pilot.py": "e4fff3d9668e5a946178222896bbf101f9d1a273607744edf4d35aa16682e624",
+    "src/futures_agent_os/adapters/live_pilot_simulation.py": "b2b93b238b3d9f425865a5964278035323a6574253b85ed04c03220c33426541",
+    "src/futures_agent_os/adapters/main_market_ingress.py": "93d9ce2929bd84950d0915e6883df59f71218aa74ccf66442bba37bc165116ae",
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": "4b1296230cb3818711c9c0c7e1e2ca8c3835d75845c7649a590b09b6246c11b5",
+    "src/futures_agent_os/agent_orchestration/arch_shadow_events.py": "b1738bb961b735832ea48e87fac6ebf9b6b70ceef92d1a07f319117404eb7c2b"
+  },
+  "frozen_runs_sha256": "80b798358d191f7f67baf7bacdf496c9bf85e79a291e3d6fc0ae1dcff13c831c",
+  "mechanism": [
+    "Installed Main ingress receives eligible quotes in memory on both flat and exposed accounts.",
+    "Normal source schedule is each phase start plus multiples of 600 seconds.",
+    "Live pilot invokes simulator market_event from quote ingest only with a pending order or position.",
+    "Existing Market source trigger reads recently committed CONSUMED events only; account and system are separate."
+  ],
+  "limits": [
+    "Historical durations include terminal Main workflow, not a quote-to-send service metric for a positive candidate.",
+    "Missing Market triggers does not demonstrate a qualifying strategy or justify persisting the quote stream."
+  ]
+}

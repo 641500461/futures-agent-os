@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://futures-agent-os.local/schemas/architecture-restoration-v1.json",
+  "title": "ARCH-001 proposed handoff record contract",
+  "description": "Frozen interface shape for later ARCH tasks. Validation does not authorize runtime activation or order creation.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/shadow_decision"
+    },
+    {
+      "$ref": "#/$defs/delivery_status"
+    },
+    {
+      "$ref": "#/$defs/producer_binding"
+    }
+  ],
+  "$defs": {
+    "aware_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "content_sha256",
+        "as_of",
+        "purpose",
+        "quality_level"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "as_of": {
+          "$ref": "#/$defs/aware_time"
+        },
+        "purpose": {
+          "enum": [
+            "RESEARCH",
+            "BACKTEST",
+            "EXECUTION",
+            "DISPLAY",
+            "ACCOUNT",
+            "CALENDAR",
+            "RULES"
+          ]
+        },
+        "quality_level": {
+          "enum": [
+            "Q1_DEGRADED",
+            "Q2_RESEARCH",
+            "Q3_DECISION",
+            "Q4_EXECUTION",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "shadow_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "record_type",
+        "trigger",
+        "context_refs",
+        "run",
+        "decision",
+        "side_effects"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "architecture-restoration-v1"
+        },
+        "record_type": {
+          "const": "SHADOW_DECISION"
+        },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin",
+            "idempotency_key",
+            "occurred_at",
+            "trading_date",
+            "account_id",
+            "decision_scope"
+          ],
+          "properties": {
+            "origin": {
+              "enum": [
+                "SCHEDULE",
+                "MARKET",
+                "ACCOUNT",
+                "SYSTEM",
+                "USER"
+              ]
+            },
+            "idempotency_key": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "occurred_at": {
+              "$ref": "#/$defs/aware_time"
+            },
+            "trading_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "account_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "decision_scope": {
+              "$ref": "#/$defs/nonempty"
+            }
+          }
+        },
+        "context_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "run": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workflow_run_id",
+            "main_trace_ref",
+            "profile_id",
+            "profile_sha256",
+            "activation_binding_id",
+            "prompt_ref",
+            "toolset_ref",
+            "output_schema_ref",
+            "started_at",
+            "finished_at"
+          ],
+          "properties": {
+            "workflow_run_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "main_trace_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "profile_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "profile_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "activation_binding_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "prompt_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "toolset_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "output_schema_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "started_at": {
+              "$ref": "#/$defs/aware_time"
+            },
+            "finished_at": {
+              "$ref": "#/$defs/aware_time"
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "reason",
+            "proposal_ref"
+          ],
+          "properties": {
+            "outcome": {
+              "enum": [
+                "TRADE",
+                "NO_TRADE",
+                "DEFER"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "proposal_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "side_effects": {
+          "const": []
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "outcome": {
+                    "const": "TRADE"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "proposal_ref": {
+                    "$ref": "#/$defs/nonempty"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "delivery_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "record_type",
+        "outbox_id",
+        "channel",
+        "state",
+        "recorded_at",
+        "status_evidence_ref"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "architecture-restoration-v1"
+        },
+        "record_type": {
+          "const": "DELIVERY_STATUS"
+        },
+        "outbox_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "channel": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "state": {
+          "enum": [
+            "RECORDED",
+            "ATTEMPTED",
+            "SENT",
+            "PROVIDER_ACK",
+            "USER_READ"
+          ]
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/aware_time"
+        },
+        "status_evidence_ref": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "provider_ack_ref": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "user_read_ref": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "PROVIDER_ACK",
+                  "USER_READ"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provider_ack_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "USER_READ"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "user_read_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "producer_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "record_type",
+        "account_id",
+        "decision_scope",
+        "producer_id",
+        "config_version",
+        "generation",
+        "fence",
+        "state",
+        "recorded_at"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "architecture-restoration-v1"
+        },
+        "record_type": {
+          "const": "PRODUCER_BINDING"
+        },
+        "account_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "decision_scope": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "producer_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "config_version": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "SHADOW",
+            "ACTIVE",
+            "REVOKED"
+          ]
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/aware_time"
+        }
+      }
+    }
+  }
+}

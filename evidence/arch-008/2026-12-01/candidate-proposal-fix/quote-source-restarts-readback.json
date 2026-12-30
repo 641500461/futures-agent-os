@@ -1,0 +1,45 @@
+{
+  "observed_at_local": "2026-12-01T19:21:09.942303+08:00",
+  "scope": "main-lh-i-simulation",
+  "launch_agent": "com.qiu.futures-agent-os.event-quote-pilot",
+  "process_exit_times_local": [
+    "2026-12-01T19:00:10.756+08:00",
+    "2026-12-01T19:01:21.808+08:00"
+  ],
+  "launchd_state": "running",
+  "launchd_runs": 3,
+  "current_pid": 48069,
+  "last_exit_code": 1,
+  "main_restart_confirmed": true,
+  "schedulers_healthy": ["DCE.LH2701", "DCE.I2701"],
+  "quote_service_status": "RECOVERING",
+  "quote_service_started_at_local": "2026-12-01T19:01:36.985358+08:00",
+  "last_qualified_quote_at_local": "2026-12-01T14:59:59.981455+08:00",
+  "open_outage": "SERVICE_RESTART_GAP",
+  "execution_readiness": "NOT_CERTIFIED",
+  "producer_generation": 25,
+  "producer_state": "ACTIVE",
+  "paused": false,
+  "fenced": false,
+  "post_resume_natural_runs": 0,
+  "post_resume_candidates": 0,
+  "post_resume_simulated_orders": 0,
+  "post_resume_simulated_fills": 0,
+  "sanitized_stderr_error": "TqQuoteError: pilot source or consumer failed",
+  "consumer_error_reported_for_either_exit": false,
+  "root_cause": "UNKNOWN_BECAUSE_ORIGINAL_EXCEPTION_WAS_SUPPRESSED",
+  "next_eligible_sessions_local": {
+    "DCE.I2701": "2026-12-01T21:00:00+08:00",
+    "DCE.LH2701": "2026-12-02T09:00:00+08:00"
+  },
+  "source": {
+    "process_exits": "macOS unified launchd log, exact LaunchAgent filter",
+    "process_health": "launchctl print and CurrentQ4Server health-only request to the current PID",
+    "quote_state": "read-only PostgreSQL grok_simulation_service and grok_simulation_outage",
+    "workflow_and_economic_state": "natural_readback.py pinned to the g25 release manifest",
+    "error": "local LaunchAgent stderr and stdout"
+  },
+  "readback_host_model": "NOT_EXPOSED",
+  "readback_reasoning_effort": "NOT_EXPOSED",
+  "production_writes": 0
+}

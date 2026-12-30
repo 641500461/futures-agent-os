@@ -1,0 +1,90 @@
+{
+  "schema_version": "arch-003-independent-review-v2",
+  "task": "ARCH-003",
+  "reviewed_at_utc": "2026-10-28T10:35:23.385387+00:00",
+  "reviewer": {
+    "identity": "/root/arch003_review_1028",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "configuration_source": "parent explicit delegation under current user override",
+    "provider_observed_model": "NOT_EXPOSED",
+    "not_implementation_lead": true
+  },
+  "commit": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "working_tree_uncommitted": true,
+  "verdict": "ACCEPT_WITH_EXPLICIT_EVIDENCE_SCOPE",
+  "scope": "ARCH-003 necessary on-demand experts, trace, qualified read-only roles, fail-closed fan-in and shadow recovery. No production or ARCH-004 implementation.",
+  "checks": [
+    {
+      "command": "createdb fao_arch003_review_arch002_review_20261028; FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch003_review_arch002_review_20261028 uv run alembic upgrade head",
+      "result": "PASS",
+      "migration_head": "0029_arch_003_expert_trace"
+    },
+    {
+      "command": "FAO_DATABASE_URL=postgresql+psycopg://qiu@localhost/fao_arch003_review_arch002_review_20261028 uv run pytest -o addopts= -q tests/contract/test_arch_003_experts.py tests/contract/test_arch_002_shadow.py tests/contract/test_v3_008_structured_parallel.py tests/contract/test_v3_007_pre_trade_critic.py tests/contract/test_pre_trade_critic_contracts.py tests/integration/test_arch_003_shadow_postgresql.py tests/integration/test_arch_002_shadow_postgresql.py",
+      "result": "PASS",
+      "passed": 102,
+      "skipped": 0,
+      "log": "evidence/arch-003/independent-review-tests-2026-10-28.log"
+    },
+    {
+      "command": "uv run pytest -o addopts= -q tests/contract/test_mvp_r_005_contracts.py tests/contract/test_mvp_r_005_correction_v5_contracts.py tests/contract/test_grok_006_follow_noise_experiment.py",
+      "result": "PASS",
+      "passed": 17,
+      "log": "evidence/arch-003/independent-research-regression-2026-10-28.log"
+    },
+    {
+      "command": "uv run python evidence/arch-003/independent-boundary-probe.py",
+      "result": "PASS",
+      "probes": 6,
+      "actual_provider_calls": false,
+      "artifact": "evidence/arch-003/independent-boundary-probe-results-2026-10-28.json"
+    },
+    {
+      "command": "uv run python evidence/arch-003/independent-receipt-verification-2026-10-28.py",
+      "result": "PASS",
+      "actual_provider_calls": false,
+      "artifact": "evidence/arch-003/independent-receipt-verification-2026-10-28.json"
+    },
+    {
+      "command": "uv run ruff check src/futures_agent_os/agent_orchestration/arch_experts.py src/futures_agent_os/agent_orchestration/arch_shadow.py scripts/manage_arch_experts.py scripts/run_arch_shadow_service.py tests/contract/test_arch_003_experts.py tests/integration/test_arch_003_shadow_postgresql.py",
+      "result": "PASS"
+    }
+  ],
+  "acceptance_findings": {
+    "qualified_roles": "All nine exact current runner/profile/prompt/schema/tool/model/effort roles independently revalidated from complete real provider receipts. Six profiles explicit revision3/60s; Portfolio/Risk/Execution revision2/60s. No fallback.",
+    "runner_requalification": "Initial frozen graph failed before provider call due old runner_version despite unchanged binary hash; historical receipt preserved and current identities requalified. Strict binding functioned correctly.",
+    "natural_real_graph": "Main naturally selected research. Three genuine turns completed: MainSelect, Regime, MainSynthesize. Regime DEFERRED on insufficient sampled quotes, Research dependency explicitly SKIPPED, final DEFER. Each persisted expert trace matched provider receipt/current identity and database content hash. No runtime Research artifact is claimed.",
+    "missing_conflicts": "Independent tests demonstrate required profile absence, negative opinions, structured conflict, missing OHLCV/volume/OI, typed/scoped/PIT owner facts prevent readiness. Main cannot impersonate required expert.",
+    "budget": "Profiles60s narrowed to graph remaining120s and specialist fan-in65s; max9 calls/180000tokens/zero tools; graph used3calls45782tokens. Workflow180s/fence and timeouts retained.",
+    "recovery": "Dedicated PostgreSQL proves committed eight-role fixture receipts reuse across new fencing token after crash, stale writer rejected, one outbox and zero order/fill. Fixtures prove mechanisms only.",
+    "research_critic": "Separate MVP-R005 single Research Agent and optional nonblocking research Critic remain available; 17 relevant regression tests pass. Mandatory pre-trade Critic applies only to candidate graph.",
+    "shadow_boundary": "Only NO_TRADE/DEFER; no owner/order authority; source business facts separate from checkpoint data. Both implementation real probe DB and reviewer test DB contain zero orders/fills."
+  },
+  "limitations": [
+    "Natural real graph uses frozen 2026-10-12 historical quotes, not a current autonomous market cycle, current opportunity, completed service cycle, or Bot delivery.",
+    "Natural graph has three successful provider calls and one Research dependency skip; it does not demonstrate successful six-expert candidate execution or a runtime Research artifact.",
+    "Full six-core candidate graph is serial through current dependencies and limited to65s fan-in; observed qualification latencies do not prove that whole positive chain completes within runtime budget. Timeout remains visible DEFER.",
+    "Execution deterministic-policy skip declares only research shadow policy, not executable governance activation. ARCH-004 must validate real owner facts, plan and policy.",
+    "No economic performance, production activation or ARCH-004 acceptance is implied."
+  ],
+  "reviewer_database": "postgresql+psycopg://qiu@localhost/fao_arch003_review_arch002_review_20261028",
+  "reviewer_database_zero_business_counts": {
+    "order": 0,
+    "fill": 0
+  },
+  "source_and_evidence_sha256": {
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "13cc73df280b0ce1626cda3db7793a8a451dc63fbc6c86495e34c5a25fd02a66",
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": "0c65b8e377f7b148106b2080efc95a763f76a0f1001f273cccd2143d49dd10e8",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "ac29a1643be10d25f0c487a58721c3a4f146a6648505eebc6ca492e384666c52",
+    "src/futures_agent_os/agent_orchestration/v3_durable.py": "0816be5b2e2c3143f7dd2df40a35ac3db5eeb6c2676f69bd2dfe1f842057ed2a",
+    "src/futures_agent_os/adapters/codex_app_server.py": "1b01a40133d3c6a480f82c12ba1d7c85d2b5028ea0121a60e7425410cabb0117",
+    "scripts/manage_arch_experts.py": "aea6017ca685595ddb0368774546c12f5d2cf7d832509fa2a00b82643c1038a7",
+    "scripts/run_arch_shadow_service.py": "e8a27d49e0940bb4df376350fd3d88c4e3c66a6a4211298a89838176329c06e7",
+    "tests/contract/test_arch_003_experts.py": "e7b1db1f62650cb83e24908888bbec1a28c4b3395c9578122be0c01312f1ca53",
+    "tests/integration/test_arch_003_shadow_postgresql.py": "4aaf0ef601ca288ace4b70da1cd3acfd1bceb7b12cc45b7364b9f3ed24588729",
+    "evidence/arch-003/2026-10-28/provider-qualification.json": "571791578b8d02f2cb01f15f4bcdc233f28ac75a654e171e8682c8b19cdd6eb4",
+    "evidence/arch-003/2026-10-28/provider-graph-probe.json": "89475fabc441c249865949e76ed39783963a5afaa138ce264762bd9079eca561"
+  },
+  "no_unresolved_source_blockers_found": true
+}

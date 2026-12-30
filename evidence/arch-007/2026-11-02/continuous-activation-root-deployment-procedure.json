@@ -1,0 +1,75 @@
+{
+  "status": "REVIEWABLE_ROOT_ONLY_PROCEDURE_NOT_EXECUTED_BY_IMPLEMENTER",
+  "new_config_version": "4323e4ea271527da789e106a0986067e5176eb3beb31a4ae61c963d552e77a15",
+  "same_run_versions": "fdf9d2a54813bdf6fadb3c1ac5155daa3a234886140884d303ca7c75b07686a6",
+  "reviewed_5_files": [
+    {
+      "source": "evidence/arch-007/2026-11-02/expert-profiles-continuous-candidate.json",
+      "production_target": ".runtime/arch007-expert-profiles.json",
+      "action": "atomicreplaceafterguardedstop"
+    },
+    {
+      "source": "evidence/arch-007/2026-11-02/full-phase-profiles-continuous-candidate.json",
+      "production_target": ".runtime/arch007-full-phase-profiles.json",
+      "action": "atomicreplaceafterguardedstop"
+    },
+    {
+      "source": "evidence/arch-007/2026-11-02/installed-runtime-continuous-candidate.json",
+      "production_target": ".runtime/arch007-installed-runtime.json",
+      "action": "atomicreplaceaftercanonicaltransitionandguardedstop"
+    },
+    {
+      "source": "evidence/arch-007/2026-11-02/continuous-config-version-material.json",
+      "production_target": null,
+      "action": "immutableauditbasis;noauthoritywrite"
+    },
+    {
+      "source": "evidence/arch-007/2026-11-02/producer-continuous-transition-candidate.json",
+      "production_target": null,
+      "action": "immutableCLItransitioninputONLY;NEVERapply"
+    }
+  ],
+  "before_mutation": [
+    "Independent source/candidate ready verdict and final frozen checks/secret audit clear.",
+    "Preserve exact old registries/config/deliveryplist and economics/report/work/receipt snapshots.",
+    "Canonical ownerpause and prove paused=true/no stopfence/no positions/no workingorders; protectexistingstate.",
+    "Guardedstop main and prove unloaded. No schema migration/newMandate/newMode/newrole/providerrequalification needed."
+  ],
+  "paused_transition_command": [
+    ".venv/bin/python",
+    "scripts/manage_arch_producer.py",
+    "transition",
+    "--database-url",
+    "postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp",
+    "--candidate",
+    "evidence/arch-007/2026-11-02/producer-continuous-transition-candidate.json",
+    "--expected-generation",
+    "9",
+    "--state",
+    "PAUSED_NEW_OPEN"
+  ],
+  "installation": [
+    "Install first3reviewedfiles using guardedatomicreplace; do not modifythecandidateJSONfiles.",
+    "Reload market and learning against sameinstalledruntimepath; delivery worker explicit --installed-config-version must become4323e4ea271527da789e106a0986067e5176eb3beb31a4ae61c963d552e77a15 while exactbot/account/scope/strategy retained.",
+    "Guardedstart actualPID; verify newg10PAUSED_NEW_OPEN/config/authoritysameIDs/currentfdfbundle, freshQ4,sourcefrozen and threecurrentworkers; clearstopfence onlybycanonicalguard.",
+    "Collect naturalnewprocessMain traces and ownerresearch/JIT exactcurrentqualification; verify originalwork/reports/economics/receipts intact.",
+    "Independent ready then ACTIVEtransition at expectedg10 producesg11; canonicalownerresume required separately and independentpostresume readback."
+  ],
+  "active_transition_command": [
+    ".venv/bin/python",
+    "scripts/manage_arch_producer.py",
+    "transition",
+    "--database-url",
+    "postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp",
+    "--candidate",
+    "evidence/arch-007/2026-11-02/producer-continuous-transition-candidate.json",
+    "--expected-generation",
+    "10",
+    "--state",
+    "ACTIVE"
+  ],
+  "cutoff": "2026-12-01T00:00:00+08:00; sameexistingtwoauthorityexpiry, noautorenew",
+  "role_payloads_unchanged": true,
+  "production_mutations_by_implementer": false,
+  "audit_only": "ExistingMandateID/ModeID reuse; quote age/order/risk/ledger/calendar gates unchanged; noARCH008/noallpendingSENT claim"
+}

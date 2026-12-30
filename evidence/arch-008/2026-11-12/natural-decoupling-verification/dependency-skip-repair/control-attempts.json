@@ -1,0 +1,13 @@
+{
+  "earlier_preflight_failures": [
+    {
+      "error": "pause canonical command PENDING, restart precondition refused",
+      "mutation": "no service stop/start"
+    },
+    {
+      "error": "incorrect facade OperatorPort lacks processor method; transaction rolled back",
+      "mutation": "none"
+    }
+  ],
+  "resolution": "canonical OperatorProcessor processes exact sole pending pause request; completed21:15:49; restart then guarded on paused/flat"
+}

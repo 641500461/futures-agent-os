@@ -1,0 +1,32 @@
+{
+    "counts": {
+        "PENDING": 7,
+        "DELIVERED": 134,
+        "IN_FLIGHT": 69
+    },
+    "user_read": false,
+    "observed_at": "2026-11-02T22:52:31.244243+08:00",
+    "record_type": "READ_ONLY_BOT_DELIVERY_COUNTS_AND_BOUNDED_STATUS_CORRECTION",
+    "provider_ack": false,
+    "status_cli_limit": 200,
+    "three_omitted_rows": [
+        {
+            "attempt": 1,
+            "outbox_id": "403ef409-21d9-4ec0-be18-c67cb531c875",
+            "delivery_state": "IN_FLIGHT",
+            "lease_expires_at": "2026-11-02T22:38:45.655287+08:00"
+        },
+        {
+            "attempt": 1,
+            "outbox_id": "868786ec-e201-4f92-ad4b-e53f03cf56c0",
+            "delivery_state": "IN_FLIGHT",
+            "lease_expires_at": "2026-11-02T22:38:45.655287+08:00"
+        },
+        {
+            "attempt": 1,
+            "outbox_id": "af8e404b-b9e3-4d90-8590-d35646a0830d",
+            "delivery_state": "IN_FLIGHT",
+            "lease_expires_at": "2026-11-02T22:38:45.655287+08:00"
+        }
+    ]
+}

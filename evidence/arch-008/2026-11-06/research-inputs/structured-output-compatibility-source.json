@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-06T03:42:06.621310+00:00",
+  "source": "https://developers.openai.com/api/docs/guides/structured-outputs",
+  "source_kind": "OFFICIAL_OPENAI_DOCUMENTATION_SEARCHED_AND_OPENED",
+  "section": "Some type-specific keywords are not yet supported",
+  "finding": "The Structured Outputs subset excludes allOf and conditional if/then/else composition. The observed failed request used these unsupported features.",
+  "proven": "WIRE_SCHEMA_INCOMPATIBLE_WITH_DOCUMENTED_SUBSET",
+  "original_provider_failure_cause": "NOT_OBSERVED: original completed.error was discarded; schema rejection remains an inference for that historical turn.",
+  "required_repair": "Use supported wire schema and retain deterministic local direction/family validation; preserve failed original artifacts and add compatibility regression. No JSON-mode downgrade.",
+  "provider_calls_by_this_check": 0,
+  "production_actions": false,
+  "skill": "/Users/qiu/.codex/skills/.system/openai-docs/SKILL.md"
+}

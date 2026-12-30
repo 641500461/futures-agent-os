@@ -1,0 +1,84 @@
+{
+  "status": "ACCEPT_CONTROLLED_DIVERSIFIED_LOCAL_RESEARCH_WATCH_SWITCH",
+  "task": "ARCH-008",
+  "reviewer_identity": "/root/lh_review",
+  "independent_of_implementation": true,
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T06:37:17.976949+00:00",
+  "source_sha256": {
+    "src/futures_agent_os/adapters/research_market_monitor.py": "f1e67767a964224d1195beb9646dd45b3f948bd1ef81fcdb95bd612a0940ae4f",
+    "src/futures_agent_os/adapters/tqsdk_ram_stream.py": "b29dbb9f2d7928708e4b67a98baba673f222363ae97a5365af40565aa2bc6521",
+    "scripts/run_research_market_monitor.py": "5fbb3a7988ddaea5d19c352c6ddf740a7df4a599bbe700b675f007ccb497655a",
+    "tests/contract/test_research_market_monitor.py": "c4eaaa1df72ebd9f8618697dfcdd3dc5eafbd7009c05d6e6b4be20aaade35fa2",
+    "evidence/arch-008/2026-12-09/diversified-universe/research-only-grant.json": "779639e42dfaea355d42fe9794a76b65a13e52295c09a44dfe10b84b8c0f8e8c",
+    "evidence/arch-008/2026-12-09/diversified-universe/source-use-evidence.json": "264bb7fb3625efddab5f612c246e9efc7b3aa8ad77e8f7ebc1577d910ae1221c",
+    "evidence/arch-008/2026-12-09/diversified-universe/provider-probe.json": "cdf59c9671e789374b984d7f8b8bc0e49af533a95c21d7dd45bec73289ebd10f",
+    "evidence/arch-008/2026-12-09/diversified-universe/monitor-config-candidate.json": "10ddf654095c9839d947c1a415cff11db27df603b08584c89813d962eb31d536",
+    ".runtime/arch008-diversified-universe-20261209/watch-allocations.json": "10ddf654095c9839d947c1a415cff11db27df603b08584c89813d962eb31d536",
+    ".runtime/arch008-diversified-universe-20261209/switch_watch.py": "0e9214e036b1d8f15c088e81aae46fd6fbe65bdd946c0f3e856a55cea36479d3",
+    ".runtime/arch008-diversified-universe-20261209/previous.plist": "c54de5e338827ee5b571f9e6ced9fff672ededf410b8bd1b90f0a33df6545fb4"
+  },
+  "validation": {
+    "command": ".venv/bin/python -m pytest -o addopts= -q tests/contract/test_research_market_monitor.py tests/contract/test_maint003_ram_stream.py tests/contract/test_maint003_ram_snapshot.py",
+    "passed": 31,
+    "seconds": 1.17,
+    "provider_calls": 0,
+    "runtime_mutations": 0
+  },
+  "input_verification": {
+    "candidate_and_provider_probe_exact_contract_sets_equal": true,
+    "source_use_grant_matches_evidence_sha256": true,
+    "grant_loader_and_research_grant_for_all8_passed": true,
+    "public_provider_sources_independently_verified": [
+      "https://www.shinnytech.com/products/tqsdk",
+      "https://doc.shinnytech.com/tqsdk2/master/usage/mddatas.html"
+    ],
+    "exact_symbols": [
+      "SHFE.au2702",
+      "SHFE.cu2701",
+      "SHFE.fu2701",
+      "DCE.pp2701",
+      "DCE.m2701",
+      "DCE.y2705",
+      "DCE.c2701",
+      "CZCE.CF701"
+    ],
+    "raw_retention": false,
+    "external_reporting": false,
+    "source_uses": [
+      "RESEARCH"
+    ],
+    "review_cutoff": "2027-01-01T00:00:00+08:00"
+  },
+  "confirmed": [
+    "Config owns exactly8 distinct variety scopes; shared provider identity validates CZCE3-digit versus SHFE/DCE4-digit delivery; month1–12.",
+    "Every DCE.LH/I expiry and duplicate variety rejected, preventing overlap with existing simulation.",
+    "Missing or expired per-variety grant rejects before network initialization; grant checked on each stream pass.",
+    "Research journal contains bounded derived facts only; no model/order/ledger or external reporting authority.",
+    "Quiet weekday09–23 window, fixed23:00 absolute shutdown, process lock and coarse heartbeat unchanged.",
+    "switch_watch pins old plist and dedicated research-watch label; changes only config/grant args, stops old before bootstrap, validates new PID/current start/actual8 updates and false authority counters; attempts old-plist restoration/restart on startup failure."
+  ],
+  "lh_i_feishu_readonly_check": {
+    "observed_at": "2026-12-09T14:35:21.167243+08:00",
+    "main_pid": 99689,
+    "generation": 27,
+    "state": "ACTIVE",
+    "config_version": "b4b37aa74b0357d7e65b75007e20d681f697f3ba2424f65d67f0de8ddae07b65",
+    "paused": false,
+    "fenced": false,
+    "orders_in_scope": 0,
+    "feishu_pid": 7900,
+    "feishu_running": true
+  },
+  "release_limits": [
+    "Only dedicated research watcher may restart; original LH/I/Main and Feishu must remain unchanged.",
+    "Approval binds exact reviewed bytes and switch config/grant pair; post-switch PID/all8 health/false authority counters need readback.",
+    "This research watch does not add Main/Strategy review or simulation execution scopes; CZCE execution remains out of scope.",
+    "Weekday09–23 observation is not full exchange holiday/session certification.",
+    "ARCH-008 remains IN_PROGRESS; no profitability/promotion claim."
+  ],
+  "open_findings": []
+}

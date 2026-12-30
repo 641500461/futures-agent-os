@@ -1,0 +1,27 @@
+{
+  "schema_version": "arch008-independent-annotation-delta-review/1",
+  "verdict": "ACCEPT_ANNOTATION_ONLY_SOURCE_DELTA_QUALIFICATIONS_UNCHANGED",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "delta": "research_proposals.py beba147→1329c00 adds typing.Any import and local evidence:dict[str,Any] annotation only; exactreverse reproducespreservedoriginal. MainSelectprompt70fac41 unchanged.",
+  "actual_state_at": "2026-11-06T22:39:39.945112+08:00",
+  "actual_state": "g17PAUSED/accountpaused/stopfence/all4provenabsent/noorphans;2orders2fills3ledger0lots",
+  "independent_checks": [
+    "Candidate/installedRPbytesexact1329c00 andupdatedsourcefreezefilesMATCHED.",
+    "Ownnormalinstalled-root MainSelect/Synthinvoke withactualproviderreceiptspassivereplayCOMPLETED output/profileexact; expectedrequest701a7c6/5e2dbf1 unchanged. No newprovidertransportcalled.",
+    "Ownnormal InstalledRefreshPorts(None,cfg).qualification(now) PASS atactualroot, no __new__/trustrootbypass;nativeprofiled672andoriginalqualificationpassivereplayexact.",
+    "Implementationreports80PASS2existingSKIP/portable6PASS/mypytargetPASS/formatlintPASS; rootfullcheckrerunstillrequiredandnotclaimedcompletebyreviewer."
+  ],
+  "preserved_failure": "InitialrealrootmypyfailedListdictvsListstr; originalsource/oldfreeze/rootfailurelog archivedannotation-v1-originals. NotrewrittenasPASS.",
+  "next_gates": [
+    "Actualrootfullchecks/scopedscanandhistoricalglobalfindingsaccounting mustpassbeforecanonicalROprepare/apply.",
+    "Configversionmaterialincludes source_delta, so annotationhashrequiresrecomputednewconfigversion/opsassets/freeze; unchangedbundle/request/profiledoesnotjustifyold8d919materialreuse.",
+    "Actualg17newauthority/assets requireseparatePhaseBreview; staypausedoffuntilgatespassed."
+  ],
+  "provider_calls_by_reviewer": 0,
+  "production_actions_by_reviewer": 0
+}

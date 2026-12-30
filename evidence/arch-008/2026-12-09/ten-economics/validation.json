@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-09T06:56:51.458834+00:00",
+  "rule_count": 8,
+  "checks": {
+    "strict_existing_rule_loader": "PASS",
+    "real_source_exact_instrument_registry": "PASS",
+    "all_margins_at_least_twenty_percent": "PASS",
+    "all_economic_decimal_fields_explicit": "PASS",
+    "CF_provider_expiry_vs_exchange_last_trade": "EXPLICIT_CONFLICT_REQUIRES_REVIEWED_STARTUP_RELATION"
+  },
+  "command": "PYTHONPATH=src .venv/bin/python evidence/arch-008/2026-12-09/ten-economics/validate-rules.py",
+  "rule_file_sha256": "0b96f9394e3f046137dbdb47a992c45104dc155fa8dab73d462a862f03dc5e12",
+  "model": "NOT_EXPOSED",
+  "effort": "NOT_EXPOSED",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium"
+}

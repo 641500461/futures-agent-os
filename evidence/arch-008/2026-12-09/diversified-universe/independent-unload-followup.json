@@ -1,0 +1,53 @@
+{
+  "status": "ACCEPT_OPERATIONAL_UNLOAD_WAIT_CORRECTION",
+  "reviewer_identity": "/root/lh_review",
+  "requested_model": "GPT-6.1 Sol",
+  "requested_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "recorded_at": "2026-12-09T06:38:50.393386+00:00",
+  "helper_sha256": "31d4b2c24142bfb3431dad574405b13ae16dafe9738278d91752cc256fb06179",
+  "review_scope": "Operational correction only: bounded wait for actual launchd unloaded state before install and before rollback, plus continuation after independently confirmed prior stop and old plist bytes. Research config/grant/source behavior remains as previously accepted.",
+  "validation": {
+    "independent_pure_stop_probes": 3,
+    "cases": [
+      "delayed unload waits and issues one stop",
+      "already unloaded skips duplicate stop",
+      "15s unload timeout rejects"
+    ],
+    "production_service_mutations_by_reviewer": 0
+  },
+  "audit_interpretation": "cutover-result.before PID31226 is the previously observed running baseline inherited across completed stop, not a fresh observation that old process remained running at continuation. Initial attempt did not install new plist bytes.",
+  "independent_post_switch_readback": {
+    "observed_at": "2026-12-09T14:38:31+08:00",
+    "watch_pid": 23565,
+    "loaded": true,
+    "running": true,
+    "health_status": "RUNNING",
+    "markets_accepted_updates": {
+      "CZCE.CF701": 38,
+      "DCE.C2701": 65,
+      "DCE.M2701": 63,
+      "DCE.PP2701": 65,
+      "DCE.Y2705": 60,
+      "SHFE.AU2702": 64,
+      "SHFE.CU2701": 45,
+      "SHFE.FU2701": 63
+    },
+    "all8_have_derived_observations": true,
+    "model_calls": 0,
+    "simulation_orders": 0,
+    "raw_quotes_persisted": false,
+    "main_pid": 99689,
+    "feishu_pid": 7900,
+    "main_generation": 27,
+    "main_active": true,
+    "main_paused": false,
+    "main_fenced": false,
+    "orders_in_scope": 0
+  },
+  "limitations": [
+    "Only research-watch lifecycle is covered; no new Main/Strategy/owner trading scope.",
+    "Historical first-stop artifact and operational correction should remain visible in parent release evidence."
+  ]
+}

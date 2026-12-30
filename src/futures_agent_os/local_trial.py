@@ -29,6 +29,7 @@ class LocalTrialResult:
     """Reviewable output from a complete local simulation journey."""
 
     status: str
+    instrument: str
     outcome: str
     steps: tuple[str, ...]
     artifact_refs: tuple[str, ...]
@@ -44,6 +45,7 @@ class LocalTrialResult:
         return {
             "schema_version": "local-trial.v1",
             "status": self.status,
+            "instrument": self.instrument,
             "boundary": "RESEARCH_AND_SIMULATION_ONLY",
             "outcome": self.outcome,
             "steps": self.steps,
@@ -58,20 +60,22 @@ class LocalTrialResult:
         }
 
 
-def run_local_trial(at: datetime | None = None) -> LocalTrialResult:
+def run_local_trial(at: datetime | None = None, *, instrument: str = "SHFE_RB_2701") -> LocalTrialResult:
     """Run the complete deterministic owner-mediated trial in memory.
 
     ``at`` is injectable so the result can be repeated byte-for-byte.  The
     default is the current UTC time for an operator-friendly invocation.
     """
 
+    if not isinstance(instrument, str) or not instrument.strip() or instrument != instrument.strip():
+        raise ValueError("instrument must be non-empty canonical text")
     instant = (at or datetime.now(UTC)).astimezone(UTC)
     now = RecordedAt.from_datetime(instant)
     account_id = EntityId.deterministic("simulation_account", "local-trial")
     order = Order(
-        EntityId.deterministic("order", "local-trial"),
-        EntityId.deterministic("execution_plan", "local-trial"),
-        "SHFE_AG_2601",
+        EntityId.deterministic("order", f"local-trial:{instrument}"),
+        EntityId.deterministic("execution_plan", f"local-trial:{instrument}"),
+        instrument,
         TradeDirection.LONG,
         Decimal("1"),
         OrderStatus.WORKING,
@@ -84,7 +88,7 @@ def run_local_trial(at: datetime | None = None) -> LocalTrialResult:
     if opened.fill is None:
         raise RuntimeError("local trial fixture did not produce an entry fill")
     policy = StopPolicy(
-        EntityId.deterministic("stop_policy", "local-trial"),
+        EntityId.deterministic("stop_policy", f"local-trial:{instrument}"),
         EntityId.deterministic("position_lot", str(opened.fill.fill_id)),
         Decimal("95"),
         Decimal("95"),
@@ -106,19 +110,19 @@ def run_local_trial(at: datetime | None = None) -> LocalTrialResult:
         holder["report"] = report
         return CycleOutcome.TRADE
 
-    journal = DecisionJournal(EntityId.deterministic("decision_journal", "local-trial"))
+    journal = DecisionJournal(EntityId.deterministic("decision_journal", f"local-trial:{instrument}"))
     appender = DecisionJournalAppender(
         journal,
         now=now,
-        correlation_id=EntityId.deterministic("autonomy_cycle", "local-trial"),
+        correlation_id=EntityId.deterministic("autonomy_cycle", f"local-trial:{instrument}"),
     )
     cycle = AutonomyGoldenCycle().run_full(
-        snapshot=lambda: "snapshot:local-trial:v1",
-        opportunity_scan=lambda _: "opportunity:ag-long:v1",
-        strategy=lambda _: "trade-plan:local-trial:v1",
+        snapshot=lambda: f"snapshot:local-trial:{instrument}:v1",
+        opportunity_scan=lambda _: f"opportunity:{instrument}:long:v1",
+        strategy=lambda _: f"trade-plan:local-trial:{instrument}:v1",
         critic=lambda _: "critique:pass:v1",
-        authorize=lambda _, __: "authorization-basis:local-trial:v1",
-        risk=lambda _, __: "risk-decision:permit:v1",
+        authorize=lambda _, __: f"authorization-basis:local-trial:{instrument}:v1",
+        risk=lambda _, __: f"risk-decision:permit:{instrument}:v1",
         execute=execute,
         protect=lambda _: f"protection:{holder['report'].protective_action.action_id}",
         notify=lambda _: "notification:trade-completed:v1",
@@ -130,6 +134,7 @@ def run_local_trial(at: datetime | None = None) -> LocalTrialResult:
     report = holder["report"]
     return LocalTrialResult(
         status="LOCAL_TRIAL_COMPLETED",
+        instrument=instrument,
         outcome=cycle.outcome.value,
         steps=cycle.steps,
         artifact_refs=cycle.artifact_refs,

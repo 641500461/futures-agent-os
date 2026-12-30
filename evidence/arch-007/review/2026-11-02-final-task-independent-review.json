@@ -1,0 +1,464 @@
+{
+  "task": "ARCH-007",
+  "observed_at": "2026-11-02 22:53:38.449022+08:00",
+  "verdict": "SUPERSEDED_NOT_ACCEPTED_ACTIVATION_CONTINUITY_GAP",
+  "independent_recommendation": "Do not mark007COMPLETE. Close P1 activation-continuity design gap and independently revalidate changed source/deployment before final task acceptance.",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "identity": "/root/arch007_review"
+  },
+  "production_writes": false,
+  "service_operations": false,
+  "new_provider_calls": false,
+  "bot_operations": false,
+  "checks": {
+    "all_frozen_core_and_packaging_source_hashes": true,
+    "fixed_postresume_checks": true,
+    "final_freshness_all_checks": true,
+    "original_reports_orders_fills_ledger_preserved_and_only_account_daily_roll": true,
+    "no_live_previous_generation_workflow_lease": true,
+    "automatic_g9_ACCOUNT_postresume_chain": true,
+    "g9_ACCOUNT_pin_exact": true,
+    "g9_ACCOUNT_actual_llm_receipts": true,
+    "continuous_authority_no_recurring_daily_activation": false
+  },
+  "fixed_check_count": 47,
+  "fresh_check_count": 6,
+  "fresh_observed_at": "2026-11-02 22:49:25.450924+08:00",
+  "source_hash_checks": {
+    "migrations/versions/0033_arch_007_producer.py": true,
+    "src/futures_agent_os/decision/producer_fence.py": true,
+    "src/futures_agent_os/accounting_settlement/persistent_simulation.py": true,
+    "src/futures_agent_os/adapters/arch_plan_runtime.py": true,
+    "src/futures_agent_os/adapters/grok_operator.py": true,
+    "src/futures_agent_os/adapters/grok_simulation_runtime.py": true,
+    "src/futures_agent_os/adapters/internal_deployment.py": true,
+    "src/futures_agent_os/agent_orchestration/internal_runtime.py": true,
+    "src/futures_agent_os/agent_orchestration/runtime_versions.py": true,
+    "src/futures_agent_os/agent_orchestration/arch_shadow.py": true,
+    "src/futures_agent_os/channel_gateway/grok_pull.py": true,
+    "src/futures_agent_os/channel_gateway/grok_cli.py": true,
+    "src/futures_agent_os/channel_gateway/grok_sources.py": true,
+    "src/futures_agent_os/learning_review/arch_learning.py": true,
+    "scripts/manage_arch_producer.py": true,
+    "scripts/run_grok_simulation_service.py": true,
+    "scripts/run_arch_grok_channel.py": true,
+    "scripts/run_arch_learning_worker.py": true,
+    "tests/integration/test_arch_007_producer_postgresql.py": true,
+    "docs/runbooks/ARCH007-PRODUCER-CUTOVER.md": true,
+    "examples/arch007-installed-runtime.json": true,
+    "src/futures_agent_os/agent_orchestration/arch_full_phase.py": true,
+    "scripts/manage_arch_full_phase.py": true,
+    "tests/contract/test_arch_007_full_phase.py": true,
+    "tests/integration/test_arch_007_full_phase_postgresql.py": true,
+    "src/futures_agent_os/adapters/internal_health.py": true,
+    "tests/integration/test_arch_007_health_postgresql.py": true,
+    "tests/integration/test_arch_007_channel_scope_postgresql.py": true,
+    "src/futures_agent_os/channel_gateway/grok_inbound.py": true,
+    "tests/integration/test_arch_007_scheduler_events_postgresql.py": true,
+    "docs/runbooks/ARCH007-SOURCE-EVENT-RECOVERY.md": true,
+    "src/futures_agent_os/agent_orchestration/owner_research.py": true,
+    "scripts/probe_arch007_owner_research.py": true,
+    "tests/integration/test_arch_007_owner_research_postgresql.py": true,
+    "docs/runbooks/ARCH007-OWNER-RESEARCH-PROJECTION.md": true,
+    "scripts/probe_arch007_shadow_comparison.py": true,
+    "scripts/run_arch007_learning_daemon.py": true,
+    "scripts/arch007_installed_channel.py": true,
+    "examples/arch007-learning-bindings.json": true,
+    "examples/launchd/sg.fao.arch007.learning.plist": true,
+    "examples/launchd/sg.fao.arch007.delivery.plist": true,
+    "skills/futures-agent-os-installed-channel/SKILL.md": true,
+    "tests/contract/test_arch_007_operational_wrappers.py": true,
+    "docs/runbooks/ARCH007-CHANNEL-LEARNING-PACKAGING.md": true
+  },
+  "acceptance_mapping": [
+    {
+      "criterion": "Single stable account/scope producer; stale leases and queued old proposals fenced",
+      "accepted": true,
+      "evidence": [
+        "source-review.json",
+        "2026-11-02-final-resumed-field-readonly.json",
+        "2026-11-02-g9-old-lease-readonly.json"
+      ],
+      "facts": "g9 internal-main sole binding; legacy route rejects PRODUCER_FENCE_STALE; 1489 revoked old research EXPIRED; no previous-generation live lease; original producer concurrency/lease tests retained."
+    },
+    {
+      "criterion": "No duplicate OPEN; shared risk/account/order/fill/ledger truth",
+      "accepted": true,
+      "evidence": [
+        "health-increment-review.json",
+        "2026-11-02-final-resumed-field-readonly.json",
+        "2026-11-02-original-reports-economics-copy-readonly.json"
+      ],
+      "facts": "One account risk authority ceiling1000, no active HELD; cash999872.61775/realized-105/fees22.38225; zero lots/working orders, original2orders/2fills/3ledger preserved. No naturally positive trade claimed."
+    },
+    {
+      "criterion": "Same-source shadow comparison",
+      "accepted": true,
+      "evidence": [
+        "packaging-comparison-review.json"
+      ],
+      "facts": "Historical old TRADE vs true new provider DEFER, exact source and zero shadow orders; not a current opportunity or dual production writer."
+    },
+    {
+      "criterion": "No lost review/report/old work; checkpoint separate",
+      "accepted": true,
+      "evidence": [
+        "2026-11-02-original-reports-economics-copy-readonly.json",
+        "2026-11-02-final-resumed-field-readonly.json"
+      ],
+      "facts": "Original1review/16daily/5weekly rows exact in original columns, current1/18/6; original10work all fields and1499transfer preserved. Account original-row only daily_trading_date rolls Oct22=>Nov3 matching exact consumed market trading date; do not claim full original account byte equality."
+    },
+    {
+      "criterion": "Independent protection and durable recovery",
+      "accepted": true,
+      "evidence": [
+        "source-review.json",
+        "health-increment-review.json",
+        "scheduler-event-increment-review.json",
+        "2026-11-02-final-resumed-field-readonly.json",
+        "2026-11-02-final-resumed-freshness-readonly.json"
+      ],
+      "facts": "Current3independent workers and fresh service/Q4; deterministic held-position protection proven by original isolated failure/restart tests. Field cutover flat; no live-position continuity or full day claimed."
+    },
+    {
+      "criterion": "Rollback defaults PAUSED_NEW_OPEN",
+      "accepted": true,
+      "evidence": [
+        "active-rollback-paused-production-readonly.json",
+        "shadow-rollback-production-readonly.json",
+        "2026-11-02-refresh-candidate-independent-review.json"
+      ],
+      "facts": "Actual g2/g3/g4 and g5/g6/g7 rollback rehearsals under accountpause preserve economy; new official apply g7=>g8PAUSED; g9ACTIVE only after reviewed newsource naturalMain, then canonical owner resume."
+    },
+    {
+      "criterion": "Correct Bot and durable delivery",
+      "accepted": true,
+      "evidence": [
+        "installed-bot26-correction-review.json",
+        "2026-11-02-refresh-independent-baseline.json",
+        "2026-11-02-final-resumed-field-readonly.json"
+      ],
+      "facts": "Dedicated futures-agent-os8315d4a6-5a65-4035-9b0b-80bde801988f; original26/WHY field proof preserved; original99SENT rows unchanged with134SENT at final fixed read. Newpending/lease-expired unacknowledged pulls remain protocol work, not lostmessages or SENT. Pull-only; no providerACK/userread claim."
+    },
+    {
+      "criterion": "Final current runtime/natural Main/canonical owner resume",
+      "accepted": true,
+      "evidence": [
+        "2026-11-02-refresh-candidate-independent-review.json",
+        "2026-11-02-final-resumed-field-readonly.json",
+        "2026-11-02-final-resumed-freshness-readonly.json"
+      ],
+      "facts": "Same14profiles legitimately requalified against current official runner; new bundle/config/mode preserves account/scope/AG1lot/risk1000/Dec1cutoff; final nested JIT and exact true provider chains. Actual canonical resume task+command COMPLETED effective22:45:43; currentg9ACTIVE/unpaused/stopnull. New automatic postresumeACCOUNT chain also three trueLLM completed, explicitlyg9 pin."
+    }
+  ],
+  "postresume_g9_automatic_ACCOUNT_chain": {
+    "workflow": {
+      "run_id": "002309a6-4278-5d4d-b234-ccd082d60012",
+      "trigger_origin": "ACCOUNT",
+      "run_status": "DEFERRED",
+      "created_at": "2026-11-02 22:45:47.557074+08:00",
+      "trigger_payload": {
+        "session": "NIGHT",
+        "phase_end": "2026-11-02T18:30:00+00:00",
+        "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+        "instrument": "SHFE.AG2612",
+        "event_facts": {
+          "paused": false,
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "request_id": "arch007-internal-resume-20261102-v1",
+          "updated_at": "2026-11-02T14:45:43.065115+00:00"
+        },
+        "phase_start": "2026-11-02T13:00:00+00:00",
+        "cooldown_key": "arch002:account:simulation_account_00000000-0000-7ab7-8a7f-87706400befa:prod-ag2612-simulation:SHFE.AG2612:ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf:1793630400",
+        "event_origin": "ACCOUNT",
+        "trading_date": "2026-11-03",
+        "scheduled_for": "2026-11-02T14:45:43.065115+00:00",
+        "decision_scope": "prod-ag2612-simulation",
+        "calendar_sha256": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf",
+        "source_event_at": "2026-11-02T14:45:43.065115+00:00",
+        "calendar_version": 3,
+        "source_event_ref": "operator-control:arch007-internal-resume-20261102-v1:2026-11-02T14:45:43.065115+00:00",
+        "calendar_assumption": "SIMULATION_CALENDAR_ASSUMPTION",
+        "calendar_source_ref": "local-simulation:weekday-calendar-assumption-v1",
+        "source_event_sha256": "23dbdda21d5f839ebc5ab673b0e5651e3fb20e10a2e32ed5da070f9d296d49c7"
+      }
+    },
+    "producer_pin": {
+      "producer_claim": {
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 9,
+        "producer_id": "internal-main",
+        "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+        "decision_scope": "prod-ag2612-simulation"
+      },
+      "implementation_kind": "DETERMINISTIC_PRODUCER_FENCE"
+    },
+    "receipt_replays": {
+      "main_select": {
+        "trace_status": "COMPLETED",
+        "provider_status": "completed",
+        "frozen_receipt_replay": "COMPLETED",
+        "same_output": true,
+        "exact_qualified_identity": true,
+        "input_digest_matches": true,
+        "same_snapshot_riskfacts": true,
+        "response_id": "01a19cb9-685b-7c40-ac55-a2abf820dcdf",
+        "output": {
+          "roles": [
+            "research"
+          ],
+          "claims": [
+            {
+              "scope": "SHFE.AG2612 / prod-ag2612-simulation",
+              "value": "Three sampled bid/ask observations do not establish a falsifiable trading edge; no hypothesis or protected StrategyCandidate is supplied.",
+              "subject": "research sufficiency"
+            },
+            {
+              "scope": "prod-ag2612-simulation",
+              "value": "Available research risk capacity is 999.87261775, but this is not trade approval and execution checks remain unevaluated.",
+              "subject": "risk capacity"
+            }
+          ],
+          "summary": "Defer: the supplied quote marks and capacity facts are insufficient to support a trading hypothesis or protected candidate.",
+          "decision": "DEFER",
+          "severity": "LOW",
+          "unknowns": [
+            "Trading hypothesis, strategy version and horizon.",
+            "Trade-bar history, volume, open interest and evidence of an edge.",
+            "Falsifiable invalidation, exit conditions and loss protection."
+          ],
+          "warnings": [
+            "Sampled quotes are not trade bars or OHLCV; older observations exceed the 30-second quote-age limit at snapshot time.",
+            "Available capacity and unpaused controls do not confer execution permission.",
+            "Research inference only; no candidate routing to an owner or live trading is permitted."
+          ],
+          "confidence": "0.75",
+          "evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ],
+          "research_binding": null,
+          "learning_consumption": [],
+          "counter_evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ]
+        }
+      },
+      "main_synthesize": {
+        "trace_status": "COMPLETED",
+        "provider_status": "completed",
+        "frozen_receipt_replay": "COMPLETED",
+        "same_output": true,
+        "exact_qualified_identity": true,
+        "input_digest_matches": true,
+        "same_snapshot_riskfacts": true,
+        "response_id": "01a19cba-451e-70e2-ad41-dd1e5e8b2b09",
+        "output": {
+          "roles": [
+            "market_regime"
+          ],
+          "claims": [
+            {
+              "scope": "market_regime",
+              "value": "The supplied market_regime assessment is DEFERRED: upward quote repricing followed by partial retreat establishes neither continuation nor reversal. The flagged conflict remains unresolved.",
+              "subject": "SHFE.AG2612"
+            },
+            {
+              "scope": "research_readiness",
+              "value": "Research was skipped because market_regime produced no usable artifact. No complete protected StrategyCandidate or Critic PASS is supplied; the upstream blocker is binding.",
+              "subject": "SHFE.AG2612"
+            },
+            {
+              "scope": "risk_capacity",
+              "value": "The snapshot reports no positions or pending orders and available research risk of 999.87261775. These capacity facts do not establish strategy merit or execution permission.",
+              "subject": "prod-ag2612-simulation"
+            }
+          ],
+          "summary": "Research-only DEFER. Preserve the market_regime blocker and unresolved continuation/reversal alternatives; insufficient evidence supports a protected candidate.",
+          "decision": "DEFER",
+          "severity": "HIGH",
+          "unknowns": [
+            "Trend persistence, volatility regime, trading range and transition likelihood.",
+            "Trade-bar history, volume, open interest and market depth.",
+            "A falsifiable hypothesis and complete protected StrategyCandidate, including invalidation, risk limits and exit conditions.",
+            "Independent research and required specialist reviews, including Critic PASS."
+          ],
+          "warnings": [
+            "The supplied market_regime output has no separate artifact ID; only its supplied snapshot evidence ID is cited. Research was skipped, and missing specialists are not represented as having reviewed.",
+            "Sampled bid/ask quotes are not trade bars, OHLCV, volume or open interest; older observations are not current quotes.",
+            "Simulation calendar assumptions do not independently verify exchange-session status.",
+            "Research capacity, Q4 labeling, registered policy and historical admission records confer no execution authority. Current execution checks were not evaluated.",
+            "Inference only; no live trading or executable TradePlan is authorized."
+          ],
+          "confidence": "0.25",
+          "evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ],
+          "research_binding": null,
+          "learning_consumption": [],
+          "counter_evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ]
+        }
+      },
+      "market_regime": {
+        "trace_status": "COMPLETED",
+        "provider_status": "completed",
+        "frozen_receipt_replay": "COMPLETED",
+        "same_output": true,
+        "exact_qualified_identity": true,
+        "input_digest_matches": true,
+        "same_snapshot_riskfacts": true,
+        "response_id": "01a19cb9-be49-73f1-b699-8f679886f5f7",
+        "output": {
+          "roles": [
+            "market_regime"
+          ],
+          "claims": [
+            {
+              "scope": "market_regime",
+              "value": "The chronological quote samples show an upward repricing followed by a partial retreat. This is insufficient to distinguish sustained trend, range-bound movement, or a transient quote adjustment.",
+              "subject": "SHFE.AG2612"
+            },
+            {
+              "scope": "transition_risk",
+              "value": "Continuation and reversal remain unresolved alternatives; these sparse bid/ask observations cannot establish persistence or a regime transition.",
+              "subject": "SHFE.AG2612"
+            }
+          ],
+          "summary": "Defer regime confirmation: sparse quote samples show mixed directional movement without sufficient context to validate a market state.",
+          "decision": "DEFER",
+          "severity": "LOW",
+          "unknowns": [
+            "Trend persistence, trading range, volatility regime, and transition likelihood.",
+            "Trade-bar history, volume, open interest, and market depth.",
+            "Independent upstream research or a complete protected StrategyCandidate."
+          ],
+          "warnings": [
+            "Sampled bid/ask quotes are not trade bars or OHLCV; older samples must not be treated as current quotes.",
+            "Simulation calendar assumptions do not independently verify exchange-session status.",
+            "Research capacity and historical admission facts do not confer execution permission.",
+            "Assessment is inference only; no trade direction or live execution is authorized."
+          ],
+          "confidence": "0.25",
+          "evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ],
+          "counter_evidence_refs": [
+            "artifact_00000000-0000-71d6-989f-305dabe179b8"
+          ]
+        }
+      }
+    },
+    "riskfacts": {
+      "as_of": "2026-11-02T14:45:48.112090+00:00",
+      "owner": "deterministic_domain",
+      "limits": {
+        "max_margin": "1000000",
+        "kill_switch": false,
+        "max_quantity": "1",
+        "account_config": {
+          "version": 1,
+          "initial_cash": "1000000",
+          "maximum_daily_loss_ratio": "0.01",
+          "maximum_lots_per_contract": "1",
+          "maximum_single_loss_ratio": "0.001",
+          "maximum_distinct_contracts": 2
+        },
+        "max_single_loss": "1000",
+        "constitution_ref": "grok-persistent-simulation-v1",
+        "authority_ceiling": "1000",
+        "max_daily_drawdown": "10000",
+        "single_request_cap": "999.87261775",
+        "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+        "constitution_version": 1
+      },
+      "control": {
+        "paused": false,
+        "request_id": "arch007-internal-resume-20261102-v1",
+        "updated_at": "2026-11-02 22:45:43.065115+08:00",
+        "stop_fence_present": false
+      },
+      "producer": {
+        "state": "ACTIVE",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "generation": 9,
+        "updated_at": "2026-11-02 22:43:20.807468+08:00",
+        "producer_id": "internal-main",
+        "evidence_ref": "evidence:arch007-20261102-role-refresh",
+        "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+        "decision_scope": "prod-ag2612-simulation"
+      },
+      "authority": {
+        "ceiling": "1000",
+        "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+        "updated_at": "2026-10-30 12:28:40.948233+08:00",
+        "state_version": 1,
+        "constitution_ref": "grok-persistent-simulation-v1",
+        "constitution_sha256": "cb243a17c8fe24dec6f5922b660a44379368360dfa38ab9ed58fc84bdd5235dd",
+        "constitution_version": 1
+      },
+      "account_id": "simulation_account_00000000-0000-7ab7-8a7f-87706400befa",
+      "source_ref": "owner:risk:77b564bf8b62da63c31674168d5af1bbd6b0be27b69617e707205c78a2c08938",
+      "risk_status": "APPROVE",
+      "available_at": "2026-11-02T14:45:48.112090+00:00",
+      "reservations": [],
+      "reserved_risk": "0",
+      "available_risk": "999.87261775",
+      "decision_scope": "prod-ag2612-simulation",
+      "schema_version": "owner-research-snapshot-v1",
+      "execution_checks": "NOT_EVALUATED; mandate/mode/health/current market/rules/reviews/sizing/finalgate are re-read by canonical owner",
+      "execution_authority": false,
+      "risk_status_semantics": "RESEARCH_CAPACITY_FACTS_COMPUTABLE_NOT_TRADE_APPROVAL",
+      "availability_semantics": "Observed committed state in the declared REPEATABLE READ snapshot",
+      "reservation_state_refs": [],
+      "last_admission_evaluation": {
+        "semantics": "Historical admission state only. Research may propose a complete intent without inferring current execution permission from this stored row. Canonical owner must reevaluate current inputs and may reject.",
+        "record_type": "LAST_ADMISSION_EVALUATION",
+        "evaluation_mode": "JIT_ON_COMPLETE_INTENT",
+        "stored_health_permit": {
+          "permits": false,
+          "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+          "recorded_at": "2026-10-30 11:57:45.028636+08:00",
+          "state_version": 1,
+          "valid_until_at": "2026-12-01 00:00:00+08:00",
+          "environment_policy_ref": "environment://simulation-only"
+        },
+        "current_intent_health": "NOT_EVALUATED"
+      },
+      "position_stop_risk_at_basis": "0",
+      "pending_open_approved_risk_cap": "0"
+    }
+  },
+  "previous_generation_live_leases": [],
+  "evidence_hashes": {
+    "evidence/arch-007/review/2026-11-02-final-resumed-field-readonly.json": "0472f4351f35c882733e942cf400b5ddbe78f6c8856f12984d1b6b8216ce6ab3",
+    "evidence/arch-007/review/2026-11-02-final-resumed-freshness-readonly.json": "507dc96e21ead22e5637b6f4dde65a386c3361b12b96097484efb3fe08a02019",
+    "evidence/arch-007/review/2026-11-02-original-reports-economics-copy-readonly.json": "3aac4e85f85f03086e264c345170888bd040bc24cbbe98da974573cdfe35cd57"
+  },
+  "verification_method": {
+    "binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+    "actual_version": "codex-cli 0.166.0-alpha.5.1",
+    "elapsed_seconds": 0.268918541027233,
+    "observation_timeout_seconds": 15,
+    "method": "Single actual readonly CLI --version observation reused for all exact payload computations in this review only; all role prompt/schema/toolset/binary hashes recomputed. Product two-second check unchanged. Prior direct repeated review attempts had transient TimeoutExpired.",
+    "product_source_changed": false,
+    "product_guard_timeout_changed": false
+  },
+  "testing": "Final core35 plus9packaging frozen source unchanged. Prior final make check1275contract and independent producer/full-phase/health/event/ownerfacts/JIT/channel checks apply to this unchanged source; no new business source or relaxed gate. Actual14role current-runner qualification and exact receipt verification additionally complete.",
+  "accepted_draft": "2026-11-02/acceptance-draft.json eightcriterion mapping is materially correct; pending statuses must be reconciled with final evidence; no false full naturalpositive pipeline claim found.",
+  "limitations": [
+    "ARCH008 full trading day not executed or accepted; no complete naturally positive trade-to-review pipeline claimed.",
+    "No real money/order routing; no OHLCV/volume/OI fabrication; no forced workflow/intent/permit.",
+    "Explicit role activations expire after1440minutes; no automatic authority renewal or legacy fallback.",
+    "Runtime fresh gates are transient: two observations failed heartbeat/outage and were retained; final22:49:25 observation passes current thresholds. Owner guards still enforce every current admission.",
+    "Independent repeated two-second --version review probes timed out transiently; final identity review used one observed officialversion per readonly snapshot and recomputed every file/role hash. Product source/two-second guard unchanged.",
+    "No all-notifications-delivered assertion; newerpending may remain, highest proven delivery SENT.",
+    "User-requested automatic backtesting is not newly established by007; no unsupported auto-backtest claim."
+  ],
+  "previous_verdict_before_design_recheck": "ACCEPT_ARCH007_TASK_ACCEPTANCE_WITH_EXPLICIT_EVIDENCE_SCOPE",
+  "superseded_by": "2026-11-02-activation-continuity-design-gap.json"
+}

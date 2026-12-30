@@ -1,0 +1,22 @@
+{
+  "version": "lh-frozen-occurrence-cadence/1",
+  "purpose": "Scheduling reach and approval-latency diagnostic, not trading strategy tuning.",
+  "source_hypothesis": "../candidate-proposal-fix/lh-protected-imbalance-protocol.json",
+  "instrument": "DCE.LH2701",
+  "sample": "Same real14historicalL1dates2026-11-12to12-01, splitfirst7/later7. Raw eventtime assumesavailability, no liveprovider/model orproduction calls.",
+  "occurrence": "At every60second boundary inside exact continuous phase select latesteligibletwo-sided quote<=boundary,age<=30seconds. Imbalance=(bidqty-askqty)/(sum),absolute>=0.20. Missing/neutral/opposite resets streak; onlysecondconsecutive same-side minute is an occurrence, not everylaterpersistentminute. Derive ALL occurrences once, before any execution,cost,dailycap orcadence filtering. This exactlyuses prior frozen recurrence rule.",
+  "cadences": ["all_minute", "phase_10minute"],
+  "detection": "all_minute observes everyoccurrence;phase_10minute observes anoccurrence onlywhenits timestamp liesonexistingphase-start-aligned10minutegrid. Noeventbuffer/replay added. Historical detector only, not claim existingMain would choose thissignal.",
+  "latency_branches": {
+    "quick_1s_frozen": "Earliestentry occurrence+1second, exact originalexpiryoccurrence+30seconds; first validtwo-sided entrybook byexpiry.",
+    "main_3m_frozen": "Earliestentryoccurrence+180seconds against SAMEoriginaloccurrence+30secondexpiry; mustbe OPPORTUNITY_EXPIRED, cannot silentlyextend frozenopportunity.",
+    "main_3m_renewed_diagnostic": "Separate renewed-condition diagnostic, NOTsameexpired originalsignal. Inspectfirstvalidtwo-sided book at/afteroccurrence+180seconds and no laterthanthat target+30seconds. Require source originalsame-side imbalance still>=20% on thisbook; otherwise CONDITION_LOST_AT_APPROVAL. This doesnotproveuninterrupted persistence orcreatequalified strategy. Neverclaimoriginal30secondwindow survived."
+  },
+  "entry": "First validtwo-sided one-lotbook inbranchwindow musthaveobservedspread<=onetick, else ENTRY_SPREAD_REJECTED withoutwaitingforlaterbetterquote. Need originaldecision>11minutesbeforephaseend andactualentry strictly>10minutesbeforephaseend,elsephaseexpiry. Follow andfade remainseparatefrozen prior arms. No originalsource signalafterapproval mayreplace side. Allminute/10m useidenticaloccurrences.",
+  "protection": "One lot. Stop4ticksagainstactualmodeledentry,target8tickswithentry,timeexitfirstliquidation-side rawquote>=actualentry+10minutes,strictlysamephase. Stopfirst,targetsecond,timethird. Noquote meansnoexit,neverfillrecordedstop/target/lastprice. Gapsactualexecutableprice. LONGliquidatesbid,SHORTask;othersidemissingdoesnoterasevalidexit.",
+  "risk": "Initial plannedworstlossusesstop plusoneadditional adverseexit tick reserve for BOTH0/1costarms, exactgovernedfees, must<=1000. Actualgap/missingliquiditycanexceedestimate. No dynamicprice-limit/queue/ownerqualification inferred.",
+  "cost": {"tick": 5, "multiplier": 16, "open_rate": "0.00020", "close_today_rate": "0.00020", "risk_cap_cny": "1000", "adverse_ticks_each_leg": [0, 1]},
+  "accounts": "Eachcadence/latency/follow-fade/cost/half independentflataccount. Atmostoneadmittedopeningperdate asresearchrestriction,notclaimcumulativeownerimplementation. Noentrybeforepriorclosure. Unresolvedatsessionendhaltsaccountforremainingdatesinhalf; nevercarry/resetimplicitly. Detectionandapprovalreach measuredseparatelyWITHOUTthiscap.",
+  "reports": "Occurrencecaptureandmissingfraction;uncappedapprovalstatusesandlostconditions;accountclosed/admitted/closeddaycounts,unresolvedandhalted;pairedsameoccurrencecounterfactualeconomicswherepriced,distinctfromdaily-capaccounts. No selectingarmbasedonreturn. Bigprovider-derivedrows local.runtime only,compactrepo models/counts/fingerprints.",
+  "decision": "Noactivationorprofitrobustnessconclusion from14days. Missinghistoricalbands/queue/availabilitypreventfullownersimulation. Zeroeconomicarmsnotprofitableproof. Cadencecanmissfixedoccurrencewithoutprovingmorefrequencyimprovesstrategy. FrozenTTL3mexpiryandrenewedconditionmustnotbeconflated."
+}

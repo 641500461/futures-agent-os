@@ -1,0 +1,41 @@
+{
+  "task_id": "GROK-006",
+  "artifact_kind": "DAY_ONLY_CLOSE_ONLY_PRODUCTION_REVIEW_REQUEST",
+  "candidate_file": "shfe-ag-au-2612-2026-10-08-close-only-dynamic-v2.json",
+  "activation_status": "NOT_ACTIVATED",
+  "scope": "October 8 day trading date only, AG2612 and AU2612, paused and empty production account; OPEN prohibited. The October 8 night session belongs to October 9 and is not covered.",
+  "source_authority": [
+    {
+      "url": "https://www.shfe.com.cn/data/config/currentTradingday.dat",
+      "finding": "At 2026-10-08 11:39 CST the published currentTradingday was 20261008 and lastTradingday was 20260930."
+    },
+    {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/Settlement20260930.dat",
+      "finding": "Exact AG2612 and AU2612 prior trading day fee, close-today discount and general margin rows are captured in the v1 manifest. The October 8 settlement file was HTTP 404 at 11:39 CST."
+    },
+    {
+      "url": "https://www.shfe.com.cn/products/futures/metal/ferrousandpreciousmetal/au_f/",
+      "finding": "The exchange states that the settlement parameter display during trading hours is the previous trading day's data, with the current day published after close; close-today fee equals the ordinary fee times the discount rate."
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "finding": "October 8 reopening and AG2612 22 percent/AU 18 percent general margin through the holiday, subject to special one-sided market measures."
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/",
+      "finding": "The displayed announcement list had no post-September 30 notice at 11:20 CST. This observation is not proof that no contract-specific adjustment exists elsewhere."
+    }
+  ],
+  "candidate_changes_from_v1": [
+    "Both exact-contract economic intervals now end before the October 9 trading date.",
+    "The daily-limit policy ends before October 9 and protection_until is October 8.",
+    "Open remains disabled, and no absolute daily price limits are invented."
+  ],
+  "unresolved": [
+    "The exchange's previous-settlement display and bulletin review require independent judgment before treating the October 8 fee fields as approved production modeling inputs.",
+    "October 9 AU margin and both contracts' later economic rules remain unknown; this candidate cannot run the resumed night session.",
+    "A fresh exact-contract Q4 quote is required to anchor each October 8 absolute daily price limit after service start.",
+    "This candidate does not enable OPEN or complete Bot trade, fill, review, or routine field acceptance."
+  ],
+  "verification": "The schema loader and exact-contract day-only fail-closed contract test passed. Independent production release review pending."
+}

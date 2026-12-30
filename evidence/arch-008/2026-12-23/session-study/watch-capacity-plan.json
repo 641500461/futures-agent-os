@@ -1,0 +1,20 @@
+{
+  "task": "ARCH-008",
+  "scope": "Diagnostic requested accounts only. Dates and single-account outcomes already studied. No extra training, no retuning, no promotion, no change to the weekly ledgers.",
+  "aim": "Quantify competition for capital and the opportunity cost of the fuel oil/PP overlay on the same dated budget. The fuel oil leg may compete for the same PP contract. Do not sum independent equity curves.",
+  "sample": "2021-01-04 to 2026-12-21. Use original 15-minute matching and the pre-existing five-minute adjustment for each base and delayed path. No new requests.",
+  "accounts": {
+    "pair": "PP band and corn retake only. Confirm funded cash against the earlier two-control account.",
+    "three": "Both controls and fuel oil vs PP without a second chance.",
+    "three_retry": "Both controls, plus retry for fuel oil only. No other rule retries."
+  },
+  "ranking": "One budget, CNY 1,000,000. One open position or pair only. No same trading-date reentry. Before inspecting the outcome, fix the first admissible signal in weekly display order PP, corn, fuel oil. An unsuccessful primary attempt uses the day. Only fuel oil can retry in the same band after an empty or out-of-band first attempt. Reserve both legs and pay their separate charges.",
+  "cases": [
+    "base",
+    "double",
+    "stress",
+    "thin"
+  ],
+  "diagnostics": "Report all combinations in the listed order. Compare matched and displaced trades and dated cash flows, calendar year net, turnover, daily drawdown, concentration, losses over the budget, results before 2026, and paired daily block resampling. Do not claim any of the combinations is independently selected or guaranteed.",
+  "inference": "Use the already declared 10/20-day circular blocks and 100,000 draws for the 15m base comparison of each successive overlay against the previous book and the total retry-vs-pair increment. Show single lower bounds, the wider 1000 sensitivity, and annual differences. Study overlapping 52-week windows including cash, classify them as dependent diagnostic observations."
+}

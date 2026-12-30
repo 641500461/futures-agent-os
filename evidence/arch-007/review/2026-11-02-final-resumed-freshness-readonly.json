@@ -1,0 +1,53 @@
+{
+  "task": "ARCH-007",
+  "observed_at": "2026-11-02 22:49:25.450924+08:00",
+  "linked_full_review": "2026-11-02-final-resumed-field-readonly.json",
+  "service": {
+    "singleton": true,
+    "status": "RUNNING",
+    "started_at": "2026-11-02 22:31:59.220335+08:00",
+    "heartbeat_at": "2026-11-02 22:49:21.844119+08:00",
+    "last_quote_at": "2026-11-02 22:49:20.430669+08:00",
+    "last_snapshot_id": "00000000-0000-7bd4-9012-d435979603bc",
+    "updated_at": "2026-11-02 22:49:21.844119+08:00"
+  },
+  "producer": {
+    "account_id": "00000000-0000-7ab7-8a7f-87706400befa",
+    "decision_scope": "prod-ag2612-simulation",
+    "producer_id": "internal-main",
+    "config_version": "c82c6064535e7cc9b2d4353f6a22a017447c86796ff01479716257707708a971",
+    "generation": 9,
+    "state": "ACTIVE",
+    "evidence_ref": "evidence:arch007-20261102-role-refresh",
+    "updated_at": "2026-11-02 22:43:20.807468+08:00"
+  },
+  "control": {
+    "paused": false,
+    "stop_token": null
+  },
+  "quote": {
+    "instrument": "SHFE.AG2612",
+    "as_of": "2026-11-02 22:49:18.842970+08:00",
+    "status": "CONSUMED"
+  },
+  "open_outages": [],
+  "checks": {
+    "full_static_review_other_checks_passed": true,
+    "service_RUNNING_fresh": true,
+    "exact_quote_fresh": true,
+    "no_open_outage": true,
+    "g9ACTIVE": true,
+    "account_unpaused_nostop": true
+  },
+  "verdict": "ACCEPT_CURRENT_RESUMED_SIMULATION_FIELD",
+  "limitation": "Short-lived read-only observation. Root canonical guarded resume must recheck current facts; no health permit manufactured. G8 natural trace proves same new deployed source/config but is explicitly not a g9 producer pin.",
+  "production_writes": false,
+  "task_complete": false,
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "identity": "/root/arch007_review"
+  }
+}

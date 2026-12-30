@@ -1,0 +1,56 @@
+{
+  "task": "ARCH-008 scoped LH/I pilot startup restoration",
+  "verdict": "ACCEPT_OBSERVED_RESTORATION",
+  "reviewer": {
+    "configured_model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED",
+    "identity": "startup_closure_audit"
+  },
+  "escalation": "Rule 7. The first controlled restart failed on nonfinite LH last_price. After the bounded-retry repair, the real LH source probe still timed out after 12.514 seconds. Astra reviewed the same startup blocker after the Sol/medium identity fallback was deployed. Scope and authority unchanged.",
+  "head": "ed076e553f12febe7282eab392603b14da5c8e86",
+  "checks": {
+    "all_five_deployment_source_hashes_match": true,
+    "failed_and_restored_business_fingerprints_and_config_match": true,
+    "pilot_pid_observed": 57086,
+    "main_started": true,
+    "identity_source": "LH vetted identity cache only; I fresh metadata candidate",
+    "after_restart_review_only_main": {
+      "DCE.LH2701": {
+        "run_id": "fefee00b-a2b1-522e-ba7e-bbb89ff8b0fc",
+        "available_at": "2026-11-12T01:19:02.057230+08:00",
+        "snapshot_at": "2026-11-11T17:30:20.823495+00:00",
+        "completed_at": "2026-11-12 01:30:48.148384+08:00",
+        "followup_refs": 3,
+        "research_result": "NEED_MORE_DATA"
+      },
+      "DCE.I2701": {
+        "run_id": "36a5950e-1788-51d9-9efb-d145fa9ed7aa",
+        "available_at": "2026-11-12T01:19:02.047022+08:00",
+        "snapshot_at": "2026-11-11T17:30:20.823305+00:00",
+        "completed_at": "2026-11-12 01:30:49.834200+08:00",
+        "followup_refs": 3,
+        "research_result": "NEED_MORE_DATA"
+      }
+    },
+    "tests": ".venv/bin/pytest -q tests/contract/test_arch008_pilot_startup_registry.py tests/contract/test_local_007_contract_metadata.py",
+    "independently_rerun": "42 passed"
+  },
+  "identity_boundary": "Only exact authorized contracts. Fresh provider metadata attempted first; only either bounded subscription timeout permits fallback. As of the startup cutoff, cache source must be at most 86400s old, unexpired, and aligned with pinned release v1. Fallback returns aliases only. No quote fabricated, current daily limits restored from this cache, or execution permission granted. Stream, session, daily source and snapshot checks still govern trading.",
+  "recurrence": "The original LH cache source was 2026-11-11 11:13:19.541 CST. With that unchanged cache, a later startup cutoff after 2026-11-12 11:13:19.541 CST fails closed if fresh metadata also times out. The cutoff is captured before the sequential subscriptions. The identity alias of this running process is bounded by contract expiry. Startup does not refresh this file. Iron ore metadata accepted at startup has its own 24-hour source-age allowance and provides no proof of a current tradable quote.",
+  "remaining_source_repair_required_for_this_observed_restart": false,
+  "pending": [
+    "Fresh LH/I market-session execution readiness and a new Main-origin trading/learning cycle.",
+    "Both frozen strategy comparisons still NEED_MORE_DATA; no return backtest, promotion or activation. Source of the six prior closed rounds remains maint003-live-pilot.",
+    "ARCH-008 overall remains IN_PROGRESS/PENDING."
+  ],
+  "evidence": [
+    "deployment.json",
+    "startup-source-probe.json",
+    "../lh-i-startup-metadata-retry.json",
+    "../lh-i-startup-cached-identity.json",
+    "deployment-restored.json",
+    "post-restart-main-observation.json",
+    "independent-final-review.json"
+  ]
+}

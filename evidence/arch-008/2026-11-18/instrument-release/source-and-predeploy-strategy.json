@@ -1,0 +1,235 @@
+{
+  "task": "ARCH-008",
+  "phase": "BOUNDED_REAL_SOURCE_ACQUISITION",
+  "source": "tqsdk:kline:v1",
+  "native_symbol_and_cadence_request": true,
+  "calendar_metadata_acquired_at": "2026-11-18T12:02:36.291070+00:00",
+  "calendar_rows_span": [
+    "2026-11-11",
+    "2026-12-11"
+  ],
+  "trading_periods": {
+    "DCE.LH2701": {
+      "day": [
+        [
+          "09:00:00",
+          "10:15:00"
+        ],
+        [
+          "10:30:00",
+          "11:30:00"
+        ],
+        [
+          "13:30:00",
+          "15:00:00"
+        ]
+      ],
+      "night": []
+    },
+    "DCE.I2701": {
+      "day": [
+        [
+          "09:00:00",
+          "10:15:00"
+        ],
+        [
+          "10:30:00",
+          "11:30:00"
+        ],
+        [
+          "13:30:00",
+          "15:00:00"
+        ]
+      ],
+      "night": [
+        [
+          "21:00:00",
+          "23:00:00"
+        ]
+      ]
+    }
+  },
+  "calendar_release_sha256": "45eeb5ea88bf1b9b1eaa9b71b549581fe2c9178d1d164f99066539924116871e",
+  "data_grants_expire": "2026-12-11T00:00:00+08:00",
+  "vendor_access": "CONFIRMED_NATIVE_BAR_ACQUISITION_FOR_EACH_REQUESTED_CONTRACT_CADENCE",
+  "provider_contract_status": "NOT_VERIFIED",
+  "source_operator_rights": "OPERATOR_ATTESTED",
+  "public_raw_market_values": false,
+  "tick_retention": false,
+  "datasets": [
+    {
+      "instrument": "DCE.LH2701",
+      "duration_seconds": 60,
+      "rows": 80,
+      "dataset_id": "dataset_00000000-0000-7d5e-8f27-658d2dd01085",
+      "sha256": "dfc3aa89f7dee19598d7e6245752465f53c56a8e4467d5d936880e6d9730a095",
+      "oldest_start": "2026-11-18T05:39:00+00:00",
+      "latest_end": "2026-11-18T06:59:00+00:00",
+      "source": "tqsdk:kline:v1",
+      "acquired_at": "2026-11-18T12:03:53.588236+00:00",
+      "execution_authority": false
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "duration_seconds": 300,
+      "rows": 80,
+      "dataset_id": "dataset_00000000-0000-79ec-ab32-31a6682fe480",
+      "sha256": "622c2780189fe00b94f9eb9f732a52a2a3ad1a428f1d418504ef780af4cf4625",
+      "oldest_start": "2026-11-17T01:45:00+00:00",
+      "latest_end": "2026-11-18T06:55:00+00:00",
+      "source": "tqsdk:kline:v1",
+      "acquired_at": "2026-11-18T12:04:08.527606+00:00",
+      "execution_authority": false
+    },
+    {
+      "instrument": "DCE.I2701",
+      "duration_seconds": 60,
+      "rows": 80,
+      "dataset_id": "dataset_00000000-0000-7906-9b1a-b66c2abdfa65",
+      "sha256": "2183eab71bf92d84d33aecb215dac271e85e0223d77c9f378b6da7a8d339f515",
+      "oldest_start": "2026-11-18T05:39:00+00:00",
+      "latest_end": "2026-11-18T06:59:00+00:00",
+      "source": "tqsdk:kline:v1",
+      "acquired_at": "2026-11-18T12:04:26.222365+00:00",
+      "execution_authority": false
+    },
+    {
+      "instrument": "DCE.I2701",
+      "duration_seconds": 300,
+      "rows": 80,
+      "dataset_id": "dataset_00000000-0000-7af0-8a73-cb5f44d3e751",
+      "sha256": "098f5885e82ae996b13a844112339a57c7ec6cfe292b934168d463658931aa60",
+      "oldest_start": "2026-11-17T06:00:00+00:00",
+      "latest_end": "2026-11-18T06:55:00+00:00",
+      "source": "tqsdk:kline:v1",
+      "acquired_at": "2026-11-18T12:04:42.723882+00:00",
+      "execution_authority": false
+    }
+  ],
+  "predeploy_strategy_receipts": [
+    {
+      "as_of": "2026-11-18T12:11:33.565386+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-79ec-ab32-31a6682fe480"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7d5e-8f27-658d2dd01085"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62959,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:11:57.884546+00:00",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.135701+00:00",
+      "historical_snapshot_run_id": "1ead2057-ca5f-5b49-91f0-281126c09d78",
+      "input_sha256": "c9c5c6fb0d22c9b308a23ed87c28dcebe5eb0e69353c2c28f6faaffa6a3e74d8",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.LH2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66385,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30596,
+        "outputTokens": 724,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 31320
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 6144,
+        "inputTokens": 30393,
+        "outputTokens": 633,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 31026
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:11:35.097233+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000
+    },
+    {
+      "as_of": "2026-11-18T12:12:04.311258+00:00",
+      "bar_series": {
+        "300": {
+          "latest_end": "2026-11-18T06:55:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 12,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7af0-8a73-cb5f44d3e751"
+          ],
+          "status": "READY"
+        },
+        "60": {
+          "latest_end": "2026-11-18T06:59:00+00:00",
+          "quality": "Q2_RESEARCH",
+          "rows": 24,
+          "source_refs": [
+            "research-bar:dataset_00000000-0000-7906-9b1a-b66c2abdfa65"
+          ],
+          "status": "READY"
+        }
+      },
+      "business_database_writes": 0,
+      "current_strategy_bytes": 62814,
+      "execution_authority": false,
+      "failure_code": null,
+      "finished_at": "2026-11-18T12:12:24.448709+00:00",
+      "historical_snapshot_as_of": "2026-11-18T06:50:04.714545+00:00",
+      "historical_snapshot_run_id": "b8e8b9f5-55ae-5764-8b6b-b7b02157a876",
+      "input_sha256": "5ee9bb61f79b99a8ef731f6fe99a4c5b547b2f7beff5b01d5f96797bdccdcfd5",
+      "installed_config_version": "ada74ec540cc33dd7669927f84f1de4faba4764fc0310c57a5bb76d7ea1500d5",
+      "instrument": "DCE.I2701",
+      "mode": "ACTUAL_PROVIDER_WITH_CLOSED_PHASE_RESEARCH_INPUT",
+      "model": "gpt-6.1-sol",
+      "natural_run": false,
+      "output_decision": "DEFER",
+      "prior_strategy_bytes": 66380,
+      "prior_strategy_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30402,
+        "outputTokens": 861,
+        "reasoningOutputTokens": 56,
+        "totalTokens": 31263
+      },
+      "profile_sha256": "bf40e89beefbbcb08350363e6aeb8ae26a71f1014167695a4db2bf6919bd4dfd",
+      "provider_response_observed": true,
+      "provider_status": "completed",
+      "provider_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 30077,
+        "outputTokens": 652,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 30729
+      },
+      "reasoning_effort": "low",
+      "started_at": "2026-11-18T12:12:05.423041+00:00",
+      "status": "COMPLETED",
+      "token_limit": 32000
+    }
+  ],
+  "strategy_delivery_scope": "REAL_PROVIDER_AGAINST_ACTUAL_CLOSED_SOURCE_AND_ISOLATED_COMMITTED_BAR_CATALOG",
+  "release_gate_readiness": "NOT_PRODUCTION_DELIVERY"
+}

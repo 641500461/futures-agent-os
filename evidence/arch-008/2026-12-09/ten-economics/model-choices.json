@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-09T06:55:35.386337+00:00",
+  "local_only": true,
+  "exchange_tariff_claim": false,
+  "fees": "SHFE and CF: official dated base fees; DCE: freeze source TqSim commission cash per lot, unified opening/overnight/same-day closing according to documented TqSim implementation. No inferred exchange waiver.",
+  "margin": "All eight: initial=maintenance=max(20%, observed simulator cash per lot divided by current reference price times multiplier, rounded up to six fractional digits). Pure local conservative model, not exchange margin assertion.",
+  "internal_position_and_daily_limits": "1 lot position,1 lot daily opening,1 lot daily closing per contract; internal bounded scope, not exchange position limit assertion.",
+  "local_delivery_restrictions": "FU new opens denied Dec28 and close-only from Dec30 before Dec31 expiry; others denied/close-only Dec31 pending Jan1 re-review. These are local policy restrictions, not exchange delivery timetable assertions.",
+  "offsets": "Both close_allowed and close_today_allowed map to canonical internal simulation lot accounting; they do not claim a specific real exchange message code. No real routing. SHFE fee close-today uses distinct tariff; DCE modeled fee unified.",
+  "market_rules": "Exact source daily lower/upper frozen only for startup validation. Ongoing RamExecutionSnapshots qualified quote supplies each actual daily bound. Do not extend these fixed limits to another day without current source.",
+  "provider_sim_implementation": {
+    "commission": "tqsdk/tradeable/sim/utils.py:_get_commission returns quote.commission per lot; trade_future.py uses quantity times _get_commission",
+    "margin": "tqsdk/tradeable/sim/utils.py:_get_future_margin returns quote.margin per lot"
+  },
+  "remaining_gates": [
+    "Independent rule loader validation using exact instrument registry",
+    "Qualified current execution Q4,dated calendar,owner/risk/account/mandate qualification",
+    "Controlled installation and canonical resume,not performed in this subtask"
+  ],
+  "execution_model": "NOT_EXPOSED",
+  "execution_effort": "NOT_EXPOSED",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium"
+}

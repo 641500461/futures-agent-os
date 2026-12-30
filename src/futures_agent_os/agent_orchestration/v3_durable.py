@@ -13,10 +13,10 @@ import json
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from enum import StrEnum
-from typing import Mapping, Protocol
+from typing import Callable, Mapping, Protocol
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-from sqlalchemy import Engine, RowMapping, text
+from sqlalchemy import Connection, Engine, RowMapping, text
 
 
 def _utc(value: datetime | None = None) -> datetime:
@@ -244,6 +244,8 @@ class StageCommand:
     idempotency_key: str
     trigger_origin: TriggerOrigin
     references: tuple[StateReference, ...]
+    fencing_token: int = 0
+    lease_owner: str | None = None
 
 
 class StageDisposition(StrEnum):
@@ -330,9 +332,20 @@ def _merge_references(
 class AutonomyWorkflowOrchestrator:
     """Deterministically advances one bounded V3 cycle without model-owned loops."""
 
-    def __init__(self, repository: AutonomyWorkflowRepository, owners: AutonomyOwnerPort) -> None:
+    def __init__(
+        self,
+        repository: AutonomyWorkflowRepository,
+        owners: AutonomyOwnerPort,
+        *,
+        terminal_stage: WorkflowStage = WorkflowStage.NOTIFICATION_AND_REVIEW,
+        terminal_status: Callable[[AutonomyWorkflowRun], WorkflowRunStatus] | None = None,
+    ) -> None:
+        if terminal_stage not in {WorkflowStage.OPPORTUNITY_SCAN, WorkflowStage.NOTIFICATION_AND_REVIEW}:
+            raise ValueError("only the read-only shadow scan or full workflow may terminate")
         self.repository = repository
         self.owners = owners
+        self.terminal_stage = terminal_stage
+        self.terminal_status = terminal_status
 
     def trigger(
         self, origin: TriggerOrigin, idempotency_key: str, payload: Mapping[str, object]
@@ -354,8 +367,11 @@ class AutonomyWorkflowOrchestrator:
         run = self.repository.claim(run_id, worker_id, lease_seconds=lease_seconds, now=clock())
         while True:
             index = STAGE_ORDER.index(run.stage)
-            if index == len(STAGE_ORDER) - 1:
-                return self.repository.finish(run, worker_id, WorkflowRunStatus.COMPLETED, None, now=clock())
+            if run.stage is self.terminal_stage:
+                status = self.terminal_status(run) if self.terminal_status is not None else WorkflowRunStatus.COMPLETED
+                if status not in {WorkflowRunStatus.COMPLETED, WorkflowRunStatus.DEFERRED}:
+                    raise ValueError("terminal status must be completed or deferred")
+                return self.repository.finish(run, worker_id, status, None, now=clock())
             target = STAGE_ORDER[index + 1]
             command = StageCommand(
                 run.run_id,
@@ -363,6 +379,8 @@ class AutonomyWorkflowOrchestrator:
                 f"v3-autonomy:{run.run_id}:{target.value}",
                 run.trigger_origin,
                 run.references,
+                run.fencing_token,
+                worker_id,
             )
             try:
                 result = self.owners.execute(command)
@@ -373,6 +391,13 @@ class AutonomyWorkflowOrchestrator:
                         run, worker_id, WorkflowRunStatus.INTERRUPTED, result.reason or "OWNER_INTERRUPT", now=clock()
                     )
                 if result.disposition is StageDisposition.DEFER:
+                    if result.references:
+                        provided = tuple(reference.kind for reference in result.references)
+                        if len(provided) != len(set(provided)) or set(provided) != _REQUIRED_OUTPUTS[target]:
+                            raise ValueError(f"stage {target.value} owner references are not exact")
+                        run = self.repository.checkpoint(
+                            run, worker_id, target, _merge_references(run.references, result.references), now=clock()
+                        )
                     return self.repository.finish(
                         run, worker_id, WorkflowRunStatus.DEFERRED, result.reason or "DEFERRED", now=clock()
                     )
@@ -460,6 +485,8 @@ class InMemoryAutonomyWorkflowRepository:
             current.version != run.version
             or current.fencing_token != run.fencing_token
             or current.lease_owner != worker_id
+            or current.lease_expires_at is None
+            or current.lease_expires_at <= now
         ):
             raise RuntimeError("stale workflow fencing token")
         if STAGE_ORDER.index(stage) != STAGE_ORDER.index(run.stage) + 1:
@@ -476,6 +503,8 @@ class InMemoryAutonomyWorkflowRepository:
             current.version != run.version
             or current.fencing_token != run.fencing_token
             or current.lease_owner != worker_id
+            or current.lease_expires_at is None
+            or current.lease_expires_at <= now
         ):
             raise RuntimeError("stale workflow fencing token")
         updated = replace(
@@ -530,42 +559,48 @@ class PostgresAutonomyWorkflowRepository:
         )
 
     def create(self, origin: TriggerOrigin, idempotency_key: str, payload: Mapping[str, object]) -> AutonomyWorkflowRun:
+        with self.engine.begin() as connection:
+            return self.create_in_connection(connection, origin, idempotency_key, payload)
+
+    def create_in_connection(
+        self, connection: Connection, origin: TriggerOrigin, idempotency_key: str, payload: Mapping[str, object]
+    ) -> AutonomyWorkflowRun:
+        """Share one transaction with a source-event cooldown reservation."""
         if not idempotency_key or idempotency_key != idempotency_key.strip():
             raise ValueError("trigger idempotency key must be non-empty canonical text")
         payload_text, payload_hash = _canonical(payload), _digest(payload)
         run_id = uuid5(NAMESPACE_URL, f"fao:v3:{origin.value}:{idempotency_key}")
-        with self.engine.begin() as connection:
-            connection.execute(
-                text(
-                    """INSERT INTO agent_checkpoint.v3_autonomy_workflow_run
+        connection.execute(
+            text(
+                """INSERT INTO agent_checkpoint.v3_autonomy_workflow_run
                     (run_id,trigger_origin,trigger_idempotency_key,trigger_payload,trigger_canonical,trigger_sha256,
                      state_references,state_references_canonical,state_references_sha256)
                     VALUES (:run,:origin,:key,CAST(:payload AS jsonb),:canonical,:sha,'[]'::jsonb,'[]',:empty_sha)
                     ON CONFLICT DO NOTHING"""
+            ),
+            {
+                "run": run_id,
+                "origin": origin.value,
+                "key": idempotency_key,
+                "payload": payload_text,
+                "canonical": payload_text,
+                "sha": payload_hash,
+                "empty_sha": _digest([]),
+            },
+        )
+        row = (
+            connection.execute(
+                text(
+                    "SELECT * FROM agent_checkpoint.v3_autonomy_workflow_run WHERE trigger_origin=:origin AND trigger_idempotency_key=:key"
                 ),
-                {
-                    "run": run_id,
-                    "origin": origin.value,
-                    "key": idempotency_key,
-                    "payload": payload_text,
-                    "canonical": payload_text,
-                    "sha": payload_hash,
-                    "empty_sha": _digest([]),
-                },
+                {"origin": origin.value, "key": idempotency_key},
             )
-            row = (
-                connection.execute(
-                    text(
-                        "SELECT * FROM agent_checkpoint.v3_autonomy_workflow_run WHERE trigger_origin=:origin AND trigger_idempotency_key=:key"
-                    ),
-                    {"origin": origin.value, "key": idempotency_key},
-                )
-                .mappings()
-                .one()
-            )
-            if row["trigger_canonical"] != payload_text or row["trigger_sha256"] != payload_hash:
-                raise ValueError("conflicting trigger replay")
-            return self._hydrate(row)
+            .mappings()
+            .one()
+        )
+        if row["trigger_canonical"] != payload_text or row["trigger_sha256"] != payload_hash:
+            raise ValueError("conflicting trigger replay")
+        return self._hydrate(row)
 
     def load(self, run_id: UUID) -> AutonomyWorkflowRun:
         with self.engine.connect() as connection:
@@ -577,6 +612,23 @@ class PostgresAutonomyWorkflowRepository:
                 .one()
             )
         return self._hydrate(row)
+
+    def trigger_payload(self, run_id: UUID) -> Mapping[str, object]:
+        """Read the immutable trigger body; checkpoint references never copy it."""
+        with self.engine.connect() as connection:
+            row = (
+                connection.execute(
+                    text(
+                        "SELECT trigger_payload,trigger_sha256 FROM agent_checkpoint.v3_autonomy_workflow_run WHERE run_id=:run"
+                    ),
+                    {"run": run_id},
+                )
+                .mappings()
+                .one()
+            )
+        if _digest(row["trigger_payload"]) != row["trigger_sha256"]:
+            raise ValueError("workflow trigger integrity drift")
+        return row["trigger_payload"]
 
     def claim(self, run_id: UUID, worker_id: str, *, lease_seconds: int, now: datetime) -> AutonomyWorkflowRun:
         if not worker_id or lease_seconds < 1:
@@ -633,7 +685,7 @@ class PostgresAutonomyWorkflowRepository:
                         SET current_stage=:stage,state_references=CAST(:refs AS jsonb),state_references_canonical=:canonical,
                             state_references_sha256=:sha,version=version+1,updated_at=:now
                         WHERE run_id=:run AND version=:version AND fencing_token=:fence AND lease_owner=:worker
-                          AND lease_expires_at>:now RETURNING *"""
+                          AND lease_expires_at>clock_timestamp() RETURNING *"""
                     ),
                     {
                         "stage": stage.value,
@@ -683,7 +735,7 @@ class PostgresAutonomyWorkflowRepository:
                         SET run_status=:status,last_error=:reason,lease_owner=NULL,lease_expires_at=NULL,
                             version=version+1,updated_at=:now
                         WHERE run_id=:run AND version=:version AND fencing_token=:fence AND lease_owner=:worker
-                        RETURNING *"""
+                          AND lease_expires_at>clock_timestamp() RETURNING *"""
                     ),
                     {
                         "status": status.value,

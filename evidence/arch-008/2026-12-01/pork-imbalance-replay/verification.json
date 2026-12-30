@@ -1,0 +1,39 @@
+{
+  "status": "ACCEPT_OBSERVED_CANDIDATE_AND_PATH_COVERAGE_ONLY",
+  "recorded_at": "2026-12-01T09:29:13.035146+00:00",
+  "overall_task_status": "IN_PROGRESS",
+  "actual_coordinator_model": "NOT_EXPOSED",
+  "actual_coordinator_effort": "NOT_EXPOSED",
+  "independent_review": {
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "medium",
+    "actual_model": "NOT_EXPOSED",
+    "actual_effort": "NOT_EXPOSED",
+    "same_json_reproduced": true,
+    "separately_checked_observable_signals": 943
+  },
+  "source_inventory": {
+    "quote_pack_lh_records": 0,
+    "quote_pack_i_records": 0,
+    "quote_pack_total_records": 1134553,
+    "pre_freeze_legacy_event_rows": 100,
+    "lh_minute_bar_store_raw_manifests": 1014,
+    "lh_minute_bar_store_pit_manifests": 1014
+  },
+  "new_model_calls": 0,
+  "production_writes": 0,
+  "checks": [
+    "deterministic replay equals saved result",
+    "late quote excluded at boundary",
+    "missing-minute persistence reset",
+    "original stop anchored to decision quote",
+    "independent enumeration"
+  ],
+  "sha256": {
+    "export.py": "5a498edbf2ec717ba01bbfaa2ba362d012794cfc8f8b09baa47e8af0c95026b5",
+    "replay.json": "45adbdc588e6c998cde462853e8417acc8569b78de9b39967e1f7e8a35092b07",
+    "replay.py": "7b82dbfe769d1919b5d97a543e417ceb5bd00b5926a40cdd7e25969fb099d3f9",
+    "report.html": "055442032a6ba2a017edd349b6ae1e7e2ef18d6f23c69349078f117e608404d8",
+    "report.py": "8da66c99a325369a197d273420d6aa99289b2e371442673a303a3c1e89832f07"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "database": "fao_maint003_pilot",
+  "scope": "main-lh-i-simulation",
+  "instruments": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "afternoon_start": "2026-11-12T13:30:00+08:00",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_metadata": "NOT_EXPOSED",
+  "operations": "SELECT_ONLY_RR_READ_ONLY_ROLLBACK",
+  "source_sha256": {
+    "src/futures_agent_os/adapters/main_market_ingress.py": "3da2415cfe54ace2c8fcddf33eb1bf7e5eb0ee80bb107a44ce261574d51829c7",
+    "scripts/run_live_event_pilot.py": "bba5388ab2872808e9513393a7b601e30e1befd2bd62a36da34d363bec63222d",
+    "src/futures_agent_os/adapters/internal_deployment.py": "8a44df88b9bce92f283221397436e436b958c69b657074ad5d7fc0213dae00f7",
+    "src/futures_agent_os/research_experiment/lh_i_followup.py": "825e9c58b549c0d5d7676ce1633603f9a87e9e00f9a0456c60202e9d946f8507",
+    "src/futures_agent_os/learning_review/lh_i_followup_inputs.py": "caa3e3c1888b642d710d598b87479d2a931804a7bc19eb596ab726b5dd306a18"
+  },
+  "snapshot": {
+    "cutoff": "2026-11-12 14:37:43.617955+08:00",
+    "database": "fao_maint003_pilot",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "afternoon_provider_calls": [
+    {
+      "instrument": "DCE.I2701",
+      "task_key": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 24,
+      "first_at": "2026-11-12 13:30:31.995596+08:00",
+      "last_at": "2026-11-12 14:31:22.990272+08:00"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "task_key": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 24,
+      "first_at": "2026-11-12 13:31:14.175850+08:00",
+      "last_at": "2026-11-12 14:32:08.846105+08:00"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "task_key": "market_regime",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 24,
+      "first_at": "2026-11-12 13:30:47.447519+08:00",
+      "last_at": "2026-11-12 14:31:40.990694+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "task_key": "main_select",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 26,
+      "first_at": "2026-11-12 13:30:29.585180+08:00",
+      "last_at": "2026-11-12 14:33:30.373944+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 23,
+      "first_at": "2026-11-12 13:31:14.066141+08:00",
+      "last_at": "2026-11-12 14:32:48.461342+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "status": "DEFERRED",
+      "failure_code": "TransportClosedError",
+      "n": 1,
+      "first_at": "2026-11-12 14:34:55.429727+08:00",
+      "last_at": "2026-11-12 14:34:55.429727+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "task_key": "main_synthesize",
+      "status": "DEFERRED",
+      "failure_code": "ValueError",
+      "n": 2,
+      "first_at": "2026-11-12 13:33:44.201764+08:00",
+      "last_at": "2026-11-12 14:24:12.610877+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "task_key": "market_regime",
+      "status": "COMPLETED",
+      "failure_code": null,
+      "n": 26,
+      "first_at": "2026-11-12 13:30:46.946778+08:00",
+      "last_at": "2026-11-12 14:33:52.109137+08:00"
+    }
+  ],
+  "afternoon_snapshots": [
+    {
+      "instrument": "DCE.I2701",
+      "source": "expired_event",
+      "quote_records": 0,
+      "n": 103,
+      "first_at": "2026-11-12 13:35:59.882144+08:00",
+      "last_at": "2026-11-12 14:27:59.994626+08:00"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "quote_records": 1,
+      "n": 24,
+      "first_at": "2026-11-12 13:30:05.092784+08:00",
+      "last_at": "2026-11-12 14:30:48.893992+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "source": "expired_event",
+      "quote_records": 0,
+      "n": 168,
+      "first_at": "2026-11-12 13:35:13.666985+08:00",
+      "last_at": "2026-11-12 14:37:39.357111+08:00"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "source": "qualified_ram_q4_bid_ask_quotes",
+      "quote_records": 1,
+      "n": 26,
+      "first_at": "2026-11-12 13:30:04.910580+08:00",
+      "last_at": "2026-11-12 14:33:00.730069+08:00"
+    }
+  ],
+  "afternoon_scan_outcomes": [
+    {
+      "instrument": "DCE.I2701",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "n": 103
+    },
+    {
+      "instrument": "DCE.I2701",
+      "failure_code": null,
+      "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "n": 24
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "failure_code": "EXPIRED_OR_NO_SOURCE",
+      "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "n": 168
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "failure_code": "ValueError",
+      "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "n": 3
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "failure_code": null,
+      "owner_reason": "FULL_PLAN_PHASE_REQUIRED",
+      "n": 23
+    }
+  ],
+  "latest_successful_synthesis": [
+    {
+      "instrument": "DCE.I2701",
+      "run_id": "14dfdeab-dafd-524c-b580-5c3aa994928e",
+      "recorded_at": "2026-11-12 14:32:08.846105+08:00",
+      "provider_status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "Research-only DEFER; preserve the market-regime blocker. The three actual prior simulation losses and the exit below its recorded stop reinforce caution about costs and protection, but do not establish strategy performance. These reviews originate in maint003-live-pilot and apply only to the supplied account and DCE.I2701. Continuous observations, executable exit paths, an untouched frozen sample and a registered counterfactual replayer remain necessary; the follow-up is NEED_MORE_DATA, not a performance rejection or deployment approval.",
+      "unknowns": [
+        "Current trend, volatility regime, liquidity persistence and consecutive eligible observations.",
+        "Complete selected and unselected opportunity denominator and first eligible stop-crossing quotes.",
+        "Untouched post-freeze evaluation results under pinned calendar, rules and data versions.",
+        "Strategy, critic and other specialist assessments are absent; no complete protected candidate is supplied."
+      ]
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "run_id": "03a9e4ef-99d8-521a-b45c-164961514422",
+      "recorded_at": "2026-11-12 14:32:48.461342+08:00",
+      "provider_status": "COMPLETED",
+      "decision": "DEFER",
+      "summary": "Research-only deferral preserves the market-regime blocker; no conflicts were supplied. The three reviewed DCE.LH2701 simulations stopped out with gross losses of CNY 160, 240 and 160, plus fees of 61.696, 61.648 and 61.664 respectively. Their owner fills and ledgers reinforce caution, not a performance verdict. These observations remain limited to the supplied simulation account and source scope maint003-live-pilot. Complete observations, executable exit paths and untouched post-freeze replay remain necessary.",
+      "unknowns": [
+        "Current regime, quote persistence and executable exit-path behavior.",
+        "Complete selected and unselected decision observations and the opportunity denominator.",
+        "Untouched post-freeze evaluation using a registered intraday counterfactual replayer and pinned calendar, rules and data versions.",
+        "Strategy, critic, portfolio, risk-analyst and execution-advisor assessments were not supplied.",
+        "No separately identified expert artifact was supplied; the market-regime opinion is available only in fan-in."
+      ]
+    }
+  ],
+  "followup_events": [
+    {
+      "instrument": "DCE.I2701",
+      "event_id": "lh-i-followup-freeze:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+      "event_at": "2026-11-12 01:19:02.043998+08:00",
+      "mode": "LH_I_RESEARCH_FREEZE",
+      "status": "FROZEN_RESEARCH_REQUEST",
+      "verdict": null,
+      "data_gaps": null,
+      "tested_future_opportunities": null,
+      "strategy_backtest_completed": "false",
+      "activation_allowed": "false"
+    },
+    {
+      "instrument": "DCE.I2701",
+      "event_id": "lh-i-followup-result:83f3376804ea819d2b2652169232f0507063c6a51c6b838996b27f26ba3892ec",
+      "event_at": "2026-11-12 01:19:02.047022+08:00",
+      "mode": "LH_I_RESEARCH_COVERAGE_RESULT",
+      "status": null,
+      "verdict": "NEED_MORE_DATA",
+      "data_gaps": [
+        "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+        "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+        "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+        "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+      ],
+      "tested_future_opportunities": "0",
+      "strategy_backtest_completed": "false",
+      "activation_allowed": "false"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "event_id": "lh-i-followup-freeze:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+      "event_at": "2026-11-12 01:19:02.055673+08:00",
+      "mode": "LH_I_RESEARCH_FREEZE",
+      "status": "FROZEN_RESEARCH_REQUEST",
+      "verdict": null,
+      "data_gaps": null,
+      "tested_future_opportunities": null,
+      "strategy_backtest_completed": "false",
+      "activation_allowed": "false"
+    },
+    {
+      "instrument": "DCE.LH2701",
+      "event_id": "lh-i-followup-result:0268a42c89edee9c96eeab98d747cc28456a770efbd6a05e973aeeb2ea853118",
+      "event_at": "2026-11-12 01:19:02.057230+08:00",
+      "mode": "LH_I_RESEARCH_COVERAGE_RESULT",
+      "status": null,
+      "verdict": "NEED_MORE_DATA",
+      "data_gaps": [
+        "COMPLETE_SELECTED_AND_UNSELECTED_DECISION_OBSERVATIONS_ABSENT",
+        "CONTINUOUS_ELIGIBLE_EXIT_QUOTE_PATH_ABSENT",
+        "UNTOUCHED_POST_FREEZE_SAMPLE_ABSENT",
+        "REGISTERED_INTRADAY_COUNTERFACTUAL_REPLAYER_ABSENT"
+      ],
+      "tested_future_opportunities": "0",
+      "strategy_backtest_completed": "false",
+      "activation_allowed": "false"
+    }
+  ],
+  "findings": {
+    "actual_research": "Two consecutive same-side eligible 60-second imbalance observations (absolute >=20%) vs original single observation; next eligible executable entry and actual protective exits, independent candidate/control one-lot accounts per contract; fee stress and drawdown; 20 complete post-freeze exchange trading dates extend without tuning to 60 if fewer than 30 control entries.",
+    "current_bottleneck": "Live RAM ingestion receives every qualified snapshot but projection reads only current snapshot (latest three underlying active observations at most); all nonexpired afternoon snapshots observed in DB contain one quote. market_regime correctly DEFERs; dependent research is skipped; no protected StrategyCandidate/full plan. Real synthesis transport failures coexist and are separate technical failures.",
+    "waiting_cannot_resolve": "assess_coverage is deliberately fixed SELECTED_EVENTS_ONLY sufficiency diagnostic; its four gaps and NEED_MORE_DATA result do not observe new live data. publish script only freezes+publishes this diagnostic. No connected LH/I collector, registered intraday counterfactual replayer or automatic future-sample experiment producer exists.",
+    "coupling": "Frozen post-freeze 20–60-date performance test is not a deterministic global Main admission gate. It appears as later_research inside trade_review_inputs; model inference repeatedly cites missing study and current missing series together. Do not require completion of that long experiment for every current-input screen, and do not claim adding short live series validates the frozen strategy.",
+    "ram_only_fix": "Bounded separately-labelled live rolling sampled quote window can repair immediate Main market context, retaining original times/refs and checkpointing only decision inputs. Current execution Q4 freshness remains unchanged. It cannot reconstruct omitted historical opportunities or actual first executable stop-crossing paths.",
+    "new_capability_needed": "Frozen performance experiment requires pinned future calendar/rules/data versions, complete baseline opportunity observations, actual eligible executable exit paths for both arms and a registered deterministic counterfactual replayer. A RAM online evaluator with durable bounded per-opportunity/path evidence might respect event retention, but is new audited capability; do not silently add full tick retention or fabricate an existing automatic producer."
+  },
+  "recommended_tests": [
+    "same exact instrument/date/session and future available/as_of exclusion",
+    "UTC minute sampling, 30-second validity, gaps and session/restart resets",
+    "bounded memory/serialized context and no OHLCV/volume/OI claims",
+    "execution current freshness unchanged and stale execution cannot borrow historical research",
+    "Preserve exact profile/qualification; real-provider additive-input compatibility probe and natural-process checkpoint verify new field consumption; model may legitimately DEFER",
+    "no change to freeze hashes/results, owner risk/protection/account/order/ledger invariants"
+  ],
+  "deployment_boundary": "Candidate only. Existing ExpertRegistry.resolve binds exact executable/profile/prompt/schema/empty toolset and original provider receipt, not changing market snapshot contents; no registry/authority/binding change is required solely for the additive input field. Preserve original profiles, run real-provider input compatibility probes, independent review, controlled paused canonical deployment, and natural new-process consumption readback. Scope/risk/real-routing boundary unchanged.",
+  "inspection_history": [
+    "First script execution failed before DB connection due to evidence-directory parent depth; corrected root parents[4], then RR READ ONLY collection succeeded."
+  ],
+  "reproduce": ".venv/bin/python evidence/arch-008/2026-11-12/bot-feedback-repair/inspect_research.py",
+  "review_attribution_check": {
+    "ledger_by_instrument": [
+      {
+        "instrument": "DCE.I2701",
+        "entry_type": "FEE",
+        "amount": "-40.905000"
+      },
+      {
+        "instrument": "DCE.I2701",
+        "entry_type": "REALIZED_PNL",
+        "amount": "-550.0"
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "entry_type": "FEE",
+        "amount": "-185.008000"
+      },
+      {
+        "instrument": "DCE.LH2701",
+        "entry_type": "REALIZED_PNL",
+        "amount": "-560.0"
+      }
+    ],
+    "actual_post_trade_outputs": [
+      {
+        "run_id": "fefee00b-a2b1-522e-ba7e-bbb89ff8b0fc",
+        "recorded_at": "2026-11-12 01:30:48.148384+08:00",
+        "output": {
+          "roles": [],
+          "claims": [
+            {
+              "scope": "DCE.LH2701; source_decision_scope=maint003-live-pilot",
+              "value": "Owner fills and ledgers reconcile: LONG 9645→9635 lost CNY 221.696 net; LONG 9640→9625 lost CNY 301.648 net; SHORT 9630→9640 lost CNY 221.664 net. Total realized PnL before fees was -560, fees 185.008",
+              "subject": "Closed simulated rounds"
+            },
+            {
+              "scope": "main-lh-i-simulation; DCE.LH2701",
+              "value": "The repeated follow-up is one data-sufficiency assessment, not three independent experiments. It reports NEED_MORE_DATA, zero tested future opportunities and no completed strategy backtest; it neither",
+              "subject": "Follow-up research"
+            },
+            {
+              "scope": "Research only",
+              "value": "Subject to separate authorization, obtain complete selected and unselected decision observations and continuous eligible executable exit quotes; register an intraday counterfactual replayer and pin",
+              "subject": "Next work"
+            }
+          ],
+          "summary": "These three closed simulated trades lost CNY 745.008 including fees, supporting continued non-activation but not proving strategy failure. Research still requires complete observations, executable exit paths, a registered replayer and an untouched post-freeze candidate/control sample.",
+          "decision": "NO_TRADE",
+          "severity": "LOW",
+          "unknowns": [
+            "Opportunity denominator, persistence-control outcomes and first eligible stop-crossing quotes cannot be reconstructed from selected events.",
+            "Execution, market-path, process and outcome quality remain UNKNOWN; causal loss explanations and generalizable performance are unestablished.",
+            "The persistence hypothesis has no out-of-sample result."
+          ],
+          "warnings": [
+            "Historical review only; no current session, fresh quotes, specialist artifacts or execution authority are supplied.",
+            "Findings are limited to simulation_account_00000000-0000-7636-a58b-971d39e5c4f2 and DCE.LH2701; source scope maint003-live-pilot is preserved, not transferable authority.",
+            "Recorded stop fills do not establish guaranteed stop execution. Sampled quotes are not OHLCV, volume or open interest.",
+            "Selected losses do not establish negative expected return; recorded protection closures likewise do not establish robust protection or strategy performance.",
+            "Freeze, assessment and review timestamps precede the snapshot. Qualification remains unchanged and activation is prohibited."
+          ],
+          "confidence": "0.75",
+          "evidence_refs": [
+            "trade-review-followup:maint003:00000000-0000-71f0-b7e9-9481342e7de0:a363aa1ddde919e8089ee9e9714ffc44360f54246e9b9f6147dae0e94b3b0aff",
+            "trade-review-followup:maint003:00000000-0000-724f-8484-033c8ff97ca7:1c4f22e2b70191e3a70a8ab4037f87e812c3ae14068379af2f116246c392ac12",
+            "trade-review-followup:maint003:00000000-0000-72b9-9a58-59df84d5a2f3:bda2c0dbff18ea94017900bc7642b38bee0ffded6f1d56f9628aea333b91fb18"
+          ],
+          "research_binding": null,
+          "learning_consumption": [],
+          "counter_evidence_refs": []
+        }
+      },
+      {
+        "run_id": "36a5950e-1788-51d9-9efb-d145fa9ed7aa",
+        "recorded_at": "2026-11-12 01:30:49.834200+08:00",
+        "output": {
+          "roles": [],
+          "claims": [
+            {
+              "scope": "maint003-live-pilot; DCE.I2701; supplied simulation account only",
+              "value": "Owner fills and ledgers reconcile to CNY -550 gross realized PnL, CNY 40.905 fees, and CNY -590.905 net.",
+              "subject": "Three committed closed simulation trades"
+            },
+            {
+              "scope": "Historical episode ending 7337-8efd-6c7136cbb67e",
+              "value": "The long entered at 682.0 and exited at 678.5 against a recorded 681.0 stop. The executable exit was 2.5 price units below the stop; the retained evidence cannot establish why or identify the first a­",
+              "subject": "Protection outcome"
+            }
+          ],
+          "summary": "The three historical simulated trades all lost after fees, supporting continued non-activation, not a general strategy-performance verdict. Their source scope remains maint003-live-pilot, limited to the supplied account and DCE.I2701. The embedded follow-up reports NEED_MORE_DATA with zero future opportunities tested. Next research requires approved complete observation/exit-path retention, pinned calendar/data/rule versions, and a registered intraday replayer before evaluating the frozen persistence comparison on untouched post-freeze dates.",
+          "decision": "NO_TRADE",
+          "severity": "LOW",
+          "unknowns": [
+            "Complete selected and unselected observations, opportunity denominator, and first eligible stop-crossing executable quotes.",
+            "Execution, process, market-path and outcome quality; causal explanations for losses.",
+            "Whether persistence improves net return or drawdown: no completed backtest or untouched future sample exists."
+          ],
+          "warnings": [
+            "The stop-price difference is observable but does not establish execution failure or its cause; stop prices are not guaranteed loss caps.",
+            "Three selected development trades cannot establish long-term performance or reject the persistence hypothesis.",
+            "The repeated embedded follow-up is one data-sufficiency assessment, not three independent experiments.",
+            "All supplied review timestamps precede snapshot_at. No current quotes, specialist artifacts or trading authority are supplied.",
+            "Research only: no activation, collection authorization, executable intent or replacement of current risk checks."
+          ],
+          "confidence": "0.75",
+          "evidence_refs": [
+            "artifact_00000000-0000-7a61-b204-91d50d5283f6",
+            "trade-review-followup:maint003:00000000-0000-7337-8efd-6c7136cbb67e:aaa8016f45998e7ad776432747df7fbc81dcbe52532b9aa3b63003927b8f4b32",
+            "trade-review-followup:maint003:00000000-0000-7636-a430-b68d48764d1c:12c00006d36faf0bfa0241f95dad99764201c89b30e76d6750549d0215c2ed69",
+            "trade-review-followup:maint003:00000000-0000-7cc9-8a5a-c65628464aba:e410f65d08c9f36bf364b5ebaefe968a42a8587cac8d123e83848357bc6d7274"
+          ],
+          "research_binding": null,
+          "learning_consumption": [],
+          "counter_evidence_refs": []
+        }
+      }
+    ],
+    "conclusion": "01:30:48 output claims explicitly scope DCE.LH2701 and net -745.008; 01:30:49 output scope explicitly DCE.I2701 without that numeric total. No observed original Main misattribution of 745.008 to iron ore. Earlier Bot attribution warning is not independently validated as a Main error; use deterministic ledger totals in feedback."
+  },
+  "candidate": {
+    "directory": ".runtime/arch008-research-window-candidate",
+    "production_source_changed": false,
+    "files": [
+      "src/futures_agent_os/adapters/main_market_ingress.py",
+      "tests/test_research_window.py"
+    ],
+    "sha256": {
+      "src/futures_agent_os/adapters/main_market_ingress.py": "2b42183ed57a7de416ff3736d67de73d4e665649f01733846541f53461817baa",
+      "tests/test_research_window.py": "97ce9242f756f3603dc890ab42c0d7bb183f76e701339a211dee7a5c7a4cdf16"
+    },
+    "status": "SOURCE_CANDIDATE_NOT_DEPLOYED",
+    "design": "quote_records and execution current() remain unchanged. Separately labelled research_quote_window retains <=16 actual snapshots (latest observed per UTC minute), <=16 minute time span, same exact contract/trading date/continuous phase. Missing buckets explicit; warmup/partial labels; history is not current execution Q4, frozen minute-boundary experiment clock, continuous tick path, OHLCV or volume/OI. Latest slot is current-minute partial. New process/session reset loses RAM history honestly.",
+    "checks": [
+      {
+        "command": "PYTHONPATH=tests/contract:src .venv/bin/pytest -q .runtime/arch008-research-window-candidate/tests/test_research_window.py tests/contract/test_maint004_main_ingress.py",
+        "result": "11 PASS (6 new and 5 existing)"
+      },
+      {
+        "command": "MYPYPATH=src .venv/bin/mypy .runtime/arch008-research-window-candidate/src/futures_agent_os/adapters/main_market_ingress.py",
+        "result": "PASS"
+      },
+      {
+        "command": ".venv/bin/ruff format/check <two candidate files>",
+        "result": "PASS"
+      }
+    ],
+    "actual_model_input_path": "SourceQuoteReader.read owner_facts.update(projected_market) -> ExpertShadowCoordinator.run research_model_view(deepcopy) -> shared base.snapshot -> invoke main_select/market_regime/main_synthesize. New test inspects actual Transport.inputs for all 3 roles, not only projection output.",
+    "qualification": "ExpertRegistry.resolve at arch_experts.py:536-578 replays original exact-profile receipt; profile hash does not hash snapshot contents. No prompt/schema/toolset/profile revision introduced. Root runs original-profile compatibility probes; provider failure remains a technical failure, never erased or treated as data gap.",
+    "development_history": [
+      "Tests-first original candidate copy failed 3 tests for absent field, then implemented candidate.",
+      "Added future-availability fixture first failed domain ordering invariant; corrected available+ingested, then init=False snapshot replacement fixture failed; corrected defensive test to SimpleNamespace without mutating real domain objects.",
+      "First mypy without MYPYPATH lacked repository import typing and generic tuple args; explicit tuple types and MYPYPATH=src corrected; Price optional narrowing added.",
+      "No runtime source, database, service, registry, authority, frozen hypothesis/result or external message modified by this worker."
+    ]
+  }
+}

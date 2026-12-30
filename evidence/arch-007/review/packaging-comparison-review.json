@@ -1,0 +1,97 @@
+{
+  "method": "Production source read-only RR export and exact current 3 trace frozen receipt replay, no new model call; packaging frozen file hash comparison",
+  "checks": {
+    "live_export_matches_actual_frozen_source": true,
+    "source_hash_matches": true,
+    "snapshot_hash_matches": true,
+    "all_source_times_before_original_decision": true,
+    "snapshot_omits_old_judgment": true,
+    "snapshot_honest_missing_bars": true,
+    "snapshot_historical_no_currentopportunity": true,
+    "no_owner_or_new_orders": true,
+    "new_main_defer": true
+  },
+  "traces": {
+    "main_select": {
+      "current_identity_matches": true,
+      "input_sha_matches": true,
+      "frozen_receipt_replay_status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    "main_synthesize": {
+      "current_identity_matches": true,
+      "input_sha_matches": true,
+      "frozen_receipt_replay_status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    "market_regime": {
+      "current_identity_matches": true,
+      "input_sha_matches": true,
+      "frozen_receipt_replay_status": "COMPLETED",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    }
+  },
+  "packaging_source_hashes": {
+    "scripts/probe_arch007_shadow_comparison.py": "c943a5c4ab8c524abfe38b362e223f73185ed38c7a0475e4d9eb1b510ea654bb",
+    "scripts/run_arch007_learning_daemon.py": "05e10776bcd0bf82727674d28377fd7e1d1bf163c98a134fc8a81b00a769f8bd",
+    "scripts/arch007_installed_channel.py": "4ab41285ab4a8da5fa3e51d5975ea745c835121729aeb81c1e379944c38e058b",
+    "examples/arch007-learning-bindings.json": "0ef635d7e6e622121b0bc1eac745e0d7b4c6cd36ad0cc9b13bba60becea47bfc",
+    "examples/launchd/sg.fao.arch007.learning.plist": "9c10f99f69cb85e9e57f136e4d1c9ed0600cbcb204c82c8ecafa5911ed37d153",
+    "examples/launchd/sg.fao.arch007.delivery.plist": "42a8815908e628b1c38f82faf88272a27ec275f4aea3a3b585b7de0f797ca5da",
+    "skills/futures-agent-os-installed-channel/SKILL.md": "1505e48f19d4ae3efe5e7f744e964fc3ffe0e464ca5c44f9eb6b3b646d74ae0d",
+    "tests/contract/test_arch_007_operational_wrappers.py": "94dab97958b1b9b54eaf6de0173d01cb8096bf11baedbcc7fd38ea373fa4cbb0",
+    "docs/runbooks/ARCH007-CHANNEL-LEARNING-PACKAGING.md": "9733361015418810ce20ae85fb4f58a3660a015eff00e1fca601684622954aaa"
+  },
+  "source_sha256": "4269dea7e2f854175c5e0ca4e5732c1e8191e3bf22423b1ab45d6ee2f6bcfe66",
+  "comparison_run": "dc710e4f-5a11-5a1a-b76a-a03fc729d147",
+  "trace_type": "Real official provider evidence from implementation; independent replay validates receipts, does not re-execute models",
+  "task_complete": false,
+  "actual_comparison_db_readonly": {
+    "database": "fao_arch007_compare_20261030_impl",
+    "counts": {
+      "order": 0,
+      "fill": 0,
+      "ledger": 0
+    },
+    "traces": [
+      {
+        "task_key": "main_select",
+        "status": "COMPLETED"
+      },
+      {
+        "task_key": "market_regime",
+        "status": "COMPLETED"
+      },
+      {
+        "task_key": "main_synthesize",
+        "status": "COMPLETED"
+      }
+    ]
+  },
+  "verdict": "ACCEPT_SOURCE_READY_FOR_INDEPENDENT_WORKER_INSTALL",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "tests": {
+    "frozen_wrapper_contract_and_independent_postgres": "7 passed in1.53s",
+    "log": "packaging-frozen-final.log",
+    "independent_probe": "test_independent_packaging_probes.py",
+    "probe_sha256": "5522229d5a2dbfba278196db78b072b91e5b2116cf986c60a34f09a0e44d8cd8"
+  },
+  "unclosed_findings": [],
+  "learning_binding_review": "Exact full original Main artifact binding must match registry and replay-prepared binding; no genericr003fallback. Actual canonical owner close\u2192REVIEWcommit demonstrated; missingoriginal and wrongtemplate leave durable FREEZE NEED_MORE_DATA retry without fabricated experiment.",
+  "delivery_review": "Correct Bot8315d4a6-5a65-4035-9b0b-80bde801988f/conversation futures-agent-os fixed in installed wrapper; no owner-step/proposal/service/SQL action; bounded inbox only queues human-authorized controls; independent launchd workers do not call trade scheduler.",
+  "installation_conditions": [
+    "Use reviewed private installed-runtime and exact current SQLproducer config binding",
+    "Replace launchd placeholders with exact reviewed account/DB/config; never bootstrap sample placeholders",
+    "Empty registry remains empty until original hypothesis executable registration is actually reviewed",
+    "Field actual job liveness/config and correct Bot exact-ID delivery receipts need root readback; RECORDED is not SENT",
+    "Old Bot research timers remain paused; no ACTIVE/resume or authority expansion conferred"
+  ],
+  "business_freeze_27_files_unchanged": true
+}

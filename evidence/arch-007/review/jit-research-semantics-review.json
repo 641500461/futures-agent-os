@@ -1,0 +1,43 @@
+{
+  "task": "ARCH-007",
+  "verdict": "ACCEPT_JIT_RESEARCH_SEMANTICS_READY_FOR_GUARDED_PAUSED_RESTART",
+  "reviewer": {
+    "requested_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "actual_runtime_identity": "NOT_EXPOSED"
+  },
+  "source_hashes": {
+    "src/futures_agent_os/agent_orchestration/owner_research.py": "087fcf4fe911f81f4c38cbe43387f8fb5f709ca0193544cd5a94c390da8405cf",
+    "tests/integration/test_arch_007_owner_research_postgresql.py": "2dbd20dbf5942be43eac31e169aca24ae06dd35cdde04acc459c9dcd9c1d8336",
+    "docs/runbooks/ARCH007-OWNER-RESEARCH-PROJECTION.md": "63240f03667af1ec23f23cbd72425b2e0c94fc23458b4c01f8c7e4e7c79ab1a5"
+  },
+  "all35_frozen_hashes_match": true,
+  "tests": {
+    "final_after_declared_freeze": "55 passed in16.74s",
+    "log": "jit-research-semantics-frozen-final.log",
+    "first_focused_run": "30 passed in6.19s",
+    "independent_jit_probe_sha256": "11430ce610bab5db4ccc4e4d8bb963d8ccda1e282201e606d030093d84106b04"
+  },
+  "availability_assessment": "Actual paused roles treated bare persisted healthfalse as a new-exposure blocker. Paused DEFER was justified and unpaused deadlock was not directly proven, but historical admission state must not be represented as a current pre-proposal eligibility gate.",
+  "closed_semantic_gap": "Bare risk_facts.health removed; last_admission_evaluation explicitly labels unchanged stored_health_permit as LAST_ADMISSION_EVALUATION, current_intent_health NOT_EVALUATED, evaluation_mode JIT_ON_COMPLETE_INTENT. No healthtrue fabricated, no current health permission inferred.",
+  "independent_checks": [
+    "Rawfalse/recorded_at/state_version/expiry row identical before and after readonly projection",
+    "Original row retained exactly under stored_health_permit includingNone when missing",
+    "Projection execution_authority remainsfalse and creates no order/authority",
+    "Actual CanonicalExecutionFactsReader rereads SQL mandates/mode/risk; BoundPlanRuntime+refresh_internal_health admits complete intent when actualservice/Q4/producer/control qualify",
+    "Only actual JITadmission writes true, incrementsstateversion and clamps resolvedexpiry to permitTTL<=5s",
+    "Offline actualservice rejects with zeroorders; missing permit notcreated and admission refuses",
+    "Existing producer/cooldown/recovery/risk/protection related tests pass unchanged"
+  ],
+  "unchanged": [
+    "All owner execution guards and JIThealth publisher",
+    "Prompt/schema qualification/profile identities",
+    "Mandate/mode/risk limits and producer generation",
+    "Existing health/outbox/source rows and historical receipts"
+  ],
+  "deployment_limit": "Root may guardedpaused restart; require newprocess natural actualMain input with new metadata and currentQ4/authority/economics/fence/readback before finaloperatorresume. Oldc614 Main+ownerfacts proof predates this semantic source and is not represented as newversion behavior.",
+  "unclosed_source_findings": [],
+  "resume_permission": false,
+  "task_complete": false,
+  "reviewer_production_writes": false
+}

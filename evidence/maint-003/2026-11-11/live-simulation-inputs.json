@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-11-11T03:14:16.844257+00:00",
+  "scope": "isolated LH2701/I2701 simulation pilot",
+  "metadata_source": "TqSdk current exact-contract metadata, .runtime/maint003/live-metadata.json",
+  "economic_assumptions": {
+    "initial_and_maintenance_margin": "15% for both, local conservative simulation assumption",
+    "LH_all_offset_fees": "0.00020 notional, conservatively same open/close/today",
+    "I_all_offset_fees": "0.00010 notional",
+    "holding_limits": "1 lot, no delivery-month opens"
+  },
+  "secondary_sources": [
+    "https://www.iweiai.com/qihuo/shengzhu",
+    "https://www.iweiai.com/qihuo/tiekuangshi"
+  ],
+  "source_note": "source pages date Nov9/10; direct DCE website timed out; fees/margin above are declared local pilot assumptions, not a claim current broker rates",
+  "valid_date": "2026-11-11",
+  "experimental_strategy": "existing single-top-of-book imbalance baseline20%; performance not validated"
+}

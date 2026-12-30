@@ -1,0 +1,60 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "PRODUCTION_SCHEMA_UPGRADE_WITH_SERVICE_UNLOADED",
+  "as_of": "2026-10-07 23:56 Asia/Shanghai",
+  "executor": {
+    "model": "GPT-6 Astra",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "preflight": {
+    "database": "fao_grok_simulation",
+    "schema": "0022_grok_006_instrument_context",
+    "paused": true,
+    "cash": "1000000",
+    "realized_pnl": "0",
+    "fees": "0",
+    "open_lots": 0,
+    "orders": 0,
+    "fills": 0,
+    "ledger_entries": 0,
+    "service": "RECOVERING",
+    "last_qualified_quote_at": "2026-09-30T13:46:46+08:00",
+    "launchd_pid": 62704,
+    "consistent_local_backup": "/tmp/fao_grok_pre0026_20261008.dump",
+    "backup_archive_listing_readable": true
+  },
+  "operation": [
+    "After a fresh paused, flat, no-order and ledger check, unloaded only com.qiu.futures-agent-os.simulation from launchd using the documented legacy-owner transition; verified the label and old PID were absent.",
+    "Applied alembic upgrade head against the dedicated production database with the old owner stopped. Transactional migrations 0023, 0024, 0025 and 0026 reported success.",
+    "Did not restart the new owner during the market closure; did not resume new-opening permission, create an order, alter account facts or submit a Bot judgment."
+  ],
+  "postflight": {
+    "schema": "0026_grok_007_stop_fence",
+    "paused": true,
+    "stop_token_null": true,
+    "stop_ack_token_null": true,
+    "cash": "1000000",
+    "realized_pnl": "0",
+    "fees": "0",
+    "open_lots": 0,
+    "orders": 0,
+    "fills": 0,
+    "ledger_entries": 0,
+    "historical_decisions": 1,
+    "operator_commands": 113,
+    "operator_service_status": "OK; bound_to_this_database=true, launchd.loaded=false, launchd.running=false",
+    "operator_account_status": "OK; cash=1000000, pending_orders=0, positions=[]"
+  },
+  "independent_review": {
+    "assignment_model": "GPT-6 Sol",
+    "assignment_reasoning_effort": "high",
+    "reviewer_self_reported_model_and_effort": "NOT_EXPOSED",
+    "result": "ACCEPT_FOR_SCHEMA_AND_FLAT_ACCOUNT_INVARIANTS_ONLY",
+    "method": "Read-only production transaction and operator status/account queries; launchctl and old PID checks; inspection of migrations 0023 through 0026.",
+    "verified": "Schema 0026, new table ownership/runtime privileges and constraints, cash conservation, zero lots/orders/fills/ledger, historical decision lineage NULL, 113 operator commands, pause true and all four stop-fence fields NULL. Launchd unloaded and old PID absent.",
+    "limit": "The persisted RECOVERING service row is historical and its heartbeat becomes stale after stop; this review does not prove new owner startup, qualified market data, current rule approval or Bot field acceptance."
+  },
+  "next_gate": "Review and activate a complete exact-contract economic rule release before loading the new service during a fresh qualified market-data window. Keep account paused until deterministic and Bot field gates pass.",
+  "field_acceptance": "NOT_MET"
+}

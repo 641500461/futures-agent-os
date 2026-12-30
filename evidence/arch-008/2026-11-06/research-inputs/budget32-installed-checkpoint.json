@@ -1,0 +1,82 @@
+{
+  "task": "ARCH-008",
+  "budget_subitem": "COMPLETE_INSTALLED_PAUSED",
+  "overall_task": "IN_PROGRESS_PENDING",
+  "observed_at_cst": "2026-11-06T15:26:21+08:00",
+  "independent_decision": "ACCEPT_PAUSED_INSTALL_ONLY",
+  "independent_evidence": "independent-budget32-paused-install-observation.json",
+  "generation": 15,
+  "schema": "0036_arch_008_research_refresh",
+  "producer_state": "PAUSED_NEW_OPEN",
+  "config_prefix": "273b20d",
+  "bundle_prefix": "8e0c6a7",
+  "native_profile_prefix": "d6725fb",
+  "all_four_jobs_running": true,
+  "account_paused": true,
+  "stop_fence": false,
+  "main": "RECOVERING_CLOSED_MARKET",
+  "single_call_tokens": 32000,
+  "nonblocking_warning": 28000,
+  "native_output_tokens": 4000,
+  "specialist_graph_bound": 224000,
+  "full_graph_bound": 288000,
+  "graph_budget_change": "EXPLICIT_FINITE_DERIVATION_NOT_UNCHANGED",
+  "qualification": {
+    "roles_completed": 14,
+    "role_total_range": [
+      6756,
+      13098
+    ],
+    "native_synthetic_total": 8178,
+    "native_synthetic_output": 372,
+    "warnings": [],
+    "native_preflight_deviation": "Qualifier adds two empty negative evidence fields; exact actual request independently replayed, no repeat"
+  },
+  "tests": {
+    "contracts": 1487,
+    "property": 20,
+    "schema": 2,
+    "unit": 1,
+    "existing_private_fixture_skip": 2,
+    "separate_fixture_checks_pass": 21,
+    "format_lint_type_lock_health": "PASS"
+  },
+  "unchanged": {
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "learning": 0,
+    "source_publications": 1,
+    "proposals": 0,
+    "experiments": 0,
+    "scope": "AG2612_ONE_LOT_RISK1000_ORIGINAL_DEC1_ACCOUNT_CONFIG",
+    "native_window": "UNKNOWN_SEALED_NO_THIRD_ORIGINATION"
+  },
+  "source_delta": {
+    "private_metadata": ".runtime/arch008-research-inputs/provider-budget32-source-delta-20261106-v3.json",
+    "prefix": "a10b1e3",
+    "files": 13,
+    "roundtrip_exact": true,
+    "runtime_credentials_donor_data_excluded": true,
+    "separate_typed_inputs_required": true
+  },
+  "remaining": [
+    "Fresh actual Q4 and natural workflow readiness",
+    "Separate canonical ACTIVE/resume gate",
+    "Natural simtrade review experiment and later applicable consumption"
+  ],
+  "no_automatic_night_resume": true,
+  "implementation": "GPT-6.1 Sol/medium",
+  "shared_source_escalation": "GPT-6 Astra/medium policy rule7 repeated budget acceptance failure",
+  "independent_review": "GPT-6.1 Sol/medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "production_actions_by_this_agent": false,
+  "scoped_secret_scan": {
+    "result": "PASS_ZERO_FINDINGS",
+    "files": 4,
+    "private_log": ".runtime/arch008-research-inputs/budget32-docs-secret-scan.json"
+  },
+  "budget_enforcement": "POST_RESPONSE_LOCAL_OBSERVED_ACCEPTANCE_PROVIDER_HARD_CAP_NOT_EXPOSED",
+  "efficiency_cause": "INVOCATION_LOCAL_EMPTY_TOOL_ENVIRONMENT_AND_CONTEXT_COMPACTION_NOT_CAP_INCREASE"
+}

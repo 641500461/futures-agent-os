@@ -1,0 +1,20 @@
+{
+  "task": "ARCH-008",
+  "date": "2026-12-28",
+  "role": "Post-hoc diagnostic only. Specified after observing that expansion displaces 78 existing fills in the fixed one-slot book. Cannot qualify a strategy, choose its sizing or change trading authority.",
+  "question": "Does the conclusion about wider coverage depend on forbidding simultaneous holdings in different markets?",
+  "scope": "Repeat all six common rules plus fixed primary rules, fixed since 2023, and local walk. Keep all markets, calendar, start dates, execution details, pressure and unchanged per-instrument budgets. Compare one versus at most two simultaneous different instruments. One attempt in total per day even if both slots are free. No same-day replacement. Do not reallocate released funds until next trading day.",
+  "specifications": [
+    "B0",
+    "B1",
+    "B2",
+    "T0",
+    "T1",
+    "L0",
+    "fixed",
+    "recent",
+    "walk"
+  ],
+  "risks": "One million CNY total. At each new decision total committed initial stop losses plus reserved stress costs are capped at 0.50% for the common comparisons and 1.00% for the existing product-specific limits, on prior day closing equity capped at initial capital. No credit for favourable moves. Retain each market's own limit. Block when the sum of opening margin and fee reserves exceeds available equity. Carry the whole old reservation through exit day. A fall in equity can leave existing risk above the new limit. Record that rather than assuming liquidation. Record actual breaches and peak margin stress. No increase to a product or to the total 1% portfolio limit. Realized exposure can still be larger.",
+  "test": "Regenerate eligibility from date-specific plans and booked day-end cash. Exclude active symbols before attribution. Use earliest admissible decision then small planned loss first (reverse as control), no selection on fills. Day-level net equals sum of costed postings. For one slot demand exact agreement on every fill, daily cash and deductions with the existing engine at all 108 settings. For two slots use an independent calendar and budget replay. Report all groups including losses, blocked days and sensitivity to cost. No statistical claims or admission."
+}

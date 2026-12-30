@@ -1,0 +1,58 @@
+{
+  "status": "STAGED_ISOLATED_ACCEPT_NOT_DEPLOYED",
+  "scope": [
+    "DCE.LH2701",
+    "DCE.I2701"
+  ],
+  "actual_coordinator_model": "NOT_EXPOSED",
+  "actual_coordinator_effort": "NOT_EXPOSED",
+  "local_retry_ceiling_seconds": 0.1,
+  "source_time_shift_seconds": 0,
+  "production_operations": 0,
+  "capture_only_full_regression_passed": 2365,
+  "combined_full_regression_passed": 2408,
+  "existing_skips": 2,
+  "capture_only_log_sha256": "cb4b19c3b8cd44629bc1e61a0e09f3a563c8f815ef340c3ce60a3c66e45f18fb",
+  "combined_full_log_sha256": "6bd885c66ef3de9e023bf5c01ede4a56009fea47a4e74a075caa9e07aa691d28",
+  "independent_review_sha256": "ce63ec2c22723702c33f50d8c05769343fdf68b11439ad2b5ea26f373db19bc2",
+  "freeze_sha256": "88ee201bbda09637eb25a4d1b70907b3da37c81ed83706aa2233942501c055ec",
+  "combined_files": {
+    "files": {
+      "src/futures_agent_os/adapters/tqsdk_quotes.py": "ad45ec79874ee00644c9bd1d73f38f3ded4b5edbc0af8e54ff6b2a3eb5c3a3da",
+      "src/futures_agent_os/adapters/tqsdk_ram_stream.py": "c8103a569d4bce874608634cffac063fde23e90a25ab57935ee0dea1f64eed5c",
+      "scripts/run_live_event_pilot.py": "f2f1343d97d298162175f46ab33c5436767aaaa1e7af4c1c5167559e06e54b31",
+      "tests/contract/test_arch008_small_future_reread.py": "c03e43c09c3548a08d80244d211e0f9b54ac7279bc0f865f1b8b24a7bd723657",
+      "src/futures_agent_os/agent_orchestration/arch_experts.py": "8a9e99fac1c47b26ffa0dc3871f772727d4bff426a024d556b944eabb61e479b",
+      "src/futures_agent_os/channel_gateway/feishu_main_activity.py": "fc3d3d946aabce384d140b34fa8b2be130f6cdfbaffd470b8f4595b148521591",
+      "tests/contract/test_arch008_recovery_data_gate.py": "044b25d4be046d7f1d80bb12331fde73c8e1b2ce0329080b32ffdaa02171229f",
+      "tests/integration/test_arch008_recovery_data_gate_postgresql.py": "f9021e0b82aa61f3df10d8329cb0f9bcab406702b3265e7cedc53441ecd1cfd8"
+    },
+    "cadence_freeze": "88ee201bbda09637eb25a4d1b70907b3da37c81ed83706aa2233942501c055ec",
+    "recovery_freeze": "d5f596f374531c85dab63873bc9b5b7870d495488334791413055dfcdc26744c",
+    "production_operations": 0
+  },
+  "passive_qualification": {
+    "bundle": "c467f7f0ab3c144a39e0ded8e4811f7d045c8f0b011eae9a70c174795065cac1",
+    "roles": 14,
+    "historical_replays": 14,
+    "profiles_identical": true,
+    "provider_calls": 0
+  },
+  "separate_real_runtime_receive_only": {
+    "classification": "FROZEN_CAPTURE_ADAPTER_SEPARATE_RECEIVE_ONLY",
+    "instrument": "DCE.I2701",
+    "observed_from": "2026-12-02T22:14:53.079686+08:00",
+    "observed_until": "2026-12-02T22:15:25.679087+08:00",
+    "source_events_admitted": 40,
+    "status_transitions": {
+      "SOURCE_CURRENT": 1
+    },
+    "production_operations": 0,
+    "model_calls": 0,
+    "minimum_read_age_seconds": 0.000121,
+    "maximum_read_age_seconds": 1.778006,
+    "q4_source_availability_latency_bound_matches": 40,
+    "q4_two_source_gap_bound_matches": 38,
+    "limitation": "Independent SDK session, exact stream implementation, no economic snapshot publication or Q4 certification."
+  }
+}

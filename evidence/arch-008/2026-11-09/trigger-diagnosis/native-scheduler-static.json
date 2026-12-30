@@ -1,0 +1,170 @@
+{
+  "task": "ARCH-008 native Grok Bot automatic feedback trigger diagnosis",
+  "scope": "read-only shipped artifact analysis, no UI, no app startup, no messages, no credentials or actual app mutation",
+  "model": {
+    "actual_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "identity": "/root/grok_scheduler_static"
+  },
+  "target": "/Applications/Grok Bot.app/Contents/Resources/app.asar",
+  "target_sha256": "cb4d43f733076d4c441907cd427691bcebab6ada2f03d913991d04bf5ae59d93",
+  "rea": {
+    "partial_parent_evidence_id": "ev_14449461522aa57a95f15371d9c5038f8ab63c7f636abc6a1f4fc7dfea9aeb0f",
+    "summary_evidence_id": "ev_250d897d4ae1f80a9d9d3c1de220ef08339bdb6c59351c3543cd23d0ae4a753d",
+    "limitations": [
+      "Default analysis rejected 11 unpacked native entry integrity contradictions; continued with record-and-continue.",
+      "Host process-ownership Swift helper failed duplicate SwiftBridging module compile, zero JavaScript files parsed; partial inventory retained.",
+      "Subsequent STATIC findings use installed @electron/asar inert extractFile, direct code-text reading, no REA semantic graph claim."
+    ]
+  },
+  "fragments": [
+    {
+      "id": "STATIC-01",
+      "artifact_member": "dist/electron-main/main-app.cjs",
+      "member_sha256": "62dc52adadb75adff886e8dc04a2a4e96a40b286e3eb5535f8f5b647750e64cd",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        2834482,
+        2837650
+      ],
+      "claim": "Backend adapter lists and toggles server automations; reads server recordJson, resolves timezone, 20s request timeout. This establishes backend mediation, not actual server scheduling execution.",
+      "source_excerpt": "Gyt(e){let t=e.createClient??ae,n=e.fetch??fetch,r=c=>e.client??t(A.GrokBotService,c),o=r(e.backend),a=(0,Fyt.lazy)(()=>e.keyStore??Nyt()),i=()=>{let c=e.resolveTimeZone();return c===void 0?{}:{timeZone:c}},s=async({id:c,automationId:u},m)=>{let y={...e.backend.backend},h=await e.backend.getAccessToken({backendUrl:y.backendUrl}),S=(0,vfe.accountScopeOfToken)({accessToken:h}),E=async()=>{let v=await e.backend.getAccessToken({backendUrl:y.backendUrl});if((0,vfe.accountScopeOfToken)({accessToken:v})!==S)throw new $.ConnectError(\"Account changed while accessing webhook credentials\",B.Code.Canceled);return v},b={backendUrl:new URL(y.backendUrl).toString(),accountScope:S,agentId:c,automationId:u};return a().runExclusive(b,()=>m(b,{...e.backend,backend:y,getAccessToken:E}))},d=async c=>s(c,async(u,m)=>{let S=(await r(m).listGrokBotAgentAutomations({agentId:c.id,...i()},{timeoutMs:2e4})).automations.find(v=>GP(v)?.id===c.automationId),E=S===void 0?null:GP(S);if(S===void 0||E===null)throw new $.ConnectError(\"Routine not found\",B.Code.NotFound);if(!(0,Lyt.hasTriggerOfType)(E.trigger,\"webhook\"))throw new $.ConnectError(\"Routine is not webhook-triggered\",B.Code.FailedPrecondition);if(S.automationId.length===0)throw new $.ConnectError(\"Missing server routine ID\",B.Code.DataLoss);let b=await a().ensure(u,E.createdAt,async()=>(await(e.webhookClient??t(A.DashboardService,m)).createAutomationWebhookApiKey({automationId:S.automationId},{timeoutMs:2e4})).apiKey);return await m.getAccessToken({backendUrl:m.backend.backendUrl}),{url:new URL(`/automations/webhook/${encodeURIComponent(S.automationId)}`,m.backend.backendUrl).toString(),key:b}});return{list:async({id:c})=>{let u=await o.listGrokBotAgentAutomations({agentId:c,...i()},{timeoutMs:2e4});return G2(u.automations)},listAccount:async({agentIds:c})=>(await o.listGrokBotAccountAutomations({agentIds:[...c],...i()},{timeoutMs:2e4})).agents.map(m=>{let y=(0,Uyt.parseAgentId)(m.agentId);if(y==null)throw new $.ConnectError(\"Invalid server routines reply\",B.Code.DataLoss);if(m.readIndividually){if(m.unavailable||m.automations.length>0)throw new $.ConnectError(\"Invalid server routines reply\",B.Code.DataLoss);return{agentId:y,automations:[],readIndividually:!0}}if(m.unavailable){if(m.automations.length>0)throw new $.ConnectError(\"Invalid server routines reply\",B.Code.DataLoss);return{agentId:y,automations:[],unavailable:!0}}return{agentId:y,automations:G2(m.automations)}}),credential:c=>d(c),runWebhook:async({id:c,automationId:u,context:m})=>{let{url:y,key:h}=await d({id:c,automationId:u});return ZWn.run(async S=>{let E=await n(y,{method:\"POST\",headers:{authorization:`Bearer ${h}`,\"content-type\":\"application/json\"},body:JSON.stringify({context:m}),signal:S}),b=(0,zm.parseJsonOrUndefined)(await E.text());if(!E.ok)throw eqn(E.status,b);return JWn(b)})},remove:async c=>s(c,async(u,m)=>{let y=r(m);await a().remove(u);let h=await y.deleteGrokBotAgentAutomation({agentId:c.id,automationId:c.automationId,...i()},{timeoutMs:2e4});return G2(h.automations)}),setEnabled:async({id:c,automationId:u,isEnabled:m})=>{let y=await o.setGrokBotAgentAutomationEnabled({agentId:c,automationId:u,isEnabled:m,.."
+    },
+    {
+      "id": "STATIC-02",
+      "artifact_member": "dist/electron-main/main-app.cjs",
+      "member_sha256": "62dc52adadb75adff886e8dc04a2a4e96a40b286e3eb5535f8f5b647750e64cd",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        2837700,
+        2840650
+      ],
+      "claim": "Team routine adapter obtains nextRunAt from server nextRunAtMs; absent => null, enabled separately. Does not recompute or validate next execution in this adapter.",
+      "source_excerpt": "var Vyt=_(rt()),kfe={list:\"listGrokBotAgentRoutines\",setEnabled:\"setGrokBotAgentRoutineEnabled\",setCollaboratorCreation:\"setGrokBotAgentAllowCollaboratorAutomationCreation\",id:\"routineId\",policy:\"routinePolicy\",updated:\"routine\"},dA=kfe,tqn=2e4,nqn=\"x-grok-bot-refusal\",rqn=\"routine_not_manageable\";function oqn(e){return(0,QP.isUnknownRecord)(e)&&e.version===1&&(0,QP.isUnknownRecord)(e.trigger)&&typeof e.trigger.type==\"string\"}function aqn(e){let t=(0,QP.parseJsonOrUndefined)(e);return oqn(t)?t:null}function Q2(e){if(e===void 0)return null;let t=new Set(e.viewerAllowedActions);return{allowCollaboratorCreation:e.allowCollaboratorCreation,canCreate:t.has(A.GrokBotAutomationPolicyAction.CREATE),canChangePolicy:t.has(A.GrokBotAutomationPolicyAction.CHANGE_POLICY)}}function Qyt(e){let t=Cfe(e.viewerPermissions?.allowedActions??[]),n=e.recordJson===void 0?null:GP({recordJson:e.recordJson,viewerPermissions:e.viewerPermissions});return{automationId:e.automationId,id:e[dA.id],name:e.name,triggerDescription:e.triggerDescription,triggerPresentation:aqn(e.triggerPresentationJson),schedule:e.schedule,isEnabled:e.isEnabled,nextRunAt:e.nextRunAtMs===void 0?null:Number(e.nextRunAtMs),createdAt:Number(e.createdAtMs),runAs:{userId:e.runAsUserId>0?e.runAsUserId:null,displayName:e.runAsDisplayName,isViewer:e.runAsIsViewer},viewerCapabilities:t,record:n===null?null:{...n,viewerCapabilities:t}}}function VP(e,t){return e instanceof $.ConnectError&&e.code===t}function iqn(e){if(VP(e,B.Code.NotFound))return{kind:\"refused\",reason:\"not-found\"};if(VP(e,B.Code.PermissionDenied)&&e.metadata.get(nqn)===rqn)return{kind:\"refused\",reason:\"not-manageable\"};throw e}function sqn(e){if(VP(e,B.Code.NotFound))return{kind:\"refused\",reason:\"not-found\"};if(VP(e,B.Code.PermissionDenied))return{kind:\"refused\",reason:\"not-manageable\"};throw e}var lqn=[B.Code.NotFound,B.Code.PermissionDenied,B.Code.Unimplemented];function zyt(e,t,n=()=>ae(A.GrokBotService,e)){let r=(0,Vyt.lazy)(n),o={timeoutMs:tqn},a=()=>{let i=t();return i===void 0?{}:{timeZone:i}};return{list:async i=>{try{let s=await r()[dA.list]({agentId:i,...a()},o);return{kind:\"available\",automations:s.routines.map(Qyt),policy:Q2(s[dA.policy])}}catch(s){if(lqn.some(d=>VP(s,d)))return Ryt;throw s}},setEnabled:async({agentId:i,automationId:s,isEnabled:d})=>{try{let u=(await r()[dA.setEnabled]({agentId:i,automationId:s,isEnabled:d,...a()},o))[dA.updated];if(u===void 0)throw new $.ConnectError(\"Missing updated automation\",B.Code.DataLoss);return{kind:\"updated\",automation:Qyt(u)}}catch(c){return iqn(c)}},setCollaboratorCreation:async({agentId:i,allow:s})=>{try{let d=await r()[dA.setCollaboratorCreation]({id:i,allow:s},o),c=Q2(d[dA.policy]);if(c===null)throw new $.ConnectError(\"Missing policy\",B.Code.DataLoss);return{kind:\"updated\",policy:c}}catch(d){return sqn(d)}}}}l();var Yyt=_(Pe()),Zyt=_($r());l();var dqn=[\"GOOGLE_MEET\",\"ZOOM\",\"MICROSOFT_TEAMS\"];function Hyt(e){return typeof e==\"string\"&&d"
+    },
+    {
+      "id": "STATIC-03",
+      "artifact_member": "dist/electron-main/main-app.cjs",
+      "member_sha256": "62dc52adadb75adff886e8dc04a2a4e96a40b286e3eb5535f8f5b647750e64cd",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        1435880,
+        1436830
+      ],
+      "claim": "Cron specification supports schedule plus optional firesAt/window earlyMinutes lateMinutes/timing exact flexible; no promise that current routine uses any particular option.",
+      "source_excerpt": "$vn=(0,f.rpcObject)({type:(0,f.rpcLiteral)(\"cron\"),schedule:(0,f.rpcString)(),firesAt:(0,f.rpcOptional)((0,f.rpcString)()),window:(0,f.rpcOptional)((0,f.rpcObject)({earlyMinutes:(0,f.rpcNumber)(),lateMinutes:(0,f.rpcNumber)()})),timing:(0,f.rpcOptional)((0,f.rpcUnion)((0,f.rpcLiteral)(\"exact\"),(0,f.rpcLiteral)(\"flexible\")))}),w6e=(0,f.rpcUnion)($vn,Nvn,Bvn,Lvn,Uvn,Gvn,Qvn,Vvn,zvn,Hvn),jvn=Ir(\"at least two triggers\",e=>{let t=(0,f.rpcArray)(w6e).check(e,[]);if(!t.ok)return{success:!1};let[n,r,...o]=t.value;return n===void 0||r===void 0?{success:!1}:{success:!0,data:[n,r,...o]}}),Wvn=(0,f.rpcObject)({type:(0,f.rpcLiteral)(\"group\"),listeners:jvn}),qvn=(0,f.rpcUnion)(w6e,Wvn),b6e=(0,f.rpcObject)({name:(0,f.rpcString)(),prompt:(0,f.rpcString)(),trigger:qvn,isEnabled:(0,f.rpcOptional)((0,f.rpcBoolean)())}),Kvn=Nt(\"hand-back trigger\",qH),Yvn=Nt(\"teach entry point\",JZe),Zvn=(0,f.rpcObject)({serverId:(0,f.rpcString)(),serverName:(0,f.rpcString)("
+    },
+    {
+      "id": "STATIC-04",
+      "artifact_member": "dist/electron-main/main-app.cjs",
+      "member_sha256": "62dc52adadb75adff886e8dc04a2a4e96a40b286e3eb5535f8f5b647750e64cd",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        2351000,
+        2357800
+      ],
+      "claim": "Desktop park/pause/awake guards can restrict background box connections; gate values and actual state are unobserved. Server natural scheduling causality not established.",
+      "source_excerpt": "t-pause\";v&&!d&&n.dropObservedConnection(),d=v,c=c.then(async()=>{if(S===i&&E===s)return;(await t.setGatewayPaused({...p7e[S],...E||s?{presentPark:E}:{}})).paused===b&&(i=S,s=E)}).catch(w=>{(0,kle.reportDesktopEdgeFailure)(\"coordinator-port\",\"push\",w),!(!h||u)&&(u=!0,m.settled().then(()=>{u=!1,y(!1)},P=>{u=!1,(0,kle.reportDesktopEdgeFailure)(\"coordinator-port\",\"push\",P)}))})};return{isPaused:o,guard:h=>$Rn(h,o),noteGateMayHaveChanged:y,reapplyAfterCoordinatorLaunch:()=>{i=\"unpaused\",s=!1,y()},pushSettled:()=>c}}function $Rn(e,t){let{recreate:n,forceRecreate:r,issueLocalExecDaemonCredential:o}=e,a=()=>{if(t())throw new Ile};return{connect:async i=>(a(),await e.connect(i)),...n==null?{}:{recreate:async i=>(a(),await n.call(e,i))},...r==null?{}:{forceRecreate:async()=>(a(),await r.call(e))},...o==null?{}:{issueLocalExecDaemonCredential:async i=>t()?void 0:await o.call(e,i)}}}var E7e=\"sand_desktop_away_park\",b7e=\"sand_desktop_present_park\",jRn=10*6e4,WRn=6e4,v7e=15e3;function qRn(e,t,n){let r=e.isKeptAsleepByBackend===!0;if(!t.awayPark&&!r)return\"wake\";if(e.presence===\"away\")return\"hold\";let o=e.intentUntilMs!==void 0&&n<e.intentUntilMs;return r?e.isComputerOpen||o?\"wake\":\"follow\":!t.presentPark||e.roster!==\"all-temporal\"||e.isComputerOpen||o?\"wake\":\"follow\"}var KRn={live:\"unpaused\",following:\"unpaused\",parked:\"unpaused\",away:\"away\",\"away-parked\":\"away-park\"};function Tle(e){return e.awayPark?e.presentPark?\"present\":\"away\":\"off\"}function YRn(e,t){let n=e===\"parked\"||e===\"away-parked\";if(t.kind===\"demand\")return t.mode===\"wake\"?\"live\":t.mode===\"hold\"?n?\"away-parked\":\"away\":n?\"parked\":\"following\";if(e===\"live\")return e;let r=e===\"away\"||e===\"away-parked\",o=t.result===\"hibernated\"||t.result===\"absent\";return r?o?\"away-parked\":\"away\":e===\"parked\"?t.result===\"running\"?\"following\":\"parked\":o?\"parked\":\"following\"}function ZRn(e,t){return e.isSuspended||e.isScreenLocked||e.unfocusedSinceMs!==null&&t-e.unfocusedSinceMs>=jRn}function JRn(e,t){return e===\"parked\"?\"asleep\":t!==\"settled\"?t:e===\"following\"?\"following\":e===\"away\"||e===\"away-parked\"?\"away\":t}var vm=class extends Rle.SandDomainError{name=\"SandAwayParkedError\";failureMetadata={kind:\"box-blocked\",reason:Fie,display:null};constructor(){super(\"sand box is left asleep while nobody is at this computer\")}},ov=class extends Rle.SandDomainError{name=\"SandPresentParkedError\";failureMetadata={kind:\"box-blocked\",reason:E1,display:null};constructor(){super(\"sand box is left asleep until something on this computer needs it\")}};function y7e(e,t){let n;return r=>{let o=e();if(n?.key===o)return n.promise;let a={key:o,promise:t(r)};n=a;let i=()=>{n===a&&(n=void 0)};return a.promise.then(i,i),a.promise}}function XRn(e){let t=\"live\",n=e.eventsBeforeStart.isSuspended,r=null,o=e.eventsBeforeStart.screenLockEvent,a=!1,i=!1,s={roster:e.rosterCensusAtStart??\"unknown\",isBoxKeptAsleep:!1},d=e.accountScopeAtStart,c=!1,u=!1,m,y=0,h=0,S=0,E=0,b=0,v=0,R,w=()=>Tle(e.gates())===\"present\",P=()=>s.isBoxKeptAsleep||w(),O=q=>{let V=YRn(t,q);return V!==t&&(t=V,V!==\"live\"&&(i=!0),e.onChange(V)),t},N=(q,V)=>{q?r=null:r??=V()},D=()=>(h+=1,h),L=async q=>({seq:D(),described:await q.describe()}),U=(q,V)=>{if(P()){if(q<=S)return null;S=q}return u=V===\"running\",O({kind:\"described\",result:V})},le=()=>{E=D(),S=E},me=async()=>{if(t!==\"parked\"||R===void 0)return;let{seq:q,described:V}=await L(R);U(q,V.kind)},se=q=>{let V=e.gates(),K=\"present\";if(V.awayPark||s.isBoxKeptAsleep){N(e.isWindowFocused(),()=>e.nowMs()-e.systemIdleMs());let Se={isSuspended:n,isScreenLocked:q(),unfocusedSinceMs:r};ZRn(Se,e.nowMs())&&(K=\"away\")}let _e={presence:K,roster:s.roster,isComputerOpen:c,intentUntilMs:m,isKeptAsleepByBackend:s.isBoxKeptAsleep},Me=t,ce=O({kind:\"demand\",mode:qRn(_e,V,e.nowMs())});Me===\"away-parked\"&&ce===\"parked\"&&me().catch(Se=>{(0,Sj.reportDesktopEdgeFailure)(\"box-host\",\"describe\",Se)})},j=()=>se(()=>{let q=e.readScreenLock();return q===\"unknown\"||(a=q===\"locked\",o!==null&&(a===o.isLocked||e.nowMs()-o.atMs>v7e)&&(o=null)),o?.isLocked??a}),te=async q=>{let V=b,K=await q.locate();if(K.kind===\"running\")return K.connection;if(V===b){if(u=!1,s.isBoxKeptAsleep=!0,j(),t===\"live\")return await q.connect();U(D(),\"hibernated\")}throw t===\"away\"||t===\"away-parked\"?new vm:new ov},Q=async q=>{let V=b,K=y,_e=await te(q);return V!==b||(u=!0,(t===\"live\"||t===\"following\"||t===\"parked\")&&U(D(),\"running\"),m!==void 0&&K===y&&(m=void 0,j())),_e},G=y7e(()=>`${b}:${y}`,q=>Q(q)),Z=async q=>{if(j(),t===\"live\")return await G(q);if(t===\"away-parked\")throw new vm;let V=await q.describe();if(O({kind:\"described\",result:V.kind})===\"away-parked\")throw new vm;return V.kind===\"running\"?V.connection:await q.connect()},J=async(q,V)=>{let K=t===\"parked\"||t===\"away-parked\";if(V.kind===\"running\"&&!K)return V.connection;if(t===\"live\")return await G(q);throw t===\"away\"||t===\"away-parked\"?new vm:new ov};return{state:()=>t,parksUntilNeeded:P,isKeptAsleepByBackend:()=>s.isBoxKeptAsleep,isLive:()=>t===\"live\",hasBeenAway:()=>i&&e.gates().awayPark,parkMode:()=>Tle(e.gates()),refresh:j,noteWindowFocused:q=>{N(q,()=>e.nowMs()),j()},noteSuspended:q=>{n=q,j()},noteScreenLocked:q=>{o={isLocked:q,atMs:e.nowMs()},se(()=>q)},noteRosterCensus:q=>{s.roster=q,w()&&j()},noteAccountScope:q=>{if(q===d)return;d=q,s.roster=\"unknown\",b+=1,u=!1;let V=P();s.isBoxKeptAsleep=!1,V&&(m=void 0,le(),j())},noteComputerOpen:q=>{c=q,q&&(y+=1),P()&&j()},noteIntent:(q=e.nowMs(),V={})=>{P()&&(V.boxFoundAsleep===!0&&(u=!1),!u&&(m=q+WRn,y+=1,j()))},noteBoxRunning:async()=>{P()&&(le(),j(),await me())},guard:q=>{let V=y7e(()=>String(b),Me=>Me.connect()),K={connect:()=>V(q),describe:()=>q.describe(),locate:()=>q.locate()};return R=K,async(Me=\"gateway\")=>{if(!P())return await Z(K);let ce=b,Se=await _e(Me);return Me===\"gateway\"&&(v=ce),Se};async function _e(Me){for(;;){if(j(),t===\"live\")return await G(K);if(t===\"away-parked\")throw new vm;if(t===\"parked\"&&J8e[Me]===\"background\")throw new ov;let{seq:ce,described:Se}=await L(K),De=U(ce,Se.kind);if(De===null){if(E>ce||t===\"following\"&&Se.kind!==\"running\")continue;return await J(K,Se)}if(De===\"away-parked\")throw new vm;if(De===\"parked\")throw new ov;return Se.kind===\"running\"?Se.connection:De===\"live\"?await G(K):await K.connect()}}},isRosterFromCurrentAccount:()=>v===b}}function ewn(e){let t=m=>e.experiments.checkFeatureGate(m,{disableExposureLog:!0}),n=\"settled\",r=\"live\",o,a=()=>{o?.notePhase(JRn(d.state(),n))},i=()=>({awayPark:t(E7e),presentPark:t(b7e)}),s=(m,y)=>{let h=S=>{(0,Sj.reportDesktopEdgeFailure)(\"coordinator-port\",m,S)};try{y().catch(h)}catch(S){h(S)}},d=XRn({gates:i,isWindowFocused:e.isWindowFocused,readScreenLock:e.readScreenLock,systemIdleMs:e.systemIdleMs,nowMs:e.nowMs,onChange:m=>{let y=r;r=m,c.noteGateMayHaveChanged(),y===\"parked\"&&m!==\"away-parked\"&&s(\"network-return\",()=>e.coordinator.noteNetworkRe"
+    },
+    {
+      "id": "STATIC-05",
+      "artifact_member": "dist/electron-main/main-app.cjs",
+      "member_sha256": "62dc52adadb75adff886e8dc04a2a4e96a40b286e3eb5535f8f5b647750e64cd",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        3119500,
+        3120750
+      ],
+      "claim": "Server-backed dispatch handles getAgentAutomations, deleteAgentAutomation, setAgentAutomationEnabled and webhook dispatch. Other generic methods can route onward; no standalone scheduling CLI established.",
+      "source_excerpt": "Roster\":return qn(L.method,()=>y());case\"deleteAgent\":return await S(L.args);case\"getAgentAutomations\":return qn(L.method,()=>h.list(L.args));case\"getAgentTasks\":return qn(L.method,async()=>b(await E.listGrokBotAgentTasks({agentId:L.args.agentId,includeRecentlyDone:!0})));case\"markAgentTaskDone\":return qn(L.method,async()=>b(await E.markGrokBotAgentTaskDone({agentId:L.args.agentId,taskId:L.args.taskId})));case\"markAgentTaskRead\":return qn(L.method,async()=>b(await E.markGrokBotAgentTaskRead({agentId:L.args.agentId,taskId:L.args.taskId,entryId:L.args.entryId})));case\"setAgentTaskPinned\":return qn(L.method,async()=>b(await E.setGrokBotAgentTaskPinned({agentId:L.args.agentId,taskId:L.args.taskId,pinned:L.args.isPinned})));case\"deleteAgentAutomation\":return qn(L.method,()=>h.remove(L.args));case\"getAutomationWebhookCredential\":return qn(L.method,()=>h.credential(L.args));case\"runAutomationWebhook\":return qn(L.method,()=>h.runWebhook(L.args));case\"setAgentAutomationEnabled\":return qn(L.method,()=>h.setEnabled(L.args));case\"listAccountAutomations\":return qn(L.method,()=>h.listAccount(L.args));case\"getMainAgent\":return qn(L.method,()=>v.get());case\"setMainAgent\":return qn(L.method,()=>v.set(L.args));case\"ensureDefaultMainAgent\":return qn"
+    },
+    {
+      "id": "STATIC-06",
+      "artifact_member": "dist/electron-main/main-core.cjs",
+      "member_sha256": "29a86eb2127fff2856334e3e14b448ef0f67786ae0fccd45c5c5737a9c9ba2b4",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        353147,
+        354010
+      ],
+      "claim": "Data-root default .grokbot and overrides SAND_DATA_ROOT / SAND_USER_DATA_DIR; settings and local permissions live below resolved data root. No user env values read.",
+      "source_excerpt": "env.SAND_LAB===\"1\")}var Vo=\"SAND_DATA_ROOT\",Vue=\".grokbot\",Cu=\"SAND_USER_DATA_DIR\",Y1=\"sand-data\",Qg=\"/home/box\",Z1=`${Qg}/${Y1}`,Jg=`${Qg}/agent-data`,$b=`${Qg}/reference`,f6e=`${Qg}/sand-reference`,$ue=\"debugging-the-box.md\",zue=\"app-ui.md\",Hue=\"app-actions.md\",m6e=`${$b}/${$ue}`,g6e=`${$b}/${zue}`,S6e=`${$b}/${Hue}`;function ku(e=process.env,t=process.cwd()){let n=e[Cu]?.trim();return n==null||n.length===0?null:(0,Dt.isAbsolute)(n)?n:(0,Dt.resolve)(t,n)}function eS(e=(0,wi.homedir)()){return(0,Dt.join)(e,Vue)}function zb(e=(0,wi.homedir)()){return(0,Dt.join)(e,\".cursor\",\"sand\")}function Du(e=process.env){let t=e[Vo]?.trim();return t!=null&&t.length>0&&(0,Dt.isAbsolute)(t)?t:null}function De(e=(0,wi.homedir)()){let t=Du();if(t!=null)return t;let n=ku(process.env);if(n!=null)return(0,Dt.join)(n,Y1);let r=K1();return r===\"sand\"?eS(e):(0,Dt.join)(e,\".c"
+    },
+    {
+      "id": "STATIC-07",
+      "artifact_member": "dist/electron-main/main.cjs",
+      "member_sha256": "31606ee3494936ac36ba325e659471a1994d52f82bcd6f37af28aec39a4e9e2c",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        2210,
+        2450
+      ],
+      "claim": "Desktop userData/sessionData defaults under Electron appData/appName unless isolated override. This is path construction, not observed runtime location.",
+      "source_excerpt": "var Y=f(require(\"node:path\"),1);function Be(e,t){e.setPath(\"userData\",t),e.setPath(\"sessionData\",t)}function J(e){Be(e,Y.default.join(e.getPath(\"appData\"),e.getName()))}var L=class extends Error{constructor(t){super(t),this.name=\"SandInvari"
+    },
+    {
+      "id": "STATIC-08",
+      "artifact_member": "dist/electron-main/main-core.cjs",
+      "member_sha256": "29a86eb2127fff2856334e3e14b448ef0f67786ae0fccd45c5c5737a9c9ba2b4",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        422440,
+        422609
+      ],
+      "claim": "Shipped localized notification text only; not evidence this notification occurred.",
+      "source_excerpt": "n't save this file\"],\"jpctdh\":[\"View\"],\"kQee2Z\":[\"Routine Sync Failed\"],\"kXR61l\":[\"Could not reach Cursor to check your teams\"],\"kfhxGe\":[\"You can close this tab\"],\"kwSc"
+    },
+    {
+      "id": "STATIC-09",
+      "artifact_member": "dist/electron-main/main-core.cjs",
+      "member_sha256": "29a86eb2127fff2856334e3e14b448ef0f67786ae0fccd45c5c5737a9c9ba2b4",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        415143,
+        415328
+      ],
+      "claim": "Shipped localized notification text only; not evidence this notification occurred.",
+      "source_excerpt": "y team admin\"],\"Ofh1Nm\":[\"Disk Saver\"],\"OlsE6e\":[\"Routines paused while you were away\"],\"OmIBpz\":[\"Connect \",[\"list\"]],\"OqK50H\":[\"SuperGrok Lite\"],\"P+aYt0\":[\"Schedule \",[\"meeting\"]],\"P1"
+    },
+    {
+      "id": "STATIC-TEXT-428423",
+      "artifact_member": "dist/electron-main/main-core.cjs",
+      "member_sha256": "29a86eb2127fff2856334e3e14b448ef0f67786ae0fccd45c5c5737a9c9ba2b4",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        428363,
+        428973
+      ],
+      "claim": "Shipped notification text only; possible semantics, not a current runtime failure.",
+      "source_excerpt": "\"],\"xhZ8Oc\":[\"Grok Bot couldn't sync this agent's routines. Event routines keep running locally when safe, but scheduled routines may be delayed while Grok Bot retries.\"],\"xkbxrl\":[[\"description\"],\" on your local computer\"],\"xsgjYh\":[\"A team admin has to finish Grok Bot setup before members can send messages\"],\"y54UoK\":[\"Message in Slack channels and DMs (coming soon)\"],\"yC84FD\":[\"Make a team copy\"],\"ydzS9x\":[\"Exit\"],\"yfoxrC\":[\"needs a card to book on \",[\"provider\"]],\"ykEtXZ\":[\"Weekly usage\"],\"yv/caR\":[\"Audits disk usage on Grok Bot's computer and proposes safe cleanup for approval\"],\"yys/x+\":[\"Approve "
+    },
+    {
+      "id": "STATIC-TEXT-406279",
+      "artifact_member": "dist/electron-main/main-core.cjs",
+      "member_sha256": "29a86eb2127fff2856334e3e14b448ef0f67786ae0fccd45c5c5737a9c9ba2b4",
+      "range_kind": "Unicode code point offsets, zero-based, half-open; not bytes or UTF-16",
+      "range": [
+        406219,
+        406829
+      ],
+      "claim": "Shipped notification text only; possible semantics, not a current runtime failure.",
+      "source_excerpt": "res; keeping the session.\"],\"2hjDEV\":[\"New Bot\"],\"2pfw/p\":[\"Grok Bot couldn't move to Applications\"],\"2wRobj\":[\"Grok Bot is not available for this account\"],\"2yk8qQ\":[\"Pick my look\"],\"2z3X8R\":[\"Handling it\"],\"3/XRac\":[\"Not Now\"],\"30fnkZ\":[[\"description\"],\" with \",[\"serverDisplayName\"]],\"36jW3P\":[\"Your organization's Microsoft 365 admin needs to approve this app before you can connect\"],\"3BGETl\":[[\"count\",\"plural\",{\"one\":[\"#\",\" text file\"],\"other\":[\"#\",\" text files\"]}]],\"3FSCRg\":[[\"name\"],\" was added to the chat\"],\"3V3zFv\":[\"See Options\"],\"3X6WyC\":[\"Background task follow-up failed\"],\"3Y7dkO\":[\"Cancellin"
+    }
+  ],
+  "conclusions": [
+    {
+      "kind": "observed-static",
+      "text": "Desktop exposes backend-mediated automation/routine list/toggle and server-supplied nextRun metadata. Enabled and nextRun fields are configuration/readback, not proof of a queued or completed execution."
+    },
+    {
+      "kind": "bounded-inference",
+      "text": "Backend-mediated readback and absence of a local cron evaluator in inspected application routines adapters support remote scheduling control; exact cloud scheduler engine, dispatch queue, retry windows and current execution are not established from this artifact."
+    },
+    {
+      "kind": "unknown",
+      "text": "Cause of reported 15:07 estimate vs first natural visible feedback 15:21:18 cannot be attributed to sync failures, park gates, timezone, or flexible timing by this static pass."
+    }
+  ],
+  "runtime_note": "Root reports a later UI refresh observed first natural feedback at 15:21:18; this report makes no independent runtime observation and preserves initial failure-to-observe as historical.",
+  "tests": "No behavior change; extraction-only integrity and source identity recorded, no tests of app behavior executed."
+}

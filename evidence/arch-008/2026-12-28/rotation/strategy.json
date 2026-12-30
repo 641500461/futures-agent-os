@@ -1,0 +1,306 @@
+{
+  "task": "ARCH-008",
+  "mode": "pure_script",
+  "recorded": "2026-12-28T11:11:46+08:00",
+  "base": "8ade4bf",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "first_lh": "2021-01-11",
+  "capital": 1000000,
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "inputs": {
+    "kind": "CLOSED_ARCHIVE",
+    "scope": "../../2026-12-23/specialized/use.json",
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "simulation_promotion": false,
+    "order_authority": false,
+    "limits": "Read main and PP later only. Same 62 session warmup, prior mapping, 1m/5m checks, exchange dates, fee schedule and stop logic. Rebuild 15m, morning hour, daily and completed weeks. No ticks. No weekly inputs. Stop on denial, pause, quota or withdrawal. One read session at a time."
+  },
+  "policy": "All dates already used. New diagnostic rules with frozen positive and negative controls. No strategy promotion, no LLM review, no trading or service changes. Names, thresholds and filters below are research assumptions.",
+  "risk": "One lot per isolated 1M CNY account. Risk ceiling as fraction of lower of flat equity and initial capital, 5000 CNY by default. Focus PP 1500, LH 10000, CU 5000. Six shared rules additionally at 5000 on PP and LH only for equal-budget breadth. No risk selection. Stop 0.8 previous ATR14 rounded up (at least four ticks). Reserve adverse two ticks each way plus stressed fees and opening margin. Night exits on actual old contract. No stacking or same-session reentry.",
+  "tiers": {
+    "DCE.pp": 1500,
+    "DCE.lh": 10000,
+    "SHFE.cu": 5000
+  },
+  "equal": 5000,
+  "definitions": {
+    "common": "At 10:00 d is morning return sign. b is d when a break of yesterday high/low in direction d with final quarter not opposing. Narrow = previous 20 closes CV ranked <=12/40. u requires signed change since previous close equal to last quarter sign, both nonzero. Trend candidate = u crossing prior 20 closing extremes. Reversal candidate = u against prior 5d change of at least one ATR when recovering on u side of yesterday close. Efficiency = absolute 20d move / 20 absolute daily moves, 0 on flat history. Strong = efficiency >= 0.30. Agree = 20d move and completed weekly trend both nonzero and same direction. No adjustment after results.",
+    "retest": "Break b first. On the breakout side of prior day high/low, consider successive completed 15m candles after 10:00 through 11:30. A low (short: high) within or through 0.1 ATR of the level arms a retest. A close beyond the level against b by more than 0.1 ATR invalidates. First armed close strictly back outside in direction b with strictly supportive candle confirms. Tolerance rounded up to ticks. Empty bar ends attempt. Pre-10 variant requires an earlier completed quarter close outside, then the same retest strictly later within first hour, still b at 10:00. Pre-10 decision made only at 10:00. First confirmation only. Use its own last close as price reference. Earliest open >=15 wall minutes later on the session's quarter grid, delay one more tradable quarter. Never inspect the fill to choose the signal.",
+    "pp": "P0 uses same-contract main versus next 1/5/9 month. First hour, 20d, completed week and 10:00 spread signs agree and last 5d spread change agrees or flat. Persistent means 4/5 completed spreads same sign. First week session is the actual first exchange session of that ISO week, no catch-up. Only main traded.",
+    "trading": "Protect on touch or adverse gap and trail at two initial distances using previous day-end water. Close old contract at first liquid opening on main change, due age or last session at 14:45. Reject no volume or open beyond 0.25 ATR rounded up, at least two ticks. Price in integer fen. One adverse tick each side plus project fees, stress two and fee multiplier 2 (iron 4). No offset."
+  },
+  "common": {
+    "B0": [
+      "收缩后直接突破",
+      8,
+      "b and narrow"
+    ],
+    "B1": [
+      "收缩突破再回踩",
+      8,
+      "B0 followed by confirmed post-10 retest"
+    ],
+    "B2": [
+      "突破后回踩",
+      8,
+      "b followed by confirmed post-10 retest, irrespective of narrow"
+    ],
+    "T0": [
+      "二十日突破",
+      8,
+      "trend candidate"
+    ],
+    "T1": [
+      "按趋势效率切换",
+      8,
+      "strong: trend candidate, otherwise reversal candidate"
+    ],
+    "L0": [
+      "每周首日顺势",
+      20,
+      "first session with d, 20d and week aligned. No catch-up"
+    ]
+  },
+  "special": {
+    "SHFE.cu": {
+      "C0": [
+        "普通突破",
+        8,
+        "b"
+      ],
+      "C1": [
+        "首小时内回踩",
+        8,
+        "b with pre-10 confirmation"
+      ],
+      "C2": [
+        "两时段回踩",
+        8,
+        "C1 if present else B2"
+      ],
+      "C3": [
+        "收缩后两时段回踩",
+        8,
+        "C2 and narrow"
+      ]
+    },
+    "DCE.lh": {
+      "H0": [
+        "强趋势单独执行",
+        8,
+        "T1 strong branch only"
+      ],
+      "H1": [
+        "震荡反转单独执行",
+        8,
+        "T1 weak branch only"
+      ],
+      "H2": [
+        "按日周一致性切换",
+        8,
+        "if agree take aligned trend candidate, otherwise reversal"
+      ],
+      "H3": [
+        "趋势或假突破收复",
+        8,
+        "if strong take trend candidate, else u recrossing prior 20-close boundary from outside during first hour"
+      ]
+    },
+    "DCE.pp": {
+      "P0": [
+        "月差与周线",
+        12,
+        "P0 reference"
+      ],
+      "P1": [
+        "月差延长持有",
+        20,
+        "P0 conditions"
+      ],
+      "P2": [
+        "持续月差",
+        20,
+        "P1 and persistent"
+      ],
+      "P3": [
+        "每周首日月差",
+        20,
+        "P1 and L0"
+      ],
+      "P4": [
+        "月差状态新启动",
+        20,
+        "P1 and fewer than 4 of previous 5 spreads aligned"
+      ],
+      "P5": [
+        "双周期价差趋势",
+        20,
+        "P1 and positive signed 20-session spread change"
+      ]
+    }
+  },
+  "other": "One additional variant X per other market, same direction and time as the named parent. Use the dated profile from spread/rules.json.",
+  "profiles": {
+    "CZCE.CF": [
+      "T1",
+      "crop",
+      "春秋窗口切换"
+    ],
+    "DCE.c": [
+      "B2",
+      "volume",
+      "放量突破回踩"
+    ],
+    "SHFE.fu": [
+      "T1",
+      "late",
+      "夜盘末段确认"
+    ],
+    "SHFE.au": [
+      "B2",
+      "weekly",
+      "顺周线回踩"
+    ],
+    "DCE.i": [
+      "B2",
+      "participation",
+      "放量增仓回踩"
+    ],
+    "DCE.m": [
+      "T1",
+      "micro",
+      "尾盘方向确认"
+    ],
+    "DCE.y": [
+      "T1",
+      "weekturn",
+      "上周方向与放量"
+    ]
+  },
+  "primary": {
+    "SHFE.cu": "B1",
+    "DCE.lh": "T1",
+    "DCE.pp": "P2"
+  },
+  "pairs": [
+    [
+      "B0",
+      "B1"
+    ],
+    [
+      "B2",
+      "B1"
+    ],
+    [
+      "T0",
+      "T1"
+    ]
+  ],
+  "additional_pairs": {
+    "SHFE.cu": [
+      [
+        "C0",
+        "B2"
+      ],
+      [
+        "C0",
+        "C2"
+      ],
+      [
+        "B0",
+        "C3"
+      ],
+      [
+        "B1",
+        "C3"
+      ]
+    ],
+    "DCE.lh": [
+      [
+        "H0",
+        "T1"
+      ],
+      [
+        "H1",
+        "T1"
+      ],
+      [
+        "T0",
+        "H2"
+      ],
+      [
+        "T1",
+        "H3"
+      ]
+    ],
+    "DCE.pp": [
+      [
+        "P0",
+        "P1"
+      ],
+      [
+        "P1",
+        "P2"
+      ],
+      [
+        "L0",
+        "P3"
+      ],
+      [
+        "P1",
+        "P3"
+      ],
+      [
+        "P1",
+        "P4"
+      ],
+      [
+        "P1",
+        "P5"
+      ]
+    ]
+  },
+  "selection": "Annual decisions 2023-2026 based strictly on closed history through prior year. Local walk at designated budget over own rules using prior robust ex-best / drawdown criterion and eligible 10 training trades in base with positive ex-best and no safety failures across base/stress/delay. Cross-market transfer at equal 0.50% uses only six common rules, other nine markets and earlier years. Rank rules by count of eligible peers, then median robust ratio over all nine (ineligible score zero), then lexical. Require at least five eligible peers or stay cash. Re-evaluate all years including cash. Prior history already explored.",
+  "inference": {
+    "fixed": 93,
+    "walk": 20,
+    "accounts": 113,
+    "pairs": 51,
+    "costs": [
+      "base",
+      "stress"
+    ],
+    "critical": "Keep existing execution/season/annual/risk checks. Also require positive net ex best year and after removing best year then top three remaining gains in both cost cases. Correct synchronized circular blocks 10/20/40 sessions (200000 each) for all accounts and separately for the two-cost pair family. Wider stress 5000. Keep untouched weekly samples separate. Report failures without retuning.",
+    "breadth": "Fixed .50% accounts of each common rule, ten vs other seven. Aggregate net and sign breadth, year concentration, leave-one-market-out and simultaneous calendar inference, no pooling of capital or claims of independence. Shared capital comparison one unit at a time, six common rules, on 3 / other 7 / all 10 at .50%. Prioritize smallest plan risk, then product lexically, before reading fills. Never replace rejected fills. Diagnose competition using largest plan risk then lexical as adverse control.",
+    "widths": [
+      10,
+      20,
+      40
+    ],
+    "draws": 200000,
+    "wider": 5000
+  }
+}

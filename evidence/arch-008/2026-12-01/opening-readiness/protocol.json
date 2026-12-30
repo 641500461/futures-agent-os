@@ -1,0 +1,13 @@
+{
+  "version": "lh-opening-two-bucket-warmup/1",
+  "purpose": "Falsifiable offline opening readiness only: does fixed90second wait recover sufficient two consecutive same-session60s quote buckets comparedwith5seconds? No economics,model orQ4 qualification.",
+  "instrument": "DCE.LH2701",
+  "source": "Existing327323-rowhistoricalL1CSV, same14observedtradingdates anddatedminute-parser continuousphases09:00-10:15,10:30-11:30,13:30-15:00. No providerrequest orproduction/source/accountcall.",
+  "cutoff_seconds": [5, 90, 120],
+  "primary": "Opening+5seconds versus+90seconds;fixed+120sensitivitydeclaredbeforecounts,notsearchedforbestdelay.",
+  "selection": "Atcutoff strictlyincludeeventtimestamps<=cutoff and>=EXACTcurrentphasestart. Historicaleventtime assumesavailability/localreceipt time. Validfinitepositive tick5 bid/ask withbid<=ask andnonnegativesizes,matchingadapterquoteformat. RetainlatestactualrowperUTCminutebucket;currentpartialminuteallowed,neverinventrecords,reusepriorphase orforward-fillmissingminute. Price/sizechecksareformatonly,notQ4certification.",
+  "predicate": "UseactualcurrentStrategyDataRegistry+DataRequirement(fieldquotes,duration60,min_samples2,max_age90),freshpreviouspaironrollover mode. SnapshotconstructedRESEARCHONLY inadapterdeclaredRAM-format envelope solelytoexerciseexistingpredicate;stringsarenotgenuinecurrentRAMqualification. Needtwolatestconsecutivesamephasebuckets andactualeventlatestage<=90. Separatelyreportlatestage<=30freshness-only,notexecution-readiness.",
+  "output": "Peropeningphase,date,cutoff,rowcounts,bucketcounts,consecutiveness,latestage,statusandgaps;compactaggregate readinesscount,rootinput/predicatehashes,minimaltests. No rowlevelpricesinrepohistoricaloutputs. Completeconstructedrecordpayloads onlylocal.runtime withhashifpersisted.",
+  "falsifier": "90secondrepairnotprovenasgeneralguaranteeifphasehasmissing/latefirstquotes,staleevents,onlyonebucketoradapterreject. Reportallfailuresunchanged. 120secondresultdoesnotauthorizechanging90.",
+  "boundary": "Onefixedresearchdesignonly. No runtimesource/docs edits,no modelcalls,no simulatedproduction/noorders/noaccountwrite. Eventtimeapproxavailabilityandmissingdynamicbands/calendar-health provenanceprecludeQ4ownerreadinessproof. LHonly,no directI2701claim orliveschedulingSLA. AssignedGPT-6.1Sol/medium;hostactualmodel/effortifnotexposedNOT_EXPOSED."
+}

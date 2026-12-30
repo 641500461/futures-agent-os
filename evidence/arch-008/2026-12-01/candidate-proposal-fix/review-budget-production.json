@@ -1,0 +1,39 @@
+{
+  "status": "DEPLOYED_CONTROL_RESTORED_PENDING_NATURAL_VERIFICATION",
+  "local_resume_at": "2026-12-01T18:29:31.277033+08:00",
+  "generation": 25,
+  "binding_version": 13,
+  "main_pid": 35051,
+  "current_review_budget_mode": "BOUNDED_170_WITH_SYNTHESIS_RESERVE",
+  "quote_window_boundary_mode": "FRESH_PREVIOUS_PAIR_ON_ROLLOVER",
+  "profiles_identical": true,
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "same_frozen_input_provider_trials": 2,
+  "successful_trials": 2,
+  "checked_installation_contract_tests": 113,
+  "full_contract_regression_passed": 2301,
+  "existing_skips": 2,
+  "architecture_status": "IN_PROGRESS",
+  "execution_readiness": "NOT_CERTIFIED",
+  "natural_readback": {
+    "observed_at": "2026-12-01 10:29:53.676312+00:00",
+    "generation": 25,
+    "resume": "2026-12-01 18:29:31.271269+08:00",
+    "producer_state": "ACTIVE",
+    "terminal_runs_by_instrument": {},
+    "candidates": 0,
+    "owner_intents": 0,
+    "simulated_orders": 0,
+    "runs": [],
+    "read_only": true,
+    "rows_capped_at": 200
+  },
+  "independent_production_review": {
+    "file": "review-budget-independent-production.json",
+    "sha256": "24a6a0f2fa0587761d34a4489f6e4845831bf0c09ef07493d74a3b5f0a0ec6c0"
+  },
+  "source_revision_base": "ed076e5",
+  "coordinating_model_exact": "NOT_EXPOSED",
+  "coordinating_effort": "NOT_EXPOSED"
+}

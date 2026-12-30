@@ -1,0 +1,21 @@
+{
+  "mode": "diagnostic-only",
+  "task": "ARCH-008",
+  "reason": "Check whether sharing a limited pool of cash among the three products reduces the year and trade concentration of the same signals. Decide before the first joint P&L report. No search for a preferred priority and no change in weekly coverage.",
+  "from": "2023, matching the four separately sealed annual decisions. Every book starts empty with CNY 1m. Preserve year-end exits, prior delivery, costs, risk, reserve, single-lot thresholds, and no same-day reentry.",
+  "sets": {
+    "parent": [
+      "H0-10000",
+      "F1-1500",
+      "C0-5000"
+    ],
+    "anchor": [
+      "H1-10000",
+      "F3-1500",
+      "C1-5000"
+    ],
+    "walk": "Use each year's preselected single-product choices with their budgets. Cash choices cannot fill."
+  },
+  "orders": "All six fixed permutations of DCE.lh, DCE.pp, SHFE.cu are sensitivity checks. One unit in total can occupy capital. For each day when flat, select the first triggered, budget- and reserve-qualified plan in the permutation using only 10:00 facts. No fallback after a missed price or no volume. No admission on an exit day. Future paths cannot change that selection. Same priority for all years, no best-priority picking.",
+  "evaluation": "All 18 accounts, 11 scenarios (legging is an identity), count jointly with 129 predeclared accounts when inferring on this supplement. Keep the 5000 sensitivity. Apply prior adaptive grade, drop best year and top three trades separately in both base and stress. A group survives only if all permutations survive. Report minimum, median and maximum, contribution of each product, absence of one market via subtracting contributions and via re-running the remaining two, and worst 252-day windows. Leave-one-out diagnostics carry no gate or selection."
+}

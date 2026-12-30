@@ -1,0 +1,75 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "READ_ONLY_PRODUCT_RULE_PREFLIGHT_NOT_RELEASE_APPROVAL",
+  "reviewed_at": "2026-10-07 Asia/Shanghai",
+  "execution_model": "GPT-6 Astra",
+  "reasoning_effort": "NOT_EXPOSED",
+  "independent_review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "result": "CONFIRMS_NO_OPEN_RELEASE_APPROVAL",
+    "scope": "Read-only field-by-field comparison of official product rules, holiday notice, September fee schedule, October adjustment table and local v4 rules. The first attempt failed at model capacity; the retry completed. No production release was reviewed or approved."
+  },
+  "supplemental_limit_notice_review": "The January 26 AG2612 daily opening notice was checked by the coordinator after the independent review; any use in a release requires a later-notice check and independent release review.",
+  "sources": [
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829961.html",
+      "effective_from": "2026-01-01",
+      "instrument": "SHFE.ag2612",
+      "confirmed": {
+        "multiplier_kg_per_lot": 15,
+        "tick_cny_per_kg": 1,
+        "december_last_trading_day_rule": "15th, postponed for statutory holidays",
+        "general_client_position_limit_before_delivery_minus_one_month_lots": 9000,
+        "general_client_position_limit_delivery_minus_one_month_lots": 2700
+      }
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829960.html",
+      "effective_from": "2026-01-01",
+      "instrument": "SHFE.au2612",
+      "confirmed": {
+        "multiplier_g_per_lot": 1000,
+        "tick_cny_per_g": "0.02",
+        "december_last_trading_day_rule": "15th, postponed for statutory holidays",
+        "general_client_position_limit_before_delivery_minus_one_month_lots": 9000,
+        "general_client_position_limit_delivery_minus_one_month_lots": 2700
+      }
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "finding": "For the October 8 reopening session, AG2612 general margin is 22 percent and price band is 20 percent; gold general margin is 18 percent and price band is 16 percent. Later margin reversion is conditional on settlement. These bands do not substitute for the first qualified exact-contract Q4 absolute limits."
+    },
+    {
+      "url": "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202609/W020260907546306371101.xlsx",
+      "finding": "The September base futures trading fee schedule lists silver at 0.05 per mille and gold at CNY 20 per lot, with special contract provisions deferred to notices and settlement tables. This does not establish exact AG2612/AU2612 open, close or close-today rates for October 8."
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202601/t20260126_830244.html",
+      "finding": "The January 26 notice explicitly sets AG2612 non-hedging intraday opening maximum at 800 lots from the January 27 trading day. This is a source-backed ceiling, but later changes must be rechecked before an October release. The old local 500-lot daily open cap is stricter, not the published figure."
+    }
+  ],
+  "local_rule_comparison": {
+    "current_release_version": 4,
+    "valid_until_exclusive": "2026-10-01",
+    "ag2612_october_position_limit_lots": 2700,
+    "au2612_october_position_limit_lots": 5000,
+    "both_open_allowed": false,
+    "both_new_open_forbidden_from": "2026-09-29",
+    "finding": "The AG position limit of 2700 belongs to the delivery-minus-one-month stage rather than the general October stage; the AU position limit of 5000 has no support in the cited product rule. Both are below the October client ceiling, but are not official October values. The local AG daily opening cap of 500 is below the 800-lot January notice and should be labeled as an operator cap, pending a later-notice check. The September 29 delivery restriction is a conservative close-only profile, not a verified October 8 delivery rule. The old AU fee of CNY 10 per lot also differs from the September base schedule of CNY 20 per lot; exact-contract exceptions remain unknown. This check does not approve any replacement release."
+  },
+  "remaining_release_gates": [
+    "Verify exact-contract October 8 open, ordinary close and close-today fees from an effective source.",
+    "Review exact-contract delivery dates, AU daily quantity controls, any later AG2612 daily-limit notices and all other economic fields before OPEN.",
+    "Verify October 8 and next trading day's effective margin; holiday reversion is conditional on settlement.",
+    "Approve Tq same-batch daily price-limit source policy and observe the first qualified October 8 Q4 quote.",
+    "Independently review any candidate release before activating it."
+  ],
+  "production_effect": "NONE; production database, launchd service, Bot, account control and runtime rule files were not changed",
+  "verification": {
+    "make_check": "PASS; 2 schema, 1 unit, 20 property and 1145 contract tests; mypy 199 source files",
+    "scan_note": "The first run found full hash values in two earlier Evidence files. They were shortened to eight-character prefixes without changing the underlying configuration or historical findings; the final make check passed."
+  },
+  "field_acceptance": "NOT_MET"
+}

@@ -1,0 +1,59 @@
+{
+  "status": "STAGED_NOT_STARTED_REQUIRES_INDEPENDENT_REVIEW_AND_ACTUAL_G16_RESUME",
+  "scope": "BOUNDED_PARTIAL_NOV6_NIGHT_NOT_FULL_TRADING_DAY",
+  "script": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-06/night-observer/observer.py",
+  "cadence_seconds": 60,
+  "stop_at": "2026-11-07T02:40:00+08:00",
+  "max_rows": 400,
+  "max_sample_bytes": 67108864,
+  "max_preserved_quote_bytes": 134217728,
+  "max_consecutive_errors": 5,
+  "database_mode": "ENFORCED_SELECT_ONLY_REPEATABLE_READ",
+  "activation_or_provider_calls": false,
+  "since_and_generation": "REQUIRED_ACTUAL_G16_POST_CANONICAL_RESUME_READBACK; do not use forecast as proof",
+  "command_template": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-06/night-observer/observer.py",
+    "--run",
+    "--generation",
+    "ACTUAL_G16",
+    "--config-version",
+    "ACTUAL_INSTALLED_FULL_CONFIG_VERSION",
+    "--since",
+    "ACTUAL_G16_UPDATED_AT",
+    "--database-env-file",
+    "/Users/qiu/work/futures-agent-os/.runtime/arch008-research-inputs/refresh-db.env"
+  ],
+  "refs": [
+    "all4launchdlabels/PIDs/state",
+    "exactgen/configproducerpin",
+    "currentnativebarcatalog/proposals/experimentrefs",
+    "MainfullSnapshot/selectedbinding/learninginputrefs",
+    "canonicalownerintents/orders/fills/economics",
+    "REVIEW/FREEZE/results/consumptionrefs",
+    "separateresearchprofile/activation"
+  ],
+  "preservation": "Sample source_ref is often market_snapshot ID, so per-row copy may record unresolved ID. Explicit post-observation --run --preserve-recorded-quotes uses bounded120sec/1millionentries exact deterministic Q4snapshot-ID+asof matching and copies closure locally before7dayTTL; no nearbyquote substitution.128MiBtotalbound. Mustrun once afterobserver or beforeTTL, no falseclaim currentarchivealreadyexists.",
+  "tests": {
+    "offline": 10,
+    "format_lint": "PASS",
+    "isolated_SQL": "INHERITED_IDENTICAL_21_QUERY_ALLOWLIST_NOT_RERUN_NO_SQL_CHANGE"
+  },
+  "files": {
+    "evidence/arch-008/2026-11-06/night-observer/observer.py": "581faea",
+    "evidence/arch-008/2026-11-06/night-observer/test_observer.py": "c2974c8"
+  },
+  "model": "GPT-6.1 Sol",
+  "effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "observer_review_delta": [
+    "Ownerfilter now exact requested.plan.account_id plus pinnedworkflow claim and OPPORTUNITY_SCAN selectedbinding. Positive syntheticSQL fixture returnsnativeownerrow; wronggenerationexcluded.",
+    "Actualruntimeactivationstatusfieldreported.",
+    "Existingpartialdestinationrefusedbeforepreservedclaim.",
+    "Oversizesamplesincrementconsecutiveerrors; onlyvalidsizedsuccessresets."
+  ],
+  "expected_generation": 16,
+  "expected_config_prefix": "273b20d",
+  "research_config": ".runtime/arch008-research-inputs/provider-environment-v4/research-config.json",
+  "prestart_gate": "HOLD unless fresh independent readiness ACCEPT and actual canonical g16 ACTIVE plus guardedresume COMPLETED"
+}

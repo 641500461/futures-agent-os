@@ -1,0 +1,63 @@
+{
+  "status": "ACCEPT_CANDIDATE_FOR_CONTROLLED_SIMULATION_INSTALL_ONLY",
+  "reviewed_at": "2026-11-16T03:29:46.040353+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED",
+    "independent_of_implementation": true
+  },
+  "frozen_candidate_hashes": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36",
+    "tests/contract/test_arch_002_shadow.py": "7d7040bcc38eced67e05425cc54db98d7f118844a14cf30a5dd1ad528e015f5b",
+    "tests/contract/test_arch008_local_provider_deadline.py": "c6424cdcdffe05fcbf8be62d89df63744e80f0db72bae88a230c321591d00bd8"
+  },
+  "findings": [],
+  "mechanism_findings": {
+    "local_timer": "Explicit callback-observed event, stage and original exception type; no backend-disconnect/root-cause claim. Lock/finish_invocation freezes outcomes, late callback no-op. Elapsed wall time alone retained only as inference.",
+    "cleanup": "Known SDK/OS/runtime cleanup errors cannot replace successful receipt or primary invocation error.",
+    "usage": "No receipt on raised local timer remains unknown; returned receipt keeps actual observed usage. No invented token receipt.",
+    "required_role": "Known local timeout plus absence of usable required artifact deterministically DEFERs and records NOT_INVOKED synthesis; no invalid provider summary or fabricated required reviews.",
+    "optional_research": "Trusted policy-derived required roles exclude optional Regime/Research; their deadline cannot globally block independent quote contract.",
+    "normal_no_candidate": "Successful Strategy NO_TRADE/DEFER retains legitimate dependency skips and actual Main synthesis; not mistaken for local timeout."
+  },
+  "independent_validation": {
+    "new_edge_cases": 8,
+    "combined_specialty_tests": 48,
+    "result": "PASS",
+    "xml": "independent-tests.xml",
+    "reproduction": "probe-execution.json"
+  },
+  "worker_full_validation_reviewed": {
+    "passed": 1759,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "xml": "../deadline-repair/full-final-tests.xml",
+    "earlier_failures_preserved": "First 53 then 7 failures were isolated candidate root fixture-layout omissions; final stable layout all pass, no source/test delta to fix runtime."
+  },
+  "quality_limits": [
+    "Both changed sources pass targeted mypy; candidate/baseline full 250-source mypy have identical two existing JsonValue errors at tqsdk_quote_capture.py:340 and grok_simulation_runtime.py:902; not full type-check green.",
+    "Ruff/lint and formatting reviewed from worker logs; no global make-check claim."
+  ],
+  "qualification": "AST exact equality for ExpertProfile/prompt/schema plus no model/tool/budget/policy delta supports no new real qualification. ROOT must preserve/read back installed 14-profile identities and exact execution policy.",
+  "controlled_install_conditions": [
+    "Canonical pause, verify flat/zero working orders, guarded stop and prove old process exited before copying these exact frozen bytes.",
+    "Preserve installed producer/config/scope, authority, 14 profiles/receipts, execution policy, Mandate/risk/economic facts; do not broaden authorization.",
+    "Install tests with source and run appropriate repository checks, then restart and verify new actual process/source identity/readiness under existing guard before canonical resume.",
+    "Post-install ordinary natural runs remain separate evidence; pre-install retained runs cannot certify this timer candidate in field."
+  ],
+  "unresolved_scope": [
+    "No real provider call/recovery guarantee established by this offline mechanism review.",
+    "No new deadline candidate natural field acceptance yet.",
+    "ARCH-008 overall remains PENDING; current quote analysis is not long-term strategy research qualification or natural trade/learning closure."
+  ],
+  "reviewer_actions": {
+    "production_mutations": 0,
+    "database_connections": 0,
+    "real_provider_calls": 0,
+    "installation": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task": "ARCH-008",
+  "decision": "pure_script",
+  "timezone": "Asia/Shanghai",
+  "evaluation": [
+    "2021-01-04",
+    "2026-12-21"
+  ],
+  "lh": "2021-01-11",
+  "warmup": 62,
+  "research": "Entire history previously seen. Treat all results as exploratory. No candidate enters a simulation service. No future date or weekly score is used for fitting. No tuning after observing outcomes.",
+  "clock": [
+    {
+      "name": "open",
+      "cut": 570,
+      "life": 4,
+      "target_r": 3
+    },
+    {
+      "name": "lunch",
+      "cut": 825,
+      "life": 6,
+      "target_r": 3
+    },
+    {
+      "name": "close",
+      "cut": 870,
+      "life": 8,
+      "target_r": 0
+    }
+  ],
+  "signals": "Two product-specific hypotheses per decision. Evaluate both as swing, also morning and reopening as intraday. Skip ambiguous both-sided outcomes. Only a named, lagged main contract. Volume-weighted references use close times volume, not tick VWAP. One- and five-minute directions from yesterday's 14:45 checkpoint. Five-minute raw history also used for 15/60 windows. Last 61 native daily bars and completed calendar weeks only. No pre-2021 features or funding.",
+  "execution": "Enter at first 5m open exactly one bar after signal cutoff. Delay stress another 15 minutes. No chase beyond ceil(one third of final completed 15m range) ticks, at least one. Fixed forecast stop distance from signal close to adverse 15m edge plus one tick, minimum four. Trailing at end of each trading day two initial distances from best daily close. Morning and lunch targets three distances, close uncapped. Adverse opening gaps execute at open. Profit gaps capped at target. Simultaneous hits take the stop. Ignore zero-volume bars. Same-day time exit at 14:50 (14:45 or 14:55 sensitivity). Swing exit at first liquid open after 4/6/8 exchange dates, or first old-contract open on a roll, or 14:45 on last observed session of each year, whichever is earlier. Skip entries on roll and year-end dates. No same-day re-entry.",
+  "budget": "One lot, 1,000,000 CNY independent. Same project limits, position margin, adverse fees in fen, aged and same-day close at less favourable rate, no offset outside a funded ledger. Stress reserve uses 2 ticks and twice fees (4x iron ore fees), cap min(1,000 CNY, 0.1% equity). Each order pays at least one tick each side. Roll and year-end close, fees by each leg's trading date. 2026-12-22 fee assumptions held constant except soybean oil tick adjustment.",
+  "fixed": 100,
+  "adaptive": 50,
+  "learn": "At each year start 2023-26, independently per product, clock and holding style. Standardised linear ridge fitted only on prior complete calendar years for each side. Forecast counterfactual net divided by pretrade risk, clipped [-2,3] for training only. Labels on no matching trade are zero. Use eligible risk <= 1000 CNY and reserve <= initial capital. Require at least 120 observations per side and 2 prior years, shrinkage 0.25 x N with unpenalised intercept. Choose highest prediction above 0.05 only, cash if tied or not eligible. Never reselect for sensitivity cases. Include separate chronological rule selection control.",
+  "tests": "Fixed 100 comparisons and 50 fitted. Apply existing swing_statistics.screening and also require positive net after removing best three entries in the cost stress, no unresolved path or over-budget admission, no breach across nonreverse scenarios. Fitted variants require >=20 trades, 2 per year, 3/4 positive years, 2025 and 2026 positive and positive 2025-26 stress. Check sensitivity across hold length 75/125%, reverse, cost doubling, thin-volume wins zeroed, delays, and delayed higher costs. Non-tick deterministic controls. Preserve losses. One-sided circular block empirical lower bounds with widths 10,20 trading days including idle days and 100000 draws per width, family 150 and wider 1000 sensitivity for repeated research. Broader count is an allowance, not a census. Full pass does not imply promotion.",
+  "three_watch": "No refit or change to the three frozen weekly watchers. Track PP band and corn retake from 2026-12-24, fuel-vs-PP delayed single retry against its same-start comparator from 2026-12-25.",
+  "selection": "For each market at the start of each year 2023-26, compare only its ten fixed historical candidates on prior full years. Require 12 or more funded trades, at least two in each year, no breach in base or stress, positive base on at least two years, positive net after removing top three and positive net under both cost and delay separately. Pick the largest minimum of these three diagnostic nets per prior calendar day, then lexicographic ID. Stay in cash if no candidate. Apply selection unchanged to all current-year scenarios and do not use today's outcomes as features.",
+  "limit_target": "A favorable price must trade strictly beyond a target. A touch alone is insufficient.",
+  "sizing": "Entry risk for each side is the structural distance plus four ticks and elevated fees, rounded up as applicable. No auto resizing. Stops use the executed reference open before deducting adverse costs. Maximum slippage stress in ordinary cases two ticks each side, except actual gaps are worse.",
+  "ridge_features": "Exactly the FEATURES and TRAILING fields defined in session_collect.py. Scales and centers estimated on eligible training rows per side. Clip training and prediction features standardized to [-4,4]. Missing peer contributes 0 relative movement and an indicator. No candidate asks for outcomes before the direction and budget checks. Calendar-year ends settle all positions. 2026 means through 2026-12-21."
+}

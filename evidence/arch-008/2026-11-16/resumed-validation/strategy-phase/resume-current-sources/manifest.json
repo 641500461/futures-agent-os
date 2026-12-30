@@ -1,0 +1,94 @@
+{
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "active_until": "2026-12-10T16:00:00+00:00",
+  "scope": "main-lh-i-simulation",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.event-quote-pilot.plist",
+  "plist_sha256": "6ef074b0324aca4b279a41e3f6af8c65bc2d8841ec180f8511ffc24f32c9eeb8",
+  "program_arguments": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "-u",
+    "/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py",
+    "--main-config",
+    "/Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+  ],
+  "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+  "bundle": "58743a60d6d1cecce2ab26588c683c1dd0df014939679d83dfe5d8cea4474819",
+  "resume_request": "arch008-strategy7-20261116-resume",
+  "repository": "/Users/qiu/work/futures-agent-os",
+  "candidate": "/Users/qiu/work/futures-agent-os/.runtime/arch008-ram-pair-candidate",
+  "out": "/Users/qiu/work/futures-agent-os/evidence/arch-008/2026-11-16/resumed-validation/strategy-phase/resume-current-sources/execution",
+  "old_pid": 61463,
+  "original_pause": "arch008-strategy7-20261116-pause",
+  "control_request": "arch007:pause-new-open",
+  "database_name": "fao_maint003_pilot",
+  "config_version": "8ed7fff5ee3692de30c74ae48e5ac37e03b75a48903df2dd94eed5c872271119",
+  "lh_rule_sha256": "212a7c46395bd96a695b2b5200c2a097f1c1655f585d75ab5cfe4c19979c2a69",
+  "files": {
+    "scripts/run_live_event_pilot.py": {
+      "after": "7f38d502c5f775cb05d8bd35fdb29be227484de8ba1b05e1d8909443df6c0ab2",
+      "before": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f"
+    },
+    "src/futures_agent_os/adapters/main_market_ingress.py": {
+      "after": "158d203bd32ab30348a14827be667cc88f5b7677d273678f285fc94778bcefb0",
+      "before": "2b42183ed57a7de416ff3736d67de73d4e665649f01733846541f53461817baa"
+    },
+    "src/futures_agent_os/adapters/pilot_current_q4.py": {
+      "after": "da83f861966c8078db89bfbccc20d8d9e71b41d7a74920d869773dd9cd0d7dee",
+      "before": null
+    },
+    "tests/contract/test_pilot_current_q4.py": {
+      "after": "6fb61aef2c92a14b5adf96b8d1c20832ce2c3dafce22b72107896e42da8686d9",
+      "before": null
+    }
+  },
+  "unchanged": {
+    ".runtime/arch007-calendar-pinned.json": "ad2cbf2c9204690de1817c08564947153fff2cd9e5b075ef3858c6420c41edaf",
+    ".runtime/maint003/rules.json": "cfbfe047192079bc95955e5c94ba5fab3a5b0b0aee3b0798d2f42bf2c38708f4",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    ".runtime/maint004/experts.json": "9e092fc5c9c00120c51b5af0c887c790136666d2b296d34191683850531ea58e",
+    ".runtime/maint004/full.json": "0b03fe34c599cf42d06432319686ef1b94e014d08634c6605836b235590e651c",
+    ".runtime/maint004/installed.json": "008a38b061aa94d5077a42a142af0b621180790e1a7732e1f694c662d51d3a47",
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/adapters/pilot_startup_registry.py": "e7a3daeff9f765ae1b6f87c23a67236000a2f947b3b7a4b04b436e96357c0de7",
+    "src/futures_agent_os/adapters/tqsdk_session_status.py": "b742b3078b1d4cc0acec1ba12557eb0875c615cb5f17a0725422e528f9d6b63a",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "dbfc6ed5ea99a9c13148b882f9f22145dcaf9d1f3f11e02945ab6adec8deaaf2",
+    "src/futures_agent_os/agent_orchestration/scoped_activation.py": "67886d57fddf9381f49c1410871d140939651f7228abce6b0530867d6803babf",
+    "src/futures_agent_os/agent_orchestration/v3_parallel.py": "08ec984c3cadbbfddc9873babb696e347e33242ad6a8dfe5834c9655c6c456e9",
+    "tests/contract/test_arch008_strategy_phase_semantics.py": "66c1b3471c751463415cae560131befea81562fa1ade9ada06d872685d72c264",
+    "tests/fixtures/arch008-expert-prompts-r1-r6-before-phase.json": "699e565a760a51130ce445d8f7355806776ccb81dadc6e75709efc1a78ae3512",
+    "tests/fixtures/arch008-phase-before-14-profiles.json": "47b35e24492416d3ee55bc03b55e371e9768cb46e067758777e6b9c81e74c5d5"
+  },
+  "economics": {
+    "account": {
+      "n": 1,
+      "fingerprint": "427f082cc0e2bfe8f6ee3f06c5a84d1b"
+    },
+    "order": {
+      "n": 12,
+      "fingerprint": "eb93604da58bb38a201a7977172fa82a"
+    },
+    "fill": {
+      "n": 12,
+      "fingerprint": "e586c87f243a35cc79aa7e072bec1cc4"
+    },
+    "ledger": {
+      "n": 18,
+      "fingerprint": "7e16ffae3fb0d190a3cb1a680ef25841"
+    },
+    "lot": {
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "closed_attestation_sha256": "01cb2a89b560cbe51d9da09d8a9776eb22d8f6211ef80185be2d41910f952179",
+  "helper_dependencies": {
+    "../release/controller.py": "2ec75d53c64ab673260ace593895105f68eb60cb7eda6b59d87e35a632a13b3e",
+    "../release/resume_guard.py": "8eb9fb71ef68cc17b6b9d84fbbe66b38032db4b4b4e633213c0a57d512823407",
+    "source_guard.py": "da8f47a9ec5c5eeac405d627a80c589284b7a8175e58861a4ae72b2310ddc0c1",
+    "dated-session-match.json": "01cb2a89b560cbe51d9da09d8a9776eb22d8f6211ef80185be2d41910f952179",
+    "dated-days.json": "8bacdcb936f0f7f6f49f2b75a96e601493485010053eae4d0d6b9789cdad6f39",
+    "attest_session.py": "7407976f0098f3a5844a48107af016a8d0a312ffa50190579c4cb4dacff26350",
+    "../release/execution/cleared-stage-handoff.json": "1cd53e72f35fbd51dfcf67551956cf49710bdbcaa2203eac56fd18cbc23e31ff"
+  }
+}

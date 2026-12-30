@@ -1,0 +1,39 @@
+{
+  "task": "ARCH-008",
+  "recorded": "2026-12-23T14:50:04Z",
+  "provider": "Local project TqSdk historical read permissions only",
+  "version": "3.10.2",
+  "request": "Ten markets, new historical multi-resolution signal and execution study since 2021, local research only. No additional weekly schedule or automatic admission.",
+  "mode": "pure_script",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "products": [
+    "DCE.pp",
+    "CZCE.CF",
+    "DCE.c",
+    "SHFE.fu",
+    "SHFE.au",
+    "SHFE.cu",
+    "DCE.lh",
+    "DCE.i",
+    "DCE.m",
+    "DCE.y"
+  ],
+  "from_provider": [
+    300,
+    86400
+  ],
+  "existing": "Same project mapped dated main deliveries and trading sessions. Earlier micro directions and 15m coverage for reconciliation. Use of existing specialized/use.json and market_scope.history restricted to the closed archive.",
+  "use": [
+    "RESEARCH",
+    "BACKTEST"
+  ],
+  "local_only": true,
+  "raw_persistence": false,
+  "redistribution": false,
+  "order_authority": false,
+  "simulation_promotion": false,
+  "stop_on_denial": true,
+  "scope": "One serial session per bounded window. Read only dated contracts that served as a past main or must be held through its roll. Include preceding bars in 2021 and later only for context. Market permissions and SDK pin remain required. No tick calls. No raw quotes, contract prices or native candles in artifacts.",
+  "docs": "https://doc.shinnytech.com/tqsdk/latest/reference/tqsdk.api.html"
+}

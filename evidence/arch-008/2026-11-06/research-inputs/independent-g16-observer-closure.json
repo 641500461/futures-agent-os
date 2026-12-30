@@ -1,0 +1,26 @@
+{
+  "schema_version": "arch008-independent-g16-observer-closure/1",
+  "verdict": "ACCEPT_OBSERVER_SEGMENT_CLOSED",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "scope": "Partialg16segmentonly; controlledreloadtermination,no fullnight/fulltradingday/fullstream/faultdrillclaim",
+  "first_sample": "2026-11-06 21:16:32.926226+08:00",
+  "last_sample": "2026-11-06 22:31:44.833624+08:00",
+  "samples": 76,
+  "sampling_errors": 0,
+  "unique_quote_snapshots": 73,
+  "duplicate_quote_samples": 3,
+  "exact_recursive_closures_preserved": 73,
+  "unmatched": 0,
+  "recursive_manifests_verified": 511,
+  "processes": "26098/26099 independentlyprovenabsent",
+  "termination": "SamplerSIGTERMreturn-15 at22:32:39.228045CST; wrapperpostarchive0 at22:33:38.722548CST; lastRUNNINGstatuspreservedaspreterminationrecord",
+  "verification": "7archivefilehashesMATCH;73exactdeterministicQ4IDs/asofmatched;recursivecopiedmanifest/objecthashesandoriginalbytesMATCH",
+  "private_closure": ".runtime/arch008-research-inputs/provider-environment-v5/replacement/g16-observer-closure.json",
+  "private_closure_sha256_prefix": "81b82d3",
+  "limitations": "No businessservicefaultdrill orproduction/provider/sourceactionsbyreviewer. Accountpause/producerg17/sourceinstallationgates separate."
+}

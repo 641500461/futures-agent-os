@@ -1,0 +1,40 @@
+{
+  "repository": "/Users/qiu/work/futures-agent-os",
+  "candidate": "/Users/qiu/work/futures-agent-os/.runtime/arch008-resume-deadline-candidate",
+  "label": "com.qiu.futures-agent-os.event-quote-pilot",
+  "plist": "/Users/qiu/Library/LaunchAgents/com.qiu.futures-agent-os.event-quote-pilot.plist",
+  "plist_sha256": "6ef074b0324aca4b279a41e3f6af8c65bc2d8841ec180f8511ffc24f32c9eeb8",
+  "program_arguments": [
+    "/Users/qiu/work/futures-agent-os/.venv/bin/python",
+    "-u",
+    "/Users/qiu/work/futures-agent-os/scripts/run_live_event_pilot.py",
+    "--main-config",
+    "/Users/qiu/work/futures-agent-os/.runtime/maint004/installed.json"
+  ],
+  "unchanged_files": {
+    ".runtime/maint004/installed.json": "053c0dfce435e2893fbe8cb1b519195011b9868e89c479b0735d1ab1f7f6d8ca",
+    ".runtime/maint004/experts.json": "f48e35cbffe352e36d56e4ba0da8ff3f8644903eef0c800a0115532c6f15da77",
+    ".runtime/maint004/full.json": "6a88d48dfb3888fbf2507dbc53440356369439977a1ed6b4a82fb7c7342b12b6",
+    ".runtime/maint004/execution-policy.json": "4f7e2dfc1e098a63b80fdf193a58614efdbc4239ec25df8dcceb82128f66df86",
+    "scripts/run_live_event_pilot.py": "2d1e9d05a3bbadc21ee93c0c7a0e4b66ad13d784877c435ec02537ef96bcb13f"
+  },
+  "candidate_files": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "e6b4bbcb8bd31048af78602b10c246b4e1c6d1fcc735bade13ae1253634440a1",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "7f378167dae17b3b501f115f23b9333cb8e43322d0aa9e49cedb546a16568e36",
+    "tests/contract/test_arch_002_shadow.py": "7d7040bcc38eced67e05425cc54db98d7f118844a14cf30a5dd1ad528e015f5b",
+    "tests/contract/test_arch008_local_provider_deadline.py": "c6424cdcdffe05fcbf8be62d89df63744e80f0db72bae88a230c321591d00bd8"
+  },
+  "product_before": {
+    "src/futures_agent_os/adapters/codex_app_server.py": "9452fbd8cbb0ad1a6af5ecb1bd8c0b1573df92da7e4a1f41993a6e4cdb1696a7",
+    "src/futures_agent_os/agent_orchestration/arch_experts.py": "5bf211cdd3df44dd5a45a0a51ce1e1264f188fe3403560249a8f1a2867823cce",
+    "tests/contract/test_arch_002_shadow.py": "a4779587f2d38267caf001f1e27fca5d33a302eada280ed4d837c29abfc576d9",
+    "tests/contract/test_arch008_local_provider_deadline.py": null
+  },
+  "expected_old_pid": 10725,
+  "db_url": "postgresql+psycopg://qiu@/fao_maint003_pilot?host=/tmp",
+  "account_id": "00000000-0000-7636-a58b-971d39e5c4f2",
+  "scope": "main-lh-i-simulation",
+  "config_version": "effe70c64e69c5419722cd201cebd10d5b563dce36d956e64efa6ff0c24ec666",
+  "generation": 5,
+  "bundle": "790f3e492555d3ebf850349005c2d324c5932abfcf7ca4b62c5eccc732625b22"
+}

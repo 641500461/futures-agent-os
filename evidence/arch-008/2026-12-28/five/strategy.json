@@ -1,0 +1,486 @@
+{
+  "task": "ARCH-008",
+  "mode": "pure_script",
+  "base": "7e4110f",
+  "recorded": "2026-12-28T08:52:19+00:00",
+  "scope": "Local point-in-time research on the five shortlisted markets. Dates and shortlist already studied. No untouched holdout, model checkpoint, promotion, orders, client deployment or weekly change. Parameters are research assumptions frozen for falsification.",
+  "first": "2021-01-04",
+  "last": "2026-12-21",
+  "capital": 1000000,
+  "inputs": {
+    "kind": "CLOSED_ARCHIVE",
+    "scope": "../../2026-12-23/specialized/use.json",
+    "sdk": "3.10.2",
+    "seconds": [
+      300,
+      86400
+    ],
+    "use": [
+      "RESEARCH",
+      "BACKTEST"
+    ],
+    "local_only": true,
+    "raw_persistence": false,
+    "redistribution": false,
+    "simulation_promotion": false,
+    "order_authority": false,
+    "limits": "Read main and PP later only. Same 62 session warmup, prior mapping, 1m/5m checks, exchange dates, fee schedule and stop logic. Rebuild 15m, morning hour, daily and completed weeks. No ticks. No weekly inputs. Stop on denial, pause, quota or withdrawal. One read session at a time."
+  },
+  "products": [
+    "DCE.pp",
+    "SHFE.cu",
+    "DCE.lh",
+    "CZCE.CF",
+    "DCE.y"
+  ],
+  "tiers": {
+    "DCE.pp": 1500,
+    "SHFE.cu": 5000,
+    "DCE.lh": 5000,
+    "CZCE.CF": 5000,
+    "DCE.y": 5000
+  },
+  "secondary": {
+    "DCE.pp": 5000,
+    "DCE.lh": 10000
+  },
+  "anchors": [
+    "B2",
+    "B0",
+    "L0",
+    "B0",
+    "B0"
+  ],
+  "primary": [
+    "PW",
+    "CZ",
+    "HC",
+    "FC",
+    "YD"
+  ],
+  "strategies": {
+    "DCE.pp": {
+      "B2": [
+        "突破回踩",
+        "B2",
+        "hold"
+      ],
+      "P5": [
+        "双周期月差",
+        "P5",
+        "hold"
+      ],
+      "PT": [
+        "回踩两倍止盈",
+        "B2",
+        "cap"
+      ],
+      "PE": [
+        "回踩三日未启动退出",
+        "B2",
+        "fade"
+      ],
+      "PV": [
+        "回踩排除月差逆风",
+        "PV",
+        "hold"
+      ],
+      "PL": [
+        "月差浮盈保护",
+        "P5",
+        "lock"
+      ],
+      "PF": [
+        "月差三日未启动退出",
+        "P5",
+        "fade"
+      ],
+      "PM": [
+        "月差优先再等回踩",
+        "PM",
+        "hold"
+      ],
+      "PW": [
+        "月差与回踩分开退出",
+        "PM",
+        "split"
+      ],
+      "PC": [
+        "双信号两倍止盈",
+        "PM",
+        "cap"
+      ]
+    },
+    "SHFE.cu": {
+      "B0": [
+        "收缩后直接突破",
+        "B0",
+        "hold"
+      ],
+      "B1": [
+        "收缩后突破回踩",
+        "B1",
+        "hold"
+      ],
+      "B2": [
+        "普通突破回踩",
+        "B2",
+        "hold"
+      ],
+      "CD": [
+        "收缩突破当日退出",
+        "B0",
+        "day"
+      ],
+      "CS": [
+        "收缩突破有浮盈才隔夜",
+        "B0",
+        "shield"
+      ],
+      "CG": [
+        "收缩突破留跳空预算",
+        "B0",
+        "buffer"
+      ],
+      "CR": [
+        "回踩留跳空预算",
+        "B2",
+        "buffer"
+      ],
+      "CN": [
+        "收缩突破结构止损",
+        "B0",
+        "local"
+      ],
+      "CX": [
+        "结构止损与跳空预算",
+        "B0",
+        "local_buffer"
+      ],
+      "CA": [
+        "结构止损与隔夜筛选",
+        "B0",
+        "local_shield"
+      ],
+      "CZ": [
+        "结构止损与双重保护",
+        "B0",
+        "protected"
+      ],
+      "CY": [
+        "回踩与双重保护",
+        "B2",
+        "protected"
+      ]
+    },
+    "DCE.lh": {
+      "T1": [
+        "趋势和反转切换",
+        "T1",
+        "hold"
+      ],
+      "L0": [
+        "周初顺势",
+        "L0",
+        "hold"
+      ],
+      "HA": [
+        "饲料相对强弱",
+        "peer",
+        "hold"
+      ],
+      "HB": [
+        "饲料确认周初趋势",
+        "confirm",
+        "hold"
+      ],
+      "HC": [
+        "趋势与假突破反转",
+        "switch",
+        "hold"
+      ],
+      "HD": [
+        "趋势与假突破止盈",
+        "switch",
+        "cap"
+      ],
+      "HE": [
+        "周初顺势浮盈保护",
+        "L0",
+        "lock"
+      ]
+    },
+    "CZCE.CF": {
+      "B0": [
+        "收缩后直接突破",
+        "B0",
+        "hold"
+      ],
+      "FA": [
+        "剔除同组后周初动量",
+        "peer",
+        "hold"
+      ],
+      "FB": [
+        "同组确认收缩突破",
+        "confirm",
+        "hold"
+      ],
+      "FC": [
+        "周初相对强弱与突破",
+        "blend",
+        "hold"
+      ],
+      "FD": [
+        "双信号三日未启动退出",
+        "blend",
+        "fade"
+      ],
+      "FE": [
+        "收缩突破两倍止盈",
+        "B0",
+        "cap"
+      ],
+      "FF": [
+        "周初动量浮盈保护",
+        "peer",
+        "lock"
+      ]
+    },
+    "DCE.y": {
+      "B0": [
+        "收缩后直接突破",
+        "B0",
+        "hold"
+      ],
+      "YA": [
+        "油粕与燃料相对强弱",
+        "peer",
+        "hold"
+      ],
+      "YB": [
+        "同组确认收缩突破",
+        "confirm",
+        "hold"
+      ],
+      "YC": [
+        "顺周线突破",
+        "aligned",
+        "hold"
+      ],
+      "YD": [
+        "趋势突破与失败反转",
+        "switch",
+        "hold"
+      ],
+      "YE": [
+        "趋势突破与反转止盈",
+        "switch",
+        "cap"
+      ],
+      "YF": [
+        "七日窄幅与方向确认",
+        "nr",
+        "hold"
+      ]
+    }
+  },
+  "entry": {
+    "existing": "../rotation/strategy.json. B0, B1, B2, T1, L0, P5 unchanged. Retest uses only first confirmed quarter up to 11:30. Else decisions at 10:00. Age in following sessions: prior rule horizons, new peer 20, new trend/failed break 8.",
+    "PP": "PV accepts B2 unless same active delivery's front minus later sign AND its prior five-day change both oppose entry. PM uses P5 at 10:00 else PV at its own cutoff. Never try PV after a denied or missed P5.",
+    "residual": "At the prior close, 125 same-contract return observations from existing medium archive, use the first 105 to regress on mean peer returns with slope clipped to [-2,2]. Normalize last 20 residual sum by root sum squares. Peer rule requires absolute residual >= 1, weekly first session, prior close on same side of 24-close mean, same direction on latest 15min and since prior close. Hold up to 20. Peers: LH corn and meal, CF PP and meal, Y meal and fuel. Confirmation needs residual sign only on each product's anchor signal.",
+    "switch": "In efficient regime (20-day efficiency >=0.30) LH takes T0 only with feed-relative momentum sign, Y takes B0 only aligned with completed week. Otherwise take opposite of a failed prior-day range breakout during first hour only if sole side breached, recovered through boundary, move vs prior close and last 15m agree with reversal. No fallback in case of missed signal.",
+    "CF": "blend takes weekly peer signal at 10:00 else B0. If both propose opposite sides stand aside.",
+    "Y": "aligned requires B0 in completed week direction. nr takes usual first hour breakout if yesterday's high-low was smallest of preceding seven sessions including yesterday, and aligns with week."
+  },
+  "exits": {
+    "hold": "Original initial stop 0.8 prior ATR14 rounded up, at least four ticks. End-of-day trail 2 original distances from most favorable daily close. Entries 15+ wall minutes later subject to session grid and 0.25 ATR opening band. Same old contract roll, annual cut and marks as rotation. Both sides pay fee and adverse slippage.",
+    "cap": "Profit take at 2 initial stop distances (R) without improving over target. Intrabar ties to adverse stop. Trade actual adverse gap. Reverse control retains stop size. Use base trail.",
+    "fade": "If none of completed 14:30 marks of first three holding sessions reached +0.5R, close at 14:45 on third. Missing or zero-volume 14:25-14:30 invalidates that observation. Original stop stays live.",
+    "lock": "Following a completed daily close >=+R, tighten trailing stop to at least entry from next trading session.",
+    "split": "Apply lock to P5 and fade to PV in PM.",
+    "day": "Exit at 14:45 first trading day.",
+    "shield": "At 14:30 each day, retain only with >=1R marked profit. If missing close or insufficient profit exit from 14:45. Does not protect lunch gaps or guarantee exits.",
+    "buffer": "In addition to original stressed fees and 2 ticks per side, budget prior 60 same-delivery absolute daily opening gaps 95th nearest rank (57th sorted, positive or zero).",
+    "local": "CU only. Distance based on most recent confirmed quarter's adverse extreme plus one tick measured from confirmation close, clamped between 0.4 and 0.8 ATR rounded up with four tick minimum. Recompute admission and trail for this distance.",
+    "composition": "local_buffer = local + buffer. local_shield = local + shield. protected = local + buffer + shield."
+  },
+  "comparisons": {
+    "DCE.pp": [
+      [
+        "B2",
+        "PT"
+      ],
+      [
+        "B2",
+        "PE"
+      ],
+      [
+        "B2",
+        "PV"
+      ],
+      [
+        "P5",
+        "PL"
+      ],
+      [
+        "P5",
+        "PF"
+      ],
+      [
+        "P5",
+        "PM"
+      ],
+      [
+        "PV",
+        "PM"
+      ],
+      [
+        "PM",
+        "PW"
+      ],
+      [
+        "PM",
+        "PC"
+      ]
+    ],
+    "SHFE.cu": [
+      [
+        "B0",
+        "B1"
+      ],
+      [
+        "B0",
+        "CD"
+      ],
+      [
+        "B0",
+        "CS"
+      ],
+      [
+        "B0",
+        "CG"
+      ],
+      [
+        "B2",
+        "CR"
+      ],
+      [
+        "B0",
+        "CN"
+      ],
+      [
+        "CN",
+        "CX"
+      ],
+      [
+        "CN",
+        "CA"
+      ],
+      [
+        "CX",
+        "CZ"
+      ],
+      [
+        "CA",
+        "CZ"
+      ],
+      [
+        "B0",
+        "CZ"
+      ],
+      [
+        "B2",
+        "CY"
+      ]
+    ],
+    "DCE.lh": [
+      [
+        "L0",
+        "HB"
+      ],
+      [
+        "T1",
+        "HC"
+      ],
+      [
+        "HC",
+        "HD"
+      ],
+      [
+        "L0",
+        "HE"
+      ]
+    ],
+    "CZCE.CF": [
+      [
+        "B0",
+        "FB"
+      ],
+      [
+        "FA",
+        "FC"
+      ],
+      [
+        "FC",
+        "FD"
+      ],
+      [
+        "B0",
+        "FE"
+      ],
+      [
+        "FA",
+        "FF"
+      ]
+    ],
+    "DCE.y": [
+      [
+        "B0",
+        "YB"
+      ],
+      [
+        "B0",
+        "YC"
+      ],
+      [
+        "B0",
+        "YD"
+      ],
+      [
+        "YD",
+        "YE"
+      ],
+      [
+        "B0",
+        "YF"
+      ]
+    ]
+  },
+  "tests": {
+    "scenarios": {
+      "names": [
+        "base",
+        "double",
+        "stress",
+        "delay",
+        "combined",
+        "shorter",
+        "longer",
+        "reverse",
+        "thin",
+        "quarter",
+        "legging"
+      ],
+      "draws": 200000,
+      "widths": [
+        10,
+        20,
+        40
+      ],
+      "wider": 5000
+    },
+    "design": "One lot per standalone 1M account. Compare the entire grid including secondary tiers, not a budget optimizer. 2023-26 annual rolling selection per market uses primary tier only, base stress delay combined through previous year, at least 10 base trades and 1 in latest year, positive ex best single trade each, no overrun, cap, funding or missing failures. Rank worst ex1 divided by max drawdown floor CNY1000, then lexical code, else cash. In a second test fix the 2024 decision for 2024-26. No change on result. Fresh fixed starts from 2023. Preassigned one-slot portfolios on PP+CU and five, anchors vs primary vs rolling, first eligible signal, then planned risk then code. No backfilling an attempted miss. Cohort filters identical to prior project rules. No live activation.",
+    "statistics": "Use existing project economic, execution, tail dependence and block screens. For basic frozen and rolling accounts include all accounts and six pools in family, including equal, negative and idle cases. Use prior 10/20/40-day 200000 circular synchronized block resamples of positive series with individual, family, 5000 screens. Repeat on stress. Compare paired cash path differences with paired family. Also require both stress years 2025 & 2026 positive, primary and stress net positive from flat 2023, and positive after deleting best year plus three largest remaining gains under base and stress. No weak rules promoted."
+  }
+}

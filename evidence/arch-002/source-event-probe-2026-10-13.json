@@ -1,0 +1,22 @@
+{
+  "schema_version": "arch-002-source-event-probe-v1",
+  "observed_at_utc": "2026-10-12T18:19:40.761786+00:00",
+  "source_access": "READ ONLY",
+  "events": [
+    {
+      "origin": "MARKET",
+      "source_ref": "market_snapshot_00000000-0000-7dc5-935d-9617659f6e10",
+      "observed_at": "2026-10-12T18:19:40.655883+00:00",
+      "facts": {
+        "snapshot_id": "market_snapshot_00000000-0000-7dc5-935d-9617659f6e10",
+        "snapshot_sha256": "e0599f93ba6e98e2ae565289e3cc080716ad0952c77b903d930f8e9f22577387",
+        "source_ref": "tqsdk:quote:v1",
+        "event_time": "2026-10-12T18:19:39.500000+00:00",
+        "available_time": "2026-10-12T18:19:39.570459+00:00",
+        "processed_at": "2026-10-12T18:19:40.655883+00:00"
+      }
+    }
+  ],
+  "proof_scope": "actual source adapter reads only; does not prove inference or other event origins live",
+  "source_mutations": false
+}

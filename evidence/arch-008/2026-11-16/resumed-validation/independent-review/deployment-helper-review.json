@@ -1,0 +1,61 @@
+{
+  "status": "ACCEPT_PILOT_FLAT_ONLY_CONTROLLED_INSTALL_HELPER",
+  "reviewed_at": "2026-11-16T03:36:00.725144+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "helper_sha256": "5ec52478ee7e62aa0dc60b6ecb0a03e11db08a99dc8eb4049f28ee122a269dcd",
+  "manifest_sha256": "1c984baa262cbb36a4b5331e9c4dcafd58727cf91758ca99f8a9fb9b9bf4a2fa",
+  "scope": "EXACT_LH_I_PILOT_RESEARCH_SIMULATION_ONLY",
+  "protocol_basis": [
+    {
+      "source": "src/futures_agent_os/accounting_settlement/persistent_simulation.py:218",
+      "fact": "accept_proposal takes control FOR UPDATE before account/order access and rejects existing stop_token; paused also denies new opening."
+    },
+    {
+      "source": "src/futures_agent_os/accounting_settlement/persistent_simulation.py:616",
+      "fact": "consume_snapshot takes same control lock then account, computes opening_paused from paused/fence, cancels opening working orders rather than filling."
+    },
+    {
+      "source": "src/futures_agent_os/decision/producer_fence.py:27",
+      "fact": "lock_account canonical lock order control -> account; require_producer independently rejects pause/fence."
+    },
+    {
+      "source": "src/futures_agent_os/adapters/grok_service_control.py:43",
+      "fact": "request_stop locks control, requires flat paused zero-working service_guard and commits durable fence before launchctl; ACK exists only in default Runtime polling, not pilot."
+    }
+  ],
+  "flat_only_reason": "Committed own fence prevents all new owner risk; reacquired control/account locks and final flat/zero-working guard exclude pending economic writes across exact pilot unload and old-PID exit proof. No position or working order remains requiring protection/drain, so absent pilot ACK is not fabricated and cannot authorize a position-bearing stop.",
+  "helper_controls_verified": [
+    "Exact pilot label/plist hash/program arguments and hardcoded source DB validated; default CLI AG LaunchdServiceControl() not used.",
+    "One session CONTROL_LOCK_KEY serializes service commands; newly created own token only in memory; any existing fence rejected.",
+    "Canonical pause exact unique command; paused/flat/zero-working guard checked before and after committed own fence.",
+    "Control -> account locks held while exact pilot bootout and old-PID exit/unloaded verified; failure preserves durable pause/fence and prevents copy.",
+    "Copies only frozen two sources/two tests, backs up originals and checks candidate/installed hashes; registry/policy/config/14 roles remain hash-identical.",
+    "Installed targeted tests must pass before start; start stays paused/fenced; clear requires own token, same account, flat/zero-working and observed new PID.",
+    "New STARTED line must be after captured pre-start byte boundary on same log device/inode, complete JSON line, exact scope/instruments; old line now rejected.",
+    "No resume phase; afternoon actual fresh sources and existing canonical resume guard remain ROOT responsibility.",
+    "StopToken not emitted, not persisted, not included in exceptions; exception output limited to type."
+  ],
+  "resolved_finding": {
+    "id": "DEPLOY-STARTED-001",
+    "initial_issue": "Unbounded supplied log offset could select old STARTED line",
+    "resolution": "Capture start-before dev/inode/size; require offset >= start size plus complete matching new line; reviewed frozen helper"
+  },
+  "remaining_findings": [],
+  "limitations": [
+    "Static independent review only; no helper phases executed by reviewer, no production DB or service calls.",
+    "Valid only with exact frozen manifest/helper and flat/zero-working boundary, not a generalized ACK bypass.",
+    "If helper fails, keep pause/fence and inspect exact state; do not re-run to clear unknown fence, fabricate ACK or resume.",
+    "Canonical product/runtime guards remain authoritative; natural deadline/provider availability and whole ARCH-008 still pending."
+  ],
+  "reviewer_execution": {
+    "helper_executed": false,
+    "production_mutations": 0,
+    "database_connections": 0,
+    "real_provider_calls": 0
+  }
+}

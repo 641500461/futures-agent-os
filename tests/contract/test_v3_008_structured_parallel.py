@@ -323,3 +323,43 @@ def test_clean_complete_fan_in_can_create_a_draft_synthesis() -> None:
         evidence_refs=(_ref(ArtifactKind.MARKET_SNAPSHOT),),
     )
     assert synthesis.decision is PMSynthesisDecision.TRADE_PLAN_DRAFT
+
+
+@pytest.mark.parametrize("root_status", [ParallelTaskStatus.DEFERRED, ParallelTaskStatus.FAILED])
+@pytest.mark.parametrize("reverse_order", [False, True])
+def test_unusable_dependency_skip_propagates_to_fixed_point_before_dispatch(root_status, reverse_order):
+    # Diamond followed by another layer: newly SKIPPED tasks must never make
+    # grandchildren ready merely because their execution record now exists.
+    tasks = (
+        _task("root", AgentRoleId.STRATEGY, ArtifactKind.STRATEGY_CANDIDATE),
+        _task("critic", AgentRoleId.PRE_TRADE_CRITIC, ArtifactKind.PRE_TRADE_CRITIQUE, dependencies=("root",)),
+        _task("portfolio", AgentRoleId.PORTFOLIO, ArtifactKind.PORTFOLIO_PROPOSAL, dependencies=("root", "critic")),
+        _task("risk", AgentRoleId.RISK_ANALYST, ArtifactKind.RISK_ASSESSMENT, dependencies=("root", "portfolio")),
+        _task(
+            "execution", AgentRoleId.EXECUTION_ADVISOR, ArtifactKind.EXECUTION_RECOMMENDATION, dependencies=("risk",)
+        ),
+    )
+    if reverse_order:
+        tasks = tuple(reversed(tasks))
+    calls = []
+
+    def worker(task, _token, meter):
+        calls.append(task.task_key)
+        if task.task_key != "root":
+            raise KeyError("strategy")
+        meter.consume(tokens=1, compute_units=1)
+        if root_status is ParallelTaskStatus.FAILED:
+            raise RuntimeError("actual required provider failed")
+        return _output(task, status=root_status)
+
+    result = StructuredParallelOrchestrator().run(_plan(tasks, max_rounds=5), {t.task_key: worker for t in tasks})
+    executions = {item.task.task_key: item for item in result.executions}
+    assert calls == ["root"]
+    assert executions["root"].status is root_status
+    for key, item in executions.items():
+        if key != "root":
+            assert item.status is ParallelTaskStatus.SKIPPED
+            assert item.usage.tokens == item.usage.compute_units == 0
+            assert item.reason == "dependency did not produce a usable artifact"
+    if root_status is ParallelTaskStatus.FAILED:
+        assert executions["root"].reason == "RuntimeError:actual required provider failed"

@@ -1,0 +1,257 @@
+{
+  "status": "IN_PROGRESS",
+  "source_only_release": "NOT_DEPLOYED",
+  "existing_mode": {
+    "version": 13,
+    "generation": 25,
+    "wall_seconds": 170
+  },
+  "models": {
+    "product": "GPT-6.2 Sol / low",
+    "implementation_and_review_assigned": "GPT-6.1 Sol / medium",
+    "implementation_and_review_actual_model": "NOT_EXPOSED",
+    "implementation_and_review_actual_effort": "NOT_EXPOSED",
+    "root_actual_model": "NOT_EXPOSED",
+    "root_actual_effort": "NOT_EXPOSED"
+  },
+  "iron_natural_runs": {
+    "observed_at": "2026-12-02T22:51:57.744233+08:00",
+    "read_only": true,
+    "first_slot_2100_not_enqueued": true,
+    "rows": [
+      {
+        "run_id": "25e0ba36-0ba1-5855-a94f-d2b208f4c376",
+        "trigger_origin": "SYSTEM",
+        "scheduled_for": "2026-12-02T21:10:28.914305+08:00",
+        "created_at": "2026-12-02T21:10:31.141114+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 1,
+        "research_samples": 1,
+        "decision": "DEFER",
+        "graph_failure": null,
+        "strategy_data": "BLOCKED",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "c6fc7150-ed0c-56ab-a296-1328503ac48f",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T21:10:00+08:00",
+        "created_at": "2026-12-02T21:10:31.203166+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 0,
+        "research_samples": 1,
+        "decision": "DEFER",
+        "graph_failure": "EXPIRED_OR_NO_SOURCE",
+        "strategy_data": null,
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "e1811a7d-b2d1-56f6-a1a8-15e6379e7182",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T21:20:00+08:00",
+        "created_at": "2026-12-02T21:20:02.394287+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 6,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "c3ffb517-274d-580b-947a-9f29eb1c6c42",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T21:30:00+08:00",
+        "created_at": "2026-12-02T21:30:44.937125+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 12,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "53d4c4e0-5908-5660-831e-a876a1e116f6",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T21:40:00+08:00",
+        "created_at": "2026-12-02T21:40:20.076606+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "DEFER",
+        "graph_failure": null,
+        "strategy_data": "BLOCKED",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "d2f99d7a-18ed-59cc-a196-8971de9a1396",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T21:50:00+08:00",
+        "created_at": "2026-12-02T21:50:02.042592+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "2d7fb34b-a3ca-587b-9eef-0351de147fc6",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:00:00+08:00",
+        "created_at": "2026-12-02T22:00:00.921309+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "DEFER",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "c5e8f27a-b052-5a99-b1fc-77d5f0e2eb71",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:10:00+08:00",
+        "created_at": "2026-12-02T22:10:04.719318+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "DEFER",
+        "graph_failure": "ValueError",
+        "strategy_data": null,
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "cf4151f6-4d5f-5a57-8159-915c86bc8ba5",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:20:00+08:00",
+        "created_at": "2026-12-02T22:20:00.350154+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "52d5e72c-e388-585a-97f7-70b7486b3f79",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:30:00+08:00",
+        "created_at": "2026-12-02T22:30:01.196664+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "4b426c9b-a8a0-5702-82cf-f40ac6b1743a",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:40:00+08:00",
+        "created_at": "2026-12-02T22:40:00.502022+08:00",
+        "run_status": "DEFERRED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "DEFER",
+        "graph_failure": "RUNNER_VERSION_PROBE_TIMEOUT",
+        "strategy_data": null,
+        "candidate_ready": false,
+        "owner_outcome": null
+      },
+      {
+        "run_id": "404331f1-65ee-5d24-8baa-c87043bb1065",
+        "trigger_origin": "SCHEDULE",
+        "scheduled_for": "2026-12-02T22:50:00+08:00",
+        "created_at": "2026-12-02T22:50:03.363400+08:00",
+        "run_status": "COMPLETED",
+        "primary_quote_count": 1,
+        "research_samples": 16,
+        "decision": "NO_TRADE",
+        "graph_failure": null,
+        "strategy_data": "DATA_SUFFICIENT",
+        "candidate_ready": false,
+        "owner_outcome": null
+      }
+    ]
+  },
+  "release_window": {
+    "earliest": "2026-12-03T15:00:00+08:00",
+    "closed_guard_ends": "2026-12-03T20:55:00+08:00",
+    "actual_daytime_proof_exists": false,
+    "live_preflight_exists": false,
+    "ready_manifest_exists": false,
+    "night_only_calendar_reconstruction": "MATCHED_ACTUAL_NIGHT_SOURCE_NOT_CERTIFIED_FOR_RELEASE",
+    "calendar_metadata": {
+      "path": ".runtime/main-combined-release-20261203/provider-calendar-dec02-dec12.json",
+      "sha256": "b85716445eaa03ae54534b3c22044c819a93cc3209147bf0909d01229640e401"
+    },
+    "calendar_matcher": {
+      "path": ".runtime/main-combined-release-20261203/read_dated_commitments.py",
+      "sha256": "78293d052c8a5df05210c860a93bf844816211c72bb52421abcc11ffc9f6450b"
+    },
+    "read_only_preflight": {
+      "path": ".runtime/main-combined-release-20261203/root_readonly_preflight.py",
+      "sha256": "518dc3c21471760f2fa39d9bdce225016906e47dd10a5b632b49709f7668723c"
+    }
+  },
+  "main": {
+    "freeze": {
+      "path": ".runtime/main-combined-release-20261203/main/freeze.json",
+      "sha256": "a09d7857442664bb4df3b8b53b9fdbdbb831ed2b0aa68859dd293e906cb3888f"
+    },
+    "implementation": {
+      "path": ".runtime/main-combined-release-20261203/main/evidence.json",
+      "sha256": "ed5901d0e0caeec603e0bfdfe52094eb9569c7e5a94bb154642683f716a3cfd4"
+    },
+    "file_only_seal": {
+      "path": ".runtime/main-combined-release-20261203/main/seal_actual_inputs.py",
+      "sha256": "62f51e62622216e4286ba2dbb1f4c70e02ea30f32eed793334411e80221afbff"
+    },
+    "independent_review": {
+      "path": ".runtime/main-combined-release-20261203/main/independent-review.json",
+      "sha256": "3432e0c7939132a6aff664f7cf35d3fd10e797e20e401fe7fa6fa8af376c5e66",
+      "scope": "PRIVATE_REHEARSAL_ONLY_ACTUAL_DEC3_DATA_AND_PID_PENDING_NOT_READY_NOT_PRODUCTION_RELEASE_APPROVAL",
+      "pure_tests_passed": 26,
+      "isolated_sql_tests_passed": 2
+    },
+    "combined_regression": {
+      "passed": 2408,
+      "skipped_existing": 2,
+      "passive_role_replays": 14
+    }
+  },
+  "feishu": {
+    "independent_review": {
+      "path": ".runtime/main-combined-release-20261203/feishu/independent-review.json",
+      "sha256": "e9e1d49fb0b8354803d1709eb5916c27c2c26a39b5c4f1f33cad52d93909d925"
+    },
+    "preview": {
+      "path": ".runtime/main-combined-release-20261203/feishu/offline-preview.json",
+      "sha256": "5f24d850ed532bd1d3910d4a25e2d49f6c2cc32ef4dab734852b27fa3e4d8414"
+    },
+    "actual_snapshot_counterfactual_only": true,
+    "reason": "只有1次盘口快照，样本不足；本轮资料条件未满足，未调用策略专家。",
+    "production_reloads": 0,
+    "manual_messages": 0
+  },
+  "remaining": [
+    "actual_dec3_daytime_market_source_commitments_for_both_contracts",
+    "fresh_closed_control_and_health_preflight",
+    "natural_candidate_review_and_simulated_order"
+  ]
+}

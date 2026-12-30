@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>@@TITLE@@ · 多周期期货研究</title>
+<style>
+:root{--bg:#f4f5f2;--paper:#fff;--ink:#182e33;--muted:#566970;--line:#dce4e3;--sea:#006b61;--lite:#e6f4ed;--brick:#ac4435;--peach:#fff1e8;--blue:#325d86}
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;min-width:1080px}
+h1,h2,h3,p{margin:0}h1{font:600 27px/1.3 "PingFang SC",system-ui,sans-serif;letter-spacing:1px}h2{font-size:18px;margin-bottom:12px}h3{font-size:15px;margin:15px 0 8px}p+p{margin-top:6px}small,.muted{font-size:13px;color:var(--muted)}
+main,.wrap{width:calc(100% - 80px);max-width:1510px;margin:auto}header{background:#133b40;color:white}
+header .wrap{padding:24px 0}header p{color:#b9d9d7;font-size:13px;margin:6px 0 0}
+.flex,nav,.choices,.keys,.summary,.split,.tabs{display:flex;align-items:center;gap:14px}.flex{justify-content:space-between}a,button{cursor:pointer;color:var(--sea);text-decoration:none}a:hover,button.link:hover{text-decoration:underline}
+nav a{color:#e2f8ee;padding:7px 3px;border-bottom:2px solid transparent}nav a.current{color:white;font-weight:700;border-color:#8fd4ba}
+#sticky{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #24363407}
+#sticky .wrap{padding:11px 0;gap:18px}label{font-size:13px;color:var(--muted);white-space:nowrap}select,input,button{border:1px solid #c4d1d1;background:#fff;border-radius:6px;color:var(--ink);font:inherit;padding:7px 10px}select{margin-left:6px}button.active{background:var(--sea);border-color:var(--sea);color:white}button.link{border:0;padding:0;background:none;color:var(--sea);font-weight:600}
+main{padding:20px 0 60px}.note{color:var(--muted);margin:10px 0 0;font-size:13px}.pill{display:inline-block;border-radius:5px;white-space:nowrap;padding:2px 9px;color:var(--sea);background:var(--lite);font-size:12px;font-weight:600}.warn{color:#904521;background:var(--peach)}
+section,details.box,.summary>div{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:19px 21px;margin-top:16px;min-width:0}
+details.box{padding:14px 20px}summary{font-size:15px;cursor:pointer;font-weight:600}details[open] summary{margin-bottom:12px}
+.summary{gap:12px;align-items:stretch}.summary>div{flex:1;margin-top:0;padding:15px 17px}.summary strong{font-size:23px;display:block;white-space:nowrap;line-height:1.6}.summary>div:first-child{border-left:4px solid var(--sea)}
+.split{align-items:stretch;gap:16px}.split>section{flex:1}.split section.wide{flex:1.55}.pos{color:var(--sea)}.neg{color:var(--brick)}b{font-weight:650}
+.keys{gap:16px;margin-top:9px;flex-wrap:wrap}.legend:before{content:"";display:inline-block;width:12px;height:4px;margin-right:5px;vertical-align:middle;background:var(--key)}
+.table{overflow:auto;border-radius:6px;border:1px solid var(--line);position:relative}.table table{border-spacing:0;min-width:100%;font-size:13px;text-align:right;white-space:nowrap}thead{position:sticky;top:0;z-index:3}th{background:#ecf2f1;color:#435b62;font-weight:600}th,td{padding:8px 10px;border-bottom:1px solid #e6eceb}tr:last-child td{border-bottom:0}tr:hover td{background:#f1f8f6}th:first-child,td:first-child{text-align:left}tr.selected td{background:var(--lite);font-weight:600}tr[data-id]{cursor:pointer}.scroll{max-height:410px}.compact{max-height:298px}.compact td,.compact th{padding:6px 8px}
+.big{font-size:21px;font-weight:600;letter-spacing:.2px;margin-bottom:8px}.lead{line-height:1.8;color:#304d52}.callout{padding:14px 18px;background:#e8f1ee;border-radius:9px;border-left:3px solid var(--sea);margin-top:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0}.kv div{background:#f5f8f7;border-radius:6px;padding:8px 12px}.kv div>span{display:block;color:var(--muted);font-size:12px}.kv b{font-size:15px}
+svg{display:block;width:100%;overflow:visible}#chart{position:relative;cursor:crosshair;margin:10px 0 5px}.tip{padding:4px 8px;background:#f3f7f5;min-height:30px;font-size:13px;color:#354951;border-radius:4px}
+#controls select#account{min-width:215px;max-width:276px}.bar{height:8px;background:#edf1f1;display:block;margin:6px auto;border-radius:3px;overflow:hidden}.bar i{display:block;height:8px;background:var(--sea)}
+.tabs{gap:17px;flex-wrap:wrap;font-size:13px;padding:12px 0 0}.tabs a{font-weight:600}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.filters input{width:190px}#pick{background:#f7faf9;border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0 0}#pick .table{background:#fff}#pick h3:first-child{margin-top:0}footer{margin-top:21px;padding:13px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.num{font-family:ui-monospace,monospace}#selectors{display:flex;align-items:center;gap:10px}select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+</style>
+</head>
+<body data-mode="@@TAB@@">
+<header><div class="wrap flex"><div><h1>@@TITLE@@</h1><p>2021-01-04 至 2026-12-21　/　人民币　/　期货历史模拟</p></div><nav id="nav"></nav></div></header>
+<div id="sticky"><div class="wrap flex" id="controls"><div id="selectors"><label>方案<select id="account"></select></label><label>起点<select id="year"><option value="2021">2021 年</option><option value="2023">2023 年重启</option></select></label><label>成本<select id="cost"><option value="stress">双倍手续费与双跳</option><option value="base">基础手续费与一跳</option></select></label></div><div id="switch"></div></div></div>
+<main><div id="main"></div><footer id="foot"></footer></main>
+<script id="raw" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

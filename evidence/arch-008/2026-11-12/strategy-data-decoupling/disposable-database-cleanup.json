@@ -1,0 +1,25 @@
+{
+  "scope": "Only two databases created by ROOT in this repair turn",
+  "results": [
+    {
+      "database": "fao_arch004_shadow_strategy_data_20261112",
+      "command": [
+        "dropdb",
+        "-h",
+        "/tmp",
+        "fao_arch004_shadow_strategy_data_20261112"
+      ],
+      "returncode": 0
+    },
+    {
+      "database": "fao_arch004_shadow_arch007_strategy_data_20261112",
+      "command": [
+        "dropdb",
+        "-h",
+        "/tmp",
+        "fao_arch004_shadow_arch007_strategy_data_20261112"
+      ],
+      "returncode": 0
+    }
+  ]
+}

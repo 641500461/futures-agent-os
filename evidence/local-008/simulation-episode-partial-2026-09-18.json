@@ -1,0 +1,32 @@
+{
+  "schema": "futures-agent-os.local-008.simulation-episode-partial.v1",
+  "task": "LOCAL-008",
+  "status": "IN_PROGRESS_SYNTHETIC_SIMULATION_EPISODE",
+  "date": "2026-09-18",
+  "implementation_executor": "Codex current task",
+  "implementation_model": "NOT_EXPOSED",
+  "implementation_reasoning_effort": "NOT_EXPOSED",
+  "validated_path": "owner-recomputed TradePlan -> deterministic RiskEngine -> local in-memory Order -> entry Fill -> protection trigger -> exit Fill -> Settlement -> flat SimulationAccount",
+  "invariants": [
+    "risk is recomputed immediately before simulation",
+    "risk rejection or changed quantity creates no Order",
+    "Order is local in-memory simulation only and has no connector route",
+    "entry and exit fills use deterministic identities",
+    "protective exit closes the complete lot before Settlement",
+    "account cash conservation and flat final position are asserted"
+  ],
+  "counterexample": "RiskConstitution kill switch returns RISK_REJECTED before Order creation",
+  "source_rights": "Synthetic test grant, snapshot, rule, calendar, bars and account only",
+  "tests": {
+    "uv run pytest -q tests/contract/test_market_snapshot_contracts.py": "21 passed",
+    "make check": "PASS: 2 schema, 1 unit, 20 property, 1053 contract; format/lint/type/secret scan/health passed"
+  },
+  "remaining_acceptance": [
+    "real provider rights and scoped grant",
+    "complete current ContractRuleRegistry and dated TradingCalendar for SHFE.RB, DCE.I and CZCE.MA",
+    "real Q3/Q4 quote evidence",
+    "post-trade review and Journal",
+    "same complete path for three real varieties"
+  ],
+  "acceptance_decision": "PARTIAL_NOT_COMPLETE"
+}

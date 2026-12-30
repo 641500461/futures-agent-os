@@ -1,0 +1,64 @@
+{
+  "task": "ARCH-008215policy isolated authority transition rehearsal independent review",
+  "status": "ACCEPT",
+  "scope": "ISOLATED_SYNTHETIC_TRANSITION_MECHANICS_ONLY_NO_PRODUCTION_RELEASE_APPROVAL",
+  "reviewed_at": "2026-12-02T08:07:35.386259+00:00",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_effort": "NOT_EXPOSED",
+  "bindings": {
+    "freeze_sha256": "0895e091f1d328bc03c4fe24aa45811251a60e636560d8ed500995fefe1330b5",
+    "frozen_files": {
+      "test_activation_sql.py": "50b598c7190f961f74d01fefe9de848a9ae095831741fdeaf552191fe36690cd",
+      "seed_fixture.py": "804ef610a5c3724e9e8f60b674ce8ef979fc50a201a803e4eed6cbc0edb0bff3",
+      "README.md": "c090b6e4bd639c14a30e30d9f0ffe5cdab22229075842a7259149f52d85bb566",
+      "config-math.json": "030fd251fb2b78c7025684943ef53ecf83d4720dca8b335c64f0e43c22f44590",
+      "observed-positive.json": "a77cffa7adca47cc7653e888bbeceb0155f01a00ff3fd565a8343760d61c2317"
+    },
+    "inputs": {
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/release-source/baseline/installed.json": "7957c29561bc9ff4ca464fbace27188807a5d35b0612af5950b82ec80f77b577",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/release-source/baseline/experts.json": "581d83c378aad6eefd9671f5bba0724d054c409e0584bce53e2cc70c1f7544b1",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/release-source/baseline/full.json": "cc6f3ca599cbfe21ef5caed7f58c2c76736eeaa90960695daa8fdc4d47cb5de8",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-live-audit-20261202/release-source/baseline/execution-policy.json": "a0c34dd848695851c9c4025e83a297c21e8a8597fd3f807128fd5a6bdfce734b",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-budget-calibration-20261202/policy-preview.json": "e6f5c4ec22627cf9fe7967cd1d5b488b99a722d818dda875cb085fc6669b164b",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-budget-calibration-20261202/policy-preview/experts.json": "581d83c378aad6eefd9671f5bba0724d054c409e0584bce53e2cc70c1f7544b1",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-budget-calibration-20261202/policy-preview/full.json": "cc6f3ca599cbfe21ef5caed7f58c2c76736eeaa90960695daa8fdc4d47cb5de8",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-budget-calibration-20261202/policy-preview/execution-policy.json": "14038a67b27d320f9f3244049fd5d0246f2c1a8e0bec70127a529fa6c565b558",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-review-budget-20261201/release/controller.py": "2da35362a6d175fd0b7730ca2e82a5c557787db1e0c21d1266e6ee4502649117",
+      "/Users/qiu/work/futures-agent-os/.runtime/main-review-budget-20261201/release/resume_guard.py": "61a824e69f4569ad447970103c93c916963fe1c8d972557083343b292b1fca7d"
+    },
+    "budget_source_freeze_sha256": "58abe389e28e8b9f4b3b580b481350d7c4fb4b15d95e8069c8edd5f678af2c69",
+    "budget_source_independent_review_sha256": "8264e020cd8f10cecec4b8efb3fc5603abce9079ee4b9cbd4b353b942388141f",
+    "independent_positive_evidence_sha256": "d8e3a59c5fd97fbbe9a51d63034cbcea30bd62cd7c38e43b3d46faaf43bafd26"
+  },
+  "findings": [],
+  "independent_tests": {
+    "result": "2 passed in1.50s",
+    "command": "PYTHONPATH=\"$PWD/.runtime/main-budget-calibration-20261202/staged/src\" .venv/bin/python -m pytest .runtime/main-budget-calibration-20261202/activation-independent-review/test_activation_sql.py",
+    "method": "Exact test/seed bytecopies at sameparentdepth preserve ROOT/WORK inputs and DBfixture; separates mutable observed-positive output from original frozen evidence",
+    "database": "fao_arch007_shadow_budget_activation_20261202",
+    "schema": "0038_arch008_instrument_scope asserted by actualSQL",
+    "database_explicitly_released": true,
+    "before_after_integrity": "All5originalfrozenfiles+10inputs hashmatched before/after; originalpositive output unchanged"
+  },
+  "verified": [
+    "Hardcoded dedicated localdb only and actualcurrent_database/schema checked before destructivefixture reset; provider/process subprocess run/Popen forbidden",
+    "Import acceptedController methods without construction/CLI/process/activate paths; actual typed SQLcanonicalpause→samefence→mode14/g26PAUSED_NEW_OPEN→g27ACTIVE→same-token clear+canonicalexactresume",
+    "Oldg25claim rejected by actualrequire_producer asPRODUCER_FENCE_STALE atg26/g27; freshg26claim refusesPRODUCER_NEW_OPEN_PAUSED; freshg27claim passes producereligibility only",
+    "Actual typed authority_cutoff checked for both LH2701/I2701 atmode13and14, preserving original Dec11 expiry",
+    "Newbundle18d0e0fe53c95e50d1bb15865cf195656a47d1254da4352b8289e5adf1432b7b recomputed from unchanged9research+5full qualificationobjects plus only review_budget_mode policychange; no freshqualification claim",
+    "Synthetic config differs only bindingversion14/qualifiedbundle/derivedconfigdigest; fullMandate row conserved; changed mode row columns restricted to version/derivedhash/qualification/evidence/transitionmetadata",
+    "Scope, quantityceiling1, risk/notification/escalation refs, mandate/version, scan/universe policies and cutoff conserved",
+    "All5 actual economicfingerprints equal before/paused/after with account1,order0,fill0,ledger0,lot0; no exposuretransfer claim",
+    "A later canonical foreignpause causes OWN_FENCE_CHANGED before authority mutation; exactbefore/after snapshots equal and originaltoken remains"
+  ],
+  "limits": [
+    "Synthetic freshUUIDv7 account/mandate/binding and synthetic riskrefs follow recorded configshape; doesnot read or validate currentproductionauthority/riskeconomics",
+    "Emptyexposure only; no positions/workingorders migration proof",
+    "Stored qualification hashmath only; no runner/provider/passivequalification or activationenvelope/install/startup/health evidence",
+    "Two tests rehearse domain transition and refusal, not full fault-injection rollout/recovery protocol",
+    "No newproduction controller executable/manifestready/releaseacceptance; real170mode telemetry and separate explicit release review/decision still required",
+    "No production DB/process/provider actions by reviewer; only disposable DB+private independent evidence changed"
+  ]
+}

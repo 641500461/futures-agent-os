@@ -1,0 +1,58 @@
+{
+  "source": "evidence/arch-008/2026-11-03/samples.jsonl",
+  "filter": "envelope_start <= aware observed_at < envelope_end; runs by created_at; traces dedup run_id/task_key/recorded_at and filtered to seen in-window run IDs",
+  "envelope_start": "2026-11-03T20:55:00+08:00",
+  "envelope_end": "2026-11-04T15:00:00+08:00",
+  "total_file_rows": 1643,
+  "in_envelope_rows": 1083,
+  "first": "2026-11-03 20:55:14.410427+08:00",
+  "last": "2026-11-04 14:59:28.899680+08:00",
+  "max_sample_gap_seconds": 62.307578,
+  "sample_gaps_gt90_seconds": 0,
+  "service_states": {
+    "RECOVERING": 531,
+    "RUNNING": 552
+  },
+  "all_pin_matches": true,
+  "all_single_current_g11_active_config_matches": true,
+  "all_readonly_rr": true,
+  "all_unpaused_stop_clear": true,
+  "economics_values": {
+    "cash": [
+      "999872.61775"
+    ],
+    "realized_pnl": [
+      "-105"
+    ],
+    "fees": [
+      "22.38225"
+    ]
+  },
+  "all_orders2_lots0": true,
+  "distinct_runs_seen": 121,
+  "sampled_run_origins": {
+    "SCHEDULE": 56,
+    "SYSTEM": 9,
+    "MARKET": 56
+  },
+  "latest_sampled_run_status": {
+    "DEFERRED": 121
+  },
+  "distinct_llm_provider_summaries_seen": 348,
+  "provider_status": {
+    "COMPLETED": 348
+  },
+  "provider_task_counts": {
+    "main_select": 117,
+    "main_synthesize": 116,
+    "market_regime": 115
+  },
+  "limits": [
+    "Finite minute sampling covers envelope to stated cadence, not every instant or all feed events",
+    "Bounded recent runs/traces produce lower-bound inventory; full DB source closes missing final statuses",
+    "Collection started before candidate envelope under user authorization; historical formal admission/start flag was never changed",
+    "Do not infer whole task acceptance or absence of source outages from these checks"
+  ],
+  "production_writes": false,
+  "provider_calls": false
+}

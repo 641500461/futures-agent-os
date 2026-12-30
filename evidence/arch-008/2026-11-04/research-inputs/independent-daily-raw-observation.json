@@ -1,0 +1,59 @@
+{
+  "schema_version": "arch008-independent-daily-raw-observation/1",
+  "task": "ARCH-008",
+  "observed_at": "2026-11-04T15:47:27.362095+00:00",
+  "verdict": "ACCEPT_ACTUAL_DAILY_RAW_ACCESS_AND_LABEL_EVIDENCE_ONLY",
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "private_source_dir": ".runtime/arch008-research-bars/daily-raw-inspection",
+  "immutable_content_digest_filename_verified": true,
+  "raw_provider_row_count": 6,
+  "requested_native_interval": 86400,
+  "acquired_at": "2026-11-04T15:42:10.728341+00:00",
+  "provider_labels_observed": [
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-10-29T00:00:00+08:00",
+      "label_later_than_acquisition": false
+    },
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-10-30T00:00:00+08:00",
+      "label_later_than_acquisition": false
+    },
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-11-02T00:00:00+08:00",
+      "label_later_than_acquisition": false
+    },
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-11-03T00:00:00+08:00",
+      "label_later_than_acquisition": false
+    },
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-11-04T00:00:00+08:00",
+      "label_later_than_acquisition": false
+    },
+    {
+      "provider_label_as_shanghai_datetime_not_interval": "2026-11-05T00:00:00+08:00",
+      "label_later_than_acquisition": true
+    }
+  ],
+  "all_native_OHLCV_open_oi_close_oi_fields_present": true,
+  "normalized": false,
+  "closed_bar_claim": false,
+  "quality_assessed": false,
+  "decision_eligible": false,
+  "sql_publication": false,
+  "execution_authority": false,
+  "retention_expires_at": "2026-11-11T15:42:10.728341+00:00",
+  "limitations": [
+    "Dailyproviderdatetimeislabelonly,not24hwallclockbarstart/end orautomaticFINAL",
+    "Currentrawdailyaccessdoesnotproveallcloseddaysemantics/canonicaldaymembership;typedclosedD1normalizationrequiresseparatetestedreview",
+    "VendorcontractscopeNOT_VERIFIEDremains,actualsourceaccessobserved",
+    "No currentstrategyqualification/trade-reviewlearningacceptance from raw6rows"
+  ],
+  "reviewer_live_calls_or_production_mutations": false,
+  "overall_arch008_acceptance": "PENDING"
+}

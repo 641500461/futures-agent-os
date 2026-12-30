@@ -1,0 +1,106 @@
+{
+  "schema_version": "arch008-independent-night-postresume/1",
+  "verdict": "ACCEPT_RESUME_AND_PARTIAL_OBSERVER_ONLY",
+  "observed_at": "2026-11-06 21:17:23.212823+08:00",
+  "reviewer": {
+    "identity": "/root/night_independent",
+    "model": "GPT-6.1 Sol",
+    "effort": "medium",
+    "provider_actual_metadata": "NOT_EXPOSED"
+  },
+  "prior_readiness": "independent-night-fresh-readiness-final.json",
+  "actual_readback": {
+    "producer": "sole internal-main/g16/ACTIVE",
+    "config_prefix": "273b20d",
+    "paused": false,
+    "fence": false,
+    "service": "RUNNING",
+    "heartbeat": "2026-11-06 21:17:22.383607+08:00",
+    "last_quote": "2026-11-06 21:17:21.618559+08:00",
+    "four_jobs_present": true,
+    "pids": [
+      41197,
+      41398,
+      41401,
+      41404
+    ],
+    "orders": 2,
+    "fills": 2,
+    "ledger": 3,
+    "lots": 0,
+    "learning_episodes": 0,
+    "cash": "999872.61775",
+    "realized_pnl": "-105",
+    "fees": "22.38225",
+    "daily_trading_date": "2026-11-09"
+  },
+  "canonical_operations": {
+    "transition": "g15->g16ACTIVE returncode0,canonical outputconfirmed",
+    "resume_initial": "PENDING retained",
+    "resume_terminal": "COMPLETED",
+    "resume_effective_at": "2026-11-06T21:14:52.720222+08:00"
+  },
+  "observer": {
+    "wrapper_pid": 26098,
+    "actual_since": "2026-11-06T21:14:41.503291+08:00",
+    "first_sample_at": "2026-11-06 21:16:32.926226+08:00",
+    "first_sample_generation": 16,
+    "rr_read_only": true,
+    "status": {
+      "state": "RUNNING",
+      "count": 2,
+      "errors": 0,
+      "at": "2026-11-06 13:17:33.909322+00:00",
+      "stop_at": "2026-11-07 02:40:00+08:00",
+      "full_day_claim": false,
+      "task_acceptance": "PENDING"
+    },
+    "exact_current_v4_profile": true,
+    "scope": "PARTIAL_NOV6_NIGHT_NOT_FULL_DAY_NOT_ACCEPTANCE",
+    "archive_status": {
+      "status": "BOUNDED_SAMPLED_QUOTE_PRESERVATION",
+      "target_snapshot_count": 1,
+      "preserved_count": 1,
+      "unmatched_snapshot_ids": [],
+      "full_stream_preserved": false
+    },
+    "archive_scope": "Observed first-sample exact-ID closure only; notfullstream or future samples",
+    "latest_status": {
+      "state": "RUNNING",
+      "count": 2,
+      "errors": 0,
+      "at": "2026-11-06 13:17:33.909322+00:00",
+      "stop_at": "2026-11-07 02:40:00+08:00",
+      "full_day_claim": false,
+      "task_acceptance": "PENDING"
+    }
+  },
+  "preserved_history": [
+    "First2naturalTransportClosed failures and UNKNOWNusage/rootcauseNOT_OBSERVED remainhistorical; later selectedchainscompletion isoperationalreadiness only.",
+    "OriginalNov6windowUNKNOWN exactupdated_at12:18:17.536429CST unchanged,no3rdcall; successorNov9PUBLISHED updated21:01:23.957835 remainsseparate.",
+    "2sourcepublications/1proposal/1experiment; retrospectiveACCEPT nontradable,noqualificationoractivation."
+  ],
+  "limitations": [
+    "No newg16naturalworkflow outcome claim from this resume/firstsample review.",
+    "No fullnight/fulltradingday acceptance; observer ongoing, ARCH008overallPENDING.",
+    "No new naturaltrade/close-review/experiment-learningloop or fault/Botdrills.",
+    "Readonly reviewer performed no production/source/provider/actions."
+  ],
+  "private_evidence": [
+    {
+      "path": ".runtime/arch008-research-inputs/provider-environment-v4/replacement/independent-night-postresume-final-20261106-readback.json",
+      "sha256_prefix": "b4d99fc",
+      "mode": "0o600"
+    },
+    {
+      "path": ".runtime/arch008-private/2026-11-06/night-observer/wrapper-process.json",
+      "sha256_prefix": "60bc654",
+      "mode": "0o600"
+    },
+    {
+      "path": ".runtime/arch008-private/2026-11-06/night-observer/samples.jsonl",
+      "sha256_prefix": "03bb9d6",
+      "mode": "0o600"
+    }
+  ]
+}

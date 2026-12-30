@@ -1,0 +1,35 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OCTOBER_EXCHANGE_AUTHORITY_REVIEW_NOT_RELEASE_APPROVAL",
+  "as_of": "2026-10-04 Asia/Shanghai",
+  "executor": {
+    "model": "GPT-6 (Codex; exact variant not exposed)",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "primary_sources": [
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "published": "2026-09-21",
+      "finding": "The exchange states that the market reopens on 2026-10-08 with 08:55-09:00 call auction and night trading resumes that evening. The holiday-period general trading margin is 22% for AG2612 and 18% for gold. Post-October-8 settlement reversion for non-exempt contracts is conditional on the first trading day without a one-sided market; AG2612 remains in the listed exception."
+    },
+    {
+      "url": "https://www.shfe.com.cn/reports/businessdata/adjtomonthlysettlementprm/202609/t20260929_833593.html",
+      "attachment_url": "https://www.shfe.com.cn/reports/businessdata/adjtomonthlysettlementprm/202609/W020260929590866354150.xls",
+      "published": "2026-09-29",
+      "attachment_sha256_prefix_8": "bcc43426",
+      "finding": "The October adjustment workbook explicitly excludes holiday adjustments and defers to exchange notices. In the silver section, row 38 lists AG2612 on October 16 with general margin 22%, hedge margin 21%, general trading fee 0.05 per mille and hedge fee 0.025 per mille. In the gold section, row 113 lists AU2612 on October 12 and 16 with general margin 16%, hedge margin 15%, general fee CNY 20 per lot and hedge fee CNY 10 per lot. These dated future adjustment rows are not evidence that those values apply on October 8."
+    }
+  ],
+  "production_configuration": "The configured static v4 rule release remains close-only and ends on 2026-10-01; no new policy file was installed and the production database/service remain unchanged.",
+  "independent_review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "scope": "Read-only review of the configured AG/AU grants, static v4 rules, rolling calendar, dynamic v2 loader and the cited SHFE primary sources.",
+    "finding": "The grant covers local simulation uses through 2027-09-22. The rolling calendar has October 8 day sessions and October 9 trading-date night sessions, but the running old process has not loaded the new template. No dynamic release is configured. The static v4 economic fields are an earlier operator profile, not a validated October 8 release."
+  },
+  "calendar_projection": "Using the configured local template and roll_simulation_calendar in memory at 2026-10-08 08:45 Asia/Shanghai with a two-day horizon, both SHFE.AG and SHFE.AU projected October 8 as DAY only and October 9 as NIGHT plus DAY; assertions passed. No production calendar file was written. This verifies local projection, not exchange-authorized trading eligibility.",
+  "legacy_rule_warning": "Static v4 sets both delivery_restrictions.new_open_forbidden_from and close_only_from to 2026-09-29 as a conservative close-only gate. Those dates do not establish the real delivery restrictions for October 8. Changing only offset_rules.open_allowed to true would leave an invalid or contradictory economic release; exact-contract delivery dates, quantity limits, independent close-today fees, other economics and future protection coverage require fresh review.",
+  "decision": "Do not project October 12 or 16 workbook values backward to October 8, assume the conditional post-holiday gold margin reversion has happened, approve dynamic daily price bounds without the exact-contract first Q4 quote, or flip open_allowed in v4. A dated, exact-contract complete economic release and quote-source policy still require review before opening risk.",
+  "local_artifact_handling": "The official workbook was downloaded only to an ignored local runtime directory for read-only parsing. No spreadsheet bytes or secrets are committed."
+}

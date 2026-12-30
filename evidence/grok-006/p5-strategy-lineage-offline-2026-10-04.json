@@ -1,0 +1,31 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "OFFLINE_BOT_STRATEGY_INTENT_AND_RESEARCH_ATTRIBUTION",
+  "as_of": "2026-10-04 Asia/Shanghai",
+  "implementation": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "xhigh",
+    "schema": "0025_grok_006_strategy_lineage",
+    "scope": "Bot OPEN requires an explicit LONG/SHORT direction and the code-approved grok-bot-discretionary-v1 proposal version. The deterministic owner computes price, quantity, stop, margin and risk, and rejects unversioned drafts or legacy candidates claiming Bot lineage before any decision/order write. Optional research_baseline_ref must already be registered for the exact contract at snapshot time, remain REGISTERED_RESEARCH_ONLY and activation_allowed=false; it is attribution, not execution or activation authority. Decision lineage reaches order/fill, episode source facts/review context and frozen weekly comparison. Historical rows remain NULL attribution; NO_TRADE and legacy direct candidates remain compatible."
+  },
+  "independent_review": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "high",
+    "initial_verdict": "REQUEST_CHANGES: direct owner draft without a strategy version could create a directional order and appear as historical unattributed trade",
+    "resolution": "Both owner_materialize_trade_plan and PersistentSimulation.accept_proposal now require the approved version for drafts, disallow Bot lineage on legacy candidates, and independently validate any optional baseline. Negative tests assert no decision/order side effects.",
+    "final_verdict": "ACCEPT_FOR_OFFLINE_GROK_006_LINEAGE_SLICE_ONLY",
+    "verification": "Fresh isolated PostgreSQL: 61 focused GROK integration tests passed; 0025 downgrade to 0024 and upgrade to 0025 passed with all three lineage columns restored. Disposable database removed."
+  },
+  "verification": {
+    "implementation": "Disposable PostgreSQL: 71 focused owner/GROK integration tests passed; 0025 upgrade, downgrade to 0024, and re-upgrade passed. Fresh guarded synthetic closed-trade rehearsal produced 2 fills and a ready episode. make check passed: 1145 contract, 20 property, 2 schema, 1 unit, Ruff, mypy 199 sources, secret scan and health. git diff --check passed. Temporary databases removed.",
+    "negative_cases": "Missing or unknown strategy version on a draft, legacy candidate claiming Bot strategy/baseline, nonexistent or wrong-contract or future research baseline, request-key content mismatch, and OPEN while paused fail without decision/order side effects.",
+    "field_scope": "No real Bot OPEN, subsequent real Q4 fill/close, production review or hypothesis experiment is claimed by this offline slice. Existing frozen reports are not rewritten."
+  },
+  "production_state": "Production database/service were not changed. Last read-only check: schema 0022_grok_006_instrument_context, operator paused, account cash 1000000, zero open lots and zero pending orders. Recheck before any controlled rollout.",
+  "remaining": [
+    "Controlled production upgrade to the final reviewed migration after checking pause, flat account, no pending orders, current grants, contract economics, dynamic daily-limit policy and calendar; restart the owner only in a safe live-quote window.",
+    "Real dedicated Bot OPEN on fresh Q4, later actual quote-driven fill and close, production review and one hypothesis experiment; GROK-007 field acceptance remains separate."
+  ],
+  "git_state": "Uncommitted on codex/grok-offline-closure at evidence creation; final code-version checkpoint is still pending."
+}

@@ -1,0 +1,61 @@
+{
+  "status": "OBSERVING_AFTER_EXACT_RESUME",
+  "at": "2026-11-16T05:36:39.351554+00:00",
+  "scope": "ARCH-008 LH2701/I2701 main-lh-i-simulation only",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "source": "post-install-natural/runs plus exactcanonical resume processed_at",
+  "strict_filter": [
+    "run.created_at >= actualresumeprocessed_at",
+    "origin SCHEDULE/MARKET only",
+    "matching g5/configeffe/binding3/bundle790 and current installed source segment",
+    "at least two distinct ordinary slots/runs per contract"
+  ],
+  "checks": [
+    "Raw source time/session/window and precise registered DATA_SUFFICIENT replay",
+    "MainSelect/Strategy/MainSynthesize actual provider receipt, profile/input hashes, observed token receipts",
+    "Retained frozen old NEED_MORE_DATA in actual input path, no unrelated global veto",
+    "Actual fan-in and independent required review outcomes; ordinary legitimate NO_CANDIDATE/dependencySKIP not model failure or fakePASS",
+    "Model localdeadline vs elapsed inference/real transport vs real data gaps separated; every failure retained",
+    "Calendar slot sample duplicate counts and raw provenance; no claim for unsampled intervals"
+  ],
+  "preresume_exclusions": [
+    {
+      "run_id": "6c978b17-4a3d-5897-8b99-ec2cbda87241",
+      "origin": "SYSTEM",
+      "reason": "pre-resume maintenance and immature quotes"
+    },
+    {
+      "run_id": "fa883126-a06a-559c-bef4-e8562bef55ea",
+      "origin": "SYSTEM",
+      "reason": "pre-resume maintenance and immature quotes"
+    },
+    {
+      "run_id": "7a90f220-6b46-5752-bdaf-d2b6a8d8b071",
+      "origin": "SCHEDULE",
+      "reason": "13:30 pre-resume, immature quotes despite3COMPLETED calls"
+    },
+    {
+      "run_id": "9f04e9c4-d286-5780-9eb1-cd28dd3c6ec1",
+      "origin": "SCHEDULE",
+      "reason": "13:30 pre-resume, immature quotes despite3COMPLETED calls"
+    },
+    {
+      "run_id": "28d2bbfe-9f4a-50b9-b7d5-4418f84ad92d",
+      "origin": "SCHEDULE",
+      "reason": "13:40 runcreated13:40:04.834257 before exactresume; only resume readiness sourceproof"
+    },
+    {
+      "run_id": "eb783287-9465-5221-8709-d1790634497f",
+      "origin": "SCHEDULE",
+      "reason": "13:40 runcreated13:40:00.492875 before exactresume; only resume readiness sourceproof"
+    }
+  ],
+  "overall_ARCH008": "PENDING_NOT_COMPLETE",
+  "reviewer_production_mutations": 0,
+  "resume_processed_at": "2026-11-16T05:40:09.829728+00:00"
+}

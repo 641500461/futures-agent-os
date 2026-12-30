@@ -1,0 +1,101 @@
+{
+  "task": "ARCH-008",
+  "status": "ISOLATED_CANONICAL_SOURCE_REPLACEMENT_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW_NOT_DEPLOYED",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "medium",
+  "provider_actual_metadata": "NOT_EXPOSED",
+  "problem": "CurrentauthorizedAG2612directQ4isfreshbutretiredrolledmainaliasoutage666remainsopen;normalexact-symbolrecoverycannottruthfullydeclareoldvendorfeedrecovered.",
+  "existing_port_search": "Noexistingcross-sourcecanonicalresolutionport; normal_recovered_quote onlyexactalias/NULL; no rawoutage/healthwritesauthorized.",
+  "source_changes": [
+    {
+      "path": "src/futures_agent_os/adapters/grok_operator.py",
+      "prefix": "9b55a33"
+    },
+    {
+      "path": "src/futures_agent_os/adapters/grok_simulation_runtime.py",
+      "prefix": "47522b8"
+    },
+    {
+      "path": "src/futures_agent_os/cli.py",
+      "prefix": "119a3f4"
+    },
+    {
+      "path": "scripts/run_grok_simulation_service.py",
+      "prefix": "042ba44"
+    }
+  ],
+  "no_migration_or_new_table": true,
+  "cli": [
+    "futures-agent-os",
+    "operator",
+    "market",
+    "resolve-source-replacement",
+    "--request-id",
+    "STABLE_ACTUAL_REQUEST_ID",
+    "--input",
+    "ACTUAL_REVIEWED_JSON_FILE"
+  ],
+  "input_contract": {
+    "expected_generation": "ACTUAL_CURRENT_SQL_GENERATION_POSITIVE_INT_NOT_FORECAST",
+    "expected_config_version": "ACTUAL_CURRENT_INSTALLED_FULL_SHA256",
+    "old_outage_id": "EXACT_ACTUAL_OPEN_ID",
+    "old_symbol": "EXACT_RETIRED_MAIN_ALIAS",
+    "expected_old_started_at": "EXACT_ACTUAL_AWARE_STARTED_AT",
+    "new_symbol": "EXACT_CONFIGURED_AUTHORIZED_DIRECT_SYMBOL",
+    "evidence_ref": "REVIEWED_SOURCE_SUBSTITUTION_EVIDENCE"
+  },
+  "caller_snapshot_or_health_fields": "REJECTED",
+  "guards": [
+    "ExistingdurableOperatorPort/Processor/task/outbox transactionsandstablecontentidempotency.",
+    "Lockcontrol->account->producer->exacttargetoutage->service, thenDBclock_timestamp; sameoutage/serviceorderingasquoteowner, serializedcontrol/account.",
+    "Explicitpaused/nofence/flat/noworking; currentproducer expectedgen/config+runtimefrozenconfig andtypedModeMandate scope/cutoff.",
+    "Oldaliasmustmain/samevariety/newdirect==authorizedinstalledinstrument; oldretired/newcurrentlyconfigured.",
+    "Runtimecallbackbindsimmutableown_start epoch, acceptedstartupconfigdeepcopy, currentactualconfiguredsymbols+typedgrants, latestactuallyCONSUMEDcommittedsnapshot peralias. No callerquote/currentdiskrefresh.",
+    "SQLCONSUMED exactsnapshotsha/sourceRef matches typedobservation+grant, sameexactcontract, asof/event/available/processed afterowncurrentstart<=DBnowage30s, Q4/currentrule/calendar/grants.",
+    "Consumedsourceproofrevokedafterfailedsymbol/family/rejectedstale/dailylimit/unknownexception/emptybatch; flagsresetalonecannotrestoreit, otherAUfailurepreservesAG."
+  ],
+  "effect": "AtomiccloseONLYtargetoutage usingnewdirectsnapshotref;preserveoldsymbol/reason/start;durablecommandresult resolution_kindSOURCE_REPLACEMENT/vendor_old_source_recoveredfalse. No account/authority/order/fill/ledger/control/healthpermit/serviceflag/resume mutation. Normalnextfreshquote recomputesRUNNING onlyifallotheroutagesalsoresolved.",
+  "validation": {
+    "new_targeted": "40PASS (27realPG+13contract)",
+    "existing_regressions": "26contract+35realPG PASS",
+    "mypy": "4sourcefilesPASS",
+    "format_lint": "PASS",
+    "isolated_db_prefix": "fao_arch008_* assertedcurrent_databasebeforeanyfixturewrite",
+    "new_exposure_and_working_fixtures": "ExplicitvalidsyntheticexistingrowsONLYdisposableDB; notlegacyproposalmasqueradingasinternalplan",
+    "real_PG_cases": [
+      "canonicalenqueue/process/audit/exacttargetonly/otheroutagepreserved",
+      "sameidreplay/contentconflict/distinctidendedreject",
+      "unpaused/fenced/exposure/working/oldactive/newabsent/config/gen/oldPID/DBepoch/stale/future/unconsumed/hash/source_ref/wrongcontract/expiredgrant/expiredauthority/wrongoutage rejects",
+      "transactionrollbackleavesPENDINGandno closure thenrecoveryexactonce",
+      "normalconsume+_recovered_quote racedcanonicalcommand no deadlock andunchangedeconomics/healthpermit",
+      "actualruntimecommittedaliasmap/rollbackdoesnotpublishproof/otherAUfailurevsAGfailure/resetpoll/no proofuntilnewcommit",
+      "captureexception/empty/rejectedbatch allrevokepriorproof",
+      "immutableacceptedconfigunchangedbylaterdisk/originaldict/returnmutation"
+    ]
+  },
+  "qualification_identity": {
+    "actual14profiles_unchanged": true,
+    "actual14_receipts_output_passive_replay": "PASS",
+    "native_prefix": "d6725fb",
+    "native_record_and_receipt_exact": true,
+    "provider_calls": 0,
+    "no_new_native_window_or_retry": true
+  },
+  "private_freeze": ".runtime/arch008-research-inputs/source-replacement-candidate/source-freeze.json",
+  "private_diff": ".runtime/arch008-research-inputs/source-replacement-candidate/candidate.diff",
+  "private_tests_logs": [
+    ".runtime/arch008-research-inputs/source-replacement-candidate/targeted-final-v2.log",
+    ".runtime/arch008-research-inputs/source-replacement-candidate/regression-contract.log",
+    ".runtime/arch008-research-inputs/source-replacement-candidate/regression-pg.log",
+    ".runtime/arch008-research-inputs/source-replacement-candidate/mypy.log"
+  ],
+  "installed_four_source_hashes_untouched": true,
+  "production_actions_by_implementer": 0,
+  "provider_calls_by_implementer": 0,
+  "remaining_gates": [
+    "Independentfrozen-source/PGreview.",
+    "ROOTonlypausedrolloutwithsourcebackup/currentDIRECTAG2612plistpreservation and normalfullchecks; exact14/nativeprofiles retained ifreplaystillmatches.",
+    "NewactualMainprocess/start+freshdirectQ4,canonicalcommandenqueue/readbackCOMPLETED/source-replacementaudit, normalnextquoteRUNNING, freshnaturalfullmetrics/budgetreadiness.",
+    "Onlyafterindependentfreshreadiness actualcanonicalACTIVE/resume andnewdatedobserversegment; ARCH008overallstillPENDING."
+  ]
+}

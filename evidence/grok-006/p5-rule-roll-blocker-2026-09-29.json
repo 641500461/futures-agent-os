@@ -1,0 +1,71 @@
+{
+  "task_id": "GROK-006",
+  "status": "IN_PROGRESS",
+  "evidence_kind": "READ_ONLY_RULE_REVIEW_AND_LIVE_CAPTURE_NOT_TRADE_ACCEPTANCE",
+  "as_of": "2026-09-29 11:18 Asia/Shanghai",
+  "code_version": {
+    "head_short_sha": "51741fc",
+    "working_tree": "dirty, uncommitted; no reset or commit"
+  },
+  "official_sources": [
+    {
+      "url": "https://www.shfe.com.cn/reports/businessdata/adjtomonthlysettlementprm/202608/W020260828566550314549.xls",
+      "sha256_prefix": "1c862482",
+      "location": "Sheet0 row 41, 2026-09 settlement parameter table",
+      "ag2612": "general margin 22%, hedge margin 21%, general trading fee 0.05 per mille, hedge fee 0.025 per mille; 0.05 per mille = 0.00005 notional rate; row does not separately specify same-day close fee"
+    },
+    {
+      "url": "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202609/W020260907546306371101.xlsx",
+      "sha256_prefix": "bc44d6cb",
+      "location": "上期所 F4",
+      "silver": "base trading fee 0.05 per mille, special contracts governed by notices and settlement table"
+    },
+    {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829961.html",
+      "silver_rules": "Article 8 expiry Dec15; Article 30 client normal-month limit 9000 lots; Article 31 November-end speculative position must be a multiple of 2 lots before December delivery month"
+    },
+    {
+      "url": "https://www.shfe.com.cn/publicnotice/notice/202609/t20260921_833503.html",
+      "ag2612": "holiday-period general margin 22%, daily price-limit width 20%"
+    }
+  ],
+  "independent_review": {
+    "verdict": "INITIAL_REQUEST_CHANGES_FINAL_ACCEPT_FOR_STRICT_RULE_ROLL_FIX_ONLY",
+    "reason": "Initial v3 exact rule effective.until 2026-09-30 was right-open and unsafe for cross-day protection. Final review confirms three found issues fixed: active next-session calendar resolution, singleton legacy capture guard, and no side effects on rejected OPEN. Acceptance is limited to the strict rule-roll repair, not production OPEN or field acceptance.",
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "NOT_EXPOSED",
+    "independent_tests": "14 focused contract passed; 5 focused integration passed in disposable PostgreSQL database, then deleted"
+  },
+  "offline_repair": {
+    "as_of": "2026-09-29 11:40 Asia/Shanghai",
+    "implementation_model": "GPT-6 Sol",
+    "implementation_reasoning_effort": "NOT_EXPOSED",
+    "scope": "Nonoverlapping per-contract dated releases; capture-time atomic reload with monotone release and immutable history; exact contract and trading-date rule selected before Q2/Q4; OPEN requires active next trading date close protection with no rejection side effect; legacy single-version capture entry points fail closed on multiple dated rules.",
+    "verification": [
+      "make check PASS: 1129 contract tests, mypy 197 files, ruff and secret scan",
+      "GROK-002 and GROK-003 integration 30/30 PASS on disposable database migrated to 0022, then deleted",
+      "Focused contract 34/34 PASS"
+    ],
+    "independent_review_verdict": "ACCEPT for strict repair only",
+    "deployment_state_at_review": "Production service PID 51138 still runs old code and v3 close-only rules; account paused and flat. No production write by repair or reviewer.",
+    "remaining_limit": "Next active trading date only. Longer holding requires successive reviewed releases, and current daily price limits still require an authorized, reproducible approval process. Main-contract registry changes still require a safe restart."
+  },
+  "production_read_only": {
+    "as_of": "2026-09-29 11:18 Asia/Shanghai",
+    "schema": "0022_grok_006_instrument_context",
+    "service_pid": 51138,
+    "service_status": "RUNNING, fresh heartbeat and quote",
+    "paused": true,
+    "open_lots": 0,
+    "working_orders": 0,
+    "cash": "1000000",
+    "orders_fills_ledger": "0/0/0",
+    "morning_consumed_events": {
+      "SHFE.AG2612": 1360,
+      "SHFE.AU2612": 1366
+    }
+  },
+  "decision": "Keep AG2612 and AU2612 close-only and account paused; do not manufacture a production OPEN or exit. Strict rule-roll repair is reviewed but production deployment and daily limit governance remain outstanding.",
+  "implementation_model": "GPT-6 Sol; actual effort NOT_EXPOSED",
+  "remaining_field_acceptance": "Real dedicated Bot OPEN, later Q4 fill and close, real production review, hypothesis experiment validation, routine cadence and user control still unproven."
+}

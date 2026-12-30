@@ -1,0 +1,87 @@
+{
+  "status": "ACCEPT",
+  "scope": "Frozen retrospective single-factor strategy diagnostic correctness only; no promotion, deployment or causal claim about live model decisions",
+  "assigned_model": "GPT-6.1 Sol",
+  "assigned_reasoning_effort": "medium",
+  "actual_model": "NOT_EXPOSED",
+  "actual_reasoning_effort": "NOT_EXPOSED",
+  "bindings": {
+    "verification_sha256": "f15fcb6227a2a971696c41aee884e287dac911abcc8d742dda156e2541fb71b9",
+    "code_sha256": "7a5137b7f1559da713c0a67952dc1db3a06c4c6ab172d13b460baf6b5a682aed",
+    "tests_sha256": "b88b19761389afe50bf16131948687206309b1a20f2ba3bb0f82f05820c84187",
+    "protocol_sha256": "7ada5ff04bfbeede81d6e54e0fd2689aa733fae0451ce5382fd6bf4d9190e1bd",
+    "result_sha256": "41a3b2764556aa451aaa2910cf01f3850259e239391cd1c3cf4f2a9e22f4ef25",
+    "input_sha256": "9ea0ddc61c288be3d0b3f2368ec17e933550d30545224d76d08c86f4703d0685",
+    "source_metadata": [
+      {
+        "path": ".runtime/main-postrelease-20261207/lh2701-backtest-ticks.csv",
+        "sha256": "a705dd57485b5e09d517289d34e6711a7cb5db6ac01551fa163a6e727ae6beea",
+        "rows": 50599,
+        "first_event_at": "2026-12-01T10:43:13.972000+00:00",
+        "last_event_at": "2026-12-04T06:59:59.999501+00:00",
+        "invalid_rows": 3,
+        "id_discontinuities": 0
+      },
+      {
+        "path": ".runtime/main-postrelease-20261207/lh-morning-source-quotes.csv",
+        "sha256": "f04df51bd21819e3625c66b7e492240a492545d32b24fdeec4fd5c20437d7548",
+        "rows": 5231,
+        "first_event_at": "2026-12-07T01:00:00.251008+00:00",
+        "last_event_at": "2026-12-07T02:05:59.835000+00:00",
+        "invalid_rows": 0,
+        "id_discontinuities": 0
+      }
+    ],
+    "original_source_sha256": {
+      "evidence/arch-008/2026-12-07/structural-holdout/audit.py": "bf68f2def41285ad220d64fac877b1d49b4d8249b332389ecc1814c21d10ce80",
+      "evidence/arch-008/2026-12-07/structural-holdout/path_audit.py": "ad4d8fe3ab397abb5fe558b7de6464dd30c83887f273cddb386baccb8fcba5df",
+      "evidence/arch-008/2026-12-07/structural-holdout/exit_audit.py": "8d4471bcd6ade4cf8f152318eed02c73f1993294de59226f2a542ec596fcb7b9",
+      "evidence/arch-008/2026-12-07/structural-holdout/exit-protocol.json": "522b77e8773fbdf676ae3a9b0f90ea1b5bb6b4d4d7f968bdab951200b3cd4b68",
+      "evidence/arch-008/2026-12-07/structural-holdout/exit-sensitivity-protocol.json": "a34adbc0330dd1433b14d9ab486b3b9d991386a6634dbbdddccadc389c89f8c1",
+      "evidence/arch-008/2026-12-01/candidate-proposal-fix/shortlist.py": "a87201715364810d97a4e6e8ae7bb918fcb2b798e5822dfa82cbf3f3e3f29052",
+      "evidence/arch-008/2026-12-01/candidate-replay/economics.py": "d93815d89e49cf4332a20984a01fba11786a83602d0833efce4791d97b4cee0e"
+    }
+  },
+  "findings": [],
+  "verification": {
+    "tests_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -o addopts='' -q -p no:cacheprovider evidence/arch-008/2026-12-08/strategy-audit/cost_gate_test.py",
+    "tests_result": "6 passed in26.16s",
+    "full_result_replay": "Imported run() in memory and added audit_script_sha256; JSON exactly equal frozen threshold-result.json. All frozen local/helper/input/tape bindings match. No frozen output overwritten.",
+    "extra_case": "Target set to maximum entry price remains rejected at fees-only nonpositive reward; target blocker is not indiscriminately removed.",
+    "only_gate_delta": "All73 snapshots and68 generated branches retained. Full-field comparison limits differences to TARGET_DOES_NOT_COVER_STRESSED_COSTS blocker removal and derived status only. Original input is deep-copied.8 removals, all8 become watches,39→47. Other blockers remain in synthetic test.",
+    "protected": "Original stress1 stop-risk calculations and cap remain; all quantity, entry/trigger/target/stop, five-minute/phase expiry, original invalidation prefix, both latency arms and fixed exits/coverage policies unchanged. Common-watch diagnostics identical under both gates. Payoff stress0/stress1 is annotated only after original stress1-risk path resolves, without new entry/risk/exit search.",
+    "cost_semantics": "Stress removal includes two adverse ticks and the corresponding price-based fee effect. Same original governed fee formula and conservative displayed L1 entry-bound rule remain. These are modeled costs, not observed fills."
+  },
+  "results": {
+    "new_watches": 8,
+    "strict_added_per_arm": {
+      "NO_ENTRY": 7,
+      "UNRESOLVED": 1
+    },
+    "new_unique_sparse_resolved_paths": 1,
+    "new_sparse_path": {
+      "direction": "LONG",
+      "displayed_entry": "9785",
+      "displayed_exit": "9760",
+      "exit": "STOP",
+      "zero_extra_slippage_net_cny": "-462.544000",
+      "one_adverse_tick_per_leg_net_cny": "-622.544000",
+      "arms": "workflow_finished and snapshot_plus180seconds reference the same path; not2 independent outcomes"
+    },
+    "baseline_paths": "Existing paths unchanged; the zero-extra positive retrospective close mark remains a retrospective mark and is never relabeled an executable result."
+  },
+  "limits": [
+    "LH-only historical frozen73-run/two-tape experiment; no inference about the current I strategy or additional market cases.",
+    "Strict5s primary has no resolved payoff paths. Sparse sensitivity relaxes whole-path gaps and retains only local trigger triple criteria; it is not Q4 or local historical availability.",
+    "Each branch/arm overlaps other historical paths. Unresolved is unknown. No portfolio aggregation, fills, expected return or strategy qualification.",
+    "Natural68 eligible/15 completed NO_TRADE and8 slippage-worded receipts are a separate observational count, not proof that target stress caused abstention.",
+    "Single retrospective contrast, not an out-of-sample searched or validated replacement strategy."
+  ],
+  "operations": {
+    "production_writes": 0,
+    "database_calls": 0,
+    "provider_calls": 0,
+    "model_calls": 0,
+    "process_or_runtime_changes": 0
+  }
+}

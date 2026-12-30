@@ -1,0 +1,162 @@
+{
+  "task_id": "GROK-006",
+  "phase": "P5",
+  "date_cst": "2026-09-24",
+  "status": "IN_PROGRESS",
+  "evidence_scope": "PARTIAL_PRODUCTION_FIELD_CAPTURE",
+  "database": "fao_grok_simulation",
+  "access": "READ_ONLY_SQL_AND_OPERATOR_STATUS",
+  "code_version": {
+    "head_short_sha": "51741fc1",
+    "working_tree": "DIRTY_WITH_UNTRACKED_P5_WORK",
+    "commit_claim": "NONE"
+  },
+  "documentation_author": {
+    "model": "GPT-6 Sol",
+    "reasoning_effort": "NOT_EXPOSED"
+  },
+  "observation": {
+    "read_at_cst": "2026-09-24 15:29:14.069442",
+    "capture_window_cst": "2026-09-24 13:30:00 through 15:00:00",
+    "qualified_consumed_market_events": [
+      {
+        "instrument": "SHFE.AG2610",
+        "status": "CONSUMED",
+        "source_ref": "tqsdk:quote:v1",
+        "reason": "QUALIFIED_EXECUTION_QUOTE",
+        "event_count": 2886,
+        "distinct_observation_ids": 2886,
+        "distinct_snapshot_ids": 2886,
+        "first_event_cst": "2026-09-24 13:30:02.5",
+        "last_event_cst": "2026-09-24 14:59:59.955001"
+      },
+      {
+        "instrument": "SHFE.AU2610",
+        "status": "CONSUMED",
+        "source_ref": "tqsdk:quote:v1",
+        "reason": "QUALIFIED_EXECUTION_QUOTE",
+        "event_count": 2886,
+        "distinct_observation_ids": 2886,
+        "distinct_snapshot_ids": 2886,
+        "first_event_cst": "2026-09-24 13:30:01.5",
+        "last_event_cst": "2026-09-24 14:59:59.5"
+      }
+    ],
+    "prior_outages_closed": [
+      {
+        "symbol": "KQ.m@SHFE.ag",
+        "reason": "CAPTURE_UNAVAILABLE",
+        "started_cst": "2026-09-23 21:04:31.985542",
+        "ended_cst": "2026-09-24 13:30:03.208393",
+        "has_recovered_snapshot": true
+      },
+      {
+        "symbol": null,
+        "reason": "SERVICE_RESTART_GAP",
+        "started_cst": "2026-09-23 21:19:59.002748",
+        "ended_cst": "2026-09-24 13:30:01.747834",
+        "has_recovered_snapshot": true
+      }
+    ],
+    "other_outages_in_query": [
+      {
+        "symbol": null,
+        "reason": "SERVICE_RESTART_GAP",
+        "started_cst": "2026-09-23 20:46:23.442442",
+        "ended_cst": "2026-09-23 21:04:31.000622",
+        "has_recovered_snapshot": true
+      },
+      {
+        "symbol": "KQ.m@SHFE.au",
+        "reason": "CAPTURE_UNAVAILABLE",
+        "started_cst": "2026-09-24 15:00:15.482919",
+        "ended_cst": null,
+        "has_recovered_snapshot": false
+      },
+      {
+        "symbol": "KQ.m@SHFE.ag",
+        "reason": "CAPTURE_UNAVAILABLE",
+        "started_cst": "2026-09-24 15:00:31.204995",
+        "ended_cst": null,
+        "has_recovered_snapshot": false
+      }
+    ],
+    "service": {
+      "status": "RECOVERING",
+      "heartbeat_at_cst": "2026-09-24 15:28:38.419198",
+      "heartbeat_age_seconds_at_read": 35.65,
+      "heartbeat_stale_in_operator_status": false,
+      "last_quote_at_cst": "2026-09-24 15:00:00.388927",
+      "has_snapshot": true,
+      "execution_authority_in_operator_status": false
+    },
+    "fixed_account": {
+      "row_count": 1,
+      "created_at_cst": "2026-09-22 23:02:07.347574",
+      "initial_cash": 1000000,
+      "cash": 1000000,
+      "realized_pnl": 0,
+      "fees": 0,
+      "ledger_rows": 0,
+      "order_rows": 0,
+      "fill_rows": 0
+    }
+  },
+  "read_only_commands": [
+    {
+      "command": "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -F '|' -c \"SELECT instrument,status,source_ref,reason,count(*) AS events,count(DISTINCT observation_id) AS observations,count(DISTINCT snapshot_id) AS snapshots,min(event_time) AT TIME ZONE 'Asia/Shanghai' AS first_event_cst,max(event_time) AT TIME ZONE 'Asia/Shanghai' AS last_event_cst FROM fao.grok_simulation_market_event WHERE event_time >= '2026-09-24 13:30:00+08' AND event_time < '2026-09-24 15:01:00+08' GROUP BY instrument,status,source_ref,reason ORDER BY instrument,status,source_ref,reason;\"",
+      "result_rows": [
+        "SHFE.AG2610|CONSUMED|tqsdk:quote:v1|QUALIFIED_EXECUTION_QUOTE|2886|2886|2886|2026-09-24 13:30:02.5|2026-09-24 14:59:59.955001",
+        "SHFE.AU2610|CONSUMED|tqsdk:quote:v1|QUALIFIED_EXECUTION_QUOTE|2886|2886|2886|2026-09-24 13:30:01.5|2026-09-24 14:59:59.5"
+      ]
+    },
+    {
+      "command": "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -F '|' -c \"SELECT symbol,reason,started_at AT TIME ZONE 'Asia/Shanghai' AS started_cst,ended_at AT TIME ZONE 'Asia/Shanghai' AS ended_cst,recovered_snapshot_id IS NOT NULL AS has_recovered_snapshot FROM fao.grok_simulation_outage WHERE started_at >= '2026-09-23 20:00:00+08' ORDER BY started_at;\"",
+      "result_rows": [
+        "|SERVICE_RESTART_GAP|2026-09-23 20:46:23.442442|2026-09-23 21:04:31.000622|t",
+        "KQ.m@SHFE.ag|CAPTURE_UNAVAILABLE|2026-09-23 21:04:31.985542|2026-09-24 13:30:03.208393|t",
+        "|SERVICE_RESTART_GAP|2026-09-23 21:19:59.002748|2026-09-24 13:30:01.747834|t",
+        "KQ.m@SHFE.au|CAPTURE_UNAVAILABLE|2026-09-24 15:00:15.482919||f",
+        "KQ.m@SHFE.ag|CAPTURE_UNAVAILABLE|2026-09-24 15:00:31.204995||f"
+      ]
+    },
+    {
+      "command": "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -F '|' -c \"SELECT created_at AT TIME ZONE 'Asia/Shanghai' AS created_cst,initial_cash,cash,realized_pnl,fees FROM fao.grok_simulation_account; SELECT 'ledger' AS kind,count(*) FROM fao.grok_simulation_ledger UNION ALL SELECT 'order',count(*) FROM fao.grok_simulation_order UNION ALL SELECT 'fill',count(*) FROM fao.grok_simulation_fill;\"",
+      "result_rows": [
+        "2026-09-22 23:02:07.347574|1000000|1000000|0|0",
+        "ledger|0",
+        "order|0",
+        "fill|0"
+      ]
+    },
+    {
+      "command": "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -F '|' -c \"SELECT status,heartbeat_at AT TIME ZONE 'Asia/Shanghai' AS heartbeat_cst,last_quote_at AT TIME ZONE 'Asia/Shanghai' AS last_quote_cst,last_snapshot_id IS NOT NULL AS has_snapshot FROM fao.grok_simulation_service;\"",
+      "result_rows": [
+        "RECOVERING|2026-09-24 15:28:38.419198|2026-09-24 15:00:00.388927|t"
+      ]
+    },
+    {
+      "command": "psql -h /tmp -U qiu -d fao_grok_simulation -X -A -F '|' -c \"SELECT clock_timestamp() AT TIME ZONE 'Asia/Shanghai' AS read_at_cst,status,heartbeat_at AT TIME ZONE 'Asia/Shanghai' AS heartbeat_cst,round(extract(epoch from clock_timestamp()-heartbeat_at)::numeric,3) AS heartbeat_age_seconds,last_quote_at AT TIME ZONE 'Asia/Shanghai' AS last_quote_cst FROM fao.grok_simulation_service;\"",
+      "result_rows": [
+        "2026-09-24 15:29:14.069442|RECOVERING|2026-09-24 15:28:38.419198|35.650|2026-09-24 15:00:00.388927"
+      ]
+    },
+    {
+      "command": "FAO_DATABASE_URL='postgresql+psycopg://qiu@/fao_grok_simulation?host=/tmp' uv run futures-agent-os operator status",
+      "observed_fields": {
+        "status": "RECOVERING",
+        "heartbeat_stale": false,
+        "last_quote_at_utc": "2026-09-24T07:00:00.388927+00:00",
+        "account_initialized": true,
+        "execution_authority": false,
+        "pending_review_work": 0
+      }
+    }
+  ],
+  "limitations": [
+    "This readback verifies persistent qualified production quote consumption during the afternoon window, not a simulated trade or fill.",
+    "The service remained RECOVERING after market close and new AG/AU capture-unavailable intervals remained open at the readback.",
+    "Account, order, fill, and ledger readbacks show no closed trade for a real Bot to review; real Bot closed-trade review remains outstanding.",
+    "This partial field evidence does not satisfy final GROK-006 P5 Acceptance. P5 remains IN_PROGRESS; P6 has not started."
+  ]
+}

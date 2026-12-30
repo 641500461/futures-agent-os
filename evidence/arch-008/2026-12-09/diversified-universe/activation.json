@@ -1,0 +1,173 @@
+{
+  "status": "LOCAL_RESEARCH_WATCH_SWITCHED",
+  "before": {
+    "label": "com.qiu.futures-agent-os.research-market-monitor",
+    "loaded": true,
+    "running": true,
+    "pid": 31226
+  },
+  "after": {
+    "label": "com.qiu.futures-agent-os.research-market-monitor",
+    "loaded": true,
+    "running": true,
+    "pid": 23565
+  },
+  "verified_at": "2026-12-09 06:38:00.277206+00:00",
+  "exact_markets": {
+    "CZCE.CF701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:38:00.097036+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.8942528735632183908045977011",
+        "observed_at": "2026-12-09T06:37:59.759711+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:37:59+00:00"
+    },
+    "DCE.C2701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:37:59.859714+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.08291122367368701679552119435",
+        "observed_at": "2026-12-09T06:37:59.756542+00:00",
+        "outcome": "NO_TRADE",
+        "proposed_direction": null,
+        "reason": "INSUFFICIENT_QUOTE_IMBALANCE"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:37:59.857000+00:00"
+    },
+    "DCE.M2701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:37:59.859399+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.2338129496402877697841726619",
+        "observed_at": "2026-12-09T06:34:57.385162+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:37:59.857000+00:00"
+    },
+    "DCE.PP2701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:37:59.859098+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.7142857142857142857142857143",
+        "observed_at": "2026-12-09T06:37:59.749930+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:37:59.857000+00:00"
+    },
+    "DCE.Y2705": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:37:59.859574+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.75",
+        "observed_at": "2026-12-09T06:37:59.753106+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_UNAVAILABLE:quote is future-dated or stale",
+      "source_time": "2026-12-09T06:37:59.857000+00:00"
+    },
+    "SHFE.AU2702": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:38:00.093441+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.6666666666666666666666666667",
+        "observed_at": "2026-12-09T06:37:59.741367+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "SHORT",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:38:00+00:00"
+    },
+    "SHFE.CU2701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:38:00.095038+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "0.5789473684210526315789473684",
+        "observed_at": "2026-12-09T06:36:58.743536+00:00",
+        "outcome": "DEFER",
+        "proposed_direction": "LONG",
+        "reason": "LIVE_OWNER_AUTHORITY_NOT_CONFIGURED"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:38:00+00:00"
+    },
+    "SHFE.FU2701": {
+      "accepted_updates": 2,
+      "acquired_at": "2026-12-09T06:38:00.096173+00:00",
+      "last_observation": {
+        "execution_authority": false,
+        "imbalance": "-0.1489361702127659574468085106",
+        "observed_at": "2026-12-09T06:37:59.746948+00:00",
+        "outcome": "NO_TRADE",
+        "proposed_direction": null,
+        "reason": "INSUFFICIENT_QUOTE_IMBALANCE"
+      },
+      "source_status": "SOURCE_CURRENT",
+      "source_time": "2026-12-09T06:38:00+00:00"
+    }
+  },
+  "source_authority": "RESEARCH_LOCAL_ONLY",
+  "previous_plist_sha256": "c54de5e338827ee5b571f9e6ced9fff672ededf410b8bd1b90f0a33df6545fb4",
+  "active_plist_sha256": "ca86ca4dffbe0dcfe4ce920461123fed6d32ebc4e9e1f35f09ec62b0b97348e2",
+  "main": {
+    "label": "com.qiu.futures-agent-os.event-quote-pilot",
+    "loaded": true,
+    "running": true,
+    "pid": 99689
+  },
+  "feishu": {
+    "label": "com.futures-agent-os.feishu-main",
+    "loaded": true,
+    "running": true,
+    "pid": 7900
+  },
+  "canonical_main": {
+    "generation": 27,
+    "state": "ACTIVE",
+    "config_version": "b4b37aa74b0357d7e65b75007e20d681f697f3ba2424f65d67f0de8ddae07b65",
+    "paused": false,
+    "fenced": false,
+    "orders_in_scope": 0
+  },
+  "both_original_services_verified": true,
+  "requested_development_and_review": "GPT-6.1 Sol / medium",
+  "actual_development_and_review": "NOT_EXPOSED",
+  "coordinator_model": "gpt-6.2-sol",
+  "coordinator_effort": "NOT_EXPOSED",
+  "tests": {
+    "targeted": 48,
+    "independent": 31,
+    "mypy": "pass",
+    "ruff": "pass",
+    "live_smoke_all_8": true
+  },
+  "weekday_watch_shanghai": "09:00–23:00",
+  "local_research_grant_review_cutoff": "2027-01-01T00:00:00+08:00",
+  "local_only_no_simulation_authority": true,
+  "archive_no_raw_retention": true,
+  "manual_feishu_messages": 0,
+  "operational_retry": "Initial launchctl stop returned before process unload. No policy had changed. Waited for unloaded state before installing reviewed config; subsequent controlled start verified all eight.",
+  "read_back_at": "2026-12-09 06:38:26.883802+00:00",
+  "independent_review_sha256": "50638a134bbd2140e9651fa49c7e0bb3f91c72af3b7258364de8c9ac8765f6e0"
+}

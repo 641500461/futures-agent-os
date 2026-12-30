@@ -1,0 +1,258 @@
+{
+  "task": "ARCH-008",
+  "status": "IN_PROGRESS",
+  "as_of_local": "2026-12-27",
+  "local_zone": "Asia/Shanghai",
+  "base_commit": "2b54648",
+  "verified_research_commit": "1351376",
+  "development": {
+    "executor": "Current Codex session",
+    "preferred_arch_model": "GPT-6.1 Sol",
+    "preferred_reasoning_effort": "medium",
+    "actual_model_family": "GPT-6",
+    "exact_model_version": "NOT_EXPOSED",
+    "actual_reasoning_effort": "NOT_EXPOSED",
+    "subagents": 0,
+    "model_changed": false,
+    "reviewer": {
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "model": "NOT_RUN",
+      "reasoning_effort": "NOT_RUN"
+    }
+  },
+  "scope": {
+    "approved_user_scope": "strategy.txt",
+    "decision_mode": "pure_script",
+    "products": [
+      "DCE.lh",
+      "DCE.pp",
+      "SHFE.cu"
+    ],
+    "historical_research_only": true,
+    "model_trading_reviews": 0,
+    "weekly_job_created": false,
+    "weekly_rules_changed": false,
+    "production_changes": false,
+    "risk_or_admission_changed": false,
+    "order_routing": false,
+    "remote_push": false
+  },
+  "milestones": {
+    "protocol": "cfcd938",
+    "market_rules": "c5feae2",
+    "prior_only_decisions_2023_to_2026": [
+      "2c356b5",
+      "2722c5b",
+      "8f1e6e9",
+      "13bc813"
+    ],
+    "shared_protocol": "196c1c7",
+    "archive": "f77ee04",
+    "principal_results_and_minute_protocol": "bd23351",
+    "missing_signal_protocol": "ef890cd",
+    "minute_replay": "3765337",
+    "delivery_protocol": "2a29069",
+    "delivery_results": "371a3ce",
+    "reports": "f157907",
+    "overlap": "2ee386a",
+    "findings": "327f258",
+    "budget_attribution": "1351376"
+  },
+  "history": {
+    "source": "TqSdk 3.10.2",
+    "source_boundary": "../../2026-12-23/specialized/use.json",
+    "mode": "CLOSED_ARCHIVE",
+    "start": "2021-01-04",
+    "hog_start": "2021-01-11",
+    "end": "2026-12-21",
+    "last_decision": "2026-12-18",
+    "new_weekly_dates_used": false,
+    "fresh_holdout": false,
+    "calendar_sessions": 1446,
+    "warmup_sessions": 62,
+    "serial_windows": 18,
+    "primary_contracts": 119,
+    "rolls": 116,
+    "frames": [
+      "1m availability and copper timing audit",
+      "5m",
+      "15m",
+      "60m",
+      "daily",
+      "completed weeks"
+    ],
+    "ticks_used": false,
+    "raw_vendor_bars_persisted": false,
+    "replay_from_derived_records": true,
+    "reference_trigger_matches": 465,
+    "broad_signals": 1694,
+    "execution_paths": 10164,
+    "minute_check": {
+      "rule": "C5",
+      "spans": 43,
+      "contracts": 41,
+      "signals": 90,
+      "one_minute_bars": 204270,
+      "reference_matches": 180,
+      "reference_mismatches": 0
+    }
+  },
+  "comparison": {
+    "capital_cny": 1000000,
+    "lots": 1,
+    "fee_schedule": "../../2026-12-22/bar-review/costs.json",
+    "adverse_ticks_per_side": [
+      1,
+      2
+    ],
+    "fee_multipliers": [
+      1,
+      2
+    ],
+    "risk_budget_pct": [
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      1
+    ],
+    "fixed": 126,
+    "walk": 3,
+    "with_trades": 87,
+    "net_positive": 76,
+    "positive_under_both_costs": 73,
+    "positive_separate_exclusions_both_costs": 43,
+    "positive_joint_exclusions_both_costs": 0,
+    "economic_screen": [
+      "C5-10000"
+    ],
+    "full_pass": [],
+    "paired_comparisons": 132,
+    "positive_pairs": 43,
+    "corrected_pair_pass": 0,
+    "shared_priority_cases": 18,
+    "corrected_shared_pass": 0,
+    "block_sessions": [
+      10,
+      20,
+      40
+    ],
+    "replicates_per_length": 200000,
+    "promotion_eligible": false
+  },
+  "diagnostics": {
+    "post_selection_only": true,
+    "adjacent_tier_pairs_both_costs": 210,
+    "trade_changes": 2390,
+    "more_trades_base": 59,
+    "more_trades_and_higher_net_base": 38,
+    "more_trades_and_lower_net_base": 21,
+    "single_omissions": 948,
+    "simulated_availability_paths": 1520000,
+    "individual_contract_exclusions": 496,
+    "group_contract_exclusions": 80,
+    "copper_1pct": {
+      "fixed_entry_times": 16,
+      "all_years_positive_times": 4,
+      "critical_signal": "2025-11-25 SHFE.cu2601",
+      "signal_net_cny": 20105.71,
+      "net_2025_cny_at_1030": 8218.51,
+      "net_2025_cny_at_1034": -12526.34,
+      "base_net_change_vs_half_pct_cny": -926.85,
+      "base_daily_drawdown_change_vs_half_pct_cny": 22456.29
+    }
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "tqsdk": "3.10.2",
+    "pytest": "8.4.2",
+    "node": "22.22.1",
+    "ruff": "0.16.3",
+    "mypy": "1.20.2",
+    "detect-secrets": "1.5.0",
+    "numerical_threads": 1
+  },
+  "checks": {
+    "clean_copy": "Only paths from git ls-tree -rz --name-only at each listed commit were copied using APFS clonefile. Verified with git --work-tree=<copy> diff --exit-code --quiet <commit> --. The interpreter is from the project virtual environment.",
+    "offline": {
+      "commit": "1351376",
+      "command": ".venv/bin/python -B evidence/arch-008/2026-12-27/focus/verify_focus.py",
+      "steps_before_node": 18,
+      "result": "ARCH-008 FOCUS OFFLINE OK",
+      "reconciled_scenarios": 1671,
+      "entry_checks": 80304,
+      "daily_equity_checks": 2278041,
+      "csv_files": 29,
+      "csv_data_rows": 39199,
+      "pytest_passed": 290,
+      "focus_included": 54,
+      "related_included": 236
+    },
+    "reports": {
+      "command": "node evidence/arch-008/2026-12-27/focus/check-focus.mjs",
+      "html_files": 4,
+      "views": 510,
+      "positions": 22117,
+      "clocks": 128,
+      "linked": 1187,
+      "manual": "Browser review of the overview, three product reports and sample drilldowns, including narrow 320 and 375 px previews."
+    },
+    "project": {
+      "commit": "2ee386a",
+      "command": "PYTHONPATH=src .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts= -q --tb=short -x tests/contract tests/unit tests/property",
+      "private_inputs": "Existing local FAO_ARCH008_MODEL_VIEW_CAPTURE and FAO_ARCH008_MODEL_VIEW_ROLE_CONTEXTS fixtures were supplied for their opt-in tests. No private fixture is part of this archive.",
+      "passed": 3004
+    },
+    "quality": {
+      "commit": "1351376",
+      "commands": [
+        "ruff check --no-cache src scripts tests evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+        "ruff format --check --no-cache evidence/arch-008/2026-12-27/focus evidence/arch-008/2026-12-24/spread evidence/arch-008/2026-12-24/medium evidence/arch-008/2026-12-23/session-study evidence/arch-008/2026-12-23/specialized",
+        ".venv/bin/python -B -m mypy --cache-dir=/dev/null"
+      ],
+      "ruff": "PASS",
+      "formatted_files": 211,
+      "mypy_files": 273,
+      "mypy_issues": 0
+    },
+    "secrets": {
+      "commit": "327f258",
+      "command": "PYTHON_CPU_COUNT=1 .venv/bin/python -B scripts/verify_secret_scan.py",
+      "result": "SECRET_SCAN_OK",
+      "reviewed_collection_file_digests": 48,
+      "subsequent_research_files_checked_with_all_plugins": 18,
+      "new_findings": 0
+    },
+    "weekly": {
+      "command": "PYTHONPATH=src .venv/bin/python -B evidence/arch-008/2026-12-23/specialized/weekly.py --verify",
+      "verified_through": "2026-12-25",
+      "pp_rule": "Existing range rebound comparison, distinct from F3",
+      "pp_common_days": 1,
+      "pp_priority_signals": [
+        0,
+        0
+      ],
+      "corn_priority_signals": 0,
+      "fuel_priority_signals": 0,
+      "weekly_refresh_run": false
+    }
+  },
+  "limitations": [
+    "The history was already used for prior research. The first decision year includes warmup, and 2026 is incomplete.",
+    "Commission schedules and fills are simulations. Daily equity drawdowns do not include intraday extremes.",
+    "Timing, replacement, delivery and risk-tier attributions diagnose historical sensitivity only. None authorizes a change to a strategy or budget."
+  ],
+  "references": [
+    "README.md",
+    "METHOD.md",
+    "findings.md",
+    "report.html",
+    "coverage.csv",
+    "rolls.csv",
+    "budget.csv",
+    "timing-effects.csv",
+    "checks.json"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "arch008-independent-repair-candidate-gate/1",
+  "reviewed_at": "2026-11-04T14:33:09.662123+00:00",
+  "task": "ARCH-008",
+  "verdict": "READY_FOR_PAUSED_DEPLOYMENT",
+  "task_complete": false,
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "role_checks": [
+    {
+      "registry": "expert-profiles.json",
+      "role": "execution_advisor",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_select",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_synthesize",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "market_regime",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "portfolio",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "pre_trade_critic",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "research",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "risk_analyst",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "strategy",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "main_plan",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "portfolio",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "pre_trade_critic",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "risk",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "strategy_plan",
+      "actual_new_receipt_and_exact_replay": "PASS",
+      "same_historical_context_and_budgets": "PASS"
+    }
+  ],
+  "role_count": 14,
+  "same_economic_scope_risk_account_config_expiry": true,
+  "new_bundle_config_identity_and_source_freeze_match": true,
+  "new_authority_ids_and_expected_generation11": true,
+  "activation_not_yet_present": true,
+  "qualification_receipts_new_unique_and_after_pinned_copy": true,
+  "historical_context_only_not_current_market_evidence": true,
+  "independent_source_gate_ref": "evidence/arch-008/2026-11-04/technical-repair/independent-source-gate.json",
+  "independent_disposable_pg_ref": "evidence/arch-008/2026-11-04/technical-repair/independent-pg-regression.json",
+  "reviewer_actions": {
+    "provider_calls": false,
+    "production_writes": false,
+    "activation": false,
+    "service_control": false,
+    "external_messages": false
+  },
+  "deployment_conditions": [
+    "Canonical pause before guarded service stop; ensure emptyposition/zeroactiveorders and retained economicfacts",
+    "Official CAS generation transition/authorities for same scope and originalDec1cutoff; do not manually edit oldhashes/authorityrows",
+    "Install reviewed candidate and exact source only; full14 roleactivation boundnewSQLauthority/bundle/cutoff",
+    "Verify soleproducer/currentconfig/freshcurrentAGQ4 and actualnaturalprovidertraces on installedprocess before canonicalresume",
+    "Acceptance collection remains stopped; repairdeployment is not ARCH008completion or restart"
+  ],
+  "open_candidate_blockers": []
+}

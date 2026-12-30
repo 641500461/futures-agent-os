@@ -9,12 +9,19 @@ long-polling is provided by :class:`FeishuAdapter.start`.
 from __future__ import annotations
 
 import json
+import base64
 import hashlib
 import queue
 from datetime import UTC, datetime
 from typing import Any, Callable, Mapping
 
 from .contracts import ControlCallback, InboundEvent, OutboundNotification
+
+
+def _delivery_uuid(delivery_key: str) -> str:
+    """Keep the existing main reply encoding within Feishu's 50-character limit for every notification."""
+    digest = hashlib.sha256(delivery_key.encode("utf-8")).digest()
+    return base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
 
 
 def _value(obj: object, name: str, default: object = None) -> object:
@@ -129,6 +136,9 @@ class FeishuAdapter:
                 "message_type": _value(message, "message_type"),
                 "content": _value(message, "content"),
             }
+            parent_id = _value(message, "parent_id")
+            if parent_id:
+                data["parent_id"] = parent_id
         return InboundEvent(
             self.channel,
             event_id,
@@ -145,6 +155,15 @@ class FeishuAdapter:
         message = _value(body, "message", {})
         sender = _value(body, "sender", {})
         sender_id = _value(sender, "sender_id", {})
+        content = {
+            "message_id": _value(message, "message_id"),
+            "chat_type": _value(message, "chat_type"),
+            "message_type": _value(message, "message_type"),
+            "content": _value(message, "content"),
+        }
+        parent_id = _value(message, "parent_id")
+        if parent_id:
+            content["parent_id"] = parent_id
         payload: dict[str, Any] = {
             "event_id": _first(_value(header, "event_id"), _value(message, "message_id")),
             "actor_id": _first(
@@ -152,12 +171,7 @@ class FeishuAdapter:
             ),
             "conversation_id": _first(_value(message, "chat_id")),
             "kind": "message",
-            "data": {
-                "message_id": _value(message, "message_id"),
-                "chat_type": _value(message, "chat_type"),
-                "message_type": _value(message, "message_type"),
-                "content": _value(message, "content"),
-            },
+            "data": content,
         }
         create_time = _value(message, "create_time")
         if create_time:
@@ -226,13 +240,13 @@ class FeishuAdapter:
             token=callback_token,
         )
 
-    def send(self, notification: OutboundNotification) -> None:
+    def send(self, notification: OutboundNotification) -> str | None:
         if notification.channel != self.channel:
             raise ValueError("wrong channel")
         if self._sdk_client is None:
             if self.fixture_mode:
                 self.outbox.append(notification)
-                return
+                return None
             raise RuntimeError("Feishu SDK client is not started")
         from lark_oapi.api.im.v1 import (  # type: ignore[import-untyped]
             CreateMessageRequest,
@@ -241,18 +255,21 @@ class FeishuAdapter:
 
         msg_type = "interactive" if notification.payload is not None else "text"
         content = notification.payload if notification.payload is not None else {"text": notification.text}
+        provider_uuid = _delivery_uuid(notification.delivery_key)
         body = (
             CreateMessageRequestBody.builder()
             .receive_id(notification.conversation_id)
             .msg_type(msg_type)
             .content(json.dumps(content, ensure_ascii=False))
-            .uuid(hashlib.sha256(notification.delivery_key.encode("utf-8")).hexdigest())
+            .uuid(provider_uuid)
             .build()
         )
         request = CreateMessageRequest.builder().receive_id_type("chat_id").request_body(body).build()
         response = self._sdk_client.im.v1.message.create(request)
         if hasattr(response, "success") and not response.success():
             raise RuntimeError("Feishu message delivery failed")
+        message_id = _value(_value(response, "data"), "message_id")
+        return message_id if isinstance(message_id, str) and message_id else None
 
     def capabilities(self) -> frozenset[str]:
         return frozenset({"notify", "explain", "pause", "resume", "revoke", "kill_switch"})
@@ -298,7 +315,9 @@ class FeishuAdapter:
         self._ws_client = ws.Client(self.app_id, self._app_secret, **kwargs)
         from lark_oapi import Client
 
-        builder = Client.builder().app_id(self.app_id).app_secret(self._app_secret)
+        builder = (
+            Client.builder().app_id(self.app_id).app_secret(self._app_secret).timeout(10).log_level(LogLevel.ERROR)
+        )
         if self.domain:
             builder = builder.domain(self.domain)
         self._sdk_client = builder.build()

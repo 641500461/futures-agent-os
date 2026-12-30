@@ -1,0 +1,49 @@
+{
+  "status": "ACCEPT_CONTROLLED_INSTALLATION_AND_PAUSED_RESTORATION_ONLY_OBSERVER_READ_ONLY_BOUNDARY_ACCEPTED",
+  "reviewed_at": "2026-11-16T04:22:38.924865+00:00",
+  "reviewer": {
+    "identity": "/root/resume_independent_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_build": "NOT_EXPOSED"
+  },
+  "independent_current_evidence": "restored-paused-independent-readback.json",
+  "independent_actions": "Exact pilot launchd.status plus transaction RR READONLY SELECTs, local source hashes/log line; no writes/model calls.",
+  "verified_installation": [
+    "Actual exactPID59918 running; source hashes match reviewed deadline and metadata candidates.",
+    "Actual MainSTARTED line at new offset3932966 matches LH2701/I2701 and main-lh-i-simulation.",
+    "Actual metadata controller journal recover/install/verify-installed/start/clear-stop completes;165 installed tests passed with local source import verified.",
+    "Actual paused true/fenced false, original request_id retained, no resume.",
+    "g5 ACTIVE/internal-main/configeffe70.../mode3/bundle790f3... match exact baseline.",
+    "Five economic-table counts+fingerprints match before;zero lots/working orders.",
+    "Installed config/14role registries/policy and pilot launcher hashes all unchanged.",
+    "Rule release2 and startup-source hashes exact reviewed bytes; no qualification model/prompt/schema/tool/policy change."
+  ],
+  "market_boundary": "Lunch service RECOVERING, last quote11:29:59 preserved. Static identity/startup success is not current Q4 readiness; no fresh/field/provider stability certification.",
+  "observer_review": {
+    "status": "ACCEPT_READ_ONLY_BOUNDED_COLLECTION_CANDIDATE_TRIAGE_ONLY",
+    "wrapper_sha256": "da98b63d67c0eb7432cd291e0f7515b80083902f66c403cb95c4246ad4c3070b",
+    "reused_source": "evidence/arch-008/2026-11-12/natural-decoupling-verification/observer.py",
+    "reused_source_sha256": "ef1b94990adc54ba451838e161208a161accc0d99be5357b7345b4d839749eee",
+    "scope": "Exact LH2701/I2701/account/main-lh-i-simulation/g5/config/mode3/bundle; fixed current source hashes, no follow-latest",
+    "sql": "default_transaction_read_only=on,repeatable read READ ONLY; shared sample executes only SELECT-prefixed facts. No operator/model/service/notification port.",
+    "local_writes": "Only authorized local evidence sessions/raw changed-run JSON/audit; exclusive file lock,128MiB pre-cycle guard.",
+    "time_bounds": "Wrapper own main fixes Nov16 only and15:10CST hardstop,60s polling,3consecutive error stop; original expired main never called.",
+    "actual_session": {
+      "since": "2026-11-16T04:15:56.966179+00:00",
+      "until": "2026-11-16T07:10:00+00:00",
+      "poll_seconds": 60
+    },
+    "metadata_caveat": "Original baseline top-level hard_stop_utc/candidate_sessions/status fields were stale template text on review; wrapper ignores them and actual session until is Nov16. ROOT advised to correct descriptions only.",
+    "origin_caveat": "Inherited natural()/maturity_candidate allow ACCOUNT/SYSTEM for collection. NEW_MATURE_RUN means a review candidate, never final ordinary-session acceptance. Final review must exclude maintenance origins and require created_at>=actual resume."
+  },
+  "remaining_acceptance": [
+    "ROOT must verify actual fresh current exact sources for both contracts after applicable afternoon opening and canonical guard before separate resume.",
+    "At least two distinct ordinary SCHEDULE/MARKET run.created_at>=actual resume for each contract, with actual Main/Strategy/Synthesis input/fan-in/raw receipts/current binding/old research retained.",
+    "Required real model failures must remain blocking; valid NO_CANDIDATE must not fabricate reviews or force orders.",
+    "Whole ARCH-008 natural trade/learning/full-day/other outstanding field criteria stay PENDING."
+  ],
+  "reviewer_production_mutations": 0,
+  "reviewer_real_model_calls": 0,
+  "reviewer_bot_contact": false
+}

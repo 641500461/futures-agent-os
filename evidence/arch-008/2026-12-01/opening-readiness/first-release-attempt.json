@@ -1,0 +1,28 @@
+{
+  "status": "INSTALLED_PROCESS_HEALTHY_AFTER_STARTUP_TIMEOUT_CONTROL_PAUSED_AND_FENCED",
+  "scope": "main-lh-i-simulation",
+  "generation": 25,
+  "binding_version": 13,
+  "previous_pid": 48069,
+  "current_pid": 12385,
+  "launch_count": 1,
+  "install_recorded_local": "2026-12-01T20:14:02.274466+08:00",
+  "start_controller_recorded_local": "2026-12-01T20:14:25.350493+08:00",
+  "new_main_started_log_local_second": "2026-12-01T20:14:39+08:00",
+  "quote_service_started_local": "2026-12-01T20:14:40.013822+08:00",
+  "subsequent_quote_connection_local_second": "2026-12-01T20:15:34+08:00",
+  "first_refusal_code": "NEW_MAIN_STARTUP_TIMEOUT_KEEP_FENCE",
+  "first_controller_exit": 1,
+  "old_process_stopped": true,
+  "candidate_sources_installed_hash_verified": true,
+  "schedulers_later_confirmed_healthy": ["DCE.LH2701", "DCE.I2701"],
+  "economic_fingerprints_identical_to_pre_release": 5,
+  "resume_request_created_by_first_attempt": false,
+  "quote_execution_readiness": "NOT_CERTIFIED",
+  "closure_proof_valid_before_local": "2026-12-01T20:55:00+08:00",
+  "recovery_preparation": "Verify the original stop token under lock and resume canonically on the same running process.",
+  "local_sources": {
+    "controller": ".runtime/main-opening-warmup-20261201/release-source/controller.log",
+    "provenance_and_healthy_readback": ".runtime/main-opening-warmup-20261201/root-recovery-preflight.json"
+  }
+}

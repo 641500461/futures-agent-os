@@ -1,0 +1,123 @@
+{
+  "read_only": true,
+  "canonical_resume": "2026-12-04 15:02:42.035984+08:00",
+  "fixed_cutoff": "2026-12-07 15:00:00+08:00",
+  "observed_at": "2026-12-07 15:00:28.377015+08:00",
+  "control_now": {
+    "paused": false,
+    "fenced": false
+  },
+  "producer_now": {
+    "state": "ACTIVE",
+    "generation": 25,
+    "config_version": "590ddaf76cb355e9b3bfdb905439640c116c434b60a5b018c3bf73120e5be26e"
+  },
+  "regular_runs": 58,
+  "terminal_runs": 58,
+  "account_orders_and_exposure": {
+    "new_orders": 0,
+    "working_orders": 0,
+    "service_open_lots": 0
+  },
+  "overall": {
+    "runs": 58,
+    "stages": {
+      "DATA_STOP": 4,
+      "NO_TRADE": 40,
+      "DEFER": 13,
+      "WORKFLOW_OR_MODEL_FAILURE": 1
+    },
+    "data_qualified": 53,
+    "strategy_calls": 10,
+    "strategy_status": {
+      "COMPLETED": 10
+    },
+    "strategy_decisions": {
+      "NO_TRADE": 10
+    },
+    "candidates": 0,
+    "owner_intents": 0,
+    "simulated_orders": 0,
+    "simulated_fills": 0
+  },
+  "by_contract": {
+    "DCE.LH2701": {
+      "runs": 23,
+      "stages": {
+        "DEFER": 7,
+        "NO_TRADE": 15,
+        "WORKFLOW_OR_MODEL_FAILURE": 1
+      },
+      "data_qualified": 22,
+      "strategy_calls": 6,
+      "strategy_status": {
+        "COMPLETED": 6
+      },
+      "strategy_decisions": {
+        "NO_TRADE": 6
+      },
+      "candidates": 0,
+      "owner_intents": 0,
+      "simulated_orders": 0,
+      "simulated_fills": 0
+    },
+    "DCE.I2701": {
+      "runs": 35,
+      "stages": {
+        "DATA_STOP": 4,
+        "NO_TRADE": 25,
+        "DEFER": 6
+      },
+      "data_qualified": 31,
+      "strategy_calls": 4,
+      "strategy_status": {
+        "COMPLETED": 4
+      },
+      "strategy_decisions": {
+        "NO_TRADE": 4
+      },
+      "candidates": 0,
+      "owner_intents": 0,
+      "simulated_orders": 0,
+      "simulated_fills": 0
+    }
+  },
+  "latest_terminal_slots": [
+    {
+      "schedule": "2026-12-07T06:30:00+00:00",
+      "instrument": "DCE.LH2701",
+      "stage": "DEFER",
+      "data": "DATA_SUFFICIENT"
+    },
+    {
+      "schedule": "2026-12-07T06:30:00+00:00",
+      "instrument": "DCE.I2701",
+      "stage": "NO_TRADE",
+      "data": "DATA_SUFFICIENT"
+    },
+    {
+      "schedule": "2026-12-07T06:40:00+00:00",
+      "instrument": "DCE.LH2701",
+      "stage": "DEFER",
+      "data": "DATA_SUFFICIENT"
+    },
+    {
+      "schedule": "2026-12-07T06:40:00+00:00",
+      "instrument": "DCE.I2701",
+      "stage": "NO_TRADE",
+      "data": "DATA_SUFFICIENT"
+    },
+    {
+      "schedule": "2026-12-07T06:50:00+00:00",
+      "instrument": "DCE.I2701",
+      "stage": "NO_TRADE",
+      "data": "DATA_SUFFICIENT"
+    },
+    {
+      "schedule": "2026-12-07T06:50:00+00:00",
+      "instrument": "DCE.LH2701",
+      "stage": "NO_TRADE",
+      "data": "DATA_SUFFICIENT"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "arch008-independent-activation-delta/1",
+  "task": "ARCH-008",
+  "reviewed_at": "2026-11-04T14:37:14.897628+00:00",
+  "verdict": "READY_FOR_GUARDED_START_ACCOUNT_PAUSED",
+  "task_complete": false,
+  "reviewer": {
+    "identity": "/root/arch008_prep_review",
+    "configured_model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_model_metadata": "NOT_EXPOSED"
+  },
+  "activation_delta_only": true,
+  "all_qualification_config_receipts_unchanged": true,
+  "installed_config_matches_reviewed_candidate": true,
+  "same_recomputed_bundle": true,
+  "original_cutoff_dec1_cst_preserved": true,
+  "checks": [
+    {
+      "registry": "expert-profiles.json",
+      "role": "execution_advisor",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_select",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "main_synthesize",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "market_regime",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "portfolio",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "pre_trade_critic",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "research",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "risk_analyst",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "expert-profiles.json",
+      "role": "strategy",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "main_plan",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "portfolio",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "pre_trade_critic",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "risk",
+      "current_resolve": "PASS"
+    },
+    {
+      "registry": "full-phase-profiles.json",
+      "role": "strategy_plan",
+      "current_resolve": "PASS"
+    }
+  ],
+  "activation_fields": [
+    [
+      "account_id",
+      "active_from",
+      "active_until",
+      "decision_scope",
+      "installed_authority",
+      "mode",
+      "profiles_sha256"
+    ],
+    [
+      "account_id",
+      "active_from",
+      "active_until",
+      "decision_scope",
+      "installed_authority",
+      "mode",
+      "profiles_sha256",
+      "strategy_ref"
+    ]
+  ],
+  "production_actions_by_reviewer": false,
+  "provider_calls_by_reviewer": false,
+  "required_next": "Guardedstart and freshpausedruntime/currentexactAGQ4/naturalnewprocess providerproof before ACTIVE/resume;collectionnotrestarted",
+  "both_installed_authority_metadata_exactly_match_candidate_sql_ids_versions_bundle_config_cutoff": true
+}

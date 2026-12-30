@@ -1,0 +1,1286 @@
+{
+  "scope": "ISOLATED_SYNTHETIC_CANONICAL_TRADE_AND_GOVERNED_REAL_HISTORICAL_RESEARCH",
+  "real_model_call": false,
+  "producer": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+  "outcomes": [
+    {
+      "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+      "phase": "REVIEW",
+      "status": "COMMITTED"
+    },
+    {
+      "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+      "phase": "FREEZE",
+      "status": "COMMITTED"
+    },
+    {
+      "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+      "phase": "EXPERIMENT",
+      "status": "COMMITTED"
+    }
+  ],
+  "registration": {
+    "instrument": "SHFE.AG2606",
+    "strategy_ref": "strategy:test",
+    "strategy_version": "arch005-synthetic-engineering-v1",
+    "decision_scope": "test-research",
+    "horizon": "daily-close",
+    "research_episode_id": "r003-ag-uptrend"
+  },
+  "episode": {
+    "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+    "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+    "instrument": "SHFE.AG2606",
+    "source": {
+      "fees": "2.00",
+      "entry": {
+        "fee": "1.00",
+        "price": "6001.0",
+        "fill_id": "00000000-0000-79bb-86a5-eb3dfc142ea0",
+        "plan_id": "01a18a98-050e-77f8-b413-7c739f658171",
+        "rule_id": "01a18a98-0500-7441-ba4c-c3526feecc69",
+        "order_id": "00000000-0000-776e-8f8e-e7853fdb6745",
+        "quantity": "1",
+        "direction": "LONG",
+        "filled_at": "2026-10-30 10:16:22.992334+08:00",
+        "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+        "fill_model": "L1_QUOTE_MARKET_V1",
+        "instrument": "SHFE.AG2606",
+        "multiplier": "15",
+        "source_ref": "local-simulation:quote",
+        "stop_price": "5990",
+        "request_key": "arch:arch005-plan",
+        "snapshot_id": "01a18a98-0524-751e-8e87-f31a155d5a2a",
+        "rule_version": 1,
+        "approved_loss_cap": "165.0",
+        "order_rule_version": 1
+      },
+      "exits": [
+        {
+          "fee": "1.00",
+          "price": "5988.0",
+          "fill_id": "00000000-0000-7b7d-80a4-1357832cb263",
+          "plan_id": "01a18a98-050e-77f8-b413-7c739f658171",
+          "rule_id": "01a18a98-0500-7441-ba4c-c3526feecc69",
+          "order_id": "00000000-0000-7f9a-a1b4-56985766aa08",
+          "quantity": "1",
+          "direction": "SHORT",
+          "filled_at": "2026-10-30 10:16:24.992334+08:00",
+          "fill_model": "L1_QUOTE_STOP_V1",
+          "instrument": "SHFE.AG2606",
+          "source_ref": "local-simulation:protection",
+          "request_key": "protection:00000000-0000-7480-908b-b483a9b9cdac:market_snapshot_01a18a98-052a-7757-bdd8-1bc8f8a080af",
+          "snapshot_id": "01a18a98-052a-7757-bdd8-1bc8f8a080af",
+          "rule_version": 1
+        }
+      ],
+      "intent": {
+        "reason": "CURRENT_PRICE_INTEGER_LOTS_STRUCTURE_STOP_PRESERVED",
+        "outcome": "RESOLVED",
+        "order_id": "00000000-0000-776e-8f8e-e7853fdb6745",
+        "resolved": {
+          "action": "OPEN",
+          "status": "DRAFT",
+          "thesis": "support holds",
+          "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+          "version": 1,
+          "quantity": "1",
+          "direction": "LONG",
+          "account_id": "simulation_account_01a18a98-0501-7179-8e62-bea150d28763",
+          "created_at": "2026-10-30T02:16:20.992334Z",
+          "expires_at": "2026-10-30T02:16:50.992334Z",
+          "instrument": "SHFE.AG2606",
+          "protection": {
+            "version": 1,
+            "max_loss": "165.0",
+            "intent_id": "protection_intent_01a18a98-050e-77f8-b413-7c7472b42f98",
+            "created_at": "2026-10-30T02:16:20.992334Z",
+            "source_ref": "source:v2",
+            "stop_price": "5990",
+            "time_limit_at": null,
+            "schema_version": "1.0",
+            "take_profit_price": null
+          },
+          "source_ref": "source:v2",
+          "entry_price": "6001.0",
+          "invalidation": "support breaks",
+          "snapshot_ref": "sha256:e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9",
+          "strategy_ref": "strategy:test",
+          "evidence_refs": [
+            "e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9"
+          ],
+          "schema_version": "1.0"
+        },
+        "requested": {
+          "plan": {
+            "action": "OPEN",
+            "status": "DRAFT",
+            "thesis": "support holds",
+            "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+            "version": 1,
+            "quantity": "4",
+            "direction": "LONG",
+            "account_id": "simulation_account_01a18a98-0501-7179-8e62-bea150d28763",
+            "created_at": "2026-10-30T02:16:20.992334Z",
+            "expires_at": "2026-10-30T02:36:20.992334Z",
+            "instrument": "SHFE.AG2606",
+            "protection": {
+              "version": 1,
+              "max_loss": "1000",
+              "intent_id": "protection_intent_01a18a98-050e-77f8-b413-7c7472b42f98",
+              "created_at": "2026-10-30T02:16:20.992334Z",
+              "source_ref": "source:v2",
+              "stop_price": "5990",
+              "time_limit_at": null,
+              "schema_version": "1.0",
+              "take_profit_price": null
+            },
+            "source_ref": "source:v2",
+            "entry_price": "6001",
+            "invalidation": "support breaks",
+            "snapshot_ref": "sha256:e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9",
+            "strategy_ref": "strategy:test",
+            "evidence_refs": [
+              "e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9"
+            ],
+            "schema_version": "1.0"
+          },
+          "critic_ref": "review:artifact_01a18a98-050e-77f8-b413-7c754db1af68",
+          "entry_kind": "MARKET_WITHIN_BAND",
+          "entry_lower": "5990",
+          "entry_upper": "6010",
+          "target_risk": "1000",
+          "portfolio_ref": "review:artifact_01a18a98-050e-77f8-b413-7c768ca1565a",
+          "schema_version": "arch-full-trade-intent/1",
+          "protection_kind": "ABSOLUTE_PRICE",
+          "critic_plan_hash": "24884fdadf9a8225505d8b2d93f4df8c95441113a1ddde0630198cd321b1e227",
+          "thesis_predicate": {
+            "metric": "bid",
+            "version": 1,
+            "operator": "LT",
+            "threshold": "5995"
+          },
+          "risk_analysis_ref": "review:artifact_01a18a98-050e-77f8-b413-7c777d97fa8e"
+        },
+        "recorded_at": "2026-10-30 10:16:20.992334+08:00",
+        "request_key": "arch005-plan",
+        "execution_facts": {
+          "risk": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+          "binding": "8cfee60faad41bb3525bad703f6d46bdf50851cb9de96c6905142eba090949a1",
+          "mandate": "a02c009a20aa50a9a1797b7c8e68875cba58a94365d26beecf648033b19dbbd1",
+          "rule_id": "contract_rule_01a18a98-0500-7441-ba4c-c3526feecc69",
+          "snapshot": "e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9",
+          "observed_at": "2026-10-30T02:16:20.992334Z",
+          "account_cash": "1000000",
+          "rule_version": 1,
+          "account_config": "3ff73e636f8c1801dab736f15206426b5cad59267734da5b35a93dfff51cfd89",
+          "account_updated_at": "2026-10-30 10:16:20.992334+08:00",
+          "requested_preflight": "MANDATE_AUTHORIZED",
+          "canonical_submission": {
+            "risk": {
+              "margin": "10801.800",
+              "outcome": "APPROVE",
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "version": 1,
+              "max_loss": "165.0",
+              "issued_at": "2026-10-30T02:16:20.992334Z",
+              "plan_hash": "7a8568e62eb6eb928d38ddcaab734557382940418669d295621cd9ca11340ca7",
+              "rule_refs": [
+                "RISK_WITHIN_LIMITS"
+              ],
+              "source_ref": "source:v2",
+              "decision_id": "risk_decision_00000000-0000-7842-a626-e846cb8fa33c",
+              "plan_version": 1,
+              "schema_version": "1.0",
+              "approved_quantity": "1",
+              "risk_constitution_ref": "risk://v2",
+              "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+              "risk_constitution_version": 1
+            },
+            "basis": {
+              "kind": "MANDATE",
+              "status": "ACTIVE",
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "session": "DAY",
+              "basis_id": "authorization_basis_00000000-0000-798a-9f30-39ed5b45f851",
+              "strategy": "strategy:test",
+              "issued_by": "system:autonomy-gate",
+              "plan_hash": "7a8568e62eb6eb928d38ddcaab734557382940418669d295621cd9ca11340ca7",
+              "source_id": "mandate_01a18a98-050a-761c-9793-2d527374bb39",
+              "account_id": "simulation_account_01a18a98-0501-7179-8e62-bea150d28763",
+              "created_at": "2026-10-30T02:16:20.992334Z",
+              "expires_at": "2026-10-30T02:36:20.992334Z",
+              "instrument": "SHFE.AG2606",
+              "source_ref": "source:v2",
+              "source_hash": "a02c009a20aa50a9a1797b7c8e68875cba58a94365d26beecf648033b19dbbd1",
+              "plan_version": 1,
+              "approval_token": null,
+              "schema_version": "1.0",
+              "source_version": 1,
+              "actor_audit_ref": "audit://mandate-preflight",
+              "authorized_action": "OPEN",
+              "authorized_quantity": "1",
+              "scope_snapshot_hash": "0bc35c5ad588f69268e2db8367207c9197f759c57dfa5db3db25d13400d25921",
+              "approval_valid_from_at": null,
+              "approval_valid_until_at": null
+            },
+            "receipt": {
+              "nonce": "receipt_nonce_00000000-0000-7a68-8d1f-852499a6d734",
+              "action": "OPEN",
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "session": "DAY",
+              "basis_id": "authorization_basis_00000000-0000-798a-9f30-39ed5b45f851",
+              "quantity": "1",
+              "strategy": "strategy:test",
+              "issued_at": "2026-10-30T02:16:20.992334Z",
+              "plan_hash": "7a8568e62eb6eb928d38ddcaab734557382940418669d295621cd9ca11340ca7",
+              "source_id": "mandate_01a18a98-050a-761c-9793-2d527374bb39",
+              "account_id": "simulation_account_01a18a98-0501-7179-8e62-bea150d28763",
+              "basis_hash": "83a120f1e19c045bcb602132e964609467aaa06aacbc7f8790079b535989dba9",
+              "expires_at": "2026-10-30T02:16:50.992334Z",
+              "instrument": "SHFE.AG2606",
+              "receipt_id": "autonomy_gate_receipt_00000000-0000-7d2a-9e1a-9c98382cdeca",
+              "source_ref": "source:v2",
+              "source_hash": "a02c009a20aa50a9a1797b7c8e68875cba58a94365d26beecf648033b19dbbd1",
+              "plan_version": 1,
+              "snapshot_hash": "e0954dd5b74dded901bcdbeee9a516d7211c0ba3ca71cd72077f264bf70178c9",
+              "reservation_id": "risk_budget_reservation_00000000-0000-79c3-8011-834493f653ca",
+              "schema_version": "1.0",
+              "source_version": 1,
+              "mode_binding_id": "mode_binding_01a18a98-050a-761c-9793-2d534aef1a10",
+              "execution_origin": "AUTONOMOUS_AGENT",
+              "manual_actor_ref": null,
+              "reservation_hash": "ddb8aebd1994b1cdeecea1fd483b81d39364c661da8a05f900591ede1d3872a4",
+              "mode_binding_hash": "8cfee60faad41bb3525bad703f6d46bdf50851cb9de96c6905142eba090949a1",
+              "run_versions_hash": "a0294446e7a7b0549f11876e175f50977f3eff79228089082c3b98853c4957ab",
+              "issuance_registry_id": "receipt_issuance_registry_01a18a98-0519-7121-ae6d-ce55e3b28d27",
+              "mode_binding_version": 1,
+              "environment_policy_ref": "environment://simulation-only"
+            },
+            "protection": {
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "version": 1,
+              "max_loss": "165.0",
+              "issued_at": "2026-10-30T02:16:20.992334Z",
+              "mandate_id": "protection_mandate_00000000-0000-7152-8179-287115c47ccf",
+              "source_ref": "source:v2",
+              "stop_price": "5990",
+              "schema_version": "1.0",
+              "risk_decision_id": "risk_decision_00000000-0000-7842-a626-e846cb8fa33c",
+              "risk_decision_plan_version": 1
+            },
+            "reservation": {
+              "action": "OPEN",
+              "margin": "10801.800",
+              "status": "CONSUMED",
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "session": "DAY",
+              "version": 2,
+              "quantity": "1",
+              "strategy": "strategy:test",
+              "plan_hash": "7a8568e62eb6eb928d38ddcaab734557382940418669d295621cd9ca11340ca7",
+              "account_id": "simulation_account_01a18a98-0501-7179-8e62-bea150d28763",
+              "expires_at": "2026-10-30T02:16:50.992334Z",
+              "instrument": "SHFE.AG2606",
+              "source_ref": "mandate_01a18a98-050a-761c-9793-2d527374bb39",
+              "source_hash": "a02c009a20aa50a9a1797b7c8e68875cba58a94365d26beecf648033b19dbbd1",
+              "source_kind": "MANDATE",
+              "plan_version": 1,
+              "state_version": 2,
+              "reservation_id": "risk_budget_reservation_00000000-0000-79c3-8011-834493f653ca",
+              "risk_dimensions": [
+                [
+                  "action",
+                  "OPEN"
+                ],
+                [
+                  "direction",
+                  "LONG"
+                ],
+                [
+                  "instrument",
+                  "SHFE.AG2606"
+                ],
+                [
+                  "strategy",
+                  "strategy:test"
+                ]
+              ],
+              "worst_case_loss": "165.0",
+              "risk_constitution_ref": "risk://v2",
+              "authorization_basis_id": "authorization_basis_00000000-0000-798a-9f30-39ed5b45f851",
+              "risk_constitution_hash": "5192c76b5d6d109769a2e172eac96666546bfcd64695f7c673a832f83bd2ecb1",
+              "authorization_basis_hash": "83a120f1e19c045bcb602132e964609467aaa06aacbc7f8790079b535989dba9",
+              "risk_constitution_ceiling": "1000",
+              "risk_constitution_version": 1
+            },
+            "execution_plan": {
+              "plan_id": "trade_plan_01a18a98-050e-77f8-b413-7c739f658171",
+              "version": 1,
+              "quantity": "1",
+              "plan_hash": "7a8568e62eb6eb928d38ddcaab734557382940418669d295621cd9ca11340ca7",
+              "created_at": "2026-10-30T02:16:20.992334Z",
+              "order_type": "MARKET",
+              "source_ref": "source:v2",
+              "stop_price": null,
+              "limit_price": "6001.0",
+              "reservation_id": "risk_budget_reservation_00000000-0000-79c3-8011-834493f653ca",
+              "schema_version": "1.0",
+              "risk_decision_id": "risk_decision_00000000-0000-7842-a626-e846cb8fa33c",
+              "execution_plan_id": "execution_plan_00000000-0000-76fe-bed8-5f08eb4dc6be",
+              "protection_mandate_id": "protection_mandate_00000000-0000-7152-8179-287115c47ccf",
+              "authorization_receipt_id": "autonomy_gate_receipt_00000000-0000-7d2a-9e1a-9c98382cdeca",
+              "risk_decision_plan_version": 1
+            }
+          }
+        },
+        "requested_sha256": "652d9249f371464be095a058d2fd0939e5488d83c3eb7bd129fea881488d16e0"
+      },
+      "ledger": [
+        {
+          "amount": "-1.00",
+          "fill_id": "00000000-0000-79bb-86a5-eb3dfc142ea0",
+          "currency": "CNY",
+          "entry_id": "00000000-0000-74dc-b7b8-c859602d07b1",
+          "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+          "entry_type": "FEE",
+          "recorded_at": "2026-10-30 10:16:22.992334+08:00"
+        },
+        {
+          "amount": "-1.00",
+          "fill_id": "00000000-0000-7b7d-80a4-1357832cb263",
+          "currency": "CNY",
+          "entry_id": "00000000-0000-77d1-b9ae-3a5fb35ede60",
+          "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+          "entry_type": "FEE",
+          "recorded_at": "2026-10-30 10:16:24.992334+08:00"
+        },
+        {
+          "amount": "-195.0",
+          "fill_id": "00000000-0000-7b7d-80a4-1357832cb263",
+          "currency": "CNY",
+          "entry_id": "00000000-0000-79bf-8150-1b40252e83f4",
+          "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+          "entry_type": "REALIZED_PNL",
+          "recorded_at": "2026-10-30 10:16:24.992334+08:00"
+        }
+      ],
+      "markets": [
+        {
+          "status": "CONSUMED",
+          "event_time": "2026-10-30 10:16:21.992334+08:00",
+          "source_ref": "dataset://v1-004/synthetic",
+          "snapshot_id": "01a18a98-0524-751e-8e87-f31a155d5a2a",
+          "processed_at": "2026-10-30 10:16:22.992334+08:00",
+          "available_time": "2026-10-30 10:16:22.992334+08:00",
+          "snapshot_sha256": "52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+          "observation_sha256": "5706fe80b9e63fb08d4fe7344c9379da38b7976bad8068ca977ccc1e7ace8d8b"
+        },
+        {
+          "status": "CONSUMED",
+          "event_time": "2026-10-30 10:16:23.992334+08:00",
+          "source_ref": "dataset://v1-004/synthetic",
+          "snapshot_id": "01a18a98-052a-7757-bdd8-1bc8f8a080af",
+          "processed_at": "2026-10-30 10:16:24.992334+08:00",
+          "available_time": "2026-10-30 10:16:24.992334+08:00",
+          "snapshot_sha256": "7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903",
+          "observation_sha256": "cb529b8fb4039525fc438d10281e15081a97d8c9f258dd1659f5cf02f366218b"
+        }
+      ],
+      "closed_at": "2026-10-30 10:16:24.992334+08:00",
+      "account_id": "01a18a98-0501-7179-8e62-bea150d28763",
+      "instrument": "SHFE.AG2606",
+      "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+      "source_refs": [
+        "decision:arch-intent:arch005-plan",
+        "execution:fill:00000000-0000-79bb-86a5-eb3dfc142ea0",
+        "execution:fill:00000000-0000-7b7d-80a4-1357832cb263",
+        "accounting:ledger:00000000-0000-74dc-b7b8-c859602d07b1",
+        "accounting:ledger:00000000-0000-77d1-b9ae-3a5fb35ede60",
+        "accounting:ledger:00000000-0000-79bf-8150-1b40252e83f4",
+        "market:snapshot:52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+        "market:snapshot:7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903"
+      ],
+      "plan_version": 1,
+      "realized_pnl": "-195.0",
+      "strategy_ref": "strategy:test"
+    },
+    "source_sha256": "ba41753525216203293ee66944b7b28c6d55ff44682f4e3b81fcb2ab4d5d5582",
+    "review": {
+      "findings": [
+        "Canonical lot fully closed; ledger realized PnL=-195.0; fees=2.00"
+      ],
+      "episode_id": "00000000-0000-7480-908b-b483a9b9cdac",
+      "evidence_refs": [
+        "decision:arch-intent:arch005-plan",
+        "execution:fill:00000000-0000-79bb-86a5-eb3dfc142ea0",
+        "execution:fill:00000000-0000-7b7d-80a4-1357832cb263",
+        "accounting:ledger:00000000-0000-74dc-b7b8-c859602d07b1",
+        "accounting:ledger:00000000-0000-77d1-b9ae-3a5fb35ede60",
+        "accounting:ledger:00000000-0000-79bf-8150-1b40252e83f4",
+        "market:snapshot:52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+        "market:snapshot:7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903"
+      ],
+      "outcome_quality": "UNKNOWN",
+      "process_quality": "UNKNOWN",
+      "execution_quality": "UNKNOWN",
+      "market_path_quality": "UNKNOWN",
+      "verifiable_cause_hypotheses": [
+        "Registered hypothesis requires independent deterministic research validation"
+      ]
+    },
+    "reflection": {
+      "episode_id": "00000000-0000-7480-908b-b483a9b9cdac",
+      "observation": "One closed episode cannot establish strategy effectiveness or causal attribution",
+      "evidence_refs": [
+        "decision:arch-intent:arch005-plan",
+        "execution:fill:00000000-0000-79bb-86a5-eb3dfc142ea0",
+        "execution:fill:00000000-0000-7b7d-80a4-1357832cb263",
+        "accounting:ledger:00000000-0000-74dc-b7b8-c859602d07b1",
+        "accounting:ledger:00000000-0000-77d1-b9ae-3a5fb35ede60",
+        "accounting:ledger:00000000-0000-79bf-8150-1b40252e83f4",
+        "market:snapshot:52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+        "market:snapshot:7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903"
+      ],
+      "lesson_candidate": "Evaluate the registered hypothesis within its frozen applicability only"
+    },
+    "reviewed_at": "2026-10-30 10:16:36.992334+08:00"
+  },
+  "freeze": {
+    "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+    "frozen": {
+      "plan": {
+        "window": "all PIT-visible final daily bars through market_cutoff",
+        "control": "inverted signal direction",
+        "plan_id": "mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0",
+        "code_ref": "source-sha256:dce305193ef00540d3549c6e3cddf5bc1dbf6002312d45683a4e028394faff94",
+        "tradable": false,
+        "step_bars": 5,
+        "stop_rule": "stop after 2 consecutive OOS folds below minimum_signal_accuracy; folds are authentic walk-forward test windows, not equal-length partitions of full-window signals",
+        "test_bars": 5,
+        "config_ref": "validation-config://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+        "train_bars": 20,
+        "dataset_ref": "dataset://7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7",
+        "embargo_bars": 1,
+        "tool_requests": [
+          "l0_signal_test",
+          "l1_bar_backtest",
+          "walk_forward_test",
+          "cost_slippage_stress",
+          "counterfactual_test"
+        ],
+        "content_sha256": "1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db",
+        "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "primary_metric": "accuracy",
+        "schema_version": "mvp-r-003.executable-experiment-plan.v1"
+      },
+      "schema": "arch005.frozen-research.v1",
+      "binding": {
+        "scope": {
+          "instrument": "SHFE.AG2606",
+          "decision_scope": "test-research"
+        },
+        "horizon": "daily-close",
+        "strategy_ref": "strategy:test",
+        "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "strategy_version": "arch005-synthetic-engineering-v1"
+      },
+      "tradable": false,
+      "hypothesis": {
+        "family": "MOMENTUM_CONTINUATION",
+        "control": "inverted signal direction",
+        "version": 1,
+        "tradable": false,
+        "unknowns": [
+          "future regime persistence",
+          "intraday execution unavailable"
+        ],
+        "parameters": [
+          [
+            "direction",
+            "FOLLOW"
+          ],
+          [
+            "threshold",
+            "0.00010000"
+          ]
+        ],
+        "hypothesis_id": "r003-ag-uptrend-template",
+        "content_sha256": "ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "primary_metric": "accuracy",
+        "schema_version": "mvp-r-003.hypothesis-spec.v1",
+        "signal_operator": "PRIOR_CLOSE_RETURN_THRESHOLD",
+        "market_condition": "UP_TREND",
+        "cost_assumption_ref": "cost://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+        "expected_observable": "registered direction beats the inverted-direction control out of sample",
+        "parent_hypothesis_ref": null,
+        "falsification_condition": "reject if walk-forward, stress, or counterfactual evidence removes the advantage",
+        "supporting_evidence_refs": [
+          "feature://890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4"
+        ],
+        "strongest_counter_evidence_refs": [
+          "market-snapshot://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ]
+      },
+      "acquired_at": "2026-08-28T04:01:01.279125Z",
+      "record_count": 40,
+      "registration": {
+        "horizon": "daily-close",
+        "instrument": "SHFE.AG2606",
+        "strategy_ref": "strategy:test",
+        "decision_scope": "test-research",
+        "strategy_version": "arch005-synthetic-engineering-v1",
+        "research_episode_id": "r003-ag-uptrend"
+      },
+      "market_cutoff": "2026-04-21T07:00:00Z",
+      "promotion_allowed": false,
+      "validation_config": "37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+      "data_authorization": {
+        "retention": "local host retention through 2027-09-12; operator may delete earlier; no external backup or redistribution",
+        "allowed_use": "personal non-commercial internal research and simulation replay only",
+        "coverage_end": "2026-08-27T07:00:00Z",
+        "coverage_start": "2026-01-05T07:00:00Z",
+        "deployment_ref": "evidence/v5-012/deployment-data-manifest-shfe-research-2026-09-12.json",
+        "quality_boundary": "Q2_RESEARCH is not Q3/Q4 decision or execution evidence; unadjusted dominant-open-interest retrospective data only",
+        "source_terms_ref": "evidence/v5-012/source-terms-observation-2026-09-12.json",
+        "deployment_sha256": "98e7f65e439c2c2a4b2db9f72b34ea6779c8f7868a62db1405675a28921fcb0d",
+        "review_expires_at": "2027-09-12T00:00:00Z"
+      },
+      "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+      "research_episode_id": "r003-ag-uptrend",
+      "research_instrument": "SHFE.AG.DOMINANT_OI",
+      "backend_source_sha256": "4091cba99e5b32c354b14b271cd3d437ae840b10f40bb27a52b4bd80bc013f1e",
+      "research_episode_input": {
+        "as_of": "2026-08-28T04:01:01.279125Z",
+        "cost_ref": {
+          "uri": "cost://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+          "kind": "cost",
+          "content_sha256": "37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96"
+        },
+        "rule_ref": {
+          "uri": "validation-config://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+          "kind": "rule",
+          "content_sha256": "37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96"
+        },
+        "tradable": false,
+        "unknowns": [
+          "future regime persistence",
+          "intraday execution unavailable"
+        ],
+        "warnings": [
+          "dominant-contract component rolls are not back-adjusted"
+        ],
+        "episode_id": "r003-ag-uptrend",
+        "instrument": "SHFE.AG.DOMINANT_OI",
+        "acquired_at": "2026-08-28T04:01:01.279125Z",
+        "dataset_ref": {
+          "uri": "dataset://7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7",
+          "kind": "dataset",
+          "content_sha256": "7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7"
+        },
+        "feature_ref": {
+          "uri": "feature://890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4",
+          "kind": "feature",
+          "content_sha256": "890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4"
+        },
+        "toolset_ref": {
+          "uri": "toolset://mvp-r.serial-research.v1",
+          "kind": "toolset",
+          "content_sha256": "2a731971af76c6cebfe20e4028591c5f73d63465d54ed5ddd324607c44ae4c44"
+        },
+        "market_state": "UP_TREND",
+        "evidence_refs": [
+          {
+            "uri": "market-snapshot://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb",
+            "kind": "market_snapshot",
+            "content_sha256": "bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+          },
+          {
+            "uri": "feature://890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4",
+            "kind": "feature",
+            "content_sha256": "890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4"
+          }
+        ],
+        "market_cutoff": "2026-04-21T07:00:00Z",
+        "content_sha256": "dda6591fec7d49af214a38934bca81059b5e2bbc0dbf338c766606df67d415c1",
+        "schema_version": "mvp-r-003.research-episode-input.v1",
+        "signal_operators": [
+          "PRIOR_CLOSE_RETURN_THRESHOLD"
+        ],
+        "market_snapshot_ref": {
+          "uri": "market-snapshot://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb",
+          "kind": "market_snapshot",
+          "content_sha256": "bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        },
+        "future_result_present": false,
+        "allowed_parameter_values": [
+          [
+            "direction",
+            [
+              "FOLLOW",
+              "INVERT"
+            ]
+          ],
+          [
+            "threshold",
+            [
+              "0.00010000"
+            ]
+          ]
+        ]
+      },
+      "dataset_manifest_sha256": "7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7"
+    },
+    "frozen_sha256": "043fe7ee0dd73423f5b88b28b51fcbb6985657a957f2ae5504436922de1ad90a",
+    "frozen_at": "2026-10-30 10:16:36.992334+08:00"
+  },
+  "result": {
+    "episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+    "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+    "payload": {
+      "mode": "RETROSPECTIVE_SEALED_REPLAY",
+      "plan": {
+        "window": "all PIT-visible final daily bars through market_cutoff",
+        "control": "inverted signal direction",
+        "plan_id": "mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0",
+        "code_ref": "source-sha256:dce305193ef00540d3549c6e3cddf5bc1dbf6002312d45683a4e028394faff94",
+        "tradable": false,
+        "step_bars": 5,
+        "stop_rule": "stop after 2 consecutive OOS folds below minimum_signal_accuracy; folds are authentic walk-forward test windows, not equal-length partitions of full-window signals",
+        "test_bars": 5,
+        "config_ref": "validation-config://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+        "train_bars": 20,
+        "dataset_ref": "dataset://7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7",
+        "embargo_bars": 1,
+        "tool_requests": [
+          "l0_signal_test",
+          "l1_bar_backtest",
+          "walk_forward_test",
+          "cost_slippage_stress",
+          "counterfactual_test"
+        ],
+        "content_sha256": "1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db",
+        "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "primary_metric": "accuracy",
+        "schema_version": "mvp-r-003.executable-experiment-plan.v1"
+      },
+      "result": {
+        "complete": true,
+        "plan_ref": "experiment-plan://mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0/1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db",
+        "packet_id": "mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26",
+        "tool_runs": [
+          {
+            "tool": "l0_signal_test",
+            "status": "SUCCESS",
+            "metrics": [
+              [
+                "counterfactual_signal_accuracy",
+                "0.55263158"
+              ],
+              [
+                "counterfactual_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "full_window_signal_count",
+                "38"
+              ],
+              [
+                "full_window_signal_count_unit",
+                "signals"
+              ],
+              [
+                "signal_accuracy",
+                "0.44736842"
+              ],
+              [
+                "signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "signal_count",
+                "38"
+              ],
+              [
+                "signal_count_unit",
+                "signals"
+              ]
+            ],
+            "warnings": [
+              "unadjusted component roll exists"
+            ],
+            "source_refs": [
+              "research-tool-result://f3efe7df76a23e68d7c4b482b1594037a5f5828e51218050ad6fd25d4e235515",
+              "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+            ]
+          },
+          {
+            "tool": "l1_bar_backtest",
+            "status": "SUCCESS",
+            "metrics": [
+              [
+                "counterfactual_net_return",
+                "-0.10034585"
+              ],
+              [
+                "counterfactual_net_return_unit",
+                "ratio"
+              ],
+              [
+                "counterfactual_positive_fold_ratio",
+                "0.66666667"
+              ],
+              [
+                "counterfactual_positive_fold_ratio_unit",
+                "ratio"
+              ],
+              [
+                "counterfactual_stressed_net_return",
+                "-0.11174585"
+              ],
+              [
+                "counterfactual_stressed_net_return_unit",
+                "ratio"
+              ],
+              [
+                "positive_fold_ratio",
+                "0.33333333"
+              ],
+              [
+                "positive_fold_ratio_unit",
+                "ratio"
+              ],
+              [
+                "proxy_net_return",
+                "0.07754585"
+              ],
+              [
+                "proxy_net_return_unit",
+                "ratio"
+              ],
+              [
+                "signal_count",
+                "38"
+              ],
+              [
+                "signal_count_unit",
+                "signals"
+              ],
+              [
+                "stressed_net_return",
+                "0.06614585"
+              ],
+              [
+                "stressed_net_return_unit",
+                "ratio"
+              ]
+            ],
+            "warnings": [
+              "unadjusted component roll exists"
+            ],
+            "source_refs": [
+              "research-tool-result://c742e87d50140a6768e3661f1cd2a53db6d9747736746b3db0bf1304c54a94e2",
+              "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+            ]
+          },
+          {
+            "tool": "walk_forward_test",
+            "status": "SUCCESS",
+            "metrics": [
+              [
+                "config_sha256",
+                "37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96"
+              ],
+              [
+                "counterfactual_positive_fold_ratio",
+                "0.66666667"
+              ],
+              [
+                "counterfactual_positive_fold_ratio_unit",
+                "ratio"
+              ],
+              [
+                "embargo_bars",
+                "1"
+              ],
+              [
+                "embargo_bars_unit",
+                "bars"
+              ],
+              [
+                "fold_1_counterfactual_net_return",
+                "-0.01179005"
+              ],
+              [
+                "fold_1_counterfactual_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_1_counterfactual_signal_accuracy",
+                "0.40000000"
+              ],
+              [
+                "fold_1_counterfactual_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_1_proxy_net_return",
+                "0.00879005"
+              ],
+              [
+                "fold_1_proxy_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_1_signal_accuracy",
+                "0.60000000"
+              ],
+              [
+                "fold_1_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_1_signal_count",
+                "5"
+              ],
+              [
+                "fold_1_signal_count_unit",
+                "signals"
+              ],
+              [
+                "fold_2_counterfactual_net_return",
+                "0.00697410"
+              ],
+              [
+                "fold_2_counterfactual_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_2_counterfactual_signal_accuracy",
+                "0.60000000"
+              ],
+              [
+                "fold_2_counterfactual_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_2_proxy_net_return",
+                "-0.00997410"
+              ],
+              [
+                "fold_2_proxy_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_2_signal_accuracy",
+                "0.40000000"
+              ],
+              [
+                "fold_2_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_2_signal_count",
+                "5"
+              ],
+              [
+                "fold_2_signal_count_unit",
+                "signals"
+              ],
+              [
+                "fold_3_counterfactual_net_return",
+                "0.03010258"
+              ],
+              [
+                "fold_3_counterfactual_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_3_counterfactual_signal_accuracy",
+                "0.60000000"
+              ],
+              [
+                "fold_3_counterfactual_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_3_proxy_net_return",
+                "-0.03310258"
+              ],
+              [
+                "fold_3_proxy_net_return_unit",
+                "ratio"
+              ],
+              [
+                "fold_3_signal_accuracy",
+                "0.40000000"
+              ],
+              [
+                "fold_3_signal_accuracy_unit",
+                "ratio"
+              ],
+              [
+                "fold_3_signal_count",
+                "5"
+              ],
+              [
+                "fold_3_signal_count_unit",
+                "signals"
+              ],
+              [
+                "fold_count",
+                "3"
+              ],
+              [
+                "fold_count_unit",
+                "folds"
+              ],
+              [
+                "fold_manifest",
+                "[{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":21,\"embargo_start_index\":20,\"fold_index\":1,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-02T07:00:00Z\",\"test_end_index\":26,\"test_start\":\"2026-03-26T07:00:00Z\",\"test_start_index\":21,\"train_end\":\"2026-03-25T07:00:00Z\",\"train_end_index\":20,\"train_start\":\"2026-02-25T07:00:00Z\",\"train_start_index\":0},{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":26,\"embargo_start_index\":25,\"fold_index\":2,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-10T07:00:00Z\",\"test_end_index\":31,\"test_start\":\"2026-04-02T07:00:00Z\",\"test_start_index\":26,\"train_end\":\"2026-04-01T07:00:00Z\",\"train_end_index\":25,\"train_start\":\"2026-03-04T07:00:00Z\",\"train_start_index\":5},{\"config_sha256\":\"37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\",\"embargo_bars\":1,\"embargo_end_index\":31,\"embargo_start_index\":30,\"fold_index\":3,\"planner_version\":\"mvp-r.walk-forward-fold-planner.v1\",\"signal_count\":5,\"test_bars\":5,\"test_end\":\"2026-04-17T07:00:00Z\",\"test_end_index\":36,\"test_start\":\"2026-04-10T07:00:00Z\",\"test_start_index\":31,\"train_end\":\"2026-04-09T07:00:00Z\",\"train_end_index\":30,\"train_start\":\"2026-03-11T07:00:00Z\",\"train_start_index\":10}]"
+              ],
+              [
+                "fold_signal_accuracy_source",
+                "walk_forward_oos_test_window.v1"
+              ],
+              [
+                "full_window_signal_count",
+                "38"
+              ],
+              [
+                "full_window_signal_count_unit",
+                "signals"
+              ],
+              [
+                "oos_daily_close_proxy_max_drawdown_method",
+                "additive_oos_daily_close_net_return.v1"
+              ],
+              [
+                "oos_daily_close_proxy_max_drawdown_ratio",
+                "0.12072496"
+              ],
+              [
+                "oos_daily_close_proxy_max_drawdown_ratio_unit",
+                "ratio"
+              ],
+              [
+                "oos_signal_count",
+                "15"
+              ],
+              [
+                "oos_signal_count_unit",
+                "signals"
+              ],
+              [
+                "planned_fold_count",
+                "3"
+              ],
+              [
+                "planned_fold_count_unit",
+                "folds"
+              ],
+              [
+                "positive_fold_ratio",
+                "0.33333333"
+              ],
+              [
+                "positive_fold_ratio_unit",
+                "ratio"
+              ],
+              [
+                "stopped_early",
+                "false"
+              ],
+              [
+                "test_bars",
+                "5"
+              ],
+              [
+                "test_bars_unit",
+                "bars"
+              ]
+            ],
+            "warnings": [
+              "unadjusted component roll exists"
+            ],
+            "source_refs": [
+              "research-tool-result://a50c9386f8411cc0da2089b0a8d1e03dacd0f25a33acf2c044968c248bf53c33",
+              "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+            ]
+          },
+          {
+            "tool": "cost_slippage_stress",
+            "status": "SUCCESS",
+            "metrics": [
+              [
+                "stressed_net_return",
+                "0.06614585"
+              ],
+              [
+                "stressed_net_return_unit",
+                "ratio"
+              ]
+            ],
+            "warnings": [
+              "unadjusted component roll exists"
+            ],
+            "source_refs": [
+              "research-tool-result://367039f7d0e634efaa62fd4b9315c1f5e3dcd679918d82ab45b3241b51d3e48a",
+              "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+            ]
+          },
+          {
+            "tool": "counterfactual_test",
+            "status": "SUCCESS",
+            "metrics": [
+              [
+                "counterfactual_net_return",
+                "-0.10034585"
+              ],
+              [
+                "counterfactual_net_return_unit",
+                "ratio"
+              ]
+            ],
+            "warnings": [
+              "unadjusted component roll exists"
+            ],
+            "source_refs": [
+              "research-tool-result://4a731dad1aa4ae073a2bd1f66ff0285f0e3cb6a9517905912f0b0680dd58172b",
+              "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+            ]
+          }
+        ],
+        "limitations": [
+          "L0 direction sanity check is not a trading claim",
+          "L1 uses daily-bar directional approximation without fill semantics",
+          "component rolls are unadjusted when present",
+          "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+          "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+          "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+          "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+        ],
+        "content_sha256": "c6022ebc4c98421c8ccfb35526383e82c31b8e708eabd8c06ce1240199e26ca7",
+        "schema_version": "mvp-r-003.experiment-result-packet.v1",
+        "evaluator_future_data_present": false
+      },
+      "schema": "grok-learning-experiment.v1",
+      "source": "SHFE official daily futures archive",
+      "verdict": {
+        "verdict": "REJECT",
+        "rationale": "A registered comparison failed.",
+        "verdict_id": "mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26-template-verdict",
+        "result_refs": [
+          "experiment-result://mvp-r-003-93272794-b7e8-7d88-a65f-699feee27c26/c6022ebc4c98421c8ccfb35526383e82c31b8e708eabd8c06ce1240199e26ca7"
+        ],
+        "content_sha256": "9f6009957bb286a7a1b843c86fc79c1a509b6d47f32811cbb3b2d9564ffe89be",
+        "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "schema_version": "mvp-r-003.research-final-verdict.v1",
+        "modified_hypothesis": null,
+        "auto_execute_modified": false,
+        "falsification_condition": "reject if walk-forward, stress, or counterfactual evidence removes the advantage"
+      },
+      "tradable": false,
+      "hypothesis": {
+        "family": "MOMENTUM_CONTINUATION",
+        "control": "inverted signal direction",
+        "version": 1,
+        "tradable": false,
+        "unknowns": [
+          "future regime persistence",
+          "intraday execution unavailable"
+        ],
+        "parameters": [
+          [
+            "direction",
+            "FOLLOW"
+          ],
+          [
+            "threshold",
+            "0.00010000"
+          ]
+        ],
+        "hypothesis_id": "r003-ag-uptrend-template",
+        "content_sha256": "ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "primary_metric": "accuracy",
+        "schema_version": "mvp-r-003.hypothesis-spec.v1",
+        "signal_operator": "PRIOR_CLOSE_RETURN_THRESHOLD",
+        "market_condition": "UP_TREND",
+        "cost_assumption_ref": "cost://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96",
+        "expected_observable": "registered direction beats the inverted-direction control out of sample",
+        "parent_hypothesis_ref": null,
+        "falsification_condition": "reject if walk-forward, stress, or counterfactual evidence removes the advantage",
+        "supporting_evidence_refs": [
+          "feature://890ae38b66a517809c93e37a8c409ad8ea36340699260cece0d896dd69bcd7b4"
+        ],
+        "strongest_counter_evidence_refs": [
+          "market-snapshot://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb"
+        ]
+      },
+      "instrument": "SHFE.AG.DOMINANT_OI",
+      "acquired_at": "2026-08-28T04:01:01.279125Z",
+      "record_count": 40,
+      "market_cutoff": "2026-04-21T07:00:00Z",
+      "content_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+      "source_code_ref": "source-sha256:dce305193ef00540d3549c6e3cddf5bc1dbf6002312d45683a4e028394faff94",
+      "promotion_allowed": false,
+      "research_episode_id": "r003-ag-uptrend",
+      "dataset_manifest_sha256": "7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7"
+    },
+    "assessment": {
+      "verdict": "REJECT",
+      "candidate": {
+        "scope": [
+          "{\"horizon\": \"daily-close\", \"hypothesis_ref\": \"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\", \"scope\": {\"decision_scope\": \"test-research\", \"instrument\": \"SHFE.AG2606\"}, \"strategy_ref\": \"strategy:test\", \"strategy_version\": \"arch005-synthetic-engineering-v1\"}"
+        ],
+        "confidence": "0",
+        "reflection": {
+          "episode_id": "00000000-0000-7480-908b-b483a9b9cdac",
+          "observation": "One closed episode cannot establish strategy effectiveness or causal attribution",
+          "evidence_refs": [
+            "decision:arch-intent:arch005-plan",
+            "execution:fill:00000000-0000-79bb-86a5-eb3dfc142ea0",
+            "execution:fill:00000000-0000-7b7d-80a4-1357832cb263",
+            "accounting:ledger:00000000-0000-74dc-b7b8-c859602d07b1",
+            "accounting:ledger:00000000-0000-77d1-b9ae-3a5fb35ede60",
+            "accounting:ledger:00000000-0000-79bf-8150-1b40252e83f4",
+            "market:snapshot:52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+            "market:snapshot:7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903"
+          ],
+          "lesson_candidate": "Evaluate the registered hypothesis within its frozen applicability only"
+        },
+        "candidate_id": "arch-candidate:00000000-0000-7480-908b-b483a9b9cdac",
+        "expiry_policy": "Revalidate when hypothesis, strategy version, scope, horizon or dataset changes",
+        "validation_plan": "{\"cost_assumption_ref\": \"cost://37f7f09bbf0ea10f0afcd5ecf1572f546e3565454e7f0a700fee4d872c3a2a96\", \"dataset_manifest_sha256\": \"7bb35b19d86178a6924b932a7f2012b309f6b1d4525f0c775c3ecfe009317fe7\", \"hypothesis_ref\": \"hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\", \"hypothesis_sha256\": \"ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82\", \"plan_ref\": \"experiment-plan://mvp-r-003-0e16f759-fc7e-798e-ac6f-1a2d469beac0/1bc86732d38e502e04b5194302c8588ff46319429fb01f88cb20b9da0312a6db\", \"primary_metric\": \"accuracy\", \"research_episode_id\": \"r003-ag-uptrend\", \"schema\": \"grok-learning-validation-binding.v1\"}",
+        "evidence_requirements": [
+          "independent PIT five-tool experiment"
+        ]
+      },
+      "governance": {
+        "proposal": {
+          "complete": true,
+          "proposal_id": "proposal:11f3bd1c48cbe4ddee20de610ab6fda5d90207d4ef420eca15a9c1bc326fd626",
+          "subject_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+          "evidence_refs": [
+            "episode:00000000-0000-7480-908b-b483a9b9cdac",
+            "review:daf7d1f6c5cbf16f2232747d92d12c3177b36753a4caef01491744746b88a3b5",
+            "freeze:043fe7ee0dd73423f5b88b28b51fcbb6985657a957f2ae5504436922de1ad90a",
+            "experiment:10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+            "lesson-validation:0f27e733869873a7529195e8b9e1ee77f545483d0ac39c932f5e06180bdcf0a5",
+            "experiment:10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+            "research-tool-result://367039f7d0e634efaa62fd4b9315c1f5e3dcd679918d82ab45b3241b51d3e48a",
+            "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb",
+            "research-tool-result://4a731dad1aa4ae073a2bd1f66ff0285f0e3cb6a9517905912f0b0680dd58172b",
+            "research-tool-result://f3efe7df76a23e68d7c4b482b1594037a5f5828e51218050ad6fd25d4e235515",
+            "research-tool-result://c742e87d50140a6768e3661f1cd2a53db6d9747736746b3db0bf1304c54a94e2",
+            "research-tool-result://a50c9386f8411cc0da2089b0a8d1e03dacd0f25a33acf2c044968c248bf53c33"
+          ],
+          "proposal_kind": "REJECT_APPLICABLE_RESEARCH_CANDIDATE"
+        },
+        "model_changed": false,
+        "prompt_changed": false,
+        "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+        "strategy_changed": false,
+        "activation_allowed": false,
+        "default_memory_changed": false
+      },
+      "validation": {
+        "notes": "OOS_BELOW_MINIMUM,EXPERIMENT_REJECTED",
+        "passed": false,
+        "evidence_refs": [
+          "experiment:10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+          "research-tool-result://367039f7d0e634efaa62fd4b9315c1f5e3dcd679918d82ab45b3241b51d3e48a",
+          "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb",
+          "research-tool-result://4a731dad1aa4ae073a2bd1f66ff0285f0e3cb6a9517905912f0b0680dd58172b",
+          "research-tool-result://f3efe7df76a23e68d7c4b482b1594037a5f5828e51218050ad6fd25d4e235515",
+          "research-tool-result://c742e87d50140a6768e3661f1cd2a53db6d9747736746b3db0bf1304c54a94e2",
+          "research-tool-result://a50c9386f8411cc0da2089b0a8d1e03dacd0f25a33acf2c044968c248bf53c33"
+        ],
+        "validation_id": "lesson-validation:0f27e733869873a7529195e8b9e1ee77f545483d0ac39c932f5e06180bdcf0a5",
+        "candidate_sha256": "231f9f8488ea677fc4fd6fed1ca1f22d1206da95b684e6d01d4cf170eaed82af"
+      },
+      "reason_codes": [
+        "OOS_BELOW_MINIMUM",
+        "EXPERIMENT_REJECTED"
+      ],
+      "candidate_sha256": "231f9f8488ea677fc4fd6fed1ca1f22d1206da95b684e6d01d4cf170eaed82af"
+    },
+    "recorded_at": "2026-10-30 10:16:36.992334+08:00"
+  },
+  "research_inputs": [
+    {
+      "result_ref": "arch-learning-result:36da921c668cad119514a32c3c62e6c4a044c6c4ea3709cfb8c4d8049b48a24a",
+      "verdict": "REJECT",
+      "binding": {
+        "scope": {
+          "instrument": "SHFE.AG2606",
+          "decision_scope": "test-research"
+        },
+        "horizon": "daily-close",
+        "strategy_ref": "strategy:test",
+        "hypothesis_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+        "strategy_version": "arch005-synthetic-engineering-v1"
+      },
+      "governance": {
+        "proposal": {
+          "complete": true,
+          "proposal_id": "proposal:11f3bd1c48cbe4ddee20de610ab6fda5d90207d4ef420eca15a9c1bc326fd626",
+          "subject_ref": "hypothesis://r003-ag-uptrend-template/v1/ced65d7fb4de195f65e2432cc01b1ca786a8f5f1ffc8d2e66faa243c01b26c82",
+          "evidence_refs": [
+            "episode:00000000-0000-7480-908b-b483a9b9cdac",
+            "review:daf7d1f6c5cbf16f2232747d92d12c3177b36753a4caef01491744746b88a3b5",
+            "freeze:043fe7ee0dd73423f5b88b28b51fcbb6985657a957f2ae5504436922de1ad90a",
+            "experiment:10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+            "lesson-validation:0f27e733869873a7529195e8b9e1ee77f545483d0ac39c932f5e06180bdcf0a5",
+            "experiment:10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+            "research-tool-result://367039f7d0e634efaa62fd4b9315c1f5e3dcd679918d82ab45b3241b51d3e48a",
+            "artifact://bc8452cd5642d9517145311f95d4330cf3250376fcfc94093d9f01db85a472bb",
+            "research-tool-result://4a731dad1aa4ae073a2bd1f66ff0285f0e3cb6a9517905912f0b0680dd58172b",
+            "research-tool-result://f3efe7df76a23e68d7c4b482b1594037a5f5828e51218050ad6fd25d4e235515",
+            "research-tool-result://c742e87d50140a6768e3661f1cd2a53db6d9747736746b3db0bf1304c54a94e2",
+            "research-tool-result://a50c9386f8411cc0da2089b0a8d1e03dacd0f25a33acf2c044968c248bf53c33"
+          ],
+          "proposal_kind": "REJECT_APPLICABLE_RESEARCH_CANDIDATE"
+        },
+        "model_changed": false,
+        "prompt_changed": false,
+        "recommendation": "RESEARCH_ONLY_NO_ACTIVATION",
+        "strategy_changed": false,
+        "activation_allowed": false,
+        "default_memory_changed": false
+      },
+      "recorded_at": "2026-10-30T10:16:36.992334+08:00",
+      "source_episode_key": "00000000-0000-7480-908b-b483a9b9cdac",
+      "frozen_sha256": "043fe7ee0dd73423f5b88b28b51fcbb6985657a957f2ae5504436922de1ad90a",
+      "experiment_sha256": "10da7cce34e222631011dbf41225d701bd85ce809eaf5a6a9f6abd390eca0d67",
+      "limitations": [
+        "L0 direction sanity check is not a trading claim",
+        "L1 uses daily-bar directional approximation without fill semantics",
+        "component rolls are unadjusted when present",
+        "raw deterministic tools compute FOLLOW prior-close signals and remain untransformed",
+        "treatment-relative metrics live on mvp-r-005.treatment-metric-view.v1, not raw ToolRunResult",
+        "walk-forward fold_N metrics are authentic OOS test windows from the frozen planner",
+        "minimum_samples constrains train_bars/full-window eligibility, not OOS sample count"
+      ],
+      "source_refs": [
+        "decision:arch-intent:arch005-plan",
+        "execution:fill:00000000-0000-79bb-86a5-eb3dfc142ea0",
+        "execution:fill:00000000-0000-7b7d-80a4-1357832cb263",
+        "accounting:ledger:00000000-0000-74dc-b7b8-c859602d07b1",
+        "accounting:ledger:00000000-0000-77d1-b9ae-3a5fb35ede60",
+        "accounting:ledger:00000000-0000-79bf-8150-1b40252e83f4",
+        "market:snapshot:52debac6d879863bec8426987d29128404f6c26c8e87d20200b5e48f36695593",
+        "market:snapshot:7ef88f6274ecb23f9647b018ef52666919f0f1a3cb58b56f952850abf7e2f903"
+      ],
+      "implementation_kind": "DETERMINISTIC_GROK006_FIVE_TOOL_REPLAY",
+      "review_implementation_kind": "DETERMINISTIC_SOURCE_FACT_REVIEW"
+    }
+  ],
+  "business_state": {
+    "cash": "999803.00",
+    "realized_pnl": "-195.0",
+    "fees": "2.00",
+    "positions": [],
+    "conservation_residual": "0.00"
+  }
+}

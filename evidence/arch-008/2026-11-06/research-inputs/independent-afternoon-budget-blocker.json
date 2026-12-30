@@ -1,0 +1,61 @@
+{
+  "schema_version": "arch008-independent-afternoon-budget-blocker/1",
+  "reviewed_at": "2026-11-06T05:34:13.523327+00:00",
+  "reviewer": {
+    "identity": "/root/arch008_review_resume",
+    "model": "GPT-6.1 Sol",
+    "reasoning_effort": "medium",
+    "provider_metadata": "NOT_EXPOSED"
+  },
+  "verdict": "NOT_READY_FOR_ACTIVE_OR_RESUME_PROVEN_MAIN_INPUT_TOKEN_BUDGET_EXCEEDED",
+  "task_status": "IN_PROGRESS_PENDING",
+  "private_source": ".runtime/arch008-research-inputs/independent-afternoon-readiness-probe-v1.json",
+  "probe_at": "2026-11-06 13:31:56.178628+08:00",
+  "service_running_and_fresh_Q4": true,
+  "g14_account_paused_stopclear": true,
+  "actual_new_process_runs": [
+    {
+      "run_id": "dac39cf0-68e5-5e40-80e0-1c083ce2469b",
+      "origin": "SCHEDULE",
+      "provider_status": "completed",
+      "local_status": "DEFERRED",
+      "local_failure_kind": "ValueError",
+      "input_tokens": 23434,
+      "output_tokens": 394,
+      "total_tokens": 23828,
+      "budget": 20000,
+      "full_snapshot_and_compact_table_hashes_verified": true,
+      "owner_facts_exact": true
+    },
+    {
+      "run_id": "a0de49a9-31e7-55d3-a46a-6bbe4a415db1",
+      "origin": "SYSTEM",
+      "provider_status": "completed",
+      "local_status": "DEFERRED",
+      "local_failure_kind": "ValueError",
+      "input_tokens": 23722,
+      "output_tokens": 316,
+      "total_tokens": 24038,
+      "budget": 20000,
+      "full_snapshot_and_compact_table_hashes_verified": true,
+      "owner_facts_exact": true
+    },
+    {
+      "run_id": "aa62a13d-8e52-5615-af9a-453bf5c6e0f4",
+      "origin": "MARKET",
+      "provider_status": "completed",
+      "local_status": "DEFERRED",
+      "local_failure_kind": "ValueError",
+      "input_tokens": 23794,
+      "output_tokens": 330,
+      "total_tokens": 24124,
+      "budget": 20000,
+      "full_snapshot_and_compact_table_hashes_verified": true,
+      "owner_facts_exact": true
+    }
+  ],
+  "conclusion": "Actual provider completed and consumed compact40 daily data, but all three MainSelect turns exceed unchanged20k budget and are locally rejected before accepting their output. This is a proven token-budget failure, not provider unavailability or a valid scientific DECLINE.",
+  "required_next": "Review lossless metadata/input deduplication preserving all40 native values, source/time/rights references, owner/risk/learning and all applicable negatives. Keep20k limit, full original snapshots and failed receipts. Freeze/test and guarded paused new-process natural run proof before readiness.",
+  "production_mutations": false,
+  "reviewer_provider_calls": 0
+}

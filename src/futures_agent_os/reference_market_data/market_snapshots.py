@@ -36,7 +36,8 @@ from .contract_rules import (
     RuleResolution,
     RuleSetRef,
 )
-from .data_lake import DatasetManifest, dataset_manifest_sha256
+from .dynamic_price_limits import DynamicPriceLimitContext
+from .data_lake import DataQualityLevel, DatasetManifest, dataset_manifest_sha256
 from .instrument_registry import ContinuousSeries, Instrument, ReferenceProvenance, Resolution
 from .trading_calendar import SessionPhase, TradingCalendar, TradingDateResolution
 
@@ -420,6 +421,7 @@ class MarketSnapshot:
     quality_policy: MarketQualityPolicy
     intended_purpose: SnapshotPurpose
     expected_content_sha256: str
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None
     active_observations: tuple[MarketObservation, ...] = field(init=False)
     quality: MarketDataQuality = field(init=False)
 
@@ -457,6 +459,20 @@ class MarketSnapshot:
             self.trading_date_resolution.trading_date,
             self.as_of,
         )
+        if self.dynamic_price_limit_context is not None:
+            context = self.dynamic_price_limit_context
+            if (
+                not isinstance(context, DynamicPriceLimitContext)
+                or context.derived_registry() != self.contract_rule_registry
+                or context.fact.trading_date != self.trading_date_resolution.trading_date
+                or context.fact.acquired_at.value > self.as_of.value
+                or (
+                    context.simulation_open_grant is not None
+                    and not context.simulation_open_grant.active_at(context.fact.instrument, self.as_of)
+                )
+            ):
+                raise ValueError("dynamic daily-limit authority differs from the exact dated snapshot")
+            context.validate_quote_window(self.dataset_manifest)
         _validate_calendar_resolution(
             self.trading_date_resolution, self.trading_calendar, observations, self.rule_resolution.rule.instrument
         )
@@ -479,6 +495,7 @@ class MarketSnapshot:
             self.schema_version,
             self.quality_policy,
             self.intended_purpose,
+            self.dynamic_price_limit_context,
         )
         if self.expected_content_sha256 != actual:
             raise ValueError("market snapshot expected_content_sha256 does not match immutable content")
@@ -512,6 +529,7 @@ class MarketSnapshot:
         schema_version: SchemaVersion,
         quality_policy: MarketQualityPolicy,
         intended_purpose: SnapshotPurpose,
+        dynamic_price_limit_context: DynamicPriceLimitContext | None = None,
     ) -> MarketSnapshot:
         """Create a snapshot only after calculating its complete content hash."""
         content_sha256 = market_snapshot_content_sha256(
@@ -526,6 +544,7 @@ class MarketSnapshot:
             schema_version,
             quality_policy,
             intended_purpose,
+            dynamic_price_limit_context,
         )
         return cls(
             snapshot_id,
@@ -541,6 +560,7 @@ class MarketSnapshot:
             quality_policy,
             intended_purpose,
             content_sha256,
+            dynamic_price_limit_context,
         )
 
     def eligible_for(self, purpose: SnapshotPurpose) -> None | Failure:
@@ -549,6 +569,10 @@ class MarketSnapshot:
             raise TypeError("snapshot purpose must be a SnapshotPurpose")
         if purpose is not self.intended_purpose:
             return Failure(ReasonCode.DATA_PURPOSE_DENIED, "snapshot was frozen for a different purpose")
+        if not _manifest_license_allows(self.dataset_manifest.license.allowed_use, purpose):
+            return Failure(ReasonCode.DATA_PURPOSE_DENIED, "dataset license does not permit requested purpose")
+        if not _manifest_quality_allows(self.dataset_manifest.quality.level, purpose):
+            return Failure(ReasonCode.DATA_INCOMPLETE, "dataset quality level is below requested purpose")
         issues = self.quality
         if issues.has(MarketQualityCode.FUTURE_AVAILABILITY):
             return Failure(ReasonCode.DATA_FUTURE, "snapshot contains observations unavailable at as_of")
@@ -819,6 +843,7 @@ def market_snapshot_content_sha256(
     schema_version: SchemaVersion,
     quality_policy: MarketQualityPolicy,
     intended_purpose: SnapshotPurpose,
+    dynamic_price_limit_context: DynamicPriceLimitContext | None = None,
 ) -> str:
     """Canonical release digest; arrival order is represented by immutable evidence."""
     payload = {
@@ -845,6 +870,27 @@ def market_snapshot_content_sha256(
         "quality_policy": quality_policy.to_dict(),
         "intended_purpose": intended_purpose.value,
     }
+    if dynamic_price_limit_context is not None:
+        payload["dynamic_price_limit"] = {
+            "fact": dynamic_price_limit_context.fact.to_dict(),
+            "policy_sha256": dynamic_price_limit_context.policy.content_sha256,
+            "economic_sha256": dynamic_price_limit_context.economic_rule.content_sha256,
+            "future_economic_sha256": tuple(
+                rule.content_sha256 for rule in dynamic_price_limit_context.future_economic_rules
+            ),
+            "future_policy_sha256": tuple(
+                policy.content_sha256
+                for policy in sorted(
+                    dynamic_price_limit_context.future_policies,
+                    key=lambda item: (item.effective.effective_from.value, item.content_sha256),
+                )
+            ),
+            **(
+                {"simulation_open_grant_sha256": dynamic_price_limit_context.simulation_open_grant.content_sha256}
+                if dynamic_price_limit_context.simulation_open_grant is not None
+                else {}
+            ),
+        }
     return canonical_sha256(cast("JsonValue", payload))
 
 
@@ -1144,6 +1190,55 @@ def _validate_calendar_resolution(
             raise ValueError("market observation event_time is outside the frozen calendar session phase")
 
 
+_MANIFEST_ALLOWED_USE_TOKENS = frozenset(
+    {
+        "DISPLAY",
+        "RESEARCH",
+        "BACKTEST",
+        "SIMULATION_DECISION",
+        "SIMULATION_EXECUTION",
+        "LOCAL_RAW_RETENTION",
+        "REPORT_EXPORT",
+    }
+)
+_MANIFEST_REQUIRED_USES = {
+    SnapshotPurpose.DISPLAY: frozenset({"DISPLAY"}),
+    SnapshotPurpose.RESEARCH: frozenset({"RESEARCH"}),
+    SnapshotPurpose.BACKTEST: frozenset({"BACKTEST"}),
+    SnapshotPurpose.EXECUTION: frozenset({"SIMULATION_DECISION", "SIMULATION_EXECUTION"}),
+}
+_MANIFEST_QUALITY_RANK = {
+    DataQualityLevel.Q0_INVALID: 0,
+    DataQualityLevel.Q1_DEGRADED: 1,
+    DataQualityLevel.Q2_RESEARCH: 2,
+    DataQualityLevel.Q3_DECISION: 3,
+    DataQualityLevel.Q4_EXECUTION: 4,
+}
+_MANIFEST_MINIMUM_QUALITY = {
+    SnapshotPurpose.DISPLAY: 1,
+    SnapshotPurpose.RESEARCH: 2,
+    SnapshotPurpose.BACKTEST: 2,
+    SnapshotPurpose.EXECUTION: 4,
+}
+
+
+def _manifest_license_allows(allowed_use: str, purpose: SnapshotPurpose) -> bool:
+    """Interpret only exact purpose tokens; prose cannot silently grant execution."""
+
+    if allowed_use == "personal non-commercial internal research and simulation replay only":
+        tokens = frozenset({"RESEARCH", "BACKTEST"})
+    else:
+        parts = tuple(part.strip().upper() for part in allowed_use.split(","))
+        if not parts or any(part not in _MANIFEST_ALLOWED_USE_TOKENS for part in parts):
+            return False
+        tokens = frozenset(parts)
+    return _MANIFEST_REQUIRED_USES[purpose].issubset(tokens)
+
+
+def _manifest_quality_allows(level: DataQualityLevel, purpose: SnapshotPurpose) -> bool:
+    return _MANIFEST_QUALITY_RANK[level] >= _MANIFEST_MINIMUM_QUALITY[purpose]
+
+
 def _validate_dataset_manifest(
     manifest: DatasetManifest, observations: tuple[MarketObservation, ...], as_of: RecordedAt
 ) -> None:
@@ -1151,6 +1246,8 @@ def _validate_dataset_manifest(
         raise TypeError("market snapshot requires an actual DatasetManifest")
     if manifest.ingested_at.value > as_of.value or manifest.as_of.value > as_of.value:
         raise ValueError("market snapshot DatasetManifest cannot be later than snapshot as_of")
+    if manifest.quality.checked_at.value > as_of.value:
+        raise ValueError("market snapshot DatasetManifest quality check cannot be later than snapshot as_of")
     for observation in observations:
         if observation.dataset_record_ref is None or observation.dataset_record_ref.manifest_id != manifest.dataset_id:
             raise ValueError("market observation must bind a DatasetRecordRef from snapshot DatasetManifest")
