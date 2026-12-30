@@ -1,0 +1,15 @@
+{
+  "scope": "ARCH-008, historical diagnostics only. No new trading rule, account, filter, volume, admission, price read, or weekly change.",
+  "after": "bfd590e",
+  "seen": "All original and new results through 2026-12-21, including joint performance, exit dates and sensitivity checks. Diagnostic conditioning below cannot be used to select or qualify any strategy.",
+  "questions": [
+    "For identical C05 and Friday entries, what happens after the earlier Friday exit? Separate a remaining Friday move, the gap to the first open of the next exchange trading date, subsequent movement through C05 exit, and friction. This next open can be Friday night, not Monday. Distinguish released or displaced trades in full, count unchanged pairs. Include all two-way cells of pre-entry volatility level and expansion, marginal cells, and all regimes.",
+    "How much of the observed benefit or loss comes from one delivery month? Group actual trades and same-seat changes by delivered symbol, not calendar month. Remove each whole contract contribution in turn. Inspect both the largest and the smallest signed changes. This is arithmetic attribution at fixed observed fills, never a hypothetical rebooking.",
+    "Do cotton or PP add to their incumbent when the incumbent loses? Count all profitable, flat and losing month deltas, distinguish a new loss in a previously non-negative month, and reconcile with changes in annual cash. Use actual daily marks including open trades, not exit month."
+  ],
+  "cases": [
+    "All 3 starts, base and stress. Five-minute base paths alone have original gap traces. No extrapolation to delayed fills.",
+    "Use all 40 independent and paired additions, both copper accounts and all their accepted original paths. Keep the original screen, admission and lot counts unchanged."
+  ],
+  "promotion_eligible": false
+}
