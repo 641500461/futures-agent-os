@@ -14,7 +14,7 @@ STAGES = {
     "comparisons": ("compare", "audit", "funnel", "tail", "copper", "cross", "delivery"),
     "execution": ("open_source", "slippage"),
     "years": ("annual",),
-    "windows": ("windows", "blocks"),
+    "windows": ("windows", "blocks", "stability"),
     "reports": ("output",),
 }
 

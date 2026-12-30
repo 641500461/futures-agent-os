@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · 期货研究</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f4f6f7;--panel:white;--ink:#192c3e;--head:#102a3c;--soft:#52667a;--teal:#07665f;--pale:#e1f3ee;--rust:#ac3e22;--amber:#844808;--sand:#fff2df;--line:#dbe3e8;--hover:#f1f7f7}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.64 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;min-width:1040px}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+button,select{font:inherit;line-height:1.45;cursor:pointer;border:1px solid #cdd9df;background:white;color:var(--ink);border-radius:7px;padding:6px 11px;font-size:13px}button:hover,select:hover{background:var(--hover)}:focus-visible{outline:3px solid #db953e;outline-offset:2px}button[disabled]{opacity:.45;cursor:auto}
+.wrap{max-width:1540px;margin:auto;padding:0 clamp(24px,4vw,68px)}
+header{background:var(--head);color:#fcffff}header .wrap,.h,.toggle,nav,.row,.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header .wrap{height:62px;gap:35px}header b{font-size:16px;letter-spacing:.04em}header small{margin-left:auto;color:#b5cbd5}
+nav{gap:6px}nav a{color:#e0edf0;padding:6px 17px;border-radius:6px}nav a.current,nav a:hover{background:#2a4c5c;color:white;text-decoration:none}
+main{padding-top:24px!important;padding-bottom:50px!important}
+h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4;letter-spacing:-.4px}
+h2{font-size:18px}h3{font-size:16px}.h{justify-content:space-between;margin-bottom:10px}.h:last-child{margin:0}
+p{max-width:112ch;line-height:1.8}.muted,.note,small{color:var(--soft)}.note,small{font-size:13px}.note{margin-top:10px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.075em;color:var(--teal);margin-bottom:4px}
+.chip{display:inline-block;border-radius:6px;padding:2px 9px;background:#e9eff3;font-weight:500;color:#375569;font-size:12px;white-space:nowrap}
+.chip.ok{color:var(--teal);background:var(--pale)}.chip.warn{color:var(--amber);background:var(--sand)}
+.up{color:var(--teal)}.down{color:var(--rust)}.big{font-size:26px;line-height:1.38;font-weight:660;letter-spacing:-.4px;display:block}
+.block,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
+.lead{border-left:4px solid var(--teal);background:#e8f3f1;border-radius:0 8px 8px 0;padding:12px 17px;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid .block{padding:16px 19px 17px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.cols>*{min-width:0}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(127px,1fr));gap:0;margin:10px 0 0}.totals>div+div{border-left:1px solid var(--line);padding-left:16px}
+.totals b{display:block;font-size:20px}.num{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.toggle{gap:2px;background:#e9eef0;padding:3px;border-radius:8px}
+.toggle button{padding:5px 12px;border:0;background:none;color:var(--soft);font-weight:500}
+.toggle button[aria-pressed=true]{background:white;color:var(--head);box-shadow:0 1px 3px #172b361a}
+.toolbar{margin:16px 0 5px;gap:16px}.toolbar label{font-size:13px;color:var(--soft)}.toolbar select{max-width:285px;margin-left:6px}.end{margin-left:auto}
+.table{overflow:auto;max-height:560px;border-radius:6px;margin-top:10px}.table.flat{max-height:none}.table.small{max-height:345px}
+table{border-spacing:0;width:100%;font-size:13px;text-align:right;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid #e4ebee;vertical-align:middle}
+th{background:#edf2f4;position:sticky;top:0;z-index:1;font-weight:550;font-size:12px;color:#415768}td:first-child,th:first-child,.left{text-align:left}
+td.long{white-space:normal;min-width:143px;line-height:1.6;text-align:left}
+tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--hover)}tr.chosen{background:#e5f3f0}
+td button.link{padding:0;border:none;background:transparent;font-weight:600;color:var(--teal)}td a{font-weight:600}
+svg{display:block;width:100%}svg text{font:12px -apple-system,"PingFang SC",sans-serif;fill:var(--soft)}
+.spark{margin:10px 0}.spark svg{height:69px}.chart{margin-top:8px}.chart svg{max-height:236px}
+ul{padding-left:1.45em;margin:6px 0}li+li{margin-top:4px}summary{font-size:15px;font-weight:600;cursor:pointer}
+details[open] summary{margin-bottom:10px}details details{margin-top:10px;padding:12px 16px}
+hr{height:1px;border:none;background:var(--line);margin:14px 0}
+dialog{width:min(1140px,91vw);max-height:88vh;border:none;box-shadow:0 18px 70px #10243630;border-radius:14px;color:var(--ink);padding:24px 26px}
+dialog::backdrop{background:#0a263b66}dialog .h{position:sticky;top:-24px;background:white;padding:4px 0 10px;z-index:3}dialog .totals{margin-bottom:14px}dialog h3{margin-top:13px}
+footer{border-top:1px solid var(--line);padding:16px 0;color:var(--soft);font-size:12px;margin-top:17px}
+.decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 4px;gap:16px}
+.decisions article{padding:13px 16px 14px;border-top:3px solid #2f7e78;background:#e8f2f1;border-radius:2px 2px 9px 9px}
+.decisions article:nth-child(2){background:#faf2e5;border-color:#b98542}.decisions article:nth-child(2) a{color:#754e24}
+.decisions article:nth-child(3){background:#e9eff6;border-color:#436a8c}.decisions article:nth-child(3) a{color:#244e73}
+.decisions h3{font-size:15px;line-height:1.5}
+.decisions p{margin-top:4px;color:#354a59;font-size:13px;line-height:1.7}
+@media(max-width:1230px){.wrap{padding:0 24px}th,td{padding:7px 7px}.block{padding:16px}.grid{gap:10px}.grid .block{padding:14px}.totals>div+div{padding-left:10px}.totals b{font-size:18px}header .wrap{gap:24px}nav a{padding:5px 10px}.cols{grid-template-columns:1fr}}
+@media print{header{background:none;color:black}nav,button{display:none}body{min-width:0;background:white}.table{overflow:visible;max-height:none}tr{break-inside:avoid}}
+.change-bar{height:6px;margin:4px 0 1px;min-width:98px;background:linear-gradient(to right,#f0f3f5 49.5%,#91a2af 49.5%,#91a2af 50.5%,#f0f3f5 50.5%);position:relative;border-radius:2px}
+.change-bar i{position:absolute;top:0;bottom:0;border-radius:1px}.change-bar .better{left:50%;background:var(--teal)}.change-bar .worse{right:50%;background:var(--rust)}
+#annual-review p{max-width:none}#annual-review .toolbar{margin:8px 0 12px}#annual-review .table td{font-variant-numeric:tabular-nums;padding:6px 10px}#annual-review .table th{white-space:normal}
+select#account{max-width:430px}
+.table td .link{white-space:nowrap}.table tr:hover{background:var(--hover)}.big{letter-spacing:-.03em}
+#stages .small,#copper-signals .small{max-height:370px}section{scroll-margin-top:20px}
+#jumps{display:flex;flex-wrap:wrap;gap:6px 16px;padding:5px 1px 0}#jumps button{border:none;padding:2px 0;background:none;font-size:12px;font-weight:500;color:var(--teal)}
+#jumps button:hover{text-decoration:underline}#jumps button:last-child{margin-left:auto}
+@media screen{#controls{position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0}#controls .toolbar{margin:4px 0}
+:is(section,details,#primary){scroll-margin-top:104px}button,select{scroll-margin-top:100px}}
+.axis{display:grid;gap:6px;margin:12px 0 4px}
+.axis .segment{display:grid;align-items:center;grid-template-columns:230px minmax(280px,1fr) 140px 106px;gap:10px;font-variant-numeric:tabular-nums}
+.axis .segment>span:last-child{font-size:12px;text-align:right;color:var(--soft)}
+.axis .segment>strong{text-align:right}.zero{height:19px;background:linear-gradient(to right,#f6f8fa 49.9%,#afc0cb 49.9%,#afc0cb 50.1%,#f6f8fa 50.1%);position:relative}
+.zero i{border-radius:2px;display:block;position:absolute;top:3px;height:13px}
+.grid .block p{line-height:1.65}.grid .block h3{font-weight:620;font-size:15px}
+td button.link:hover{text-decoration:underline}.block>h3{margin-top:13px}
+.kicker+.h h1{max-width:80%}.rankline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.spark svg text{font-size:11px}.grid .block{min-width:0}
+.shock th:first-child,.shock td:first-child{position:sticky;left:0;background:white}.shock th:first-child{z-index:3;background:#edf2f4}
+.note b{color:var(--ink)}
+</style></head>
+<body>
+<header><div class="wrap"><b>期货研究</b><nav id="nav" aria-label="报告"></nav><small>历史模拟　/　2021.01.04 – 2026.12.21</small></div></header>
+<main class="wrap"><div id="top"></div><div id="controls"></div><div id="jumps" aria-label="快速定位"></div><div id="report"></div><div id="appendix"></div>
+<footer>本地研究报告　·　纯脚本回测　·　金额单位为人民币元　·　所有统计均基于已完成的历史 K 线。2026 年截至 12 月 21 日。未改变每周验证、交易准入和执行设置。</footer></main>
+<dialog id="trade" aria-labelledby="trade-title"></dialog>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
