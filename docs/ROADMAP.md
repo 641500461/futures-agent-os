@@ -1,3 +1,11 @@
+## ARCH-008 沪铜退出时点、棉花空头与聚丙烯 PL3 和 PL5（2026-12-30）
+
+`IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。在 `8606f73` 上继续用户指定的 ARCH-008 历史研究与模拟。`da37c77` 固定 51 个方案，`b83f51d` 和 `f68b78f` 固定决策与账户算法。在读取后八个季度前于 `f6658ad` 保存 CW1、FN21、FN22 名单。行情归档见 `5b41f49`。三组起点、20 种情形、93 个账户共 5,580 份账本，另做 1,560 份配对、6,106 次去合约重算和 111,135 个年度滚动起点，见 `4dbd11e`、`3ba34d8` 与 `9509ff3`。
+
+事后核对 28 个周五的 77 个计划离场事件，434 项分钟定价与 102 组固定延迟重算见 `f2d1808`，逐笔不利延迟估计见 `7ef1206`。已从 `d947283` 独立文件副本离线复现数据和桌面报告，结论见 `9dcd991`。沪铜两档通过年度复核，均未通过多重比较校正。棉花和聚丙烯新增方案无一符合完整标准。原生猪、豆油、聚丙烯空头和五品种组合保持原样。没有变更风险预算、每周自动验证、交易准入或执行权限。当前会话直接实现，尚待独立复核。
+
+[电脑端总览](../evidence/arch-008/2026-12-30/protection/compare.html) · [沪铜](../evidence/arch-008/2026-12-30/protection/products/SHFE.cu-report.html) · [棉花](../evidence/arch-008/2026-12-30/protection/products/CZCE.CF-report.html) · [聚丙烯](../evidence/arch-008/2026-12-30/protection/products/DCE.pp-report.html) · [结论与逐年成交](../evidence/arch-008/2026-12-30/protection/README.md) · [方法与限制](../evidence/arch-008/2026-12-30/protection/METHOD.md) · [复核记录](../evidence/arch-008/2026-12-30/protection/verification.json)
+
 ## ARCH-008 波动环境、空头失效和中短期多头退出（2026-12-30）
 
 `IN_PROGRESS`，`INDEPENDENT_REVIEW_PENDING`。用户授权范围保持在 ARCH-008 历史研究与模拟。基准 `de5fc45`，预设规则 `2abbd93`、账本和整手仓位 `b319626` 与 `5890538`。在 `bdd64d4` 封存 2021 至 2024 年初筛结果后采集后八个季度。`7e00c0e` 归档 24 份派生数据，`dcb2b09`、`0d4cadf` 和 `58c2f8f` 完成 97 个研究账户、5,820 个情形、1,305 组配对与 115,915 次滚动重启。对照归因及报告见 `94f53ad`，逐年结果见 `6d49fe1`。
